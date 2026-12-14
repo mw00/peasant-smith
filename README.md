@@ -75,6 +75,7 @@ a dense 31B at similar quality would not fit at all.
 | A tested system's full spec | [`data/systems.csv`](data/systems.csv) → [`hardware/systems/`](hardware/systems/) |
 | Run a benchmark yourself | [`scripts/benchmark/run_benchmark.py`](scripts/benchmark/run_benchmark.py) |
 | Model-vs-model deep dives | [`docs/qwen27b-vs-ornith-15.md`](docs/qwen27b-vs-ornith-15.md) (dense 27B Q5 vs 35B-A3B MoE Q6, per-test results + reproduction) |
+| Coding-agent evaluation | [`docs/coding-agent-eval-2026-12.md`](docs/coding-agent-eval-2026-12.md) (seven real engineering tasks, local quantised models vs hosted APIs, method + results; paused 14 Dec 2026) |
 | **Copy a full working setup** | [`recipes/`](recipes/) — end-to-end recipes for specific model + hardware combos |
 
 ## Project structure
