@@ -1,0 +1,5 @@
+TITLE: Convection Cells
+PROMPT: A glass-walled vessel seen from the side over a glowing copper heating coil, filled with fluid that organizes itself into rising thermal plumes and rolling circulation cells. Cool fluid should sink along the glass in deep blue while hot currents climb in molten amber, with fine tracer streaks revealing the flow and a thermometer scale marking the heat gradient.
+DESCRIPTION: A Boussinesq-style fluid solver coupling temperature advection-diffusion with buoyancy, semi-Lagrangian transport and Jacobi pressure projection, visualized through a thermal colour ramp and advected tracer streaks.
+TECHNIQUES: Semi-Lagrangian advection, buoyancy forcing, Jacobi pressure projection, temperature diffusion, thermal colour mapping, tracer streaks
+INTERACTION: Drag in the fluid to stir and inject heat, click to release a hot plume, scroll to vary the Rayleigh number, and press Space to toggle the heater.

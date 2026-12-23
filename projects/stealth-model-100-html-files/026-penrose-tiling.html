@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penrose Tiling</title>
+<style>
+  :root{--bg:#eee7d9;--ink:#25313a;--dim:#777164;--gold:#b8914f;--blue:#365a6b;--red:#ad5841}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"Iowan Old Style",Palatino,Georgia,serif}
+  #c{display:block;width:100vw;height:100vh;touch-action:none;cursor:grab}
+  #c:active{cursor:grabbing}
+  .head{position:fixed;left:clamp(14px,3vw,32px);top:clamp(14px,3vw,28px);pointer-events:none}
+  .k{font:600 10px/1.4 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--red)}
+  h1{margin:5px 0 3px;font-weight:400;font-size:clamp(22px,3.5vw,36px);letter-spacing:-.015em}
+  .sub{font:400 11px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--dim)}
+  .tel{position:fixed;right:clamp(12px,3vw,30px);top:clamp(14px,3vw,28px);text-align:right;font:400 11px/1.7 ui-monospace,Menlo,Consolas,monospace;color:var(--dim);pointer-events:none}
+  .tel b{color:var(--ink)}
+  .foot{position:fixed;bottom:clamp(10px,2.4vw,22px);left:clamp(12px,3vw,32px);right:clamp(12px,3vw,32px);display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+  .hint{font:400 10px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);pointer-events:none}
+  .btns{display:flex;gap:5px;flex-wrap:wrap}
+  button{appearance:none;border:1px solid rgba(37,49,58,.22);background:rgba(238,231,217,.88);color:var(--ink);font:600 10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;padding:7px 9px;cursor:pointer}
+  button:hover,button.on{background:var(--ink);color:var(--bg)}
+  @media(max-width:540px){.tel{display:none}.hint{font-size:9px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="head"><div class="k">Planche 026 · Five-fold order</div><h1>Penrose Tiling</h1><div class="sub">golden deflation · kite and dart</div></div>
+<div class="tel"><div>generation <b id="gen">5</b></div><div>triangles <b id="cnt">0</b></div><div>φ <b>1.6180339</b></div></div>
+<div class="foot"><div class="hint">wheel to deflate · drag to pan · shift-drag to turn</div><div class="btns"><button id="less">− gen</button><button id="more">+ gen</button><button id="arcs">arcs</button><button id="spin" class="on">spin</button></div></div>
+<script>
+(function(){
+  var cv=document.getElementById('c'),ctx=cv.getContext('2d');
+  var genEl=document.getElementById('gen'),cntEl=document.getElementById('cnt');
+  var W=0,H=0,DPR=1;
+  function fit(){DPR=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);}
+  fit();addEventListener('resize',fit);
+  var PHI=(1+Math.sqrt(5))/2,gen=5,triangles=[],zoom=1,panX=0,panY=0,rot=0,spin=true,arcs=false;
+  function P(x,y){return{x:x,y:y};}
+  function add(a,b){return P(a.x+b.x,a.y+b.y);}
+  function sub(a,b){return P(a.x-b.x,a.y-b.y);}
+  function div(a,k){return P(a.x/k,a.y/k);}
+  function init(){
+    var tr=[];
+    for(var i=0;i<10;i++){
+      var a=2*Math.PI*i/10,b=2*Math.PI*(i+1)/10;
+      var B=P(Math.cos(a),Math.sin(a)),C=P(Math.cos(b),Math.sin(b));
+      if(i%2){var tmp=B;B=C;C=tmp;}
+      tr.push([P(0,0),B,C,i%2]);
+    }
+    return tr;
+  }
+  function subdivide(tr){
+    var out=[];
+    for(var i=0;i<tr.length;i++){
+      var t=tr[i],A=t[0],B=t[1],C=t[2],col=t[3];
+      if(col===0){
+        var p=add(A,div(sub(B,A),PHI));
+        out.push([C,p,B,0]);out.push([p,C,A,1]);
+      }else{
+        var q=add(B,div(sub(A,B),PHI)),r=add(B,div(sub(C,B),PHI));
+        out.push([r,C,A,1]);out.push([r,q,B,0]);out.push([q,r,A,1]);
+      }
+    }
+    return out;
+  }
+  function build(){
+    triangles=init();
+    for(var g=0;g<gen;g++)triangles=subdivide(triangles);
+    genEl.textContent=gen;cntEl.textContent=triangles.length;
+  }
+  build();
+  function edgeKey(a,b){
+    var x1=Math.round(a.x*1e5),y1=Math.round(a.y*1e5),x2=Math.round(b.x*1e5),y2=Math.round(b.y*1e5);
+    var k1=Math.round(a.x*1e5)+','+Math.round(a.y*1e5), k2=Math.round(b.x*1e5)+','+Math.round(b.y*1e5);
+    return k1<k2?k1+'|'+k2:k2+'|'+k1;
+  }
+  var seams={};
+  function computeSeams(){
+    seams={};
+    var owners={};
+    for(var i=0;i<triangles.length;i++){
+      var t=triangles[i],v=[t[0],t[1],t[2]];
+      for(var e=0;e<3;e++){
+        var k=edgeKey(v[e],v[(e+1)%3]);
+        if(owners[k]!==undefined)seams[k]=(owners[k]===t[3]?1:2);
+        else owners[k]=t[3];
+      }
+    }
+  }
+  computeSeams();
+  function render(){
+    ctx.fillStyle='#eee7d9';ctx.fillRect(0,0,W,H);
+    var s=Math.min(W,H)*.43*zoom,ox=W*.5+panX,oy=H*.5+panY;
+    ctx.save();ctx.translate(ox,oy);ctx.rotate(rot);ctx.scale(s,-s);
+    // decagon inlay backing
+    ctx.beginPath();
+    for(var k=0;k<10;k++){var a=k*Math.PI/5;if(k)ctx.lineTo(Math.cos(a),Math.sin(a));else ctx.moveTo(Math.cos(a),Math.sin(a));}
+    ctx.closePath();ctx.fillStyle='#e5dccb';ctx.fill();
+    ctx.strokeStyle='rgba(37,49,58,.45)';ctx.lineWidth=1.2/s;ctx.stroke();
+    // tiles
+    for(var i=0;i<triangles.length;i++){
+      var t=triangles[i],col=t[3];
+      ctx.beginPath();ctx.moveTo(t[0].x,t[0].y);ctx.lineTo(t[1].x,t[1].y);ctx.lineTo(t[2].x,t[2].y);ctx.closePath();
+      ctx.fillStyle=col===0?(i%3===0?'#d7c19c':'#e0cba9'):(i%3===0?'#4c6f7d':'#3d5e6c');
+      ctx.fill();
+      ctx.strokeStyle='rgba(37,49,58,.55)';ctx.lineWidth=.7/s;ctx.stroke();
+      if(arcs){
+        // matching arcs at the triangle apex
+        var A=col===0?t[0]:t[2],B=t[1],C=col===0?t[1]:t[0];
+        var d=Math.min(Math.hypot(B.x-A.x,B.y-A.y),Math.hypot(C.x-A.x,C.y-A.y))*.38;
+        var a1=Math.atan2(B.y-A.y,B.x-A.x),a2=Math.atan2(C.y-A.y,C.x-A.x);
+        ctx.beginPath();ctx.arc(A.x,A.y,d,a1,a2,a2<a1);
+        ctx.strokeStyle=col===0?'rgba(173,88,65,.78)':'rgba(184,145,79,.85)';ctx.lineWidth=1.1/s;ctx.stroke();
+      }
+    }
+    // highlight internal kite/dart symmetry seams
+    ctx.beginPath();
+    for(var key in seams) if(seams[key]===1){
+      var parts=key.split('|').map(function(p){return p.split(',').map(Number);});
+      ctx.moveTo(parts[0][0],parts[0][1]);ctx.lineTo(parts[1][0],parts[1][1]);
+    }
+    ctx.strokeStyle='rgba(184,145,79,.72)';ctx.lineWidth=1.3/s;ctx.stroke();
+    ctx.restore();
+    // gold ratio note
+    ctx.fillStyle='rgba(37,49,58,.5)';ctx.font='10px ui-monospace,Menlo,Consolas,monospace';
+    ctx.fillText('τ² = τ + 1   ·   no translational period',14,H-72);
+  }
+  var last=performance.now();
+  function loop(now){var dt=Math.min((now-last)/1000,.05);last=now;if(spin)rot+=dt*.05;render();requestAnimationFrame(loop);}
+  requestAnimationFrame(loop);
+
+  var drag=false,lx=0,ly=0,shift=false;
+  cv.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;ly=e.clientY;shift=e.shiftKey;cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',function(e){
+    if(drag){if(shift)rot+=(e.clientX-lx)*.006;else{panX+=e.clientX-lx;panY+=e.clientY-ly;}lx=e.clientX;ly=e.clientY;}
+  });
+  cv.addEventListener('pointerup',function(){drag=false;});
+  cv.addEventListener('pointercancel',function(){drag=false;});
+  cv.addEventListener('wheel',function(e){e.preventDefault();if(e.shiftKey){setGen(gen+(e.deltaY<0?1:-1));}else{zoom=Math.max(.45,Math.min(5,zoom*(e.deltaY<0?1.12:1/1.12)));}},{passive:false});
+  function setGen(g){gen=Math.max(2,Math.min(7,g));build();computeSeams();}
+  document.getElementById('less').onclick=function(){setGen(gen-1);};
+  document.getElementById('more').onclick=function(){setGen(gen+1);};
+  document.getElementById('arcs').onclick=function(e){arcs=!arcs;e.target.classList.toggle('on',arcs);};
+  document.getElementById('spin').onclick=function(e){spin=!spin;e.target.classList.toggle('on',spin);};
+  addEventListener('keydown',function(e){
+    var k=parseInt(e.key,10);if(k>=2&&k<=7)setGen(k);
+    if(e.key==='a')document.getElementById('arcs').click();
+    if(e.key===' '){e.preventDefault();document.getElementById('spin').click();}
+  });
+})();
+</script>
+</body>
+</html>

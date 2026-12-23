@@ -1,0 +1,5 @@
+TITLE: Newspaper Front Page
+PROMPT: Typeset a complete broadsheet front page as it would appear on a letterpress bed: a blackletter-proof masthead, double rules, a live dateline that ticks with the local second, a multi-column lead story with a proper drop cap, a crosshatched engraving with a caption, an extra stamp, and narrow sidebar briefs. Make the edition switchable so the whole paper resets with a different headline and woodcut.
+DESCRIPTION: Responsive multi-column broadsheet typography with engraved inline SVG illustrations, a ticking dateline, drop caps, hairline column rules and switchable fictional editions.
+TECHNIQUES: newspaper typography, CSS multi-column layout, inline SVG engraving, double rules, live dateline
+INTERACTION: Click the masthead or press E to cycle through Morning, Evening and Late Extra editions; the dateline updates continuously.

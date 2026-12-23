@@ -1,0 +1,5 @@
+TITLE: Atlas of Small Things
+PROMPT: Design a hand-drawn field atlas of twelve everyday measurements — a rice grain, sesame seed, paperclip, matchstick, button, worn coin, postage stamp, fingernail, key, tea-bag string, raindrop and folded paper bird. Draw each object in doubled, slightly wobbly ink lines with dimension arrows, millimetre values and a faint graph-paper grid on warm cream stock. Selecting an object should reveal a curatorial note and a small scale ruler, and a single button should convert the whole atlas between metric and inches.
+DESCRIPTION: Deterministic seeded jitter produces hand-inked double strokes for each procedural object; a responsive card grid recalculates cell geometry on resize, with dimension rules and a dark attribution ledger.
+TECHNIQUES: seeded ink jitter, procedural object drawing, dimension callouts, responsive editorial grid, unit conversion
+INTERACTION: Click or tap an object to enlarge its caption; use Left and Right arrow keys to browse the specimens; press the corner button to switch units.

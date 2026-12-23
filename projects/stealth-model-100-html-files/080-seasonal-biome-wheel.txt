@@ -1,0 +1,5 @@
+TITLE: Seasonal Biome Wheel
+PROMPT: Set one solitary tree inside a circular year wheel whose rim carries four engraved season names and a moving pointer. As the wheel turns, the same branching skeleton should pass through spring blossom, full summer foliage, amber autumn leaf fall and bare frosted winter, with the sky, sun arc, ground cover, leaf litter and drifting particles all interpolating continuously. Let the viewer drag the dial or scroll to scrub the year, resume automatic cycling with Space, and click the tree to shake loose a shower.
+DESCRIPTION: A single-tree landscape driven by a continuous four-season phase, with shared branch geometry, interpolated palettes, seasonal canopy and ground cover, falling particles and a scrubbed year dial.
+TECHNIQUES: Canvas 2D, recursive tree skeleton, continuous seasonal color interpolation, radial vignette clipping, dial markings, particle leaf and snow drift
+INTERACTION: Drag around the rim or scroll to scrub through the seasons, Space toggles automatic cycling, Left/Right steps a quarter-year, and clicking the tree shakes loose foliage.

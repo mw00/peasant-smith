@@ -1,0 +1,5 @@
+TITLE: Kleinian Limit Set
+PROMPT: Show me the boundary of a discrete group of circle inversions, a foam of tangent and nested circles whose intricacy never thins out no matter how far I dive. Compose it like a nineteenth-century lithograph of an impossible crystal: soot-black ground, chalk lines, and a fine rust-coloured dust tracing the limit set itself. The inversion circles should be visible as the generators of the whole structure, and zooming deep must reveal fresh structure rather than pixels.
+DESCRIPTION: A Schottky-style reflection group built from disjoint inversion circles; recursive circle images and a long iterated orbit render the fractal limit set, with continuous pan and deep zoom.
+TECHNIQUES: Circle inversion geometry, Kleinian reflection group, recursive circle images, iterated point orbit, adaptive recursion depth, logarithmic zoom
+INTERACTION: Drag to pan, wheel to zoom (recursion deepens automatically), keys 1-4 to change the generator count and spacing, space to freeze the accumulating orbit.

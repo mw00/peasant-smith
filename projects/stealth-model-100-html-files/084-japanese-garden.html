@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japanese Garden</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #d8d2c1; }
+body { font-family: "Iowan Old Style", Palatino, Georgia, serif; color: #37352c; }
+canvas { display: block; width: 100vw; height: 100vh; touch-action: none; cursor: crosshair; }
+.plate { position: fixed; left: clamp(14px, 3vw, 30px); top: clamp(14px, 3vw, 28px); pointer-events: none; }
+.plate .num { font: 10px "Helvetica Neue", Arial, sans-serif; letter-spacing: .28em; text-transform: uppercase; color: #8c4c3a; }
+.plate h1 { font-size: clamp(22px, 3.8vw, 36px); font-weight: 400; margin: 6px 0 2px; letter-spacing: -.02em; }
+.plate .sub { font-size: clamp(11px, 1.5vw, 14px); font-style: italic; color: #6c6859; }
+.hint { position: fixed; left: clamp(14px, 3vw, 30px); bottom: clamp(12px, 2.6vw, 24px); font: 10px "Helvetica Neue", Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #6c6859; pointer-events: none; }
+.seal { position: fixed; right: clamp(14px, 3vw, 30px); bottom: clamp(12px, 2.6vw, 24px); width: 34px; height: 34px; border: 2px solid #a34636; color: #a34636; display: flex; align-items: center; justify-content: center; font-size: 16px; pointer-events: none; opacity: .85; }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Raked gravel garden with stepping stones, koi and maple"></canvas>
+<div class="plate"><div class="num">Plate 084 · Karesansui</div><h1>Garden of the Falling Leaf</h1><div class="sub">gravel, stone, water, and one red tree</div></div>
+<div class="hint">Drag to rake · Click the pond to stir the koi · M to shake the maple</div>
+<div class="seal">静</div>
+<script>
+(function(){
+  var c = document.getElementById('c'), ctx = c.getContext('2d');
+  var W = 0, H = 0, DPR = 1, t = 0, raking = false, shake = 0;
+  var stones = [], koi = [], leaves = [], ripples = [], rake = [], rows = 64;
+  function init(){
+    stones = [
+      { x: .20, y: .34, rx: .045, ry: .028, a: .3 }, { x: .29, y: .41, rx: .022, ry: .016, a: -.4 },
+      { x: .72, y: .30, rx: .038, ry: .024, a: .8 }, { x: .78, y: .38, rx: .018, ry: .013, a: .1 },
+      { x: .16, y: .72, rx: .032, ry: .020, a: -.2 }, { x: .26, y: .77, rx: .017, ry: .012, a: .5 },
+      { x: .55, y: .83, rx: .028, ry: .017, a: -.6 }
+    ];
+    var steps = [[.08,.58],[.16,.54],[.25,.50],[.33,.47],[.40,.44],[.47,.41],[.54,.38],[.61,.35]];
+    stones = stones.concat(steps.map(function(p, i){ return { x: p[0], y: p[1], rx: .026 + (i%3)*.003, ry: .017 + (i%2)*.004, a: (i%2?0.25:-0.2), step: true }; }));
+    rake = [];
+    for (var i = 0; i <= rows; i++) rake.push(new Array(48).fill(0));
+    koi = [];
+    for (var k = 0; k < 7; k++) koi.push({ a: Math.random() * 6.283, r: 0.14 + Math.random() * 0.62, sp: (0.0016 + Math.random() * 0.0018) * (k % 2 ? 1 : -1), len: 16 + Math.random() * 14, col: k % 3 === 0 ? '#f4efe2' : k % 3 === 1 ? '#e05f32' : '#e79b4b', spot: k % 3 === 1, ph: Math.random() * 6.283 });
+    leaves = [];
+    for (var l = 0; l < 26; l++) leaves.push({ x: .76 + Math.random() * .3, y: Math.random() * .32, vx: -0.0002 - Math.random() * 0.0005, vy: 0.00025 + Math.random() * 0.00035, r: Math.random() * 6.283, s: 4 + Math.random() * 5, ph: Math.random() * 6.283, landed: false });
+  }
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = Math.round(W * DPR); c.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  function pond(){
+    return { x: W * 0.62, y: H * 0.68, rx: Math.min(W * 0.30, H * 0.28), ry: Math.min(H * 0.20, W * 0.25) };
+  }
+  function inPond(x, y){
+    var p = pond(), dx = (x - p.x) / p.rx, dy = (y - p.y) / p.ry;
+    return dx * dx + dy * dy < 0.94;
+  }
+  function rakeField(x, y, radius, force){
+    var dpx = x / W, dpy = y / H;
+    for (var i = 0; i <= rows; i++){
+      var ry0 = (i + 0.5) / (rows + 1);
+      for (var j = 0; j < rake[i].length; j++){
+        var rx0 = j / (rake[i].length - 1), dx0 = (rx0 - dpx) * W, dy0 = (ry0 - dpy) * H;
+        var d2 = dx0 * dx0 + dy0 * dy0;
+        if (d2 < radius * radius){ rake[i][j] += force * (1 - Math.sqrt(d2) / radius) * (dy0 >= 0 ? 1 : -1); }
+      }
+    }
+  }
+  function drawGravel(){
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#e4dfd0'); g.addColorStop(0.55, '#d8d1be'); g.addColorStop(1, '#c9c0ab');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    for (var i = 1; i < rows; i++){
+      var baseY = i / rows * H;
+      ctx.beginPath();
+      for (var j = 0; j < rake[i].length; j++){
+        var x = j / (rake[i].length - 1) * W, y = baseY + rake[i][j];
+        stones.forEach(function(s){
+          var sx = s.x * W, sy = s.y * H, dx = x - sx, dy = y - sy;
+          var rad = Math.max(s.rx * W, s.ry * H) * 2.2;
+          var d = Math.hypot(dx, dy);
+          if (d < rad && d > 0.1){ y += (dy / d) * (rad - d) * 0.42; }
+        });
+        var pp = pond(), px = (x - pp.x) / (pp.rx * 1.12), py = (y - pp.y) / (pp.ry * 1.12);
+        var pd = Math.hypot(px, py);
+        if (pd < 1.25) y += (py >= 0 ? 1 : -1) * (1.25 - pd) * pp.ry * 0.28;
+        j ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      ctx.strokeStyle = 'rgba(120,111,92,0.28)'; ctx.lineWidth = 1.1; ctx.stroke();
+      ctx.save(); ctx.translate(0, 1.3); ctx.strokeStyle = 'rgba(255,252,240,0.45)'; ctx.lineWidth = 0.8; ctx.stroke(); ctx.restore();
+    }
+    for (var i2 = 0; i2 <= rows; i2++) for (var j2 = 0; j2 < rake[i2].length; j2++) rake[i2][j2] *= 0.988;
+  }
+  function drawPond(){
+    var p = pond();
+    ctx.save();
+    ctx.beginPath();
+    for (var a = 0; a <= 6.283 + 0.01; a += 0.08){
+      var wob = 1 + 0.045 * Math.sin(a * 3 + 0.4) + 0.025 * Math.cos(a * 5 - 1.1);
+      var x = p.x + Math.cos(a) * p.rx * wob, y = p.y + Math.sin(a) * p.ry * wob;
+      a ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fillStyle = '#263b3b'; ctx.fill();
+    ctx.save(); ctx.clip();
+    var wg = ctx.createRadialGradient(p.x - p.rx * 0.25, p.y - p.ry * 0.3, 5, p.x, p.y, p.rx * 1.25);
+    wg.addColorStop(0, '#3d5e59'); wg.addColorStop(0.6, '#223b3c'); wg.addColorStop(1, '#142627');
+    ctx.fillStyle = wg; ctx.fillRect(p.x - p.rx * 1.3, p.y - p.ry * 1.3, p.rx * 2.6, p.ry * 2.6);
+    ctx.strokeStyle = 'rgba(180,210,196,0.10)'; ctx.lineWidth = 1;
+    for (var k = 0; k < 14; k++){
+      ctx.beginPath();
+      for (var s = 0; s < 22; s++){
+        var xx = p.x - p.rx + (s / 21) * p.rx * 2;
+        var yy = p.y - p.ry + k * (p.ry * 2 / 14) + Math.sin(s * 0.6 + t * 0.0012 + k) * 3;
+        s ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy);
+      }
+      ctx.stroke();
+    }
+    koi.forEach(function(f){
+      f.a += f.sp * (1 + shake * 0.3);
+      var cx = p.x + Math.cos(f.a) * p.rx * f.r * 0.86;
+      var cy = p.y + Math.sin(f.a) * p.ry * f.r * 0.86;
+      var dir = f.a + (f.sp > 0 ? Math.PI / 2 : -Math.PI / 2);
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(dir);
+      var segs = 9, spine = [];
+      for (var n = 0; n < segs; n++){
+        spine.push([-n * f.len / segs, Math.sin(t * 0.007 + f.ph - n * 0.55) * (1.5 + n * 0.65)]);
+      }
+      ctx.beginPath();
+      for (var n2 = 0; n2 < segs; n2++){
+        var wid = (1 - n2 / segs) * 4.6 + 0.5;
+        ctx.lineTo(spine[n2][0], spine[n2][1] - wid);
+      }
+      for (var n3 = segs - 1; n3 >= 0; n3--){
+        var wid2 = (1 - n3 / segs) * 4.6 + 0.5;
+        ctx.lineTo(spine[n3][0], spine[n3][1] + wid2);
+      }
+      ctx.closePath();
+      ctx.fillStyle = f.col; ctx.fill();
+      if (f.spot){ ctx.fillStyle = 'rgba(30,30,30,0.5)'; ctx.beginPath(); ctx.ellipse(-f.len * 0.28, 0, 3, 2.4, 0, 0, 6.283); ctx.fill(); }
+      ctx.restore();
+    });
+    ripples.forEach(function(rp){
+      ctx.beginPath(); ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.66, 0, 0, 6.283);
+      ctx.strokeStyle = 'rgba(220,236,224,' + (0.42 * (1 - rp.r / 90)) + ')'; ctx.lineWidth = 1.2; ctx.stroke();
+    });
+    ctx.restore(); ctx.restore();
+    ctx.beginPath();
+    for (var a2 = 0; a2 <= 6.283 + 0.01; a2 += 0.08){
+      var wob2 = 1 + 0.045 * Math.sin(a2 * 3 + 0.4) + 0.025 * Math.cos(a2 * 5 - 1.1);
+      var x2 = p.x + Math.cos(a2) * p.rx * wob2, y2 = p.y + Math.sin(a2) * p.ry * wob2;
+      a2 ? ctx.lineTo(x2, y2) : ctx.moveTo(x2, y2);
+    }
+    ctx.closePath(); ctx.strokeStyle = '#4f4a3f'; ctx.lineWidth = 3; ctx.stroke();
+  }
+  function drawStones(){
+    stones.forEach(function(s){
+      var x = s.x * W, y = s.y * H, rx = s.rx * W, ry = s.ry * H;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(s.a);
+      ctx.beginPath(); ctx.ellipse(3, 5, rx * 1.04, ry * 1.04, 0, 0, 6.283);
+      ctx.fillStyle = 'rgba(52,48,40,0.22)'; ctx.fill();
+      var g = ctx.createLinearGradient(-rx, -ry, rx, ry);
+      if (s.step){ g.addColorStop(0, '#8f8777'); g.addColorStop(0.6, '#6d6659'); g.addColorStop(1, '#4e4940'); }
+      else { g.addColorStop(0, '#77736a'); g.addColorStop(0.55, '#5b5851'); g.addColorStop(1, '#3b3935'); }
+      ctx.beginPath();
+      for (var a = 0; a <= 6.283 + 0.01; a += 0.28){
+        var wob = 1 + 0.12 * Math.sin(a * 3 + s.x * 20) + 0.07 * Math.cos(a * 5 + s.y * 13);
+        var px = Math.cos(a) * rx * wob, py = Math.sin(a) * ry * wob;
+        a ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+      }
+      ctx.closePath(); ctx.fillStyle = g; ctx.fill();
+      ctx.strokeStyle = 'rgba(28,26,23,0.35)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = 'rgba(120,138,92,0.35)';
+      ctx.beginPath(); ctx.ellipse(-rx * 0.3, ry * 0.2, rx * 0.28, ry * 0.24, 0.4, 0, 6.283); ctx.fill();
+      ctx.restore();
+    });
+  }
+  function drawMaple(){
+    var bx = W * 0.95, by = H * 0.02, scale = Math.min(W, H) * 0.0032;
+    ctx.save(); ctx.translate(bx, by);
+    ctx.strokeStyle = '#43352c'; ctx.lineCap = 'round';
+    var branches = [[0,0,-0.28,0.72,-0.62,1.12],[-0.12,0.28,-0.55,0.55,-0.92,0.72],[-0.24,0.55,-0.1,0.98,-0.42,1.42],[-0.45,0.85,-0.85,1.05,-1.05,1.28]];
+    branches.forEach(function(b, i){
+      ctx.lineWidth = (4 - i * 0.7) * scale;
+      ctx.beginPath(); ctx.moveTo(b[0] * scale, b[1] * scale);
+      ctx.quadraticCurveTo(b[2] * scale, b[3] * scale, b[4] * scale, b[5] * scale); ctx.stroke();
+    });
+    ctx.restore();
+    var clusters = [[.89,.09],[.82,.15],[.94,.21],[.78,.24],[.86,.30],[.70,.17],[.75,.32],[.91,.34],[.66,.26],[.83,.39]];
+    clusters.forEach(function(cl, i){
+      var cx = cl[0] * W, cy = cl[1] * H + Math.sin(t * 0.0012 + i) * (2 + shake * 7);
+      for (var k = 0; k < 22; k++){
+        var a = k * 2.399 + i, rad = Math.sqrt(k / 22) * Math.min(W, H) * 0.095;
+        var px = cx + Math.cos(a) * rad, py = cy + Math.sin(a) * rad * 0.78;
+        ctx.fillStyle = k % 4 === 0 ? '#a93727' : k % 3 === 0 ? '#c94b2e' : '#d96936';
+        ctx.save(); ctx.translate(px, py); ctx.rotate(a + Math.sin(t * 0.001 + k) * 0.08);
+        ctx.beginPath();
+        for (var p = 0; p < 10; p++){
+          var aa = p / 10 * 6.283, rr = (p % 2 ? 3.2 : 6.4) * (W < 500 ? 0.7 : 1);
+          p ? ctx.lineTo(Math.cos(aa) * rr, Math.sin(aa) * rr) : ctx.moveTo(Math.cos(aa) * rr, Math.sin(aa) * rr);
+        }
+        ctx.closePath(); ctx.fill(); ctx.restore();
+      }
+    });
+    leaves.forEach(function(l){
+      if (l.landed){
+        ctx.save(); ctx.translate(l.x * W, l.y * H); ctx.rotate(l.r);
+        ctx.fillStyle = 'rgba(186,64,38,0.85)';
+        ctx.beginPath(); ctx.ellipse(0, 0, l.s * 0.6, l.s * 0.32, 0, 0, 6.283); ctx.fill(); ctx.restore();
+      } else {
+        ctx.save(); ctx.translate(l.x * W, l.y * H); ctx.rotate(l.r + t * 0.001);
+        ctx.fillStyle = '#c4472b';
+        ctx.beginPath();
+        for (var p = 0; p < 10; p++){ var aa = p / 10 * 6.283, rr = p % 2 ? l.s * 0.45 : l.s; p ? ctx.lineTo(Math.cos(aa)*rr, Math.sin(aa)*rr) : ctx.moveTo(Math.cos(aa)*rr, Math.sin(aa)*rr); }
+        ctx.closePath(); ctx.fill(); ctx.restore();
+      }
+    });
+  }
+  function loop(ts){
+    t = ts; shake *= 0.94;
+    drawGravel(); drawPond(); drawStones(); drawMaple();
+    leaves.forEach(function(l){
+      if (l.landed) return;
+      l.x += l.vx + Math.sin(t * 0.0015 + l.ph) * 0.0003 + shake * 0.0004;
+      l.y += l.vy + Math.cos(t * 0.0012 + l.ph) * 0.00015;
+      l.r += 0.008;
+      if (l.y > 0.96 || l.x < 0.02){ l.landed = true; }
+    });
+    for (var i = ripples.length - 1; i >= 0; i--){ ripples[i].r += 0.9; if (ripples[i].r > 90) ripples.splice(i, 1); }
+    requestAnimationFrame(loop);
+  }
+  function pointer(x, y, isDrag){
+    if (isDrag) rakeField(x, y, 46, 2.6);
+    if (inPond(x, y)){
+      ripples.push({ x: x, y: y, r: 4 });
+      koi.forEach(function(f){ f.sp += (f.sp > 0 ? 0.001 : -0.001); f.sp = Math.max(-0.006, Math.min(0.006, f.sp)); });
+    } else if (!isDrag) rakeField(x, y, 58, 4.5);
+  }
+  c.addEventListener('pointerdown', function(e){ raking = true; try{ c.setPointerCapture(e.pointerId); }catch(_){} pointer(e.clientX, e.clientY, false); });
+  c.addEventListener('pointermove', function(e){ if (raking) pointer(e.clientX, e.clientY, true); });
+  c.addEventListener('pointerup', function(){ raking = false; });
+  window.addEventListener('keydown', function(e){
+    if (e.key.toLowerCase() === 'm'){
+      shake = 1;
+      leaves.forEach(function(l){ if (l.landed){ l.landed = false; l.x = .72 + Math.random() * .25; l.y = .02 + Math.random() * .18; } });
+    }
+  });
+  window.addEventListener('resize', resize);
+  init(); resize(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

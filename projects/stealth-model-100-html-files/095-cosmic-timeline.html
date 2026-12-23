@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosmic Timeline</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 100%; overflow-x: hidden; background: #080b14; }
+body { height: 820vh; font-family: "Iowan Old Style", Palatino, Georgia, serif; color: #e8e6de; }
+#c { position: fixed; inset: 0; display: block; width: 100vw; height: 100vh; }
+.hud { position: fixed; left: clamp(14px, 3vw, 30px); top: clamp(14px, 3vw, 28px); pointer-events: none; z-index: 2; }
+.hud .k { font: 10px "Helvetica Neue", Arial, sans-serif; letter-spacing: .28em; text-transform: uppercase; color: #c2a97a; }
+h1 { margin: 6px 0 2px; font-size: clamp(21px, 3.6vw, 34px); font-weight: 400; letter-spacing: -.02em; }
+.hud em { font-size: clamp(11px, 1.4vw, 13px); color: #98a2b5; }
+.epoch { position: fixed; left: clamp(14px, 3vw, 30px); bottom: clamp(16px, 3vw, 30px); max-width: min(520px, 86vw); pointer-events: none; z-index: 2; }
+.epoch .t { font: 11px "Helvetica Neue", Arial, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #c2a97a; }
+.epoch h2 { font-size: clamp(22px, 4vw, 40px); font-weight: 400; margin: 6px 0 6px; letter-spacing: -.02em; }
+.epoch p { margin: 0; font-size: clamp(12px, 1.6vw, 15px); line-height: 1.55; color: #b9c2d2; }
+.scale { position: fixed; right: clamp(14px, 3vw, 30px); top: 14%; bottom: 14%; width: 84px; pointer-events: auto; z-index: 3; }
+.scale canvas { width: 84px; height: 100%; display: block; cursor: pointer; }
+.foot { position: fixed; left: 50%; bottom: clamp(10px, 2vw, 18px); transform: translateX(-50%); font: 9px "Helvetica Neue", Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: rgba(200,208,222,0.5); pointer-events: none; z-index: 2; white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Scrollable logarithmic timeline of cosmic history"></canvas>
+<div class="hud"><div class="k">Plate 095 · A Logarithmic History</div><h1>Thirteen Billion Years</h1><em>each equal scroll is ten times longer than the last</em></div>
+<div class="epoch"><div class="t" id="et"></div><h2 id="en"></h2><p id="ep"></p></div>
+<div class="scale"><canvas id="sc"></canvas></div>
+<div class="foot">Scroll to travel · Click the scale or an epoch line to jump</div>
+<script>
+(function(){
+  var c = document.getElementById('c'), ctx = c.getContext('2d');
+  var sc = document.getElementById('sc'), sctx = sc.getContext('2d');
+  var W = 0, H = 0, DPR = 1, pos = 0, target = 0, t = 0;
+  var eras = [
+    { lg: -43, t:'10⁻⁴³ s', n:'Planck epoch', p:'Time and space acquire meaning. The four forces are perhaps one, and the very idea of a before is already a question without an answer.' },
+    { lg: -36, t:'10⁻³⁶ s', n:'Inflation', p:'The universe expands faster than light in an instant, smoothing its edges and planting tiny ripples that will one day become galaxies.' },
+    { lg: -12, t:'10⁻¹² s', n:'Quark soup', p:'A hot, dense sea of quarks and gluons. Nothing durable exists yet — only collisions, conversions, and the slow cooling of everything.' },
+    { lg: -2, t:'0.01 s', n:'First nuclei', p:'Protons and neutrons bind into hydrogen and helium in a few minutes. Then the fire fades, and for roughly four hundred thousand years light cannot travel freely.' },
+    { lg: 12.4, t:'380,000 years', n:'First light', p:'Atoms form; the fog lifts. That released glow still reaches us from every direction, stretched into faint microwave static.' },
+    { lg: 15.6, t:'~200 million years', n:'First stars', p:'Gravity gathers the dark gas into immense blue-hot stars. They forge heavier elements and die, seeding the next generation.' },
+    { lg: 17.1, t:'~1 billion years', n:'Galaxies assemble', p:'Star systems collect into spirals and swarms across a web of dark matter, slowly separating as expansion accelerates.' },
+    { lg: 17.6, t:'4.6 billion years ago', n:'A small solar system', p:'A cloud of dust collapses. A yellow star ignites; a rocky planet forms in its warm band and keeps a moon.' },
+    { lg: 18.1, t:'~3.8 billion years ago', n:'Life begins', p:'In water, chemistry starts copying itself with small errors. The errors turn out to be the most consequential feature of the planet.' },
+    { lg: 18.4, t:'~540 million years ago', n:'A sudden abundance', p:'Hard shells, eyes, legs, and branches appear in the fossil record. The surfaces of the world fill with shapes.' },
+    { lg: 18.7, t:'~100,000 years ago', n:'A speaking animal', p:'A primate learns to hold the past in words, to point at the moon, and to bury its dead with care.' },
+    { lg: 19.1, t:'Today · 13.8 billion years', n:'The present instant', p:'A thin layer of air on one ordinary planet looks outward and notices the whole history behind it.' },
+    { lg: 22, t:'10²² s and beyond', n:'The long future', p:'Stars burn out, black holes evaporate, and matter thins toward a quiet dark. The ledger of instants keeps its last entries.' }
+  ];
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); ctx.setTransform(DPR,0,0,DPR,0,0);
+    var sr = sc.getBoundingClientRect();
+    sc.width = Math.max(1, Math.round(sr.width * DPR)); sc.height = Math.max(1, Math.round(sr.height * DPR));
+    sctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  function drawScale(){
+    var r = sc.getBoundingClientRect(), w = r.width, h = r.height;
+    sctx.clearRect(0,0,w,h);
+    sctx.strokeStyle = 'rgba(200,212,226,0.28)'; sctx.lineWidth = 1;
+    sctx.beginPath(); sctx.moveTo(10,0); sctx.lineTo(10,h); sctx.stroke();
+    eras.forEach(function(e, i){
+      var y = (i / (eras.length - 1)) * (h - 20) + 10;
+      var near = Math.abs(i - pos) < 0.7;
+      sctx.strokeStyle = near ? '#c2a97a' : 'rgba(200,212,226,0.35)';
+      sctx.lineWidth = near ? 2 : 1;
+      sctx.beginPath(); sctx.moveTo(10, y); sctx.lineTo(near ? 34 : 24, y); sctx.stroke();
+      if (near){ sctx.fillStyle = '#c2a97a'; sctx.beginPath(); sctx.arc(10, y, 3.5, 0, 6.283); sctx.fill(); }
+    });
+    var cy = (pos / (eras.length - 1)) * (h - 20) + 10;
+    sctx.fillStyle = '#f0e6cf'; sctx.beginPath(); sctx.arc(70, cy, 4, 0, 6.283); sctx.fill();
+  }
+  function draw(){
+    var p = Math.max(0, Math.min(eras.length - 1, pos));
+    var i0 = Math.floor(p), i1 = Math.min(eras.length - 1, i0 + 1), f = p - i0;
+    var lg = eras[i0].lg + (eras[i1].lg - eras[i0].lg) * f;
+    var u = (lg + 43) / 65;
+    var bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, u < 0.35 ? '#1b1226' : u < 0.7 ? '#0b1222' : '#070a13');
+    bg.addColorStop(1, '#05070e');
+    ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+    if (u < 0.28){
+      var g1 = ctx.createRadialGradient(W*0.5,H*0.5,4,W*0.5,H*0.5,Math.min(W,H)*0.55);
+      g1.addColorStop(0,'rgba(255,226,176,' + (0.6 - u) + ')'); g1.addColorStop(0.4,'rgba(186,122,158,' + (0.3 - u*0.4) + ')'); g1.addColorStop(1,'rgba(70,42,96,0)');
+      ctx.fillStyle = g1; ctx.fillRect(0,0,W,H);
+      for (var r = 0; r < 14; r++){
+        var rad = ((r * 44 + t * 0.045) % 620);
+        ctx.strokeStyle = 'rgba(230,204,220,' + (0.22 * (1 - rad/620)) + ')'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.ellipse(W*0.5,H*0.5,rad,rad*0.68,Math.sin(r)*0.3,0,6.283); ctx.stroke();
+      }
+    } else if (u < 0.62){
+      for (var q = 0; q < 150; q++){
+        var a = q * 2.399 + t * 0.00005, rad2 = Math.sqrt(q/150) * Math.min(W,H) * 0.7;
+        var x = W*0.5 + Math.cos(a)*rad2, y = H*0.5 + Math.sin(a)*rad2*0.75;
+        ctx.fillStyle = q%3===0 ? 'rgba(255,214,164,0.5)' : 'rgba(190,206,226,0.45)';
+        ctx.beginPath(); ctx.arc(x,y,q%7===0?2.2:0.9,0,6.283); ctx.fill();
+      }
+      var cmb = ctx.createRadialGradient(W*0.5,H*0.5,10,W*0.5,H*0.5,Math.min(W,H)*0.65);
+      cmb.addColorStop(0,'rgba(160,198,226,0.12)'); cmb.addColorStop(1,'rgba(40,62,96,0)');
+      ctx.fillStyle = cmb; ctx.fillRect(0,0,W,H);
+    } else {
+      for (var st = 0; st < 260; st++){
+        var sx = (Math.sin(st*127.1)*43758.5 % 1), sy = (Math.sin(st*311.7)*19432.1 % 1);
+        sx = Math.abs(sx); sy = Math.abs(sy);
+        var tw = 0.3 + 0.5 * (0.5 + 0.5 * Math.sin(t * 0.001 + st));
+        ctx.fillStyle = st%9===0 ? 'rgba(240,216,174,'+tw+')' : 'rgba(214,228,244,'+(tw*0.75)+')';
+        ctx.beginPath(); ctx.arc(sx*W, sy*H, st%17===0?1.7:0.8, 0, 6.283); ctx.fill();
+      }
+      if (u > 0.75){
+        var gx = W * 0.72, gy = H * 0.36, gr = 16 + (u - 0.75) * 90;
+        var gg = ctx.createRadialGradient(gx,gy,gr*0.4,gx,gy,gr*2.2);
+        gg.addColorStop(0,'rgba(190,208,232,0.35)'); gg.addColorStop(1,'rgba(190,208,232,0)');
+        ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(gx,gy,gr*2.2,0,6.283); ctx.fill();
+        ctx.fillStyle = '#dbe5f2'; ctx.beginPath(); ctx.arc(gx,gy,gr*0.45,0,6.283); ctx.fill();
+      }
+    }
+    var axisY = H * 0.54;
+    ctx.strokeStyle = 'rgba(194,169,122,0.35)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(W*0.06,axisY); ctx.lineTo(W*0.93,axisY); ctx.stroke();
+    for (var tick = -43; tick <= 22; tick += 5){
+      var tx = W*0.06 + (tick+43)/65 * (W*0.87);
+      ctx.beginPath(); ctx.moveTo(tx,axisY-4); ctx.lineTo(tx,axisY+4); ctx.stroke();
+      ctx.fillStyle = 'rgba(194,169,122,0.55)'; ctx.font = '9px "Helvetica Neue",Arial,sans-serif';
+      ctx.fillText('10^' + tick, tx - 12, axisY + 18);
+    }
+    var curX = W*0.06 + u*(W*0.87);
+    ctx.fillStyle = '#f2e7cd'; ctx.beginPath(); ctx.arc(curX,axisY,5,0,6.283); ctx.fill();
+    ctx.strokeStyle = 'rgba(242,231,205,0.6)'; ctx.beginPath(); ctx.arc(curX,axisY,12 + Math.sin(t*0.003)*3,0,6.283); ctx.stroke();
+    var near = Math.round(p);
+    document.getElementById('et').textContent = eras[near].t;
+    document.getElementById('en').textContent = eras[near].n;
+    document.getElementById('ep').textContent = eras[near].p;
+    drawScale();
+  }
+  function loop(ts){
+    t = ts;
+    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    target = Math.min(eras.length - 1, Math.max(0, window.scrollY / max * (eras.length - 1)));
+    pos += (target - pos) * 0.12;
+    draw(); requestAnimationFrame(loop);
+  }
+  sc.addEventListener('click', function(e){
+    var r = sc.getBoundingClientRect();
+    var idx = Math.round(Math.max(0, Math.min(1, (e.clientY - r.top - 10) / (r.height - 20))) * (eras.length - 1));
+    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    window.scrollTo({ top: idx / (eras.length - 1) * max, behavior: 'smooth' });
+  });
+  window.addEventListener('keydown', function(e){
+    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') window.scrollBy({ top: max / (eras.length - 1), behavior:'smooth' });
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') window.scrollBy({ top: -max / (eras.length - 1), behavior:'smooth' });
+  });
+  window.addEventListener('resize', resize);
+  resize(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

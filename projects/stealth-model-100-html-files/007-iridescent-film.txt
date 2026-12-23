@@ -1,0 +1,5 @@
+TITLE: Iridescent Film
+PROMPT: A single soap membrane held in a tarnished brass hoop against a dim studio wall, its surface alive with flowing bands of oil-slick colour draining slowly toward the bottom and thinning to a nearly invisible black film at the top. The colours must come from real thin-film interference at changing thickness and viewing angle, with curved fringe contours, a soft specular sheen, and a thickness legend that makes the physics tangible.
+DESCRIPTION: A vertical oval soap membrane whose per-pixel reflectance is looked up from an Airy thin-film interference table over visible wavelengths, modulated by gravity drainage, swirling thickness waves, viewing angle, and pointer-stirred disturbances.
+TECHNIQUES: Thin-film interference lookup table, Fresnel reflectance, gravity drainage model, procedural swirl thickness field, specular sheen
+INTERACTION: Drag across the membrane to disturb the thickness field, click to add a draining drop, scroll to change mean film thickness, and press Space to toggle slow drainage.

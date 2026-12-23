@@ -1,0 +1,5 @@
+TITLE: Deep Ocean Scroll
+PROMPT: Turn the browser scrollbar into a vertical descent from the sunlit surface to the abyssal plain at four thousand metres. The water darkens continuously through four named zones; shafts of light vanish, marine snow drifts downward, and creatures appear at their proper depths — a whale near the top, jellyfish and squid in the twilight, an anglerfish with a pulsing lure in the black, and a siphonophore in the deep. A small lantern follows the pointer and a click sends out a sonar ring.
+DESCRIPTION: Scroll position maps to a logarithmic-feeling depth that interpolates water color, pressure and temperature readouts and spawns depth-banded procedural fauna with independent swimming or pulsing animations.
+TECHNIQUES: scroll-driven camera, depth-zone color interpolation, procedural marine fauna, marine-snow particles, sonar ring
+INTERACTION: Scroll or swipe to descend; move the pointer to carry a bioluminescent lantern; click to emit a sonar pulse.

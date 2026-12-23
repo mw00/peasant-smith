@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generative Zine</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #26231f; }
+body { font-family: "Helvetica Neue", Arial, sans-serif; color: #f2eadc; }
+.stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; perspective: 1600px; padding: 62px 14px 56px; }
+.book { position: relative; width: min(1100px, 96vw); aspect-ratio: 1.42; display: flex; transform-style: preserve-3d; box-shadow: 0 28px 70px rgba(0,0,0,.55); }
+.page { width: 50%; position: relative; overflow: hidden; background: #f2eadc; backface-visibility: hidden; transition: transform .55s cubic-bezier(.4,.05,.2,1); }
+.page canvas { display: block; width: 100%; height: 100%; }
+.page.left { border-right: 1px solid rgba(60,50,40,.25); }
+.flip { position: absolute; top: 0; right: 0; width: 50%; height: 100%; transform-origin: left center; background: #f2eadc; z-index: 5; pointer-events: none; opacity: 0; transform: rotateY(0deg); }
+.flip.go { opacity: 1; animation: turn .55s ease-in-out forwards; }
+@keyframes turn { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(-180deg); } }
+.turnzone { position: absolute; top: 0; bottom: 0; width: 28%; z-index: 7; cursor: pointer; }
+.turnzone.prev { left: 0; } .turnzone.next { right: 0; }
+.top { position: fixed; left: clamp(14px, 3vw, 30px); top: clamp(12px, 2.4vw, 22px); z-index: 9; pointer-events: none; }
+.top .k { font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: #d3a26b; }
+.top h1 { font: 400 clamp(19px, 3vw, 30px) "Iowan Old Style",Palatino,Georgia,serif; margin: 4px 0 0; letter-spacing: -.02em; }
+.ctrl { position: fixed; right: clamp(14px, 3vw, 30px); top: clamp(12px, 2.4vw, 22px); z-index: 9; display: flex; gap: 6px; }
+.ctrl button { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; padding: 7px 10px; background: rgba(242,234,220,.1); color: #f2eadc; border: 1px solid rgba(242,234,220,.35); cursor: pointer; }
+.ctrl button:hover { background: #f2eadc; color: #26231f; }
+.foot { position: fixed; left: 50%; bottom: clamp(12px, 2.4vw, 20px); transform: translateX(-50%); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: #b4a997; pointer-events: none; white-space: nowrap; z-index: 9; }
+</style>
+</head>
+<body>
+<div class="top"><div class="k">Plate 096 · Small Press</div><h1>Issue No. 7, Improbably</h1></div>
+<div class="ctrl"><button id="new">New edition</button></div>
+<div class="stage"><div class="book" id="book"><div class="page left"><canvas id="l"></canvas></div><div class="page right"><canvas id="r"></canvas></div><div class="flip" id="flip"></div></div></div>
+<div class="turnzone prev" id="prev"></div><div class="turnzone next" id="next"></div>
+<div class="foot"><span id="pg"></span> · Click the edges or arrows to turn · R for a new edition</div>
+<script>
+(function(){
+  var l = document.getElementById('l'), r = document.getElementById('r'), flip = document.getElementById('flip');
+  var lctx = l.getContext('2d'), rctx = r.getContext('2d');
+  var seed = 731, spread = 0, spreads = 6;
+  var words = ['Quiet','Machinery','Weather','A Small','Catalogue','of','Forgotten','Rooms','Notes','from','the','Verge','of','Light','Parallel','Tuesday','An Index','of','Soft','Noises','The','Second','Moon','Paper','Tides','Unfinished','Maps'];
+  function rnd(n){ var x = Math.sin(seed * 127.1 + n * 311.7) * 43758.5453; return x - Math.floor(x); }
+  function fit(canvas, ctx){
+    var d = Math.min(window.devicePixelRatio || 1, 2), b = canvas.getBoundingClientRect();
+    canvas.width = Math.max(1, Math.round(b.width * d)); canvas.height = Math.max(1, Math.round(b.height * d));
+    ctx.setTransform(d,0,0,d,0,0); return [b.width, b.height];
+  }
+  function halftone(ctx, x, y, w, h, step, alpha){
+    ctx.fillStyle = 'rgba(40,36,30,' + alpha + ')';
+    for (var i = 0; i < w/step; i++) for (var j = 0; j < h/step; j++){
+      var rad = (0.4 + 0.6 * Math.sin(i*0.4 + j*0.3 + seed)) * step * 0.22;
+      ctx.beginPath(); ctx.arc(x + i*step, y + j*step, Math.max(0.3,rad), 0, 6.283); ctx.fill();
+    }
+  }
+  function regs(ctx, w, h, num){
+    ctx.strokeStyle = 'rgba(40,36,30,0.45)'; ctx.lineWidth = 0.8;
+    [[18,18],[w-18,18],[18,h-18],[w-18,h-18]].forEach(function(p){
+      ctx.beginPath(); ctx.arc(p[0],p[1],5,0,6.283); ctx.moveTo(p[0]-9,p[1]); ctx.lineTo(p[0]+9,p[1]); ctx.moveTo(p[0],p[1]-9); ctx.lineTo(p[0],p[1]+9); ctx.stroke();
+    });
+    ctx.fillStyle = '#9c4734'; ctx.font = '10px "Helvetica Neue",Arial,sans-serif';
+    ctx.fillText('ISSUE 07 / ' + String(num + 1).padStart(2,'0'), 32, h - 26);
+  }
+  function headline(ctx, w, y, n){
+    var a = words[Math.floor(rnd(n*3)*words.length)], b = words[Math.floor(rnd(n*3+1)*words.length)];
+    var c = words[Math.floor(rnd(n*3+2)*words.length)];
+    ctx.fillStyle = '#23201c';
+    ctx.font = 'bold ' + Math.round(Math.min(w * 0.135, 54)) + 'px Georgia,serif';
+    ctx.fillText(a.toUpperCase(), 30, y);
+    ctx.fillStyle = '#a04430';
+    ctx.font = 'italic ' + Math.round(Math.min(w * 0.115, 46)) + 'px Georgia,serif';
+    ctx.fillText(b + ' ' + c, 30, y + Math.min(w * 0.13, 52));
+  }
+  function art(ctx, w, h, mode, n){
+    var cx = w * 0.5, cy = h * 0.62, u = Math.min(w, h);
+    ctx.save();
+    if (mode === 0){
+      for (var k = 0; k < 22; k++){
+        ctx.beginPath(); ctx.arc(cx + Math.sin(k*0.4+seed)*18, cy, 8 + k * u * 0.019, 0, 6.283);
+        ctx.strokeStyle = k%4===0 ? '#a04430' : 'rgba(35,32,28,0.7)'; ctx.lineWidth = k%4===0 ? 2.4 : 0.9; ctx.stroke();
+      }
+      ctx.fillStyle = '#d9a24c'; ctx.beginPath(); ctx.arc(cx,cy,u*0.06,0,6.283); ctx.fill();
+    } else if (mode === 1){
+      halftone(ctx, w*0.14, h*0.4, w*0.72, h*0.4, 9, 0.35);
+      ctx.fillStyle = '#a04430'; ctx.beginPath(); ctx.moveTo(w*0.2,h*0.78); ctx.lineTo(w*0.78,h*0.36); ctx.lineTo(w*0.72,h*0.78); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#23201c'; ctx.lineWidth = 1.6;
+      for (var d = 0; d < 12; d++){ ctx.beginPath(); ctx.moveTo(w*0.12, h*0.4 + d*12); ctx.lineTo(w*0.88, h*0.4 + d*12 - 40); ctx.stroke(); }
+    } else if (mode === 2){
+      for (var g = 0; g < 16; g++){
+        ctx.strokeStyle = g%5===0 ? '#a04430' : 'rgba(35,32,28,0.6)'; ctx.lineWidth = g%5===0 ? 1.8 : 0.8;
+        ctx.beginPath();
+        for (var x = 0; x <= w*0.76; x += 7){
+          var yy = h*0.45 + Math.sin(x*0.015 + g*0.42 + seed*0.01)*u*0.06 + g*7;
+          x ? ctx.lineTo(w*0.12+x, yy) : ctx.moveTo(w*0.12+x, yy);
+        }
+        ctx.stroke();
+      }
+    } else if (mode === 3){
+      var box = u * 0.55;
+      ctx.strokeStyle = '#23201c'; ctx.lineWidth = 1;
+      for (var i = 0; i < 8; i++) for (var j = 0; j < 8; j++){
+        var v = rnd(i*11+j*7+n*3);
+        var x0 = cx - box/2 + i*box/8, y0 = cy - box/2 + j*box/8;
+        if (v > 0.62){ ctx.fillStyle = v > 0.85 ? '#a04430' : '#d9a24c'; ctx.fillRect(x0+2,y0+2,box/8-4,box/8-4); }
+        else if (v > 0.3){ ctx.beginPath(); ctx.arc(x0+box/16,y0+box/16,box/24,0,6.283); ctx.fillStyle = '#23201c'; ctx.fill(); }
+        ctx.strokeRect(x0,y0,box/8,box/8);
+      }
+    } else if (mode === 4){
+      ctx.fillStyle = '#3d5147'; ctx.fillRect(w*0.2, h*0.38, w*0.6, h*0.44);
+      ctx.strokeStyle = '#f2eadc'; ctx.lineWidth = 1.4;
+      for (var pet = 0; pet < 9; pet++){
+        var ang = pet / 9 * 6.283;
+        ctx.beginPath(); ctx.ellipse(cx + Math.cos(ang)*u*0.11, cy + Math.sin(ang)*u*0.11, u*0.13, u*0.045, ang, 0, 6.283); ctx.stroke();
+      }
+      ctx.fillStyle = '#d9a24c'; ctx.beginPath(); ctx.arc(cx,cy,u*0.05,0,6.283); ctx.fill();
+    } else {
+      ctx.strokeStyle = '#23201c'; ctx.lineWidth = 1.1;
+      for (var s2 = 0; s2 < 24; s2++){
+        var a = rnd(s2+n)*6.283, rr = u*(0.12+rnd(s2+99)*0.28);
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx+Math.cos(a)*rr, cy+Math.sin(a)*rr); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx+Math.cos(a)*rr, cy+Math.sin(a)*rr, 3 + rnd(s2+31)*9, 0, 6.283);
+        ctx.fillStyle = s2%5===0 ? '#a04430' : 'rgba(217,162,76,0.65)'; ctx.fill(); ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+  function renderSpread(){
+    var sz = fit(l, lctx), sz2 = fit(r, rctx), w = sz[0], h = sz[1];
+    [ [lctx, w, h, spread*2], [rctx, sz2[0], sz2[1], spread*2+1] ].forEach(function(pg){
+      var x = pg[0], pw = pg[1], ph = pg[2], n = pg[3];
+      x.fillStyle = '#f2eadc'; x.fillRect(0,0,pw,ph);
+      x.fillStyle = 'rgba(124,106,82,0.06)';
+      for (var grain = 0; grain < 160; grain++) x.fillRect(rnd(grain+n*50)*pw, rnd(grain+n*50+25)*ph, 2, 1);
+      regs(x, pw, ph, n);
+      if (n === 0){
+        x.fillStyle = '#a04430'; x.font = '11px "Helvetica Neue",Arial,sans-serif';
+        x.fillText('A SMALL PERIODICAL OF UNLIKELY OBSERVATIONS', 32, ph*0.18);
+        x.fillStyle = '#23201c'; x.font = 'bold ' + Math.round(Math.min(pw*0.16, 62)) + 'px Georgia,serif';
+        x.fillText('THE', 32, ph*0.3); x.fillText('PAPER', 32, ph*0.41); x.fillText('TIDES', 32, ph*0.52);
+        art(x, pw, ph, 4, n);
+      } else if (n === 11){
+        x.fillStyle = '#23201c'; x.font = 'italic ' + Math.round(Math.min(pw*0.09,34)) + 'px Georgia,serif';
+        x.fillText('Colophon', 32, ph*0.24);
+        x.font = '12px "Helvetica Neue",Arial,sans-serif';
+        ['Composed from a single seed,', 'printed twice and folded once.', 'No two editions agree.', '', 'Edition mark: ' + seed].forEach(function(line, k){ x.fillText(line, 32, ph*0.34 + k*22); });
+        art(x, pw, ph, 0, n);
+      } else {
+        headline(x, pw, ph*0.24, n);
+        art(x, pw, ph, (n + Math.floor(seed/7)) % 6, n);
+        x.fillStyle = '#4a4338'; x.font = '11px "Helvetica Neue",Arial,sans-serif';
+        var lines = [
+          words[Math.floor(rnd(n+4)*words.length)] + ' ' + words[Math.floor(rnd(n+5)*words.length)] + ' ' + words[Math.floor(rnd(n+6)*words.length)] + '.',
+          'Observed near the ' + words[Math.floor(rnd(n+8)*words.length)] + ' hour, when the light',
+          'fell across the table at an angle of ' + (12 + Math.floor(rnd(n+9)*60)) + ' degrees.'
+        ];
+        lines.forEach(function(line, k){ x.fillText(line, 32, ph - 78 + k*18); });
+      }
+    });
+    document.getElementById('pg').textContent = 'SPREAD ' + (spread+1) + ' / ' + spreads;
+  }
+  function turn(dir){
+    if (dir > 0 && spread >= spreads - 1) return;
+    if (dir < 0 && spread <= 0) return;
+    flip.classList.remove('go'); void flip.offsetWidth;
+    flip.classList.add('go');
+    spread += dir;
+    setTimeout(renderSpread, 270);
+  }
+  document.getElementById('next').onclick = function(){ turn(1); };
+  document.getElementById('prev').onclick = function(){ turn(-1); };
+  document.getElementById('new').onclick = function(){ seed = Math.floor(Math.random() * 9000) + 100; spread = 0; renderSpread(); };
+  window.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight') turn(1);
+    if (e.key === 'ArrowLeft') turn(-1);
+    if (e.key.toLowerCase() === 'r') document.getElementById('new').click();
+  });
+  window.addEventListener('resize', renderSpread);
+  renderSpread();
+})();
+</script>
+</body>
+</html>

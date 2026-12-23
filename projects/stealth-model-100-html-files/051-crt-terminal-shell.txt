@@ -1,0 +1,5 @@
+TITLE: CRT Terminal Shell
+PROMPT: Build a convincing cathode-ray console with a rounded bezel, phosphor bloom, fine scanlines and a typed boot sequence for a small fictional local archive. Make it a real working shell: commands such as ls, cat, echo, calc, date, theme, history and fortune should respond, with Up/Down command recall and Tab completion.
+DESCRIPTION: CRT scanline and vignette overlays, phosphor color theming, progressive boot typing, command parser with history and file archive.
+TECHNIQUES: CRT phosphor styling, scanlines, command parser, tab completion, command history, safe arithmetic evaluator
+INTERACTION: Type commands and press Enter; Arrow Up/Down recalls history, Tab completes commands and filenames, and theme changes the phosphor color.

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe Card Box</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#b99f7c;color:#2a241d;font-family:Georgia,serif;overflow-x:hidden}
+#room{max-width:1080px;margin:0 auto;padding:clamp(12px,3vw,26px)}
+h1{margin:0 0 4px;font-size:clamp(20px,4vw,32px);font-weight:400;letter-spacing:-.02em}
+.sub{font:10px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#4f4334;margin-bottom:16px}
+#tabs{display:flex;gap:4px;align-items:flex-end;flex-wrap:wrap}
+.tab{background:#d9c9ad;border:1px solid #6d5b43;border-bottom:0;padding:8px 14px;font:10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:5px 5px 0 0;color:#5b4c39}
+.tab.on{background:#f7f2e5;color:#2a241d;padding-top:12px;box-shadow:0 -3px 6px rgba(0,0,0,.08)}
+#box{background:#8d7453;border:1px solid #6d5b43;box-shadow:inset 0 8px 18px rgba(0,0,0,.28),0 10px 26px rgba(0,0,0,.22);padding:clamp(12px,2.6vw,24px);min-height:390px;position:relative}
+#card{background:#f7f2e5;max-width:640px;margin:0 auto;min-height:340px;padding:22px 24px 18px 44px;position:relative;cursor:pointer;
+  background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(70,90,120,.2) 27px 28px),linear-gradient(90deg,transparent 34px,rgba(190,72,58,.45) 34px 35px,transparent 35px);
+  box-shadow:2px 3px 0 #e7dfcd,5px 7px 14px rgba(0,0,0,.25);transform:rotate(-.5deg);transition:transform .25s}
+#card:hover{transform:rotate(0deg) translateY(-2px)}
+#card h2{margin:0 0 4px;font-size:clamp(20px,3.6vw,28px);font-style:italic;font-weight:400;color:#3b2f24}
+#card .meta{font:10px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:#a64f3b;margin-bottom:14px}
+#card .body{font-size:15px;line-height:28px}
+#card .body p{margin:0 0 10px}
+#card .ing{white-space:pre-line}
+#card .flip{position:absolute;bottom:10px;right:16px;font:9px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:#8c7a64}
+#bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;font:10px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#f0e7d6}
+#bar button{background:#f7f2e5;border:1px solid #6d5b43;color:#2a241d;padding:7px 11px;font:inherit;cursor:pointer}
+#bar button:hover{background:#2a241d;color:#f7f2e5}
+#form{display:none;background:#f7f2e5;border:1px solid #6d5b43;padding:14px;margin-top:12px;gap:8px;flex-wrap:wrap}
+#form.on{display:flex}
+#form input,#form textarea,#form select{background:#fffdf7;border:1px solid #6d5b43;padding:6px;font:13px/1.4 Georgia,serif;color:#2a241d}
+#form input{flex:1 1 160px}#form textarea{flex:1 1 100%;min-height:56px;resize:vertical}
+#form button{background:#2a241d;color:#f7f2e5;border:0;padding:8px 12px;font:10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+@media(max-width:520px){#card{padding:18px 16px 16px 38px;background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(70,90,120,.2) 27px 28px),linear-gradient(90deg,transparent 28px,rgba(190,72,58,.45) 28px 29px,transparent 29px)}#card .body{font-size:13.5px;line-height:27px}.tab{padding:7px 8px;font-size:9px}}
+</style>
+</head>
+<body>
+<div id="room">
+  <h1>Recipe Card Box</h1>
+  <div class="sub">CARD FILE 055 · FICTIONAL KITCHEN RECIPES · CLICK A CARD TO TURN IT OVER</div>
+  <div id="tabs"></div>
+  <div id="box"><div id="card"></div></div>
+  <div id="bar"><span id="counter">—</span><div style="display:flex;gap:6px"><button id="add">+ NEW CARD</button><button id="next">NEXT CARD →</button></div></div>
+  <form id="form">
+    <input id="fname" placeholder="Recipe title" required>
+    <select id="fcat"></select>
+    <textarea id="fing" placeholder="Ingredients, one per line"></textarea>
+    <textarea id="fdir" placeholder="Method"></textarea>
+    <button type="submit">FILE CARD</button>
+  </form>
+</div>
+<script>
+(function(){
+  var cats=['SOUPS','BREADS','SWEETS','PRESERVES','DRINKS'];
+  var cards=[
+    {cat:'SOUPS',title:'Barley &amp; Leek Broth',ing:'2 leeks, sliced thin\n½ cup pearl barley\n1.2 l water\n1 bay leaf\nsalt, black pepper',dir:'Rinse the barley until the water runs clear. Sweat the leeks slowly in a covered pot without letting them color. Add water, barley and bay; simmer forty minutes until the grains split. Season at the very end and let it stand five minutes before serving.'},
+    {cat:'SOUPS',title:'Cold Pea &amp; Mint Soup',ing:'3 cups shelled peas\n1 small onion\n1 handful mint\n2 cups cold water\n1 tbsp cream',dir:'Simmer peas and onion for six minutes only, then plunge into cold water. Blend with mint and water until entirely smooth. Pass through a sieve, chill thoroughly and swirl in the cream just before serving.'},
+    {cat:'BREADS',title:'Hearth Soda Loaf',ing:'3 cups flour\n1 tsp baking soda\n1 tsp salt\n1¾ cups buttermilk\n1 tbsp melted butter',dir:'Heat the oven to 220°C. Stir dry ingredients together, make a well and pour in buttermilk. Bring together with a light hand; do not knead. Shape into a round, score a deep cross, brush with butter and bake thirty-five minutes until hollow underneath.'},
+    {cat:'BREADS',title:'Rye &amp; Caraway Twists',ing:'2 cups rye flour\n1 cup wheat flour\n1 tsp caraway seeds\n1 tsp salt\n1 cup warm water',dir:'Mix flours, caraway and salt. Add water gradually to form a firm dough, rest one hour under a cloth. Roll into thin ropes, twist in pairs, brush with water and bake at 200°C for twenty-two minutes until crisp.'},
+    {cat:'SWEETS',title:'Quince &amp; Honey Tart',ing:'2 quinces, thinly sliced\n3 tbsp honey\n1 sheet shortcrust\n1 tsp lemon juice\n1 egg yolk',dir:'Line a tart tin with the pastry and chill. Toss quince slices with honey and lemon, arrange in overlapping rings and bake at 190°C for forty minutes. Brush the rim with yolk for the final five minutes.'},
+    {cat:'SWEETS',title:'Brown Butter Biscuits',ing:'115 g butter\n½ cup brown sugar\n1 egg\n1½ cups flour\n1 tsp sea salt',dir:'Brown the butter gently until it smells of hazelnuts, then cool. Beat with sugar and egg, fold in flour and salt. Chill the dough one hour, roll into small balls, flatten slightly and bake at 175°C for twelve minutes.'},
+    {cat:'PRESERVES',title:'Late Summer Tomato Jam',ing:'1 kg ripe tomatoes\n200 g sugar\n1 lemon, juiced\n1 tsp cracked pepper',dir:'Peel and chop the tomatoes. Cook slowly with sugar, lemon and pepper in a wide pan, stirring often, until thick and glossy — about fifty minutes. Spoon into clean jars and label with the date.'},
+    {cat:'PRESERVES',title:'Salted Plum Cheese',ing:'500 g plums\n150 g sugar\n1 tbsp lemon juice\npinch of salt',dir:'Stone and simmer the plums with sugar until they collapse. Push through a sieve, return to the heat and cook until a spoon leaves a clear trail. Pour into a shallow dish, salt lightly and chill until firm enough to cut.'},
+    {cat:'DRINKS',title:'Cold Brew Barley Tea',ing:'2 tbsp roasted barley\n750 ml cold water\n1 strip orange peel',dir:'Steep barley and peel in cold water overnight. Strain through a fine cloth and serve over ice. Keeps two days in a cool place.'},
+    {cat:'DRINKS',title:'Elderflower &amp; Lemon Fizz',ing:'3 tbsp elderflower cordial\n1 lemon, sliced\n500 ml sparkling water\nmint sprigs',dir:'Fill a tall jug with ice, add cordial and lemon, then pour sparkling water down the side to keep the bubbles. Finish with mint and serve at once.'}
+  ];
+  var cat='SOUPS',idx=0,back=false;
+  function visible(){return cards.filter(function(c){return c.cat===cat})}
+  function render(){
+    document.getElementById('tabs').innerHTML=cats.map(function(c){
+      var n=cards.filter(function(x){return x.cat===c}).length;
+      return '<button class="tab '+(c===cat?'on':'')+'" data-c="'+c+'">'+c+' ('+n+')</button>';
+    }).join('');
+    var arr=visible();if(!arr.length){idx=0;cat=cats[0];arr=visible()}
+    idx=((idx%arr.length)+arr.length)%arr.length;
+    var c=arr[idx],body=back?('<p><b>METHOD</b><br>'+c.dir+'</p><p style="font-style:italic;color:#7b6a55">Filed under '+c.cat+' · Fictional kitchen archive</p>'):('<p><b>INGREDIENTS</b><br><span class="ing">'+c.ing+'</span></p><p style="font-style:italic;color:#7b6a55">'+(c.dir.length>90?c.dir.slice(0,90)+'…':c.dir)+'</p>');
+    document.getElementById('card').innerHTML='<h2>'+c.title+'</h2><div class="meta">'+c.cat+' · CARD '+String(idx+1).padStart(2,'0')+' / '+String(arr.length).padStart(2,'0')+'</div><div class="body">'+body+'</div><div class="flip">'+(back?'◀ INGREDIENTS':'METHOD ▶')+'</div>';
+    document.getElementById('counter').textContent=cat+' · '+(idx+1)+' OF '+arr.length+' · CLICK CARD TO TURN';
+  }
+  document.getElementById('tabs').addEventListener('click',function(e){var t=e.target.closest('.tab');if(!t)return;cat=t.dataset.c;idx=0;back=false;render()});
+  document.getElementById('card').addEventListener('click',function(){back=!back;render()});
+  document.getElementById('next').addEventListener('click',function(){idx++;back=false;render()});
+  document.getElementById('fcat').innerHTML=cats.map(function(c){return '<option>'+c+'</option>'}).join('');
+  document.getElementById('add').addEventListener('click',function(){var f=document.getElementById('form');f.classList.toggle('on');if(f.classList.contains('on'))document.getElementById('fname').focus()});
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var title=document.getElementById('fname').value.trim();if(!title)return;
+    function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+    cards.push({cat:document.getElementById('fcat').value,title:esc(title),
+      ing:esc(document.getElementById('fing').value||'—'),dir:esc(document.getElementById('fdir').value||'—')});
+    cat=document.getElementById('fcat').value;idx=visible().length-1;back=false;
+    this.reset();this.classList.remove('on');render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

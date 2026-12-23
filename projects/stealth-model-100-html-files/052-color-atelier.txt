@@ -1,0 +1,5 @@
+TITLE: Color Atelier
+PROMPT: Set up a working color workshop on a neutral drafting desk: a full chroma wheel drawn pixel by pixel, a draggable selector, and a strip of harmony swatches that update in complementary, triadic, analogous, split, tetradic and monochromatic schemes. Each swatch should yield its hex and HSL values and the whole palette should be exportable as CSS variables.
+DESCRIPTION: Per-pixel HSL hue-saturation wheel, six harmonic offset schemes, clickable swatches with derived lightness, CSS variable and text export.
+TECHNIQUES: HSL wheel rasterization, color harmony theory, swatch contrast labeling, CSS custom property export, Blob download
+INTERACTION: Drag or click the color wheel to choose a base hue and saturation, select a harmony mode, click any swatch to promote it to base, and copy or save the palette.

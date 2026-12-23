@@ -1,0 +1,5 @@
+TITLE: Vector Asteroids
+PROMPT: Recreate the spare thrill of a monochrome vector display: a needle-sharp triangular ship coasting through inertial space, leaving exhaust sparks as it turns and thrusts, firing short-lived point shots into irregular polygonal rocks that split into smaller fragments. Give the lines a soft phosphor bloom, a faint oscilloscope graticule and scanline veil, and a muted green field with warm amber for bullets and thrust. Screen wrap, shake on impact, escalating waves, score and a compact touch control cluster are essential.
+DESCRIPTION: An inertial vector arcade game with polygonal asteroid fragmentation, phosphor glow, scanlines, particle exhaust and debris, screen shake, wave progression and combined keyboard and touch controls.
+TECHNIQUES: Canvas 2D, inertial velocity integration, procedural irregular polygons, additive phosphor shadow glow, scanline overlay, particle bursts
+INTERACTION: Arrow keys or WASD rotate and thrust, Space fires, R restarts; pointer or touch buttons provide rotate, thrust and fire on mobile.

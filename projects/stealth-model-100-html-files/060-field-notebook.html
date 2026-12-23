@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Notebook</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#c4b698;color:#2c2a24;font-family:Georgia,serif}
+#desk{position:fixed;inset:0;display:flex;justify-content:center;align-items:stretch}
+#book{position:relative;width:min(96vw,1080px);height:100%;background:#f5f0e2;box-shadow:0 0 0 1px #8d8066,0 14px 40px rgba(0,0,0,.3);
+  background-image:repeating-linear-gradient(0deg,transparent 0 29px,rgba(88,108,138,.24) 29px 30px),linear-gradient(90deg,transparent 54px,rgba(186,80,68,.4) 54px 55px,transparent 55px);overflow:hidden}
+#spiral{position:absolute;left:0;top:0;bottom:0;width:54px;background:linear-gradient(90deg,#d8cdb4,#ede5d2);border-right:1px solid #c2b69c;z-index:1}
+#spiral i{position:absolute;left:12px;width:36px;height:12px;border:3px solid #6f6b62;border-radius:12px;box-shadow:0 2px 2px rgba(0,0,0,.2)}
+#ink{position:absolute;inset:0;z-index:2;touch-action:none;cursor:crosshair}
+#notes{position:absolute;inset:0;z-index:3;pointer-events:none}
+.note{position:absolute;width:clamp(130px,20vw,190px);min-height:96px;padding:10px;background:#f8e7a8;border:1px solid #c9b46a;box-shadow:2px 3px 8px rgba(0,0,0,.18);
+  font:14px/1.4 Georgia,serif;color:#3b3424;cursor:grab;pointer-events:auto;outline:0;transform:rotate(-1.5deg);user-select:none}
+.note:focus{user-select:text;cursor:text}
+.note .grip{font:8px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#9d8444;margin-bottom:6px;cursor:grab}
+.note .del{float:right;cursor:pointer;color:#9d8444;font-size:11px}
+#tools{position:fixed;z-index:6;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:rgba(36,33,27,.92);padding:7px 9px;border:1px solid #6f6552}
+#tools button{background:none;border:1px solid #8d8066;color:#f5f0e2;padding:6px 9px;font:9px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+#tools button.on{background:#f5f0e2;color:#2c2a24}
+#tools .inkbtn{width:22px;height:22px;padding:0;border-radius:50%}
+.hud{position:fixed;z-index:5;top:14px;left:calc(50% - min(48vw,540px) + 70px);font:9px/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.13em;text-transform:uppercase;color:#7d735e;pointer-events:none}
+@media(max-width:520px){#spiral{width:38px}#book{background-image:repeating-linear-gradient(0deg,transparent 0 29px,rgba(88,108,138,.24) 29px 30px),linear-gradient(90deg,transparent 38px,rgba(186,80,68,.4) 38px 39px,transparent 39px)}#spiral i{left:6px;width:26px}.hud{display:none}#tools{gap:3px;padding:5px}#tools button{padding:5px 6px;font-size:8px}}
+</style>
+</head>
+<body>
+<div id="desk"><div id="book">
+  <div id="spiral"></div>
+  <canvas id="ink"></canvas>
+  <div id="notes"></div>
+</div></div>
+<div class="hud"><b>060</b> · FIELD NOTEBOOK · PAGE <span id="pg">01</span> · DRAG NOTES / DRAW IN INK</div>
+<div id="tools">
+  <button id="pen" class="on">PEN</button>
+  <button class="inkbtn" data-c="#2b3a52" style="background:#2b3a52" title="blue ink"></button>
+  <button class="inkbtn" data-c="#5c3b28" style="background:#5c3b28" title="sepia ink"></button>
+  <button class="inkbtn" data-c="#2a2925" style="background:#2a2925" title="black ink"></button>
+  <button class="inkbtn" data-c="#a83c2c" style="background:#a83c2c" title="red ink"></button>
+  <button id="erase">ERASE</button>
+  <button id="addnote">+ NOTE</button>
+  <button id="turn">TURN PAGE</button>
+</div>
+<script>
+(function(){
+  var book=document.getElementById('book'),cv=document.getElementById('ink'),cx=cv.getContext('2d'),notes=document.getElementById('notes');
+  var W=0,H=0,DPR=1,pages=[{strokes:[],notes:[]},{strokes:[],notes:[]},{strokes:[],notes:[]}],page=0;
+  var drawing=false,cur=null,color='#2b3a52',erasing=false,z=10;
+  function initSpiral(){
+    var sp=document.getElementById('spiral');sp.innerHTML='';
+    for(var y=22;y<innerHeight;y+=46){var i=document.createElement('i');i.style.top=y+'px';sp.appendChild(i)}
+  }
+  function redraw(){
+    cx.clearRect(0,0,W,H);
+    pages[page].strokes.forEach(function(s){
+      if(!s.pts.length)return;
+      cx.strokeStyle=s.c;cx.lineWidth=s.w;cx.lineCap='round';cx.lineJoin='round';cx.beginPath();
+      cx.moveTo(s.pts[0][0],s.pts[0][1]);
+      for(var i=1;i<s.pts.length;i++)cx.lineTo(s.pts[i][0],s.pts[i][1]);
+      cx.stroke();
+    });
+  }
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    var r=book.getBoundingClientRect();W=r.width;H=r.height;
+    cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.width=W+'px';cv.style.height=H+'px';
+    cx.setTransform(DPR,0,0,DPR,0,0);initSpiral();redraw();
+  }
+  function saveNotes(){
+    pages[page].notes=[].map.call(notes.children,function(n){return {x:n.offsetLeft,y:n.offsetTop,txt:n.querySelector('.txt').innerHTML,rot:n.dataset.rot}});
+  }
+  function loadNotes(){
+    notes.innerHTML='';
+    pages[page].notes.forEach(function(n){makeNote(n.x,n.y,n.txt,n.rot)});
+  }
+  function makeNote(x,y,txt,rot){
+    var d=document.createElement('div');d.className='note';d.dataset.rot=rot||(-1.5);
+    d.style.left=x+'px';d.style.top=y+'px';d.style.transform='rotate('+d.dataset.rot+'deg)';
+    d.innerHTML='<div class="grip">FIELD NOTE <span class="del">×</span></div><div class="txt" contenteditable="true" spellcheck="false">'+(txt||'Write a field observation…')+'</div>';
+    notes.appendChild(d);
+    var dragging=false,ox=0,oy=0;
+    d.querySelector('.grip').addEventListener('pointerdown',function(e){
+      if(e.target.classList.contains('del'))return;
+      dragging=true;ox=e.clientX-d.offsetLeft;oy=e.clientY-d.offsetTop;
+      d.style.zIndex=++z;d.style.cursor='grabbing';d.setPointerCapture(e.pointerId);e.preventDefault();
+    });
+    d.querySelector('.grip').addEventListener('pointermove',function(e){
+      if(!dragging)return;
+      d.style.left=Math.max(62,Math.min(W-d.offsetWidth-6,e.clientX-ox))+'px';
+      d.style.top=Math.max(8,Math.min(H-d.offsetHeight-8,e.clientY-oy))+'px';
+    });
+    d.querySelector('.grip').addEventListener('pointerup',function(){dragging=false;d.style.cursor='grab';saveNotes()});
+    d.querySelector('.del').addEventListener('click',function(){d.remove();saveNotes()});
+    d.querySelector('.txt').addEventListener('input',saveNotes);
+    return d;
+  }
+  function pos(e){var r=book.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+  cv.addEventListener('pointerdown',function(e){
+    var p=pos(e);drawing=true;
+    if(erasing){
+      pages[page].strokes=pages[page].strokes.filter(function(s){return s.pts.every(function(q){return Math.hypot(q[0]-p[0],q[1]-p[1])>18})});
+      redraw();return;
+    }
+    cur={c:color,w:1.6+Math.random()*.8,pts:[p]};pages[page].strokes.push(cur);
+    cx.strokeStyle=cur.c;cx.lineWidth=cur.w;cx.lineCap='round';cx.beginPath();cx.moveTo(p[0],p[1]);cv.setPointerCapture(e.pointerId);
+  });
+  cv.addEventListener('pointermove',function(e){
+    if(!drawing||erasing)return;
+    var p=pos(e),q=cur.pts[cur.pts.length-1];
+    if(Math.hypot(p[0]-q[0],p[1]-q[1])<1.5)return;
+    cur.pts.push(p);cx.lineTo(p[0],p[1]);cx.stroke();
+  });
+  cv.addEventListener('pointerup',function(){drawing=false;cur=null});
+  document.querySelectorAll('.inkbtn').forEach(function(b){b.addEventListener('click',function(){
+    color=b.dataset.c;erasing=false;document.getElementById('erase').classList.remove('on');document.getElementById('pen').classList.add('on');
+    document.querySelectorAll('.inkbtn').forEach(function(x){x.style.outline='none'});b.style.outline='2px solid #f5f0e2';
+  })});
+  document.getElementById('pen').addEventListener('click',function(){erasing=false;this.classList.add('on');document.getElementById('erase').classList.remove('on')});
+  document.getElementById('erase').addEventListener('click',function(){erasing=true;this.classList.add('on');document.getElementById('pen').classList.remove('on')});
+  document.getElementById('addnote').addEventListener('click',function(){
+    var n=makeNote(Math.max(70,W*.5-80),Math.max(40,H*.22+Math.random()*60),'',(Math.random()*4-2).toFixed(1));
+    saveNotes();setTimeout(function(){n.querySelector('.txt').focus()},20);
+  });
+  document.getElementById('turn').addEventListener('click',function(){
+    saveNotes();page=(page+1)%pages.length;document.getElementById('pg').textContent=String(page+1).padStart(2,'0');redraw();loadNotes();
+  });
+  addEventListener('resize',resize);
+  resize();
+  makeNote(Math.max(78,W*.46),Math.max(40,H*.12),'Morning: the light crosses the desk at an angle; sketch the harbor wall before it clouds over.','-1.5');
+  makeNote(Math.max(90,W*.62),Math.max(160,H*.42),'Collect: grey ink, thin nib, two sheets of rag paper.','1.8');
+  saveNotes();
+})();
+</script>
+</body>
+</html>

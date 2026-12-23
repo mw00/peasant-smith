@@ -1,0 +1,5 @@
+TITLE: Japanese Garden
+PROMPT: Render a dry landscape garden from above: pale gravel combed into continuous parallel ridges that bend politely around standing stones, a curved pond holding orange-and-white koi, a stepping-stone path, and a red maple leaning in from one corner. Make the rake lines physically deflect around the stones and let the viewer drag a rake through the gravel, leaving fresh grooves that slowly settle. Clicking the pond sends rings across the water and startles the koi; pressing M shakes loose a flurry of maple leaves that flutter down and come to rest on the gravel.
+DESCRIPTION: A field of displacement values drives continuous rake contours around rock and pond obstacles; articulated sinusoidal koi swim within an organic water mask while procedural maple leaves drift with rotation and settle.
+TECHNIQUES: displacement-field rake lines, organic pond masking, sinusoidal fish spines, falling-leaf kinematics, ink-and-paper palette
+INTERACTION: Drag to rake the gravel; click the pond for ripples and to scatter the koi; press M to shake the maple and release its leaves.

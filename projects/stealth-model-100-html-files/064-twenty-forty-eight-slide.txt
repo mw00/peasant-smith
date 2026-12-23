@@ -1,0 +1,5 @@
+TITLE: Twenty Forty-Eight Slide
+PROMPT: Design a 2048 puzzle with the tactile calm of glazed ceramic tiles on a linen-lined board. Tiles should slide with a real eased travel from their previous cells, and a merge should swell slightly as the two values fuse into one embossed numeral. Use warm sand, oatmeal and burnt-sienna glazes with fine hairline crazing on the larger numbers, restrained typography, and a soft inset shadow in the board. Include undo, best score, and graceful end-of-game handling for keyboard and swipe play.
+DESCRIPTION: A smooth-animated 2048 implementation with eased tile translation, merge pop, undo snapshots, ceramic glaze shading, woven linen background and score tracking.
+TECHNIQUES: Canvas 2D, interpolated tile transforms, cubic ease-out, merge animation, procedural linen hatching, DPR-aware sizing
+INTERACTION: Arrow keys or WASD slide tiles, Z or Backspace undoes, R or the button starts a new game; swipe on the board on touch screens.

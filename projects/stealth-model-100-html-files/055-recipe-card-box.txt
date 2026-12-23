@@ -1,0 +1,5 @@
+TITLE: Recipe Card Box
+PROMPT: Build a wooden index-card recipe box with five cardboard dividers and a stack of lined three-by-five cards, each with a faded red margin rule and a slightly tilted hand inked title. Click a card to turn it from ingredients to method, flip through the stack, and let the cook file a new card of their own into any category.
+DESCRIPTION: Ruled paper gradients, tabbed divider navigation, card flip state, tactile shadows and a live card-filing form.
+TECHNIQUES: index card styling, ruled paper background, tabbed categories, card flipping, form-driven content creation
+INTERACTION: Click a divider tab to change category, click a card to flip between ingredients and method, Next Card advances the stack, and New Card files a custom recipe.

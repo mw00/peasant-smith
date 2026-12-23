@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Poem</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden;background:#f5f1e7;color:#23201c}
+body{height:320vh;font-family:Georgia,"Times New Roman",serif;cursor:default}
+#grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.35;background:repeating-linear-gradient(0deg,rgba(35,32,28,.025) 0 1px,transparent 1px 4px),radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(80,68,50,.16) 100%)}
+#stage{position:fixed;inset:0;z-index:2;overflow:hidden}
+.w{position:absolute;display:inline-block;white-space:nowrap;font-size:clamp(20px,3.4vw,46px);line-height:1;letter-spacing:-.015em;transform-origin:center;will-change:transform;cursor:pointer;transition:color .25s}
+.w.locked{color:#b5442d;font-style:italic}
+.w:hover{color:#b5442d}
+.meta{position:fixed;z-index:3;font:10px/1.6 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#8a8070;pointer-events:none}
+.m1{top:18px;left:22px}.m2{top:18px;right:22px;text-align:right}.m3{bottom:18px;left:22px}.m4{bottom:18px;right:22px;text-align:right}
+#gloss{position:fixed;z-index:4;bottom:52px;left:50%;transform:translateX(-50%);max-width:80vw;text-align:center;font:italic 14px/1.5 Georgia,serif;color:#8a3a28;opacity:0;transition:opacity .3s;pointer-events:none}
+#gloss.on{opacity:1}
+.vline{position:fixed;z-index:0;top:0;bottom:0;width:1px;background:rgba(35,32,28,.07)}
+@media(max-width:520px){.w{font-size:clamp(17px,5vw,26px)}.m2,.m4{display:none}}
+</style>
+</head>
+<body>
+<div id="grain"></div>
+<div class="vline" style="left:12%"></div><div class="vline" style="left:88%"></div>
+<div id="stage"></div>
+<div class="meta m1"><b>043</b> · A POEM THAT WILL NOT HOLD STILL<br>THE WORD IS A WEATHER VANE</div>
+<div class="meta m2">SCROLL TO DISPERSE<br>HOVER TO PART<br>CLICK TO PIN</div>
+<div class="meta m3" id="prog">VERSE 01 / 00%</div>
+<div class="meta m4">LOCKED WORDS REMEMBER THEIR PLACE</div>
+<div id="gloss"></div>
+<script>
+(function(){
+  var lines=[
+    "We built a sentence out of rain",
+    "and set it loose upon the sill,",
+    "where every syllable became",
+    "a small door opening uphill.",
+    "The nouns drifted toward the glass,",
+    "the verbs refused to stand at all,",
+    "until the margin filled with air",
+    "and evening took the punctuation.",
+    "Hold one word between two fingers:",
+    "feel the ink remember weight,",
+    "the way a river keeps the shape",
+    "of every stone it learned to wait.",
+    "Scroll and the order comes undone,",
+    "a flock of letters circling home;",
+    "return and they assemble again,",
+    "not quite the same, not quite alone."
+  ];
+  var glosses={
+    "rain":"a verb before it is a noun",
+    "sill":"the threshold between inside and weather",
+    "sentence":"a rope thrown across a gap",
+    "ink":"dry memory, wet attention",
+    "margin":"where the page admits it is a room",
+    "weight":"what a word does to the line it sits on",
+    "home":"an order we agree to keep",
+    "alone":"the necessary space around a glyph"
+  };
+  var stage=document.getElementById('stage'),gloss=document.getElementById('gloss');
+  var words=[],W=0,H=0,scale=1,prog=0,smooth=0,time=0;
+  var mx=-999,my=-999;
+  function make(){
+    stage.innerHTML='';words=[];
+    var idx=0;
+    for(var l=0;l<lines.length;l++){
+      var parts=lines[l].split(' ');
+      for(var k=0;k<parts.length;k++){
+        var s=document.createElement('span');s.className='w';s.textContent=parts[k];
+        stage.appendChild(s);
+        var r=Math.random();
+        words.push({el:s,text:parts[k].toLowerCase().replace(/[^a-z]/g,''),line:l,col:k,
+          x:0,y:0,vx:0,vy:0,tx:0,ty:0,ox:(r-.5)*2,oy:(r-.5)*2,phase:r*Math.PI*2,locked:false,rot:0});
+        idx++;
+      }
+    }
+  }
+  function layout(){
+    W=window.innerWidth;H=window.innerHeight;
+    scale=Math.min(1,W/760);
+    var lineH=Math.min(44,H/20);
+    var left=W*.5,top=H*.18;
+    for(var i=0;i<words.length;i++){
+      var o=words[i],per=o.line/(lines.length-1);
+      var baseY=top+per*(H*.64);
+      // natural measured line placement
+      var spacing=(o.line%2===0?1:0.94);
+      o.hx=left+(o.col-5.5)*Math.min(76,W/10)*spacing;
+      o.hy=baseY;
+      // dispersed target along a lissajous orbit
+      var a=o.phase+per*6.28;
+      o.sx=W*.5+Math.cos(a)*W*.34*o.ox*0.8+(o.col-5)*2;
+      o.sy=H*.5+Math.sin(a*1.3)*H*.34*o.oy*0.8;
+    }
+  }
+  function tick(){
+    time+=.016;
+    prog=Math.max(0,Math.min(1,window.scrollY/Math.max(1,document.body.scrollHeight-window.innerHeight)));
+    smooth+=(prog-smooth)*.06;
+    var scatter=Math.sin(smooth*Math.PI)*.92;
+    for(var i=0;i<words.length;i++){
+      var o=words[i];
+      var tx=o.locked?o.hx:(o.hx*(1-scatter)+o.sx*scatter);
+      var ty=o.locked?o.hy:(o.hy*(1-scatter)+o.sy*scatter);
+      if(!o.locked){
+        tx+=Math.sin(time*.7+o.phase)*6*scatter;
+        ty+=Math.cos(time*.9+o.phase)*5*scatter;
+        var dx=o.x+W*.5-mx,dy=o.y+H*.5-my,d2=dx*dx+dy*dy;
+        if(d2<14000&&d2>1){var f=(14000-d2)/14000*44/Math.sqrt(d2);tx+=dx*f;ty+=dy*f}
+      }
+      o.tx=tx;o.ty=ty;
+      o.vx=(o.vx+(tx-o.x)*.075)*.78;
+      o.vy=(o.vy+(ty-o.y)*.075)*.78;
+      o.x+=o.vx;o.y+=o.vy;
+      var rot=o.locked?0:(o.vx*.25+(scatter*Math.sin(o.phase)*8));
+      o.el.style.transform='translate3d('+(o.x-W*.5)+'px,'+(o.y-H*.5)+'px,0) rotate('+rot.toFixed(2)+'deg)';
+    }
+    document.getElementById('prog').textContent='VERSE '+String(Math.min(16,Math.floor(smooth*16)+1)).padStart(2,'0')+' / '+String(Math.round(smooth*100)).padStart(2,'0')+'%';
+    requestAnimationFrame(tick);
+  }
+  make();layout();
+  for(var i=0;i<words.length;i++){words[i].x=words[i].hx;words[i].y=words[i].hy}
+  tick();
+  window.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY});
+  window.addEventListener('mouseleave',function(){mx=-999;my=-999});
+  stage.addEventListener('click',function(e){
+    var t=e.target;if(!t.classList||!t.classList.contains('w'))return;
+    for(var i=0;i<words.length;i++)if(words[i].el===t){
+      var o=words[i];o.locked=!o.locked;t.classList.toggle('locked',o.locked);
+      if(o.locked){gloss.textContent='“'+o.text+'” — '+(glosses[o.text]||'pinned to the page');gloss.classList.add('on')}
+      else gloss.classList.remove('on');
+      break;
+    }
+  });
+  window.addEventListener('resize',layout);
+})();
+</script>
+</body>
+</html>

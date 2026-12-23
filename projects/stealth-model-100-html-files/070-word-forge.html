@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Forge</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#120f0d;color:#e8dcc6;font-family:Georgia,'Times New Roman',serif;-webkit-user-select:none;user-select:none;touch-action:none}
+body{display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 78%,#3a2218,#17110e 65%,#0d0a08)}
+header{flex:none;display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:10px clamp(12px,3vw,26px);border-bottom:1px solid rgba(224,162,96,.28)}
+h1{font-size:clamp(15px,2.7vw,22px);font-weight:400;letter-spacing:.15em}
+h1 em{font-style:italic;color:#e3a96b}
+#hud{font:10px/1.5 ui-monospace,monospace;letter-spacing:.1em;color:#cbb394;text-align:right}
+#stage{flex:1;min-height:0;position:relative}
+canvas{display:block;width:100%;height:100%}
+footer{flex:none;display:flex;justify-content:center;gap:8px;padding:0 10px 12px;flex-wrap:wrap}
+button{font:10px ui-monospace,monospace;letter-spacing:.1em;padding:7px 12px;border-radius:3px;border:1px solid rgba(224,162,96,.38);background:#2b1d16;color:#f0dfc6}
+button:active{background:#48301f}
+</style>
+</head>
+<body>
+<header><h1>Word <em>Forge</em></h1><div id="hud">HEAT 00 &nbsp;·&nbsp; WORDS 00 &nbsp;·&nbsp; TYPE OR TAP</div></header>
+<div id="stage"><canvas id="c"></canvas></div>
+<footer><button id="submit">FORGE WORD</button><button id="clear">CLEAR</button><button id="hint">HINT</button><button id="next">NEW LETTERS</button></footer>
+<script>
+(function(){
+var c=document.getElementById('c'),ctx=c.getContext('2d'),hud=document.getElementById('hud');
+var WORDS='able ace acid act add age aged ago aid aim air ale all also and ant any ape apt arc are area ark arm army art ash ask ate away awe axe baby back bad bade bag bail bait bake bald bale ball ban band bane bang bank bar bare bark barn base bash bask bat bath bay beam bean bear beat bed bee been beer beg bell belt bend bent best bet bid big bike bill bin bind bird bit bite blew blob bloc blot blow blue blur boa boat bob body bog boil bold bolt bond bone bong book boom boot bore born boss both bout bowl box boy bra bud bug bulk bull bump bun bunk buoy burn bury bus bush busy but butt buy cab cad cafe cage cake calf call calm cam came camp can cane cap cape car card care cart case cash cast cat cave cell cent chat chef chew chin chip chop cite city clam clan clap claw clay clip club clue coal coat cob cod code cog coil coin cold come con cone cook cool cop cope copy cord core cork corn cost cosy cot cove cow cowl crab cram crew crib crop crow cry cub cube cue cuff cult cup curb cure curl cut cute dab dad dam dame damp dare dark darn dart dash data date dawn day days dead deaf deal dean dear debt deck deed deep deer deli demo den dent deny desk dew dial dice did die diet dig dim dime din dine dip dirt dish disk dive dock doe does dog dogs doll dome don done doom door dose dot dove down doze drag draw drew drip drop drum dry dual dub duck due duel dug duke dull dumb dune duo dust duty dye each ear earn ease east easy eat echo edge eel egg ego elk elm else emit emu end ends envy epic era eve even everevil exam exit eye face fact fad fade fail fair fake fall fame fan fang far fare farm fast fat fate fawn fax fear feat fed fee feed feel feet fell felt fen few fib fig file fill film fin find fine fink fir fire firm fish fist fit five fix flag flat flaw flea fled flew flex flip flow flu fly foam foe fog foil fold folk fond font food fool foot for ford form fort foul four fowl fox free fret frog from fry fuel full fume fun fund funk fur fuse fuss gag gain gale game gang gap gaped gas gate gave gear gel gem gene gent germ get getup gift gig gild gin girl give glad glow glue goal goat god goes gold golf gone good got gown grab gram gray grew grey grid grim grin grip grow grub gulf gull gulp gum gun gush gust gut guy gym had hail hair half hall halo halt ham hand hang hard hare harm harp has hash hat hate haul have hawk hay haze head heal heap hear heat heed heel heft held helm help hem hemp hen her herb herd here hero hers hid hide high hike hill hilt him hind hint hip hire his hit hive hoax hob hod hog hold hole holy home hone honk hood hoof hook hoop hop hope horn hose host hot hour how hub hue hug huge hulk hull hum hump hung hunt hurl hurt hush husk hut hymn ice icon icy idea idle ill imp inch info ink inn into ion ire iris irk iron isle item its ivy jab jade jail jam jamb jar java jaw jay jazz jean jeep jeer jerk jest jet jib jibe jig jilt jinx jive job jobbed jog join joke jolt josh jot jowl joy judo jug jump junk jury just jut keen keep keg kelp kept key keys kick kid kids kill kiln kilt kin kind king kiss kit kite knee knew knit knob knot know lab lace lack lad lady lag laid lake lamb lame lamp land lane lank lap lard lark lash last late lava law lawn laws lax lay lazy lead leaf leak lean leap led left leg legs lend lens less lest let levy lewd liar lice lick lid lie lied lien lieu life lift like lily limb lime limp line link lion lip list lit live load loaf loan lob lobe lock loft log logo logs loin lone long look loom loon loop loot lord lore lose loss lost lot lots loud love low luck lug lull lump lung lure lurk lush lute lye mad made mage maid mail main make male mall malt man mane many map maps mar mare mark mars mask mass mast mat mate math max may maze mead meal mean meat meek meet meld melt memo men mend menu mesh mess met mice mid mild mile milk mill mime mind mine mint miss mist mite mitt mix moan moat mob mock mod mode mold mole molt mom monk mood moon moor moot mop more moss most moth move much mud mug mule mull mum muse mush must mute mutt myth nab nag nail name nap nape navy nay near neat neck need neon nest net new news next nib nice nick nil nine nip nod node none nook noon nor nose not note noun nova now nude null numb nut oak oar oat oath obey odd odds ode odor off oft ogle oil oily okay old olden olive omega one onion onset opera opine opt orb orbit order ore organ other otter ought ounce our out outdo outer oval oven over owed owl owls own owns pace pack pad page paid pail pain pair pal pale palm pan pane pang pant pap par park part pass past pat path pave paw pawn pay pea peak peal pear peas peat peck peek peel peep peer peg pelt pen pep per perk pest pet pets pick pie pier pig pike pile pill pin pine ping pink pint pipe pit pits pity plan play plea pled plod plot plow plug plum plus ply pod poem poet poke pole poll pond pony pop pope pore pork port pose posh post pot pour pout pow pray prep prey prim pro prod prom prop prow pub pug pump pun pup pure push put putt race rack raft rag rage raid rail rain rake ram ramp ran rang rank rant rap rare rash rat rate rave raw ray read real reap rear red redo reed reef reel rein rely rend rent rest rib rice rich rid ride rife rift rig rile rill rim rime rind ring rink riot rip ripe rise risk rite road roam roar rob robe rock rod rode roe role roll roof room root rope rose rosy rot rote rove row rub ruby rude rue rug ruin rule rum rump run rune rung runs rush rust rut rye sad safe sag saga sage said sail sake sale salt same sand sane sang sank sap sat save saw sawed say scan scar sea seal seam sear seat see seed seek seem seen self sell send sent sept serf set sew sewn she shed shin ship shoe shop shot show shut shy sick side sift sigh sign silk sill silo silt sin sing sink sip sir sit site six size skew ski skid skim skin skip skirt skull skunk sky slack slam slap sled slew slid slim slip slit slug sly smog snap snip snow soak soap soar sob sock sod soda sofa soft soil sold sole solo some son song soon soot sop sore sort sot soul soup sour sow soy spa span spar spin spit spot spun spur spy stab stag star stay stem step stew stir stop stow stub stud stun sty sub such sue suit sulk sum sun sung sunk sup sure surf swan swap sway swim tab tack tad tag tail take tale talk tall tame tan tank tap tape tar task tax taxi tea team tear teem teen tell ten tend tent term test text than that thaw the them then they thin this thou thud thug thus thy tic tick tide tidy tie tile till tilt time tin tine tint tiny tip tire toad toe toil told toll tomb ton tone too took tool toot top tore torn toss tot tote tour tow town tows toy toys trap tray tree trek trim trio trip trot true try tub tube tuck tuft tug tuna tune turf turn tusk twig twin two type undo unit unto upon urge urn use used user vain vale vamp van vane vast vat veal veer veil vein vend vent verb very vest vet veto via vial vibe vice vie view vine visa void vole vote vow vows wad wade wag wage wail wait wake walk wall wand wane want war ward warm warn warp wart was wash wasp wave wax waxed way ways weak wear web wed wee weed week weep weld well went were west wet what when whet whim whip whir who whom why wick wide wife wig wild will wilt win wind wine wing wink wipe wire wise wish wit with woe wok woke wolf won woo wood wool word wore work worm worn wow wrap wren writ wry yak yam yap yard yarn yaw yawn year yell yelp yep yes yet yew yin yoga yoke yolk you your yowl zag zap zen zero zest zig zinc zip zone zoo'.split(' ');
+var POOLS=['FORGING','MEADOW','TRAILING','LANTERN','GARDENS'];
+var W=0,H=0,dpr=1,pool,letters,used,cur,found,allWords,round=0,heat=0,toast='',toastT=0,sparks=[],tileRects=[],time=0;
+function valid(p,w){var a={},b={};for(var i=0;i<p.length;i++)a[p[i]]=(a[p[i]]||0)+1;for(var i=0;i<w.length;i++)b[w[i]]=(b[w[i]]||0)+1;for(var k in b)if((a[k]||0)<b[k])return false;return true;}
+function newRound(){
+ pool=POOLS[round%POOLS.length].toLowerCase();letters=pool.split('').sort(function(){return Math.random()-.5;});
+ allWords=WORDS.filter(function(w){return valid(pool,w);}).sort(function(a,b){return a.length-b.length||a.localeCompare(b);});
+ found=[];cur=[];used=letters.map(function(){return false;});heat=0;toast='FORGE WORDS FROM THESE LETTERS';toastT=3;updateHud();
+}
+function updateHud(){hud.textContent='HEAT '+String(Math.min(99,heat)).padStart(2,'0')+'  ·  WORDS '+String(found.length).padStart(2,'0')+'/'+String(allWords.length).padStart(2,'0')+'  ·  TYPE OR TAP';}
+function addLetter(i){if(used[i]||cur.length>=8)return;used[i]=true;cur.push(i);}
+function removeLast(){var i=cur.pop();if(i!==undefined)used[i]=false;}
+function clearWord(){while(cur.length)removeLast();}
+function submit(){
+ var w=cur.map(function(i){return letters[i];}).join('');
+ if(w.length<3){toast='AT LEAST THREE LETTERS';toastT=1.6;return;}
+ if(found.indexOf(w)>=0){toast='ALREADY FORGED';toastT=1.6;return;}
+ if(allWords.indexOf(w)<0){toast='NOT IN THE ORE';toastT=1.5;heat=Math.max(0,heat-3);clearWord();updateHud();return;}
+ found.push(w);found.sort();heat=Math.min(99,heat+Math.round(60/allWords.length)+w.length);
+ toast='FORGED  '+w.toUpperCase()+'  +'+(w.length*w.length)+'  ('+found.length+'/'+allWords.length+')';toastT=2.4;
+ var r=sparks.length;for(var i=0;i<16;i++)sparks.push({x:W*.5+rnd(-60,60),y:H*.58+rnd(-20,20),vx:rnd(-90,90),vy:rnd(-160,-30),life:rnd(.4,1),col:i%3?'#e8a660':'#ffe0a3'});
+ updateHud();clearWord();
+}
+function rnd(a,b){return a+Math.random()*(b-a);}
+function hint(){
+ var opt=allWords.filter(function(w){return found.indexOf(w)<0;});if(!opt.length)return;
+ opt.sort(function(a,b){return a.length-b.length;});var w=opt[0];toast='A SPARK SUGGESTS: '+w[0].toUpperCase()+' ... ('+w.length+' LETTERS)';toastT=2.4;
+}
+function resize(){
+ var r=c.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);
+ W=Math.max(1,r.width);H=Math.max(1,r.height);c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+function typeBlock(x,y,w,h,ch,hot,dim){
+ ctx.save();
+ var g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,hot?'#6b4a30':'#473a31');g.addColorStop(.5,hot?'#4c3221':'#2e2722');g.addColorStop(1,'#1b1714');
+ ctx.fillStyle=g;ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,5):ctx.rect(x,y,w,h);ctx.fill();
+ ctx.strokeStyle=hot?'rgba(248,196,124,.8)':'rgba(210,176,130,.35)';ctx.lineWidth=1.2;ctx.stroke();
+ ctx.strokeStyle='rgba(255,225,180,.18)';ctx.beginPath();ctx.moveTo(x+4,y+2);ctx.lineTo(x+w-4,y+2);ctx.stroke();
+ if(!dim){ctx.fillStyle=hot?'#ffe6bb':'#e8dcc6';ctx.font='600 '+Math.round(h*.5)+'px Georgia,serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(ch.toUpperCase(),x+w/2,y+h/2+1);}
+ ctx.restore();
+}
+function draw(){
+ time+=.016;
+ var bg=ctx.createRadialGradient(W*.5,H*.78,20,W*.5,H*.62,Math.max(W,H)*.78);
+ bg.addColorStop(0,'rgba(190,92,42,'+(.12+heat*.004)+')');bg.addColorStop(.5,'#1d1410');bg.addColorStop(1,'#0d0a08');
+ ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ // forge grate and embers
+ ctx.strokeStyle='rgba(220,150,88,.08)';ctx.lineWidth=1;
+ for(var y=H*.72;y<H;y+=14){ctx.beginPath();ctx.moveTo(W*.12,y);ctx.lineTo(W*.88,y);ctx.stroke();}
+ for(var i=0;i<34;i++){var ex=(Math.sin(i*17.3)*.5+.5)*W,ey=H-(time*(18+i%7*6)+i*37)%H*.35;
+  ctx.fillStyle='rgba(235,155,86,'+(.1+.2*Math.sin(time*2+i))+')';ctx.fillRect(ex,ey,1.6,1.6);}
+ var wide=W>640;
+ var margin=Math.max(14,W*.04);
+ var rackW=Math.min(W-margin*2,wide?W*.62:W-margin*2);
+ var n=letters.length,tw=Math.min(62,(rackW-(n-1)*8)/n),th=tw*1.18;
+ var rx=(W-(tw*n+8*(n-1)))/2,ry=H*.34;
+ ctx.textAlign='center';ctx.fillStyle='#a88b6a';ctx.font='10px ui-monospace,monospace';ctx.fillText('THE LETTER ORE  ·  '+pool.toUpperCase(),W/2,ry-16);
+ tileRects=[];
+ for(var i=0;i<n;i++){
+  var x=rx+i*(tw+8),y=ry;
+  typeBlock(x,y,tw,th,letters[i],!used[i],used[i]);
+  tileRects.push({x:x,y:y,w:tw,h:th,i:i});
+ }
+ // current word anvil
+ var wy=ry+th+Math.max(18,H*.05);
+ ctx.strokeStyle='rgba(224,162,96,.35)';ctx.lineWidth=1.2;
+ ctx.beginPath();ctx.moveTo(W*.24,wy);ctx.lineTo(W*.76,wy);ctx.stroke();
+ ctx.fillStyle='#f3dfb8';ctx.font='400 '+Math.max(20,Math.min(34,W*.06))+'px Georgia,serif';
+ var word=cur.map(function(i){return letters[i];}).join('').toUpperCase();
+ ctx.fillText(word||'· · ·',W/2,wy+38);
+ // heat bar
+ var hx=W*.24,hw=W*.52,hy=wy+56;
+ ctx.fillStyle='rgba(255,220,170,.10)';ctx.fillRect(hx,hy,hw,4);
+ var hg=ctx.createLinearGradient(hx,0,hx+hw,0);hg.addColorStop(0,'#c97e42');hg.addColorStop(1,'#ffda92');
+ ctx.fillStyle=hg;ctx.fillRect(hx,hy,hw*heat/99,4);
+ // found words
+ var fy=wy+82;
+ if(wide){
+  ctx.textAlign='left';ctx.fillStyle='#a88b6a';ctx.font='10px ui-monospace,monospace';ctx.fillText('FORGED WORDS',margin,fy-10);
+  ctx.fillStyle='#e6d4b4';ctx.font='13px ui-monospace,monospace';
+  var lines=Math.min(10,Math.floor((H-fy-16)/18));
+  for(var i=0;i<Math.min(found.length,lines);i++)ctx.fillText(found[i].toUpperCase()+'   '+found[i].length*found[i].length,margin,fy+i*18);
+ }else{
+  ctx.textAlign='center';ctx.font='11px ui-monospace,monospace';ctx.fillStyle='#cbb394';
+  var chip=found.slice(-5).map(function(w){return w.toUpperCase();}).join('  ·  ');
+  ctx.fillText(chip||'NO WORDS FORGED YET',W/2,fy+6);
+  if(found.length>5){ctx.fillStyle='#8e7860';ctx.font='9px ui-monospace,monospace';ctx.fillText('+'+(found.length-5)+' EARLIER',W/2,fy+22);}
+ }
+ // toast
+ if(toastT>0){toastT-=.016;ctx.textAlign='center';ctx.fillStyle='#f0c386';ctx.font='11px ui-monospace,monospace';ctx.fillText(toast,W/2,H-14);}
+ // sparks
+ for(var i=sparks.length-1;i>=0;i--){var p=sparks[i];p.x+=p.vx*.016;p.y+=p.vy*.016;p.vy+=140*.016;p.life-=.016;
+  if(p.life<=0){sparks.splice(i,1);continue;}ctx.globalAlpha=p.life;ctx.fillStyle=p.col;ctx.fillRect(p.x,p.y,2,2);}
+ ctx.globalAlpha=1;
+}
+function frame(){draw();requestAnimationFrame(frame);}
+function tap(e){
+ var r=c.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+ for(var i=0;i<tileRects.length;i++){var t=tileRects[i];if(mx>=t.x&&mx<=t.x+t.w&&my>=t.y&&my<=t.y+t.h){addLetter(t.i);return;}}
+ if(my>H*.55)submit();
+}
+c.addEventListener('pointerdown',tap);
+window.addEventListener('keydown',function(e){
+ var k=e.code;
+ if(k==='Backspace'){e.preventDefault();removeLast();return;}
+ if(k==='Enter'){e.preventDefault();submit();return;}
+ if(k==='Escape'){clearWord();return;}
+ if(k==='KeyH'){hint();return;}
+ if(k==='KeyN'){round++;newRound();return;}
+ if(/^Key[A-Z]$/.test(k)){
+  var ch=k.slice(3).toLowerCase();
+  for(var i=0;i<letters.length;i++)if(letters[i]===ch&&!used[i]){addLetter(i);return;}
+ }
+});
+document.getElementById('submit').onclick=submit;
+document.getElementById('clear').onclick=clearWord;
+document.getElementById('hint').onclick=hint;
+document.getElementById('next').onclick=function(){round++;newRound();};
+window.addEventListener('resize',resize);
+resize();newRound();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

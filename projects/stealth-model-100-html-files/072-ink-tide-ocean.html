@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ink Tide Ocean</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#e8dfcc;color:#263440;font-family:Georgia,'Times New Roman',serif;-webkit-user-select:none;user-select:none;touch-action:none}
+canvas{display:block;width:100%;height:100%}
+#cap{position:fixed;left:clamp(12px,3vw,28px);bottom:clamp(10px,2.5vw,20px);font:10px/1.7 ui-monospace,monospace;letter-spacing:.12em;color:rgba(38,52,64,.68);pointer-events:none}
+#cap b{font-weight:400;color:#8f3f34}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="cap"><b>INK TIDE OCEAN</b> &nbsp;·&nbsp; CLICK TO CAST A STONE &nbsp;·&nbsp; DRAG TO STIR THE SWELL &nbsp;·&nbsp; ↑ ↓ TIDE</div>
+<script>
+(function(){
+var c=document.getElementById('c'),ctx=c.getContext('2d');
+var W=0,H=0,dpr=1,paper,stones=[],ripples=[],tide=0,targetTide=0,wind=0,time=0,inkDensity=1;
+function makePaper(){
+ paper=document.createElement('canvas');paper.width=Math.ceil(W);paper.height=Math.ceil(H);
+ var p=paper.getContext('2d');p.fillStyle='#ece3d0';p.fillRect(0,0,W,H);
+ for(var i=0;i<Math.floor(W*H/110);i++){var x=Math.random()*W,y=Math.random()*H;
+  p.fillStyle=Math.random()<.5?'rgba(120,104,80,.055)':'rgba(255,252,242,.22)';p.fillRect(x,y,1+Math.random()*2,.6+Math.random());}
+ p.strokeStyle='rgba(130,112,88,.055)';p.lineWidth=.6;
+ for(var i=0;i<W*H/9000;i++){var x=Math.random()*W,y=Math.random()*H,a=Math.random()*6.28;
+  p.beginPath();p.moveTo(x,y);p.lineTo(x+Math.cos(a)*12,y+Math.sin(a)*12);p.stroke();}
+}
+function resize(){
+ var r=c.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);
+ W=Math.max(1,r.width);H=Math.max(1,r.height);c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ makePaper();
+}
+function waveY(x,base,idx){
+ var u=x/W,k=1+idx*.22;
+ var y=base
+  +Math.sin(u*6.2*k+time*(.62+idx*.07)+idx*.9)*(9+idx*2.2)
+  +Math.sin(u*13.5*k-time*(.9+idx*.05)+idx*2.1)*(4+idx)
+  +Math.sin(u*2.4+time*.28)*6;
+ for(var i=0;i<ripples.length;i++){
+  var rp=ripples[i],dx=x-rp.x,dy=base-rp.y,d=Math.abs(dx)+Math.abs(dy)*.35;
+  y+=Math.sin(d*.07-rp.t*6)*rp.power*Math.exp(-d/160)*12;
+ }
+ y+=wind*Math.sin(u*4+idx)*4;
+ return y+tide*H*.09;
+}
+function drawWaveLayer(idx){
+ var base=H*(.40+idx*.088),lines=Math.max(6,Math.floor(8+idx*1.4)*inkDensity);
+ var top=waveY(0,base,idx);
+ var dark=idx%2===0?'#1b3447':'#25455b';
+ // body wash
+ ctx.beginPath();ctx.moveTo(0,H);
+ for(var x=0;x<=W+8;x+=6)ctx.lineTo(x,waveY(x,base,idx));
+ ctx.lineTo(W,H);ctx.closePath();
+ var g=ctx.createLinearGradient(0,base-20,0,H);
+ g.addColorStop(0,idx>4?'#294c62':'#1f3c51');g.addColorStop(1,'#132838');
+ ctx.fillStyle=g;ctx.fill();
+ // parallel woodblock contour lines
+ for(var l=0;l<lines;l++){
+  var off=l*(4.6+idx*.5);
+  ctx.beginPath();
+  for(var x=0;x<=W+8;x+=5){
+   var y=waveY(x,base,idx)+off+Math.sin(x*.014+l*.4+time*.4)*1.5;
+   if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  }
+  ctx.strokeStyle=l%3===0?'rgba(236,227,208,.22)':'rgba(14,30,44,'+(.16+.04*idx)+')';
+  ctx.lineWidth=l%3===0?.9:1.15;ctx.stroke();
+ }
+ // scalloped foam crest
+ ctx.beginPath();
+ for(var x=0;x<=W+8;x+=4){var y=waveY(x,base,idx);if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}
+ ctx.strokeStyle='rgba(244,238,224,'+(.55+idx*.04)+')';ctx.lineWidth=2.2;ctx.stroke();
+ for(var x=6;x<W;x+=22+idx*2){
+  var y=waveY(x,base,idx);
+  ctx.beginPath();ctx.arc(x+5,y+2,3+Math.sin(x*.03+time)*1.4,Math.PI,0);
+  ctx.strokeStyle='rgba(244,238,224,.4)';ctx.lineWidth=1;ctx.stroke();
+  if((x+idx*7)%5<2){ctx.fillStyle='rgba(244,238,224,.65)';ctx.beginPath();ctx.arc(x+9,y-2,1.1,0,Math.PI*2);ctx.fill();}
+ }
+}
+function draw(){
+ time+=.016;tide+=(targetTide-tide)*.06;wind*=.985;
+ ctx.drawImage(paper,0,0,W,H);
+ // pale wash horizon
+ var sky=ctx.createLinearGradient(0,0,0,H*.46);sky.addColorStop(0,'rgba(226,214,190,.35)');sky.addColorStop(1,'rgba(242,233,214,.05)');
+ ctx.fillStyle=sky;ctx.fillRect(0,0,W,H*.46);
+ // vermilion sun
+ var sx=W*.74,sy=H*.25,sr=Math.min(W,H)*.088;
+ ctx.fillStyle='rgba(178,72,56,.9)';ctx.beginPath();ctx.arc(sx,sy,sr,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='rgba(178,72,56,.25)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(sx,sy,sr+8,0,Math.PI*2);ctx.stroke();
+ // distant headland
+ ctx.fillStyle='rgba(52,72,84,.28)';ctx.beginPath();ctx.moveTo(0,H*.42);
+ for(var x=0;x<=W;x+=10){var y=H*.42-Math.sin(x/W*3.1+.6)*H*.045-Math.sin(x/W*9)*H*.012;ctx.lineTo(x,y);}
+ ctx.lineTo(W,H*.46);ctx.lineTo(0,H*.46);ctx.closePath();ctx.fill();
+ for(var i=0;i<7;i++)drawWaveLayer(i);
+ // ink ripples from stones
+ for(var i=ripples.length-1;i>=0;i--){var rp=ripples[i];rp.t+=.016;rp.power*=.992;
+  if(rp.t>3.2){ripples.splice(i,1);continue;}
+  for(var k=0;k<3;k++){
+   var rad=(rp.t-k*.22)*48;if(rad<=0)continue;
+   ctx.strokeStyle='rgba(240,234,218,'+(.42*rp.power*(1-rp.t/3.2))+')';ctx.lineWidth=1.2;
+   ctx.beginPath();ctx.ellipse(rp.x,rp.y,rad,rad*.28,0,0,Math.PI*2);ctx.stroke();
+  }
+ }
+ // spray flecks
+ for(var i=0;i<42;i++){var x=(i*97+time*14)%W,y=H*.43+Math.sin(i*3.7+time)*18;
+  ctx.fillStyle='rgba(244,238,224,'+(.14+.16*Math.sin(time*2+i))+')';ctx.fillRect(x,y,1.4,1.4);}
+}
+function frame(){draw();requestAnimationFrame(frame);}
+var dragging=false,lx=0;
+c.addEventListener('pointerdown',function(e){var r=c.getBoundingClientRect();var x=e.clientX-r.left,y=e.clientY-r.top;
+ ripples.push({x:x,y:y,t:0,power:1});if(ripples.length>12)ripples.shift();dragging=true;lx=x;});
+c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=e.clientX-r.left;
+ if(dragging){wind+=(x-lx)*.02;wind=Math.max(-3,Math.min(3,wind));ripples.push({x:x,y:e.clientY-r.top,t:0,power:.35});if(ripples.length>16)ripples.shift();lx=x;}});
+window.addEventListener('pointerup',function(){dragging=false;});
+window.addEventListener('keydown',function(e){if(e.code==='ArrowUp')targetTide=Math.min(1,targetTide+.18);
+ if(e.code==='ArrowDown')targetTide=Math.max(-1,targetTide-.18);
+ if(e.code==='KeyP')inkDensity=inkDensity===1?1.55:1;
+ if(e.code==='Space'){var r=c.getBoundingClientRect();ripples.push({x:Math.random()*r.width,y:Math.random()*r.height*.7+100,t:0,power:1.2});}});
+window.addEventListener('resize',resize);
+resize();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

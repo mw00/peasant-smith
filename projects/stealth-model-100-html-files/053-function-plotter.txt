@@ -1,0 +1,5 @@
+TITLE: Function Plotter
+PROMPT: Draft a clean graph-paper function plotter with a hand-written expression line: plot the curve in vermilion and its numerical derivative in dashed blue, with adaptive axis ticks and a crosshair that reports x, f(x) and f′(x). The paper should pan under a drag and zoom toward the pointer on the wheel, with a handful of presets for quick exploration.
+DESCRIPTION: Recursive-descent expression parser, central-difference derivative, adaptive axis ticks, pointer-centered zoom and drag panning.
+TECHNIQUES: expression parser, numerical differentiation, adaptive Cartesian grid, wheel zoom, crosshair readout
+INTERACTION: Type any expression in x (sin, cos, tan, sqrt, abs, ln, exp, pi, e), choose a preset, drag to pan, scroll to zoom, and use the buttons to reset or scale.

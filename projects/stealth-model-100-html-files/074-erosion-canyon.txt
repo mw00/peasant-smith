@@ -1,0 +1,5 @@
+TITLE: Erosion Canyon
+PROMPT: Simulate a living sandstone canyon from a procedural heightmap, where falling rain gathers into runoff, cuts branching gullies and lays down pale sediment fans. Shade the relief with a low directional sun so every carved ridge casts a crisp hillshade, tint pooled water in cold slate-teal, and engrave faint elevation contours over the surface. Let the viewer hold and drag to pour rain onto any spot, pause the weather, change the flow rate and reseed a wholly new landscape.
+DESCRIPTION: A hydraulic erosion simulation rendered as a shaded sandstone relief with contour lines, water pooling, sediment deposition and interactive rainfall.
+TECHNIQUES: Canvas 2D ImageData, fractal Brownian heightmap, particle-based hydraulic erosion, directional hillshade, elevation strata and contour tracing
+INTERACTION: Click or drag on the terrain to concentrate rainfall and carve channels, Space pauses, R generates a new seed, Up/Down adjusts erosion rate and C toggles strata banding.

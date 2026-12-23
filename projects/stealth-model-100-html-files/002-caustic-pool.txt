@@ -1,0 +1,5 @@
+TITLE: Caustic Pool
+PROMPT: Imagine looking straight down into a shallow limestone basin where sunlight refracted by a restless water surface draws bright, trembling filigree across the tiled floor. The caustics must be earned, not stamped: thousands of refracted rays concentrating into sharp bright veins that shift when the sun moves and blur when the water is stirred, in a palette of deep teal shadow and warm sunlit gold.
+DESCRIPTION: A top-down stone pool whose floor caustics are computed by splatting refracted photon bundles through a height field of interfering surface waves, tone-mapped into bright filaments over grainy limestone tiles and drifting sun glare.
+TECHNIQUES: Photon-splat caustic synthesis, Snell refraction through a wave height field, bilinear density accumulation, tone mapping, procedural stone texture
+INTERACTION: Drag the sun across the upper field to move the light, drag the water to raise expanding ripples, scroll to change water depth, and press Space to drop a raindrop.

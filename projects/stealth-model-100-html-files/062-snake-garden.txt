@@ -1,0 +1,5 @@
+TITLE: Snake Garden
+PROMPT: Imagine a snake game kept inside a walled botanical plot, where the growing body is a living vine that sprouts alternating leaves and the fruit is a small veined flower. Draw the soil with fine seed grain, a hedge border with sprigs, and botanical engraving flourishes in the corners, using moss greens, parchment cream and faded terracotta. Each bloom should scatter petals when collected and quicken the vine slightly. Keep the controls immediate for keyboard and for touch swipes, and give the plot the feel of a tended, quiet garden rather than an arcade grid.
+DESCRIPTION: A grid-based snake rendered as a leafy vine in a walled garden, with blooming flower fruit, petal bursts, soil texture, hedge sprigs and engraved corner flourishes.
+TECHNIQUES: Canvas 2D, quadratic-curve leaf geometry, radial gradient shading, particle petals, procedural soil grain, DPR-aware canvas
+INTERACTION: Arrow keys or WASD steer, R or tap restarts; swipe on the garden or use the on-screen directional pad on touch devices.

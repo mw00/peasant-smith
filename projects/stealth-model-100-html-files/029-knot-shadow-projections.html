@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knot Shadow Projections</title>
+<style>
+  :root{--paper:#f0e9db;--ink:#20262b;--dim:#777165;--red:#b04432;--gold:#b38b4c}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:"Iowan Old Style",Palatino,Georgia,serif}
+  #c{display:block;width:100vw;height:100vh;touch-action:none;cursor:grab}
+  #c:active{cursor:grabbing}
+  .head{position:fixed;left:clamp(14px,3vw,32px);top:clamp(14px,3vw,28px);pointer-events:none}
+  .k{font:600 10px/1.4 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--red)}
+  h1{margin:5px 0 3px;font-weight:400;font-size:clamp(22px,3.5vw,36px);letter-spacing:-.015em}
+  .sub{font:400 11px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--dim)}
+  .tel{position:fixed;right:clamp(12px,3vw,30px);top:clamp(14px,3vw,28px);text-align:right;font:400 11px/1.7 ui-monospace,Menlo,Consolas,monospace;color:var(--dim);pointer-events:none}
+  .tel b{color:var(--ink)}
+  .foot{position:fixed;bottom:clamp(10px,2.4vw,22px);left:clamp(12px,3vw,32px);right:clamp(12px,3vw,32px);display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+  .hint{font:400 10px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);pointer-events:none}
+  .btns{display:flex;gap:5px;flex-wrap:wrap}
+  button{appearance:none;border:1px solid rgba(32,38,43,.24);background:rgba(240,233,219,.88);color:var(--ink);font:600 10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;padding:7px 9px;cursor:pointer}
+  button:hover,button.on{background:var(--ink);color:var(--paper)}
+  @media(max-width:540px){.tel{display:none}.hint{font-size:9px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="head"><div class="k">Planche 029 · Topology plate</div><h1>Knot Shadow Projections</h1><div class="sub">over, under, and the shadow between</div></div>
+<div class="tel"><div>winding <b id="wnd">(3, 5)</b></div><div>crossings <b id="crs">0</b></div><div>plate <b>IV</b></div></div>
+<div class="foot"><div class="hint">drag to turn · wheel to zoom · x-ray &amp; shadow toggles</div>
+  <div class="btns"><button id="k1" class="on">3·5</button><button id="k2">2·3</button><button id="k3">5·2</button><button id="k4">4·7</button><button id="xray">x-ray</button><button id="shadow" class="on">shadow</button></div></div>
+<script>
+(function(){
+  var cv=document.getElementById('c'),ctx=cv.getContext('2d');
+  var wndEl=document.getElementById('wnd'),crsEl=document.getElementById('crs');
+  var W=0,H=0,DPR=1;
+  function fit(){DPR=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);}
+  fit();addEventListener('resize',fit);
+  var p=3,q=5,N=240,yaw=.4,pitch=.55,zoom=1,spin=true,xray=false,shadow=true;
+  var pts=[],crossings=[],hidden=new Uint8Array(N);
+  function computeKnot(){
+    pts=[];
+    for(var i=0;i<=N;i++){
+      var t=i*2*Math.PI/N, r=1+.36*Math.cos(q*t);
+      pts.push([r*Math.cos(p*t),r*Math.sin(p*t),.36*Math.sin(q*t)]);
+    }
+  }
+  computeKnot();
+  function project(v,dx,dy){
+    var ca=Math.cos(yaw),sa=Math.sin(yaw),x=v[0]*ca-v[2]*sa,z=v[0]*sa+v[2]*ca;
+    var cb=Math.cos(pitch),sb=Math.sin(pitch),y=v[1]*cb-z*sb,z2=v[1]*sb+z*cb;
+    var k=3.6/(3.6+z2*.55);
+    var S=Math.min(W,H)*.33*zoom;
+    return{x:W*.5+dx+x*S*k,y:H*.5+dy-y*S*k,z:z2,k:k};
+  }
+  function cross2(ax,ay,bx,by){return ax*by-ay*bx;}
+  function findCrossings(scr){
+    hidden.fill(0);crossings=[];
+    var gap=Math.max(3,Math.min(W,H)*.012);
+    for(var i=0;i<N;i++){
+      var a=scr[i],b=scr[i+1];
+      for(var j=i+2;j<N;j++){
+        if(i===0&&j===N-1)continue;
+        var c=scr[j],d=scr[j+1];
+        var rx=b.x-a.x,ry=b.y-a.y,sx=d.x-c.x,sy=d.y-c.y;
+        var den=cross2(rx,ry,sx,sy);if(Math.abs(den)<1e-8)continue;
+        var qpx=c.x-a.x,qpy=c.y-a.y;
+        var u=cross2(qpx,qpy,sx,sy)/den, v=cross2(qpx,qpy,rx,ry)/den;
+        if(u<=0||u>=1||v<=0||v>=1)continue;
+        var zi=a.z+(b.z-a.z)*u, zj=c.z+(d.z-c.z)*v;
+        var underI=zi<zj?i:j, underU=zi<zj?u:v;
+        var base=underI===i?i:j;
+        var cnt=Math.max(2,Math.round(gap/(Math.hypot(scr[base+1].x-scr[base].x,scr[base+1].y-scr[base].y)+.01)));
+        for(var m=-cnt;m<=cnt;m++){var ii=(base+m+N)%N;hidden[ii]=1;}
+        crossings.push({x:a.x+rx*u,y:a.y+ry*u,z:Math.max(zi,zj)});
+      }
+    }
+    crsEl.textContent=crossings.length;
+  }
+  function strokeKnot(scr,shadowMode){
+    // cast shadow version
+    if(shadowMode){
+      ctx.beginPath();ctx.moveTo(scr[0].x,scr[0].y);
+      for(var i=1;i<=N;i++)ctx.lineTo(scr[i].x,scr[i].y);
+      ctx.strokeStyle='rgba(32,38,43,.12)';ctx.lineWidth=Math.max(7,Math.min(W,H)*.023);ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();
+      return;
+    }
+    // tube outline
+    ctx.lineCap='round';ctx.lineJoin='round';
+    for(var i=0;i<N;i++){
+      if(hidden[i]&&!xray)continue;
+      var a=scr[i],b=scr[i+1],dep=(a.z+1.6)/3.2;
+      var wid=(7+dep*6)*Math.min(1.25,Math.max(.75,Math.min(W,H)/700))*Math.sqrt(zoom);
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+      ctx.strokeStyle=hidden[i]?'rgba(119,113,101,.35)':'#20262b';ctx.lineWidth=wid+2;ctx.stroke();
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+      ctx.strokeStyle=hidden[i]?'rgba(176,68,50,.25)':(dep>.5?'#b04432':'#9a3c2c');ctx.lineWidth=wid;ctx.stroke();
+      ctx.beginPath();ctx.moveTo(a.x-.9,a.y-.9);ctx.lineTo(b.x-.9,b.y-.9);
+      ctx.strokeStyle=hidden[i]?'rgba(240,233,219,.1)':'rgba(240,233,219,.58)';ctx.lineWidth=Math.max(1,wid*.18);ctx.stroke();
+    }
+    // crossing registers
+    for(var c=0;c<crossings.length;c++){
+      var cr=crossings[c];
+      ctx.beginPath();ctx.arc(cr.x,cr.y,2,0,Math.PI*2);
+      ctx.strokeStyle='rgba(179,139,76,.72)';ctx.lineWidth=.9;ctx.stroke();
+    }
+  }
+  function render(){
+    ctx.fillStyle='#f0e9db';ctx.fillRect(0,0,W,H);
+    // drafting margin and light guide arcs
+    ctx.strokeStyle='rgba(32,38,43,.13)';ctx.lineWidth=1;ctx.strokeRect(10.5,10.5,W-21,H-21);
+    ctx.beginPath();ctx.arc(W*.5,H*.5,Math.min(W,H)*.38*zoom,0,Math.PI*2);
+    ctx.strokeStyle='rgba(32,38,43,.07)';ctx.stroke();
+    var scr=[],sh=[];
+    var offX=Math.min(W,H)*.045,offY=Math.min(W,H)*.055;
+    for(var i=0;i<=N;i++){scr.push(project(pts[i],0,0));sh.push(project(pts[i],offX,offY));}
+    findCrossings(scr);
+    if(shadow)strokeKnot(sh,true);
+    strokeKnot(scr,false);
+    ctx.fillStyle='rgba(32,38,43,.55)';ctx.font='10px ui-monospace,Menlo,Consolas,monospace';
+    ctx.fillText('T(p,q)  ·  '+(p*q)+' crossings in generic projection',14,H-70);
+  }
+  var last=performance.now();
+  function loop(now){var dt=Math.min((now-last)/1000,.05);last=now;if(spin)yaw+=dt*.24;render();requestAnimationFrame(loop);}
+  requestAnimationFrame(loop);
+
+  function setKnot(a,b){p=a;q=b;computeKnot();wndEl.textContent='('+a+', '+b+')';
+    [['k1',[3,5]],['k2',[2,3]],['k3',[5,2]],['k4',[4,7]]].forEach(function(e){document.getElementById(e[0]).classList.toggle('on',e[1][0]===a&&e[1][1]===b);});
+  }
+  var drag=false,lx=0,ly=0;
+  cv.addEventListener('pointerdown',function(e){drag=true;spin=false;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',function(e){if(drag){yaw+=(e.clientX-lx)*.009;pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-ly)*.009));lx=e.clientX;ly=e.clientY;}});
+  cv.addEventListener('pointerup',function(){drag=false;});
+  cv.addEventListener('pointercancel',function(){drag=false;});
+  cv.addEventListener('wheel',function(e){e.preventDefault();zoom=Math.max(.5,Math.min(2.5,zoom*(e.deltaY<0?1.1:1/1.1)));},{passive:false});
+  document.getElementById('k1').onclick=function(){setKnot(3,5);};
+  document.getElementById('k2').onclick=function(){setKnot(2,3);};
+  document.getElementById('k3').onclick=function(){setKnot(5,2);};
+  document.getElementById('k4').onclick=function(){setKnot(4,7);};
+  document.getElementById('xray').onclick=function(e){xray=!xray;e.target.classList.toggle('on',xray);};
+  document.getElementById('shadow').onclick=function(e){shadow=!shadow;e.target.classList.toggle('on',shadow);};
+  addEventListener('keydown',function(e){
+    var k=parseInt(e.key,10);if(k===1)setKnot(3,5);if(k===2)setKnot(2,3);if(k===3)setKnot(5,2);if(k===4)setKnot(4,7);
+    if(e.key==='x')document.getElementById('xray').click();
+    if(e.key==='s')document.getElementById('shadow').click();
+    if(e.key===' '){e.preventDefault();spin=!spin;}
+  });
+})();
+</script>
+</body>
+</html>

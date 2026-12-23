@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coral Growth</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#071d22;color:#d7e6df;font-family:Georgia,'Times New Roman',serif;-webkit-user-select:none;user-select:none;touch-action:none}
+canvas{display:block;width:100%;height:100%}
+#cap{position:fixed;left:clamp(12px,3vw,28px);bottom:clamp(10px,2.5vw,20px);font:10px/1.7 ui-monospace,monospace;letter-spacing:.11em;color:rgba(204,229,221,.7);pointer-events:none}
+#cap b{font-weight:400;color:#e9c3a8}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="cap"><b>CORAL GROWTH</b> &nbsp;·&nbsp; CLICK TO PLANT &nbsp;·&nbsp; DRAG FOR CURRENT &nbsp;·&nbsp; SCROLL COMPLEXITY &nbsp;·&nbsp; R REGROW</div>
+<script>
+(function(){
+var c=document.getElementById('c'),ctx=c.getContext('2d');
+var W=0,H=0,dpr=1,colonies=[],plankton=[],current=0,tcurrent=0,depthMax=5,time=0,palette=[];
+var PALS=[
+ ['#d9896e','#e5ae8e','#c46b5c','#f0d7b4'],
+ ['#d4a36b','#e8c79a','#b87d54','#f2e3c6'],
+ ['#c98293','#e0aeb4','#a86478','#f0d8d6']
+];
+function rnd(a,b){return a+Math.random()*(b-a);}
+function grow(x,y,ang,len,thick,depth,order,pal){
+ var seg={x0:x,y0:y,ang:ang,len:len,thick:thick,depth:depth,order:order,pal:pal,polyp:Math.random()};
+ var branches=[];
+ if(depth<depthMax&&len>6){
+  var count=depth===0?3:(Math.random()<.72?2:3);
+  for(var i=0;i<count;i++){
+   var spread=(i-(count-1)/2)*rnd(.38,.62)+(Math.random()-.5)*.16;
+   var nx=x+Math.cos(ang)*len,ny=y+Math.sin(ang)*len;
+   branches=branches.concat(grow(nx,ny,ang+spread,len*rnd(.66,.82),thick*.66,depth+1,order+1,pal));
+  }
+ }
+ return [seg].concat(branches);
+}
+function plant(x,y,pal){
+ var p=pal||PALS[Math.floor(Math.random()*PALS.length)];
+ var segs=grow(x,y,-Math.PI/2+rnd(-.18,.18),Math.min(W,H)*.095,9,0,0,p);
+ colonies.push({x:x,y:y,segs:segs,pal:p,age:0});
+ if(colonies.length>5)colonies.shift();
+}
+function regrow(){
+ colonies=[];plant(W*.34,H*.84,PALS[0]);plant(W*.63,H*.88,PALS[1]);
+ if(W>560)plant(W*.5,H*.92,PALS[2]);
+}
+function resize(){
+ var r=c.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);
+ W=Math.max(1,r.width);H=Math.max(1,r.height);c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ plankton=[];for(var i=0;i<70;i++)plankton.push({x:Math.random(),y:Math.random(),r:.5+Math.random()*1.6,p:Math.random()*6.28,v:.004+Math.random()*.012});
+ regrow();
+}
+function drawSeabed(){
+ var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a3139');g.addColorStop(.55,'#082530');g.addColorStop(1,'#0c2226');
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // caustic shafts
+ ctx.save();ctx.globalCompositeOperation='screen';
+ for(var i=0;i<6;i++){
+  var x=W*(.08+i*.17)+Math.sin(time*.4+i)*24;
+  var lg=ctx.createLinearGradient(x,0,x+50,H);lg.addColorStop(0,'rgba(142,212,206,.11)');lg.addColorStop(1,'rgba(142,212,206,0)');
+  ctx.fillStyle=lg;ctx.beginPath();ctx.moveTo(x-14,0);ctx.lineTo(x+22,0);ctx.lineTo(x+100,H);ctx.lineTo(x+18,H);ctx.fill();
+ }
+ ctx.restore();
+ // rippled sand floor
+ for(var y=H*.76;y<H;y+=9){
+  ctx.beginPath();for(var x=0;x<=W;x+=8)ctx.lineTo(x,y+Math.sin(x*.026+time*.5+y*.08)*3);
+  ctx.strokeStyle='rgba(186,206,190,.07)';ctx.lineWidth=1;ctx.stroke();
+ }
+}
+function drawColony(col){
+ col.age+=.008;
+ var swayBase=Math.sin(time*.9+col.x*.01)*.06+current*.12;
+ for(var i=0;i<col.segs.length;i++){
+  var s=col.segs[i];
+  if(col.age<s.order*.035)continue;
+  var reveal=Math.min(1,(col.age-s.order*.035)*4);
+  var sway=swayBase*(s.depth+1)*.55+Math.sin(time*1.4+s.depth*.6+col.y*.01)*.025*(s.depth+1);
+  var a=s.ang+sway,x1=s.x0+Math.cos(a)*s.len*reveal,y1=s.y0+Math.sin(a)*s.len*reveal;
+  var p=s.pal[Math.min(3,Math.floor(s.depth*1.1))%4];
+  ctx.strokeStyle=p;ctx.lineWidth=Math.max(1,s.thick*reveal);ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(s.x0,s.y0);ctx.lineTo(x1,y1);ctx.stroke();
+  // lighter ridge along the branch
+  ctx.strokeStyle='rgba(255,240,220,.28)';ctx.lineWidth=Math.max(.5,s.thick*.24*reveal);
+  ctx.beginPath();ctx.moveTo(s.x0-1,s.y0-1);ctx.lineTo(x1-1,y1-1);ctx.stroke();
+  // polyp dots
+  if(reveal>.9&&s.depth>=2){
+   ctx.fillStyle=s.pal[3];
+   ctx.beginPath();ctx.arc(x1,y1,Math.max(1,s.thick*.32),0,Math.PI*2);ctx.fill();
+   if(s.polyp>.55){ctx.fillStyle='rgba(255,246,226,.7)';ctx.beginPath();ctx.arc(x1+s.len*.15,y1-s.len*.12,1,0,Math.PI*2);ctx.fill();}
+  }
+ }
+}
+function draw(){
+ time+=.016;current+=(tcurrent-current)*.05;
+ drawSeabed();
+ // soft colony shadows
+ colonies.forEach(function(col){
+  ctx.fillStyle='rgba(4,14,16,.32)';ctx.beginPath();ctx.ellipse(col.x,col.y+6,60,14,0,0,Math.PI*2);ctx.fill();
+ });
+ colonies.forEach(drawColony);
+ for(var i=0;i<plankton.length;i++){
+  var p=plankton[i];p.y-=p.v*.016;p.x+=Math.sin(time+p.p)*.0004+current*.0006;
+  if(p.y<-.02){p.y=1.02;p.x=Math.random();}
+  ctx.fillStyle='rgba(220,242,232,'+(.2+.25*Math.sin(time*2+p.p))+')';
+  ctx.beginPath();ctx.arc(((p.x%1)+1)%1*W,p.y*H,p.r,0,Math.PI*2);ctx.fill();
+ }
+}
+function frame(){draw();requestAnimationFrame(frame);}
+var dragging=false,lx=0;
+c.addEventListener('pointerdown',function(e){var r=c.getBoundingClientRect();plant(e.clientX-r.left,e.clientY-r.top);dragging=true;lx=e.clientX-r.left;});
+c.addEventListener('pointermove',function(e){if(!dragging)return;var r=c.getBoundingClientRect(),x=e.clientX-r.left;
+ tcurrent=Math.max(-2.5,Math.min(2.5,tcurrent+(x-lx)*.035));lx=x;});
+window.addEventListener('pointerup',function(){dragging=false;});
+c.addEventListener('wheel',function(e){e.preventDefault();depthMax=Math.max(3,Math.min(6,depthMax+(e.deltaY<0?1:-1)));regrow();},{passive:false});
+window.addEventListener('keydown',function(e){if(e.code==='KeyR')regrow();
+ if(e.code==='ArrowUp'){depthMax=Math.min(6,depthMax+1);regrow();}
+ if(e.code==='ArrowDown'){depthMax=Math.max(3,depthMax-1);regrow();}});
+window.addEventListener('resize',resize);
+resize();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

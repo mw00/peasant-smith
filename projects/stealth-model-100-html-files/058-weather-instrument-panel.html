@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather Instrument Panel</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#332922;color:#e6dcc9;font-family:ui-monospace,Menlo,Consolas,monospace;overflow-x:hidden}
+#board{max-width:1040px;margin:0 auto;padding:clamp(12px,2.6vw,24px)}
+header{border-bottom:1px solid #6a5844;padding-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+h1{margin:0;font:400 clamp(19px,3.6vw,28px)/1 Georgia,serif;letter-spacing:.02em}
+header span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#b7a487}
+#panel{margin-top:16px;background:linear-gradient(160deg,#4a3b2f,#372c23);border:2px solid #6a5844;border-radius:8px;padding:clamp(10px,2.4vw,20px);box-shadow:inset 0 0 28px rgba(0,0,0,.4),0 12px 30px rgba(0,0,0,.35)}
+#dials{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,2vw,18px)}
+.dial{position:relative;background:#2b231c;border:1px solid #7e6749;border-radius:6px;padding:10px;text-align:center;cursor:pointer}
+.dial canvas{display:block;width:100%;aspect-ratio:1;max-width:230px;margin:0 auto}
+.dial .name{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#d9bd8c;margin-top:6px}
+.dial .unit{font-size:9px;letter-spacing:.1em;color:#9d8b70;margin-top:2px}
+.dial:hover{border-color:#d9bd8c}
+#strip{margin-top:14px;border-top:1px solid #6a5844;padding-top:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#b7a487}
+#hist{width:100%;height:54px;display:block;margin-top:10px;border:1px solid #5a4938;background:#241d17}
+footer{margin-top:10px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#9d8b70}
+@media(max-width:560px){#dials{grid-template-columns:1fr 1fr;gap:8px}.dial{padding:6px}.dial .name{font-size:8px}}
+</style>
+</head>
+<body>
+<div id="board">
+  <header><h1>Weather Instrument Panel</h1><span>STATION 058 · SIMULATED READINGS · CLICK A DIAL TO CHANGE UNITS</span></header>
+  <div id="panel">
+    <div id="dials"></div>
+    <div id="strip"><span id="clock">—</span><span>BAROMETRIC TREND <b id="trend" style="color:#d9bd8c">STEADY</b></span><span>SIMULATED LOCAL STATION</span></div>
+    <canvas id="hist"></canvas>
+  </div>
+  <footer>ALL READINGS ARE FICTIONAL AND DRIFT CONTINUOUSLY FOR DEMONSTRATION</footer>
+</div>
+<script>
+(function(){
+  var defs=[
+    {id:'baro',name:'BAROMETER',min:970,max:1040,val:1014,alt:{min:28.6,max:30.7,fac:0.02953,unit:'IN HG'},unit:'hPa',dec:1,color:'#d9bd8c'},
+    {id:'wind',name:'ANEMOMETER',min:0,max:40,val:8,alt:{min:0,max:44.7,fac:1.15078,unit:'MPH'},unit:'kt',dec:0,color:'#c9855a'},
+    {id:'hum',name:'HYGROMETER',min:0,max:100,val:62,alt:{min:-10,max:40,fac:0.5,unit:'APPROX °C'},unit:'% RH',dec:0,color:'#9cb6a4'},
+    {id:'temp',name:'THERMOMETER',min:-10,max:40,val:16,alt:{min:14,max:104,fac:1.8,unit:'°F'},unit:'°C',dec:1,color:'#d8a06a'}
+  ];
+  var altMode=false,history=[],t=0,cvs={};
+  document.getElementById('dials').innerHTML=defs.map(function(d){return '<div class="dial" data-id="'+d.id+'"><canvas></canvas><div class="name">'+d.name+'</div><div class="unit" id="u-'+d.id+'">'+d.unit+'</div></div>'}).join('');
+  defs.forEach(function(d){cvs[d.id]=document.querySelector('.dial[data-id="'+d.id+'"] canvas')});
+  function drawDial(d,canvas){
+    var dpr=Math.min(window.devicePixelRatio||1,2),sz=canvas.clientWidth||200;
+    if(canvas.width!==Math.round(sz*dpr)||canvas.height!==Math.round(sz*dpr)){canvas.width=Math.round(sz*dpr);canvas.height=Math.round(sz*dpr)}
+    var c=canvas.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,sz,sz);
+    var cx0=sz/2,cy0=sz/2,R=sz*.42;
+    // brass bezel
+    var bg=c.createRadialGradient(cx0-R*.3,cy0-R*.3,R*.1,cx0,cy0,R*1.12);
+    bg.addColorStop(0,'#e0c18a');bg.addColorStop(.55,'#9b7c4d');bg.addColorStop(1,'#5a452b');
+    c.fillStyle=bg;c.beginPath();c.arc(cx0,cy0,R*1.1,0,6.283);c.fill();
+    // ivory face
+    var fg=c.createRadialGradient(cx0-R*.2,cy0-R*.2,4,cx0,cy0,R);
+    fg.addColorStop(0,'#f4eedf');fg.addColorStop(1,'#ded4be');
+    c.fillStyle=fg;c.beginPath();c.arc(cx0,cy0,R,0,6.283);c.fill();
+    c.strokeStyle='#6e5b40';c.lineWidth=1;c.beginPath();c.arc(cx0,cy0,R*.96,0,6.283);c.stroke();
+    // screws
+    for(var s=0;s<4;s++){var sa=s*Math.PI/2+.785;
+      c.fillStyle='#5a452b';c.beginPath();c.arc(cx0+Math.cos(sa)*R*1.05,cy0+Math.sin(sa)*R*1.05,2.4,0,6.283);c.fill()}
+    var a0=Math.PI*.75,a1=Math.PI*2.25;
+    // ticks
+    for(var i=0;i<=40;i++){
+      var f=i/40,a=a0+f*(a1-a0),major=i%5===0;
+      c.strokeStyle=major?'#3b3126':'#8a7a62';c.lineWidth=major?1.4:.7;
+      c.beginPath();c.moveTo(cx0+Math.cos(a)*R*(major?.74:.82),cy0+Math.sin(a)*R*(major?.74:.82));
+      c.lineTo(cx0+Math.cos(a)*R*.9,cy0+Math.sin(a)*R*.9);c.stroke();
+    }
+    // numerals
+    c.fillStyle='#3b3126';c.font=(sz>150?'9px':'7px')+' ui-monospace,Menlo,Consolas,monospace';c.textAlign='center';c.textBaseline='middle';
+    var lo=altMode?d.min*d.alt.fac+ (d.alt.min-d.min*d.alt.fac):d.min;
+    for(var k=0;k<=4;k++){
+      var v=altMode?(d.alt.min+(d.alt.max-d.alt.min)*k/4):(d.min+(d.max-d.min)*k/4);
+      var ang=a0+k/4*(a1-a0);
+      c.fillText(Math.round(v),cx0+Math.cos(ang)*R*.61,cy0+Math.sin(ang)*R*.61);
+    }
+    // colored arc
+    c.strokeStyle=d.color;c.lineWidth=2.4;c.beginPath();c.arc(cx0,cy0,R*.86,a0,a0+(a1-a0)*Math.max(0,Math.min(1,(d.val-d.min)/(d.max-d.min))));c.stroke();
+    // needle
+    var frac=Math.max(0,Math.min(1,(d.val-d.min)/(d.max-d.min))),na=a0+frac*(a1-a0);
+    c.save();c.translate(cx0,cy0);c.rotate(na);
+    c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.moveTo(-R*.12,2);c.lineTo(R*.8,3);c.lineTo(R*.8,5);c.lineTo(-R*.12,4);c.fill();
+    c.fillStyle='#2a2119';c.beginPath();c.moveTo(-R*.12,-2.2);c.lineTo(R*.82,0);c.lineTo(-R*.12,2.2);c.closePath();c.fill();
+    c.restore();
+    c.fillStyle='#b08b52';c.beginPath();c.arc(cx0,cy0,R*.07,0,6.283);c.fill();
+    c.fillStyle='#2a2119';c.beginPath();c.arc(cx0,cy0,R*.03,0,6.283);c.fill();
+    // digital readout window
+    var disp=altMode?(d.val*d.alt.fac).toFixed(d.dec):d.val.toFixed(d.dec);
+    c.fillStyle='#2c241c';c.fillRect(cx0-R*.34,cy0+R*.28,R*.68,R*.18);
+    c.fillStyle='#e5c98e';c.font='700 '+(sz>150?'11px':'8px')+' ui-monospace,Menlo,Consolas,monospace';
+    c.fillText(disp+' '+(altMode?d.alt.unit:d.unit),cx0,cy0+R*.37);
+    document.getElementById('u-'+d.id).textContent=altMode?d.alt.unit:d.unit;
+  }
+  function drawHist(){
+    var cv=document.getElementById('hist'),dpr=Math.min(window.devicePixelRatio||1,2),w=cv.clientWidth||600,h=54;
+    if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+    var c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
+    c.strokeStyle='rgba(217,189,140,.14)';c.lineWidth=1;
+    for(var g=0;g<w;g+=30){c.beginPath();c.moveTo(g,0);c.lineTo(g,h);c.stroke()}
+    defs.forEach(function(d,di){
+      var colors=['#d9bd8c','#c9855a','#9cb6a4','#d8a06a'];
+      c.strokeStyle=colors[di];c.lineWidth=1.3;c.beginPath();
+      history.forEach(function(row,i){
+        var x=i/Math.max(1,history.length-1)*w,y=h-((row[di]-d.min)/(d.max-d.min))*(h-12)-6;
+        if(i===0)c.moveTo(x,y);else c.lineTo(x,y);
+      });
+      c.stroke();
+    });
+  }
+  function tick(){
+    t+=.05;
+    defs.forEach(function(d,i){
+      var drift=Math.sin(t*(.12+i*.05)+i*2)*.12;
+      d.val+=drift+((d.min+d.max)/2-d.val)*.0012+(Math.random()-.5)*(i===1?.28:.08);
+      d.val=Math.max(d.min+1,Math.min(d.max-1,d.val));
+      drawDial(d,cvs[d.id]);
+    });
+    history.push(defs.map(function(d){return d.val}));if(history.length>90)history.shift();
+    drawHist();
+    var now=new Date();
+    document.getElementById('clock').textContent=now.toLocaleDateString()+' · '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0')+':'+String(now.getSeconds()).padStart(2,'0');
+    document.getElementById('trend').textContent=defs[0].val>1017?'RISING':defs[0].val<1010?'FALLING':'STEADY';
+    requestAnimationFrame(tick);
+  }
+  document.getElementById('dials').addEventListener('click',function(){altMode=!altMode});
+  addEventListener('resize',function(){});
+  tick();
+})();
+</script>
+</body>
+</html>

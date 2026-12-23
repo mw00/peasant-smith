@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type Specimen Atelier</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden;background:#f4f0e6;color:#1c1a17;font-family:ui-monospace,Menlo,Consolas,monospace}
+header{border-bottom:2px solid #1c1a17;padding:12px clamp(14px,3vw,32px);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-family:Georgia,serif;font-size:clamp(19px,3vw,30px);letter-spacing:-.02em}
+header span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#777063}
+#wrap{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 62px)}
+#panel{border-right:1px solid #cfc7b6;padding:18px 16px;background:#ece7db}
+#panel label{display:block;margin:0 0 14px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+#panel label b{display:flex;justify-content:space-between;margin-bottom:5px;font-weight:600}
+#panel input[type=range]{width:100%;accent-color:#c8512b}
+#panel select,#panel input[type=text]{width:100%;padding:6px 7px;background:#f7f4eb;border:1px solid #1c1a17;color:#1c1a17;font:inherit;font-size:12px}
+#panel button{width:100%;margin-top:4px;padding:8px;background:#1c1a17;color:#f4f0e6;border:0;font:inherit;font-size:10px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+#panel button:hover{background:#c8512b}
+#sheet{padding:clamp(14px,3vw,34px);overflow:hidden}
+.tag{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9a4a2c;border-bottom:1px solid #cfc7b6;padding-bottom:5px;margin:24px 0 12px}
+.tag:first-child{margin-top:0}
+#heroWrap{position:relative;border:1px solid #cfc7b6;background:#f9f6ee;padding:clamp(12px,3vw,28px);overflow:hidden;min-height:170px}
+#hero{font-family:var(--fam);font-size:clamp(38px,8vw,var(--size));font-weight:var(--weight);letter-spacing:var(--track);line-height:var(--lead);word-break:break-word;position:relative;z-index:2}
+.guides{position:absolute;inset:0;pointer-events:none;z-index:1}
+.guides i{position:absolute;left:0;right:0;height:1px;background:#c8512b;opacity:.22}
+#waterfall div{border-bottom:1px dotted #cfc7b6;padding:6px 0;font-family:var(--fam);font-weight:var(--weight);letter-spacing:var(--track);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#glyphs{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:1px;background:#cfc7b6;border:1px solid #cfc7b6}
+#glyphs span{background:#f9f6ee;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-family:var(--fam);font-size:clamp(18px,3.4vw,32px);font-weight:var(--weight)}
+#pairs{display:flex;flex-wrap:wrap;gap:6px}
+#pairs span{border:1px solid #cfc7b6;padding:4px 8px;background:#f9f6ee;font-family:var(--fam);font-size:22px;letter-spacing:var(--track)}
+@media(max-width:760px){#wrap{grid-template-columns:1fr}#panel{border-right:0;border-bottom:1px solid #cfc7b6;display:grid;grid-template-columns:1fr 1fr;gap:0 14px}#panel label.big{grid-column:1/-1}#panel button{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><h1>Type Specimen Atelier</h1><span>SHEET 045 · SYSTEM FACE STUDY · ALL MEASUREMENTS LIVE</span></header>
+<div id="wrap">
+  <aside id="panel">
+    <label class="big"><b>TEXT <span id="vtext">EDIT</span></b><input id="text" type="text" value="Sphinx of black quartz, judge my vow"></label>
+    <label><b>SIZE <span id="vsize">64 px</span></b><input id="size" type="range" min="24" max="130" value="64"></label>
+    <label><b>TRACKING <span id="vtrack">0.00 em</span></b><input id="track" type="range" min="-6" max="30" value="0"></label>
+    <label><b>WEIGHT <span id="vweight">400</span></b><input id="weight" type="range" min="200" max="900" step="100" value="400"></label>
+    <label><b>LEADING <span id="vlead">1.15</span></b><input id="lead" type="range" min="80" max="190" value="115"></label>
+    <label><b>FAMILY</b><select id="fam"><option value="Georgia,serif">SERIF · GEORGIA</option><option value="Helvetica,Arial,sans-serif">SANS · HELVETICA</option><option value="'Courier New',monospace">MONO · COURIER</option><option value="'Times New Roman',serif">SERIF · TIMES</option></select></label>
+    <button id="reset">RESET SPECIMEN</button>
+  </aside>
+  <main id="sheet">
+    <div class="tag">01 / LIVE SETTING — <span id="metaline">64 PX · 400 · 0.00 EM</span></div>
+    <div id="heroWrap"><div class="guides"><i style="top:18%"></i><i style="top:44%"></i><i style="top:68%"></i><i style="top:88%"></i></div><div id="hero">Sphinx of black quartz, judge my vow</div></div>
+    <div class="tag">02 / SIZE WATERFALL</div>
+    <div id="waterfall"></div>
+    <div class="tag">03 / GLYPH REPERTOIRE</div>
+    <div id="glyphs"></div>
+    <div class="tag">04 / KERNING &amp; PAIRING</div>
+    <div id="pairs"></div>
+    <div class="tag">05 / COLOPHON</div>
+    <p style="font-family:Georgia,serif;font-size:13px;line-height:1.6;max-width:62ch">A specimen sheet exists to make the invisible decisions of a typeface visible: the rhythm of counters, the tension between two adjacent letters, the way a line breathes when leading opens. Adjust the controls and watch the same sentence become an argument, a headline, or a whisper.</p>
+  </main>
+</div>
+<script>
+(function(){
+  var S=document.documentElement.style;
+  var el=function(id){return document.getElementById(id)};
+  var state={size:64,track:0,weight:400,lead:115,fam:'Georgia,serif',text:'Sphinx of black quartz, judge my vow'};
+  function apply(){
+    S.setProperty('--size',state.size+'px');
+    S.setProperty('--track',(state.track/100)+'em');
+    S.setProperty('--weight',state.weight);
+    S.setProperty('--lead',(state.lead/100));
+    S.setProperty('--fam',state.fam);
+    el('hero').textContent=state.text;
+    el('vsize').textContent=state.size+' px';
+    el('vtrack').textContent=(state.track/100).toFixed(2)+' em';
+    el('vweight').textContent=state.weight;
+    el('vlead').textContent=(state.lead/100).toFixed(2);
+    el('metaline').textContent=state.size+' PX · '+state.weight+' · '+(state.track/100).toFixed(2)+' EM · '+(state.lead/100).toFixed(2)+' LEADING';
+    var sizes=[state.size,Math.round(state.size*.72),Math.round(state.size*.5),Math.round(state.size*.36),Math.round(state.size*.25)];
+    el('waterfall').innerHTML=sizes.map(function(s){return '<div style="font-size:'+s+'px">'+state.text.replace(/</g,'&lt;')+'</div>'}).join('');
+  }
+  el('glyphs').innerHTML=('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789&@#?%').split('').map(function(c){return '<span>'+c+'</span>'}).join('');
+  var pairs=['AV','VA','To','Ta','We','Ly','fi','fl','rt','Wa','Yo','QU','AE','OE','ng','67'];
+  el('pairs').innerHTML=pairs.map(function(p){return '<span>'+p+'</span>'}).join('');
+  el('text').addEventListener('input',function(e){state.text=e.target.value||' ';apply()});
+  ['size','track','weight','lead'].forEach(function(k){el(k).addEventListener('input',function(e){state[k]=+e.target.value;apply()})});
+  el('fam').addEventListener('change',function(e){state.fam=e.target.value;apply()});
+  el('reset').addEventListener('click',function(){
+    state={size:64,track:0,weight:400,lead:115,fam:'Georgia,serif',text:'Sphinx of black quartz, judge my vow'};
+    el('text').value=state.text;el('fam').value=state.fam;
+    ['size','track','weight','lead'].forEach(function(k){el(k).value=state[k]});
+    apply();
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

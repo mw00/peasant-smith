@@ -1,0 +1,5 @@
+TITLE: Velvet Curtain
+PROMPT: A heavy crimson-aubergine velvet curtain gathered on a brass rod above a dimly lit stage, its pleats catching warm footlight along the ridges and falling into deep shadow in the folds. The fabric must sway with genuine weight when a gust crosses it, gather into vertical flutes along the top rings, and answer a pointer tug with slow, inelastic ripples down the hem.
+DESCRIPTION: A Verlet-integrated spring-mesh cloth with gathered top pinning, structural, shear and bending constraints, wind gusts, pleat-based velvet shading, gold braid hem, tassels and a soft cast shadow on the backdrop.
+TECHNIQUES: Verlet integration, iterative distance constraints, gathered pleat shading, wind field, cast shadow and textile trim
+INTERACTION: Drag a point on the cloth to pull it, stir with the pointer to raise gusts, scroll to set steady wind, press Space for a strong gust, and R to rehang.

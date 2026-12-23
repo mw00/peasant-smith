@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variable Weight Wave</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101b26;color:#d9d3c3;font-family:ui-monospace,Menlo,Consolas,monospace}
+#wave{position:fixed;inset:0;display:block;cursor:crosshair}
+.hud{position:fixed;z-index:2;pointer-events:none;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7f8fa0}
+.tl{top:18px;left:22px}.tr{top:18px;right:22px;text-align:right}.bl{bottom:18px;left:22px}
+.hud b{color:#e9c46a;font-weight:600}
+.panel{position:fixed;z-index:3;bottom:16px;right:18px;display:flex;gap:12px;align-items:center;background:rgba(16,27,38,.86);border:1px solid #2d4255;padding:7px 12px;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.panel input{width:64px;accent-color:#e9c46a}
+.panel button{background:none;border:1px solid #e9c46a;color:#e9c46a;padding:5px 7px;font:inherit;cursor:pointer}
+@media(max-width:520px){.panel{left:12px;right:12px;justify-content:center;gap:8px}.panel input{width:46px}.tr{display:none}}
+</style>
+</head>
+<body>
+<canvas id="wave"></canvas>
+<div class="hud tl"><b>047</b> · SYNTHETIC WEIGHT WAVE<br>STROKE THICKNESS AS AMPLITUDE</div>
+<div class="hud tr">MOVE POINTER TO SWELL<br>CLICK TO CHANGE PHRASE</div>
+<div class="hud bl">WEIGHT IS A FUNCTION OF POSITION</div>
+<div class="panel"><label>AMP <input id="amp" type="range" min="10" max="100" value="58"></label><label>FREQ <input id="freq" type="range" min="10" max="100" value="42"></label><button id="phrase">PHRASE</button></div>
+<script>
+(function(){
+  var cv=document.getElementById('wave'),cx=cv.getContext('2d'),W=0,H=0,DPR=1;
+  var phrases=["WEIGHT IS A WAVE THAT LEARNS TO STAND STILL ","TYPE BREATHES WHEN THE BASELINE BENDS ","FORM FOLLOWS FORCE FOLLOWS FORM "];
+  var pi=0,time=0,amp=.58,freq=.42,mouseX=-999,mouseY=-999,energy=0;
+  function resize(){DPR=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+    cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(DPR,0,0,DPR,0,0)}
+  resize();addEventListener('resize',resize);
+  function draw(){
+    time+=.012;
+    cx.fillStyle='#101b26';cx.fillRect(0,0,W,H);
+    // fine horizontal staff lines
+    var rows=Math.max(5,Math.min(11,Math.floor(H/68)));
+    cx.strokeStyle='rgba(217,211,195,.06)';cx.lineWidth=1;
+    for(var r=0;r<rows;r++){
+      var y=H*(r+.5)/rows;
+      cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke();
+    }
+    var base=phrases[pi],len=base.length;
+    var fs=Math.max(15,Math.min(46,W/22));
+    cx.textAlign='center';cx.textBaseline='middle';
+    for(var rw=0;rw<rows;rw++){
+      var y0=H*(rw+.5)/rows;
+      var rowShift=rw*1.7;
+      var n=Math.ceil(W/(fs*.62))+4;
+      for(var i=0;i<n;i++){
+        var x=(i*fs*.62+rowShift*fs*.2+time*fs*.9)%(W+fs*2)-fs;
+        var ph=x/W*Math.PI*2*(1.2+freq*4)-time*1.6+rw*.75;
+        var w=(Math.sin(ph)+1)*.5;
+        var dM=Math.hypot(x-mouseX,y0-mouseY);
+        var local=dM<190?(1-dM/190)*1.4:0;
+        energy+=(local-energy)*.02;
+        var wt=Math.max(0,Math.min(1,w*amp+local*.7));
+        var dy=Math.sin(ph*1.3+rw)*fs*(.28+amp*.42)-local*14;
+        var ch=base[(i+rw*5)%len];
+        var size=fs*(.78+wt*.55);
+        cx.save();cx.translate(x,y0+dy);
+        cx.rotate(Math.cos(ph)*.12);
+        cx.font='700 '+size.toFixed(1)+'px Georgia,serif';
+        // synthetic weight: layered stroke thickening
+        cx.lineJoin='round';cx.miterLimit=2;
+        cx.strokeStyle=rw%3===0?'rgba(233,196,106,'+(.18+wt*.5)+')':'rgba(217,211,195,'+(.12+wt*.42)+')';
+        cx.lineWidth=wt*size*.24;
+        cx.strokeText(ch,0,0);
+        cx.fillStyle=rw%3===0?'#e9c46a':(rw%2===0?'#d9d3c3':'#8ba6b8');
+        cx.globalAlpha=.38+wt*.62;
+        cx.fillText(ch,0,0);
+        cx.restore();
+      }
+    }
+    // luminous envelope curves
+    for(var e=0;e<2;e++){
+      cx.beginPath();
+      for(var xx=0;xx<=W;xx+=8){
+        var p=xx/W*Math.PI*2*(1.2+freq*4)-time*1.6+e*.9;
+        var yy=H*.5+Math.sin(p*1.3)*H*(.14+amp*.12)*(e?-.6:1);
+        if(xx===0)cx.moveTo(xx,yy);else cx.lineTo(xx,yy);
+      }
+      cx.strokeStyle=e?'rgba(233,196,106,.22)':'rgba(139,166,184,.18)';cx.lineWidth=1;cx.stroke();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+  addEventListener('pointermove',function(e){mouseX=e.clientX;mouseY=e.clientY});
+  addEventListener('pointerleave',function(){mouseX=-999;mouseY=-999});
+  document.getElementById('amp').addEventListener('input',function(e){amp=+e.target.value/100});
+  document.getElementById('freq').addEventListener('input',function(e){freq=+e.target.value/100});
+  document.getElementById('phrase').addEventListener('click',function(){pi=(pi+1)%phrases.length});
+  cv.addEventListener('click',function(){pi=(pi+1)%phrases.length});
+})();
+</script>
+</body>
+</html>

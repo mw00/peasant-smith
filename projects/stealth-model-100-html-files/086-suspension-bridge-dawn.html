@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suspension Bridge at Dawn</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #1d2533; }
+body { font-family: "Iowan Old Style", Palatino, Georgia, serif; color: #f0e7d8; }
+canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
+.hud { position: fixed; left: clamp(14px, 3vw, 30px); top: clamp(14px, 3vw, 28px); pointer-events: none; }
+.hud .k { font: 10px "Helvetica Neue", Arial, sans-serif; letter-spacing: .3em; text-transform: uppercase; color: #e7b47c; }
+h1 { margin: 7px 0 2px; font-weight: 400; font-size: clamp(21px, 3.6vw, 36px); letter-spacing: -.02em; }
+.hud em { font-size: clamp(11px, 1.4vw, 13px); color: #c0c6cc; }
+.clock { position: fixed; right: clamp(14px, 3vw, 30px); top: clamp(14px, 3vw, 28px); font: 11px "Helvetica Neue", Arial, sans-serif; letter-spacing: .2em; color: #e7b47c; pointer-events: none; }
+.foot { position: fixed; left: clamp(14px, 3vw, 30px); bottom: clamp(12px, 2.5vw, 22px); font: 10px "Helvetica Neue", Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #c0c6cc; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Suspension bridge in dawn fog with passing vehicle lights"></canvas>
+<div class="hud"><div class="k">Plate 086 · Before sunrise</div><h1>The Crossing at Dawn</h1><em>steel, cable, and the last of the night traffic</em></div>
+<div class="clock" id="clk">04:52</div>
+<div class="foot">Move to shift the light · Click to send a car · ↑ ↓ for the hour</div>
+<script>
+(function(){
+  var c = document.getElementById('c'), ctx = c.getContext('2d');
+  var W = 0, H = 0, DPR = 1, dawn = 0.42, mx = 0.65, my = 0.5, t = 0;
+  var cars = [], fog = [];
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); ctx.setTransform(DPR,0,0,DPR,0,0);
+    fog = [];
+    for (var i = 0; i < 18; i++) fog.push({ x: Math.random() * W, y: H * (0.48 + Math.random() * 0.3), w: W * (0.25 + Math.random() * 0.45), h: H * (0.03 + Math.random() * 0.07), v: (Math.random() - 0.5) * 0.3, a: 0.03 + Math.random() * 0.07 });
+    if (!cars.length) for (var k = 0; k < 9; k++) cars.push(makeCar(Math.random()));
+  }
+  function makeCar(u){ return { u: u, dir: Math.random() < 0.5 ? 1 : -1, sp: 0.00016 + Math.random() * 0.00016, warm: Math.random() < 0.5 }; }
+  function lerp(a, b, x){ return a + (b - a) * x; }
+  function rgb(a, b, f){ return 'rgb(' + Math.round(lerp(a[0],b[0],f)) + ',' + Math.round(lerp(a[1],b[1],f)) + ',' + Math.round(lerp(a[2],b[2],f)) + ')'; }
+  function deckY(){ return H * 0.68; }
+  function towerX(i){ return i === 0 ? W * 0.19 : W * 0.81; }
+  function cableY(x){
+    var x1 = towerX(0), x2 = towerX(1), top = H * 0.27, low = deckY() - H * 0.035;
+    if (x < x1){ var u = x / x1; return lerp(top, H * 0.56, Math.pow(1 - u, 1.3)); }
+    if (x > x2){ var u2 = (x - x2) / (W - x2); return lerp(top, H * 0.56, Math.pow(u2, 1.3)); }
+    var n = (x - x1) / (x2 - x1), a = 0.28;
+    var cat = (Math.cosh((n - 0.5) / a) - Math.cos(0.5 / a)) / (Math.cosh(0.5 / a) - Math.cos(0.5 / a));
+    return low + (top - low) * cat;
+  }
+  function draw(){
+    var d = Math.max(0, Math.min(1, dawn));
+    var sky = ctx.createLinearGradient(0, 0, 0, H * 0.72);
+    sky.addColorStop(0, rgb([14,22,40], [72,104,138], d));
+    sky.addColorStop(0.55, rgb([40,47,71], [214,154,126], d));
+    sky.addColorStop(0.85, rgb([66,60,79], [246,206,159], d));
+    sky.addColorStop(1, rgb([88,74,84], [250,224,186], d));
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+    var sunX = W * mx, sunY = H * (0.62 - d * 0.24 + (my - 0.5) * 0.2);
+    var halo = ctx.createRadialGradient(sunX, sunY, 2, sunX, sunY, Math.min(W, H) * 0.42);
+    halo.addColorStop(0, 'rgba(255,235,180,' + (0.25 + d * 0.5) + ')');
+    halo.addColorStop(0.3, 'rgba(248,180,125,' + (0.1 + d * 0.25) + ')');
+    halo.addColorStop(1, 'rgba(248,180,125,0)');
+    ctx.fillStyle = halo; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255,244,206,' + (0.35 + d * 0.6) + ')';
+    ctx.beginPath(); ctx.arc(sunX, sunY, Math.min(W, H) * (0.016 + d * 0.012), 0, 6.283); ctx.fill();
+    var waterY = deckY() + H * 0.1;
+    var wg = ctx.createLinearGradient(0, waterY, 0, H);
+    wg.addColorStop(0, rgb([24,32,49], [96,112,124], d));
+    wg.addColorStop(1, rgb([11,17,29], [44,56,68], d));
+    ctx.fillStyle = wg; ctx.fillRect(0, waterY, W, H - waterY);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (var s = 0; s < 46; s++){
+      var yy = waterY + s / 46 * (H - waterY);
+      var spread = (s / 46) * Math.min(W, H) * 0.14;
+      var xx = sunX + Math.sin(t * 0.001 + s * 0.9) * spread;
+      ctx.fillStyle = 'rgba(255,216,158,' + ((1 - s / 46) * (0.05 + d * 0.12)) + ')';
+      ctx.fillRect(xx - spread * 0.5, yy, spread * (0.3 + (s % 4) * 0.15), 1.2);
+    }
+    ctx.restore();
+    var steel = rgb([28,34,46], [58,58,62], d);
+    ctx.strokeStyle = steel;
+    for (var ti = 0; ti < 2; ti++){
+      var tx = towerX(ti), tw = Math.max(8, W * 0.014), topY = H * 0.22, botY = deckY() + H * 0.09;
+      ctx.fillStyle = steel;
+      ctx.beginPath(); ctx.moveTo(tx - tw * 0.75, botY); ctx.lineTo(tx - tw * 0.35, topY);
+      ctx.lineTo(tx + tw * 0.35, topY); ctx.lineTo(tx + tw * 0.75, botY); ctx.closePath(); ctx.fill();
+      ctx.fillRect(tx - tw * 1.5, topY + H * 0.04, tw * 3, H * 0.014);
+      ctx.fillRect(tx - tw * 1.2, deckY() - H * 0.02, tw * 2.4, H * 0.012);
+      ctx.strokeStyle = 'rgba(225,200,170,0.18)'; ctx.lineWidth = 1;
+      for (var r = 0; r < 14; r++){
+        var ry = topY + (botY - topY) * r / 14;
+        ctx.beginPath(); ctx.moveTo(tx - tw * 0.5, ry); ctx.lineTo(tx + tw * 0.5, ry + H * 0.015); ctx.stroke();
+      }
+      ctx.strokeStyle = steel;
+    }
+    ctx.lineWidth = Math.max(1.6, W * 0.0022); ctx.strokeStyle = steel;
+    ctx.beginPath();
+    for (var x = 0; x <= W; x += 6){ var cy = cableY(x); x ? ctx.lineTo(x, cy) : ctx.moveTo(x, cy); }
+    ctx.stroke();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = rgb([40,48,62], [78,76,78], d);
+    for (var vx = W * 0.02; vx < W; vx += Math.max(11, W * 0.019)){
+      var cy2 = cableY(vx);
+      if (cy2 > deckY() - 4) continue;
+      ctx.beginPath(); ctx.moveTo(vx, cy2); ctx.lineTo(vx, deckY()); ctx.stroke();
+    }
+    ctx.fillStyle = rgb([24,28,38], [48,47,50], d);
+    ctx.fillRect(0, deckY(), W, H * 0.026);
+    ctx.fillStyle = 'rgba(240,190,130,0.25)'; ctx.fillRect(0, deckY(), W, 1.5);
+    ctx.strokeStyle = 'rgba(24,28,38,0.8)'; ctx.lineWidth = 1.4;
+    for (var sx = 0; sx < W; sx += 14){ ctx.beginPath(); ctx.moveTo(sx, deckY() + H * 0.026); ctx.lineTo(sx + 7, waterY + 4); ctx.stroke(); }
+    cars.forEach(function(car){
+      var cx = car.u * W;
+      ctx.save(); ctx.translate(cx, deckY() - 2);
+      ctx.fillStyle = '#171b22'; ctx.fillRect(-7, -5, 14, 5);
+      ctx.globalCompositeOperation = 'lighter';
+      var dir = car.dir;
+      var col = car.warm ? '255,214,142' : '255,244,214';
+      var g = ctx.createRadialGradient(dir * 9, -3, 0, dir * 9, -3, 24);
+      g.addColorStop(0, 'rgba(' + col + ',0.9)'); g.addColorStop(1, 'rgba(' + col + ',0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(dir * 9, -3, 24, 0, 6.283); ctx.fill();
+      ctx.fillStyle = 'rgba(255,90,70,0.85)'; ctx.beginPath(); ctx.arc(-dir * 8, -3, 2.2, 0, 6.283); ctx.fill();
+      ctx.restore();
+      var ref = ctx.createLinearGradient(0, waterY, 0, waterY + 55);
+      ref.addColorStop(0, 'rgba(' + col + ',0.22)'); ref.addColorStop(1, 'rgba(' + col + ',0)');
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = ref;
+      ctx.fillRect(cx - 2, waterY, 4, 55); ctx.restore();
+    });
+    fog.forEach(function(f){
+      f.x += f.v;
+      if (f.x > W + f.w) f.x = -f.w; if (f.x < -f.w) f.x = W + f.w;
+      var fg = ctx.createRadialGradient(f.x, f.y, 1, f.x, f.y, f.w * 0.5);
+      fg.addColorStop(0, 'rgba(226,225,218,' + (f.a * (1.2 - d * 0.55)) + ')');
+      fg.addColorStop(1, 'rgba(226,225,218,0)');
+      ctx.fillStyle = fg; ctx.save(); ctx.translate(f.x, f.y); ctx.scale(1, f.h / (f.w * 0.5));
+      ctx.beginPath(); ctx.arc(0, 0, f.w * 0.5, 0, 6.283); ctx.fill(); ctx.restore();
+    });
+  }
+  function loop(ts){
+    t = ts;
+    cars.forEach(function(car){ car.u += car.dir * car.sp * (1 + Math.sin(t * 0.0002) * 0.1); if (car.u > 1.08) car.u = -0.08; if (car.u < -0.08) car.u = 1.08; });
+    draw();
+    var mins = Math.round(4 * 60 + 52 + dawn * 66);
+    document.getElementById('clk').textContent = String(Math.floor(mins / 60)).padStart(2,'0') + ':' + String(mins % 60).padStart(2,'0');
+    requestAnimationFrame(loop);
+  }
+  c.addEventListener('pointermove', function(e){ mx = e.clientX / W; my = e.clientY / H; });
+  c.addEventListener('click', function(){ cars.push(makeCar(Math.random() < 0.5 ? -0.04 : 1.04)); if (cars.length > 22) cars.shift(); });
+  window.addEventListener('keydown', function(e){ if (e.key === 'ArrowUp') dawn = Math.min(1, dawn + 0.08); if (e.key === 'ArrowDown') dawn = Math.max(0, dawn - 0.08); });
+  window.addEventListener('resize', resize);
+  resize(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

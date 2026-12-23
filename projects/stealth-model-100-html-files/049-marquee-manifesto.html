@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marquee Manifesto</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e8e4d9;color:#171614;font-family:Impact,"Arial Narrow",Helvetica,sans-serif}
+#room{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;gap:0;transform-style:preserve-3d;transition:filter .4s}
+.band{position:relative;width:110vw;margin-left:-5vw;overflow:hidden;white-space:nowrap;border-top:1px solid #171614;display:flex;align-items:center;will-change:transform}
+.band:last-child{border-bottom:1px solid #171614}
+.track{display:inline-flex;align-items:center;white-space:nowrap;will-change:transform}
+.track span{padding:0 .22em;display:inline-block}
+.fill{background:#171614;color:#e8e4d9;font-size:clamp(38px,8.5vw,112px);line-height:1.04;letter-spacing:-.02em}
+.outline{background:#e8e4d9;color:transparent;-webkit-text-stroke:1.4px #171614;font-size:clamp(34px,7.4vw,96px);line-height:1.02;text-transform:uppercase}
+.red{background:#c83222;color:#f4efe4;font-size:clamp(26px,5.2vw,68px);line-height:1.08;letter-spacing:.02em}
+.thin{background:#ded9cb;color:#171614;font:600 clamp(12px,1.7vw,20px)/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;padding:.32em 0}
+.inv{background:#171614;color:#e8e4d9;font-size:clamp(22px,4.2vw,54px);line-height:1.1}
+#grain{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:.32;background:repeating-linear-gradient(0deg,rgba(0,0,0,.04) 0 1px,transparent 1px 3px)}
+.hud{position:fixed;z-index:5;font:10px/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
+.tl{top:14px;left:18px;background:#e8e4d9;padding:3px 6px;border:1px solid #171614}
+.br{bottom:14px;right:18px;background:#e8e4d9;padding:3px 6px;border:1px solid #171614}
+#room.inverted{filter:invert(1)}
+@media(max-width:520px){.hud{font-size:9px}.outline{-webkit-text-stroke:1px #171614}}
+</style>
+</head>
+<body>
+<div id="room"></div>
+<div id="grain"></div>
+<div class="hud tl"><b>049</b> · MARQUEE MANIFESTO · PRESS SPACE TO HALT</div>
+<div class="hud br" id="speed">VELOCITY 1.0× · CLICK TO INVERT</div>
+<script>
+(function(){
+  var room=document.getElementById('room');
+  var texts=[
+    {cls:'fill',txt:'TYPE IS A PUBLIC UTILITY · ',v:42,dir:1},
+    {cls:'outline',txt:'NOTHING IS FIXED EXCEPT THE GRID · ',v:-30,dir:-1},
+    {cls:'thin',txt:'WE DECLARE THE MARGIN OPEN · EVERY EDGE IS A BEGINNING · ',v:56,dir:1},
+    {cls:'red',txt:'NO HEROES ONLY LETTERS · ',v:68,dir:-1},
+    {cls:'fill',txt:'READ IT TWICE READ IT MOVING · ',v:36,dir:1},
+    {cls:'inv',txt:'THE LINE BELONGS TO WHOEVER WALKS IT · ',v:-48,dir:-1},
+    {cls:'outline',txt:'MAKE IT LOUD MAKE IT LEGIBLE · ',v:26,dir:1},
+    {cls:'thin',txt:'SLOW DOWN / SPEED UP / INVERT / REPEAT · ',v:74,dir:-1}
+  ];
+  var bands=[],paused=false,speed=1,tiltX=0,tiltY=0,tX=0,tY=0,last=performance.now();
+  texts.forEach(function(cfg){
+    var b=document.createElement('div');b.className='band';
+    var tr=document.createElement('div');tr.className='track';
+    var content=cfg.txt.repeat(4);
+    for(var k=0;k<2;k++){
+      var sp=document.createElement('span');sp.className=cfg.cls;sp.textContent=content;tr.appendChild(sp);
+    }
+    b.appendChild(tr);room.appendChild(b);bands.push({tr:tr,off:0,v:cfg.v,dir:cfg.dir,w:0});
+  });
+  function measure(){bands.forEach(function(b){b.w=b.tr.scrollWidth/2||1})}
+  measure();addEventListener('resize',measure);
+  function frame(now){
+    var dt=Math.min(.05,(now-last)/1000);last=now;
+    tX+=(tiltX-tX)*.07;tY+=(tiltY-tY)*.07;
+    room.style.transform='perspective(1100px) rotateX('+tX.toFixed(2)+'deg) rotateY('+tY.toFixed(2)+'deg)';
+    if(!paused)for(var i=0;i<bands.length;i++){
+      var b=bands[i];b.off=(b.off+b.dir*b.v*speed*dt)%b.w;
+      if(b.off<0)b.off+=b.w;
+      b.tr.style.transform='translate3d('+(-b.off).toFixed(1)+'px,0,0)';
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  addEventListener('pointermove',function(e){tiltY=(e.clientX/innerWidth-.5)*7;tiltX=(.5-e.clientY/innerHeight)*7});
+  addEventListener('pointerleave',function(){tiltX=0;tiltY=0});
+  function halt(){paused=!paused;document.getElementById('speed').textContent=(paused?'HALTED · ':'VELOCITY '+speed.toFixed(1)+'× · ')+'CLICK TO INVERT'}
+  room.addEventListener('click',function(){room.classList.toggle('inverted')});
+  addEventListener('keydown',function(e){
+    if(e.code==='Space'){e.preventDefault();halt()}
+    else if(e.key==='ArrowUp'){speed=Math.min(3,speed+.25);document.getElementById('speed').textContent='VELOCITY '+speed.toFixed(1)+'× · CLICK TO INVERT'}
+    else if(e.key==='ArrowDown'){speed=Math.max(.2,speed-.25);document.getElementById('speed').textContent='VELOCITY '+speed.toFixed(1)+'× · CLICK TO INVERT'}
+    else if(e.key==='i'||e.key==='I')room.classList.toggle('inverted');
+  });
+})();
+</script>
+</body>
+</html>

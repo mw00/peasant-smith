@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perpetual Calendar</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#eae5d8;color:#25231e;font-family:Georgia,serif;overflow-x:hidden}
+#wrap{max-width:860px;margin:0 auto;padding:clamp(14px,3vw,30px)}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:2px solid #25231e;padding-bottom:10px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(24px,5vw,42px);font-weight:400;letter-spacing:-.02em}
+h1 b{font-style:italic;color:#a64b2c;font-weight:400}
+#nav{display:flex;gap:6px;align-items:center}
+#nav button{background:none;border:1px solid #25231e;padding:7px 10px;font:10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+#nav button:hover{background:#25231e;color:#eae5d8}
+#main{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:22px;margin-top:18px}
+#grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid #25231e;border-left:1px solid #25231e;min-width:0}
+.dow{background:#dfd8c8;text-align:center;padding:6px 2px;font:9px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;border-right:1px solid #25231e;border-bottom:1px solid #25231e}
+.day{position:relative;min-width:0;overflow:hidden;min-height:clamp(54px,9vw,82px);padding:6px;border-right:1px solid #25231e;border-bottom:1px solid #25231e;cursor:pointer;background:#f5f1e6;display:flex;flex-direction:column;justify-content:space-between}
+.day.empty{background:#e5dfd1;cursor:default}
+.day .n{font-size:clamp(14px,2.4vw,20px)}
+.day.today{background:#efe3cf;box-shadow:inset 0 0 0 2px #a64b2c}
+.day.sel{background:#25231e;color:#f5f1e6}
+.day .season{font:7px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:0;color:#a64b2c;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.day.sel .season{color:#e0b983}
+canvas.moon{width:22px;height:22px;align-self:flex-end}
+#side{border-left:1px solid #cfc7b6;padding-left:18px;display:flex;flex-direction:column;gap:12px}
+#bigmoon{width:132px;height:132px;display:block}
+#detail{min-width:0;overflow-wrap:anywhere;font:11px/1.7 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
+#detail b{display:block;font:italic 20px/1.3 Georgia,serif;text-transform:none;letter-spacing:0;color:#a64b2c;margin-bottom:6px}
+.colophon{margin-top:20px;border-top:1px solid #25231e;padding-top:8px;font:10px/1.6 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:#7b7466}
+@media(max-width:680px){#main{grid-template-columns:minmax(0,1fr)}#side{border-left:0;border-top:1px solid #cfc7b6;padding:14px 0 0;flex-direction:row;align-items:center;gap:18px}#bigmoon{width:82px;height:82px}.day{min-height:48px;padding:4px}canvas.moon{width:16px;height:16px}}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header><div><div style="font:10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:#7b7466">PERPETUAL ALMANAC · 054</div><h1><span id="month">—</span> <b id="year">—</b></h1></div>
+    <div id="nav"><button id="prev">← PREV</button><button id="today">TODAY</button><button id="next">NEXT →</button></div>
+  </header>
+  <div id="main">
+    <div id="grid"></div>
+    <aside id="side"><canvas id="bigmoon"></canvas><div id="detail"></div></aside>
+  </div>
+  <div class="colophon">ARROWS CHANGE MONTH · CLICK A DAY FOR ITS LUNAR AGE · MOON PHASES COMPUTED FROM THE SYNODIC CYCLE</div>
+</div>
+<script>
+(function(){
+  var now=new Date(),curY=now.getFullYear(),curM=now.getMonth(),sel=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var dows=['S','M','T','W','T','F','S'],phaseNames=['New Moon','Waxing Crescent','First Quarter','Waxing Gibbous','Full Moon','Waning Gibbous','Last Quarter','Waning Crescent'];
+  var SYN=29.530588853, EPOCH=Date.UTC(2000,0,6,18,14);
+  function moonAge(d){
+    var t=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-EPOCH;
+    var days=t/86400000;
+    return ((days%SYN)+SYN)%SYN;
+  }
+  function phase(age){return age/SYN}
+  function drawMoon(cv,age){
+    var dpr=Math.min(window.devicePixelRatio||1,2),sz=cv.clientWidth||22;
+    if(cv.width!==Math.round(sz*dpr)||cv.height!==Math.round(sz*dpr)){cv.width=Math.round(sz*dpr);cv.height=Math.round(sz*dpr)}
+    var c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,sz,sz);
+    var r=sz*.44,cx0=sz/2,cy0=sz/2,p=phase(age);
+    c.fillStyle='#28251f';c.beginPath();c.arc(cx0,cy0,r,0,6.283);c.fill();
+    // terminator ellipse
+    var k=Math.cos(p*Math.PI*2); // 1 at new, -1 at full
+    c.save();c.beginPath();c.arc(cx0,cy0,r,0,6.283);c.clip();
+    c.fillStyle='#efe6cf';
+    if(p<.5){ // waxing: light on right
+      c.beginPath();c.arc(cx0,cy0,r,-Math.PI/2,Math.PI/2);
+      c.ellipse(cx0,cy0,Math.abs(k)*r,r,0,Math.PI/2,-Math.PI/2,k>0);c.closePath();c.fill();
+    }else{ // waning: light on left
+      c.beginPath();c.arc(cx0,cy0,r,Math.PI/2,Math.PI*1.5);
+      c.ellipse(cx0,cy0,Math.abs(k)*r,r,0,-Math.PI/2,Math.PI/2,k>0);c.closePath();c.fill();
+    }
+    c.restore();
+    c.strokeStyle='rgba(37,35,30,.5)';c.lineWidth=.8;c.beginPath();c.arc(cx0,cy0,r,0,6.283);c.stroke();
+  }
+  function seasonTag(m,d){
+    if((m===2&&d>=19)||(m===3&&d<=20))return 'VERNAL EQ';
+    if((m===5&&d>=20)||(m===6&&d<=21))return 'SOLSTICE';
+    if((m===8&&d>=21)||(m===9&&d<=22))return 'AUTUMN EQ';
+    if((m===11&&d>=20)||(m===0&&d<=21))return 'SOLSTICE';
+    return '';
+  }
+  function render(){
+    document.getElementById('month').textContent=months[curM];
+    document.getElementById('year').textContent=curY;
+    var g=document.getElementById('grid');g.innerHTML='';
+    dows.forEach(function(d){var e=document.createElement('div');e.className='dow';e.textContent=d;g.appendChild(e)});
+    var first=new Date(curY,curM,1).getDay(),days=new Date(curY,curM+1,0).getDate();
+    for(var i=0;i<first;i++){var em=document.createElement('div');em.className='day empty';g.appendChild(em)}
+    for(var d=1;d<=days;d++){
+      var dt=new Date(curY,curM,d),age=moonAge(dt);
+      var cell=document.createElement('div');cell.className='day';
+      if(dt.toDateString()===now.toDateString())cell.classList.add('today');
+      if(dt.toDateString()===sel.toDateString())cell.classList.add('sel');
+      var num=document.createElement('div');num.className='n';num.textContent=d;cell.appendChild(num);
+      var tag=document.createElement('div');tag.className='season';tag.textContent=seasonTag(curM,d);cell.appendChild(tag);
+      var mc=document.createElement('canvas');mc.className='moon';cell.appendChild(mc);
+      cell.addEventListener('click',function(dd){return function(){sel=dd;render()}}(dt));
+      g.appendChild(cell);
+      drawMoon(mc,age);
+    }
+    var big=document.getElementById('bigmoon');drawMoon(big,moonAge(sel));
+    var a=moonAge(sel),idx=Math.floor(phase(a)*8)%8,illum=Math.round((1-Math.cos(phase(a)*Math.PI*2))/2*100);
+    var doy=Math.round((sel-new Date(sel.getFullYear(),0,0))/86400000);
+    document.getElementById('detail').innerHTML='<b>'+sel.toDateString()+'</b>DAY '+doy+' OF '+sel.getFullYear()+'<br>'+phaseNames[idx]+'<br>LUNAR AGE '+a.toFixed(1)+' DAYS<br>ILLUMINATION '+illum+'%';
+  }
+  document.getElementById('prev').addEventListener('click',function(){curM--;if(curM<0){curM=11;curY--}render()});
+  document.getElementById('next').addEventListener('click',function(){curM++;if(curM>11){curM=0;curY++}render()});
+  document.getElementById('today').addEventListener('click',function(){now=new Date();curY=now.getFullYear();curM=now.getMonth();sel=new Date(now.getFullYear(),now.getMonth(),now.getDate());render()});
+  addEventListener('keydown',function(e){if(e.key==='ArrowLeft')document.getElementById('prev').click();if(e.key==='ArrowRight')document.getElementById('next').click()});
+  addEventListener('resize',render);
+  render();
+})();
+</script>
+</body>
+</html>

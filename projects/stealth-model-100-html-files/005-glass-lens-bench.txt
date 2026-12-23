@@ -1,0 +1,5 @@
+TITLE: Glass Lens Bench
+PROMPT: An optical breadboard in a quiet workshop, dotted with mounting holes and engraved millimetre rules, carrying a point source and two interchangeable glass lenses that bend a fan of warm rays into a sharp focus. The lenses should be drawn as real curved glass with visible thickness and mounts; dragging them along the bench must recompute every ray through spherical surfaces, and flipping one to concave should scatter the beam apart.
+DESCRIPTION: An optical table tracing eleven rays through spherical lens surfaces using exact circle intersections and Snell refraction, with convex and concave elements, internal glass glow, brass mounts, and automatic focal-point detection.
+TECHNIQUES: Exact ray-circle intersection, Snell refraction at curved surfaces, convex/concave lens profiles, focal convergence detection, etched breadboard graphics
+INTERACTION: Drag lenses anywhere on the bench, double-click a lens to toggle convex and concave, scroll over a lens to alter its curvature, press A to flip all lenses, and R to restore the pair.

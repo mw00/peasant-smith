@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartography of Dreams</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #e6dcc3; }
+body { font-family: "Iowan Old Style", Palatino, Georgia, serif; color: #3a3328; }
+canvas { display: block; width: 100vw; height: 100vh; touch-action: none; cursor: grab; }
+canvas:active { cursor: grabbing; }
+.title { position: fixed; left: clamp(14px, 3vw, 30px); top: clamp(12px, 2.6vw, 24px); pointer-events: none; z-index: 2; }
+.title .k { font: 10px "Helvetica Neue", Arial, sans-serif; letter-spacing: .28em; text-transform: uppercase; color: #92513a; }
+.title h1 { margin: 5px 0 1px; font-size: clamp(21px, 3.6vw, 34px); font-weight: 400; letter-spacing: -.02em; }
+.title em { font-size: clamp(11px, 1.4vw, 13px); color: #726855; }
+.legend { position: fixed; right: clamp(14px, 3vw, 30px); top: clamp(12px, 2.6vw, 24px); z-index: 3; background: rgba(246,240,224,.88); border: 1px solid #b8aa8d; padding: 10px 12px; font: 10px "Helvetica Neue", Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.legend div { cursor: pointer; padding: 3px 0; color: #5c5344; }
+.legend div:hover, .legend div.on { color: #92513a; }
+.legend b { display: block; letter-spacing: .2em; color: #3a3328; margin-bottom: 6px; }
+.foot { position: fixed; left: clamp(14px, 3vw, 30px); bottom: clamp(10px, 2.2vw, 18px); font: 10px "Helvetica Neue", Arial, sans-serif; letter-spacing: .15em; text-transform: uppercase; color: #726855; pointer-events: none; z-index: 2; }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Imaginary island chart with contours, compass rose and legend"></canvas>
+<div class="title"><div class="k">Plate 098 · Uncharted Waters</div><h1>Cartography of Dreams</h1><em>the archipelago of sleep, surveyed at low tide</em></div>
+<div class="legend" id="legend"><b>Legend</b><div data-k="0">◇ Sleeping causeway</div><div data-k="1">○ Bay of Unfinished Sentences</div><div data-k="2">△ Mount Perhaps</div><div data-k="3">✦ Lantern reef</div><div data-k="4">↝ The drifting route</div></div>
+<div class="foot">Drag to pan · Wheel or + − to zoom · C for graticule · R to reset</div>
+<script>
+(function(){
+  var c = document.getElementById('c'), ctx = c.getContext('2d');
+  var W = 0, H = 0, DPR = 1, zoom = 1, panx = 0, pany = 0, grid = true, focus = -1;
+  var drag = false, lx = 0, ly = 0;
+  var places = [
+    { x: -0.15, y: -0.05, k: 0, n: 'The Sleeping Causeway' },
+    { x: 0.42, y: 0.22, k: 1, n: 'Bay of Unfinished Sentences' },
+    { x: -0.52, y: -0.36, k: 2, n: 'Mount Perhaps' },
+    { x: 0.58, y: -0.42, k: 3, n: 'Lantern Reef' },
+    { x: -0.05, y: 0.35, k: 4, n: 'The Drifting Route' }
+  ];
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); ctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  function height(x, y){
+    var v = 0;
+    v += 0.56 * Math.exp(-((x+0.42)*(x+0.42)/0.36 + (y+0.32)*(y+0.32)/0.26));
+    v += 0.48 * Math.exp(-((x-0.22)*(x-0.22)/0.30 + (y-0.05)*(y-0.05)/0.22));
+    v += 0.30 * Math.exp(-((x-0.6)*(x-0.6)/0.14 + (y+0.42)*(y+0.42)/0.12));
+    v += 0.22 * Math.exp(-((x+0.05)*(x+0.05)/0.25 + (y-0.42)*(y-0.42)/0.14));
+    v += 0.07 * Math.sin(x * 9.3 + Math.cos(y * 7.1) * 1.4) + 0.05 * Math.cos(y * 11.7 - x * 4.2);
+    v += 0.025 * Math.sin(x * 23 + y * 19);
+    return v;
+  }
+  function toScreen(x, y){
+    var u = Math.min(W, H) * 0.62 * zoom;
+    return [W * 0.52 + panx + x * u, H * 0.52 + pany + y * u];
+  }
+  function drawIsland(){
+    var u = Math.min(W, H) * 0.62 * zoom;
+    var N = 150, step = 1.6 * zoom;
+    for (var yi = -N; yi <= N; yi += 3){
+      for (var xi = -N; xi <= N; xi += 3){
+        var x = xi / 100, y = yi / 100, h = height(x, y);
+        if (h > 0.255){
+          var p = toScreen(x, y);
+          ctx.fillStyle = 'rgba(196,178,138,0.18)';
+          ctx.fillRect(p[0], p[1], step * 1.6, step * 1.6);
+        }
+      }
+    }
+    for (var level = 0.24; level <= 1.08; level += 0.072){
+      ctx.beginPath();
+      var started = false, segs = 0;
+      for (var a = 0; a <= 6.283 + 0.02; a += 0.012){
+        var r = 0.05, found = -1;
+        for (var k = 1; k <= 95; k++){
+          var rr = k * 0.011;
+          if (height(Math.cos(a)*rr, Math.sin(a)*rr) < level) break;
+          found = rr;
+        }
+        if (found < 0){
+          if (started){ ctx.stroke(); started = false; }
+          continue;
+        }
+        var pt = toScreen(Math.cos(a)*found, Math.sin(a)*found);
+        started ? ctx.lineTo(pt[0], pt[1]) : (ctx.moveTo(pt[0], pt[1]), started = true);
+        segs++;
+      }
+      if (started) ctx.stroke();
+      ctx.strokeStyle = level < 0.31 ? 'rgba(64,56,44,0.85)' : 'rgba(92,78,58,' + (0.28 + (level - 0.3) * 0.6) + ')';
+      ctx.lineWidth = level < 0.31 ? 1.7 * Math.min(1.5, zoom) : 0.8;
+    }
+    ctx.strokeStyle = 'rgba(64,56,44,0.85)'; ctx.lineWidth = 1.7;
+    for (var a2 = 0; a2 <= 6.283 + 0.02; a2 += 0.008){
+      var found2 = -1;
+      for (var k2 = 1; k2 <= 95; k2++){
+        var rr2 = k2 * 0.011;
+        if (height(Math.cos(a2)*rr2, Math.sin(a2)*rr2) < 0.255) break;
+        found2 = rr2;
+      }
+      if (found2 < 0) continue;
+      var p2 = toScreen(Math.cos(a2)*found2, Math.sin(a2)*found2);
+      a2 ? ctx.lineTo(p2[0], p2[1]) : ctx.moveTo(p2[0], p2[1]);
+    }
+    ctx.stroke();
+    var cw = toScreen(0.42, 0.22);
+    ctx.strokeStyle = 'rgba(146,81,58,0.75)'; ctx.setLineDash([5,5]); ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(toScreen(-0.62,0.58)[0], toScreen(-0.62,0.58)[1]);
+    ctx.bezierCurveTo(toScreen(-0.25,0.48)[0], toScreen(-0.25,0.48)[1], toScreen(0.15,0.42)[0], toScreen(0.15,0.42)[1], cw[0], cw[1]);
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+  function drawRose(){
+    var p = toScreen(-0.85, 0.62), R = 34 * Math.min(1.6, zoom);
+    ctx.save(); ctx.translate(p[0], p[1]);
+    ctx.strokeStyle = '#3a3328'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(0,0,R,0,6.283); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0,0,R*0.72,0,6.283); ctx.stroke();
+    for (var i = 0; i < 16; i++){
+      var a = i / 16 * 6.283, len = i % 4 === 0 ? R * 1.22 : R * 0.85;
+      ctx.beginPath(); ctx.moveTo(0,0);
+      ctx.lineTo(Math.cos(a-0.08)*R*0.14, Math.sin(a-0.08)*R*0.14);
+      ctx.lineTo(Math.cos(a)*len, Math.sin(a)*len);
+      ctx.lineTo(Math.cos(a+0.08)*R*0.14, Math.sin(a+0.08)*R*0.14);
+      ctx.closePath();
+      ctx.fillStyle = i % 4 === 0 ? '#92513a' : 'rgba(58,51,40,0.25)'; ctx.fill(); ctx.stroke();
+    }
+    ctx.fillStyle = '#3a3328'; ctx.font = '11px "Helvetica Neue",Arial,sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('N', 0, -R*1.32); ctx.restore(); ctx.textAlign = 'left';
+  }
+  function drawWhale(x, y, s){
+    ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+    ctx.strokeStyle = 'rgba(58,51,40,0.55)'; ctx.lineWidth = 1.1;
+    ctx.beginPath(); ctx.moveTo(-34,4); ctx.quadraticCurveTo(-10,-16,22,-6); ctx.quadraticCurveTo(34,-2,40,-12);
+    ctx.lineTo(36,2); ctx.quadraticCurveTo(10,14,-16,10); ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-16,10); ctx.quadraticCurveTo(-30,24,-40,20); ctx.stroke();
+    ctx.beginPath(); ctx.arc(22,-2,1.4,0,6.283); ctx.fillStyle = '#3a3328'; ctx.fill();
+    for (var w = -2; w <= 2; w++){
+      ctx.beginPath(); ctx.moveTo(x*0 + w*6, 12); ctx.quadraticCurveTo(w*6 + 4, 20, w*6, 26); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function draw(){
+    ctx.fillStyle = '#e6dcc3'; ctx.fillRect(0,0,W,H);
+    for (var g = 0; g < 400; g++){
+      var gx = (Math.sin(g*127.1)*43758.5 % 1), gy = (Math.sin(g*311.7)*19432.1 % 1);
+      ctx.fillStyle = 'rgba(120,104,78,0.06)'; ctx.fillRect(Math.abs(gx)*W, Math.abs(gy)*H, 1.5, 1.5);
+    }
+    if (grid){
+      ctx.strokeStyle = 'rgba(96,84,64,0.14)'; ctx.lineWidth = 0.7;
+      var step = Math.min(W,H) * 0.12 * zoom;
+      for (var x = (W*0.5+panx)%step; x < W; x += step){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+      for (var y = (H*0.5+pany)%step; y < H; y += step){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+      var vp = toScreen(0,0);
+      ctx.strokeStyle = 'rgba(146,81,58,0.12)';
+      for (var rh = 0; rh < 16; rh++){
+        var ra = rh / 16 * 6.283;
+        ctx.beginPath(); ctx.moveTo(vp[0],vp[1]); ctx.lineTo(vp[0] + Math.cos(ra)*Math.max(W,H)*2, vp[1] + Math.sin(ra)*Math.max(W,H)*2); ctx.stroke();
+      }
+    }
+    ctx.save(); ctx.strokeStyle = 'rgba(64,56,44,0.8)'; ctx.lineWidth = 1.5;
+    drawIsland();
+    ctx.restore();
+    drawRose();
+    var wp = toScreen(0.68, 0.56); drawWhale(wp[0], wp[1], Math.min(1.4, zoom) * 0.85);
+    places.forEach(function(pl, i){
+      var p = toScreen(pl.x, pl.y), on = focus === pl.k;
+      ctx.strokeStyle = on ? '#b0442e' : '#3a3328'; ctx.lineWidth = on ? 2 : 1.1;
+      if (pl.k === 0){ ctx.beginPath(); ctx.moveTo(p[0]-7,p[1]); ctx.lineTo(p[0],p[1]-7); ctx.lineTo(p[0]+7,p[1]); ctx.lineTo(p[0],p[1]+7); ctx.closePath(); ctx.stroke(); }
+      if (pl.k === 1){ ctx.beginPath(); ctx.arc(p[0],p[1],7,0,6.283); ctx.stroke(); }
+      if (pl.k === 2){ ctx.beginPath(); ctx.moveTo(p[0],p[1]-9); ctx.lineTo(p[0]+8,p[1]+6); ctx.lineTo(p[0]-8,p[1]+6); ctx.closePath(); ctx.stroke(); }
+      if (pl.k === 3){ ctx.beginPath(); for(var r=0;r<8;r++){ var a=r/8*6.283; ctx.lineTo(p[0]+Math.cos(a)*(r%2?3:9), p[1]+Math.sin(a)*(r%2?3:9)); } ctx.closePath(); ctx.stroke(); }
+      if (pl.k === 4){ ctx.beginPath(); ctx.arc(p[0],p[1],5,0,6.283); ctx.stroke(); }
+      if (on){ ctx.fillStyle = 'rgba(176,68,46,0.14)'; ctx.beginPath(); ctx.arc(p[0],p[1],24*Math.min(1.5,zoom),0,6.283); ctx.fill(); }
+      ctx.font = 'italic ' + Math.round(Math.min(16, 12 + zoom*2)) + 'px "Iowan Old Style",Palatino,Georgia,serif';
+      ctx.fillStyle = on ? '#a03d2a' : '#3a3328';
+      ctx.fillText(pl.n, p[0] + 12, p[1] - 8);
+    });
+    var sb = toScreen(-0.92, 0.82), sw = 70 * Math.min(1.6, zoom);
+    ctx.strokeStyle = '#3a3328'; ctx.lineWidth = 1.2;
+    ctx.strokeRect(sb[0], sb[1], sw, 7);
+    ctx.fillStyle = '#3a3328'; ctx.fillRect(sb[0], sb[1], sw/2, 7);
+    ctx.font = '9px "Helvetica Neue",Arial,sans-serif';
+    ctx.fillText('0', sb[0], sb[1] - 4); ctx.fillText('50', sb[0] + sw/2 - 5, sb[1] - 4); ctx.fillText('100 LEAGUES', sb[0] + sw - 10, sb[1] - 4);
+  }
+  function loop(){ draw(); requestAnimationFrame(loop); }
+  c.addEventListener('pointerdown', function(e){ drag = true; lx = e.clientX; ly = e.clientY; try{ c.setPointerCapture(e.pointerId); }catch(_){} });
+  c.addEventListener('pointermove', function(e){ if (!drag) return; panx += e.clientX - lx; pany += e.clientY - ly; lx = e.clientX; ly = e.clientY; });
+  c.addEventListener('pointerup', function(){ drag = false; });
+  c.addEventListener('wheel', function(e){ zoom = Math.max(0.6, Math.min(3.2, zoom - e.deltaY * 0.0012)); e.preventDefault(); }, { passive: false });
+  document.querySelectorAll('#legend div').forEach(function(d){
+    d.onclick = function(){
+      var k = +d.getAttribute('data-k'); focus = focus === k ? -1 : k;
+      document.querySelectorAll('#legend div').forEach(function(x){ x.classList.remove('on'); });
+      if (focus >= 0) d.classList.add('on');
+    };
+  });
+  window.addEventListener('keydown', function(e){
+    if (e.key.toLowerCase() === 'c') grid = !grid;
+    if (e.key.toLowerCase() === 'r'){ zoom = 1; panx = 0; pany = 0; focus = -1; }
+    if (e.key === '+' || e.key === '=') zoom = Math.min(3.2, zoom * 1.15);
+    if (e.key === '-') zoom = Math.max(0.6, zoom / 1.15);
+  });
+  window.addEventListener('resize', resize);
+  resize(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

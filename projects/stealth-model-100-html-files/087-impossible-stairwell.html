@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impossible Stairwell</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #e7e0cf; }
+body { font-family: "Iowan Old Style", Palatino, Georgia, serif; color: #2b2823; }
+canvas { display: block; width: 100vw; height: 100vh; touch-action: none; cursor: grab; }
+canvas:active { cursor: grabbing; }
+.plate { position: fixed; left: clamp(14px, 3vw, 30px); top: clamp(14px, 3vw, 28px); pointer-events: none; }
+.plate .k { font: 10px "Helvetica Neue", Arial, sans-serif; letter-spacing: .28em; text-transform: uppercase; color: #9b4a35; }
+.plate h1 { font-size: clamp(21px, 3.8vw, 36px); font-weight: 400; margin: 6px 0 1px; letter-spacing: -.02em; }
+.plate em { font-size: clamp(11px, 1.4vw, 13px); color: #6b6558; }
+.note { position: fixed; left: clamp(14px, 3vw, 30px); bottom: clamp(12px, 2.5vw, 22px); font: 10px "Helvetica Neue", Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #6b6558; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Isometric impossible stairwell with walking figures"></canvas>
+<div class="plate"><div class="k">Plate 087 · A Study in Ascent</div><h1>The Stairwell That Returns</h1><em>every step goes up; the courtyard never changes</em></div>
+<div class="note">Drag to turn · Click to add a walker · X for the geometry</div>
+<script>
+(function(){
+  var c = document.getElementById('c'), ctx = c.getContext('2d');
+  var W = 0, H = 0, DPR = 1, rot = 0, rotT = 0, zoom = 1, showX = false, walkers = [{ u: 0.1, sp: 0.00008 }, { u: 0.62, sp: 0.000065 }];
+  var drag = false, lx = 0;
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); ctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  var S = 1, CX = 0, CY = 0;
+  function pt(x, y){
+    var cs = Math.cos(rot), sn = Math.sin(rot);
+    var rx = x * cs - y * sn, ry = x * sn + y * cs;
+    return [CX + rx * S * zoom, CY + ry * S * zoom];
+  }
+  function quad(a, b, cc, d, fill, stroke, lw){
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(cc[0], cc[1]); ctx.lineTo(d[0], d[1]); ctx.closePath();
+    if (fill){ ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke){ ctx.strokeStyle = stroke; ctx.lineWidth = lw || 0.9; ctx.stroke(); }
+  }
+  var corners = [[0,-3.1],[3.5,0],[0,3.1],[-3.5,0]];
+  var N = 8;
+  function flightPoints(i){
+    var A = corners[i], B = corners[(i+1)%4];
+    var out = [];
+    for (var k = 0; k < N; k++){
+      var u = (k + 0.5) / N;
+      var x = A[0] + (B[0] - A[0]) * u;
+      var y = A[1] + (B[1] - A[1]) * u - k * 0.195;
+      out.push([x, y]);
+    }
+    return out;
+  }
+  function drawStep(p, dir, i, flight){
+    var ux = dir[0] / N * 1.05, uy = dir[1] / N * 1.05;
+    var perp = [-dir[1] / Math.hypot(dir[0], dir[1]) * 0.62, dir[0] / Math.hypot(dir[0], dir[1]) * 0.62];
+    var A = [p[0] - ux * 0.5 - perp[0]*0.5, p[1] - uy * 0.5 - perp[1]*0.5];
+    var B = [A[0] + ux, A[1] + uy];
+    var C = [B[0] + perp[0]*2, B[1] + perp[1]*2];
+    var D = [A[0] + perp[0]*2, A[1] + perp[1]*2];
+    var rise = 0.235, thick = 0.24;
+    var a = pt(A[0],A[1]), b = pt(B[0],B[1]), cc = pt(C[0],C[1]), d = pt(D[0],D[1]);
+    var a2 = pt(A[0],A[1]+rise+thick), b2 = pt(B[0],B[1]+rise+thick), c2 = pt(C[0],C[1]+rise+thick), d2 = pt(D[0],D[1]+rise+thick);
+    var a3 = pt(A[0],A[1]+rise), b3 = pt(B[0],B[1]+rise), c3 = pt(C[0],C[1]+rise), d3 = pt(D[0],D[1]+rise);
+    var top = (i % 2) ? '#e9e1cd' : '#ded4bd';
+    quad(a2, b2, b3, a3, '#b9ac92', '#3a342c', 0.9);
+    quad(b2, c2, c3, b3, '#9d9078', '#3a342c', 0.9);
+    quad(a3, b3, cc, d, top, '#3a342c', 0.9);
+    quad(b3, c3, cc, b, '#cfc4ab', '#3a342c', 0.8);
+    quad(d, cc, c3, d3, '#c5b89d', '#3a342c', 0.8);
+    if (showX){
+      ctx.save(); ctx.strokeStyle = 'rgba(180,48,36,0.8)'; ctx.lineWidth = 1;
+      ctx.setLineDash([3,3]);
+      var m = pt(p[0], p[1] - 0.12); ctx.beginPath(); ctx.arc(m[0], m[1], 3, 0, 6.283); ctx.stroke();
+      ctx.restore();
+    }
+    return { A:A, B:B, C:C, D:D };
+  }
+  function drawLanding(k){
+    var C0 = corners[k], prev = corners[(k+3)%4], next = corners[(k+1)%4];
+    var e1 = [(prev[0]-C0[0])*0.24, (prev[1]-C0[1])*0.24];
+    var e2 = [(next[0]-C0[0])*0.24, (next[1]-C0[1])*0.24];
+    var A = [C0[0], C0[1]], B = [C0[0]+e1[0], C0[1]+e1[1]];
+    var Cc = [C0[0]+e1[0]+e2[0], C0[1]+e1[1]+e2[1]], D = [C0[0]+e2[0], C0[1]+e2[1]];
+    var a = pt(A[0],A[1]), b = pt(B[0],B[1]), cc = pt(Cc[0],Cc[1]), d = pt(D[0],D[1]);
+    var drop = 0.62;
+    var a2 = pt(A[0],A[1]+drop), b2 = pt(B[0],B[1]+drop), cc2 = pt(Cc[0],Cc[1]+drop), d2 = pt(D[0],D[1]+drop);
+    var edges = [[a2,b2,b,a,'#a99c82'],[b2,cc2,cc,b,'#8c8069'],[cc2,d2,d,cc,'#9b8e75'],[d2,a2,a,d,'#7f735e']];
+    edges.sort(function(p,q){ return ((p[2][1]+p[3][1])/2) - ((q[2][1]+q[3][1])/2); });
+    edges.forEach(function(e){ if ((e[2][1]+e[3][1])/2 > (a[1]+b[1]+cc[1]+d[1])/4) quad(e[0],e[1],e[2],e[3],e[4],'#3a342c',1); });
+    quad(a, b, cc, d, '#ece4d1', '#3a342c', 1.1);
+    ctx.strokeStyle = 'rgba(58,52,44,0.35)'; ctx.lineWidth = 0.8;
+    ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(cc[0],cc[1]); ctx.stroke();
+    var pillar = pt((C0[0]+Cc[0])/2, (C0[1]+Cc[1])/2);
+    ctx.fillStyle = '#6b5c49';
+    ctx.fillRect(pillar[0] - 2 * zoom, pillar[1] - 0.95 * S * zoom, 4 * zoom, 0.95 * S * zoom);
+    ctx.fillStyle = '#c9a45f';
+    ctx.beginPath(); ctx.arc(pillar[0], pillar[1] - 0.95 * S * zoom, 3 * zoom, 0, 6.283); ctx.fill();
+    if (showX){
+      ctx.save(); ctx.strokeStyle = '#b43024'; ctx.lineWidth = 1.4; ctx.setLineDash([4,3]);
+      ctx.beginPath(); ctx.arc(pillar[0], pillar[1], 12 * zoom, 0, 6.283); ctx.stroke(); ctx.restore();
+    }
+  }
+  function drawWalker(u){
+    var seg = u * 32, fl = Math.floor(seg / N) % 4, k = seg % N;
+    var A = corners[fl], B = corners[(fl+1)%4];
+    var tt = (k + 0.5) / N;
+    var x = A[0] + (B[0] - A[0]) * tt, y = A[1] + (B[1] - A[1]) * tt - k * 0.195 - 0.13;
+    var p = pt(x, y);
+    var sc = S * zoom;
+    ctx.fillStyle = '#2f2b27';
+    ctx.beginPath(); ctx.ellipse(p[0], p[1], 3.4 * sc / 30, 1.6 * sc / 30, 0, 0, 6.283); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(p[0] - 2.2 * sc/30, p[1]);
+    ctx.lineTo(p[0] - 1.4 * sc/30, p[1] - 10 * sc/30);
+    ctx.lineTo(p[0] + 1.4 * sc/30, p[1] - 10 * sc/30);
+    ctx.lineTo(p[0] + 2.2 * sc/30, p[1]); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.arc(p[0], p[1] - 12 * sc/30, 2.5 * sc/30, 0, 6.283); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(p[0], p[1] - 14.6 * sc/30, 4.2 * sc/30, 1 * sc/30, 0, 0, 6.283); ctx.fill();
+  }
+  function draw(){
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#f2ecdd'); g.addColorStop(1, '#d8cfb9');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    S = Math.min(W / 11.5, H / 10.2);
+    CX = W * 0.5; CY = H * 0.57;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(70,62,52,0.09)'; ctx.lineWidth = 0.7;
+    for (var i = -8; i <= 8; i++){
+      var a = pt(i, -8), b = pt(i, 8); ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+      var a2 = pt(-8, i), b2 = pt(8, i); ctx.beginPath(); ctx.moveTo(a2[0],a2[1]); ctx.lineTo(b2[0],b2[1]); ctx.stroke();
+    }
+    ctx.restore();
+    var inner = corners.map(function(p){ return pt(p[0] * 0.66, p[1] * 0.66); });
+    ctx.beginPath(); inner.forEach(function(p, i){ i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.closePath();
+    ctx.fillStyle = '#c9bea4'; ctx.fill(); ctx.strokeStyle = '#3a342c'; ctx.lineWidth = 1; ctx.stroke();
+    var order = [0, 1, 2, 3];
+    order.sort(function(a, b){
+      var da = pt((corners[a][0]+corners[(a+1)%4][0])/2, (corners[a][1]+corners[(a+1)%4][1])/2)[1];
+      var db = pt((corners[b][0]+corners[(b+1)%4][0])/2, (corners[b][1]+corners[(b+1)%4][1])/2)[1];
+      return da - db;
+    });
+    order.forEach(function(fl){
+      var A = corners[fl], B = corners[(fl+1)%4];
+      var dir = [B[0] - A[0], B[1] - A[1]];
+      var pts = flightPoints(fl);
+      for (var k = 0; k < N; k++) drawStep(pts[k], dir, k, fl);
+      drawLanding(fl);
+    });
+    walkers.forEach(function(w){ drawWalker(w.u); });
+    if (showX){
+      ctx.font = '11px "Helvetica Neue",Arial,sans-serif'; ctx.fillStyle = '#a83628';
+      ctx.fillText('DISCONTINUITY: 4 × ' + N + ' ASCENTS, 0 NET HEIGHT', W * 0.5 - 140, H - 42);
+    }
+  }
+  function loop(ts){
+    rot += (rotT - rot) * 0.08;
+    walkers.forEach(function(w){ w.u = (w.u + w.sp) % 1; });
+    draw(); requestAnimationFrame(loop);
+  }
+  c.addEventListener('pointerdown', function(e){ drag = true; lx = e.clientX; try{ c.setPointerCapture(e.pointerId); }catch(_){} });
+  c.addEventListener('pointermove', function(e){ if (!drag) return; rotT += (e.clientX - lx) * 0.004; lx = e.clientX; });
+  c.addEventListener('pointerup', function(){ drag = false; });
+  c.addEventListener('click', function(){ walkers.push({ u: Math.random(), sp: 0.00005 + Math.random() * 0.00008 }); if (walkers.length > 8) walkers.shift(); });
+  c.addEventListener('wheel', function(e){ zoom = Math.max(0.7, Math.min(1.55, zoom - e.deltaY * 0.0008)); e.preventDefault(); }, { passive: false });
+  window.addEventListener('keydown', function(e){ if (e.key.toLowerCase() === 'x') showX = !showX; });
+  window.addEventListener('resize', resize);
+  resize(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

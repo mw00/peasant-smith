@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apollonian Gasket</title>
+<style>
+  :root{--bg:#1b2125;--ink:#eae2d2;--dim:#8c9594;--ochre:#d0a25c;--red:#c05e46}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"Iowan Old Style",Palatino,Georgia,serif}
+  #c{display:block;width:100vw;height:100vh;touch-action:none;cursor:crosshair}
+  .head{position:fixed;left:clamp(14px,3vw,32px);top:clamp(14px,3vw,28px);pointer-events:none}
+  .k{font:600 10px/1.4 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--ochre)}
+  h1{margin:5px 0 3px;font-weight:400;font-size:clamp(22px,3.5vw,36px);letter-spacing:-.015em}
+  .sub{font:400 11px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--dim)}
+  .tel{position:fixed;right:clamp(12px,3vw,30px);top:clamp(14px,3vw,28px);text-align:right;font:400 11px/1.7 ui-monospace,Menlo,Consolas,monospace;color:var(--dim);pointer-events:none}
+  .tel b{color:var(--ink)}
+  .foot{position:fixed;bottom:clamp(10px,2.4vw,22px);left:clamp(12px,3vw,32px);right:clamp(12px,3vw,32px);display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+  .hint{font:400 10px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);pointer-events:none}
+  .btns{display:flex;gap:5px;flex-wrap:wrap}
+  button{appearance:none;border:1px solid rgba(234,226,210,.24);background:rgba(27,33,37,.84);color:var(--ink);font:600 10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;padding:7px 9px;cursor:pointer}
+  button:hover,button.on{background:var(--ink);color:var(--bg)}
+  @media(max-width:540px){.tel{display:none}.hint{font-size:9px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="head"><div class="k">Planche 030 · Tangent infinity</div><h1>Apollonian Gasket</h1><div class="sub">every gap hides another tangent circle</div></div>
+<div class="tel"><div>circles <b id="cnt">0</b></div><div>inversions <b id="inv">0</b></div><div>max bend <b id="maxk">0</b></div></div>
+<div class="foot"><div class="hint">click a circle to invert · drag to pan · wheel to zoom</div>
+  <div class="btns"><button id="reset">reset</button><button id="nums">numerals</button><button id="less">− circles</button><button id="more">+ circles</button></div></div>
+<script>
+(function(){
+  var cv=document.getElementById('c'),ctx=cv.getContext('2d');
+  var cntEl=document.getElementById('cnt'),invEl=document.getElementById('inv'),maxEl=document.getElementById('maxk');
+  var W=0,H=0,DPR=1;
+  function fit(){DPR=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);}
+  fit();addEventListener('resize',fit);
+  var limit=420,showNums=false,zoom=1,panX=0,panY=0,inversions=0,invCircle=null;
+  var base=[],display=[];
+  function mk(x,y,r,k){return{x:x,y:y,r:r,k:k===undefined?1/r:k};}
+  function build(){
+    var r=2*Math.sqrt(3)-3, d=1-r, outer=mk(0,0,1,-1),inner=[];
+    for(var i=0;i<3;i++){var a=2*Math.PI*i/3-Math.PI/2;inner.push(mk(d*Math.cos(a),d*Math.sin(a),r));}
+    var start=[outer].concat(inner),seen={},queue=[start],out=[];
+    function key(c){return Math.round(c.x*1e4)+','+Math.round(c.y*1e4)+','+Math.round(c.r*1e4);}
+    start.forEach(function(c){seen[key(c)]=1;out.push(c);});
+    while(queue.length&&out.length<limit){
+      var quad=queue.shift();
+      for(var i=0;i<4;i++){
+        var s=0,sx=0,sy=0;
+        for(var j=0;j<4;j++)if(j!==i){s+=quad[j].k;sx+=quad[j].k*quad[j].x;sy+=quad[j].k*quad[j].y;}
+        var nk=2*s-quad[i].k, nr=1/Math.abs(nk);
+        if(nk<=0||nr<.0025)continue;
+        var nc={x:(2*sx-quad[i].k*quad[i].x)/nk,y:(2*sy-quad[i].k*quad[i].y)/nk,r:nr,k:nk};
+        var kk=key(nc);if(seen[kk])continue;seen[kk]=1;out.push(nc);
+        var nq=quad.slice();nq[i]=nc;queue.push(nq);
+        if(out.length>=limit)break;
+      }
+    }
+    base=out;refresh();
+  }
+  function invertAll(inv){
+    display=base.map(function(c){
+      var dx=c.x-inv.x,dy=c.y-inv.y,d2=dx*dx+dy*dy,den=d2-c.r*c.r;
+      if(Math.abs(den)<1e-7)return c;
+      var f=inv.r*inv.r/den;
+      return{x:inv.x+dx*f,y:inv.y+dy*f,r:Math.abs(c.r*f),k:Math.abs(1/(c.r*f))};
+    });
+    invCircle=inv;
+    cntEl.textContent=display.length;invEl.textContent=inversions;
+    var mx=0;display.forEach(function(c){if(c.k>mx)mx=c.k;});maxEl.textContent=mx.toFixed(0);
+  }
+  function refresh(){display=base.slice();invCircle=null;cntEl.textContent=display.length;invEl.textContent=inversions;
+    var mx=0;display.forEach(function(c){if(c.k>mx)mx=c.k;});maxEl.textContent=mx.toFixed(0);}
+
+  var fills=['rgba(208,162,92,.16)','rgba(192,94,70,.13)','rgba(122,154,150,.14)','rgba(234,226,210,.09)'];
+  var S=1,OX=0,OY=0;
+  function render(){
+    ctx.fillStyle='#1b2125';ctx.fillRect(0,0,W,H);
+    S=Math.min(W,H)*.40*zoom;OX=W*.5+panX;OY=H*.5+panY;
+    ctx.strokeStyle='rgba(234,226,210,.05)';ctx.lineWidth=1;ctx.beginPath();
+    for(var gx=OX%48;gx<W;gx+=48){ctx.moveTo(gx,0);ctx.lineTo(gx,H);}
+    for(var gy=OY%48;gy<H;gy+=48){ctx.moveTo(0,gy);ctx.lineTo(W,gy);}
+    ctx.stroke();
+    var sorted=display.slice().sort(function(a,b){return b.r-a.r;});
+    for(var i=0;i<sorted.length;i++){
+      var c=sorted[i],x=OX+c.x*S,y=OY-c.y*S,r=c.r*S;
+      if(x+r<0||x-r>W||y+r<0||y-r>H||r<.35)continue;
+      ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+      ctx.fillStyle=fills[i%fills.length];ctx.fill();
+      ctx.strokeStyle=i<4?'rgba(234,226,210,.88)':'rgba(234,226,210,'+Math.max(.22,.7-r/S*.4).toFixed(2)+')';
+      ctx.lineWidth=i<4?1.5:.8;ctx.stroke();
+      if(showNums&&r>15){
+        ctx.fillStyle='rgba(234,226,210,.6)';ctx.font='9px ui-monospace,Menlo,Consolas,monospace';
+        ctx.fillText(Math.round(c.k),x-6,y+3);
+      }
+    }
+    if(invCircle){
+      var ix=OX+invCircle.x*S,iy=OY-invCircle.y*S,ir=invCircle.r*S;
+      ctx.beginPath();ctx.arc(ix,iy,ir,0,Math.PI*2);
+      ctx.strokeStyle='rgba(192,94,70,.9)';ctx.lineWidth=1.4;ctx.setLineDash([4,4]);ctx.stroke();ctx.setLineDash([]);
+    }
+  }
+  build();
+  var last=performance.now();
+  function loop(){render();requestAnimationFrame(loop);}
+  requestAnimationFrame(loop);
+
+  var drag=false,lx=0,ly=0,moved=0;
+  cv.addEventListener('pointerdown',function(e){drag=true;moved=0;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',function(e){if(drag){var dx=e.clientX-lx,dy=e.clientY-ly;moved+=Math.abs(dx)+Math.abs(dy);panX+=dx;panY+=dy;lx=e.clientX;ly=e.clientY;}});
+  cv.addEventListener('pointerup',function(e){
+    if(drag&&moved<6){
+      var mx=e.clientX,my=e.clientY,best=null,bd=1e9;
+      for(var i=0;i<display.length;i++){
+        var c=display[i],x=OX+c.x*S,y=OY-c.y*S,r=c.r*S;
+        if(r<3)continue;
+        var d=Math.hypot(mx-x,my-y);
+        if(d<Math.max(r,12)&&d-r<bd){bd=d-r;best=c;}
+      }
+      if(best){inversions++;invertAll(best);}
+    }
+    drag=false;
+  });
+  cv.addEventListener('pointercancel',function(){drag=false;});
+  cv.addEventListener('wheel',function(e){
+    e.preventDefault();
+    var f=e.deltaY<0?1.12:1/1.12,wx=(e.clientX-OX)/S,wy=(OY-e.clientY)/S;
+    zoom=Math.max(.35,Math.min(14,zoom*f));S=Math.min(W,H)*.40*zoom;
+    OX=e.clientX-wx*S;OY=e.clientY+wy*S;panX=OX-W*.5;panY=OY-H*.5;
+  },{passive:false});
+  document.getElementById('reset').onclick=function(){inversions=0;refresh();};
+  document.getElementById('nums').onclick=function(e){showNums=!showNums;e.target.classList.toggle('on',showNums);};
+  document.getElementById('less').onclick=function(){limit=Math.max(80,Math.round(limit*.7));build();};
+  document.getElementById('more').onclick=function(){limit=Math.min(1400,Math.round(limit*1.4));build();};
+  addEventListener('keydown',function(e){
+    if(e.key==='r'){inversions=0;refresh();}
+    if(e.key==='n')document.getElementById('nums').click();
+    if(e.key==='+')document.getElementById('more').click();
+    if(e.key==='-')document.getElementById('less').click();
+  });
+})();
+</script>
+</body>
+</html>

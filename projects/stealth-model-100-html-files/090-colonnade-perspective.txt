@@ -1,0 +1,5 @@
+TITLE: Colonnade Perspective
+PROMPT: Build a classical colonnade receding toward a bright garden opening in one-point perspective: fluted columns, square abaci, a coffered ceiling and a stone floor crossed by long diagonal shadows from each column. Let the sun swing across the day so the shadows slide over the paving and the lit side of every shaft changes, and tint the whole scene toward dusk with a single key. Clicking the floor plants small surveyor's markers that cast their own miniature shadow lines.
+DESCRIPTION: Perspective scale falls off as inverse depth for each column pair; ground-plane shadow parallelograms are computed from the solar offset and drawn before the columns, with subtle dust motes and coffer lines.
+TECHNIQUES: one-point perspective, inverse-depth scaling, directional ground shadows, fluted-column gradients, dusk color grading
+INTERACTION: Drag to swing the sun and shadows; click to place a floor marker with its own shadow; press D to toggle dusk.

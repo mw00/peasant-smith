@@ -1,0 +1,5 @@
+TITLE: Shadow Sundial
+PROMPT: A sunlit stone courtyard in shallow axonometric view, ringed by a colonnade and low towers with a bronze gnomon at its heart. As the sun arcs across the sky, long architectural shadows should sweep over the paving joints and the gnomon's shadow should point to the hour, with lit and shaded masonry faces shifting in warmth and a click letting the viewer raise new pillars to cast their own shadows.
+DESCRIPTION: An oblique-projected courtyard where box silhouettes are projected along the solar direction onto a paved ground plane via convex hulls, shaded by face-normal lighting, and centred on a calibrated sundial with a moving gnomon shadow.
+TECHNIQUES: Axonometric 3D projection, directional shadow hulls, face-normal shading, solar time geometry, paving and masonry detail
+INTERACTION: Drag the sun along its arc to change time and altitude, click the courtyard to raise a new pillar, scroll to adjust solar altitude, press Space for time-lapse, and R to reset.

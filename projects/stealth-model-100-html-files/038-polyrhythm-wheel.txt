@@ -1,0 +1,5 @@
+TITLE: Polyrhythm Wheel
+PROMPT: Put four clocks on one axle: rings of three, four, five and seven beats turning together so their accents coincide only once per revolution. Draw it as a kinetic percussion diagram on warm paper — terracotta, ink and ochre step markers, a sweeping hand, and fine chord lines inside the hub linking whichever beats fire at once. Clicking any notch should arm or silence that strike; dragging the hand should push the whole pattern forward by hand.
+DESCRIPTION: A concentric polyrhythm percussion wheel with four independent beat subdivisions, synthesized drum voices, momentary coincidence chords, and click-to-arm steps.
+TECHNIQUES: Continuous-phase polyrhythm scheduling, Web Audio percussion synthesis, concentric dial geometry, coincidence chord lines, radial pulse trails
+INTERACTION: Click a notch to toggle its strike, drag the sweep hand to scrub the cycle, wheel to change tempo, keys 1-3 load rhythm presets, space pauses, c clears.

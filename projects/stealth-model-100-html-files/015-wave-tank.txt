@@ -1,0 +1,5 @@
+TITLE: Wave Tank
+PROMPT: An overhead ripple tank in a dark laboratory, lit obliquely so every wavefront appears as a silvered ridge moving across shallow teal water. Circular posts and a slotted barrier should reflect, shadow and diffract the waves in real time; a continuous plane wave from one wall reveals interference patterns that respond immediately when an obstacle is dragged.
+DESCRIPTION: A finite-difference solver of the two-dimensional wave equation with reflecting tank walls, obstacle masks, slope-based specular water shading, tracer-free ripple rendering and movable stone barriers.
+TECHNIQUES: 2D wave-equation finite differences, Dirichlet obstacle boundaries, slope-based specular shading, plane-wave driving, diffraction and reflection
+INTERACTION: Click or drag on the water to make ripples, drag a stone obstacle to reposition it, scroll to change damping, press Space for a continuous plane wave, A for a large pulse, and C to calm the tank.

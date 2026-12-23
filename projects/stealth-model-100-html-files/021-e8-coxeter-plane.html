@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E8 Coxeter Plane</title>
+<style>
+  :root { --paper:#ece6d8; --ink:#1d2429; --muted:#6d746f; --accent:#b84930; --hair:rgba(29,36,41,.16); }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+  #c{display:block;width:100vw;height:100vh;touch-action:none;cursor:crosshair}
+  .plate{position:fixed;left:clamp(14px,3vw,34px);top:clamp(14px,3vw,30px);pointer-events:none;max-width:min(78vw,340px)}
+  .kicker{font:600 10px/1.4 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
+  h1{margin:6px 0 4px;font-size:clamp(22px,3.6vw,38px);font-weight:400;letter-spacing:-.02em;line-height:1.05}
+  .sub{margin:0;font:400 12px/1.55 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;color:var(--muted);letter-spacing:.04em}
+  .readout{position:fixed;right:clamp(14px,3vw,34px);top:clamp(14px,3vw,30px);text-align:right;pointer-events:none;font:400 11px/1.7 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;color:var(--muted)}
+  .readout b{color:var(--ink);font-weight:600}
+  .foot{position:fixed;left:clamp(14px,3vw,34px);bottom:clamp(12px,2.5vw,26px);right:clamp(14px,3vw,34px);display:flex;justify-content:space-between;gap:12px;align-items:flex-end;pointer-events:none;font:400 10px/1.5 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .controls{pointer-events:auto;display:flex;gap:6px;flex-wrap:wrap}
+  button{appearance:none;border:1px solid var(--hair);background:rgba(236,230,216,.82);color:var(--ink);font:inherit;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;cursor:pointer;transition:background .2s,border-color .2s}
+  button:hover,button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  @media(max-width:560px){.readout{display:none}.foot{font-size:9px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="plate">
+  <div class="kicker">Planche 021 · Root system</div>
+  <h1>E8 Coxeter Plane</h1>
+  <p class="sub">240 roots · 8 dimensions · one rotating window</p>
+</div>
+<div class="readout">
+  <div>angle <b id="ang">000.0°</b></div>
+  <div>edges <b>6720</b> · roots <b>240</b></div>
+  <div>plane <b id="pln">01·23·45·67</b></div>
+</div>
+<div class="foot">
+  <span>drag to steer the plane · hover a root · keys 1–4</span>
+  <span class="controls"><button id="pause">pause</button><button id="edge" class="on">lattice</button><button id="label">rings</button></span>
+</div>
+<script>
+(function(){
+  var cv=document.getElementById('c'), ctx=cv.getContext('2d');
+  var angEl=document.getElementById('ang'), plnEl=document.getElementById('pln');
+  var btnPause=document.getElementById('pause'), btnEdge=document.getElementById('edge'), btnLabel=document.getElementById('label');
+  var W=0,H=0,DPR=1;
+  function fit(){DPR=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);}
+  fit(); window.addEventListener('resize',fit);
+
+  // The 240 roots of E8, norm squared = 2.
+  var roots=[];
+  for(var i=0;i<8;i++)for(var j=i+1;j<8;j++)for(var si=-1;si<=1;si+=2)for(var sj=-1;sj<=1;sj+=2){
+    var r=new Array(8).fill(0); r[i]=si; r[j]=sj; roots.push(r);
+  }
+  for(var m=0;m<256;m++){
+    var parity=0, rr=[];
+    for(var k=0;k<8;k++){var bit=(m>>k)&1; parity+=bit; rr.push(bit?-0.5:0.5);}
+    if(parity%2===0) roots.push(rr);
+  }
+  // Nearest-neighbour pairs: r.s = 1
+  var pairs=[];
+  for(var a=0;a<roots.length;a++)for(var b=a+1;b<roots.length;b++){
+    var d=0; for(var k=0;k<8;k++) d+=roots[a][k]*roots[b][k];
+    if(Math.abs(d-1)<1e-9) pairs.push([a,b]);
+  }
+  // Coxeter element: a cyclic rotation of the 8 coordinates combined with a sign flip.
+  var cox=[];
+  for(var s=0;s<240;s++){
+    var p=roots[s].slice(), out=[];
+    for(var k=0;k<7;k++) out[k]=p[k+1];
+    out[7]=-p[0]; cox.push(out);
+  }
+
+  var t=0, speed=.18, paused=false, showEdges=true, showRings=false;
+  var drag=false, lastX=0,lastY=0, yaw=0, pitch=0, hover=-1;
+  var ptr={x:-9999,y:-9999};
+
+  function frame(u,v){ // orthonormal 2-frame in R8
+    var w=[.53,.61,.71,.83], du=[], i,j;
+    for(i=0;i<8;i++){var base=Math.floor(i/2), ph=t*w[base]+(i%2?Math.PI/2:0)+yaw*(base+1)*.35; u[i]=.5*Math.cos(ph+pitch*base*.4); du[i]=-.5*w[base]*Math.sin(ph+pitch*base*.4);}
+    var dot=0; for(i=0;i<8;i++) dot+=u[i]*du[i];
+    var n=0; for(i=0;i<8;i++){v[i]=du[i]-dot*u[i]; n+=v[i]*v[i];}
+    n=Math.sqrt(n)||1; for(i=0;i<8;i++) v[i]/=n;
+    // third axis for depth shading
+    var z=[], zdot=0; for(i=0;i<8;i++){z[i]=((i%2?1:-1)*Math.sin(t*.31+i*.9))*0.35; zdot+=z[i]*u[i];}
+    for(i=0;i<8;i++) z[i]-=zdot*u[i];
+    var vdot=0; for(i=0;i<8;i++) vdot+=z[i]*v[i];
+    for(i=0;i<8;i++) z[i]-=vdot*v[i];
+    n=0; for(i=0;i<8;i++) n+=z[i]*z[i]; n=Math.sqrt(n)||1;
+    for(i=0;i<8;i++) z[i]/=n;
+  }
+  var u=new Array(8),v=new Array(8),z=new Array(8);
+  var px=new Float64Array(240), py=new Float64Array(240), pz=new Float64Array(240);
+
+  function render(){
+    ctx.fillStyle='#ece6d8'; ctx.fillRect(0,0,W,H);
+    // architectural registration marks and faint drafting grid
+    var cx=W*.5, cy=H*.52, R=Math.min(W,H)*.335;
+    ctx.strokeStyle='rgba(29,36,41,.06)'; ctx.lineWidth=1;
+    var step=Math.max(28,Math.min(W,H)/18);
+    ctx.beginPath();
+    for(var x=cx%step;x<W;x+=step){ctx.moveTo(x,0);ctx.lineTo(x,H);}
+    for(var y=cy%step;y<H;y+=step){ctx.moveTo(0,y);ctx.lineTo(W,y);}
+    ctx.stroke();
+    frame(u,v);
+    for(var i=0;i<240;i++){
+      var a=0,b=0,c=0, rt=roots[i];
+      for(var k=0;k<8;k++){a+=rt[k]*u[k];b+=rt[k]*v[k];c+=rt[k]*z[k];}
+      px[i]=cx+a*R; py[i]=cy-b*R; pz[i]=c;
+    }
+    // bounding circles of the 8D projection
+    if(showRings){
+      ctx.strokeStyle='rgba(29,36,41,.22)'; ctx.setLineDash([2,5]); ctx.lineWidth=1;
+      for(var q=1;q<=4;q++){ctx.beginPath();ctx.arc(cx,cy,R*Math.sqrt(q/2),0,Math.PI*2);ctx.stroke();}
+      ctx.setLineDash([]);
+    }
+    ctx.strokeStyle='rgba(29,36,41,.18)'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.arc(cx,cy,R*Math.SQRT2,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx-R*1.5,cy);ctx.lineTo(cx+R*1.5,cy);ctx.moveTo(cx,cy-R*1.5);ctx.lineTo(cx,cy+R*1.5);ctx.stroke();
+
+    // neighbour web (single batched path)
+    if(showEdges){
+      ctx.beginPath();
+      for(var e=0;e<pairs.length;e++){
+        var A=pairs[e][0],B=pairs[e][1];
+        ctx.moveTo(px[A],py[A]); ctx.lineTo(px[B],py[B]);
+      }
+      ctx.strokeStyle='rgba(29,36,41,.095)'; ctx.lineWidth=.7; ctx.stroke();
+    }
+    // Coxeter orbit ribbon of one root (order 30 in the plane)
+    var idx=0; for(var s=0;s<240;s++) if(Math.abs(roots[s][0]-1)<1e-9 && Math.abs(roots[s][1]-1)<1e-9){idx=s;break;}
+    var cur=roots[idx].slice();
+    ctx.beginPath();
+    for(var step=0;step<=30;step++){
+      var a1=0,b1=0; for(var k=0;k<8;k++){a1+=cur[k]*u[k];b1+=cur[k]*v[k];}
+      var X=cx+a1*R,Y=cy-b1*R;
+      if(step===0)ctx.moveTo(X,Y);else ctx.lineTo(X,Y);
+      var nxt=[]; for(var k=0;k<7;k++) nxt[k]=cur[k+1]; nxt[7]=-cur[0]; cur=nxt;
+    }
+    ctx.closePath(); ctx.strokeStyle='rgba(184,73,48,.55)'; ctx.lineWidth=1.35; ctx.stroke();
+
+    // depth-sorted roots
+    var order=[]; for(var i=0;i<240;i++) order.push(i);
+    order.sort(function(a,b){return pz[a]-pz[b];});
+    for(var oi=0;oi<order.length;oi++){
+      var i=order[oi], dep=(pz[i]+Math.SQRT2)/(2*Math.SQRT2);
+      var rad=1.15+dep*2.1, isHi=(i===hover);
+      ctx.beginPath(); ctx.arc(px[i],py[i],isHi?5.4:rad,0,Math.PI*2);
+      ctx.fillStyle=isHi?'#b84930':(dep>.68?'#1d2429':'rgba(29,36,41,'+(0.22+dep*.5).toFixed(2)+')');
+      ctx.fill();
+      if(isHi){
+        ctx.beginPath(); ctx.arc(px[i],py[i],11,0,Math.PI*2);
+        ctx.strokeStyle='rgba(184,73,48,.7)'; ctx.lineWidth=1; ctx.stroke();
+        for(var e=0;e<pairs.length;e++) if(pairs[e][0]===i||pairs[e][1]===i){
+          var j=pairs[e][0]===i?pairs[e][1]:pairs[e][0];
+          ctx.beginPath();ctx.moveTo(px[i],py[i]);ctx.lineTo(px[j],py[j]);
+          ctx.strokeStyle='rgba(184,73,48,.5)';ctx.lineWidth=1.1;ctx.stroke();
+        }
+      }
+    }
+    angEl.textContent=(t*57.29578%360).toFixed(1).padStart(5,'0')+'°';
+    plnEl.textContent=String(Math.floor(t*.53/Math.PI)%8+1).padStart(2,'0')+'·'+String(Math.floor(t*.71/Math.PI)%8+1).padStart(2,'0');
+  }
+  var last=performance.now();
+  function loop(now){var dt=Math.min((now-last)/1000,.05);last=now;if(!paused)t+=dt*speed;render();requestAnimationFrame(loop);}
+  requestAnimationFrame(loop);
+
+  cv.addEventListener('pointerdown',function(e){drag=true;lastX=e.clientX;lastY=e.clientY;cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',function(e){
+    ptr.x=e.clientX;ptr.y=e.clientY;
+    if(drag){yaw+=(e.clientX-lastX)*.006;pitch+=(e.clientY-lastY)*.006;lastX=e.clientX;lastY=e.clientY;}
+    var best=-1,bd=200;
+    for(var i=0;i<240;i++){var d=(px[i]-e.clientX)*(px[i]-e.clientX)+(py[i]-e.clientY)*(py[i]-e.clientY);if(d<bd){bd=d;best=i;}}
+    hover=best;
+  });
+  cv.addEventListener('pointerup',function(){drag=false;});
+  cv.addEventListener('pointercancel',function(){drag=false;});
+  cv.addEventListener('pointerleave',function(){hover=-1;});
+  btnPause.onclick=function(){paused=!paused;btnPause.classList.toggle('on',paused);btnPause.textContent=paused?'resume':'pause';};
+  btnEdge.onclick=function(){showEdges=!showEdges;btnEdge.classList.toggle('on',showEdges);};
+  btnLabel.onclick=function(){showRings=!showRings;btnLabel.classList.toggle('on',showRings);};
+  window.addEventListener('keydown',function(e){
+    if(e.key===' '){e.preventDefault();btnPause.click();}
+    else if(e.key==='1'){speed=.08;} else if(e.key==='2'){speed=.18;}
+    else if(e.key==='3'){speed=.55;} else if(e.key==='4'){speed=1.4;}
+  });
+})();
+</script>
+</body>
+</html>

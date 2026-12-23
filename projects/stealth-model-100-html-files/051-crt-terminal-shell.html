@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRT Terminal Shell</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0c0f0c;font-family:"Courier New",Courier,monospace}
+#bezel{position:fixed;inset:clamp(6px,2vw,22px);border:2px solid #2b332b;border-radius:14px;background:#060a06;box-shadow:inset 0 0 80px rgba(0,0,0,.9),0 0 0 1px #141a14;overflow:hidden;display:flex;flex-direction:column}
+#screen{flex:1;overflow-y:auto;padding:clamp(12px,2.4vw,26px);color:var(--phos,#78e08a);font-size:clamp(11px,1.55vw,15px);line-height:1.45;text-shadow:0 0 7px rgba(120,224,138,.45);scrollbar-width:thin;cursor:text}
+#screen::-webkit-scrollbar{width:6px}#screen::-webkit-scrollbar-thumb{background:#2b4330}
+#out{white-space:pre-wrap;word-break:break-word}
+#line{display:flex;align-items:center;gap:6px;margin-top:2px}
+#prompt{white-space:nowrap;color:var(--phos,#78e08a)}
+#cmd{flex:1;background:none;border:0;outline:0;color:inherit;font:inherit;text-shadow:inherit;caret-color:var(--phos,#78e08a);min-width:0}
+#caret{width:.62em;height:1.1em;background:var(--phos,#78e08a);animation:blink 1s steps(1) infinite;opacity:.8}
+@keyframes blink{50%{opacity:0}}
+#scan{position:fixed;inset:clamp(6px,2vw,22px);pointer-events:none;z-index:5;border-radius:14px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55) 100%)}
+#badge{position:fixed;bottom:clamp(10px,2.4vw,26px);right:clamp(14px,3vw,34px);font:9px/1 "Courier New",monospace;color:#4f6a55;letter-spacing:.2em;z-index:6;pointer-events:none}
+@media(max-width:520px){#screen{font-size:11px;padding:10px}}
+</style>
+</head>
+<body>
+<div id="bezel"><div id="screen"><div id="out"></div><div id="line"><span id="prompt">operator@local:~$</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command"><span id="caret"></span></div></div></div>
+<div id="scan"></div>
+<div id="badge">PHOSPHOR CONSOLE · FICTIONAL SYSTEM</div>
+<script>
+(function(){
+  var out=document.getElementById('out'),inp=document.getElementById('cmd'),screen=document.getElementById('screen');
+  var files={
+    'README.txt':['FICTIONAL LOCAL ARCHIVE — MERIDIAN CONSOLE','Type help for the command list. Nothing here leaves this page.'],
+    'weather.log':['DAY 01  CLEAR  14C  1014mb  N 4kt','DAY 02  MIST   11C  1011mb  NW 2kt','DAY 03  RAIN    9C  1006mb  W 9kt','DAY 04  CLEAR  13C  1015mb  SW 3kt'],
+    'notes.md':['# Notes','- oil the brass hinge','- return the borrowed atlas','- measure the window before ordering linen'],
+    'ledger.csv':['item,qty,price','ink,2,14','paper,5,9','brass,1,32'],
+    'poem.txt':['A cursor blinks beside the sea,','waiting for a word from me.']
+  };
+  var themes={green:'#78e08a',amber:'#f0b45b',ice:'#9fd4ec'},theme='green';
+  var history=[],hi=0,booted=false,bootLines=[
+    'MERIDIAN CONSOLE · FICTIONAL SYSTEM · LOCAL SESSION',
+    'cold start .................... ok',
+    'phosphor bank ................. ok',
+    'keys ......................... ok',
+    'paper archive ................. 5 files',
+    '',
+    'Type "help" for available commands. All data is fictional.'
+  ],bi=0;
+  function put(s){out.textContent+=s+'\n';screen.scrollTop=screen.scrollHeight}
+  function boot(){
+    if(bi>=bootLines.length){booted=true;return}
+    put(bootLines[bi++]);setTimeout(boot,70+Math.random()*120);
+  }
+  boot();
+  function calc(e){
+    if(!/^[0-9+\-*/(). ^%]+$/.test(e))return 'calc: characters out of range';
+    try{var v=Function('"use strict";return ('+e.replace(/\^/g,'**')+')')();return String(v)}
+    catch(err){return 'calc: syntax error'}
+  }
+  function fortune(){
+    var f=['A small door opens where the margin is widest.','The tide keeps its own appointments.','Measure twice, cut once, sharpen the pencil.','Every clock agrees at least twice a day.',
+    'Ink remembers what the hand forgets.','The quietest tool is the one you can find.'];
+    return f[Math.floor(Math.random()*f.length)];
+  }
+  function run(raw){
+    var parts=raw.trim().split(/\s+/),c=parts[0].toLowerCase(),a=parts.slice(1).join(' ');
+    if(!c)return;
+    history.push(raw);hi=history.length;
+    put('operator@local:~$ '+raw);
+    switch(c){
+      case 'help': put('COMMANDS: help, ls, cat <file>, echo <text>, clear, date, uptime,\n          whoami, calc <expr>, theme <green|amber|ice>, history,\n          fortune, banner, pwd, man <cmd>'); break;
+      case 'ls': put(Object.keys(files).join('    ')); break;
+      case 'cat': if(files[a])put(files[a].join('\n'));else put('cat: no such file: '+a); break;
+      case 'echo': put(a); break;
+      case 'clear': out.textContent=''; break;
+      case 'date': put(new Date().toString()); break;
+      case 'uptime': put('session up '+Math.floor(performance.now()/1000)+'s · load 0.04 0.02 0.01 (fictional)'); break;
+      case 'whoami': put('operator'); break;
+      case 'pwd': put('/home/operator'); break;
+      case 'calc': put(calc(a)); break;
+      case 'theme': if(themes[a]){theme=a;document.documentElement.style.setProperty('--phos',themes[a]);put('phosphor set to '+a)}else put('theme: green | amber | ice'); break;
+      case 'history': put(history.map(function(h,i){return String(i+1).padStart(3)+'  '+h}).join('\n')); break;
+      case 'fortune': put(fortune()); break;
+      case 'banner': put('  __  __ ___ _  _ ___ _   _ ___ \n |  \\/  |_ _| \\| |_ _| \\ | | __|\n | |\\/| || || .` || ||  \\| | _| \n |_|  |_|___|_|\\_|___|_|\\_|___|\n      FICTIONAL LOCAL CONSOLE'); break;
+      case 'man': put(caseMan(a)); break;
+      default: put(c+': command not found — try help');
+    }
+  }
+  function caseMan(cmd){
+    var m={ls:'list the fictional archive files',cat:'print a file: cat notes.md',calc:'arithmetic: calc (12+7)*3',
+      theme:'switch phosphor color: theme amber',echo:'repeat text',help:'list all commands'};
+    return m[cmd]?('NAME  '+cmd+'\nSYNOPSIS  '+cmd+'\nDESCRIPTION  '+m[cmd]):'man: no entry for '+cmd;
+  }
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){run(inp.value);inp.value='';e.preventDefault()}
+    else if(e.key==='ArrowUp'){e.preventDefault();if(hi>0)inp.value=history[--hi]}
+    else if(e.key==='ArrowDown'){e.preventDefault();if(hi<history.length-1)inp.value=history[++hi];else{hi=history.length;inp.value=''}}
+    else if(e.key==='Tab'){
+      e.preventDefault();
+      var v=inp.value.trim().split(' ');
+      if(v.length===1){var cs=['help','ls','cat','echo','clear','date','uptime','whoami','calc','theme','history','fortune','banner','pwd','man'];
+        var hit=cs.filter(function(x){return x.indexOf(v[0])===0});if(hit.length===1)inp.value=hit[0]+' '}
+      else if(v[0]==='cat'||v[0]==='man'){var ks=Object.keys(files),q=v[1]||'';
+        var m2=ks.filter(function(x){return x.indexOf(q)===0});if(m2.length===1)inp.value=v[0]+' '+m2[0]}
+    }
+  });
+  screen.addEventListener('click',function(){inp.focus()});
+  document.getElementById('caret').style.display='none';
+  setTimeout(function(){inp.focus()},400);
+})();
+</script>
+</body>
+</html>

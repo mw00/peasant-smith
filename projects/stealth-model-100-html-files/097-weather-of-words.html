@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather of Words</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #1c2226; }
+body { font-family: "Iowan Old Style", Palatino, Georgia, serif; color: #ece5d4; }
+canvas { display: block; width: 100vw; height: 100vh; touch-action: none; cursor: crosshair; }
+.head { position: fixed; left: clamp(14px, 3vw, 30px); top: clamp(12px, 2.6vw, 24px); pointer-events: none; z-index: 2; }
+.head .k { font: 10px "Helvetica Neue", Arial, sans-serif; letter-spacing: .28em; text-transform: uppercase; color: #c9a974; }
+.head h1 { margin: 5px 0 2px; font-size: clamp(21px, 3.6vw, 34px); font-weight: 400; letter-spacing: -.02em; }
+.head em { font-size: clamp(11px, 1.4vw, 13px); color: #9aa9ae; }
+.foot { position: fixed; left: clamp(14px, 3vw, 30px); bottom: clamp(10px, 2.2vw, 18px); font: 10px "Helvetica Neue", Arial, sans-serif; letter-spacing: .15em; text-transform: uppercase; color: #9aa9ae; pointer-events: none; z-index: 2; }
+.passage { position: fixed; right: clamp(14px, 3vw, 30px); top: clamp(12px, 2.6vw, 24px); z-index: 3; }
+.passage button { font: 10px "Helvetica Neue", Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; padding: 7px 10px; border: 1px solid rgba(201,169,116,.45); background: rgba(28,34,38,.85); color: #ece5d4; cursor: pointer; }
+.passage button:hover { background: #c9a974; color: #1c2226; }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Words falling as rain weighted by their frequency"></canvas>
+<div class="head"><div class="k">Plate 097 · Lexical Climate</div><h1>Weather of Words</h1><em>the commonest words fall heaviest</em></div>
+<div class="passage"><button id="swap">Change passage</button></div>
+<div class="foot">Move for wind and shelter · Click a word · S for stop words · Space to pause</div>
+<script>
+(function(){
+  var c = document.getElementById('c'), ctx = c.getContext('2d');
+  var W = 0, H = 0, DPR = 1, mx = -1000, my = -1000, stop = true, paused = false, sel = '', t = 0;
+  var passages = [
+    'The rain arrived before the morning and the light stayed low over the water. Every window held a small weather of its own, and every word the keeper wrote fell back into the room as a soft and patient rain. In time the floor held whole sentences in puddles, and the common words, the little words of and the and the, lay deepest of all. He swept them into a ledger and called it the climate of the house.',
+    'A map is a promise that somewhere the ground will hold still. Here the roads moved overnight, the harbor drifted toward the hills, and the names of the towns changed when nobody was looking. Still the cartographer drew the coast again and again, inking each bay with the patient conviction that the sea would one day agree to stay.',
+    'At dusk the clock in the tower began to count backwards, not because time had reversed but because the bell had been hung the wrong way round. Nobody corrected it. The town grew used to arriving at tomorrow by way of yesterday, and the baker always set the dough out the evening before the morning it was needed.'
+  ];
+  var pi = 0, counts = {}, drops = [], puddles = [], total = 0;
+  var stops = { the:1, and:1, of:1, to:1, a:1, in:1, that:1, it:1, is:1, was:1, with:1, as:1, for:1, at:1, by:1, from:1, on:1, his:1, her:1, its:1, they:1, had:1, were:1, been:1, an:1, into:1, the:1 };
+  function analyze(){
+    var raw = passages[pi].toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
+    counts = {}; total = 0;
+    raw.forEach(function(w){ if (stop && stops[w]) return; counts[w] = (counts[w] || 0) + 1; total++; });
+    var entries = Object.keys(counts).map(function(k){ return { w:k, n:counts[k] }; }).sort(function(a,b){ return b.n - a.n; });
+    drops = [];
+    entries.forEach(function(e){
+      var copies = Math.min(14, e.n);
+      for (var k = 0; k < copies; k++) drops.push({ w:e.w, n:e.n, x: Math.random() * W, y: Math.random() * H * 0.9, v: 0.7 + e.n * 0.18 + Math.random() * 0.8, size: 11 + Math.min(18, e.n * 3.1), drift: (Math.random() - 0.5) * 0.5, ph: Math.random() * 6.283 });
+    });
+  }
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); ctx.setTransform(DPR,0,0,DPR,0,0);
+    analyze();
+  }
+  function draw(){
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#1e262b'); g.addColorStop(0.65, '#222b2e'); g.addColorStop(1, '#151b1e');
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle = 'rgba(235,226,208,0.05)'; ctx.lineWidth = 0.8;
+    for (var ln = 0; ln < 14; ln++){
+      var yy = H * (0.14 + ln * 0.06);
+      ctx.beginPath(); ctx.moveTo(W*0.06, yy); ctx.lineTo(W*0.94, yy); ctx.stroke();
+    }
+    var ground = H * 0.86;
+    ctx.fillStyle = 'rgba(201,169,116,0.06)'; ctx.fillRect(0, ground, W, H - ground);
+    ctx.strokeStyle = 'rgba(201,169,116,0.35)'; ctx.beginPath(); ctx.moveTo(0, ground); ctx.lineTo(W, ground); ctx.stroke();
+    drops.forEach(function(d){
+      var wind = (mx > 0 ? (d.x - mx) / 120 : 0) + Math.sin(t * 0.0006 + d.ph) * 0.3;
+      var hi = sel && d.w === sel;
+      ctx.font = (hi ? 'italic ' : '') + Math.round(d.size) + 'px "Iowan Old Style",Palatino,Georgia,serif';
+      ctx.fillStyle = hi ? '#e8b46a' : (d.n >= 5 ? 'rgba(236,229,212,0.82)' : 'rgba(180,198,200,0.55)');
+      ctx.fillText(d.w, d.x, d.y);
+      if (hi){
+        ctx.strokeStyle = 'rgba(232,180,106,0.5)'; ctx.lineWidth = 0.7;
+        ctx.strokeText(d.w, d.x, d.y);
+      }
+      if (!paused){
+        d.v = Math.min(4.5, d.v + 0.004);
+        d.y += d.v * (0.5 + d.n * 0.12);
+        d.x += wind * 0.5 + d.drift;
+        if (mx > 0 && Math.abs(d.x - mx) < 74 && Math.abs(d.y - my) < 40){ d.x += (d.x < mx ? -2.4 : 2.4); d.y -= 0.8; }
+        if (d.x < -80) d.x = W + 40; if (d.x > W + 80) d.x = -40;
+        if (d.y > ground - 8){
+          puddles.push({ w:d.w, x: d.x, n:d.n });
+          if (puddles.length > 120) puddles.shift();
+          Object.assign(d, { x: Math.random() * W, y: -20 - Math.random() * 120, v: 0.6 + Math.random() * 0.6 });
+        }
+      }
+    });
+    ctx.font = '13px "Iowan Old Style",Palatino,Georgia,serif';
+    puddles.forEach(function(p, i){
+      var py = ground + 18 + (i % 5) * 19;
+      ctx.fillStyle = p.w === sel ? 'rgba(232,180,106,0.92)' : 'rgba(226,218,198,' + (0.22 + Math.min(0.5, p.n * 0.07)) + ')';
+      ctx.fillText(p.w, p.x % Math.max(100, W - 60), py);
+    });
+    var entries = Object.keys(counts).map(function(k){ return { w:k, n:counts[k] }; }).sort(function(a,b){ return b.n - a.n; }).slice(0, 8);
+    var bx = W - Math.min(190, W * 0.34) - 16, by = H * 0.24;
+    entries.forEach(function(e, i){
+      var y = by + i * 22;
+      ctx.fillStyle = e.w === sel ? '#e8b46a' : 'rgba(220,214,196,0.6)';
+      ctx.font = '11px "Helvetica Neue",Arial,sans-serif'; ctx.fillText(e.w, bx, y);
+      ctx.fillStyle = e.w === sel ? 'rgba(232,180,106,0.85)' : 'rgba(201,169,116,0.42)';
+      ctx.fillRect(bx + 76, y - 9, Math.min(84, e.n / (entries[0] ? entries[0].n : 1) * 84), 8);
+      ctx.fillText(String(e.n), bx + 164, y);
+    });
+    if (sel){
+      var bw = Math.min(W - 28, 380), px = (W - bw)/2, py2 = H - 100;
+      ctx.fillStyle = 'rgba(16,20,23,0.92)'; ctx.fillRect(px, py2, bw, 62);
+      ctx.fillStyle = '#e8b46a'; ctx.font = '11px "Helvetica Neue",Arial,sans-serif';
+      ctx.fillText('“' + sel.toUpperCase() + '” · ' + counts[sel] + ' OCCURRENCES · ' + Math.round(counts[sel]/total*100) + '% OF PASSAGE', px + 14, py2 + 22);
+      ctx.fillStyle = '#dcd6c6'; ctx.font = 'italic 12px "Iowan Old Style",Palatino,Georgia,serif';
+      var sentence = passages[pi].split(/(?<=[.!?])\s+/).filter(function(s){ return s.toLowerCase().indexOf(sel) >= 0; })[0] || '';
+      ctx.fillText(sentence.slice(0, 58), px + 14, py2 + 45);
+    }
+  }
+  function loop(ts){ t = ts; draw(); requestAnimationFrame(loop); }
+  c.addEventListener('pointermove', function(e){ mx = e.clientX; my = e.clientY; });
+  c.addEventListener('pointerleave', function(){ mx = -1000; my = -1000; });
+  c.addEventListener('click', function(e){
+    var hit = '';
+    drops.forEach(function(d){
+      if (!hit && Math.abs(d.x - e.clientX) < 40 && Math.abs(d.y - e.clientY) < 20) hit = d.w;
+    });
+    sel = hit === sel ? '' : hit;
+  });
+  document.getElementById('swap').onclick = function(){ pi = (pi + 1) % passages.length; puddles = []; sel = ''; analyze(); };
+  window.addEventListener('keydown', function(e){
+    if (e.key.toLowerCase() === 's'){ stop = !stop; analyze(); }
+    if (e.key === ' '){ paused = !paused; e.preventDefault(); }
+    if (e.key === 'Escape') sel = '';
+  });
+  window.addEventListener('resize', resize);
+  resize(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

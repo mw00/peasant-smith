@@ -1,0 +1,5 @@
+TITLE: Reversi Duel
+PROMPT: Set an Othello match on a lacquered walnut board with a forest-green playing field and fine gold hairlines. Make the obsidian and ivory discs feel heavy and turned on a lathe, with a small flip animation when a line is captured and a brass ring around the last move. The opposing player should be a considered heuristic tactician that values corners and mobility rather than greed, and legal moves should breathe softly as faint gold dots. Provide a hint, keyboard cursor play, and a graceful end tally.
+DESCRIPTION: A complete Reversi/Othello game against a positional and mobility heuristic opponent with alpha-beta lookahead, animated disc flips, wood grain rendering, legal move markers and keyboard or pointer play.
+TECHNIQUES: Canvas 2D, alpha-beta minimax search, positional weight table, radial lathe shading, flip scale animation, procedural wood grain
+INTERACTION: Click or tap a marked square to place a disc, or move the keyboard cursor with arrows and place with Enter/Space; HINT highlights a strong move, R or the button starts a new duel.

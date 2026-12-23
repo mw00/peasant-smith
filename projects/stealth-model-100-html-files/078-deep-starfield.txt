@@ -1,0 +1,5 @@
+TITLE: Deep Starfield
+PROMPT: Compose an astronomical deep field with a thousand stars distributed across parallax depth planes, subtle color temperatures, diffraction spikes on the brightest points and soft clouds of nebula dust cut by dark lanes. Moving the pointer should shift near stars faster than distant ones; clicking should smoothly focus the field toward that point, throwing foreground stars into gentle bokeh and drawing a fine coordinate reticle. Double-clicking or pressing P pulls back to the wide view.
+DESCRIPTION: A parallax deep-space study with layered nebula dust, dark lanes, star color temperatures, diffraction spikes, smooth click-to-focus zoom and bokeh depth of field.
+TECHNIQUES: Canvas 2D, offscreen nebula compositing with destination-out dust lanes, depth-weighted parallax, smooth camera easing, bokeh blur circles, coordinate reticle
+INTERACTION: Move the pointer for parallax, click to focus on a region with zoom and reticle, double-click or press P/Escape to pull back, and scroll to zoom continuously.

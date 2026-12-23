@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus Timer Stone</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e9e4d8;color:#34322c;font-family:Georgia,serif}
+#stone{position:fixed;inset:0;display:block}
+.hud{position:fixed;z-index:2;font:10px/1.6 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.15em;text-transform:uppercase;color:#8a8273;pointer-events:none}
+.tl{top:18px;left:20px}.tr{top:18px;right:20px;text-align:right}
+.hud b{color:#34322c}
+.bar{position:fixed;z-index:3;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:7px;align-items:center;background:rgba(233,228,216,.92);border:1px solid #c8c0b0;padding:7px 9px}
+.bar button{background:none;border:1px solid #34322c;color:#34322c;padding:7px 11px;font:10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.bar button.on{background:#34322c;color:#e9e4d8}
+.bar span{font:10px/1 ui-monospace,Menlo,Consolas,monospace;color:#8a8273;padding:0 4px}
+@media(max-width:520px){.bar{gap:4px;padding:5px}.bar button{padding:6px 7px;font-size:9px}.bar span{display:none}.tr{display:none}}
+</style>
+</head>
+<body>
+<canvas id="stone"></canvas>
+<div class="hud tl"><b>059</b> · FOCUS TIMER STONE<br>TIME FALLS GRAIN BY GRAIN</div>
+<div class="hud tr">SPACE START / PAUSE<br>R TO RESET</div>
+<div class="bar"><button data-p="25" class="on">25</button><button data-p="5">5</button><button data-p="15">15</button><span>MIN</span><button id="toggle">START</button><button id="reset">RESET</button></div>
+<script>
+(function(){
+  var cv=document.getElementById('stone'),cx=cv.getContext('2d'),W=0,H=0,DPR=1;
+  var total=25*60,left=total,running=false,last=performance.now(),grains=[],sessions=0,chime=null;
+  function resize(){DPR=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+    cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(DPR,0,0,DPR,0,0)}
+  resize();addEventListener('resize',resize);
+  function bell(){
+    try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      var A=AC(),now=A.currentTime;
+      [587.33,880,1174.66].forEach(function(f,i){
+        var o=A.createOscillator(),g=A.createGain();o.type='sine';o.frequency.value=f;
+        g.gain.setValueAtTime(.0001,now+i*.14);g.gain.exponentialRampToValueAtTime(.12,now+i*.14+.02);
+        g.gain.exponentialRampToValueAtTime(.0001,now+i*.14+1.8);o.connect(g);g.connect(A.destination);
+        o.start(now+i*.14);o.stop(now+i*.14+1.9);
+      });
+    }catch(e){}
+  }
+  function draw(dt){
+    var now=performance.now();
+    if(running){
+      left=Math.max(0,left-(now-last)/1000);
+      if(Math.random()<dt*24&&left>0)grains.push({a:Math.random()*6.283,r:Math.random()*5-2.5,y:0,v:30+Math.random()*40});
+      if(left<=0){running=false;sessions++;bell();document.getElementById('toggle').textContent='START'}
+    }
+    last=now;
+    cx.fillStyle='#e9e4d8';cx.fillRect(0,0,W,H);
+    var cx0=W*.5,cy0=H*.46,R=Math.min(W,H)*.29;
+    // soft stone shadow
+    var sh=cx.createRadialGradient(cx0,cy0+R*.2,R*.1,cx0,cy0+R*.25,R*1.45);
+    sh.addColorStop(0,'rgba(70,64,54,.12)');sh.addColorStop(1,'rgba(70,64,54,0)');
+    cx.fillStyle=sh;cx.beginPath();cx.arc(cx0,cy0+R*.25,R*1.45,0,6.283);cx.fill();
+    // stone disk
+    var st=cx.createRadialGradient(cx0-R*.3,cy0-R*.35,R*.1,cx0,cy0,R);
+    st.addColorStop(0,'#f5f1e7');st.addColorStop(.7,'#dfd9ca');st.addColorStop(1,'#cfc7b6');
+    cx.fillStyle=st;cx.beginPath();cx.arc(cx0,cy0,R,0,6.283);cx.fill();
+    cx.strokeStyle='rgba(52,50,44,.25)';cx.lineWidth=1;cx.beginPath();cx.arc(cx0,cy0,R,0,6.283);cx.stroke();
+    // sand in upper basin (annular ring)
+    var frac=left/total;
+    cx.save();cx.translate(cx0,cy0);
+    // outer channel
+    cx.strokeStyle='rgba(120,108,88,.16)';cx.lineWidth=R*.14;
+    cx.beginPath();cx.arc(0,0,R*.72,0,6.283);cx.stroke();
+    // filled sand arc
+    cx.strokeStyle='#b99a6b';cx.lineWidth=R*.14;cx.lineCap='round';
+    cx.beginPath();cx.arc(0,0,R*.72,-Math.PI/2,-Math.PI/2+frac*6.283);cx.stroke();
+    // inner channel counter-fill
+    cx.strokeStyle='rgba(120,108,88,.12)';cx.lineWidth=R*.09;
+    cx.beginPath();cx.arc(0,0,R*.5,0,6.283);cx.stroke();
+    cx.strokeStyle='rgba(176,142,94,.75)';cx.lineWidth=R*.09;
+    cx.beginPath();cx.arc(0,0,R*.5,-Math.PI/2,-Math.PI/2+(1-frac)*6.283);cx.stroke();
+    // falling stream
+    if(running&&left>0){
+      cx.strokeStyle='rgba(176,142,94,.55)';cx.lineWidth=1.4;
+      cx.beginPath();cx.moveTo(0,-R*.08);cx.lineTo(0,R*.42);cx.stroke();
+    }
+    cx.restore();
+    // grains
+    for(var i=grains.length-1;i>=0;i--){
+      var g=grains[i];g.y+=g.v*dt;g.r+=.03;
+      if(g.y>R*.68)grains.splice(i,1);
+      else{cx.fillStyle='rgba(160,126,82,.65)';cx.beginPath();cx.arc(cx0+g.a*10,cy0-R*.1+g.y,g.r,0,6.283);cx.fill()}
+    }
+    // time numerals
+    var mm=Math.floor(left/60),ss=Math.floor(left%60);
+    cx.fillStyle='#34322c';cx.textAlign='center';cx.textBaseline='middle';
+    cx.font='300 '+Math.round(R*.36)+'px Georgia,serif';
+    cx.fillText(String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0'),cx0,cy0);
+    cx.fillStyle='#8a8273';cx.font='9px ui-monospace,Menlo,Consolas,monospace';
+    cx.fillText(running?'IN SESSION':'AT REST',cx0,cy0+R*.34);
+    // session pebbles
+    for(var p=0;p<sessions;p++){
+      var px=cx0-(Math.min(sessions,9)-1)*8+p*16,py=cy0+R*1.28;
+      cx.fillStyle='#9a8b74';cx.beginPath();cx.ellipse(px,py,5,3.5,p*.3,0,6.283);cx.fill();
+    }
+    cx.fillStyle='#8a8273';cx.font='9px ui-monospace,Menlo,Consolas,monospace';
+    cx.fillText(sessions+' SESSIONS COMPLETED',cx0,cy0+R*1.28+18);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+  function setPreset(m){
+    total=m*60;left=total;running=false;grains=[];
+    document.getElementById('toggle').textContent='START';
+    [].forEach.call(document.querySelectorAll('.bar button[data-p]'),function(b){b.classList.toggle('on',+b.dataset.p===m)});
+  }
+  [].forEach.call(document.querySelectorAll('.bar button[data-p]'),function(b){b.addEventListener('click',function(){setPreset(+b.dataset.p)})});
+  document.getElementById('toggle').addEventListener('click',function(){running=!running;this.textContent=running?'PAUSE':'START';last=performance.now()});
+  document.getElementById('reset').addEventListener('click',function(){setPreset(total/60)});
+  addEventListener('keydown',function(e){if(e.code==='Space'){e.preventDefault();document.getElementById('toggle').click()}if(e.key==='r'||e.key==='R')document.getElementById('reset').click()});
+})();
+</script>
+</body>
+</html>

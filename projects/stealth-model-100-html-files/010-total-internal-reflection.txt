@@ -1,0 +1,5 @@
+TITLE: Total Internal Reflection
+PROMPT: A dark instrumentation view of a thick, flexible glass optical fibre carrying three coloured laser modes from a brass coupler at one end to the other. Bend the fibre by its node handles and watch rays ricochet along the core when the incidence exceeds the critical angle, with faint light leaking out wherever a bend is too tight for total internal reflection to hold.
+DESCRIPTION: A Catmull-Rom glass fibre whose offset boundary polylines act as reflecting interfaces; rays are traced with angle-dependent total internal reflection, partial Snell leakage, chromatic indices, and animated light packets travelling along the guided path.
+TECHNIQUES: Catmull-Rom spline offset boundaries, ray-polyline intersection, critical-angle total internal reflection, chromatic dispersion, additive photon packets
+INTERACTION: Drag the node handles to bend the fibre, drag empty space to adjust launch angle, scroll to change core radius, press Space for a brightness pulse, and R to straighten.

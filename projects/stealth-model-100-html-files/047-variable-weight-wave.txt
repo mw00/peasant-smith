@@ -1,0 +1,5 @@
+TITLE: Variable Weight Wave
+PROMPT: Build a dark, oceanic typographic field where rows of letters rise and fall on a travelling sine wave and swell in weight wherever the wave crests. There is no variable font to lean on: synthesize the thickening with layered strokes so each glyph looks drawn by a nib under changing pressure. Let the pointer raise a local swell and give the viewer controls for amplitude, frequency and inscription.
+DESCRIPTION: Canvas-rendered sine-driven typographic rows with synthetic stroke-based weight modulation, perspective rotation, envelope curves and pointer-localized disturbance.
+TECHNIQUES: sine wave field, synthetic variable weight via stroke layering, pointer force field, envelope curves, dark editorial palette
+INTERACTION: Move the pointer to raise a local swell in the lettering, drag the amplitude and frequency sliders, and click the canvas or Phrase button to change the text.

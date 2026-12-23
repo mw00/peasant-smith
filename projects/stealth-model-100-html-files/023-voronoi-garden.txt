@@ -1,0 +1,5 @@
+TITLE: Voronoi Garden
+PROMPT: Divide a sheet of warm botanical paper among twenty-four growing seeds, each claiming precisely the ground it can reach before its neighbours do. Inside every Voronoi cell let a plant unfold from its seed — stem, paired leaves, and a small flower — with the cell boundary acting as an invisible fence the foliage obeys. Make it feel like a living herbarium plate rather than a diagram: muted moss and clay washes, hairline cell rules, specimen numerals, and a slow seasonality. Clicking empty ground should sow a new plant; dragging a seed should redraw the whole territory.
+DESCRIPTION: Half-plane-clipped Voronoi cells contain procedurally drawn botanical specimens whose leaves and blooms grow over time, with click-to-plant, seed dragging, and seasonal palettes.
+TECHNIQUES: Voronoi tessellation by half-plane clipping, clipped botanical growth, bezier foliage, radial watercolor washes, stippled paper ground
+INTERACTION: Click to plant a new seed, drag an existing seed to reshape all territories, wheel to prune the newest seed, buttons or keys for growth, reseed, and season.

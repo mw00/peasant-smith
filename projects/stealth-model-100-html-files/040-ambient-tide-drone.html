@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambient Tide Drone</title>
+<style>
+  :root{--bg:#101c22;--ink:#e3e6dd;--dim:#8da0a3;--silver:#bfd3cf;--sand:#d2b88c}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"Iowan Old Style",Palatino,Georgia,serif}
+  #c{display:block;width:100vw;height:100vh;touch-action:none;cursor:crosshair}
+  .head{position:fixed;left:clamp(14px,3vw,32px);top:clamp(14px,3vw,28px);pointer-events:none}
+  .k{font:600 10px/1.4 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.28em;text-transform:uppercase;color:#bfd3cf}
+  h1{margin:5px 0 3px;font-weight:400;font-size:clamp(22px,3.5vw,36px);letter-spacing:-.015em}
+  .sub{font:400 11px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--dim)}
+  .tel{position:fixed;right:clamp(12px,3vw,30px);top:clamp(14px,3vw,28px);text-align:right;font:400 11px/1.7 ui-monospace,Menlo,Consolas,monospace;color:var(--dim);pointer-events:none}
+  .tel b{color:var(--ink)}
+  .foot{position:fixed;bottom:clamp(10px,2.4vw,22px);left:clamp(12px,3vw,32px);right:clamp(12px,3vw,32px);display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+  .hint{font:400 10px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);pointer-events:none}
+  .btns{display:flex;gap:5px;flex-wrap:wrap}
+  button{appearance:none;border:1px solid rgba(227,230,221,.24);background:rgba(16,28,34,.82);color:var(--ink);font:600 10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;padding:7px 9px;cursor:pointer}
+  button:hover,button.on{background:var(--ink);color:var(--bg)}
+  @media(max-width:540px){.tel{display:none}.hint{font-size:9px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="head"><div class="k">Instrument 040 · Slow water</div><h1>Ambient Tide Drone</h1><div class="sub">a chord rising and falling with the sea</div></div>
+<div class="tel"><div>harmony <b id="mood">open fifth</b></div><div>tide <b id="td">0.50</b></div><div>voices <b>6</b></div></div>
+<div class="foot"><div class="hint">move to stir the swell · first touch opens the sound</div>
+  <div class="btns"><button id="m1" class="on">fifth</button><button id="m2">suspended</button><button id="m3">ninth</button><button id="mute">mute</button></div></div>
+<script>
+(function(){
+  var cv=document.getElementById('c'),ctx=cv.getContext('2d');
+  var moodEl=document.getElementById('mood'),tdEl=document.getElementById('td');
+  var W=0,H=0,DPR=1;
+  function fit(){DPR=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);}
+  fit();addEventListener('resize',fit);
+  var moods=[{name:'open fifth',f:[73.42,110,146.83,220,293.66,440]},{name:'suspended',f:[73.42,110,146.83,196,293.66,392]},{name:'major ninth',f:[73.42,110,146.83,185,277.18,329.63]}];
+  var mood=0,ac=null,voices=[],master=null,flt=null,delay=null,t=0,mx=.5,my=.5,muted=false;
+  function initAudio(){
+    if(ac)return;
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    ac=new AC();
+    flt=ac.createBiquadFilter();flt.type='lowpass';flt.frequency.value=900;flt.Q.value=.6;
+    master=ac.createGain();master.gain.value=0;
+    delay=ac.createDelay(1.5);delay.delayTime.value=.47;
+    var fb=ac.createGain();fb.gain.value=.28;
+    delay.connect(fb);fb.connect(delay);delay.connect(master);
+    flt.connect(master);flt.connect(delay);master.connect(ac.destination);
+    for(var i=0;i<6;i++){
+      var o=ac.createOscillator(),g=ac.createGain();
+      o.type=i<2?'sine':(i<4?'triangle':'sine');
+      o.frequency.value=moods[mood].f[i]*(i%2?1.0014:.9987);
+      g.gain.value=0;
+      o.connect(g);g.connect(flt);o.start();
+      voices.push({o:o,g:g});
+    }
+    master.gain.setTargetAtTime(.3,ac.currentTime,.8);
+  }
+  function setMood(i){mood=i;moodEl.textContent=moods[i].name;
+    ['m1','m2','m3'].forEach(function(id,k){document.getElementById(id).classList.toggle('on',k===i);});
+    if(ac)voices.forEach(function(v,k){v.o.frequency.setTargetAtTime(moods[i].f[k]*(k%2?1.0014:.9987),ac.currentTime,1.2);});
+  }
+  function render(){
+    var horizon=H*.42;
+    var sky=ctx.createLinearGradient(0,0,0,horizon);
+    sky.addColorStop(0,'#101c22');sky.addColorStop(.6,'#223940');sky.addColorStop(1,'#526b6c');
+    ctx.fillStyle=sky;ctx.fillRect(0,0,W,horizon+2);
+    var sea=ctx.createLinearGradient(0,horizon,0,H);
+    sea.addColorStop(0,'#2b454b');sea.addColorStop(.5,'#172a31');sea.addColorStop(1,'#0d181d');
+    ctx.fillStyle=sea;ctx.fillRect(0,horizon,W,H-horizon);
+    // moon with slow phase
+    var mcx=W*.74,mcy=horizon*.42,mr=Math.min(W,H)*.075;
+    ctx.beginPath();ctx.arc(mcx,mcy,mr,0,Math.PI*2);ctx.fillStyle='rgba(210,184,140,.13)';ctx.fill();
+    ctx.beginPath();ctx.arc(mcx,mcy,mr*.82,0,Math.PI*2);ctx.fillStyle='#e3d9bf';ctx.fill();
+    var phase=Math.sin(t*.045)*mr*.82;
+    ctx.beginPath();ctx.arc(mcx+phase,mcy,mr*.82,0,Math.PI*2);
+    ctx.fillStyle='#223940';ctx.globalAlpha=.72;ctx.fill();ctx.globalAlpha=1;
+    ctx.beginPath();ctx.arc(mcx,mcy,mr*.82,0,Math.PI*2);ctx.strokeStyle='rgba(227,230,221,.35)';ctx.lineWidth=.8;ctx.stroke();
+    // stars
+    ctx.fillStyle='rgba(227,230,221,.4)';
+    for(var s=0;s<70;s++){var sx=(s*127.1)%W,sy=(s*61.7)%(horizon*.85);ctx.fillRect(sx,sy,1,1);}
+    // tide level shared with audio
+    var tide=.5+.5*Math.sin(t*.28+mx*.8);
+    tdEl.textContent=tide.toFixed(2);
+    if(ac){
+      var now=ac.currentTime;
+      flt.frequency.setTargetAtTime(360+tide*(1600+my*2400),now,.15);
+      voices.forEach(function(v,i){
+        var swell=.5+.5*Math.sin(t*(.14+i*.037)+i*1.3);
+        v.g.gain.setTargetAtTime(muted?0:(.07/(1+i*.38))*(.35+swell*.9)*(.65+tide*.6),now,.25);
+      });
+    }
+    // layered tide contours
+    for(var layer=0;layer<13;layer++){
+      var frac=layer/12,yBase=horizon+12+Math.pow(frac,1.35)*(H-horizon-20);
+      var amp=(4+frac*22)*(0.5+tide*.7),freq=0.004+frac*.003;
+      ctx.beginPath();
+      for(var x=0;x<=W;x+=6){
+        var y=yBase+Math.sin(x*freq+t*(.4+frac*.25)+layer*.7)*amp+Math.sin(x*freq*2.3-t*.55+layer)*amp*.28;
+        y-=tide*(1-frac)*16;
+        if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      }
+      ctx.strokeStyle=layer%3===0?'rgba(191,211,207,'+(.12+frac*.22).toFixed(2)+')':'rgba(210,184,140,'+(.06+frac*.14).toFixed(2)+')';
+      ctx.lineWidth=.7+frac*1.1;ctx.stroke();
+      // foam stipple along crest
+      if(layer>3){
+        ctx.fillStyle='rgba(227,230,221,'+(.06+frac*.18).toFixed(2)+')';
+        for(var k=0;k<26;k++){
+          var fx=((k*139+layer*47+t*11*(1+frac))%W);
+          var fy=yBase+Math.sin(fx*freq+t*(.4+frac*.25)+layer*.7)*amp-tide*(1-frac)*16+(k%3)*2;
+          ctx.fillRect(fx,fy,1.2,1.2);
+        }
+      }
+    }
+    // moon reflection column
+    for(var r=0;r<44;r++){
+      var ry=horizon+8+r*(H-horizon)/44,rw=(mr*.5+r*.6)*(0.6+tide*.5)*(.6+Math.sin(r*2.7+t*1.3)*.2);
+      var rx=mcx+Math.sin(r*.9+t*.8)*rw*.4;
+      ctx.fillStyle='rgba(227,230,221,'+(.18*(1-r/44)).toFixed(3)+')';
+      ctx.fillRect(rx-rw/2,ry,rw,1.2);
+    }
+    // pointer ripple
+    if(mx>0&&my>.42){
+      var hy=Math.max(horizon+4,my*H);
+      ctx.beginPath();ctx.ellipse(mx*W,hy,20+tide*18,5+tide*3,0,0,Math.PI*2);
+      ctx.strokeStyle='rgba(210,184,140,.35)';ctx.lineWidth=1;ctx.stroke();
+    }
+    ctx.beginPath();ctx.moveTo(0,horizon);ctx.lineTo(W,horizon);ctx.strokeStyle='rgba(227,230,221,.22)';ctx.lineWidth=1;ctx.stroke();
+  }
+  var last=performance.now();
+  function loop(now){var dt=Math.min((now-last)/1000,.05);last=now;t+=dt;render();requestAnimationFrame(loop);}
+  requestAnimationFrame(loop);
+  cv.addEventListener('pointerdown',function(e){initAudio();mx=e.clientX/W;my=e.clientY/H;cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',function(e){mx=e.clientX/W;my=e.clientY/H;});
+  document.getElementById('m1').onclick=function(){initAudio();setMood(0);};
+  document.getElementById('m2').onclick=function(){initAudio();setMood(1);};
+  document.getElementById('m3').onclick=function(){initAudio();setMood(2);};
+  document.getElementById('mute').onclick=function(e){initAudio();muted=!muted;e.target.classList.toggle('on',muted);};
+  addEventListener('keydown',function(e){
+    var k=parseInt(e.key,10);if(k>=1&&k<=3)document.getElementById('m'+k).click();
+    if(e.key===' ') {e.preventDefault();document.getElementById('mute').click();}
+  });
+})();
+</script>
+</body>
+</html>

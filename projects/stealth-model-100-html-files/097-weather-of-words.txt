@@ -1,0 +1,5 @@
+TITLE: Weather of Words
+PROMPT: Turn a short passage of prose into weather: every word falls through a slate-grey room as a piece of typographic rain, with size, speed and brightness determined by how often that word occurs. Common words fall thickest and collect in shallow puddles of type along the floor, while a small frequency chart in the margin tracks the dominant vocabulary. The pointer should act as both wind and umbrella, deflecting drops, and clicking a falling word should isolate it with its count and a line of concordance.
+DESCRIPTION: Text is tokenized and tallied, then instantiated as weighted particle drops under gravity and pointer-driven wind; landed words accumulate as a puddle ledger while rare words fall thinly and dimly.
+TECHNIQUES: word-frequency weighting, typographic particle physics, pointer wind shield, concordance lookup, marginal bar chart
+INTERACTION: Move the pointer to steer wind and shelter the drops; click a word to isolate it; press S to toggle stop words, Space to pause, or change passages.

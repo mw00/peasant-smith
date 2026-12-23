@@ -1,0 +1,5 @@
+TITLE: Type Specimen Atelier
+PROMPT: Lay out a working type foundry specimen sheet on warm uncoated stock: a large editable setting over registration guides, a descending size waterfall, a complete glyph repertoire, and a row of troublesome kerning pairs. Give the typographer a compact instrument panel for size, tracking, weight, leading and system family so every measurement on the sheet responds at once.
+DESCRIPTION: A live specimen compositor using CSS custom properties for fluid typography, baseline guide overlays, a dynamic size waterfall and a glyph grid.
+TECHNIQUES: specimen sheet typography, CSS custom properties, baseline guides, waterfall scales, kerning pair matrix
+INTERACTION: Type into the text field to reset the specimen; drag the sliders for size, tracking, weight and leading; choose a system family; press Reset Specimen to restore defaults.

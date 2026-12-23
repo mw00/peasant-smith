@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caustic Pool</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0c1416;color:#d9d3c1}
+body{font-family:"Helvetica Neue",Arial,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+#c.grab{cursor:grabbing}
+.top{position:fixed;top:clamp(14px,3vw,30px);left:clamp(16px,3.5vw,40px);pointer-events:none;z-index:3}
+.top h1{margin:0;font-weight:300;font-size:clamp(17px,2.5vw,28px);letter-spacing:.22em;text-transform:uppercase;color:#ebe5d2}
+.top p{margin:6px 0 0;font-size:clamp(9px,1.2vw,11px);letter-spacing:.18em;text-transform:uppercase;color:#7e9697}
+.meta{position:fixed;bottom:clamp(12px,3vw,26px);left:clamp(16px,3.5vw,40px);right:clamp(16px,3.5vw,40px);display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none;z-index:3;font:10px/1.6 ui-monospace,Menlo,monospace;color:#789193;letter-spacing:.08em}
+.meta b{color:#d9d3c1;font-weight:400}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="top"><h1>Caustic Pool</h1><p>refracted light on a limestone basin</p></div>
+<div class="meta"><span>drag the sun · drag water to stir · wheel: depth · space: raindrop</span><span id="r"></span></div>
+<script>
+(function(){
+'use strict';
+var cv=document.getElementById('c'),g=cv.getContext('2d'),info=document.getElementById('r');
+var W,H,D,bx,by,bw,bh,NX=136,NY=96,acc,buf,off,og,img,tex;
+var light={x:0.34,y:0.18},drag=null,depth=0.42,t=0,ripples=[],pointerWater=false;
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+function resize(){
+  D=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;
+  cv.width=Math.round(W*D);cv.height=Math.round(H*D);cv.style.width=W+'px';cv.style.height=H+'px';
+  g.setTransform(D,0,0,D,0,0);
+  var pad=Math.max(14,Math.min(46,W*0.055));
+  bw=Math.min(W-pad*2,1000);bh=Math.min(H*0.68-pad,H-pad*2-90);
+  bx=(W-bw)/2;by=H*0.28+(H*0.68-pad-bh)*0.35;
+  NX=Math.max(72,Math.round(bw/6.5));NY=Math.max(52,Math.round(bh/6.5));
+  acc=new Float32Array(NX*NY);
+  off=document.createElement('canvas');off.width=NX;off.height=NY;og=off.getContext('2d');img=og.createImageData(NX,NY);
+  makeTex();
+  if(!light.x){light.x=W*0.32;light.y=H*0.13}
+  else{light.x=clamp(light.x,20,W-20);light.y=clamp(light.y,20,by+20)}
+}
+function makeTex(){
+  tex=document.createElement('canvas');tex.width=128;tex.height=128;
+  var tg=tex.getContext('2d'),id=tg.createImageData(128,128),d=id.data;
+  var seed=71;
+  for(var i=0;i<128*128;i++){
+    seed=(seed*1664525+1013904223)>>>0;
+    var n=(seed/4294967296)*26-13;
+    var j=i*4;d[j]=188+n;d[j+1]=176+n;d[j+2]=146+n;d[j+3]=255;
+  }
+  tg.putImageData(id,0,0);
+}
+function height(u,v){
+  var h=0;
+  h+=0.52*Math.sin(u*9.1+t*0.85+v*2.3);
+  h+=0.34*Math.sin(v*11.4-t*1.15-u*3.1);
+  h+=0.22*Math.sin((u*14.2-v*8.6)+t*1.7);
+  h+=0.16*Math.cos(u*21.0+v*17.0-t*2.3);
+  h+=0.10*Math.sin((u+v)*29.0+t*2.9);
+  for(var i=0;i<ripples.length;i++){
+    var rp=ripples[i],dx=u-rp.u,dy=v-rp.v,d2=dx*dx+dy*dy;
+    var front=(t-rp.t)*0.42;
+    h+=rp.a*Math.exp(-Math.pow(Math.sqrt(d2)-front,2)/0.0035)*Math.cos((Math.sqrt(d2)-front)*52)*Math.exp(-(t-rp.t)*0.45);
+  }
+  return h;
+}
+function splat(px,py,val){
+  var x=px*NX,y=py*NY,ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy;
+  if(ix<0||iy<0||ix>=NX-1||iy>=NY-1)return;
+  var k=iy*NX+ix;
+  acc[k]+=val*(1-fx)*(1-fy);
+  acc[k+1]+=val*fx*(1-fy);
+  acc[k+NX]+=val*(1-fx)*fy;
+  acc[k+NX+1]+=val*fx*fy;
+}
+function background(){
+  g.fillStyle='#0c1416';g.fillRect(0,0,W,H);
+  var vg=g.createRadialGradient(light.x,light.y,10,light.x,light.y,Math.max(W,H)*0.9);
+  vg.addColorStop(0,'rgba(120,104,70,0.22)');vg.addColorStop(1,'rgba(12,20,22,0)');
+  g.fillStyle=vg;g.fillRect(0,0,W,H);
+  // warm stone wall bands
+  g.fillStyle='rgba(200,188,158,0.035)';
+  for(var y=0;y<by;y+=44)g.fillRect(0,y,W,1);
+  // basin outer stone rim
+  var pad=Math.max(9,Math.min(22,W*0.025));
+  g.fillStyle='#2b3330';g.fillRect(bx-pad,by-pad,bw+pad*2,bh+pad*2);
+  g.strokeStyle='rgba(210,196,158,0.22)';g.lineWidth=1;
+  g.strokeRect(bx-pad+0.5,by-pad+0.5,bw+pad*2-1,bh+pad*2-1);
+  g.strokeStyle='rgba(0,0,0,0.5)';g.strokeRect(bx-2.5,by-2.5,bw+5,bh+5);
+}
+function drawSun(){
+  var x=light.x,y=light.y;
+  g.save();
+  var halo=g.createRadialGradient(x,y,2,x,y,72);
+  halo.addColorStop(0,'rgba(255,235,170,0.92)');halo.addColorStop(0.18,'rgba(255,209,124,0.4)');halo.addColorStop(1,'rgba(255,190,100,0)');
+  g.fillStyle=halo;g.beginPath();g.arc(x,y,72,0,Math.PI*2);g.fill();
+  g.fillStyle='#fff3d1';g.beginPath();g.arc(x,y,11,0,Math.PI*2);g.fill();
+  g.strokeStyle='rgba(255,231,173,0.55)';g.lineWidth=1;
+  g.beginPath();g.arc(x,y,19,0,Math.PI*2);g.stroke();
+  for(var i=0;i<12;i++){var a=i*Math.PI/6+t*0.12;g.beginPath();g.moveTo(x+Math.cos(a)*24,y+Math.sin(a)*24);g.lineTo(x+Math.cos(a)*(28+(i%2)*4),y+Math.sin(a)*(28+(i%2)*4));g.stroke()}
+  // light direction guide
+  g.setLineDash([3,6]);g.strokeStyle='rgba(255,226,158,0.22)';
+  g.beginPath();g.moveTo(x,y+20);g.lineTo(bx+bw*0.5,by+bh*0.5);g.stroke();g.setLineDash([]);
+  g.restore();
+}
+function render(){
+  t+=0.016;
+  for(var i=ripples.length-1;i>=0;i--)if(t-ripples[i].t>4.5)ripples.splice(i,1);
+  acc.fill(0);
+  var lx=(light.x-bx)/bw, ly=(light.y-by)/bh;
+  var Lz=0.85;
+  var eta=1/1.333;
+  var sampleStep=1;
+  for(var j=0;j<NY;j+=sampleStep){
+    var v=(j+0.5)/NY;
+    for(var k=0;k<NX;k+=sampleStep){
+      var u=(k+0.5)/NX;
+      var e=0.0032, hx=(height(u+e,v)-height(u-e,v))/(2*e)*0.028;
+      var hy=(height(u,v+e)-height(u,v-e))/(2*e)*0.028;
+      // upward normal
+      var nx=-hx,ny=-hy,nz=1,nl=Math.hypot(nx,ny,nz);nx/=nl;ny/=nl;nz/=nl;
+      var ix=u-lx,iy=v-ly,il=Math.hypot(ix,iy,Lz);ix/=il;iy/=il;var iz=-Lz/il;
+      var ci=-(ix*nx+iy*ny+iz*nz);
+      if(ci<0){nx=-nx;ny=-ny;nz=-nz;ci=-ci}
+      var K=1-eta*eta*(1-ci*ci);
+      if(K<0)continue;
+      var c2=Math.sqrt(K);
+      var rx=eta*ix+(eta*ci-c2)*nx, ry=eta*iy+(eta*ci-c2)*ny, rz=eta*iz+(eta*ci-c2)*nz;
+      if(rz>=-0.02)continue;
+      var travel=depth/rz;
+      var fu=u+rx*travel, fv=v+ry*travel;
+      // vignette of incident beam
+      var fall=Math.max(0,1-0.28*((u-lx)*(u-lx)+(v-ly)*(v-ly)));
+      var incidence=Math.max(0,ci);
+      splat(fu,fv,0.85*incidence*incidence*fall);
+    }
+  }
+  var d=img.data;
+  for(var p=0;p<NX*NY;p++){
+    var a=acc[p],q=p*4;
+    var v=1-Math.exp(-a*0.17);
+    var bright=Math.pow(v,1.65);
+    var mid=Math.pow(v,0.75);
+    // deep green-teal water to pale sunlit gold
+    d[q]=Math.round(12+mid*44+bright*206);
+    d[q+1]=Math.round(48+mid*74+bright*178);
+    d[q+2]=Math.round(52+mid*66+bright*128);
+    d[q+3]=255;
+  }
+  og.putImageData(img,0,0);
+  background();
+  g.save();
+  g.beginPath();g.rect(bx,by,bw,bh);g.clip();
+  g.fillStyle='#102c30';g.fillRect(bx,by,bw,bh);
+  // stone tile joints under water
+  g.globalAlpha=0.22;g.drawImage(tex,bx,by,bw,bh);
+  g.globalAlpha=1;
+  g.strokeStyle='rgba(6,22,24,0.55)';g.lineWidth=1.2;
+  var tw=bw/5,th=bh/3;
+  for(var a1=1;a1<5;a1++){g.beginPath();g.moveTo(bx+a1*tw,by);g.lineTo(bx+a1*tw,by+bh);g.stroke()}
+  for(var b1=1;b1<3;b1++){g.beginPath();g.moveTo(bx,by+b1*th);g.lineTo(bx+bw,by+b1*th);g.stroke()}
+  // the caustics
+  g.globalCompositeOperation='screen';
+  g.imageSmoothingEnabled=true;
+  g.drawImage(off,bx,by,bw,bh);
+  g.globalCompositeOperation='source-over';
+  // delicate surface contour glints
+  g.strokeStyle='rgba(220,240,228,0.075)';g.lineWidth=0.8;
+  for(var s=1;s<7;s++){
+    g.beginPath();
+    for(var xx=0;xx<=60;xx++){
+      var u=xx/60, vv=s/7+height(u,s/7)*0.011;
+      if(xx===0)g.moveTo(bx+u*bw,by+vv*bh);else g.lineTo(bx+u*bw,by+vv*bh);
+    }
+    g.stroke();
+  }
+  g.restore();
+  // rim highlight
+  g.strokeStyle='rgba(232,218,180,0.34)';g.lineWidth=1;
+  g.strokeRect(bx+0.5,by+0.5,bw-1,bh-1);
+  drawSun();
+  info.innerHTML='DEPTH <b>'+(depth*100).toFixed(0)+' cm</b> · SUN AZIMUTH <b>'+Math.round((lx-0.5)*90)+'°</b>';
+}
+function pos(e){var r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+function down(e){
+  var p=pos(e);
+  if(Math.hypot(p.x-light.x,p.y-light.y)<52){drag='sun';cv.classList.add('grab')}
+  else if(p.x>bx&&p.x<bx+bw&&p.y>by&&p.y<by+bh){
+    drag='water';pointerWater=true;
+    ripples.push({u:(p.x-bx)/bw,v:(p.y-by)/bh,t:t,a:0.55});
+  }
+  if(cv.setPointerCapture)try{cv.setPointerCapture(e.pointerId)}catch(err){}
+}
+function move(e){
+  var p=pos(e);
+  if(drag==='sun'){light.x=clamp(p.x,18,W-18);light.y=clamp(p.y,18,by+24)}
+  else if(drag==='water'){pointerWater=true;ripples.push({u:clamp((p.x-bx)/bw,0,1),v:clamp((p.y-by)/bh,0,1),t:t,a:0.24});if(ripples.length>30)ripples.shift()}
+}
+function up(){drag=null;pointerWater=false;cv.classList.remove('grab')}
+cv.addEventListener('pointerdown',down);window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',function(e){e.preventDefault();depth=clamp(depth+(e.deltaY>0?-0.03:0.03),0.14,0.95)},{passive:false});
+window.addEventListener('keydown',function(e){if(e.code==='Space'){e.preventDefault();ripples.push({u:0.25+Math.random()*0.5,v:0.25+Math.random()*0.5,t:t,a:0.7})}});
+window.addEventListener('resize',resize);
+resize();
+(function loop(){render();requestAnimationFrame(loop)})();
+})();
+</script>
+</body>
+</html>

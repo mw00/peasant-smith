@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circular Chord Organ</title>
+<style>
+  :root{--bg:#211b18;--ink:#ece0c6;--dim:#9b8b76;--brass:#c9a15c;--amber:#e6ae5d}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"Iowan Old Style",Palatino,Georgia,serif}
+  #c{display:block;width:100vw;height:100vh;touch-action:none;cursor:crosshair}
+  .head{position:fixed;left:clamp(14px,3vw,32px);top:clamp(14px,3vw,28px);pointer-events:none}
+  .k{font:600 10px/1.4 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--brass)}
+  h1{margin:5px 0 3px;font-weight:400;font-size:clamp(22px,3.5vw,36px);letter-spacing:-.015em}
+  .sub{font:400 11px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--dim)}
+  .tel{position:fixed;right:clamp(12px,3vw,30px);top:clamp(14px,3vw,28px);text-align:right;font:400 11px/1.7 ui-monospace,Menlo,Consolas,monospace;color:var(--dim);pointer-events:none}
+  .tel b{color:var(--ink)}
+  .foot{position:fixed;bottom:clamp(10px,2.4vw,22px);left:clamp(12px,3vw,32px);right:clamp(12px,3vw,32px);display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+  .hint{font:400 10px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);pointer-events:none}
+  .btns{display:flex;gap:5px;flex-wrap:wrap}
+  button{appearance:none;border:1px solid rgba(236,224,198,.25);background:rgba(33,27,24,.85);color:var(--ink);font:600 10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;padding:7px 9px;cursor:pointer}
+  button:hover,button.on{background:var(--ink);color:var(--bg)}
+  @media(max-width:540px){.tel{display:none}.hint{font-size:9px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="head"><div class="k">Instrument 033 · Harmonic dial</div><h1>Circular Chord Organ</h1><div class="sub">twelve pipes around a turning hand</div></div>
+<div class="tel"><div>chord <b id="ch">C major</b></div><div>tempo <b id="bpm">96</b></div><div>voices <b id="vo">4</b></div></div>
+<div class="foot"><div class="hint">click or sweep the rim · wheel for tempo</div>
+  <div class="btns"><button id="p1" class="on">major</button><button id="p2">minor</button><button id="p3">sus4</button><button id="p4">penta</button><button id="play">play</button><button id="clear">clear</button></div></div>
+<script>
+(function(){
+  var cv=document.getElementById('c'),ctx=cv.getContext('2d');
+  var chEl=document.getElementById('ch'),bpmEl=document.getElementById('bpm'),voEl=document.getElementById('vo');
+  var W=0,H=0,DPR=1;
+  function fit(){DPR=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);}
+  fit();addEventListener('resize',fit);
+  var notes=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+  var active=[0,4,7,11],ac=null,master=null,bpm=96,playing=true,step=0,stepAcc=0,glow=new Float32Array(12);
+  var presets={major:[0,4,7,11],minor:[0,3,7,10],sus4:[0,5,7,12%12],penta:[0,2,4,7,9]};
+  function initAudio(){
+    if(ac)return;
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    ac=new AC();master=ac.createGain();master.gain.value=.22;master.connect(ac.destination);
+  }
+  function freq(n){return 440*Math.pow(2,(48+n-69)/12);}
+  function playNote(n,amp){
+    if(!ac||!master)return;
+    var f=freq(n),t=ac.currentTime,dur=60/bpm*.78;
+    var drawbars=[1,.5,.333,.25],levels=[1,.48,.28,.16];
+    for(var h=0;h<drawbars.length;h++){
+      var o=ac.createOscillator(),g=ac.createGain(),flt=ac.createBiquadFilter();
+      o.type=h===0?'triangle':'sine';o.frequency.value=f*drawbars[h];
+      flt.type='lowpass';flt.frequency.value=2200;
+      g.gain.setValueAtTime(.0001,t);
+      g.gain.linearRampToValueAtTime(amp*levels[h],t+.028);
+      g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+      o.connect(flt);flt.connect(g);g.connect(master);
+      o.start(t);o.stop(t+dur+.04);
+    }
+    glow[n]=1;
+  }
+  function trigger(){
+    var hits=[];for(var i=0;i<12;i++)if(active[i]&&((i%3)===step%3||active.filter(Boolean).length<=3))hits.push(i);
+    if(!hits.length)hits=[step];
+    hits.forEach(function(n){playNote(n,.22/Math.sqrt(hits.length));});
+    step=(step+1)%12;
+  }
+  function preset(name){active=new Array(12).fill(0);presets[name].forEach(function(n){active[n]=1;});
+    chEl.textContent=name.charAt(0).toUpperCase()+name.slice(1);voEl.textContent=presets[name].length;
+    ['p1','p2','p3','p4'].forEach(function(id,i){document.getElementById(id).classList.toggle('on',['major','minor','sus4','penta'][i]===name);});
+  }
+  function render(){
+    ctx.fillStyle='#211b18';ctx.fillRect(0,0,W,H);
+    var cx=W*.5,cy=H*.52,R=Math.min(W,H)*.37;
+    // walnut grain
+    ctx.strokeStyle='rgba(236,224,198,.025)';ctx.lineWidth=1;ctx.beginPath();
+    for(var y=0;y<H;y+=7){ctx.moveTo(0,y);ctx.lineTo(W,y+Math.sin(y*.04)*3);}ctx.stroke();
+    // dial rings
+    [1.12,1.0,.84,.68,.44,.22].forEach(function(f,i){
+      ctx.beginPath();ctx.arc(cx,cy,R*f,0,Math.PI*2);
+      ctx.strokeStyle=i===1?'rgba(201,161,92,.62)':'rgba(201,161,92,.22)';ctx.lineWidth=i===1?1.7:.9;ctx.stroke();
+    });
+    // 72 engraved ticks
+    ctx.beginPath();
+    for(var k=0;k<72;k++){var a=k*Math.PI/36-Math.PI/2,r0=R*(k%6===0?1.00:1.045),r1=R*1.10;
+      ctx.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);ctx.lineTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);}
+    ctx.strokeStyle='rgba(201,161,92,.4)';ctx.lineWidth=.9;ctx.stroke();
+    // chord polygon
+    var on=[];for(var i=0;i<12;i++)if(active[i])on.push(i);
+    if(on.length>1){
+      ctx.beginPath();
+      on.forEach(function(n,i){var a=n*Math.PI/6-Math.PI/2,x=cx+Math.cos(a)*R*.84,y=cy+Math.sin(a)*R*.84;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});
+      ctx.closePath();ctx.fillStyle='rgba(230,174,93,.09)';ctx.fill();
+      ctx.strokeStyle='rgba(230,174,93,.55)';ctx.lineWidth=1.2;ctx.stroke();
+      // secondary inner chord polygon
+      ctx.beginPath();
+      on.forEach(function(n,i){var a=n*Math.PI/6-Math.PI/2,x=cx+Math.cos(a)*R*.44,y=cy+Math.sin(a)*R*.44;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});
+      ctx.closePath();ctx.strokeStyle='rgba(236,224,198,.2)';ctx.lineWidth=.8;ctx.stroke();
+    }
+    // playhead sweep
+    var pa=step*Math.PI/6-Math.PI/2;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(pa)*R*1.12,cy+Math.sin(pa)*R*1.12);
+    ctx.strokeStyle='rgba(230,174,93,.75)';ctx.lineWidth=1.4;ctx.stroke();
+    ctx.beginPath();ctx.arc(cx,cy,R*.18,pa-.32,pa);ctx.strokeStyle='rgba(230,174,93,.28)';ctx.lineWidth=R*.05;ctx.stroke();
+    // note lamps
+    ctx.font='600 10px ui-monospace,Menlo,Consolas,monospace';
+    for(var n=0;n<12;n++){
+      var a=n*Math.PI/6-Math.PI/2,x=cx+Math.cos(a)*R, y=cy+Math.sin(a)*R;
+      var g=Math.max(glow[n],active[n]?.28:0);
+      if(g>.02){var rg=ctx.createRadialGradient(x,y,0,x,y,22);rg.addColorStop(0,'rgba(230,174,93,'+(g*.75).toFixed(2)+')');rg.addColorStop(1,'rgba(230,174,93,0)');ctx.fillStyle=rg;ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.fill();}
+      ctx.beginPath();ctx.arc(x,y,active[n]?8:5.5,0,Math.PI*2);
+      ctx.fillStyle=active[n]?'#e6ae5d':'#3b322b';ctx.fill();
+      ctx.strokeStyle='rgba(201,161,92,.7)';ctx.lineWidth=1;ctx.stroke();
+      var lx=cx+Math.cos(a)*R*1.24,ly=cy+Math.sin(a)*R*1.24;
+      ctx.fillStyle=active[n]?'#ece0c6':'rgba(155,139,118,.8)';
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(notes[n],lx,ly);
+    }
+    ctx.textAlign='left';ctx.textBaseline='alphabetic';
+    // hub engraving
+    ctx.beginPath();ctx.arc(cx,cy,R*.13,0,Math.PI*2);ctx.fillStyle='#2b231e';ctx.fill();
+    ctx.strokeStyle='rgba(201,161,92,.55)';ctx.stroke();
+    ctx.fillStyle='#c9a15c';ctx.font='10px ui-monospace,Menlo,Consolas,monospace';ctx.textAlign='center';
+    ctx.fillText('XII',cx,cy+3);ctx.textAlign='left';
+  }
+  var last=performance.now();
+  function loop(now){var dt=Math.min((now-last)/1000,.05);last=now;
+    for(var i=0;i<12;i++)glow[i]=Math.max(0,glow[i]-dt*1.8);
+    if(playing&&ac){stepAcc+=dt;var period=60/bpm*.5;if(stepAcc>=period){stepAcc-=period;trigger();}}
+    render();requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  function hitNote(x,y){var cx=W*.5,cy=H*.52,R=Math.min(W,H)*.37,d=Math.hypot(x-cx,y-cy);
+    if(d<R*.7||d>R*1.35)return -1;
+    var a=Math.atan2(y-cy,x-cx)+Math.PI/2;if(a<0)a+=Math.PI*2;
+    return Math.round(a/(Math.PI/6))%12;
+  }
+  var painting=false,lastNote=-1;
+  cv.addEventListener('pointerdown',function(e){initAudio();painting=true;var n=hitNote(e.clientX,e.clientY);if(n>=0){active[n]=active[n]?0:1;lastNote=n;playNote(n,.25);voEl.textContent=active.filter(Boolean).length;}cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',function(e){if(painting){var n=hitNote(e.clientX,e.clientY);if(n>=0&&n!==lastNote){active[n]=1;lastNote=n;playNote(n,.18);voEl.textContent=active.filter(Boolean).length;}}});
+  cv.addEventListener('pointerup',function(){painting=false;lastNote=-1;});
+  cv.addEventListener('pointercancel',function(){painting=false;});
+  cv.addEventListener('wheel',function(e){e.preventDefault();bpm=Math.max(48,Math.min(180,bpm+(e.deltaY<0?4:-4)));bpmEl.textContent=bpm;},{passive:false});
+  document.getElementById('p1').onclick=function(){initAudio();preset('major');};
+  document.getElementById('p2').onclick=function(){initAudio();preset('minor');};
+  document.getElementById('p3').onclick=function(){initAudio();preset('sus4');};
+  document.getElementById('p4').onclick=function(){initAudio();preset('penta');};
+  document.getElementById('play').onclick=function(e){initAudio();playing=!playing;e.target.classList.toggle('on',playing);};
+  document.getElementById('clear').onclick=function(){active=new Array(12).fill(0);voEl.textContent=0;};
+  addEventListener('keydown',function(e){
+    var k=parseInt(e.key,10);if(k>=1&&k<=4)document.getElementById('p'+k).click();
+    if(e.key===' '){e.preventDefault();document.getElementById('play').click();}
+    if(e.key==='c')document.getElementById('clear').click();
+  });
+})();
+</script>
+</body>
+</html>

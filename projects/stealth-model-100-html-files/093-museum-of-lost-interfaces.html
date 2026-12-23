@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Museum of Lost Interfaces</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 100%; overflow-x: hidden; background: #efeae0; }
+body { font-family: "Iowan Old Style", Palatino, Georgia, serif; color: #2b2723; min-height: 100vh; }
+header { padding: clamp(18px, 3vw, 34px) clamp(14px, 4vw, 44px) 12px; border-bottom: 1px solid #c7bda9; }
+.k { font: 10px "Helvetica Neue", Arial, sans-serif; letter-spacing: .28em; text-transform: uppercase; color: #96503a; }
+h1 { margin: 6px 0 3px; font-size: clamp(24px, 4.4vw, 44px); font-weight: 400; letter-spacing: -.025em; }
+header em { font-size: clamp(11px, 1.5vw, 14px); color: #716959; }
+.filters { display: flex; gap: 7px; flex-wrap: wrap; padding: 12px clamp(14px, 4vw, 44px); }
+.filters button { font: 10px "Helvetica Neue", Arial, sans-serif; letter-spacing: .17em; text-transform: uppercase; padding: 7px 11px; border: 1px solid #c7bda9; background: transparent; color: #5c5448; cursor: pointer; }
+.filters button.on, .filters button:hover { background: #2b2723; color: #efeae0; border-color: #2b2723; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: clamp(12px, 2vw, 22px); padding: 6px clamp(14px, 4vw, 44px) 40px; }
+.card { background: #f7f3e9; border: 1px solid #cfc5b2; padding: 14px; cursor: pointer; transition: transform .18s, box-shadow .18s; position: relative; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(50,42,32,.11); }
+.card .acc { font: 9px "Helvetica Neue", Arial, sans-serif; letter-spacing: .2em; color: #96503a; }
+.card canvas { display: block; width: 100%; height: 150px; margin: 9px 0; }
+.card h2 { margin: 0; font-size: 17px; font-weight: 400; letter-spacing: -.01em; }
+.card .yr { font: 10px "Helvetica Neue", Arial, sans-serif; letter-spacing: .16em; color: #857b6a; margin: 3px 0 7px; }
+.card p { margin: 0; font-size: 12px; line-height: 1.45; color: #5f574b; }
+.modal { position: fixed; inset: 0; background: rgba(30,26,22,.72); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+.modal.open { display: flex; }
+.sheet { background: #f7f3e9; width: min(620px, 100%); max-height: 92vh; overflow: auto; border: 1px solid #cfc5b2; padding: clamp(16px, 3vw, 30px); }
+.sheet .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.sheet h2 { font-size: clamp(22px, 3.5vw, 32px); font-weight: 400; margin: 6px 0 2px; }
+.sheet canvas { display: block; width: 100%; height: 250px; margin: 14px 0; border: 1px solid #d6ccb8; }
+.sheet .body { font-size: 14px; line-height: 1.6; color: #4b443a; }
+.sheet .spec { font: 10px "Helvetica Neue", Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #857b6a; margin-top: 14px; border-top: 1px solid #d6ccb8; padding-top: 10px; }
+.close { border: 1px solid #b8ad99; background: transparent; font: 10px "Helvetica Neue", Arial, sans-serif; letter-spacing: .16em; padding: 6px 9px; cursor: pointer; }
+.foot { padding: 0 clamp(14px, 4vw, 44px) 30px; font: 10px "Helvetica Neue", Arial, sans-serif; letter-spacing: .15em; text-transform: uppercase; color: #857b6a; }
+</style>
+</head>
+<body>
+<header><div class="k">Plate 093 · Cabinet of Extinct Devices</div><h1>Museum of Lost Interfaces</h1><em>six machines for sending, measuring and remembering, none of which ever existed</em></header>
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+<div class="foot">Select an exhibit for its mechanism · ← → to browse · Esc to close</div>
+<div class="modal" id="modal"><div class="sheet"><div class="top"><div><div class="k" id="macc"></div><h2 id="mtitle"></h2></div><button class="close" id="close">Close</button></div><canvas id="mcan"></canvas><div class="body" id="mbody"></div><div class="spec" id="mspec"></div></div></div>
+<script>
+(function(){
+  var exhibits = [
+    { id:'A-01', n:'Acoustic Postcard', yr:'1874', cat:'Communication', text:'A thin shellac wafer carrying six seconds of a voice. The recipient pressed a brass stylus into the groove and turned a hand crank until the sentence returned, slightly warmer each time.', spec:'Shellac, brass, folded cardboard · 68 × 94 mm · fictional object', note:'The groove was cut by the sender’s own breath, so an impatient message arrived permanently out of tune.' },
+    { id:'A-02', n:'Pneumatic Message Cylinder', yr:'1891', cat:'Communication', text:'A felt-lined capsule shot through a city-wide network of glass tubes by compressed air. Clerks learned to tell the urgency of a letter by the pitch of its arrival.', spec:'Brass, felt, blown borosilicate · 140 mm · fictional object', note:'The whistle at the receiving end could be muffled with a thumb, creating a private delivery service.' },
+    { id:'B-01', n:'Heliograph Typewriter', yr:'1908', cat:'Measurement', text:'A bank of hinged mirrors that wrote by reflection: each keystroke tilted one facet, spelling a line of light onto a photosensitive wall six rooms away.', spec:'Silvered glass, mahogany, spring steel · 310 × 210 mm · fictional object', note:'It worked only between noon and two, and required the operator to wear a dark linen hood.' },
+    { id:'B-02', n:'Tidal Chronometer', yr:'1922', cat:'Measurement', text:'A wall clock that kept two times at once: the hour of the day and the hour of the nearest sea. The lower dial rose and fell with a hidden float in a cistern below.', spec:'Enamel, slate, mercury float · 420 mm diameter · fictional object', note:'Owners in inland towns complained that the sea was always late.' },
+    { id:'C-01', n:'Olfactory Broadcast Receiver', yr:'1936', cat:'Domestic', text:'Twelve sealed vials warmed in turn by a coal filament while a bellows drew the scent into the room. Programs were announced as much by fragrance as by sound.', spec:'Glass, beeswax, leather bellows · 260 × 180 mm · fictional object', note:'The most popular broadcast, "Rain on Warm Stone", had to be discontinued when the vials ran dry.' },
+    { id:'C-02', n:'Folded Card Orchestrion', yr:'1951', cat:'Domestic', text:'A strip of punched pasteboard fed across a brass comb; each perforation plucked a different tine. Families composed their own evening music with a hole punch and a ruler.', spec:'Pasteboard, tempered steel, oak · 340 × 120 mm · fictional object', note:'A crease in the card produced a tremolo that technicians called the "sorrow note".' }
+  ];
+  var grid = document.getElementById('grid'), filters = document.getElementById('filters');
+  var modal = document.getElementById('modal'), mcan = document.getElementById('mcan'), mctx = mcan.getContext('2d');
+  var active = 'All', selected = -1, phase = 0;
+  var cats = ['All','Communication','Measurement','Domestic'];
+  function fit(canvas, ctx){
+    var d = Math.min(window.devicePixelRatio || 1, 2);
+    var r = canvas.getBoundingClientRect();
+    canvas.width = Math.max(1, Math.round(r.width * d)); canvas.height = Math.max(1, Math.round(r.height * d));
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    return [r.width, r.height];
+  }
+  function engrave(ctx, idx, w, h, anim){
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle = '#f2ecdf'; ctx.fillRect(0,0,w,h);
+    var cx = w/2, cy = h/2, s = Math.min(w, h) / 180;
+    ctx.strokeStyle = '#2e2a25'; ctx.fillStyle = '#2e2a25'; ctx.lineWidth = 0.9;
+    var hatch = function(x0,y0,x1,y1,step){
+      ctx.save(); ctx.strokeStyle = 'rgba(46,42,37,0.22)'; ctx.lineWidth = 0.55;
+      for (var k = x0; k < x1; k += step){ ctx.beginPath(); ctx.moveTo(k,y0); ctx.lineTo(k + (y1-y0)*0.35, y1); ctx.stroke(); }
+      ctx.restore();
+    };
+    if (idx === 0){
+      ctx.beginPath(); ctx.arc(cx, cy, 52*s, 0, 6.283); ctx.stroke();
+      for (var r = 14; r <= 48; r += 5){ ctx.beginPath(); ctx.arc(cx, cy, r*s, 0, 6.283); ctx.strokeStyle = 'rgba(46,42,37,' + (0.18 + (r%2)*0.15) + ')'; ctx.stroke(); }
+      ctx.strokeStyle = '#2e2a25'; ctx.beginPath(); ctx.arc(cx,cy,6*s,0,6.283); ctx.stroke();
+      ctx.save(); ctx.translate(cx + 52*s, cy - 38*s); ctx.rotate(-0.5 + anim * 0.3);
+      ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(38*s, -10*s); ctx.lineTo(52*s, 18*s); ctx.lineTo(0, 5*s); ctx.closePath(); ctx.stroke(); ctx.restore();
+      ctx.beginPath(); ctx.moveTo(cx + 55*s, cy + 6*s); ctx.lineTo(cx + 82*s, cy + 22*s); ctx.stroke();
+    }
+    if (idx === 1){
+      ctx.strokeRect(cx - 72*s, cy - 24*s, 144*s, 48*s);
+      hatch(cx - 72*s, cy - 24*s, cx + 72*s, cy + 24*s, 7*s);
+      var px = cx - 46*s + ((anim * 30) % 92) * s;
+      ctx.fillStyle = '#a35b3e'; ctx.fillRect(px, cy - 10*s, 22*s, 20*s); ctx.strokeRect(px, cy - 10*s, 22*s, 20*s);
+      ctx.fillStyle = '#2e2a25'; ctx.beginPath(); ctx.arc(cx - 72*s, cy, 10*s, 0, 6.283); ctx.stroke();
+      for (var v = -2; v <= 2; v++){ ctx.beginPath(); ctx.moveTo(cx - 72*s, cy + v*5*s); ctx.lineTo(cx + 72*s, cy + v*5*s); ctx.strokeStyle = 'rgba(46,42,37,0.25)'; ctx.stroke(); }
+      ctx.strokeStyle = '#2e2a25';
+    }
+    if (idx === 2){
+      for (var m = -1; m <= 1; m++){
+        var mx = cx + m * 34*s, my = cy - 8*s;
+        ctx.save(); ctx.translate(mx, my); ctx.rotate(anim * 0.4 + m * 0.3);
+        ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(-24*s,-28*s); ctx.lineTo(24*s,-28*s); ctx.closePath(); ctx.stroke();
+        ctx.restore();
+        ctx.beginPath(); ctx.moveTo(mx, my + 4*s); ctx.lineTo(mx, cy + 48*s); ctx.stroke();
+      }
+      for (var key = 0; key < 8; key++){ ctx.strokeRect(cx - 48*s + key*12*s, cy + 48*s, 9*s, 9*s); }
+      ctx.beginPath(); ctx.moveTo(cx - 68*s, cy - 60*s); ctx.lineTo(cx + 68*s, cy - 60*s); ctx.stroke();
+    }
+    if (idx === 3){
+      ctx.beginPath(); ctx.arc(cx, cy, 56*s, 0, 6.283); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, 48*s, 0, 6.283); ctx.stroke();
+      for (var tk = 0; tk < 24; tk++){
+        var ta = tk / 24 * 6.283;
+        ctx.beginPath(); ctx.moveTo(cx + Math.cos(ta)*48*s, cy + Math.sin(ta)*48*s);
+        ctx.lineTo(cx + Math.cos(ta)*(tk%6===0?40:44)*s, cy + Math.sin(ta)*(tk%6===0?40:44)*s); ctx.stroke();
+      }
+      var ha = -Math.PI/2 + anim * 0.6, hb = Math.PI/3 - anim * 0.2;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx + Math.cos(ha)*34*s, cy + Math.sin(ha)*34*s); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx + Math.cos(hb)*24*s, cy + Math.sin(hb)*24*s); ctx.stroke();
+      ctx.lineWidth = 0.9;
+      ctx.beginPath(); ctx.arc(cx, cy + 30*s, 12*s, Math.PI, 0); ctx.stroke();
+      for (var wv = 0; wv < 3; wv++){
+        ctx.beginPath();
+        for (var wx = -56; wx <= 56; wx += 4) ctx.lineTo(cx + wx*s, cy + 56*s + Math.sin(wx*0.11 + anim*3 + wv)*3*s);
+        ctx.stroke();
+      }
+    }
+    if (idx === 4){
+      for (var v2 = 0; v2 < 6; v2++){
+        var vx = cx - 54*s + (v2 % 3) * 30*s, vy = cy - 26*s + Math.floor(v2/3) * 52*s;
+        ctx.fillStyle = ['rgba(178,126,78,0.35)','rgba(122,154,112,0.35)','rgba(158,110,120,0.35)'][v2%3];
+        ctx.fillRect(vx - 8*s, vy - 18*s, 16*s, 36*s);
+        ctx.strokeRect(vx - 8*s, vy - 18*s, 16*s, 36*s);
+        ctx.beginPath(); ctx.moveTo(vx-8*s,vy+12*s); ctx.lineTo(vx+8*s,vy+12*s); ctx.stroke();
+      }
+      ctx.fillStyle = '#2e2a25';
+      ctx.beginPath(); ctx.moveTo(cx+66*s, cy-30*s); ctx.lineTo(cx+82*s, cy-16*s); ctx.lineTo(cx+82*s, cy+16*s); ctx.lineTo(cx+66*s, cy+30*s); ctx.closePath(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx+82*s, cy-16*s); ctx.lineTo(cx+82*s+(anim%1)*18*s, cy-16*s); ctx.stroke();
+    }
+    if (idx === 5){
+      var stripY = cy - 42*s + (anim % 1) * 8*s;
+      ctx.strokeRect(cx - 72*s, stripY, 144*s, 30*s);
+      for (var hole = 0; hole < 26; hole++){
+        if ((hole * 7 + 3) % 5 === 0) continue;
+        ctx.fillStyle = '#2e2a25'; ctx.fillRect(cx - 68*s + hole*5.4*s, stripY + 4*s + (hole%3)*6*s, 2.6*s, 2.6*s);
+      }
+      for (var tine = 0; tine < 14; tine++){
+        var tx = cx - 56*s + tine * 8.6*s;
+        ctx.beginPath(); ctx.moveTo(tx, cy + 18*s); ctx.lineTo(tx, cy + 46*s - (tine%4)*4*s); ctx.stroke();
+      }
+      ctx.strokeRect(cx - 60*s, cy + 12*s, 120*s, 8*s);
+      hatch(cx - 60*s, cy + 20*s, cx + 60*s, cy + 48*s, 8*s);
+    }
+    ctx.strokeStyle = 'rgba(46,42,37,0.22)'; ctx.lineWidth = 0.6;
+    ctx.strokeRect(8, 8, w - 16, h - 16);
+    ctx.fillStyle = '#96503a'; ctx.font = '9px "Helvetica Neue",Arial,sans-serif';
+    ctx.fillText('FIG. ' + (idx + 1), 14, h - 14);
+  }
+  function buildFilters(){
+    cats.forEach(function(cat){
+      var b = document.createElement('button'); b.textContent = cat;
+      if (cat === active) b.className = 'on';
+      b.onclick = function(){ active = cat; buildFilters(); buildGrid(); };
+      filters.appendChild(b);
+    });
+  }
+  function buildGrid(){
+    grid.innerHTML = '';
+    exhibits.forEach(function(ex, i){
+      if (active !== 'All' && ex.cat !== active) return;
+      var card = document.createElement('div'); card.className = 'card';
+      card.innerHTML = '<div class="acc">' + ex.id + ' · ' + ex.cat.toUpperCase() + '</div><canvas></canvas><h2>' + ex.n + '</h2><div class="yr">' + ex.yr + ' · FICTIONAL</div><p>' + ex.text + '</p>';
+      grid.appendChild(card);
+      var cv = card.querySelector('canvas');
+      var size = fit(cv, cv.getContext('2d'));
+      engrave(cv.getContext('2d'), i, size[0], size[1], 0);
+      card.onclick = function(){ open(i); };
+    });
+  }
+  function open(i){
+    selected = i;
+    var ex = exhibits[i];
+    document.getElementById('macc').textContent = ex.id + ' · ' + ex.cat.toUpperCase() + ' · ' + ex.yr;
+    document.getElementById('mtitle').textContent = ex.n;
+    document.getElementById('mbody').textContent = ex.text + ' ' + ex.note;
+    document.getElementById('mspec').textContent = ex.spec;
+    modal.classList.add('open');
+    drawModal();
+  }
+  function drawModal(){
+    if (selected < 0) return;
+    var size = fit(mcan, mctx);
+    engrave(mctx, selected, size[0], size[1], phase);
+  }
+  function loop(){ phase += 0.012; if (modal.classList.contains('open')) drawModal(); requestAnimationFrame(loop); }
+  document.getElementById('close').onclick = function(){ modal.classList.remove('open'); selected = -1; };
+  modal.onclick = function(e){ if (e.target === modal){ modal.classList.remove('open'); selected = -1; } };
+  window.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ modal.classList.remove('open'); selected = -1; }
+    if (selected >= 0 && e.key === 'ArrowRight') open((selected + 1) % exhibits.length);
+    if (selected >= 0 && e.key === 'ArrowLeft') open((selected - 1 + exhibits.length) % exhibits.length);
+  });
+  window.addEventListener('resize', function(){ buildGrid(); drawModal(); });
+  buildFilters(); buildGrid(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

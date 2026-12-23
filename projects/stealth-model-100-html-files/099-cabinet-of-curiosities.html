@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabinet of Curiosities</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 100%; overflow-x: hidden; background: #221912; }
+body { font-family: "Iowan Old Style", Palatino, Georgia, serif; color: #eee2c9; min-height: 100vh; }
+header { padding: clamp(18px, 3vw, 30px) clamp(14px, 4vw, 40px) 10px; }
+header .k { font: 10px "Helvetica Neue", Arial, sans-serif; letter-spacing: .28em; text-transform: uppercase; color: #c8a062; }
+header h1 { margin: 6px 0 2px; font-size: clamp(23px, 4.2vw, 40px); font-weight: 400; letter-spacing: -.02em; }
+header em { font-size: clamp(11px, 1.5vw, 14px); color: #b8a486; }
+.bar { display: flex; gap: 8px; padding: 10px clamp(14px, 4vw, 40px); }
+.bar button { font: 10px "Helvetica Neue", Arial, sans-serif; letter-spacing: .17em; text-transform: uppercase; padding: 7px 11px; background: #33261a; color: #d6c3a2; border: 1px solid #6c543a; cursor: pointer; }
+.bar button:hover, .bar button.on { background: #c8a062; color: #221912; border-color: #c8a062; }
+.cabinet { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: clamp(10px, 1.6vw, 18px); padding: 8px clamp(14px, 4vw, 40px) 30px; }
+.cell { background: linear-gradient(145deg, #3a2a1c, #281c13); border: 2px solid #6b5136; box-shadow: inset 0 0 0 2px #1b130d, inset 0 10px 30px rgba(0,0,0,.55); padding: 10px; position: relative; cursor: pointer; }
+.cell::after { content: ''; position: absolute; inset: 10px; pointer-events: none; background: linear-gradient(125deg, rgba(255,244,214,.09) 0%, rgba(255,244,214,0) 38%, rgba(255,244,214,.03) 100%); }
+.cell canvas { display: block; width: 100%; height: 148px; border: 1px solid #59432d; }
+.plate { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font: 9px "Helvetica Neue", Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #c8a062; }
+.plate b { font-weight: 400; color: #eee2c9; letter-spacing: .04em; font-family: "Iowan Old Style",Palatino,Georgia,serif; font-size: 13px; text-transform: none; }
+.cell.active { border-color: #c8a062; box-shadow: inset 0 0 0 2px #1b130d, 0 0 24px rgba(200,160,98,.28); }
+.card { position: fixed; right: clamp(14px, 3vw, 30px); bottom: clamp(14px, 3vw, 30px); width: min(340px, calc(100vw - 28px)); background: rgba(30,22,15,.96); border: 1px solid #8b6b45; padding: 14px 16px; z-index: 8; display: none; }
+.card.open { display: block; }
+.card .k { font: 9px "Helvetica Neue",Arial,sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #c8a062; }
+.card h2 { margin: 5px 0 5px; font-size: 18px; font-weight: 400; }
+.card p { margin: 0; font-size: 12px; line-height: 1.5; color: #c8b698; }
+.foot { padding: 0 clamp(14px, 4vw, 40px) 28px; font: 10px "Helvetica Neue",Arial,sans-serif; letter-spacing: .15em; text-transform: uppercase; color: #9e8a6c; }
+</style>
+</head>
+<body>
+<header><div class="k">Plate 099 · Twelve Drawers</div><h1>Cabinet of Curiosities</h1><em>small perpetual mechanisms collected from impossible travels</em></header>
+<div class="bar"><button id="lamp" class="on">Lamp · on</button><button id="calm">Disturb all</button></div>
+<div class="cabinet" id="cab"></div>
+<div class="foot">Click a specimen to read its label and stir it · ← → to browse</div>
+<div class="card" id="card"><div class="k" id="ck"></div><h2 id="cn"></h2><p id="cd"></p></div>
+<script>
+(function(){
+  var specimens = [
+    { n:'The Patient Pendulum', d:'A brass bob that swings for exactly one hundred years, then reverses without warning.' },
+    { n:'Celestial Astrolabe', d:'Its rings turn independently, yet always align on the hour of a city that has never been found.' },
+    { n:'Breathing Glass Lung', d:'A bellows of blown glass that inhales the room and exhales a warmer version of it.' },
+    { n:'Magnetic Sand Field', d:'Filings that arrange themselves into the shape of the last question asked in the room.' },
+    { n:'Moth and Lantern', d:'A paper moth circles a flame that gives light but no heat, and never tires.' },
+    { n:'Inverted Hourglass', d:'The sand falls upward when observed directly, and downward only from the corner of the eye.' },
+    { n:'Salt Crystal Bloom', d:'A crystal that grows one facet each calm afternoon and dissolves one each storm.' },
+    { n:'Heart in a Jar', d:'A small rhythm preserved in amber-tinted water; it quickens when someone leans close.' },
+    { n:'Compass of Almost', d:'Thirty needles, each pointing toward a place the holder nearly went.' },
+    { n:'Folding Paper Flower', d:'Opens at the sound of a footstep and closes when the room falls silent.' },
+    { n:'Water Strider Pool', d:'A single drop that holds an insect walking in perfect circles, leaving no ripples.' },
+    { n:'Nautilus Spiral', d:'A chambered shell whose chambers continue past the edge of the glass, into the wood.' }
+  ];
+  var cab = document.getElementById('cab'), card = document.getElementById('card');
+  var canvases = [], lamp = true, sel = -1, phase = 0, pulse = 0;
+  function fit(canvas, ctx){
+    var d = Math.min(window.devicePixelRatio || 1, 2), r = canvas.getBoundingClientRect();
+    canvas.width = Math.max(1, Math.round(r.width * d)); canvas.height = Math.max(1, Math.round(r.height * d));
+    ctx.setTransform(d,0,0,d,0,0); return [r.width, r.height];
+  }
+  function drawSpec(ctx, idx, w, h, p, boost){
+    ctx.clearRect(0,0,w,h);
+    var g = ctx.createRadialGradient(w/2, h*0.42, 4, w/2, h*0.5, Math.max(w,h)*0.7);
+    g.addColorStop(0, lamp ? 'rgba(126,96,58,0.42)' : 'rgba(48,54,58,0.3)');
+    g.addColorStop(1, 'rgba(18,14,10,0.85)');
+    ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+    var cx = w/2, cy = h/2, u = Math.min(w,h)/160, ink = '#d3b47b', dim = 'rgba(211,180,123,0.4)';
+    ctx.strokeStyle = ink; ctx.lineWidth = 1;
+    if (idx === 0){
+      var a = Math.sin(p * 1.6 + boost) * 0.65;
+      ctx.beginPath(); ctx.moveTo(cx, h*0.16); ctx.lineTo(cx + Math.sin(a)*42*u, cy + Math.cos(a)*42*u); ctx.stroke();
+      ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(cx + Math.sin(a)*42*u, cy + Math.cos(a)*42*u, 8*u, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = dim; for(var k=-3;k<=3;k++){ ctx.beginPath(); ctx.moveTo(cx+k*10*u, h*0.16); ctx.lineTo(cx+k*10*u, h*0.16+5); ctx.stroke(); }
+    }
+    if (idx === 1){
+      for(var r=0;r<4;r++){
+        ctx.save(); ctx.translate(cx,cy); ctx.rotate(p*(r%2?0.5:-0.35) + r);
+        ctx.beginPath(); ctx.ellipse(0,0,(28+r*10)*u,(22+r*7)*u,0,0,6.283); ctx.strokeStyle = r%2?dim:ink; ctx.stroke(); ctx.restore();
+      }
+      ctx.beginPath(); ctx.moveTo(cx-38*u,cy+38*u); ctx.lineTo(cx+38*u,cy-38*u); ctx.stroke();
+      ctx.fillStyle = '#b86442'; ctx.beginPath(); ctx.arc(cx,cy,4*u,0,6.283); ctx.fill();
+    }
+    if (idx === 2){
+      var br = 0.5 + 0.5 * Math.sin(p*1.4 + boost);
+      ctx.beginPath(); ctx.ellipse(cx,cy,(18+br*12)*u,(26+br*10)*u,0,0,6.283); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx,cy-(26+br*10)*u); ctx.lineTo(cx,cy+(26+br*10)*u); ctx.stroke();
+      for(var rib=-2;rib<=2;rib++){ ctx.beginPath(); ctx.moveTo(cx-14*u,cy+rib*9*u); ctx.quadraticCurveTo(cx,cy+rib*9*u+5*u,cx+14*u,cy+rib*9*u); ctx.strokeStyle=dim; ctx.stroke(); }
+      ctx.fillStyle = 'rgba(211,180,123,0.16)'; ctx.fill();
+    }
+    if (idx === 3){
+      for(var i=0;i<90;i++){
+        var a3 = i*2.399 + p*0.25, rr = Math.sqrt(i/90)*46*u;
+        var x = cx + Math.cos(a3)*rr, y = cy + Math.sin(a3)*rr*0.7;
+        var ang = Math.atan2(y-cy,x-cx) + Math.sin(p + i)*0.2;
+        ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+Math.cos(ang)*6*u,y+Math.sin(ang)*6*u);
+        ctx.strokeStyle = i%7===0 ? '#c98455' : dim; ctx.stroke();
+      }
+    }
+    if (idx === 4){
+      var ma = p*2.1 + boost;
+      ctx.fillStyle = '#e7b567'; ctx.beginPath(); ctx.arc(cx,cy,5*u,0,6.283); ctx.fill();
+      var mg = ctx.createRadialGradient(cx,cy,2,cx,cy,34*u); mg.addColorStop(0,'rgba(231,181,103,0.4)'); mg.addColorStop(1,'rgba(231,181,103,0)');
+      ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(cx,cy,34*u,0,6.283); ctx.fill();
+      var mx = cx + Math.cos(ma)*(28+Math.sin(p*4)*8)*u, my = cy + Math.sin(ma)*(20+Math.cos(p*3)*6)*u;
+      ctx.save(); ctx.translate(mx,my); ctx.rotate(ma);
+      ctx.fillStyle = '#efe0be'; ctx.beginPath(); ctx.ellipse(0,0,7*u,3*u,0,0,6.283); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-2*u,0); ctx.lineTo(-14*u,-6*u); ctx.moveTo(-2*u,0); ctx.lineTo(-14*u,6*u); ctx.strokeStyle=dim; ctx.stroke();
+      ctx.restore();
+    }
+    if (idx === 5){
+      var f = (p*0.22 + boost*0.2) % 1;
+      ctx.strokeRect(cx-16*u,cy-42*u,32*u,84*u);
+      ctx.beginPath(); ctx.moveTo(cx,cy+36*u); ctx.lineTo(cx,cy+36*u - f*72*u); ctx.strokeStyle='#d9a45c'; ctx.lineWidth=1.5; ctx.stroke();
+      ctx.fillStyle = 'rgba(217,164,92,0.75)';
+      for(var s=0;s<18;s++){ var sy = cy+34*u - ((s*4 + p*10)%72)*u; ctx.fillRect(cx-12*u+(s%3)*4*u, sy, 1.6, 2.6); }
+      ctx.fillStyle='rgba(217,164,92,0.35)'; ctx.beginPath(); ctx.moveTo(cx-13*u,cy+36*u); ctx.lineTo(cx+13*u,cy+36*u); ctx.lineTo(cx,cy+6*u); ctx.closePath(); ctx.fill();
+    }
+    if (idx === 6){
+      var gr = Math.min(1, (p*0.1) % 1.4);
+      ctx.strokeStyle = ink;
+      for(var b=0;b<8;b++){
+        var ba = b/8*6.283 + p*0.05, bl = (18 + gr*34)*u*(0.75+(b%3)*0.15);
+        ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+Math.cos(ba)*bl, cy+Math.sin(ba)*bl); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx+Math.cos(ba)*bl,cy+Math.sin(ba)*bl); ctx.lineTo(cx+Math.cos(ba+0.22)*bl,cy+Math.sin(ba+0.22)*bl); ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(240,232,210,0.7)'; ctx.beginPath(); ctx.arc(cx,cy,4*u,0,6.283); ctx.fill();
+    }
+    if (idx === 7){
+      var beat = Math.pow(Math.max(0, Math.sin(p*3 + boost)), 8);
+      ctx.beginPath(); ctx.ellipse(cx,cy,26*u,34*u,0,0,6.283); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx-30*u,cy); ctx.lineTo(cx-10*u,cy); ctx.lineTo(cx-4*u,cy-9*u); ctx.lineTo(cx+4*u,cy+9*u); ctx.lineTo(cx+10*u,cy); ctx.lineTo(cx+30*u,cy);
+      ctx.strokeStyle = beat > 0.4 ? '#d97b58' : dim; ctx.lineWidth = 1 + beat*1.6; ctx.stroke();
+      ctx.fillStyle = 'rgba(217,123,88,' + (0.1 + beat*0.3) + ')'; ctx.beginPath(); ctx.arc(cx,cy,18*u,0,6.283); ctx.fill();
+    }
+    if (idx === 8){
+      for(var n=0;n<18;n++){
+        var na = p*0.15 + n*2.399, nr = Math.sqrt(n/18)*34*u;
+        var nx = cx+Math.cos(na)*nr, ny = cy+Math.sin(na)*nr;
+        ctx.save(); ctx.translate(nx,ny); ctx.rotate(Math.sin(p*0.4+n)*0.3 + na);
+        ctx.beginPath(); ctx.moveTo(0,-6*u); ctx.lineTo(2*u,0); ctx.lineTo(0,6*u); ctx.lineTo(-2*u,0); ctx.closePath();
+        ctx.fillStyle = n%4===0 ? '#c98455' : '#d3b47b'; ctx.fill(); ctx.restore();
+      }
+    }
+    if (idx === 9){
+      var open = 0.35 + 0.65*(0.5+0.5*Math.sin(p*0.9 + boost));
+      for(var pet=0;pet<8;pet++){
+        var pa = pet/8*6.283;
+        ctx.save(); ctx.translate(cx,cy); ctx.rotate(pa);
+        ctx.beginPath(); ctx.moveTo(0,0);
+        ctx.quadraticCurveTo(open*14*u,-open*16*u,open*34*u,0);
+        ctx.quadraticCurveTo(open*14*u,open*16*u,0,0);
+        ctx.fillStyle = 'rgba(226,206,168,0.28)'; ctx.fill(); ctx.strokeStyle=ink; ctx.stroke(); ctx.restore();
+      }
+      ctx.fillStyle = '#c98455'; ctx.beginPath(); ctx.arc(cx,cy,3.5*u,0,6.283); ctx.fill();
+    }
+    if (idx === 10){
+      ctx.beginPath(); ctx.ellipse(cx,cy+10*u,44*u,18*u,0,0,6.283); ctx.strokeStyle=dim; ctx.stroke();
+      var px = cx + Math.cos(p*1.8+boost)*24*u, py = cy+8*u + Math.sin(p*3.6+boost)*6*u;
+      ctx.beginPath(); ctx.moveTo(px-8*u,py); ctx.lineTo(px+8*u,py); ctx.moveTo(px,py-3*u); ctx.lineTo(px,py+3*u); ctx.strokeStyle=ink; ctx.lineWidth=1.2; ctx.stroke();
+      ctx.fillStyle='rgba(211,180,123,0.4)'; ctx.beginPath(); ctx.arc(cx,cy+10*u,2*u,0,6.283); ctx.fill();
+    }
+    if (idx === 11){
+      ctx.beginPath();
+      for(var q=0;q<220;q++){
+        var th = q*0.12 + p*0.06, rr = 1.6*u*Math.exp(0.17*th);
+        if (rr > 55*u) break;
+        var x = cx+Math.cos(th)*rr, y = cy+Math.sin(th)*rr;
+        q ? ctx.lineTo(x,y) : ctx.moveTo(x,y);
+      }
+      ctx.strokeStyle=ink; ctx.lineWidth=1.2; ctx.stroke();
+      for(var ch=1;ch<7;ch++){
+        var ca = ch*0.9, cr = 1.6*u*Math.exp(0.17*ca);
+        ctx.beginPath(); ctx.arc(cx+Math.cos(ca)*cr, cy+Math.sin(ca)*cr, 2*u, 0, 6.283); ctx.strokeStyle=dim; ctx.stroke();
+      }
+    }
+    ctx.strokeStyle = 'rgba(255,244,214,0.09)'; ctx.lineWidth = 1;
+    ctx.strokeRect(1,1,w-2,h-2);
+  }
+  specimens.forEach(function(sp, i){
+    var cell = document.createElement('div'); cell.className = 'cell';
+    cell.innerHTML = '<canvas></canvas><div class="plate"><span>NO. ' + String(i+1).padStart(2,'0') + '</span><b>' + sp.n + '</b></div>';
+    cab.appendChild(cell);
+    var cv = cell.querySelector('canvas'), cx = cv.getContext('2d');
+    canvases.push({ cv: cv, ctx: cx, boost: 0 });
+    cell.onclick = function(){
+      sel = i;
+      canvases.forEach(function(o, j){ if (j === i) o.boost += 3; });
+      document.querySelectorAll('.cell').forEach(function(el, j){ el.classList.toggle('active', j === i); });
+      document.getElementById('ck').textContent = 'DRAWER ' + String(i+1).padStart(2,'0') + ' · SPECIMEN LABEL';
+      document.getElementById('cn').textContent = sp.n;
+      document.getElementById('cd').textContent = sp.d + ' (Fictional object, collected for the cabinet.)';
+      card.classList.add('open');
+    };
+  });
+  function loop(){
+    phase += 0.016; pulse *= 0.96;
+    canvases.forEach(function(o, i){ var sz = fit(o.cv, o.ctx); drawSpec(o.ctx, i, sz[0], sz[1], phase + pulse, o.boost); });
+    requestAnimationFrame(loop);
+  }
+  document.getElementById('lamp').onclick = function(){ lamp = !lamp; this.textContent = lamp ? 'Lamp · on' : 'Lamp · off'; this.classList.toggle('on', lamp); };
+  document.getElementById('calm').onclick = function(){ canvases.forEach(function(o){ o.boost += 2.5; }); };
+  window.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+      var step = e.key === 'ArrowRight' ? 1 : -1;
+      sel = sel < 0 ? 0 : (sel + step + specimens.length) % specimens.length;
+      document.querySelectorAll('.cell')[sel].click();
+    }
+    if (e.key === 'Escape'){ card.classList.remove('open'); sel = -1; document.querySelectorAll('.cell').forEach(function(el){ el.classList.remove('active'); }); }
+  });
+  window.addEventListener('resize', function(){});
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
