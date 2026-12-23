@@ -49,6 +49,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#181818;color:#e9e6df;
   function ri(a,b){return a+Math.floor(rnd()*(b-a+1))}
   function pick(a){return a[Math.floor(rnd()*a.length)]}
   function el(tag,cls,style,txt){var d=document.createElement(tag);if(cls)d.className=cls;d.setAttribute('style',style);if(txt!==undefined)d.textContent=txt;return d}
+  var cells=[];
+  function place(c1,r1,c2,r2,node){var c=cells[r1*12+c1];if(!c)return;c.style.gridColumn=(c1+1)+' / span '+(c2-c1+1);c.style.gridRow=(r1+1)+' / span '+(r2-r1+1);c.appendChild(node)}
   function build(){
     seed=(Date.now()^(pi*7919))>>>0;
     var P=palettes[pi];
@@ -57,9 +59,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#181818;color:#e9e6df;
     var layout=ri(0,3),size=Math.min(sheet.clientWidth,sheet.clientHeight);
     // margin registration marks
     [[4,4],[86,4],[4,95.5],[86,95.5]].forEach(function(p){var r=el('div','reg','left:'+p[0]+'%;top:'+p[1]+'%');sheet.appendChild(r)});
-    var cells=[];
+    cells=[];
     for(var i=0;i<192;i++){var base=el('div','cell','');cells.push(base);grid.appendChild(base)}
-    function place(c1,r1,c2,r2,node){var c=cells[r1*12+c1];if(!c)return;c.style.gridColumn=(c1+1)+' / span '+(c2-c1+1);c.style.gridRow=(r1+1)+' / span '+(r2-r1+1);c.appendChild(node)}
     function rect(c1,r1,c2,r2,color){var d=el('div','cell','');d.style.gridColumn=(c1+1)+' / span '+(c2-c1+1);d.style.gridRow=(r1+1)+' / span '+(r2-r1+1);d.style.background=color;grid.appendChild(d)}
     function rule(c1,r1,c2,r2){var d=el('div','rule','left:'+(c1/12*100)+'%;top:'+(r1/16*100)+'%;width:'+((c2-c1)/12*100)+'%;height:'+Math.max(1,(r2-r1)/16*sheet.clientHeight)+'px');sheet.appendChild(d)}
     function text(str,c1,r1,c2,r2,cls,extra,sizeV){

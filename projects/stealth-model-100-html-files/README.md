@@ -7,9 +7,11 @@ inline, and ships with the exact prompt that produced it.
 
 ## Browse the gallery
 
-Open [`index.html`](index.html) in a browser. It shows a screenshot of every
+**Live:** https://mw00.github.io/peasant-smith/stealth-model/
+
+Open [`index.html`](index.html) locally too. It shows a screenshot of every
 page, its title, description and prompt, with live search across all fields
-(press `/` to focus).
+(press `/` to focus). Clicking a piece opens the rendered page in a new tab.
 
 ## Structure
 

@@ -90,6 +90,7 @@
       if(dust.length<9000)dust.push({x:p.x,y:p.y,g:gens.indexOf(g)});
     }
   }
+  stepDust(2600);
   var last=performance.now(),phase=0;
   function render(){
     ctx.fillStyle='#17191b';ctx.fillRect(0,0,W,H);

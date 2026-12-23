@@ -56,6 +56,7 @@
     document.getElementById('tho').classList.toggle('on',sys==='thomas');
   }
   reset('lorenz');
+  for(var warm=0;warm<1100;warm++){p=rk4(p,.006);trail.push(p.slice());}
   function project(v){
     var cx=v[0],cy=v[1],cz=v[2];
     if(system==='lorenz'){cx/=18;cy/=22;cz=(cz-25)/20;}

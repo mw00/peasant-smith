@@ -33,13 +33,13 @@
   function fit(){DPR=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);}
   fit();addEventListener('resize',fit);
   var P={
-    'MOD OUT':[.13,.40],'MOD FM':[.13,.59],
-    'CAR FM':[.37,.40],'CAR OUT':[.37,.59],
-    'LFO OUT':[.59,.34],'ENV OUT':[.59,.57],
-    'VCA IN':[.81,.32],'VCA CV':[.81,.48],'FLT CV':[.81,.64],'MAIN OUT':[.81,.80]
+    'MOD OUT':[.13,.42],'MOD FM':[.13,.62],
+    'CAR FM':[.37,.42],'CAR OUT':[.37,.62],
+    'LFO OUT':[.59,.40],'ENV OUT':[.59,.60],
+    'VCA IN':[.80,.37],'VCA CV':[.80,.51],'FLT CV':[.80,.65],'MAIN OUT':[.94,.75]
   };
   var names=Object.keys(P),cables=[],dragCable=null,dragKnob=null,Knobs={ratio:2,index:3.4,decay:.32};
-  var knobPos={ratio:[.25,.79],index:[.49,.79],decay:[.73,.79]};
+  var knobPos={ratio:[.14,.235],index:[.37,.235],decay:[.60,.235]};
   var powered=false,ac=null,analyser=null,wave=null,gateTimer=0,stepIx=0;
   var nodes={};
   function initAudio(){
@@ -96,7 +96,7 @@
   function pos(name){var r=panel();return{x:r.x+P[name][0]*r.w,y:r.y+P[name][1]*r.h};}
   function knobXY(k){var r=panel();return{x:r.x+knobPos[k][0]*r.w,y:r.y+knobPos[k][1]*r.h};}
   function drawCable(a,b,col,active){
-    var dx=b.x-a.x,dy=b.y-a.y,sag=Math.min(110,Math.hypot(dx,dy)*.38)+18;
+    var dx=b.x-a.x,dy=b.y-a.y,sag=Math.min(64,Math.hypot(dx,dy)*.24)+10;
     var c1={x:a.x+dx*.22,y:a.y+sag},c2={x:a.x+dx*.78,y:b.y+sag};
     ctx.beginPath();ctx.moveTo(a.x,a.y+3);ctx.bezierCurveTo(c1.x,c1.y+4,c2.x,c2.y+4,b.x,b.y+4);
     ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=active?8:6;ctx.lineCap='round';ctx.stroke();
@@ -136,7 +136,7 @@
       ctx.fillStyle='rgba(230,223,208,.62)';ctx.fillText(m[0],r.x+m[1]*r.w+8,r.y+38);
     });
     // oscilloscope screen
-    var sw=r.w*.20,sh=r.h*.18,sx=r.x+r.w*.76,sy=r.y+50;
+    var sw=r.w*.20,sh=Math.min(r.h*.17,r.w*.13),sx=r.x+r.w*.76,sy=r.y+48;
     ctx.fillStyle='#101816';ctx.fillRect(sx,sy,sw,sh);
     ctx.strokeStyle='rgba(154,212,160,.14)';ctx.lineWidth=.7;
     ctx.beginPath();ctx.moveTo(sx+sw/2,sy);ctx.lineTo(sx+sw/2,sy+sh);ctx.moveTo(sx,sy+sh/2);ctx.lineTo(sx+sw,sy+sh/2);ctx.stroke();
@@ -154,7 +154,7 @@
     ctx.fillText(powered?'POWER ON':'POWER OFF',r.x+18,r.y+r.h-14);
     // knobs
     ['ratio','index','decay'].forEach(function(k){
-      var kp=knobXY(k),rad=Math.min(22,Math.max(13,r.w*.028));
+      var kp=knobXY(k),rad=Math.min(19,Math.max(12,r.w*.024));
       var mn=k==='ratio'?1:(k==='index'?0:.05),mx=k==='ratio'?8:(k==='index'?12:1.1);
       var u=(Knobs[k]-mn)/(mx-mn),a=-Math.PI*.75+u*Math.PI*1.5;
       ctx.beginPath();ctx.arc(kp.x,kp.y,rad+3,0,Math.PI*2);ctx.fillStyle='#181c1e';ctx.fill();

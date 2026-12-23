@@ -134,6 +134,7 @@
     for(var i=vis.length-1;i>=0;i--){vis[i].life+=dt;vis[i].x=Math.max(0,Math.min(1,vis[i].x+vis[i].vx*dt));vis[i].y=Math.max(0,Math.min(1,vis[i].y+vis[i].vy*dt));if(vis[i].life>vis[i].max)vis.splice(i,1);}
     render();requestAnimationFrame(loop);
   }
+  for(var vg=0;vg<130;vg++)vis.push({x:Math.max(.03,Math.min(.97,mx+(rnd()-.5)*.3)),y:Math.max(.03,Math.min(.97,my+(rnd()-.5)*.26)),s:grainDur*(.6+rnd()*.7),life:rnd()*.9,max:1.4+rnd()*1.2,amp:.1,vx:(rnd()-.5)*.035,vy:(rnd()-.5)*.03});
   requestAnimationFrame(loop);
   cv.addEventListener('pointerdown',function(e){initAudio();mx=e.clientX/W;my=e.clientY/H;cv.setPointerCapture(e.pointerId);});
   cv.addEventListener('pointermove',function(e){mx=e.clientX/W;my=e.clientY/H;});
