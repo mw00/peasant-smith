@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat Napkin</title>
+<style>
+:root{--paper:#f2efe6;--card:#fbf9f2;--ink:#1e1d1a;--muted:#6d6b62;--line:#d2cec2;--coral:#e2583e;--tape:#d9c9a3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Courier New",Courier,monospace;line-height:1.5}
+.serif{font-family:Georgia,"Times New Roman",serif}
+.mono{font-family:"Courier New",Courier,monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{border-bottom:2px solid var(--ink);background:var(--card)}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand svg{width:42px;height:36px}
+.brand b{font-family:Georgia,serif;font-size:1.45rem;font-weight:700;letter-spacing:-.02em}
+.brand small{display:block;font-size:.6rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--ink);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;border-bottom:2px solid transparent;padding-bottom:3px}
+nav a:hover,nav a.on{border-color:var(--coral);color:var(--coral)}
+.hero{padding:38px 0 30px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(30,29,26,.04) 28px)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.kicker{color:var(--coral)}
+h1{font-family:Georgia,serif;font-size:clamp(2.4rem,6vw,4.1rem);line-height:1;margin:8px 0 12px;letter-spacing:-.03em}
+.lead{font-size:.94rem;color:#505048;max-width:50ch;margin:0 0 18px}
+.tape{display:inline-block;background:var(--tape);border:1px solid #bda97d;padding:6px 12px;font-size:.68rem;letter-spacing:.08em;transform:rotate(-1.5deg)}
+.napkin{background:var(--card);border:1px solid var(--line);padding:16px;box-shadow:5px 5px 0 #e3ded0;transform:rotate(1deg)}
+.napkin svg{width:100%;height:auto;display:block}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:9px;margin-bottom:18px}
+h2{font-family:Georgia,serif;font-weight:700;font-size:1.55rem;margin:0}
+.sec-head span{color:var(--muted)}
+.machine{background:var(--card);border:2px solid var(--ink);padding:18px}
+.transport{display:flex;gap:12px;flex-wrap:wrap;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:16px}
+.play{background:var(--coral);color:#fff;border:2px solid var(--ink);padding:10px 22px;cursor:pointer;font-family:inherit;font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink)}
+.play:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.chip{background:var(--paper);border:1px solid var(--ink);padding:7px 11px;cursor:pointer;font-family:inherit;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
+.chip.on{background:var(--ink);color:var(--paper)}
+.tempo{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}
+.tempo input{width:130px;accent-color:var(--coral);cursor:pointer}
+.tempo b{font-size:1.1rem;min-width:58px}
+.seqwrap{overflow-x:auto;padding-bottom:6px}
+.seq{min-width:640px}
+.row{display:grid;grid-template-columns:86px repeat(16,1fr);gap:4px;align-items:center;margin-bottom:6px}
+.rowlabel{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.step{height:38px;border:1px solid var(--line);background:var(--paper);cursor:pointer;position:relative;padding:0}
+.step:nth-child(4n+2){border-left-color:var(--ink)}
+.step:hover{background:#e8e3d4}
+.step.on{background:var(--ink);border-color:var(--ink)}
+.step.on.odd{background:#3d3a34}
+.step.playing{outline:3px solid var(--coral);outline-offset:-2px}
+.step.playing.on{background:var(--coral);border-color:var(--coral)}
+.beatnums{display:grid;grid-template-columns:86px repeat(16,1fr);gap:4px;margin-bottom:8px;font-size:.62rem;color:var(--muted);text-align:center}
+.beatnums span:first-child{text-align:left}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.machine-note{font-size:.74rem;color:var(--muted);margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.kit{background:var(--card);border:1px solid var(--line);padding:18px}
+.kit h3{font-family:Georgia,serif;font-size:1.15rem;margin:0 0 4px}
+.kit p{font-size:.84rem;color:var(--muted);margin:0 0 12px}
+.voices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.voice{border-top:3px solid var(--coral);padding:10px 0}
+.voice b{display:block;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.voice span{font-size:.78rem;color:var(--muted)}
+.essay{background:#e8e3d4;border-left:4px solid var(--ink);padding:20px}
+.essay h3{font-family:Georgia,serif;font-size:1.2rem;margin:0 0 8px}
+.essay p{font-size:.86rem;color:#4c4b43;margin:0 0 10px}
+footer{background:var(--ink);color:#c8c4b8;padding:28px 0;font-size:.8rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.foot b{color:#fff;font-family:Georgia,serif;font-size:1.1rem}.foot a{color:#c8c4b8;text-decoration:none;display:block;margin:5px 0}.foot p{margin:8px 0}
+@media(max-width:880px){.hero-grid,.two,.foot{grid-template-columns:1fr}.tempo{margin-left:0}}
+@media(max-width:480px){.wrap{padding:0 15px}.mast{padding:12px 0}nav{gap:12px}.voices{grid-template-columns:1fr}.hero{padding:26px 0}.machine{padding:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <a class="brand" href="#top"><svg viewBox="0 0 48 40" fill="none" aria-hidden="true"><path d="M4 4h40v32L32 36 22 31 12 36 4 32V4Z" stroke="#1e1d1a" stroke-width="1.5" fill="#fbf9f2"/><rect x="10" y="11" width="8" height="8" fill="#e2583e"/><rect x="22" y="11" width="8" height="8" fill="#1e1d1a"/><rect x="34" y="11" width="4" height="8" fill="#1e1d1a"/><path d="M10 25h28" stroke="#1e1d1a" stroke-width="1.5"/><circle cx="16" cy="25" r="2" fill="#e2583e"/><circle cx="32" cy="25" r="2" fill="#e2583e"/></svg><span><b>Beat Napkin</b><small>Four voices · Sixteen steps · Folded in haste</small></span></a>
+  <nav><a href="#machine" class="on">The Machine</a><a href="#patterns">Patterns</a><a href="#kit">Kit Notes</a><a href="#about">About</a></nav>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap hero-grid"><div>
+  <div class="mono kicker">Issue No. 03 · Hand-drawn rhythm sheet</div>
+  <h1>A drum machine drawn on the back of a napkin.</h1>
+  <p class="lead">Four voices, sixteen steps, no menus to learn. Tap the squares, set a tempo, and press play. Every sound is made right here on the page, with nothing to download.</p>
+  <span class="tape mono">SIDE A · LO-FI KIT · 4/4</span>
+</div><div class="napkin"><svg viewBox="0 0 300 180" aria-label="Hand-drawn napkin rhythm diagram"><path d="M10 12h280v156H10Z" fill="#fbf9f2" stroke="#1e1d1a" stroke-width="1.3"/><path d="M10 12l14 12M290 12l-14 12M10 168l14-12M290 168l-14-12" stroke="#d2cec2"/><text x="24" y="36" font-size="10" font-family="monospace" fill="#1e1d1a">KIK: X...X...X.X.....</text><text x="24" y="58" font-size="10" font-family="monospace" fill="#1e1d1a">SNR: ....X.......X...</text><text x="24" y="80" font-size="10" font-family="monospace" fill="#e2583e">HAT: X.X.X.X.X.X.X.X.</text><path d="M24 102c40-18 72 18 112 0s72 18 112 0" fill="none" stroke="#1e1d1a" stroke-width="1.5"/><circle cx="136" cy="102" r="4" fill="#e2583e"/><path d="M24 132h252" stroke="#d2cec2" stroke-dasharray="4 4"/><text x="24" y="152" font-size="9" font-family="monospace" fill="#6d6b62">"keep the hat lazy, let the kick breathe"</text></svg></div></div></div>
+<section class="wrap" id="machine"><div class="sec-head"><h2>The sequencer</h2><span class="mono" id="status">STOPPED · 16 STEPS</span></div>
+  <div class="machine"><div class="transport">
+    <button class="play" id="playBtn">▶ Play</button>
+    <button class="chip" id="clearBtn">Clear</button>
+    <div class="tempo"><label for="bpm" class="mono">Tempo</label><input id="bpm" type="range" min="60" max="160" step="1" value="104"><b id="bpmVal">104 BPM</b></div>
+  </div>
+  <div class="seqwrap"><div class="seq"><div class="beatnums" id="beatnums"></div><div id="rows"></div></div></div>
+  <div class="presets" id="presets"></div>
+  <div class="machine-note">Tip: the first step of every fourth beat has a darker border — that's where the bar turns over. Press Space to start or stop.</div>
+  </div>
+</section>
+<section class="wrap" id="patterns"><div class="two">
+  <div class="kit" id="kit"><span class="mono" style="color:var(--coral)">Four voices</span><h3>What's on the napkin</h3><p>Each voice is drawn with a handful of tones and a little noise, the way a battered cassette drum machine might have done it.</p>
+    <div class="voices"><div class="voice"><b>Kick</b><span>A falling sine tone with a soft thump at the front. Holds the ground.</span></div><div class="voice"><b>Snare</b><span>A short noise burst over a dry body tone. Cracks rather than rings.</span></div><div class="voice"><b>Hi-hat</b><span>High-passed noise, clipped very short. Tap every other step for a shuffle.</span></div><div class="voice"><b>Clap</b><span>Three tiny bursts spaced milliseconds apart, then a short tail.</span></div></div>
+  </div>
+  <div class="essay" id="about"><span class="mono" style="color:var(--coral)">Margin note</span><h3>Why a napkin?</h3><p>The best rhythm we ever wrote was scribbled between the salt and the bill at a late supper: four rows of dots, no staff lines, no instrument names that anyone could read the next morning. It survived because it was simple enough to fit on a paper square.</p><p>This little machine keeps that constraint on purpose. Sixteen steps, four sounds, one tempo knob. If a beat does not work inside those limits, it probably needed more sleep than more tracks.</p><div class="mono">— Folded by the Beat Napkin co-operative</div></div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><div><b>Beat Napkin</b><p>Made at the kitchen table, 27 Paper Street, Leeds.<br>Open whenever the kettle is on; tapes dubbed on request.</p></div><div><b class="mono">Inside</b><a href="#machine">Sequencer</a><a href="#patterns">Patterns</a><a href="#kit">Kit notes</a></div><div><b class="mono">Colophon</b><p>Printed in black ink and one coral spot colour on rough napkin stock. All sound is generated locally; no files are fetched.</p></div></div></footer>
+<script>(function(){
+var tracks=["KICK","SNARE","HAT","CLAP"],steps=16;
+var pat={
+ "Kitchen Stomp":[[0,4,8,10],[4,12],[0,2,4,6,8,10,12,14],[12]],
+ "Slow Sunday":[[0,7,10],[8],[2,6,10,14],[4,12]],
+ "Back-Rank Shuffle":[[0,3,6,10,13],[4,12],[0,2,3,6,8,10,11,14],[7,15]]
+};
+var grid=pat["Kitchen Stomp"].map(function(r){var a=new Array(16).fill(0);r.forEach(function(x){a[x]=1});return a});
+var cur=0,bpm=104,playing=false,timer=null,ac=null;
+function render(){
+ document.getElementById("beatnums").innerHTML='<span></span>'+Array.from({length:16},function(_,i){return '<span>'+(i+1)+'</span>'}).join("");
+ document.getElementById("rows").innerHTML=tracks.map(function(name,t){
+  return '<div class="row"><div class="rowlabel">'+name+'</div>'+grid[t].map(function(v,i){return '<button class="step '+(v?"on":"")+" "+(t%2?"odd":"")+" "+(i===cur&&playing?"playing":"")+'" data-t="'+t+'" data-i="'+i+'" aria-label="'+name+' step '+(i+1)+'"></button>'}).join("")+'</div>'
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".step"),function(b){b.onclick=function(){var t=+b.getAttribute("data-t"),i=+b.getAttribute("data-i");grid[t][i]=grid[t][i]?0:1;render()}});
+ document.getElementById("presets").innerHTML='<span class="mono" style="align-self:center;margin-right:4px">Patterns</span>'+Object.keys(pat).map(function(k){return '<button class="chip" data-p="'+k+'">'+k+'</button>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("#presets .chip"),function(b){b.onclick=function(){var p=pat[b.getAttribute("data-p")];grid=p.map(function(r){var a=new Array(16).fill(0);r.forEach(function(x){a[x]=1});return a});render()}});
+ document.getElementById("bpmVal").textContent=bpm+" BPM";
+ document.getElementById("status").textContent=playing?"PLAYING · STEP "+(cur+1)+" / 16":"STOPPED · 16 STEPS";
+}
+function noise(dur){if(!ac)return null;var len=Math.floor(ac.sampleRate*dur),buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);for(var i=0;i<len;i++)d[i]=Math.random()*2-1;var s=ac.createBufferSource();s.buffer=buf;return s}
+function hit(t,time){
+ if(!ac)return;
+ var g=ac.createGain();g.connect(ac.destination);
+ if(t===0){var o=ac.createOscillator();o.type="sine";o.frequency.setValueAtTime(145,time);o.frequency.exponentialRampToValueAtTime(44,time+.16);g.gain.setValueAtTime(.7,time);g.gain.exponentialRampToValueAtTime(.001,time+.2);o.connect(g);o.start(time);o.stop(time+.21)}
+ else if(t===1){var n=noise(.16),f=ac.createBiquadFilter();f.type="highpass";f.frequency.value=1200;g.gain.setValueAtTime(.45,time);g.gain.exponentialRampToValueAtTime(.001,time+.15);n.connect(f);f.connect(g);n.start(time);var o2=ac.createOscillator(),g2=ac.createGain();o2.type="triangle";o2.frequency.setValueAtTime(190,time);g2.gain.setValueAtTime(.25,time);g2.gain.exponentialRampToValueAtTime(.001,time+.09);o2.connect(g2);g2.connect(ac.destination);o2.start(time);o2.stop(time+.1)}
+ else if(t===2){var nh=noise(.05),fh=ac.createBiquadFilter();fh.type="highpass";fh.frequency.value=6500;g.gain.setValueAtTime(.22,time);g.gain.exponentialRampToValueAtTime(.001,time+.045);nh.connect(fh);fh.connect(g);nh.start(time)}
+ else{for(var k=0;k<3;k++){var nc=noise(.03),fc=ac.createBiquadFilter(),gc=ac.createGain();fc.type="bandpass";fc.frequency.value=1400;gc.gain.setValueAtTime(.32-k*.06,time+k*.012);gc.gain.exponentialRampToValueAtTime(.001,time+k*.012+.028);nc.connect(fc);fc.connect(gc);gc.connect(ac.destination);nc.start(time+k*.012)}}
+}
+function tick(){
+ var t=ac?ac.currentTime:0;
+ for(var i=0;i<4;i++)if(grid[i][cur])hit(i,t);
+ cur=(cur+1)%16;render();
+}
+function start(){
+ try{var AC=window.AudioContext||window.webkitAudioContext;if(AC){if(!ac)ac=new AC();if(ac.state==="suspended")ac.resume()}}catch(e){ac=null}
+ playing=true;document.getElementById("playBtn").textContent="■ Stop";tick();timer=setInterval(tick,(60/bpm/4)*1000);
+}
+function stop(){playing=false;clearInterval(timer);timer=null;cur=0;document.getElementById("playBtn").textContent="▶ Play";render()}
+document.getElementById("playBtn").onclick=function(){if(playing)stop();else start()};
+document.getElementById("clearBtn").onclick=function(){grid=grid.map(function(){return new Array(16).fill(0)});render()};
+document.getElementById("bpm").oninput=function(){bpm=+this.value;document.getElementById("bpmVal").textContent=bpm+" BPM";if(playing){clearInterval(timer);timer=setInterval(tick,(60/bpm/4)*1000)}};
+document.addEventListener("keydown",function(e){if(e.code==="Space"&&e.target.tagName!=="INPUT"){e.preventDefault();if(playing)stop();else start()}});
+document.querySelectorAll("nav a").forEach(function(a){a.onclick=function(){document.querySelectorAll("nav a").forEach(function(x){x.classList.remove("on")});a.classList.add("on")}});
+render();
+})();</script>
+</body>
+</html>

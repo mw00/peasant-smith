@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes from the Tyrrhenian</title>
+<style>
+:root{--cream:#f6f0e4;--paper:#fffaf0;--terra:#b85d3e;--sea:#3d7485;--ink:#2d3331;--sand:#dfd2bc;--muted:#7b776b;--line:#d9cdb8;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+.cap{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+header{border-bottom:1px solid var(--ink);position:sticky;top:0;background:rgba(246,240,228,.96);z-index:20}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:70px;flex-wrap:wrap}
+.brand{font-size:19px;font-style:italic}
+.brand span{display:block;font-family:"Courier New",monospace;font-size:9px;font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--terra)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:5px 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--terra);color:var(--terra)}
+.hero{padding:clamp(42px,6vw,76px) 0;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,62px);align-items:center}
+.eyebrow{color:var(--terra)}
+h1{font-size:clamp(42px,6.4vw,78px);font-weight:400;line-height:1.03;margin:0 0 16px;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--sea)}
+.dek{font-size:16px;max-width:45ch;color:#595a52;margin:0 0 24px}
+.btn{display:inline-block;border:1px solid var(--terra);background:var(--terra);color:var(--paper);padding:11px 20px;font-family:"Courier New",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:#99472d;border-color:#99472d}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.line:hover{border-color:var(--terra);color:var(--terra)}
+.map-box{background:var(--paper);border:1px solid var(--line);padding:14px;position:relative}
+.map-box svg{width:100%;height:auto;display:block}
+.map-stop{cursor:pointer;transition:r .2s}
+.map-stop:hover circle{r:9}
+.map-key{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px;margin-top:8px;color:var(--muted)}
+section{padding:clamp(46px,6vw,80px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:26px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(26px,3.6vw,42px);font-weight:400;margin:8px 0 0}
+.sec-head .cap{color:var(--terra)}
+.postcards{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2.5vw,30px)}
+.postcard{background:var(--paper);border:1px solid var(--line);padding:14px;box-shadow:4px 4px 0 rgba(184,93,62,.12);cursor:pointer;transition:transform .2s}
+.postcard:hover{transform:translateY(-3px)}
+.postcard.hide{display:none}
+.postcard-art{aspect-ratio:16/10;border:1px solid var(--line);overflow:hidden}
+.postcard-art svg{width:100%;height:100%;display:block}
+.postcard-body{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-top:12px}
+.postcard-body h3{font-size:19px;font-weight:400;margin:0 0 3px}
+.postcard-body p{font-size:12px;color:var(--muted);margin:0}
+.postcard-body .cap{color:var(--terra);white-space:nowrap}
+.reader{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,56px);align-items:start}
+.stops{border-top:1px solid var(--ink)}
+.stop{width:100%;background:none;border:none;border-bottom:1px solid var(--line);padding:15px 8px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.stop:hover{color:var(--terra)}
+.stop.active{background:var(--paper);box-shadow:inset 3px 0 0 var(--terra)}
+.stop b{display:block;font-weight:400;font-size:17px}
+.stop small{font-family:"Courier New",monospace;font-size:9px;letter-spacing:.12em;color:var(--muted)}
+.entry{background:var(--paper);border:1px solid var(--line);padding:clamp(22px,3.5vw,38px)}
+.entry .cap{color:var(--terra)}
+.entry h3{font-size:clamp(26px,3vw,38px);font-weight:400;margin:8px 0 4px}
+.entry .coords{font-family:"Courier New",monospace;font-size:11px;color:var(--sea);margin:0 0 18px}
+.entry p{font-size:15px;color:#4f514a;margin:0 0 16px}
+.entry .caption{border-top:1px solid var(--line);padding-top:12px;font-family:"Courier New",monospace;font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.log{background:#e9dec9;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.log-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.5vw,30px)}
+.log-item{border-top:2px solid var(--sea);padding-top:14px}
+.log-item .cap{color:var(--sea)}
+.log-item h3{font-size:19px;font-weight:400;margin:8px 0 6px}
+.log-item p{font-size:13px;color:#56574f;margin:0}
+footer{background:#22353b;color:#c8d0cc;padding:46px 0 24px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;padding-bottom:26px;border-bottom:1px solid #3e555c}
+footer h4{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#e6a58c;font-weight:400;margin:0 0 12px}
+footer p,footer li{font-size:12px;margin:0 0 7px;color:#bcc7c3}
+footer ul{list-style:none;padding:0;margin:0}
+.foot-b{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:16px;font-family:"Courier New",monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#93a39e}
+@media(max-width:900px){.hero-grid,.reader{grid-template-columns:1fr}.log-grid{grid-template-columns:1fr}.postcards{grid-template-columns:1fr}}
+@media(max-width:560px){.foot-grid{grid-template-columns:1fr}nav{gap:12px}.postcard-body{flex-direction:column;gap:4px}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+  <a class="brand" href="#top">Notes from the Tyrrhenian<span>Field journal · September 2026</span></a>
+  <nav><a href="#route">Route map</a><a href="#postcards">Postcards</a><a href="#notes">Field notes</a><a href="#log">Logbook</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="cap eyebrow">Naples · Procida · Lipari · Salina · Cefalù</div>
+    <h1>A slow coast, <em>written down</em></h1>
+    <p class="dek">Six days on the ferries and footpaths of the Tyrrhenian Sea, collected as postcards, coordinate notes and small drawings made while the boat was still moving.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#postcards">Read the postcards</a><a class="btn line" href="#route">See the route</a></div>
+    <div style="display:flex;gap:26px;flex-wrap:wrap;margin-top:28px;border-top:1px solid var(--line);padding-top:16px">
+      <div><span class="cap" style="color:var(--terra);display:block">Distance</span><strong style="font-weight:400;font-size:15px">214 nautical miles</strong></div>
+      <div><span class="cap" style="color:var(--terra);display:block">Stops</span><strong style="font-weight:400;font-size:15px">Five islands &amp; ports</strong></div>
+      <div><span class="cap" style="color:var(--terra);display:block">Season</span><strong style="font-weight:400;font-size:15px">Late September</strong></div>
+    </div>
+  </div>
+  <div class="map-box">
+    <svg id="route-map" viewBox="0 0 420 340" role="img" aria-label="Illustrated route map of the Tyrrhenian coast and islands">
+      <rect width="420" height="340" fill="#e8f0ee"/>
+      <path d="M0 0 L120 0 Q140 40 118 78 Q96 112 130 150 Q160 184 138 224 Q118 260 156 340 L0 340 Z" fill="#e8dcc6" stroke="#b8a98e"/>
+      <path d="M420 0 L420 340 L312 340 Q300 280 268 240 Q246 212 268 180 Q294 142 284 96 Q276 50 320 0 Z" fill="#e8dcc6" stroke="#b8a98e"/>
+      <path d="M126 0 Q104 52 126 96 Q148 136 118 178 Q108 220 146 262 Q180 300 158 340" fill="none" stroke="#3d7485" stroke-width="1" opacity=".5"/>
+      <path d="M154 68 Q196 96 224 124 Q248 150 248 194 Q252 240 286 268" fill="none" stroke="#b85d3e" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <g id="map-markers">
+        <g class="map-stop" data-i="0" transform="translate(154,68)"><circle r="8" fill="#b85d3e"/><circle r="3" fill="#fffaf0"/><text x="13" y="4" font-family="Courier New,monospace" font-size="10" fill="#2d3331">1 · NAPLES</text></g>
+        <g class="map-stop" data-i="1" transform="translate(212,112)"><circle r="8" fill="#b85d3e"/><circle r="3" fill="#fffaf0"/><text x="13" y="4" font-family="Courier New,monospace" font-size="10" fill="#2d3331">2 · PROCIDA</text></g>
+        <g class="map-stop" data-i="2" transform="translate(246,154)"><circle r="8" fill="#b85d3e"/><circle r="3" fill="#fffaf0"/><text x="13" y="4" font-family="Courier New,monospace" font-size="10" fill="#2d3331">3 · LIPARI</text></g>
+        <g class="map-stop" data-i="3" transform="translate(250,206)"><circle r="8" fill="#b85d3e"/><circle r="3" fill="#fffaf0"/><text x="13" y="4" font-family="Courier New,monospace" font-size="10" fill="#2d3331">4 · SALINA</text></g>
+        <g class="map-stop" data-i="4" transform="translate(286,268)"><circle r="8" fill="#b85d3e"/><circle r="3" fill="#fffaf0"/><text x="13" y="4" font-family="Courier New,monospace" font-size="10" fill="#2d3331">5 · CEFALÙ</text></g>
+      </g>
+      <text x="166" y="316" font-family="Courier New,monospace" font-size="9" letter-spacing="2" fill="#3d7485">TYRRHENIAN SEA</text>
+      <path d="M24 24 L44 24 M34 14 L34 34" stroke="#b85d3e" stroke-width="1.5"/><text x="52" y="28" font-family="Courier New,monospace" font-size="9" fill="#7b776b">N</text>
+    </svg>
+    <div class="map-key cap"><span>Click a numbered stop</span><span>Scale · approx. 1:900,000</span></div>
+  </div>
+</div></section>
+
+<section id="postcards"><div class="wrap">
+  <div class="sec-head"><div><span class="cap">01 / Mailed home</span><h2>Four postcards</h2></div><span class="cap">Select a card to read the note</span></div>
+  <div class="postcards" id="postcards">
+    <article class="postcard" data-i="1"><div class="postcard-art"><svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#dfe8e6"/><path d="M0 132 Q80 120 160 132 T320 132 L320 200 L0 200 Z" fill="#3d7485"/><path d="M40 132 L66 74 L92 132 Z" fill="#b85d3e"/><path d="M110 132 L142 56 L174 132 Z" fill="#d9a375"/><rect x="126" y="116" width="32" height="16" fill="#fffaf0"/><path d="M206 132 L244 82 L282 132 Z" fill="#8d9b80"/><circle cx="266" cy="44" r="20" fill="#f3d79a"/></svg></div><div class="postcard-body"><div><h3>The islands from the ferry</h3><p>Procida to Lipari, 06:40 crossing</p></div><span class="cap">CARD 01</span></div></article>
+    <article class="postcard" data-i="0"><div class="postcard-art"><svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#f3ead6"/><rect x="0" y="140" width="320" height="60" fill="#d8c6a5"/><path d="M52 140 Q52 70 114 70 Q176 70 176 140 Z" fill="#b85d3e"/><path d="M186 140 Q186 84 244 84 Q302 84 302 140 Z" fill="#6d8763"/><g fill="#f4d35e"><circle cx="92" cy="96" r="8"/><circle cx="124" cy="112" r="8"/><circle cx="222" cy="108" r="7"/><circle cx="264" cy="92" r="8"/></g><path d="M0 158 Q160 148 320 158" fill="none" stroke="#b8a98e" stroke-width="2"/></svg></div><div class="postcard-body"><div><h3>Lemons above the port</h3><p>Procida, terrace behind the bakery</p></div><span class="cap">CARD 02</span></div></article>
+    <article class="postcard" data-i="2"><div class="postcard-art"><svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#e5e9e4"/><path d="M0 150 L90 118 L150 136 L220 96 L320 130 L320 200 L0 200 Z" fill="#7f8e82"/><path d="M90 118 L150 136 L138 200 L48 200 Z" fill="#cbbba0"/><path d="M158 136 L220 96 L238 200 L138 200 Z" fill="#b85d3e"/><rect x="174" y="136" width="18" height="24" fill="#fffaf0"/><circle cx="264" cy="46" r="18" fill="#f3d79a"/><path d="M0 158 Q160 150 320 158" fill="none" stroke="#3d7485" stroke-width="4"/></svg></div><div class="postcard-body"><div><h3>Stone houses, Lipari</h3><p>Above the old pumice quarries</p></div><span class="cap">CARD 03</span></div></article>
+    <article class="postcard" data-i="4"><div class="postcard-art"><svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#dfe8e6"/><path d="M0 148 Q160 138 320 148 L320 200 L0 200 Z" fill="#3d7485"/><path d="M40 148 L96 60 L152 148 Z" fill="#8e9c88"/><path d="M112 148 L170 40 L228 148 Z" fill="#c7b298"/><rect x="156" y="126" width="28" height="22" fill="#b85d3e"/><path d="M238 148 L286 96 L320 148 Z" fill="#9aa78f"/><path d="M0 166 Q160 158 320 166" fill="none" stroke="#a9c4c6" stroke-width="1.5"/></svg></div><div class="postcard-body"><div><h3>The rock at Cefalù</h3><p>Seen from the eastern breakwater</p></div><span class="cap">CARD 04</span></div></article>
+  </div>
+</div></section>
+
+<section id="notes"><div class="wrap">
+  <div class="sec-head"><div><span class="cap">02 / The notebook</span><h2>Field notes &amp; captions</h2></div><span class="cap">Five entries, north to south</span></div>
+  <div class="reader">
+    <div class="stops" id="stops">
+      <button class="stop active" type="button" data-i="0"><span><b>Naples · Day 1</b><small>40° 50′ N · 14° 15′ E</small></span><span class="cap">01</span></button>
+      <button class="stop" type="button" data-i="1"><span><b>Procida · Day 2</b><small>40° 45′ N · 14° 01′ E</small></span><span class="cap">02</span></button>
+      <button class="stop" type="button" data-i="2"><span><b>Lipari · Day 4</b><small>38° 31′ N · 14° 36′ E</small></span><span class="cap">03</span></button>
+      <button class="stop" type="button" data-i="3"><span><b>Salina · Day 5</b><small>38° 34′ N · 14° 52′ E</small></span><span class="cap">04</span></button>
+      <button class="stop" type="button" data-i="4"><span><b>Cefalù · Day 6</b><small>38° 02′ N · 14° 01′ E</small></span><span class="cap">05</span></button>
+    </div>
+    <article class="entry" id="entry">
+      <span class="cap" id="e-day">STOP 01 · DAY 1 · 18 SEPTEMBER</span>
+      <h3 id="e-title">Naples, before the ferry</h3>
+      <p class="coords" id="e-coords">40° 50′ N, 14° 15′ E · Wind SW, 9 knots</p>
+      <p id="e-copy"></p>
+      <p class="caption" id="e-caption"></p>
+    </article>
+  </div>
+</div></section>
+
+<section class="log" id="log"><div class="wrap">
+  <div class="sec-head"><div><span class="cap">03 / Practical margins</span><h2>From the logbook</h2></div><span class="cap">Weather, crossings, small provisions</span></div>
+  <div class="log-grid">
+    <div class="log-item"><span class="cap">CROSSINGS</span><h3>Four ferries, one hydrofoil</h3><p>Naples–Procida at 06:40; Procida–Lipari overnight with a cabin; Lipari–Salina twice daily; Salina–Cefalù on the Thursday afternoon boat. Buy tickets at the port the day before in September.</p></div>
+    <div class="log-item"><span class="cap">WEATHER</span><h3>Warm water, cool evenings</h3><p>26°C at noon, 18°C after sunset. The northwest wind rose each afternoon around three, flattening the sea in the mornings and making the ferry decks unpleasant by late day.</p></div>
+    <div class="log-item"><span class="cap">PROVISIONS</span><h3>What to carry uphill</h3><p>A linen shirt, a light windbreaker, one notebook with a hard cover, and cash in small notes for the village buses. The lemon groves are best visited before ten, while the paths are still shaded.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><h4>Notes from the Tyrrhenian</h4><p>A field journal of six days along the Campanian and Aeolian coasts, written on ferries, at café tables and on the stone steps of small ports.</p><p>Travel notes · September 2026 · All places visited by sea</p></div>
+    <div><h4>Entries</h4><ul><li><a href="#route">Route map</a></li><li><a href="#postcards">Postcards</a></li><li><a href="#notes">Field notes</a></li><li><a href="#log">Logbook margins</a></li></ul></div>
+    <div><h4>Colophon</h4><ul><li>Written by hand in a pocket notebook</li><li>Illustrations redrawn from pencil sketches</li><li>Coordinates approximate, taken from a paper chart</li><li>No flight was used to reach any stop</li></ul></div>
+  </div>
+  <div class="foot-b"><span>© Notes from the Tyrrhenian · 2026</span><span>Naples to Cefalù, 214 nautical miles</span></div>
+</div></footer>
+<script>
+(function(){
+  var entries=[
+    {day:'STOP 01 · DAY 1 · 18 SEPTEMBER',title:'Naples, before the ferry',coords:'40° 50′ N, 14° 15′ E · Wind SW, 9 knots',
+     copy:'The port at dawn is a city of its own: dockworkers drinking espresso from paper cups, a woman selling boxes of figs from the back of a van, and the loudspeaker announcing a departure that nobody appears to be waiting for. I bought a paper chart at a kiosk near the gate and marked the islands in pencil before the first boat pulled away.',
+     caption:'Caption — The hydrofoil pier at 06:10, with Vesuvius still in shadow and the first ferry lights on the water.'},
+    {day:'STOP 02 · DAY 2 · 19 SEPTEMBER',title:'Procida, terraces and lemons',coords:'40° 45′ N, 14° 01′ E · Wind W, 7 knots',
+     copy:'Procida is small enough that the bells from every church arrive at slightly different moments. Behind the bakery I found a terrace where lemons grew over a low stone wall, each one wrapped in a square of newspaper to keep the flies off. The owner brought out two glasses of cold water and pointed out the island of Ischia through a gap in the pergola.',
+     caption:'Caption — Lemons under newspaper on a wall above the port, photographed in the cool of the morning.'},
+    {day:'STOP 03 · DAY 4 · 21 SEPTEMBER',title:'Lipari, above the quarries',coords:'38° 31′ N, 14° 36′ E · Wind NW, 11 knots',
+     copy:'The climb out of Lipari town follows a road of pale stone and shuttered houses until the pumice quarries open below like an amphitheatre cut from flour. In the late afternoon the cliffs turn the colour of apricots, and the sea below goes flat enough to read the bottom. I sat on a wall until the last boat had dwindled to a white speck.',
+     caption:'Caption — Stone houses near the upper road, with the white cliffs of the old quarry beyond.'},
+    {day:'STOP 04 · DAY 5 · 22 SEPTEMBER',title:'Salina, two peaks and a slow lunch',coords:'38° 34′ N, 14° 52′ E · Wind NW, 6 knots',
+     copy:'Salina has two mountains that seem to argue over the horizon. Between them lie caper bushes, terraced vines, and a village where lunch lasts three hours without anyone appearing hurried. A fisherman at the next table drew the shape of the seabed on the back of a receipt and told me where the swimming is deepest.',
+     caption:'Caption — The twin ridges seen from the ferry approach, softened by heat haze before noon.'},
+    {day:'STOP 05 · DAY 6 · 23 SEPTEMBER',title:'Cefalù, the rock from the water',coords:'38° 02′ N, 14° 01′ E · Wind calm',
+     copy:'From the eastern breakwater the great rock looks less like a landmark than a sleeping animal, with the town tucked along its flank in ochre and pale plaster. I walked the old streets without a map, found a laundry line strung across an alley, and wrote the last page of the notebook sitting on a warmed stone step.',
+     caption:'Caption — The Rocca at dusk from the breakwater, with the cathedral towers just visible below.'}
+  ];
+  function show(i){
+    var e=entries[i];
+    document.getElementById('e-day').textContent=e.day;
+    document.getElementById('e-title').textContent=e.title;
+    document.getElementById('e-coords').textContent=e.coords;
+    document.getElementById('e-copy').textContent=e.copy;
+    document.getElementById('e-caption').textContent=e.caption;
+    document.querySelectorAll('#stops .stop').forEach(function(b,j){b.classList.toggle('active',j===i)});
+  }
+  document.getElementById('stops').addEventListener('click',function(ev){
+    var b=ev.target.closest('.stop');if(b)show(+b.dataset.i);
+  });
+  document.getElementById('postcards').addEventListener('click',function(ev){
+    var c=ev.target.closest('.postcard');if(c){show(+c.dataset.i);document.getElementById('notes').scrollIntoView({behavior:'smooth'});}
+  });
+  document.getElementById('route-map').addEventListener('click',function(ev){
+    var m=ev.target.closest('.map-stop');if(m){show(+m.dataset.i);document.getElementById('notes').scrollIntoView({behavior:'smooth'});}
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>

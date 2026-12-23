@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Kitchen Index</title>
+<style>
+:root{--paper:#f5f0e4;--card:#fffdf7;--ink:#2a2e26;--muted:#73796b;--line:#d9d2c0;--olive:#4e6041;--rust:#c16035;--mustard:#cfa14a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.55}
+.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+.wrap{max-width:1130px;margin:0 auto;padding:0 24px}
+header{border-bottom:2px solid var(--ink);background:var(--card)}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand svg{width:38px;height:38px}
+.brand b{font-family:Georgia,serif;font-size:1.45rem;font-weight:400;letter-spacing:.01em}
+.brand small{display:block;font-family:ui-monospace,monospace;font-size:.6rem;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--ink);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;font-family:ui-monospace,monospace;border-bottom:2px solid transparent;padding-bottom:3px}
+nav a:hover,nav a.on{border-color:var(--rust);color:var(--rust)}
+.hero{padding:42px 0 36px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1fr .9fr;gap:34px;align-items:center}
+.kicker{color:var(--rust)}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.4rem,5.5vw,3.9rem);line-height:1.04;margin:10px 0 14px}
+.lead{color:#576052;font-size:1rem;max-width:48ch;margin:0 0 22px}
+.btn{display:inline-block;background:var(--olive);color:#fff;text-decoration:none;border:1px solid var(--olive);padding:11px 20px;font-family:ui-monospace,monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.plate{background:var(--card);border:1px solid var(--line);padding:16px;box-shadow:6px 6px 0 #e6decb}
+.plate-head{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;color:var(--muted)}
+.plate svg{width:100%;height:auto;display:block}
+.plate-cap{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:10px;margin-top:8px;font-family:Georgia,serif;font-size:.9rem}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:9px;margin-bottom:18px}
+h2{font-family:Georgia,serif;font-weight:400;font-size:1.55rem;margin:0}
+.sec-head span{color:var(--muted)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:7px 13px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}
+.chip.on{background:var(--rust);color:#fff;border-color:var(--rust)}
+.search{flex:1;min-width:190px;background:var(--card);border:1px solid var(--line);padding:8px 12px;font-family:Georgia,serif;font-size:.9rem;color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column}
+.card .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:10px;color:var(--rust)}
+.card h3{font-family:Georgia,serif;font-weight:400;font-size:1.25rem;margin:0 0 6px}
+.card p{font-size:.85rem;color:#5c6356;margin:0 0 12px;flex:1}
+.meta{font-family:ui-monospace,monospace;font-size:.65rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.ing{display:none;border-top:1px solid var(--line);padding:10px 0;margin-bottom:8px;font-size:.82rem;color:#4e5549}
+.ing.open{display:block}
+.ing ul{margin:6px 0 0;padding-left:18px}
+.card-acts{display:flex;gap:7px;flex-wrap:wrap}
+.mini{border:1px solid var(--ink);background:none;color:var(--ink);padding:6px 10px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.64rem;letter-spacing:.08em;text-transform:uppercase}
+.mini:hover{background:var(--ink);color:#fff}
+.mini.solid{background:var(--olive);border-color:var(--olive);color:#fff}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:28px}
+.shop{background:var(--card);border:1px solid var(--line);padding:18px}
+.shop h3{font-family:Georgia,serif;font-weight:400;font-size:1.2rem;margin:0 0 10px}
+.sitem{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:9px 0;font-size:.88rem}
+.sitem input{accent-color:var(--olive);width:15px;height:15px;cursor:pointer}
+.sitem.got span{text-decoration:line-through;color:var(--muted)}
+.sitem button{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:.9rem}
+.about{background:#e9e3d2;border-left:4px solid var(--olive);padding:20px}
+.about h3{font-family:Georgia,serif;font-weight:400;margin:0 0 8px;font-size:1.2rem}
+.about p{font-size:.88rem;color:#52594d;margin:0 0 10px}
+footer{background:var(--ink);color:#d6d2c4;padding:28px 0;font-size:.82rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.foot b{font-family:Georgia,serif;font-weight:400;font-size:1.1rem;color:#fff}
+.foot a{color:#d6d2c4;text-decoration:none;display:block;margin:5px 0}.foot p{margin:8px 0}
+@media(max-width:900px){.hero-grid,.two,.foot{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.wrap{padding:0 15px}.mast{padding:12px 0}nav{gap:12px}.cards{grid-template-columns:1fr}.hero{padding:28px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <a class="brand" href="#top"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="5" y="5" width="30" height="30" stroke="#4e6041" stroke-width="1.5"/><path d="M12 28c4-9 9-14 16-16-1 9-6 15-16 16Z" fill="#4e6041" opacity=".16" stroke="#4e6041" stroke-width="1.3"/><path d="M12 28l16-16" stroke="#c16035" stroke-width="1.3"/><circle cx="28" cy="12" r="2" fill="#c16035"/></svg><span><b>The Kitchen Index</b><small>Index cards from a working kitchen · No. 08</small></span></a>
+  <nav><a href="#index" class="on">The Index</a><a href="#featured">Featured</a><a href="#shopping">Shopping List</a><a href="#about">About</a></nav>
+</div></header>
+<main id="top">
+<div class="hero" id="featured"><div class="wrap hero-grid"><div>
+  <div class="mono kicker">Card 031 · Suppers for cool evenings</div>
+  <h1>A recipe box that remembers what you cooked.</h1>
+  <p class="lead">Handwritten cards, filed by mood and season, with the margins left for your own notes. Browse the index, pull the ingredients you need, and take the list to the market.</p>
+  <a class="btn" href="#index">Browse the index ↓</a>
+</div><div class="plate">
+  <div class="plate-head mono"><span>PLATE I · SQUASH GALETTE</span><span>SERVES 6</span></div>
+  <svg viewBox="0 0 360 210" aria-label="Illustration of a rustic galette on a plate"><rect width="360" height="210" fill="#f5f0e4"/><circle cx="180" cy="105" r="82" fill="#fffdf7" stroke="#d9d2c0" stroke-width="2"/><circle cx="180" cy="105" r="70" fill="none" stroke="#e4ddcb" stroke-width="1"/><path d="M126 112c0-26 24-46 54-46s54 20 54 46-24 42-54 42-54-16-54-42Z" fill="#dfb874" stroke="#b5793c" stroke-width="2"/><path d="M140 100c10-14 25-22 40-22s30 8 40 22" fill="none" stroke="#c16035" stroke-width="7" stroke-linecap="round" opacity=".72"/><path d="M144 115c12 12 26 18 36 18s24-6 36-18" fill="none" stroke="#c16035" stroke-width="6" stroke-linecap="round" opacity=".6"/><path d="M156 88l16 26M192 82l-14 30M214 96l-20 22" stroke="#8c5a2e" stroke-width="2"/><circle cx="171" cy="94" r="3" fill="#4e6041"/><circle cx="199" cy="112" r="3" fill="#4e6041"/><circle cx="153" cy="120" r="2.5" fill="#4e6041"/><text x="14" y="196" font-size="9" font-family="monospace" fill="#73796b">BROWN BUTTER · SAGE · FLAKY SALT</text></svg>
+  <div class="plate-cap"><span>Brown Butter Squash Galette</span><span class="mono">55 MIN</span></div>
+</div></div></div>
+<section class="wrap" id="index"><div class="sec-head"><h2>The card index</h2><span class="mono" id="count">8 CARDS FILED</span></div>
+  <div class="controls" id="tabs"></div>
+  <div style="margin-bottom:16px"><input class="search" id="search" placeholder="Search titles, ingredients or a hint…" aria-label="Search recipes"></div>
+  <div class="cards" id="cards"></div>
+</section>
+<section class="wrap" id="shopping"><div class="sec-head"><h2>Market list</h2><span class="mono" id="shopCount">0 ITEMS</span></div>
+  <div class="two"><div class="shop"><span class="mono" style="color:var(--rust)">To buy</span><h3>Collected from the cards</h3><div id="shopItems"></div><div style="margin-top:14px"><button class="mini" id="clearGot">Clear checked</button> <button class="mini" id="clearAll">Empty list</button></div></div>
+  <div class="about" id="about"><span class="mono" style="color:var(--rust)">A note from the keeper</span><h3>Why an index, not an app full of photographs</h3><p>A photograph tells you what a dish looked like once, on someone else's good day. A card tells you what went in, how long it took, and whether it survived a wet Tuesday. Every recipe here has been cooked at least three times in a small kitchen with a temperamental oven.</p><p>Tear out what you need, write on the back, and put it away again.</p><div class="mono">— M. Aldridge, Keeper of the box</div></div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><div><b>The Kitchen Index</b><p>Compiled in the back kitchen of 6 Marigold Mews, Bath.<br>Open for supper Fridays, 18:00–21:00 by note.</p></div><div><b class="mono">Filed under</b><a href="#index">Suppers &amp; baking</a><a href="#index">Soups &amp; breakfast</a><a href="#shopping">Market list</a></div><div><b class="mono">Colophon</b><p>Set in book serif and kitchen-tile sans on index-card stock. Measurements in cups, grams and good judgement.</p></div></div></footer>
+<script>(function(){
+var recipes=[
+ {title:"Brown Butter Squash Galette",cat:"Baking",time:"55 min",serves:"6",desc:"A free-form tart with nutty brown butter, roasted honeynut squash and a shower of flaky salt.",ing:["400 g honeynut squash","120 g cold butter","200 g plain flour","2 tbsp sage leaves","1 egg, beaten","Flaky sea salt"]},
+ {title:"Lentil &amp; Roasted Carrot Soup",cat:"Soups",time:"40 min",serves:"4",desc:"Cumin-warmed red lentils blitzed smooth, finished with lemon oil and toasted seeds.",ing:["250 g red lentils","500 g carrots","1 tsp cumin","1 lemon","2 tbsp olive oil","Pumpkin seeds"]},
+ {title:"Buckwheat Pancakes",cat:"Breakfast",time:"25 min",serves:"3",desc:"Crisp-edged, earthy griddle cakes best with salted butter and stewed damson plums.",ing:["150 g buckwheat flour","2 eggs","250 ml buttermilk","1 tsp baking powder","Damson plums","Salted butter"]},
+ {title:"Slow Braised White Beans",cat:"Suppers",time:"2 hr 10",serves:"4",desc:"Cannellini beans collapsed in olive oil with garlic, rosemary and a rind of pecorino.",ing:["500 g dried cannellini","6 garlic cloves","1 rosemary sprig","150 ml olive oil","Pecorino rind","Sourdough to serve"]},
+ {title:"Quince &amp; Bay Preserve",cat:"Preserves",time:"1 hr 30",serves:"3 jars",desc:"Pale gold, sharp and faintly floral; spoon over yoghurt or a sharp cheese.",ing:["1 kg quince","700 g caster sugar","2 bay leaves","1 lemon","3 sterilised jars"]},
+ {title:"Miso Butter Mushroom Toast",cat:"Breakfast",time:"18 min",serves:"2",desc:"Chestnut mushrooms fried hard in miso butter, piled on thick toast with chives.",ing:["300 g chestnut mushrooms","2 tbsp white miso","60 g butter","2 slices sourdough","Chives","Black pepper"]},
+ {title:"Chickpea &amp; Chard Skillet",cat:"Suppers",time:"30 min",serves:"3",desc:"One pan, no fuss: chickpeas crisped in paprika oil with wilted rainbow chard.",ing:["2 tins chickpeas","1 bunch rainbow chard","1 tsp smoked paprika","3 garlic cloves","1 lemon","Flatbread"]},
+ {title:"Olive Oil &amp; Orange Cake",cat:"Baking",time:"50 min",serves:"8",desc:"A damp, fragrant loaf that improves on the second day; no butter, no mixer.",ing:["200 g caster sugar","180 ml olive oil","2 oranges","3 eggs","200 g self-raising flour","100 g ground almonds"]}
+];
+var cats=["All","Suppers","Baking","Soups","Breakfast","Preserves"],cat="All",q="",shop=[];
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function renderTabs(){
+ document.getElementById("tabs").innerHTML=cats.map(function(c){return '<button class="chip '+(c===cat?"on":"")+'" data-c="'+c+'">'+c+'</button>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("#tabs .chip"),function(b){b.onclick=function(){cat=b.getAttribute("data-c");renderTabs();renderCards()}});
+}
+function renderCards(){
+ var list=recipes.filter(function(r){return (cat==="All"||r.cat===cat)&&(!q||(r.title+" "+r.desc+" "+r.ing.join(" ")).toLowerCase().indexOf(q.toLowerCase())>=0)});
+ document.getElementById("count").textContent=list.length+" CARD"+(list.length===1?"":"S")+" FILED";
+ document.getElementById("cards").innerHTML=list.map(function(r,i){
+  var idx=recipes.indexOf(r);
+  return '<article class="card"><div class="top mono"><span>'+r.cat+'</span><span>NO. '+(31+idx)+'</span></div><h3>'+r.title+'</h3><p>'+r.desc+'</p><div class="meta">'+r.time+' · SERVES '+r.serves+'</div><div class="ing" id="ing'+idx+'"><span class="meta">Ingredients</span><ul>'+r.ing.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul></div><div class="card-acts" style="margin-top:auto"><button class="mini" data-toggle="'+idx+'">Ingredients</button><button class="mini solid" data-add="'+idx+'">+ List items</button></div></article>'
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-toggle]"),function(b){b.onclick=function(){var e=document.getElementById("ing"+b.getAttribute("data-toggle"));e.classList.toggle("open");b.textContent=e.classList.contains("open")?"Hide":"Ingredients"}});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-add]"),function(b){b.onclick=function(){var r=recipes[+b.getAttribute("data-add")];r.ing.forEach(function(x){if(shop.indexOf(x)<0)shop.push(x)});b.textContent="✓ Added";setTimeout(function(){b.textContent="+ List items"},1400);renderShop()}});
+}
+function renderShop(){
+ document.getElementById("shopCount").textContent=shop.length+" ITEM"+(shop.length===1?"":"S");
+ document.getElementById("shopItems").innerHTML=shop.length?shop.map(function(x,i){return '<label class="sitem" data-i="'+i+'"><input type="checkbox">'+"<span>"+x+'</span><button type="button" aria-label="Remove">×</button></label>'}).join(""):'<p style="color:var(--muted);font-size:.88rem">Empty. Open any card and choose “+ List items” to gather what you need.</p>';
+ Array.prototype.forEach.call(document.querySelectorAll(".sitem"),function(el){var i=+el.getAttribute("data-i"),cb=el.querySelector("input");cb.onchange=function(){el.classList.toggle("got",cb.checked)};el.querySelector("button").onclick=function(){shop.splice(i,1);renderShop()}});
+}
+document.getElementById("search").oninput=function(){q=this.value;renderCards()};
+document.getElementById("clearGot").onclick=function(){shop=shop.filter(function(_,i){var el=document.querySelector('.sitem[data-i="'+i+'"]');return !el||!el.classList.contains("got")});renderShop()};
+document.getElementById("clearAll").onclick=function(){shop=[];renderShop()};
+document.querySelectorAll("nav a").forEach(function(a){a.onclick=function(){document.querySelectorAll("nav a").forEach(function(x){x.classList.remove("on")});a.classList.add("on")}});
+renderTabs();renderCards();renderShop();
+})();</script>
+</body>
+</html>

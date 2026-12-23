@@ -1,0 +1,5 @@
+TITLE: VAPOR
+PROMPT: Design a minimalist website for VAPOR, a sauna and cold plunge in Oslo: off-white paper, charcoal ink, cedar and cold-water blue, an oversized quiet wordmark, three temperature rooms, a day-switchable ritual schedule with booking slots, and a short bathhouse etiquette note. Visual restraint, hairlines and generous negative space should carry the whole page.
+DESCRIPTION: Ultra-sparse typographic hero at 132px with hairline rules and a numbered section system, three temperature cards separated by single-pixel dividers where the 6 degree reading shifts to cold blue, and a quiet schedule list with inline booking buttons and an expanding reservation panel.
+TECHNIQUES: Hairline grid, oversized lightweight display type, numbered section markers, cool-versus-warm temperature accents, expandable booking panel
+INTERACTION: Weekday tabs swap the ritual schedule, each Book button opens the reservation panel for that specific session, and confirming displays a name, time and price summary.

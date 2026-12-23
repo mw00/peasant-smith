@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAVEN</title>
+<style>
+:root{--bg:#17191b;--panel:#202326;--panel2:#272b2f;--line:#353a3f;--text:#ece6da;--muted:#98958e;--amber:#e5b065;--warm:#d98b56;--cool:#70b6c4;--green:#8cbe8e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);background:#141618}
+.nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:400 20px Georgia,serif;letter-spacing:.12em}
+.brand .house{width:24px;height:24px;border:1.5px solid var(--amber);border-radius:3px;position:relative;transform:rotate(45deg)}
+.brand .house:after{content:"";position:absolute;inset:6px;border:1px solid var(--amber)}
+.nav-meta{display:flex;gap:18px;font:11px ui-monospace,Menlo,monospace;color:var(--muted);letter-spacing:.08em;align-items:center;flex-wrap:wrap}
+.nav-meta b{color:var(--amber)}
+.hero{padding:42px 0 26px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4vw,44px)}
+.hero p{color:var(--muted);margin:8px 0 0;max-width:48ch;font-size:14px}
+.room-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.room-tabs button{border:1px solid var(--line);background:var(--panel);padding:9px 16px;border-radius:99px;font-size:12px;color:var(--muted)}
+.room-tabs button.on{background:var(--amber);border-color:var(--amber);color:#1c1710;font-weight:600}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;padding-bottom:34px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.ph{display:flex;justify-content:space-between;align-items:center;font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.ph b{color:var(--amber)}
+.thermo{display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap}
+.dial{position:relative;width:230px;height:230px;flex:none}
+.dial svg{width:100%;height:100%;transform:rotate(135deg)}
+.dial-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.dial-inner .num{font:400 56px/1 Georgia,serif;letter-spacing:-.04em}
+.dial-inner .deg{font:11px ui-monospace,Menlo,monospace;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
+.thermo-info{min-width:140px}
+.thermo-info .mode{font:600 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+.thermo-info h3{font-size:24px;margin:8px 0 6px}
+.thermo-info p{font-size:12px;color:var(--muted);margin:0}
+.steppers{display:flex;gap:10px;margin-top:18px}
+.steppers button{width:42px;height:36px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);font-size:18px}
+.steppers button:hover{border-color:var(--amber);color:var(--amber)}
+.steppers .mid{flex:1;display:grid;place-items:center;font:11px ui-monospace,monospace;color:var(--muted);letter-spacing:.08em;border:1px solid var(--line);border-radius:9px}
+.scenes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.scene{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:14px;text-align:left;transition:.18s}
+.scene:hover{border-color:#6b6254}
+.scene.on{border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber)}
+.scene .sw{height:34px;border-radius:6px;margin-bottom:10px;position:relative;overflow:hidden}
+.scene b{display:block;font-size:13px}.scene span{font-size:11px;color:var(--muted)}
+.scene .on-tag{font:600 9px ui-monospace,monospace;color:var(--amber);letter-spacing:.1em;text-transform:uppercase;float:right}
+.devices{padding:0 0 36px}
+.device-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.device{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.device .di{display:flex;align-items:center;gap:12px}
+.device .glyph{width:34px;height:34px;border-radius:8px;background:#2e3237;display:grid;place-items:center;font-size:15px;color:var(--muted)}
+.device.on .glyph{color:var(--amber);background:#3a3226}
+.device b{display:block;font-size:13px}.device span{font-size:11px;color:var(--muted)}
+.toggle{width:40px;height:22px;border-radius:99px;background:#3a3f45;border:0;position:relative;flex:none;padding:0}
+.toggle:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#9a9ca0;transition:.18s}
+.toggle.on{background:#7a5a30}.toggle.on:after{left:21px;background:var(--amber)}
+.energy{display:flex;gap:28px;flex-wrap:wrap;margin-top:18px;border-top:1px solid var(--line);padding-top:18px;font-size:12px;color:var(--muted)}
+.energy b{color:var(--text);font-size:16px;display:block}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#141618}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.device-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.wrap{padding:0 16px}.nav{min-height:auto;padding:12px 0}.nav-meta{order:3;width:100%}.hero{padding:28px 0 20px}.device-grid,.scenes{grid-template-columns:1fr}.dial{width:200px;height:200px}.dial-inner .num{font-size:46px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand"><span class="house"></span>HAVEN</div>
+  <div class="nav-meta"><span>OUTSIDE <b>11°C · CLEAR</b></span><span>SECURITY <b>ARMED · HOME</b></span><span id="clock">19:42</span></div>
+</div></header>
+
+<main class="wrap">
+  <div class="hero"><div><h1 id="room-title">Good evening, Living Room.</h1><p id="room-sub">Three lights on, thermostat holding a steady 21°C. Everything in this room is responding normally.</p></div>
+    <div class="room-tabs" id="room-tabs" role="group" aria-label="Select room"></div>
+  </div>
+
+  <div class="grid">
+    <section class="panel"><div class="ph"><b>Climate control</b><span id="climate-mode">HEAT · AUTO</span></div>
+      <div class="thermo">
+        <div class="dial"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84" fill="none" stroke="#31363c" stroke-width="12" stroke-linecap="round" stroke-dasharray="396 528"/><circle id="dial-arc" cx="100" cy="100" r="84" fill="none" stroke="#e5b065" stroke-width="12" stroke-linecap="round" stroke-dasharray="220 528"/></svg>
+          <div class="dial-inner"><div class="num" id="temp-num">21°</div><div class="deg">Target temp</div></div>
+        </div>
+        <div class="thermo-info"><div class="mode" id="thermo-status">HOLDING STEADY</div><h3 id="thermo-room">Living Room</h3><p id="thermo-copy">Radiant floor · Humidity 44% · Setback at 22:30</p>
+          <div class="steppers"><button id="temp-down" aria-label="Decrease temperature">−</button><div class="mid" id="temp-range">16° — 28°</div><button id="temp-up" aria-label="Increase temperature">+</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel"><div class="ph"><b>Lighting scenes</b><span id="scene-active">EVENING · ACTIVE</span></div>
+      <div class="scenes" id="scenes"></div>
+      <div style="margin-top:18px;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>Brightness</span><b style="color:var(--text)" id="bright-val">62%</b></div>
+      <input id="bright" type="range" min="0" max="100" value="62" style="width:100%;accent-color:#e5b065;margin-top:8px">
+    </section>
+  </div>
+
+  <section class="devices"><div class="ph"><b>Devices in <span id="dev-room">Living Room</span></b><span id="dev-count">6 DEVICES · 4 ON</span></div><div class="device-grid" id="devices"></div>
+    <div class="energy"><div><b>4.8 kW</b>Current draw</div><div><b>31 kWh</b>Used today</div><div><b>¥ 9.40</b>Estimated today</div><div><b>92%</b>Solar reserve</div></div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>HAVEN Home Systems · House 14, Birch Lane · Local control only</span><span>Automation schedule: Weekdays · Autumn profile</span></div></footer>
+<script>
+(function(){
+  var ROOMS=[
+    {name:'Living Room',temp:21,sub:'Three lights on, thermostat holding a steady 21°C. Everything in this room is responding normally.',devices:[
+      {n:'Floor lamp',s:'Warm white · 62%',g:'◐',on:true},{n:'Ceiling cove',s:'Dimmed · 35%',g:'◉',on:true},
+      {n:'Radiant floor',s:'21°C target',g:'♨',on:true},{n:'Window blinds',s:'Lowered · 40%',g:'▤',on:true},
+      {n:'Air purifier',s:'Quiet · Auto',g:'◎',on:false},{n:'Media console',s:'Standby',g:'▣',on:false}]},
+    {name:'Kitchen',temp:19,sub:'Under-cabinet strips are on and the extraction fan is idle. Water leak sensor reports dry.',devices:[
+      {n:'Under-cabinet light',s:'Neutral · 80%',g:'◐',on:true},{n:'Pendant pair',s:'Warm · 45%',g:'◉',on:true},
+      {n:'Extraction fan',s:'Speed 1',g:'◎',on:false},{n:'Fridge',s:'4°C · Eco',g:'▣',on:true},
+      {n:'Leak sensor',s:'Dry · Armed',g:'◇',on:true},{n:'Counter outlet',s:'Off',g:'⊞',on:false}]},
+    {name:'Bedroom',temp:18,sub:'Night lights at 12% and grey linen blinds closed. Quiet hours begin at 22:30.',devices:[
+      {n:'Bedside lamps',s:'Amber · 12%',g:'◐',on:true},{n:'Blackout blinds',s:'Closed',g:'▤',on:true},
+      {n:'Radiator valve',s:'18°C target',g:'♨',on:true},{n:'Ceiling light',s:'Off',g:'◉',on:false},
+      {n:'Fan',s:'Off',g:'◎',on:false},{n:'Door contact',s:'Closed',g:'◇',on:true}]},
+    {name:'Study',temp:20,sub:'Desk lamp at full warmth, blinds half raised. Two outlets scheduled to switch off at 23:00.',devices:[
+      {n:'Desk lamp',s:'Warm · 90%',g:'◐',on:true},{n:'Shelf wash',s:'Dimmed · 25%',g:'◉',on:true},
+      {n:'Radiator',s:'20°C target',g:'♨',on:true},{n:'Blinds',s:'Half raised',g:'▤',on:false},
+      {n:'Desk outlet',s:'Active',g:'⊞',on:true},{n:'Speaker',s:'Standby',g:'▣',on:false}]}
+  ];
+  var SCENES=[
+    {n:'Morning',s:'Cool lift · 75%',c:'linear-gradient(135deg,#d8e3e2,#f2e4c9)',t:22},
+    {n:'Daylight',s:'Neutral · 90%',c:'linear-gradient(135deg,#f0ebd9,#dbe6ea)',t:20},
+    {n:'Evening',s:'Amber glow · 62%',c:'linear-gradient(135deg,#c87f48,#5b3d2b)',t:21},
+    {n:'Night',s:'Low path · 10%',c:'linear-gradient(135deg,#2a2e3d,#14161c)',t:18}
+  ];
+  var room=0,scene=2;
+  function render(){
+    var r=ROOMS[room];
+    document.getElementById('room-title').textContent='Good evening, '+r.name+'.';
+    document.getElementById('room-sub').textContent=r.sub;
+    document.getElementById('thermo-room').textContent=r.name;
+    document.getElementById('dev-room').textContent=r.name;
+    document.getElementById('temp-num').textContent=r.temp+'°';
+    document.getElementById('dial-arc').setAttribute('stroke-dasharray',Math.round((r.temp-16)/12*396)+' 528');
+    document.getElementById('room-tabs').innerHTML=ROOMS.map(function(x,i){
+      return '<button class="'+(i===room?'on':'')+'" data-r="'+i+'">'+x.name+'</button>';
+    }).join('');
+    document.querySelectorAll('[data-r]').forEach(function(b){b.addEventListener('click',function(){
+      room=Number(b.getAttribute('data-r'));render();
+    })});
+    document.getElementById('scenes').innerHTML=SCENES.map(function(s,i){
+      return '<button class="scene '+(i===scene?'on':'')+'" data-s="'+i+'"><div class="sw" style="background:'+s.c+'"></div><span class="on-tag">'+(i===scene?'ACTIVE':'')+'</span><b>'+s.n+'</b><span>'+s.s+'</span></button>';
+    }).join('');
+    document.querySelectorAll('[data-s]').forEach(function(b){b.addEventListener('click',function(){
+      scene=Number(b.getAttribute('data-s'));
+      ROOMS[room].temp=SCENES[scene].t;
+      document.getElementById('scene-active').textContent=SCENES[scene].n.toUpperCase()+' · ACTIVE';
+      document.getElementById('bright-val').textContent=SCENES[scene].s.split('· ')[1];
+      document.getElementById('bright').value=parseInt(SCENES[scene].s.split('· ')[1],10);
+      render();
+    })});
+    document.getElementById('devices').innerHTML=r.devices.map(function(d,i){
+      return '<div class="device '+(d.on?'on':'')+'"><div class="di"><span class="glyph">'+d.g+'</span><div><b>'+d.n+'</b><span>'+d.s+'</span></div></div><button class="toggle '+(d.on?'on':'')+'" data-d="'+i+'" aria-label="Toggle '+d.n+'" aria-pressed="'+d.on+'"></button></div>';
+    }).join('');
+    var on=r.devices.filter(function(d){return d.on}).length;
+    document.getElementById('dev-count').textContent=r.devices.length+' DEVICES · '+on+' ON';
+    document.querySelectorAll('[data-d]').forEach(function(b){b.addEventListener('click',function(){
+      var d=r.devices[Number(b.getAttribute('data-d'))];d.on=!d.on;render();
+    })});
+    document.getElementById('thermo-status').textContent=r.temp>22?'WARMING':r.temp<19?'COOLING':'HOLDING STEADY';
+  }
+  document.getElementById('temp-up').addEventListener('click',function(){ROOMS[room].temp=Math.min(28,ROOMS[room].temp+1);render()});
+  document.getElementById('temp-down').addEventListener('click',function(){ROOMS[room].temp=Math.max(16,ROOMS[room].temp-1);render()});
+  document.getElementById('bright').addEventListener('input',function(e){document.getElementById('bright-val').textContent=e.target.value+'%'});
+  function tick(){var d=new Date();document.getElementById('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+  tick();setInterval(tick,15000);render();
+})();
+</script>
+</body>
+</html>

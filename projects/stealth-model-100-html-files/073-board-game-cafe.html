@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dice &amp; Cup</title>
+<style>
+:root{--paper:#f6f0e1;--card:#fffbf0;--ink:#213a2d;--muted:#657567;--line:#d6cbb3;--mustard:#d69e36;--brick:#b5523c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+header{background:var(--ink);color:var(--paper);border-bottom:5px solid var(--mustard)}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--paper)}
+.brand svg{width:38px;height:38px}
+.brand b{font-size:1.4rem;font-weight:400;letter-spacing:.02em}
+.brand small{display:block;font-family:ui-monospace,monospace;font-size:.6rem;letter-spacing:.14em;color:#b6cbb9;text-transform:uppercase}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#c6d8c9;text-decoration:none;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-family:ui-monospace,monospace;border-bottom:2px solid transparent;padding-bottom:3px}
+nav a:hover,nav a.on{color:#fff;border-color:var(--mustard)}
+.hero{padding:40px 0 34px;background:repeating-conic-gradient(#1f3b2e 0% 25%,#244333 0% 50%) 0 0/28px 28px;border-bottom:1px solid var(--ink)}
+.hero-inner{background:rgba(246,240,225,.97);border:2px solid var(--ink);padding:30px 32px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;box-shadow:8px 8px 0 rgba(0,0,0,.2)}
+.kicker{color:var(--brick)}
+h1{font-size:clamp(2.3rem,5.5vw,3.8rem);font-weight:400;line-height:1.02;margin:8px 0 12px}
+.lead{color:#4e6052;max-width:48ch;margin:0 0 20px}
+.btn{background:var(--brick);color:#fff;border:1px solid var(--brick);padding:11px 20px;text-decoration:none;font-family:ui-monospace,monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;display:inline-block}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.hero-card{background:var(--ink);color:var(--paper);padding:20px;border:1px solid var(--mustard)}
+.hero-card svg{width:100%;height:auto;display:block}
+.hero-card h3{font-weight:400;font-size:1.1rem;margin:10px 0 4px}
+.hero-card p{margin:0;font-size:.82rem;color:#b6cbb9}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:9px;margin-bottom:18px}
+h2{font-weight:400;font-size:1.65rem;margin:0}
+.sec-head span{color:var(--muted)}
+.controls{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:6px 11px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.66rem;letter-spacing:.07em;text-transform:uppercase}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.game{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--mustard);padding:15px;display:flex;flex-direction:column}
+.game h3{font-size:1.12rem;font-weight:400;margin:0 0 4px}
+.game p{font-size:.82rem;color:var(--muted);margin:0 0 12px;flex:1}
+.game .mono{color:var(--brick)}
+.game .foot-meta{border-top:1px dashed var(--line);padding-top:8px;display:flex;justify-content:space-between;font-size:.62rem;color:var(--muted)}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+.event{display:flex;gap:14px;border-top:1px solid var(--line);padding:12px 0;align-items:flex-start}
+.datebox{background:var(--ink);color:var(--paper);padding:7px 10px;text-align:center;flex:none;min-width:58px}
+.datebox b{display:block;font-family:ui-monospace,monospace;font-size:1.15rem;font-weight:400}
+.datebox span{font-family:ui-monospace,monospace;font-size:.58rem;letter-spacing:.1em}
+.event h3{font-size:1.05rem;font-weight:400;margin:0 0 3px}
+.event p{font-size:.82rem;color:var(--muted);margin:0}
+.form{background:var(--card);border:1px solid var(--line);padding:20px}
+.form h3{font-weight:400;font-size:1.25rem;margin:0 0 4px}
+.form p{font-size:.82rem;color:var(--muted);margin:0 0 14px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-family:ui-monospace,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;background:var(--paper);border:1px solid var(--line);padding:8px 10px;font-family:Georgia,serif;font-size:.9rem;color:var(--ink)}
+.form button{margin-top:14px;width:100%}
+.msg{font-family:ui-monospace,monospace;font-size:.68rem;color:var(--ink);min-height:1.2em;margin-top:10px}
+.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.mitem{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:9px 0;font-size:.9rem}
+.mitem small{display:block;color:var(--muted);font-size:.76rem}
+.mitem b{font-family:ui-monospace,monospace;font-weight:400;white-space:nowrap}
+footer{background:var(--ink);color:#c6d8c9;padding:30px 0;font-size:.82rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.foot b{font-weight:400;font-size:1.15rem;color:#fff}.foot a{color:#c6d8c9;text-decoration:none;display:block;margin:5px 0}.foot p{margin:8px 0}
+@media(max-width:960px){.cards{grid-template-columns:repeat(2,1fr)}.hero-inner,.two,.foot{grid-template-columns:1fr}}
+@media(max-width:480px){.wrap{padding:0 15px}.mast{padding:12px 0}nav{gap:12px}.cards,.menu-list,.fields{grid-template-columns:1fr}.hero-inner{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <a class="brand" href="#top"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="5" y="5" width="30" height="30" rx="4" stroke="#d69e36" stroke-width="1.6"/><circle cx="14" cy="14" r="2" fill="#f6f0e1"/><circle cx="26" cy="14" r="2" fill="#f6f0e1"/><circle cx="20" cy="20" r="2" fill="#f6f0e1"/><circle cx="14" cy="26" r="2" fill="#f6f0e1"/><circle cx="26" cy="26" r="2" fill="#f6f0e1"/><path d="M33 33l5 5" stroke="#b5523c" stroke-width="2.5" stroke-linecap="round"/></svg><span><b>The Dice &amp; Cup</b><small>Tabletop parlour · Elgin, Scotland</small></span></a>
+  <nav><a href="#library" class="on">Game Library</a><a href="#events">Events</a><a href="#booking">Book a Table</a><a href="#menu">Menu</a></nav>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap hero-inner"><div>
+  <div class="mono kicker">Open every day · 12:00 till late · No rush on the dice</div>
+  <h1>Roll for a good evening.</h1>
+  <p class="lead">Forty-two games on oak shelves, strong coffee in heavy cups, and a house rule that nobody explains the rules twice without being asked. Come with four friends or come alone and join a table.</p>
+  <a class="btn" href="#booking">Reserve a table →</a>
+</div><div class="hero-card">
+  <svg viewBox="0 0 260 130" aria-label="Dice and teacup illustration"><rect width="260" height="130" fill="#213a2d"/><rect x="28" y="34" width="58" height="58" rx="8" fill="#f6f0e1" stroke="#d69e36" stroke-width="2"/><circle cx="44" cy="50" r="4" fill="#213a2d"/><circle cx="70" cy="76" r="4" fill="#213a2d"/><circle cx="57" cy="63" r="4" fill="#213a2d"/><path d="M132 48h62v38a20 20 0 0 1-20 20h-22a20 20 0 0 1-20-20V48Z" fill="#d69e36" stroke="#f6f0e1" stroke-width="2"/><path d="M194 56h12a10 10 0 0 1 0 20h-12" fill="none" stroke="#f6f0e1" stroke-width="2"/><path d="M124 106h84" stroke="#f6f0e1" stroke-width="2"/><path d="M148 30q-6-10 0-18M168 32q-6-10 0-18" fill="none" stroke="#b5523c" stroke-width="2" stroke-linecap="round"/></svg>
+  <h3>Tonight at the parlour</h3><p>Thursday League · 19:00 · six tables already claimed, two left. Walk-ins welcome at the counter.</p>
+</div></div></div>
+<section class="wrap" id="library"><div class="sec-head"><h2>The shelf</h2><span class="mono" id="gameCount">8 GAMES ON DISPLAY</span></div>
+  <div class="controls" id="filters"></div><div class="cards" id="games"></div>
+</section>
+<section class="wrap" id="events"><div class="two">
+  <div><div class="sec-head"><h2>Coming up</h2><span class="mono">NO MEMBERSHIP NEEDED</span></div>
+    <div class="event"><div class="datebox"><b>26</b><span>JAN</span></div><div><h3>Thursday Strategy League · Round 4</h3><p>19:00–22:30 · £6 table fee · Bring a friend or join a foursome. Scored across four evenings; the winner chooses next month's shelf theme.</p></div></div>
+    <div class="event"><div class="datebox"><b>30</b><span>JAN</span></div><div><h3>Sunday Co-op Afternoon</h3><p>14:00–17:00 · Free entry with any food order · We teach two cooperative games from scratch, gently.</p></div></div>
+    <div class="event"><div class="datebox"><b>06</b><span>FEB</span></div><div><h3>Design-Your-Own Mini Game Night</h3><p>18:30–21:30 · £4 · Paper, pencils and a box of spare components. Present a playable prototype in twenty minutes.</p></div></div>
+  </div>
+  <div class="form" id="booking"><span class="mono" style="color:var(--brick)">Hold a table</span><h3>Book a table</h3><p>Tables are held for fifteen minutes past the booked time. We set aside one game of your choice on request.</p>
+    <form id="bookForm"><div class="fields"><div><label for="bDate">Date</label><input id="bDate" type="date" value="2027-01-26"></div><div><label for="bTime">Time</label><select id="bTime"><option>12:30</option><option>15:00</option><option>18:00</option><option selected>19:00</option><option>20:30</option></select></div></div>
+    <div class="fields" style="margin-top:10px"><div><label for="bSize">Players</label><select id="bSize"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6+</option></select></div><div><label for="bGame">Game to set aside</label><select id="bGame"></select></div></div>
+    <div style="margin-top:10px"><label for="bName">Name for the booking</label><input id="bName" placeholder="Your name" maxlength="40"></div>
+    <button class="btn" type="submit">Confirm table</button><div class="msg" id="bookMsg"></div></form>
+  </div>
+</div></section>
+<section class="wrap" id="menu"><div class="sec-head"><h2>At the counter</h2><span class="mono">KITCHEN UNTIL 21:30</span></div>
+  <div class="controls" id="menuTabs"></div><div class="menu-list" id="menuItems"></div>
+</section>
+</main>
+<footer><div class="wrap foot"><div><b>The Dice &amp; Cup</b><p>18 High Street, Elgin, Moray IV30 1BP.<br>Open daily 12:00–23:00 · Kitchen until 21:30.<br>Under-14s welcome before 18:00.</p></div><div><b class="mono">Find us</b><a href="#library">Browse the shelf</a><a href="#events">Events calendar</a><a href="#booking">Book a table</a></div><div><b class="mono">House rules</b><p>Be kind to the components. No drinks over the board. If you teach a game, teach it patiently. Dice must stay on the table.</p></div></div></footer>
+<script>(function(){
+var games=[
+ {t:"Wingspan",cat:"Strategy",p:"1–5",time:"40–70 min",d:"Build a bird sanctuary across three habitats with an engine of quiet, clever combinations.",shelf:"A1"},
+ {t:"Azul",cat:"Family",p:"2–4",time:"30–45 min",d:"Draft glazed tiles from the factory displays and lay a mosaic without wasting a single piece.",shelf:"B3"},
+ {t:"Codenames",cat:"Party",p:"4–8",time:"15 min",d:"Two spymasters, one word grid, and a table full of wildly confident guessing.",shelf:"C2"},
+ {t:"Pandemic",cat:"Co-op",p:"2–4",time:"45 min",d:"The whole table works together to keep four diseases from overtaking the world.",shelf:"D1"},
+ {t:"Carcassonne",cat:"Family",p:"2–5",time:"35 min",d:"Lay medieval tiles, claim roads and monasteries, and negotiate the odd borrowed meeple.",shelf:"B1"},
+ {t:"The Crew",cat:"Co-op",p:"2–5",time:"20 min",d:"A trick-taking mission without discussion; you must read your partners' plays instead.",shelf:"D4"},
+ {t:"Root",cat:"Strategy",p:"2–4",time:"75 min",d:"Asymmetric woodland factions manoeuvre for dominance in a deceptively gentle box.",shelf:"A4"},
+ {t:"Ticket to Ride",cat:"Family",p:"2–5",time:"45 min",d:"Collect coloured carriages and stitch a route across the map before the winter closes in.",shelf:"B2"}
+];
+var menus={Coffee:[["Filter of the week","Kenya Kirinyaga · blackcurrant and cane sugar","£3.20"],["Flat white","Double shot, whole or oat milk","£3.00"],["Ticklish tea","House blend with a slice of lemon","£2.60"],["Hot chocolate","Dark 70%, whipped cream if you ask nicely","£3.40"]],Food:[["Soup &amp; soda bread","Changes daily; today, leek and white bean","£6.50"],["Board for two","Cheeses, oatcakes, pickled walnuts, apple","£11.00"],["Toasted ciabatta","Melted cheddar and mustard chutney","£5.80"],["Treacle tart","Warm, with a spoon of cream","£5.20"]],Drinks:[["Local ale, pint","From the nearby brewhouse","£4.60"],["Ginger beer","Homemade, properly fiery","£3.20"],["House red, glass","Something soft and easy","£5.40"],["Elderflower spritz","With soda and a twist of lemon","£6.20"]]};
+var gFilter="All",pFilter="any",mTab="Coffee";
+function fits(g){if(pFilter==="any")return true;var seg=g.p.split("–"),lo=+seg[0],hi=+seg[1]||+seg[0];var ranges={"2":[2,2],"34":[3,4],"5":[5,9]},r=ranges[pFilter];return lo<=r[1]&&hi>=r[0]}
+function renderGames(){
+ var list=games.filter(function(g){return (gFilter==="All"||g.cat===gFilter)&&fits(g)});
+ document.getElementById("gameCount").textContent=list.length+" GAME"+(list.length===1?"":"S")+" ON DISPLAY";
+ document.getElementById("games").innerHTML=list.map(function(g){return '<article class="game"><div class="mono">'+g.cat+' · SHELF '+g.shelf+'</div><h3>'+g.t+'</h3><p>'+g.d+'</p><div class="foot-meta mono"><span>'+g.p+' PLAYERS</span><span>'+g.time+'</span></div></article>'}).join("")||'<p style="color:var(--muted)">Nothing on that shelf matches — try another filter.</p>';
+}
+function renderFilters(){
+ var cats=["All","Strategy","Family","Party","Co-op"],ps=[["Any players","any"],["2 players","2"],["3–4 players","34"],["5+ players","5"]];
+ document.getElementById("filters").innerHTML=cats.map(function(c){return '<button class="chip '+(c===gFilter?"on":"")+'" data-cat="'+c+'">'+c+'</button>'}).join("")+'<span style="width:14px"></span>'+ps.map(function(p){return '<button class="chip '+(p[1]===pFilter?"on":"")+'" data-p="'+p[1]+'">'+p[0]+'</button>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("#filters .chip"),function(b){b.onclick=function(){if(b.hasAttribute("data-cat"))gFilter=b.getAttribute("data-cat");else pFilter=b.getAttribute("data-p");renderFilters();renderGames()}});
+}
+function renderMenu(){
+ document.getElementById("menuTabs").innerHTML=Object.keys(menus).map(function(k){return '<button class="chip '+(k===mTab?"on":"")+'" data-m="'+k+'">'+k+'</button>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("#menuTabs .chip"),function(b){b.onclick=function(){mTab=b.getAttribute("data-m");renderMenu()}});
+ document.getElementById("menuItems").innerHTML=menus[mTab].map(function(x){return '<div class="mitem"><div><b style="font-family:Georgia,serif;font-weight:400;font-size:.95rem">'+x[0]+'</b><small>'+x[1]+'</small></div><b>'+x[2]+'</b></div>'}).join("");
+}
+document.getElementById("bGame").innerHTML='<option>House choice</option>'+games.map(function(g){return '<option>'+g.t+'</option>'}).join("");
+document.getElementById("bookForm").onsubmit=function(e){e.preventDefault();var n=document.getElementById("bName").value.trim()||"Friend";document.getElementById("bookMsg").textContent="✓ Table held for "+n+" on "+document.getElementById("bDate").value+" at "+document.getElementById("bTime").value+" · "+document.getElementById("bSize").value+" players. See you at the counter.";document.getElementById("bName").value=""};
+document.querySelectorAll("nav a").forEach(function(a){a.onclick=function(){document.querySelectorAll("nav a").forEach(function(x){x.classList.remove("on")});a.classList.add("on")}});
+renderFilters();renderGames();renderMenu();
+})();</script>
+</body>
+</html>

@@ -1,5 +1,0 @@
-TITLE: River Delta Braid
-PROMPT: View a river delta from above as a living braid of splitting and rejoining channels across wet ochre silt. Grow distributaries recursively so each branch narrows naturally, give the water pale silt banks and a darker central thalweg, and scatter elongated sandbars with fine ripple lines between the flows. Animate small bright streaks tracing the current and let the sea edge breathe with the tide. Dragging should divert nearby channels and clicking should deposit a new sandbar.
-DESCRIPTION: A recursive branching delta with layered silt-bank and channel rendering, animated flow streaks, sandbars, tidal shoreline and interactive flow diversion.
-TECHNIQUES: Canvas 2D, recursive channel growth, bend displacement field, multi-pass width strokes, procedural sediment grain, tidal shoreline oscillation
-INTERACTION: Drag to bend and divert channels, click to lay down a sandbar, Up/Down changes the tide level and R regrows a fresh delta braid.

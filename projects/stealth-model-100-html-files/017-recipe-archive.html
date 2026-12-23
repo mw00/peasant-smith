@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Recipe Box</title>
+<style>
+:root{--box:#d9c49a;--manila:#f6edd6;--paper:#fffdf4;--ink:#29323b;--red:#b44b48;--blue:#4b6f8b;--line:#d8cdb4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--box);color:var(--ink);font-family:"Courier New",monospace;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{background:var(--box);border-bottom:3px solid #8f7850;position:sticky;top:0;z-index:10}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:70px;flex-wrap:wrap;padding:8px 0}
+.brand{font-family:Georgia,serif;font-size:23px;letter-spacing:.02em}
+.brand small{display:block;font:9px/1.2 "Courier New",monospace;letter-spacing:.22em;text-transform:uppercase;color:#6b5636}
+nav{display:flex;gap:16px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;flex-wrap:wrap}
+nav a:hover{color:var(--red)}
+.hero{background:var(--manila);border-bottom:3px solid #8f7850}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;padding:52px 0 44px;align-items:center}
+.kicker{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--red)}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(36px,5.8vw,62px);line-height:1.05;margin:14px 0 16px}
+h1 em{font-style:italic;color:var(--red)}
+.hero p{font-size:14px;max-width:500px;color:#4a4b45}
+.hand{font-family:"Brush Script MT","Segoe Script","Bradley Hand",cursive;font-size:21px;color:var(--blue);transform:rotate(-2deg);display:inline-block;margin-top:14px}
+.stamp{border:2px solid var(--red);color:var(--red);padding:12px 16px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;transform:rotate(4deg);display:inline-block;text-align:center;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.stamp b{display:block;font-family:Georgia,serif;font-size:22px;letter-spacing:0;text-transform:none}
+.controls{background:#e5d4ad;border-bottom:2px solid #8f7850;padding:18px 0}
+.crow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=search]{flex:1;min-width:200px;background:var(--paper);border:2px solid #8f7850;padding:10px 12px;font:13px "Courier New",monospace;color:var(--ink)}
+.tab{border:2px solid #8f7850;border-bottom:0;background:#d3bd92;padding:9px 14px;font:10px/1 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.tab.on,.tab:hover{background:var(--paper);color:var(--red)}
+main section{padding:44px 0}
+.sk{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--red)}
+h2{font-family:Georgia,serif;font-weight:400;font-size:30px;margin:8px 0 20px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--paper);border:1px solid #c5b897;box-shadow:4px 5px 0 rgba(110,88,52,.22);position:relative;padding:22px 20px 18px 34px;min-height:210px;display:flex;flex-direction:column;cursor:pointer;text-align:left;color:var(--ink);font-family:inherit}
+.card:before{content:"";position:absolute;left:16px;top:0;bottom:0;width:1px;background:#d9908c}
+.card:after{content:"";position:absolute;left:8px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--box);border:1px solid #b5a37e}
+.card:hover{transform:translate(-1px,-2px);box-shadow:5px 7px 0 rgba(110,88,52,.28)}
+.card .num{font-size:10px;letter-spacing:.14em;color:var(--red)}
+.card h3{font-family:Georgia,serif;font-weight:400;font-size:21px;margin:6px 0 4px}
+.card .cat{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.card p{font-size:12px;color:#4e524c;margin:0;flex:1}
+.card .foot{border-top:1px dashed #c9bda1;padding-top:8px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8a7b60;display:flex;justify-content:space-between}
+.detail{display:none;background:var(--paper);border:1px solid #b5a37e;border-top:6px solid var(--red);box-shadow:6px 8px 0 rgba(110,88,52,.22);padding:28px 30px 28px 46px;position:relative;margin-top:28px}
+.detail.show{display:block}
+.detail:before{content:"";position:absolute;left:24px;top:0;bottom:0;width:1px;background:#d9908c}
+.close{position:absolute;top:14px;right:16px;border:1px solid #8f7850;background:var(--manila);padding:6px 10px;font:10px "Courier New",monospace;cursor:pointer}
+.detail h3{font-family:Georgia,serif;font-weight:400;font-size:30px;margin:6px 0 4px}
+.dgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;margin-top:20px}
+.ing{list-style:none;padding:0;margin:0;font-size:13px}
+.ing li{border-bottom:1px dotted #d3c7ae;padding:6px 0}
+.meth{font-family:Georgia,serif;font-size:15px;line-height:1.8;margin:0}
+.meth p{margin:0 0 12px}
+.note{margin-top:20px;border-top:1px dashed #c9bda1;padding-top:14px}
+.note textarea{width:100%;min-height:66px;background:#fff9e6;border:1px solid #d3c7ae;padding:10px;font:18px "Brush Script MT","Segoe Script",cursive;color:var(--blue);resize:vertical}
+.note button{margin-top:8px;border:1px solid var(--red);background:transparent;color:var(--red);padding:8px 14px;font:10px "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+#saved{font:15px "Brush Script MT","Segoe Script",cursive;color:var(--blue);margin:10px 0 0;min-height:20px}
+#count{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#6b5636;margin:16px 0 0}
+footer{background:#4b4336;color:#d8cdb4;padding:36px 0 22px;font-size:12px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer h4{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#f2d79b;margin:0 0 8px}
+.fbot{margin-top:24px;padding-top:12px;border-top:1px solid #6a5f4d;font-size:10px;letter-spacing:.14em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:880px){.hero-grid,.dgrid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.hero-grid{grid-template-columns:minmax(0,1fr)}.stamp{transform:none;width:100%}.cards,.fgrid{grid-template-columns:1fr}.hrow{justify-content:flex-start}main section{padding:32px 0}.detail{padding:22px 18px 20px 32px}.detail:before{left:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+ <a class="brand" href="#top">The Recipe Box<small>A KITCHEN ARCHIVE · VOL. II</small></a>
+ <nav aria-label="Primary"><a href="#archive">Index Cards</a><a href="#notes">Kitchen Notes</a><a href="#about">About the Box</a><a href="#archive">Search</a></nav>
+</div></header>
+<main id="top">
+ <div class="hero"><div class="wrap hero-grid">
+  <div><p class="kicker">Est. 1968 · Handwritten &amp; Tested</p>
+   <h1>Recipes worth<br><em>keeping on paper.</em></h1>
+   <p>Forty years of Sunday suppers, cake tins and preserves, typed onto ruled index cards and tucked behind dividers. Search the drawer, open a card, and add your own margin note.</p>
+   <span class="hand">add a pinch more salt — M.</span>
+  </div>
+  <div class="stamp">KITCHEN FILE<br><b>No. 02</b>BAKING · SUPPERS · PRESERVES</div>
+ </div></div>
+ <div class="controls"><div class="wrap"><div class="crow">
+  <input type="search" id="q" placeholder="Search recipes, ingredients, or notes...">
+  <button class="tab on" data-c="ALL">All Cards</button><button class="tab" data-c="BAKING">Baking</button><button class="tab" data-c="SUPPERS">Suppers</button><button class="tab" data-c="PRESERVES">Preserves</button><button class="tab" data-c="DRINKS">Drinks</button>
+ </div></div></div>
+ <section id="archive"><div class="wrap">
+  <p class="sk">Drawer Contents</p><h2>The Index</h2>
+  <div class="cards" id="cards"></div>
+  <p id="count" role="status"></p>
+  <article class="detail" id="detail"><button class="close" id="close" type="button">FILE AWAY ×</button><div class="sk" id="d-cat"></div><h3 id="d-title"></h3><div class="dgrid"><div><div class="sk">INGREDIENTS</div><ul class="ing" id="d-ing"></ul></div><div><div class="sk">METHOD</div><div class="meth" id="d-meth"></div></div></div>
+   <div class="note"><label for="nn" style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--red)">A NOTE IN THE MARGIN</label><textarea id="nn" placeholder="Write yourself a reminder..."></textarea><br><button id="save" type="button">Pencil It In</button><p id="saved" role="status"></p></div>
+  </article>
+ </div></section>
+ <section id="notes" style="background:var(--manila);border-top:2px solid #8f7850;border-bottom:2px solid #8f7850">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+   <div><p class="sk">Margin Notes</p><h2>Things We Learned the Hard Way</h2></div>
+   <div style="font-size:13px;color:#4a4b45"><p><span class="hand">never rush the pastry!</span> — The dough needs a full hour in the cold, even when you are certain it does not.</p>
+    <p><span class="hand">cast iron for the bread</span> — Preheat the pot for forty minutes; the crust cracks open by itself.</p>
+    <p><span class="hand">label the jam jars</span> — Three unlabelled jars of plum preserve remain in the larder. Two are probably plum.</p></div>
+  </div>
+ </section>
+ <section id="about"><div class="wrap" style="max-width:680px"><p class="sk">About the Box</p><h2>How the Archive Began</h2>
+  <p style="font-family:Georgia,serif;font-size:16px;color:#4a4b45">The box itself is oak, with a brass latch that no longer closes. My grandmother started the cards in 1968 when she ran a small boarding house and needed to feed twelve people without repeating herself. Every card carries the date it was last cooked and, usually, one sentence of advice in pencil at the bottom.</p>
+  <p style="font-family:Georgia,serif;font-size:16px;color:#4a4b45">We have kept the typos, the shorthand and the occasional grease stain. A recipe is a letter from a previous version of yourself.</p></div></section>
+</main>
+<footer><div class="wrap">
+ <div class="fgrid"><div><h4>THE RECIPE BOX</h4><p>Kitchen Archive, Drawer No. 2<br>Compiled by hand, 1968–present</p></div>
+ <div><h4>DIVIDERS</h4><p>Baking · Suppers · Preserves · Drinks<br>New cards filed each Sunday</p></div>
+ <div><h4>COLOPHON</h4><p>Set in Courier New, Georgia &amp; cursive.</p><p>Ruled lines and punch holes drawn in CSS.</p></div></div>
+ <div class="fbot"><span>© 2026 The Recipe Box</span><span>Keep it on paper</span></div>
+</div></footer>
+<script>
+(function(){
+  var cards=[
+   {id:'014',t:'Sunday Sourdough',c:'BAKING',s:'A no-knead loaf with a crackly crust and a soft, open crumb.',ing:['500 g strong white flour','350 ml lukewarm water','100 g active starter','10 g fine sea salt'],m:['Mix flour and water; rest 30 minutes.','Work in the starter and salt until no dry flour remains.','Fold every 30 minutes for four hours, then chill overnight.','Bake in a covered cast-iron pot at 230 °C for 25 minutes, uncovered for 20 more.'],note:'Rest a full hour longer in winter — M.'},
+   {id:'022',t:'Lemon &amp; Polenta Cake',c:'BAKING',s:'Ground almonds and coarse polenta keep this cake damp for days.',ing:['200 g butter, softened','200 g caster sugar','3 eggs','150 g ground almonds','100 g fine polenta','2 lemons, zest and juice'],m:['Cream butter and sugar until pale; beat in eggs one at a time.','Fold in almonds, polenta and lemon zest.','Bake in a lined 20 cm tin at 170 °C for 45 minutes.','Spoon lemon juice over the warm cake while still in the tin.'],note:'Use the whole lemon, pith and all.'},
+   {id:'031',t:'Butter Bean &amp; Rosemary Stew',c:'SUPPERS',s:'A one-pot supper for a cold evening, with bread for the bottom of the bowl.',ing:['2 tins butter beans, drained','1 onion, finely chopped','3 cloves garlic','2 sprigs rosemary','400 g chopped tomatoes','500 ml vegetable stock','Olive oil &amp; flaky salt'],m:['Soften onion and garlic slowly in olive oil for ten minutes.','Add rosemary, tomatoes and beans; stir to coat.','Pour in stock and simmer gently for 25 minutes.','Crush a few beans against the side of the pot to thicken; finish with salt.'],note:'Better the next day. Add more stock when reheating.'},
+   {id:'038',t:'Tray-Baked Ginger Chicken',c:'SUPPERS',s:'Ginger, soy and honey over chicken thighs with charred spring onions.',ing:['8 chicken thighs, bone in','4 cm fresh ginger, grated','3 tbsp soy sauce','2 tbsp runny honey','1 tbsp rice vinegar','8 spring onions'],m:['Marinate the thighs in ginger, soy, honey and vinegar for at least two hours.','Lay skin-side up on a roasting tray with spring onions tucked around.','Roast at 200 °C for 35 minutes until the skin blisters and darkens.','Rest five minutes; spoon the tray juices over rice.'],note:'Do not skip the two-hour marinade.'},
+   {id:'047',t:'Quince &amp; Bay Preserve',c:'PRESERVES',s:'Pale gold, sharply perfumed, and set without pectin.',ing:['1 kg ripe quinces','600 g caster sugar','2 bay leaves','1 lemon, juiced'],m:['Peel and core the quinces; chop the flesh small and keep the seeds for pectin.','Tie seeds in muslin and simmer with fruit, sugar, bay and lemon for 50 minutes.','Remove seeds and bay; pot into warm jars and seal.','Leave three days before opening so the flavour settles.'],note:'The kitchen smells like a bakery for two days.'},
+   {id:'052',t:'Salted Plum Jam',c:'PRESERVES',s:'A sharp, almost savoury jam for cold meats and cheese.',ing:['900 g ripe plums','550 g sugar','1 tsp flaky sea salt','1 star anise'],m:['Halve the plums and Macerate with sugar and salt for one hour.','Simmer with star anise until thick and glossy, about 35 minutes.','Pot hot into clean jars. Remove the anise before sealing.'],note:'Excellent with a sharp cheddar.'},
+   {id:'061',t:'Ginger &amp; Pear Shrub',c:'DRINKS',s:'A bright vinegar cordial to dilute with soda or pour over ice.',ing:['4 ripe pears, grated','120 g sugar','150 ml cider vinegar','3 cm ginger, sliced'],m:['Combine pears, sugar and ginger; leave covered in the fridge overnight.','Strain through a cloth, pressing gently without squeezing the pulp.','Stir in the vinegar and bottle. Keeps six weeks chilled.'],note:'Try it with a splash of gin.'},
+   {id:'066',t:'Cold Brew Coffee',c:'DRINKS',s:'The summer jar: smooth, low-acid and made the night before.',ing:['100 g coarse ground coffee','1 litre cold water','A pinch of salt'],m:['Stir coffee and water in a large jar until all grounds are wet.','Cover and leave on the counter for 14 hours.','Strain twice through a fine sieve and a paper filter.','Serve over ice; a tiny pinch of salt softens the bitterness.'],note:'Use the cheap filter grind — no need to be fancy.'}
+  ];
+  var cat='ALL',box=document.getElementById('cards');
+  function render(){
+    var q=document.getElementById('q').value.toLowerCase().trim();
+    var list=cards.filter(function(c){return (cat==='ALL'||c.c===cat)&&(!q||(c.t+' '+c.s+' '+c.c+' '+c.ing.join(' ')+' '+c.note).toLowerCase().indexOf(q)>-1)});
+    box.innerHTML=list.map(function(c){return '<button class="card" data-id="'+c.id+'"><span class="num">CARD NO. '+c.id+'</span><h3>'+c.t+'</h3><span class="cat">'+c.c+'</span><p>'+c.s+'</p><span class="foot"><span>FILED UNDER '+c.c+'</span><span>OPEN →</span></span></button>'}).join('');
+    document.getElementById('count').textContent='Showing '+list.length+' of '+cards.length+' cards · Click any card to open it.';
+    box.querySelectorAll('.card').forEach(function(b){b.addEventListener('click',function(){open(b.getAttribute('data-id'))})});
+  }
+  function open(id){
+    var c=cards.filter(function(x){return x.id===id})[0];if(!c)return;
+    document.getElementById('d-cat').textContent='CARD NO. '+c.id+' · '+c.c;
+    document.getElementById('d-title').textContent=c.t;
+    document.getElementById('d-ing').innerHTML=c.ing.map(function(x){return '<li>'+x+'</li>'}).join('');
+    document.getElementById('d-meth').innerHTML=c.m.map(function(x){return '<p>'+x+'</p>'}).join('')+'<p class="hand">'+c.note+'</p>';
+    document.getElementById('nn').value='';document.getElementById('saved').textContent='';
+    document.getElementById('detail').classList.add('show');
+    document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  document.getElementById('close').addEventListener('click',function(){document.getElementById('detail').classList.remove('show')});
+  document.getElementById('q').addEventListener('input',render);
+  document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});t.classList.add('on');cat=t.getAttribute('data-c');render()})});
+  document.getElementById('save').addEventListener('click',function(){document.getElementById('saved').textContent=document.getElementById('nn').value.trim()?'Pencilled in: "'+document.getElementById('nn').value.trim().replace(/</g,'&lt;')+'"':'Write something in the margin first.'});
+  render();
+})();
+</script>
+</body>
+</html>

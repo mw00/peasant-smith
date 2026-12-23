@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juniper &amp; Ash</title>
+<style>
+:root{--forest:#1e382b;--deep:#13261c;--cream:#f4efe2;--paper:#fbf8f0;--brass:#b89455;--line:#d4cbb6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--forest);font-family:Georgia,"Times New Roman",serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{background:var(--deep);color:var(--cream);border-bottom:1px solid var(--brass);position:sticky;top:0;z-index:10}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:70px;flex-wrap:wrap;padding:8px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:34px;height:34px;flex:none}
+.brand b{display:block;font-size:17px;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+.brand small{display:block;font:9px/1.2 "Courier New",monospace;letter-spacing:.22em;color:var(--brass)}
+nav{display:flex;gap:20px;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;flex-wrap:wrap}
+nav a:hover{color:var(--brass)}
+.hero{background:var(--forest);color:var(--cream);border-bottom:4px double var(--brass)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:66px 0}
+.kicker{font:10px/1 "Courier New",monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--brass)}
+h1{font-size:clamp(40px,6.4vw,70px);font-weight:400;line-height:1.02;margin:18px 0 20px;letter-spacing:.01em}
+h1 em{font-style:italic;color:#d8c18f}
+.hero p{font-size:16px;color:#d5dfd3;max-width:490px}
+.btn{display:inline-block;background:var(--brass);color:var(--deep);border:1px solid var(--brass);padding:12px 22px;font:10px/1 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;margin-top:24px}
+.btn:hover{background:#d4b372}
+.bottle{display:grid;place-items:center;padding:18px;border:1px solid #577361}
+.bottle svg{width:100%;max-width:240px;height:auto;display:block}
+section{padding:66px 0}
+.sk{font:10px/1 "Courier New",monospace;letter-spacing:.28em;text-transform:uppercase;color:#8c6f3e}
+h2{font-weight:400;font-size:clamp(28px,4vw,42px);margin:10px 0 10px}
+.lead{color:#4b5d50;max-width:640px;margin:0 0 26px}
+.botanicals{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.bot{background:var(--paper);padding:22px 18px}
+.bot .num{font:10px/1 "Courier New",monospace;letter-spacing:.2em;color:#8c6f3e}
+.bot h3{font-size:20px;font-weight:400;margin:12px 0 6px}
+.bot small{font-style:italic;font-size:12px;color:#8c6f3e;display:block;margin-bottom:8px}
+.bot p{font-size:13px;color:#4b5d50;margin:0}
+.bottle-row{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.bottle-art{border:1px solid var(--line);padding:24px;background:var(--cream);text-align:center}
+.bottle-art svg{width:100%;max-width:280px;height:auto}
+.bottle-copy h3{font-weight:400;font-size:28px;margin:0 0 6px}
+.specs{list-style:none;padding:0;margin:18px 0;font:11px/2 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;color:#4b5d50}
+.specs li{border-bottom:1px solid var(--line)}
+.specs b{float:right;color:var(--forest)}
+.cocktails{background:var(--deep);color:var(--cream)}
+.cocktails .sk{color:var(--brass)}
+.cocktails h2{color:var(--cream)}
+.ctabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.ctab{background:transparent;border:1px solid #5c7563;color:#dbe4d8;padding:9px 16px;font:10px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.ctab.on,.ctab:hover{background:var(--brass);border-color:var(--brass);color:var(--deep)}
+.recipe{display:grid;grid-template-columns:1fr 1fr;gap:30px;border:1px solid #4d6655;padding:26px;background:#1a3225}
+.recipe h3{font-weight:400;font-size:28px;margin:0 0 8px;color:#e8d4a6}
+.recipe .desc{font-size:14px;color:#c8d6c7;margin:0 0 18px}
+.ing{list-style:none;padding:0;margin:0 0 18px}
+.ing li{display:flex;justify-content:space-between;border-bottom:1px dotted #526d5b;padding:6px 0;font:12px/1.4 "Courier New",monospace}
+.ing b{color:#e8d4a6}
+.method{font-size:14px;color:#d2ded0;border-left:2px solid var(--brass);padding-left:18px}
+.visit{background:#eae4d4;border-top:1px solid var(--line)}
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.hours div{border-top:2px solid var(--forest);padding-top:14px}
+.hours h3{font-weight:400;font-size:22px;margin:0 0 8px}
+.hours p{font-size:14px;color:#4b5d50}
+footer{background:#0f1e16;color:#a5b8a8;padding:38px 0 22px;font-size:13px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer h4{font:10px/1 "Courier New",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);margin:0 0 8px}
+.fbot{margin-top:26px;padding-top:12px;border-top:1px solid #2e4737;font:10px/1 "Courier New",monospace;letter-spacing:.14em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:880px){.hero-grid,.bgrid,.recipe,.hours{grid-template-columns:1fr}.botanicals{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.botanicals,.fgrid{grid-template-columns:1fr}.hero{padding:44px 0}.hrow{justify-content:center;text-align:center}section{padding:46px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+ <a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#b89455" stroke-width="1"/><path d="M20 8 v24 M20 15 l-7-5 M20 15 l7-5 M20 23 l-8-6 M20 23 l8-6" stroke="#b89455" stroke-width="1" fill="none"/><circle cx="20" cy="20" r="3" fill="#b89455"/></svg><span><b>Juniper &amp; Ash</b><small>BOTANICAL DISTILLERY · TASMANIA</small></span></a>
+ <nav aria-label="Primary"><a href="#botanicals">Botanicals</a><a href="#bottle">The Gin</a><a href="#cocktails">Cocktails</a><a href="#visit">Distillery</a></nav>
+</div></header>
+<main id="top">
+ <div class="hero"><div class="wrap hero-grid">
+  <div><p class="kicker">Small Batch No. 07 · Distilled in Copper</p>
+   <h1>Wild botanicals,<br><em>quietly distilled.</em></h1>
+   <p>From a shed at the edge of the Derwent valley, we macerate foragers' juniper, ash leaf and lemon verbena in neutral grain spirit, then distill in a 120-litre copper still named Agnes.</p>
+   <a class="btn" href="#bottle">Explore the Bottle</a>
+  </div>
+  <div class="bottle"><svg viewBox="0 0 220 360" aria-hidden="true">
+   <rect x="88" y="18" width="44" height="40" rx="3" fill="#b89455"/>
+   <path d="M92 58 L92 96 Q52 112 52 146 L52 324 Q52 340 68 340 L152 340 Q168 340 168 324 L168 146 Q168 112 128 96 L128 58Z" fill="#315442" stroke="#b89455" stroke-width="2"/>
+   <rect x="60" y="164" width="100" height="132" fill="#f4efe2" stroke="#b89455" stroke-width="1.5"/>
+   <text x="110" y="190" text-anchor="middle" font-family="Georgia" font-size="13" letter-spacing="1" fill="#1e382b">JUNIPER</text>
+   <text x="110" y="208" text-anchor="middle" font-family="Georgia" font-size="12" fill="#8c6f3e">&amp; ASH</text>
+   <line x1="72" y1="220" x2="148" y2="220" stroke="#b89455"/>
+   <text x="110" y="240" text-anchor="middle" font-family="Courier New" font-size="8" letter-spacing="2" fill="#1e382b">BATCH NO. 07</text>
+   <text x="110" y="256" text-anchor="middle" font-family="Courier New" font-size="7" letter-spacing="1" fill="#1e382b">TASMANIA · 500 ML</text>
+   <text x="110" y="282" text-anchor="middle" font-family="Courier New" font-size="7" letter-spacing="1" fill="#1e382b">43% ALC / VOL</text>
+  </svg></div>
+ </div></div>
+ <section id="botanicals">
+  <div class="wrap"><p class="sk">What Goes In</p><h2>Fourteen Botanicals, Four Highlights</h2>
+   <p class="lead">Everything is gathered within sixty kilometres of the distillery, dried in small trays and weighed by hand before the still is charged.</p>
+   <div class="botanicals">
+    <article class="bot"><div class="num">01 / BERRY</div><h3>Mountain Juniper</h3><small>Juniperus communis</small><p>Picked above 900 m in October. Resinous, pine-fresh and the backbone of the spirit.</p></article>
+    <article class="bot"><div class="num">02 / LEAF</div><h3>Ash Leaf</h3><small>Fraxinus angustifolia</small><p>Dried for two weeks in the rafters. Adds a green, faintly bitter dryness to the finish.</p></article>
+    <article class="bot"><div class="num">03 / CITRUS</div><h3>Lemon Verbena</h3><small>Aloysia citrodora</small><p>From the herb beds behind the shed. Bright lemon oil without the sharpness of peel.</p></article>
+    <article class="bot"><div class="num">04 / SPICE</div><h3>Native Pepperberry</h3><small>Tasmannia lanceolata</small><p>A warm tingle at the back of the palate — our signature instead of black pepper.</p></article>
+   </div>
+  </div>
+ </section>
+ <section id="bottle" class="bottle-row">
+  <div class="wrap bgrid">
+   <div class="bottle-art"><svg viewBox="0 0 240 380" aria-hidden="true">
+    <rect x="96" y="16" width="48" height="44" rx="3" fill="#b89455"/>
+    <path d="M100 60 L100 100 Q58 116 58 152 L58 344 Q58 358 74 358 L166 358 Q182 358 182 344 L182 152 Q182 116 140 100 L140 60Z" fill="#2e503f" stroke="#b89455" stroke-width="2"/>
+    <rect x="66" y="172" width="108" height="142" fill="#f4efe2" stroke="#b89455" stroke-width="1.5"/>
+    <path d="M78 188 h84 M78 298 h84" stroke="#b89455" stroke-width="1"/>
+    <text x="120" y="216" text-anchor="middle" font-family="Georgia" font-size="16" fill="#1e382b">JUNIPER</text>
+    <text x="120" y="236" text-anchor="middle" font-family="Georgia" font-size="14" fill="#8c6f3e">&amp; ASH</text>
+    <text x="120" y="262" text-anchor="middle" font-family="Courier New" font-size="8" letter-spacing="2" fill="#1e382b">DRY GIN</text>
+    <text x="120" y="284" text-anchor="middle" font-family="Courier New" font-size="7" letter-spacing="1" fill="#1e382b">500 ML · BATCH 07</text>
+   </svg></div>
+   <div class="bottle-copy"><p class="sk">The Release</p><h3>Batch No. 07 · Dry Gin</h3>
+    <p style="color:#4b5d50">An unaged, botanical-forward gin built for a cold glass or a long tonic. No sweeteners, no colouring, nothing added after the still.</p>
+    <ul class="specs"><li>ABV <b>43%</b></li><li>Volume <b>500 ml</b></li><li>Bottles in batch <b>640</b></li><li>Recommended serve <b>1:3 dry tonic</b></li><li>Price <b>AUD $68</b></li></ul>
+    <p style="font-size:14px;font-style:italic;color:#8c6f3e">"Taste it first at room temperature in a small glass; the ash leaf only shows itself as it warms."</p>
+    <a class="btn" href="#visit">Reserve a Bottle</a>
+   </div>
+  </div>
+ </section>
+ <section id="cocktails" class="cocktails">
+  <div class="wrap"><p class="sk">At the Bar</p><h2>Three Ways to Pour It</h2>
+   <div class="ctabs" role="group" aria-label="Choose cocktail"><button class="ctab on" data-r="0">The Ash Martini</button><button class="ctab" data-r="1">Verbena Fizz</button><button class="ctab" data-r="2">Pepper Negroni</button></div>
+   <div class="recipe" id="recipe"></div>
+  </div>
+ </section>
+ <section id="visit" class="visit">
+  <div class="wrap"><p class="sk">Cellar Door</p><h2>Visit Agnes</h2>
+   <div class="hours"><div><h3>Tastings &amp; Bottles</h3><p>The tasting bench seats eight. Book a forty-five-minute flight of three expressions, poured with water and tonic side by side. Bottles are filled, waxed and numbered at the bench.</p></div>
+    <div><h3>Opening Hours</h3><p>Friday 12:00–18:00<br>Saturday 11:00–18:00<br>Sunday 11:00–16:00<br>Monday – Thursday · Distilling days, by appointment</p></div></div>
+   <div id="bmsg" style="margin-top:20px;border-left:2px solid var(--forest);padding:10px 14px;font:12px/1.6 'Courier New',monospace;display:none" role="status"></div>
+   <button class="btn" id="hold" type="button">Reserve a Tasting Flight</button>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap">
+ <div class="fgrid"><div><h4>Juniper &amp; Ash</h4><p>14 Orchard Lane, New Norfolk<br>Tasmania 7140, Australia</p><p>+61 3 6261 0197</p></div>
+ <div><h4>Responsible Service</h4><p>Enjoy with food and water.<br>Closed around the Christmas distillation break.<br>Cellar door bookings recommended.</p></div>
+ <div><h4>Colophon</h4><p>Set in Georgia &amp; Courier New.</p><p>Bottle and botanical marks drawn in SVG.</p></div></div>
+ <div class="fbot"><span>© 2026 Juniper &amp; Ash Distillery</span><span>Distilled in copper, by hand</span></div>
+</div></footer>
+<script>
+(function(){
+  var rec=[
+   {n:'The Ash Martini',d:'A cold, clean glass that lets the dried ash leaf and juniper do all the speaking.',ing:[['Juniper &amp; Ash gin','60 ml'],['Dry vermouth','10 ml'],['Orange bitters','2 dashes'],['Ash leaf or lemon twist','1']],m:'Stir all liquid ingredients over ice for thirty seconds. Strain into a chilled coupe, express the peel over the surface and drop it in. Serve without ice.'},
+   {n:'Verbena Fizz',d:'Long, herbal and barely sweet — our summer pour on the distillery veranda.',ing:[['Juniper &amp; Ash gin','45 ml'],['Lemon verbena cordial','15 ml'],['Fresh lemon juice','15 ml'],['Dry soda water','90 ml']],m:'Shake the gin, cordial and lemon with ice. Strain into a tall glass over fresh ice, top with soda and stir once. Garnish with a sprig of verbena.'},
+   {n:'Pepper Negroni',d:'Bitter, and then a slow warm lift from the native pepperberry at the finish.',ing:[['Juniper &amp; Ash gin','30 ml'],['Bitter red aperitivo','30 ml'],['Sweet vermouth','30 ml'],['Pepperberry','1 crushed']],m:'Stir all ingredients over block ice until the glass frosts. Strain onto a large cube in a rocks glass and garnish with a thin strip of orange peel.'}
+  ];
+  function show(i){var r=rec[i];document.getElementById('recipe').innerHTML='<div><h3>'+r.n+'</h3><p class="desc">'+r.d+'</p><ul class="ing">'+r.ing.map(function(x){return '<li><span>'+x[0]+'</span><b>'+x[1]+'</b></li>'}).join('')+'</ul></div><div><p class="method">'+r.m+'</p></div>'}
+  var tabs=document.querySelectorAll('.ctab');
+  tabs.forEach(function(b){b.addEventListener('click',function(){tabs.forEach(function(x){x.classList.remove('on')});b.classList.add('on');show(Number(b.getAttribute('data-r')))})});
+  document.getElementById('hold').addEventListener('click',function(){
+    var m=document.getElementById('bmsg');m.style.display='block';m.textContent='Tasting flight held for the next Saturday at 14:00 · 45 minutes · three pours · AUD $35. Mention your name at the cellar door.';
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>

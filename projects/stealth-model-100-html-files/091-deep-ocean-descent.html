@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10,900 m</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#081725;color:#dce9f2;font-family:Helvetica,Arial,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.mono{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+header{position:sticky;top:0;z-index:30;background:rgba(6,18,29,.94);border-bottom:1px solid #1c4159;backdrop-filter:blur(6px)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand b{font-size:19px;letter-spacing:.14em;display:block}
+.brand small{font-size:9px;color:#7fa8bd;letter-spacing:.18em;text-transform:uppercase}
+nav{display:flex;gap:17px;flex-wrap:wrap;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+nav a{border-bottom:1px solid transparent;padding:3px 0}
+nav a:hover{border-color:#6fb5c9;color:#8fd3e3}
+.hero{min-height:78vh;display:flex;align-items:center;background:linear-gradient(180deg,#164664 0%,#0d2e47 45%,#071b2c 100%);border-bottom:1px solid #1b415b;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:2;padding-top:60px;padding-bottom:60px}
+.hero h1{font-size:clamp(42px,8vw,96px);font-weight:200;line-height:.98;margin:14px 0 18px;letter-spacing:-.03em}
+.hero h1 em{color:#7fc9d6;font-style:normal}
+.hero p{max-width:48ch;color:#b4d0df;font-size:16px;margin:0 0 26px}
+.btn{display:inline-block;border:1px solid #7fc9d6;color:#dce9f2;padding:11px 19px;cursor:pointer;background:none;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.btn:hover{background:#7fc9d6;color:#071725}
+.rays{position:absolute;inset:0;background:repeating-linear-gradient(105deg,rgba(140,215,230,.05) 0 2px,transparent 2px 68px);pointer-events:none}
+.depthbar{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:25;background:rgba(6,18,29,.88);border:1px solid #2c5871;padding:10px 12px;text-align:right;min-width:132px}
+.depthbar .num{font-family:Georgia,serif;font-size:26px;color:#8fd3e3;line-height:1.1}
+.depthbar .zone{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#8db1c3;margin-top:3px}
+.depthbar .track{height:3px;background:#1d3e52;margin-top:9px;width:100%}
+.depthbar .fill{height:100%;background:#7fc9d6;width:0}
+.section{padding:64px 0;border-bottom:1px solid #193b52}
+.zone-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.zone-head h2{font-weight:200;font-size:clamp(26px,4vw,44px);margin:5px 0 0}
+.zone-head .depth{font-family:Georgia,serif;font-size:20px;color:#7fc9d6}
+.z1{background:linear-gradient(180deg,#0d2e47,#0a2439)}
+.z2{background:linear-gradient(180deg,#0a2439,#081c2e)}
+.z3{background:linear-gradient(180deg,#081c2e,#061522)}
+.z4{background:linear-gradient(180deg,#061522,#040e18)}
+.z5{background:linear-gradient(180deg,#040e18,#02080f)}
+.lead{max-width:60ch;color:#a9c6d6;font-size:15px}
+.fauna{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.fcard{background:rgba(20,52,72,.45);border:1px solid #1e4760;padding:15px}
+.fcard svg{width:100%;height:82px;display:block;margin-bottom:8px}
+.fcard h3{font-size:17px;font-weight:normal;margin:0 0 3px;color:#e6f2f8}
+.fcard .latin{font-family:Georgia,serif;font-style:italic;font-size:12px;color:#7fc9d6}
+.fcard p{font-size:12.5px;color:#9cb9c9;margin:7px 0 0}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+table{padding:0;width:100%;border-collapse:collapse;font-family:"Courier New",monospace;font-size:11px}
+td{padding:11px 0;border-bottom:1px solid #1d4158;color:#a9c6d6}
+td:last-child{text-align:right;color:#dce9f2}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}
+.chip{border:1px solid #2c5871;background:none;color:#a9c6d6;padding:7px 12px;cursor:pointer;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.chip.on,.chip:hover{background:#7fc9d6;color:#061725;border-color:#7fc9d6}
+footer{background:#02080f;color:#8aa9ba;padding:40px 0 24px;font-size:13px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+footer h4{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#7fc9d6;margin:0 0 10px}
+footer p{margin:0 0 8px}
+footer a{border-bottom:1px dotted #4a758b}
+.fbot{border-top:1px solid #1c3c50;margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:900px){.fauna,.notes,.foot{grid-template-columns:1fr}.depthbar{right:8px;top:auto;bottom:10px;transform:none;padding:7px 9px;min-width:112px}.depthbar .num{font-size:20px}.section{padding:46px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><b>10,900 m</b><small>Hadal descent · Survey log</small></a>
+  <nav><a href="#sunlight">Zones</a><a href="#fauna">Fauna</a><a href="#notes">Pressurization</a><a href="#log">Expedition</a></nav>
+</div></header>
+<div class="depthbar" aria-live="polite"><div class="num" id="dNum">0 m</div><div class="zone" id="dZone">Surface</div><div class="track"><div class="fill" id="dFill"></div></div></div>
+<main id="top">
+<section class="hero"><div class="rays"></div><div class="wrap">
+  <div class="mono" style="color:#7fc9d6">Survey trench · 11° 22′ N, 142° 35′ E</div>
+  <h1>Ten thousand <em>nine hundred</em> metres down.</h1>
+  <p>A descent through five worlds of water, recorded by the crew of the survey vessel <em>Meridian</em>. Light runs out in the first two hundred metres; everything after that is patience, pressure and instruments.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#sunlight">Begin the descent</a><a class="btn" href="#notes">Read hull notes</a></div>
+  <p class="mono" style="color:#7fa8bd;margin-top:26px">Ambient pressure at floor: 1,086 bar · Water temperature: 1.4 °C</p>
+</div></section>
+<section class="section z1" id="sunlight"><div class="wrap">
+  <div class="zone-head"><div><div class="mono" style="color:#7fc9d6">Zone 01 · Epipelagic</div><h2>The Sunlight Zone</h2></div><span class="depth">0 – 200 m</span></div>
+  <p class="lead">Ninety per cent of the sea's visible life lives in this thin bright skin. Photosynthesis still wins here, and the surface weather makes itself felt all the way down to the last shafts of green light.</p>
+  <div class="fauna"><div class="fcard"><svg viewBox="0 0 160 70" aria-hidden="true"><path d="M22 36c26-20 72-20 108 0-36 20-82 20-108 0z" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><path d="M130 36l20-14v28z" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><circle cx="46" cy="34" r="2" fill="#9bd7e3"/></svg><h3>Blue Shoal Tuna</h3><div class="latin">Thunnus caeruleus</div><p>Fast, warm-bodied and rarely still; the crew logs them at the top of every morning cast.</p></div><div class="fcard"><svg viewBox="0 0 160 70" aria-hidden="true"><ellipse cx="80" cy="36" rx="42" ry="17" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><path d="M38 36c-8-12-16-16-22-16 4 10 4 22 0 32 6 0 14-4 22-16z" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><circle cx="62" cy="33" r="2" fill="#9bd7e3"/></svg><h3>Glass Lantern</h3><div class="latin">Vitrum lucens</div><p>Transparent drifting bell that catches sunlight like a held breath.</p></div><div class="fcard"><svg viewBox="0 0 160 70" aria-hidden="true"><circle cx="80" cy="35" r="22" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><g stroke="#9bd7e3" stroke-width="1"><path d="M58 35h44M80 13v44M64 19l32 32M96 19L64 51"/></g></svg><h3>Radiate Drifter</h3><div class="latin">Actinula solis</div><p>Plankton colony whose spines flare when the surface turns rough.</p></div></div>
+</div></section>
+<section class="section z2" id="twilight"><div class="wrap">
+  <div class="zone-head"><div><div class="mono" style="color:#7fc9d6">Zone 02 · Mesopelagic</div><h2>The Twilight Zone</h2></div><span class="depth">200 – 1,000 m</span></div>
+  <p class="lead">Colour drains away one wavelength at a time: red first, then orange, then yellow. Here the daily migration of countless small creatures is the largest movement of animals on the planet, rising at dusk and sinking before dawn.</p>
+  <div class="fauna"><div class="fcard"><svg viewBox="0 0 160 70" aria-hidden="true"><path d="M34 35c0-14 22-22 52-22s52 8 52 22-22 22-52 22-52-8-52-22z" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><path d="M34 35l-18-12M34 35l-18 12" stroke="#9bd7e3" stroke-width="1.5"/><circle cx="58" cy="31" r="3" fill="#9bd7e3"/><circle cx="120" cy="31" r="3" fill="#9bd7e3"/></svg><h3>Hatchetfin</h3><div class="latin">Argyropelecus vesper</div><p>Silver-sided and knife-thin, with downward-looking eyes tuned to faint silhouettes above.</p></div><div class="fcard"><svg viewBox="0 0 160 70" aria-hidden="true"><path d="M44 48c6-24 26-36 42-36 22 0 36 16 36 34 0 10-8 16-18 16H60z" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><circle cx="98" cy="26" r="2" fill="#9bd7e3"/></svg><h3>Lanternbelly</h3><div class="latin">Lampanyctus noctis</div><p>Rows of light organs along the belly cancel its own shadow from below.</p></div></div>
+</div></section>
+<section class="section z3" id="midnight"><div class="wrap">
+  <div class="zone-head"><div><div class="mono" style="color:#7fc9d6">Zone 03 · Bathypelagic</div><h2>The Midnight Zone</h2></div><span class="depth">1,000 – 4,000 m</span></div>
+  <p class="lead">No sunlight reaches this water at any hour. The only light is made by living things, and food arrives as a slow snow of debris from the world above. Bodies here are soft, patient and economical.</p>
+  <div class="fauna"><div class="fcard"><svg viewBox="0 0 160 70" aria-hidden="true"><path d="M24 36c18-20 56-22 86-12l24-14-8 26 8 26-24-14c-30 10-68 8-86-12z" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><circle cx="52" cy="33" r="2" fill="#9bd7e3"/><path d="M52 47l22 14M62 49l10 14" stroke="#9bd7e3"/></svg><h3>Deep Angler</h3><div class="latin">Melanocetus umbra</div><p>A luminous lure held over an enormous mouth; the female is three times the male's length.</p></div><div class="fcard"><svg viewBox="0 0 160 70" aria-hidden="true"><ellipse cx="80" cy="36" rx="34" ry="22" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><path d="M46 36c-14-6-22-2-28 0 6 2 14 6 28 0z" fill="none" stroke="#9bd7e3"/><g stroke="#9bd7e3" stroke-width="1"><path d="M64 30l32 12M64 42l32-12"/></g></svg><h3>Gulper Eel</h3><div class="latin">Saccopharynx vorax</div><p>A loose-jawed silhouette that can swallow prey larger than itself when opportunity rarely knocks.</p></div></div>
+</div></section>
+<section class="section z4" id="abyssal"><div class="wrap">
+  <div class="zone-head"><div><div class="mono" style="color:#7fc9d6">Zone 04 · Abyssopelagic</div><h2>The Abyssal Plain</h2></div><span class="depth">4,000 – 6,000 m</span></div>
+  <p class="lead">Vast, flat and almost motionless, the abyssal floor covers more of the planet than all dry land combined. Sea cucumbers and brittle stars work through the silt; an entire ecosystem lives on what falls from four kilometres up.</p>
+  <div class="fauna"><div class="fcard"><svg viewBox="0 0 160 70" aria-hidden="true"><path d="M30 44c12-16 32-20 50-20s38 4 50 20c-12 10-32 14-50 14s-38-4-50-14z" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><g stroke="#9bd7e3" stroke-width="1"><path d="M52 26l-8-14M72 24l-4-16M92 24l4-16M110 26l8-14"/></g></svg><h3>Sea Cucumber</h3><div class="latin">Holothuria ima</div><p>Slowly processes the sediment, turning the finest organic dust back into a living seabed.</p></div><div class="fcard"><svg viewBox="0 0 160 70" aria-hidden="true"><circle cx="80" cy="36" r="11" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><g stroke="#9bd7e3" stroke-width="1.2"><path d="M69 36L40 16M69 40L36 44M71 44L46 62M91 36l29-20M91 40l33 4M89 44l25 18"/></g></svg><h3>Brittle Star</h3><div class="latin">Ophiura nocturna</div><p>Five long, unhurried arms that detach cleanly when a predator gets too close.</p></div></div>
+</div></section>
+<section class="section z5" id="hadal"><div class="wrap">
+  <div class="zone-head"><div><div class="mono" style="color:#7fc9d6">Zone 05 · Hadal</div><h2>The Hadal Trench</h2></div><span class="depth">6,000 – 10,900 m</span></div>
+  <p class="lead">Named for the underworld, the trench is a narrow wound in the crust where the pressure reaches a thousand times that of the surface. Our descent stops at 10,900 m; the floor is still two hundred metres below the lights.</p>
+  <div class="fauna"><div class="fcard"><svg viewBox="0 0 160 70" aria-hidden="true"><path d="M36 38c18-10 42-12 64-6 12 3 20 3 26 0-6 10-16 16-32 18-24 3-46-2-58-12z" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><path d="M126 32l16-10v24z" fill="none" stroke="#9bd7e3"/><circle cx="54" cy="36" r="2" fill="#9bd7e3"/></svg><h3>Trench Snailfish</h3><div class="latin">Pseudoliparis hadalis</div><p>Soft, translucent and gelatinous; the deepest fish yet recorded in any ocean basin.</p></div><div class="fcard"><svg viewBox="0 0 160 70" aria-hidden="true"><circle cx="80" cy="35" r="13" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><path d="M80 22v26M67 35h26" stroke="#9bd7e3"/><circle cx="80" cy="35" r="3" fill="#9bd7e3"/></svg><h3>Hadal Amphipod</h3><div class="latin">Hirondellea profunda</div><p>A palm-sized scavenger that arrives in clouds at any bait dropped into the trench.</p></div></div>
+</div></section>
+<section class="section" id="notes"><div class="wrap notes">
+  <div><div class="mono" style="color:#7fc9d6">Pressurization notes</div><h2 style="font-weight:200;font-size:clamp(25px,3.5vw,36px);margin:6px 0 14px">Keeping the cabin dry</h2><p style="color:#a9c6d6;font-size:14.5px">Every external fitting is rated well beyond the target depth, then tested again in the pressure chamber on deck. The greatest danger at this depth is not the crush of water but the small, patient leak.</p>
+  <table><tbody><tr><td>Sphere wall</td><td>88 mm forged alloy</td></tr><tr><td>Viewports</td><td>Three, 140 mm fused quartz</td></tr><tr><td>Seals</td><td>Double O-ring, pressure-energized</td></tr><tr><td>Internal pressure</td><td>1.0 bar throughout</td></tr><tr><td>Ballast</td><td>Drop-weight, dual release</td></tr><tr><td>Descent rate</td><td>42 m / minute average</td></tr><tr><td>Lights</td><td>Four banks, low-glare white</td></tr></tbody></table></div>
+  <div id="fauna"><div class="mono" style="color:#7fc9d6">Species index</div><h2 style="font-weight:200;font-size:clamp(25px,3.5vw,36px);margin:6px 0 14px">What we expect to see</h2><p style="color:#a9c6d6;font-size:14px">Filter the observed fauna by depth zone. Records are from the current cruise only; anything unidentified is photographed and logged for later review.</p>
+  <div class="chips" id="fFilter"><button class="chip on" data-z="all">All zones</button><button class="chip" data-z="z1">Sunlight</button><button class="chip" data-z="z2">Twilight</button><button class="chip" data-z="z3">Midnight</button><button class="chip" data-z="z4">Abyssal</button><button class="chip" data-z="z5">Hadal</button></div>
+  <table style="margin-top:18px" id="fTable"><tbody><tr data-z="z1"><td>Blue Shoal Tuna · 0–120 m</td><td>12 sightings</td></tr><tr data-z="z1"><td>Glass Lantern · 10–180 m</td><td>34 sightings</td></tr><tr data-z="z2"><td>Hatchetfin · 300–900 m</td><td>19 sightings</td></tr><tr data-z="z2"><td>Lanternbelly · 250–850 m</td><td>27 sightings</td></tr><tr data-z="z3"><td>Deep Angler · 1,400–3,200 m</td><td>3 sightings</td></tr><tr data-z="z3"><td>Gulper Eel · 1,800–3,900 m</td><td>2 sightings</td></tr><tr data-z="z4"><td>Sea Cucumber · 4,200–5,800 m</td><td>41 sightings</td></tr><tr data-z="z4"><td>Brittle Star · 4,000–5,900 m</td><td>63 sightings</td></tr><tr data-z="z5"><td>Trench Snailfish · 8,100–10,700 m</td><td>4 sightings</td></tr><tr data-z="z5"><td>Hadal Amphipod · 7,600–10,900 m</td><td>88 sightings</td></tr></tbody></table></div>
+</div></section>
+</main>
+<footer id="log"><div class="wrap"><div class="foot">
+  <div><h4>10,900 m</h4><p>Survey log of the vessel <em>Meridian</em><br>Cruise 14, western Pacific trench</p><p>Dive 09 · 6 hours 18 minutes bottom time</p></div>
+  <div><h4>Read the log</h4><p><a href="#sunlight">Depth zones</a><br><a href="#fauna">Species index</a><br><a href="#notes">Pressurization notes</a><br><a href="#top">Return to surface</a></p></div>
+  <div><h4>On the record</h4><p>All depths are corrected for local sound velocity. Samples are archived in chilled brine aboard ship and transferred to shore laboratories at the end of the cruise.</p></div>
+</div><div class="fbot"><span>Surface to hadal floor · One descent at a time</span><span>© Meridian Survey · Cruise log 14</span></div></div></footer>
+<script>(()=>{
+  var zones=[['Surface',0],['Sunlight Zone',0],['Twilight Zone',200],['Midnight Zone',1000],['Abyssal Plain',4000],['Hadal Trench',6000]],num=document.getElementById('dNum'),zn=document.getElementById('dZone'),fill=document.getElementById('dFill');
+  function update(){var h=document.documentElement.scrollHeight-window.innerHeight,y=Math.max(0,Math.min(1,window.scrollY/(h||1))),m=Math.round(y*10900),name='Surface';
+    for(var i=1;i<zones.length;i++){if(m>=zones[i][1])name=zones[i][0]}
+    num.textContent=m.toLocaleString('en-US')+' m';zn.textContent=name;fill.style.width=(y*100).toFixed(1)+'%';
+  }
+  window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update();
+  var ff=document.getElementById('fFilter'),rows=[].slice.call(document.querySelectorAll('#fTable tr'));
+  ff.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(ff.children,function(x){x.classList.toggle('on',x===b)});var z=b.getAttribute('data-z');rows.forEach(function(r){r.style.display=(z==='all'||r.getAttribute('data-z')===z)?'table-row':'none'})});
+})();</script>
+</body>
+</html>

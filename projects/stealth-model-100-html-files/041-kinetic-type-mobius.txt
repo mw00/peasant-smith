@@ -1,5 +1,0 @@
-TITLE: Kinetic Type Mobius
-PROMPT: Build a typographic sculpture in which letters ride a slowly turning Mobius strip, so that the front of a glyph inevitably becomes its back. Give it the feel of a museum vitrine: warm paper, drafting hairlines, one restrained red accent, and lettering that tilts with the true perspective of the ribbon. Let the viewer grab and turn the object, widen or narrow the band, change its inscription, and stop the motion.
-DESCRIPTION: A perspective-projected parametric ribbon with depth-sorted shaded quads and a vermilion edge; letters are placed in the local tangent frame of the surface and flip as the strip twists.
-TECHNIQUES: parametric surface, perspective projection, painter algorithm, tangent-space glyph placement, depth-sorted canvas shading
-INTERACTION: Drag to orbit the ribbon, move the pointer for subtle yaw, scroll or use the width slider to change band width, spin slider to alter rotation, button or Space to pause, inscription button or right arrow to change the text.

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SERUM 04</title>
+<style>
+:root{--white:#fbfcfa;--mist:#eef2ec;--sage:#8fa693;--deep:#37463b;--ink:#1e2420;--muted:#737c75;--line:#dce3da;--clay:#b6725a;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+.mono{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+header{border-bottom:1px solid var(--line);background:rgba(251,252,250,.95);position:sticky;top:0;z-index:20;backdrop-filter:blur(8px)}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap}
+.brand{font-size:15px;font-weight:600;letter-spacing:.32em;text-transform:uppercase}
+.brand span{color:var(--sage);font-weight:400}
+nav{display:flex;gap:24px;flex-wrap:wrap}
+nav a{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:6px 0;border-bottom:1px solid transparent}
+nav a:hover{color:var(--ink);border-color:var(--deep)}
+.hero{padding:clamp(50px,7vw,96px) 0 clamp(44px,6vw,76px);background:var(--mist);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center}
+.eyebrow{color:var(--deep)}
+h1{font-size:clamp(46px,7.2vw,92px);font-weight:300;line-height:.98;letter-spacing:-.04em;margin:0 0 20px}
+h1 b{font-weight:600;color:var(--deep)}
+.dek{font-size:16px;max-width:44ch;color:#4e5a51;margin:0 0 26px}
+.btn{display:inline-block;border:1px solid var(--deep);background:var(--deep);color:var(--white);padding:12px 22px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:#26342a}
+.btn.line{background:transparent;color:var(--deep)}
+.btn.line:hover{background:var(--deep);color:var(--white)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px;border-top:1px solid #d3ddd2;padding-top:20px}
+.metrics div b{display:block;font-size:clamp(22px,3vw,32px);font-weight:300;line-height:1.1;color:var(--deep)}
+.metrics div span{font-family:"Courier New",monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.bottle-stage{background:var(--white);border:1px solid var(--line);padding:26px;display:grid;place-items:center;position:relative;min-height:360px}
+.bottle-stage:before{content:"FORMULA 04 / 30 ML";position:absolute;top:16px;left:18px;color:var(--muted)}
+.bottle-stage:after{content:"pH 5.4 · FRAGRANCE FREE";position:absolute;bottom:16px;right:18px;color:var(--muted)}
+.bottle{width:min(100%,230px);height:auto}
+section{padding:clamp(48px,6vw,84px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:32px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(26px,3.6vw,44px);font-weight:300;letter-spacing:-.02em;margin:8px 0 0;line-height:1.1}
+.sec-head .mono{color:var(--deep)}
+.ingredients{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(26px,5vw,64px)}
+.ing-intro p{font-size:15px;color:#4e5a51;margin:0 0 18px}
+.ing-note{border-left:2px solid var(--sage);padding-left:16px;font-size:13px;color:var(--muted)}
+.acc{border-top:1px solid var(--line)}
+.ing{border-bottom:1px solid var(--line)}
+.ing-head{width:100%;background:none;border:none;padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;cursor:pointer}
+.ing-head b{font-size:16px;font-weight:500}
+.ing-head .pct{font-family:"Courier New",monospace;font-size:11px;color:var(--deep);margin-left:auto}
+.ing-head .plus{font-size:18px;font-weight:300;color:var(--sage);width:20px;text-align:center}
+.ing-body{display:none;padding:0 4px 20px;font-size:14px;color:#4e5a51;max-width:64ch}
+.ing.open .ing-body{display:block}
+.ing-body .role{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--deep);display:block;margin-bottom:8px}
+.trials{background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trial-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,64px);align-items:start}
+.bar-row{margin-bottom:18px}
+.bar-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.bar-top b{font-weight:500}
+.track{height:7px;background:#d9e2d8;position:relative}
+.fill{height:100%;background:var(--deep)}
+.trial-foot{font-size:11px;color:var(--muted);margin-top:18px}
+.regimen{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,64px)}
+.concerns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.conc{border:1px solid var(--line);background:var(--white);padding:9px 13px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;color:var(--muted)}
+.conc.sel{background:var(--deep);border-color:var(--deep);color:var(--white)}
+.steps{border-top:1px solid var(--line)}
+.step{display:flex;gap:14px;align-items:flex-start;padding:15px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.step input{margin-top:4px;accent-color:var(--deep);width:16px;height:16px}
+.step b{display:block;font-size:14px;font-weight:500}
+.step small{display:block;font-size:12px;color:var(--muted)}
+.step .cost{margin-left:auto;font-family:"Courier New",monospace;font-size:11px;color:var(--deep);white-space:nowrap}
+.routine-out{background:var(--mist);border:1px solid var(--line);padding:clamp(20px,3vw,30px);position:sticky;top:92px}
+.routine-out h3{font-size:24px;font-weight:300;margin:8px 0 12px}
+.routine-list{list-style:none;padding:0;margin:0 0 18px;font-size:13px}
+.routine-list li{padding:9px 0;border-bottom:1px solid #d3ddd2;display:flex;justify-content:space-between;gap:10px}
+.routine-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--deep);padding-top:14px;margin-bottom:16px}
+.routine-total strong{font-size:26px;font-weight:300;color:var(--deep)}
+#routine-msg{font-size:12px;color:var(--deep);margin:12px 0 0;min-height:1.2em}
+footer{background:var(--ink);color:#c2cbc2;padding:48px 0 24px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;padding-bottom:28px;border-bottom:1px solid #3d4a3f}
+footer h4{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);margin:0 0 12px;font-weight:400}
+footer p,footer li{font-size:12px;margin:0 0 7px;color:#aeb9ae}
+footer ul{list-style:none;padding:0;margin:0}
+.foot-b{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;font-family:"Courier New",monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#859288}
+@media(max-width:880px){.hero-grid,.ingredients,.trial-grid,.regimen{grid-template-columns:1fr}.routine-out{position:static}.metrics{margin-top:26px}}
+@media(max-width:560px){nav{gap:14px}.foot-grid{grid-template-columns:1fr}.bottle-stage{min-height:280px}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+  <a class="brand" href="#top">SERUM <span>04</span></a>
+  <nav><a href="#formula">Formula</a><a href="#trials">Clinical</a><a href="#regimen">Regimen builder</a><a href="#standards">Standards</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow mono">Barrier concentrate · 30 ml · Fragrance free</div>
+      <h1>Less, <b>measured</b><br>more carefully.</h1>
+      <p class="dek">Serum 04 is a single-purpose formula for a compromised skin barrier: five active ingredients at clinical concentrations, suspended in a weightless aqueous base with nothing else to get in the way.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#regimen">Build your regimen</a><a class="btn line" href="#formula">Read the ingredient index</a></div>
+      <div class="metrics">
+        <div><b>+38%</b><span>Texture smoothness at 8 wks</span></div>
+        <div><b>−41%</b><span>Transepidermal water loss</span></div>
+        <div><b>5</b><span>Active ingredients, noFillers</span></div>
+      </div>
+    </div>
+    <div class="bottle-stage">
+      <svg class="bottle" viewBox="0 0 220 380" role="img" aria-label="Serum 04 glass dropper bottle illustration">
+        <defs><linearGradient id="glass4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dfe9df"/><stop offset=".35" stop-color="#f7faf6"/><stop offset="1" stop-color="#c8d6c9"/></linearGradient></defs>
+        <rect x="88" y="12" width="44" height="52" rx="14" fill="#252d27"/>
+        <rect x="82" y="62" width="56" height="18" rx="3" fill="#c9d5ca"/>
+        <rect x="98" y="80" width="24" height="34" fill="#e4ede4"/>
+        <rect x="46" y="112" width="128" height="236" rx="10" fill="url(#glass4)" stroke="#9fb3a1" stroke-width="1.5"/>
+        <rect x="56" y="158" width="108" height="142" fill="#fbfcfa" stroke="#dce3da"/>
+        <text x="110" y="192" text-anchor="middle" fill="#1e2420" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="600" letter-spacing="3">SERUM</text>
+        <text x="110" y="224" text-anchor="middle" fill="#37463b" font-family="Helvetica,Arial,sans-serif" font-size="34" font-weight="300">04</text>
+        <line x1="76" y1="240" x2="144" y2="240" stroke="#8fa693" stroke-width="1"/>
+        <text x="110" y="258" text-anchor="middle" fill="#737c75" font-family="Courier New,monospace" font-size="7" letter-spacing="1.6">BARRIER CONCENTRATE</text>
+        <text x="110" y="272" text-anchor="middle" fill="#737c75" font-family="Courier New,monospace" font-size="7" letter-spacing="1.6">30 ML / 1.0 FL OZ</text>
+        <path d="M60 128 L60 330" stroke="#fff" stroke-width="4" opacity=".65" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</div></section>
+
+<section id="formula"><div class="wrap">
+  <div class="sec-head"><div><span class="mono">01 / Full disclosure</span><h2>Ingredient index</h2></div><span class="mono">Every percentage, printed in full</span></div>
+  <div class="ingredients">
+    <div class="ing-intro">
+      <p>Most serum labels hide their active percentages behind a long list of humectants and fragrance. We publish the exact concentration of each active, the reason it is there, and the stage of the formulation at which it is added.</p>
+      <p class="ing-note">Base: purified water, glycerin (3%), pentylene glycol (2%), sodium hyaluronate (0.2%). No essential oils, no alcohol denat., no colourant.</p>
+    </div>
+    <div class="acc" id="acc">
+      <div class="ing open"><button class="ing-head" type="button"><b>Ceramide NP</b><span class="mono">2.0%</span><span class="plus">−</span></button><div class="ing-body"><span class="role">Lipid replacement · Barrier structure</span>A skin-identical ceramide delivered in a lamellar emulsion that mirrors the arrangement of lipids in the stratum corneum. Replenishes the mortar between skin cells after over-cleansing or retinoid use.</div></div>
+      <div class="ing"><button class="ing-head" type="button"><b>Niacinamide</b><span class="mono">4.0%</span><span class="plus">+</span></button><div class="ing-body"><span class="role">Barrier support · Tone regulation</span>Kept at 4% rather than the more common 10% to support ceramide synthesis without the flushing or tightness that higher concentrations can cause on reactive skin.</div></div>
+      <div class="ing"><button class="ing-head" type="button"><b>Panthenol (Pro-Vitamin B5)</b><span class="mono">3.0%</span><span class="plus">+</span></button><div class="ing-body"><span class="role">Humectant · Calming</span>Draws water into the upper layers while easing visible redness. Works in tandem with glycerin to keep the surface supple through the day.</div></div>
+      <div class="ing"><button class="ing-head" type="button"><b>Beta-Glucan</b><span class="mono">1.0%</span><span class="plus">+</span></button><div class="ing-body"><span class="role">Soothing · Stress response</span>A fermented oat-derived polysaccharide that calms the look of reactivity and adds a light, breathable film that reduces moisture loss.</div></div>
+      <div class="ing"><button class="ing-head" type="button"><b>Sodium Hyaluronate</b><span class="mono">0.2%</span><span class="plus">+</span></button><div class="ing-body"><span class="role">Surface hydration</span>Low-molecular-weight hyaluronic acid used at a modest level so the serum layers cleanly under sunscreen without pilling.</div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="trials" id="trials"><div class="wrap">
+  <div class="sec-head"><div><span class="mono">02 / Independent testing</span><h2>Eight weeks, sixty-two participants</h2></div><span class="mono">Instrumental measurement · No sponsor involvement</span></div>
+  <div class="trial-grid">
+    <div>
+      <div class="bar-row"><div class="bar-top"><span>Improvement in skin smoothness</span><b>+38%</b></div><div class="track"><div class="fill" style="width:76%"></div></div></div>
+      <div class="bar-row"><div class="bar-top"><span>Reduction in water loss (TEWL)</span><b>−41%</b></div><div class="track"><div class="fill" style="width:82%"></div></div></div>
+      <div class="bar-row"><div class="bar-top"><span>Reported reduction in tightness</span><b>89% agreed</b></div><div class="track"><div class="fill" style="width:89%"></div></div></div>
+      <div class="bar-row"><div class="bar-top"><span>Visible redness reduction</span><b>+29%</b></div><div class="track"><div class="fill" style="width:58%"></div></div></div>
+      <p class="trial-foot">Measured at weeks 0, 4 and 8 on 62 participants aged 22–64 with self-reported sensitive or dehydrated skin. Bars show relative change against baseline. Individual results vary.</p>
+    </div>
+    <div>
+      <span class="mono" style="color:var(--deep)">How to use</span>
+      <h3 style="font-size:24px;font-weight:300;margin:10px 0 14px">Two drops, morning and night.</h3>
+      <p style="font-size:14px;color:#4e5a51;margin:0 0 14px">Apply to slightly damp skin after cleansing, before moisturiser. Press in with the flat of the fingers rather than rubbing. In the morning, follow with broad-spectrum SPF 50.</p>
+      <p style="font-size:14px;color:#4e5a51;margin:0 0 14px">The dropper is calibrated to deliver 0.05 ml per squeeze; a 30 ml bottle lasts approximately ten weeks at twice-daily use.</p>
+      <div style="border-top:1px solid #d3ddd2;padding-top:14px;font-size:12px;color:var(--muted)">Stored in violet-tinted glass to protect the ceramide emulsion. Best used within 12 months of opening.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="regimen"><div class="wrap">
+  <div class="sec-head"><div><span class="mono">03 / Personal protocol</span><h2>Regimen builder</h2></div><span class="mono">Select a concern, then tick your steps</span></div>
+  <div class="regimen">
+    <div>
+      <span class="mono" style="color:var(--muted)">Primary concern</span>
+      <div class="concerns" id="concerns">
+        <button class="conc sel" type="button">Dehydrated</button>
+        <button class="conc" type="button">Reactive</button>
+        <button class="conc" type="button">Post-retinoid</button>
+        <button class="conc" type="button">Dull / uneven</button>
+      </div>
+      <span class="mono" style="color:var(--muted)">Choose steps for your shelf</span>
+      <div class="steps" id="steps">
+        <label class="step"><input type="checkbox" checked data-name="Gel Cleanser pH 5.5" data-price="28" data-am="AM / PM"><span><b>Gel Cleanser pH 5.5</b><small>Sulfate-free, 150 ml · non-stripping</small></span><span class="cost">€ 28</span></label>
+        <label class="step"><input type="checkbox" checked data-name="Serum 04 Barrier Concentrate" data-price="64" data-am="AM / PM"><span><b>Serum 04 Barrier Concentrate</b><small>Five actives, 30 ml · the core formula</small></span><span class="cost">€ 64</span></label>
+        <label class="step"><input type="checkbox" checked data-name="Ceramide Cream" data-price="48" data-am="AM / PM"><span><b>Ceramide Cream</b><small>Lamellar moisturiser, 50 ml</small></span><span class="cost">€ 48</span></label>
+        <label class="step"><input type="checkbox" data-name="Mineral Veil SPF 50" data-price="39" data-am="AM only"><span><b>Mineral Veil SPF 50</b><small>Zinc oxide, 50 ml · no white cast</small></span><span class="cost">€ 39</span></label>
+        <label class="step"><input type="checkbox" data-name="Overnight Balm" data-price="52" data-am="PM only"><span><b>Overnight Balm</b><small>Occlusive seal, 40 ml · PM only</small></span><span class="cost">€ 52</span></label>
+      </div>
+    </div>
+    <div class="routine-out">
+      <span class="mono" style="color:var(--deep)">Your protocol · <span id="concern-out">Dehydrated</span></span>
+      <h3 id="routine-title">Three steps, € 140</h3>
+      <p id="routine-advice" style="font-size:13px;color:#4e5a51;margin:0 0 16px"></p>
+      <ul class="routine-list" id="routine-list"></ul>
+      <div class="routine-total"><span class="mono">Total</span><strong id="routine-total">€ 140</strong></div>
+      <button class="btn" type="button" id="routine-btn">Save this protocol</button>
+      <p class="mono" id="routine-msg" role="status"></p>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer id="standards"><div class="wrap">
+  <div class="foot-grid">
+    <div><h4>Serum 04 Laboratory</h4><p>A small formulation studio making single-purpose skincare with full ingredient disclosure and independent testing. No fragrance, no colourants, no animal testing.</p><p>Laboratory &amp; dispatch · 18 Well Lane, Copenhagen N</p></div>
+    <div><h4>Explore</h4><ul><li><a href="#formula">Ingredient index</a></li><li><a href="#trials">Eight-week study</a></li><li><a href="#regimen">Regimen builder</a></li><li>Batch certificates</li></ul></div>
+    <div><h4>Standards</h4><ul><li>Every batch stability-tested for 24 months</li><li>Recyclable violet glass, paper-only shipping</li><li>Dermatologist reviewed, sensitive-skin suitable</li><li>Questions answered by our formulators</li></ul></div>
+  </div>
+  <div class="foot-b"><span>© Serum 04 · Copenhagen</span><span>Full disclosure on every label</span></div>
+</div></footer>
+<script>
+(function(){
+  var acc=document.getElementById('acc');
+  acc.addEventListener('click',function(e){
+    var b=e.target.closest('.ing-head');if(!b)return;
+    var it=b.parentElement, was=it.classList.contains('open');
+    acc.querySelectorAll('.ing').forEach(function(x){x.classList.remove('open');x.querySelector('.plus').textContent='+'});
+    if(!was){it.classList.add('open');b.querySelector('.plus').textContent='−';}
+  });
+  var advice={Dehydrated:'Layer Serum 04 onto damp skin and seal with the Ceramide Cream within sixty seconds. Add the Mineral Veil each morning to hold the gains.',
+              Reactive:'Keep the routine to three steps for four weeks. Patch-test any new product behind the ear for 48 hours before using it across the face.',
+              'Post-retinoid':'Use Serum 04 on retinoid nights as a calming layer before moisturiser, and skip exfoliating acids until tightness has fully settled.',
+              'Dull / uneven':'Consistency matters more than intensity here: two drops twice daily for eight weeks, paired with daily mineral SPF, gives the clearest visible change.'};
+  var concerns=document.getElementById('concerns'), steps=document.getElementById('steps'), concern='Dehydrated';
+  function upd(){
+    var list=document.getElementById('routine-list'), total=0, count=0;
+    list.innerHTML='';
+    steps.querySelectorAll('input:checked').forEach(function(inp){
+      var row=document.createElement('li');
+      row.innerHTML='<span>'+inp.dataset.name+'</span><span>'+inp.dataset.am+' · € '+inp.dataset.price+'</span>';
+      list.appendChild(row);total+=+inp.dataset.price;count++;
+    });
+    if(!count)list.innerHTML='<li><span>No steps selected yet.</span><span>—</span></li>';
+    document.getElementById('concern-out').textContent=concern;
+    document.getElementById('routine-title').textContent=count+' '+(count===1?'step':'steps')+', € '+total;
+    document.getElementById('routine-total').textContent='€ '+total;
+    document.getElementById('routine-advice').textContent=advice[concern]||advice.Dehydrated;
+    document.getElementById('routine-msg').textContent='';
+  }
+  concerns.addEventListener('click',function(e){
+    var b=e.target.closest('.conc');if(!b)return;
+    concerns.querySelectorAll('.conc').forEach(function(x){x.classList.remove('sel')});
+    b.classList.add('sel');concern=b.textContent;upd();
+  });
+  steps.addEventListener('change',upd);
+  document.getElementById('routine-btn').addEventListener('click',function(){
+    document.getElementById('routine-msg').textContent='Protocol saved for '+concern+' skin: '+document.getElementById('routine-title')+'. A printed card will be included with your first order.';
+  });
+  upd();
+})();
+</script>
+</body>
+</html>

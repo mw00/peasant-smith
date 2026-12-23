@@ -1,5 +1,0 @@
-TITLE: Generative Zine
-PROMPT: Make a small sewn-paper zine that opens to a two-page spread and flips like a real booklet. Compose each page from a deterministic seed: registration crosses, halftone fields, coarse paper grain, a bold serif headline assembled from a private vocabulary, and one of six distinct graphic compositions — concentric rings, diagonal ink planes, contour ripples, a glyph matrix, a botanical cutout or a radial diagram. Turning a page should animate the sheet in 3D, and a button should reshuffle the seed to print an entirely new edition.
-DESCRIPTION: Two DPR-aware canvases render the left and right pages with seeded typography, halftone dot fields and six distinct generative layouts inside a CSS perspective book with a rotating page-flip overlay.
-TECHNIQUES: seeded typography, halftone screening, six compositional algorithms, CSS 3D page turn, paper grain
-INTERACTION: Click the page edges or press Left and Right to turn spreads; press R or New edition to regenerate the whole zine from a fresh seed.

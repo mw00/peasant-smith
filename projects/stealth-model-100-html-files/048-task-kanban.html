@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowboard</title>
+<style>
+:root{--bg:#f6f5f1;--panel:#fff;--ink:#23262b;--sub:#7a7f88;--line:#e6e3db;--blue:#3d63d6;--amber:#d79b3c;--green:#2f9b6c;--rose:#d05d6a;--violet:#7d62b8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:214px 1fr;min-height:100vh}
+.side{background:#fff;border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;letter-spacing:-.02em;padding:0 8px}
+.brand .logo{width:26px;height:26px;border-radius:7px;background:var(--blue);display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:5px}
+.brand .logo i{background:#fff;border-radius:2px;display:block}.brand .logo i:nth-child(3){grid-column:span 2}
+.side-sec{font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--sub);padding:0 8px;margin-bottom:8px}
+.side button.nav-b{width:100%;display:flex;justify-content:space-between;align-items:center;border:0;background:none;padding:8px 10px;border-radius:8px;text-align:left;font-size:13px;cursor:pointer;color:#4b505a}
+.side button.nav-b:hover{background:#f3f2ed}
+.side button.nav-b.on{background:#edf1ff;color:var(--blue);font-weight:600}
+.side button.nav-b span{font:600 11px ui-monospace,monospace;color:var(--sub)}
+.proj-dot{display:flex;align-items:center;gap:8px;padding:7px 10px;font-size:13px;color:#4b505a}
+.proj-dot i{width:8px;height:8px;border-radius:2px;display:block}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding:14px 8px 0;font-size:11px;color:var(--sub)}
+.main{min-width:0}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:16px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.top h1{font-size:20px;margin:0;letter-spacing:-.02em}
+.top .sub{font-size:12px;color:var(--sub)}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.search{border:1px solid var(--line);border-radius:8px;padding:8px 11px;min-width:190px;font-size:12px;background:#faf9f6;outline:none}
+.search:focus{border-color:var(--blue)}
+select.tag-filter{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;background:#fff}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:8px;padding:9px 14px;font:600 12px inherit;cursor:pointer}
+.btn:hover{background:var(--blue);border-color:var(--blue)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}.btn.ghost:hover{color:var(--blue);border-color:var(--blue);background:#fff}
+.board{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:14px;padding:22px 26px 40px;align-items:start}
+.col{background:#eeece5;border-radius:12px;padding:12px;min-height:420px}
+.col.drag-over{outline:2px dashed var(--blue);background:#e8ecfa}
+.col-head{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 12px;font-weight:700;font-size:13px}
+.col-head .count{font:600 11px ui-monospace,monospace;color:var(--sub);background:#fff;padding:2px 7px;border-radius:99px}
+.col-head .cdot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:7px}
+.stack-col{display:flex;flex-direction:column;gap:10px;min-height:320px}
+.task{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px;cursor:grab;box-shadow:0 1px 2px rgba(0,0,0,.03);transition:transform .12s,box-shadow .12s}
+.task:hover{box-shadow:0 6px 16px rgba(35,38,43,.08);transform:translateY(-1px)}
+.task.dragging{opacity:.45;transform:rotate(1.5deg)}
+.task .t-top{display:flex;justify-content:space-between;gap:6px;align-items:center;margin-bottom:7px}
+.chip{font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.06em;padding:3px 7px;border-radius:5px;text-transform:uppercase}
+.chip.Design{background:#ebe7fb;color:var(--violet)}.chip.Content{background:#fdf0dc;color:#a86d1b}
+.chip.Engineering{background:#e5eeff;color:var(--blue)}.chip.Ops{background:#e4f5ec;color:var(--green)}
+.prio{font:700 10px ui-monospace,monospace;color:var(--rose)}
+.prio.low{color:var(--sub)}
+.task h3{font-size:13px;margin:0 0 6px;line-height:1.4}
+.task p{font-size:11px;color:var(--sub);margin:0 0 10px}
+.task-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f0eee9;padding-top:8px;font-size:10px;color:var(--sub)}
+.who{display:flex;align-items:center;gap:5px}
+.who i{width:20px;height:20px;border-radius:50%;background:#e8e4d8;display:grid;place-items:center;font:700 9px inherit;color:#5a554b;font-style:normal}
+.del{border:0;background:none;color:#b4b8bf;cursor:pointer;font-size:14px;padding:0 2px}.del:hover{color:var(--rose)}
+.add-btn{border:1px dashed #c9c5ba;background:transparent;color:var(--sub);border-radius:8px;padding:9px;text-align:left;font-size:12px;cursor:pointer;width:100%;margin-top:4px}
+.add-btn:hover{border-color:var(--blue);color:var(--blue)}
+.modal{position:fixed;inset:0;background:rgba(24,26,30,.45);display:none;place-items:center;padding:16px;z-index:50}
+.modal.open{display:grid}
+.box{background:#fff;border-radius:14px;width:min(440px,100%);padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.2)}
+.box h2{font-size:19px;margin:0 0 4px}.box p{font-size:12px;color:var(--sub);margin:0 0 18px}
+.box label{display:block;font:600 10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin:10px 0 5px}
+.box input,.box select,.box textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;outline:none;background:#faf9f6}
+.box input:focus,.box select:focus,.box textarea:focus{border-color:var(--blue)}
+.box-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+footer{border-top:1px solid var(--line);background:#fff;padding:14px 26px;font-size:11px;color:var(--sub);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:1080px){.board{grid-template-columns:repeat(2,minmax(220px,1fr))}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.side{padding:12px 16px;gap:10px}.side-nav-row{display:flex;gap:6px;overflow:auto}.side button.nav-b{white-space:nowrap;width:auto}.side-sec,.side-foot,.proj-list{display:none}.top{padding:12px 16px}.board{grid-template-columns:1fr;padding:16px}.col{min-height:auto}.stack-col{min-height:120px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><span class="logo"><i></i><i></i><i></i></span>Flowboard</div>
+    <div><div class="side-sec">Workspace</div><div class="side-nav-row">
+      <button class="nav-b on" data-board="Sprint 24">Board <span>12</span></button>
+      <button class="nav-b" data-board="Timeline">Timeline</button>
+      <button class="nav-b" data-board="Archive">Archive</button>
+    </div></div>
+    <div class="proj-list"><div class="side-sec">Projects</div><div class="proj-dot"><i style="background:var(--blue)"></i> Autumn Release</div><div class="proj-dot"><i style="background:var(--amber)"></i> Brand Refresh</div><div class="proj-dot"><i style="background:var(--green)"></i> Customer Portal</div></div>
+    <div class="side-foot"><b>Alder &amp; Co. Studio</b>12 active tasks · Sprint 24<br>Drag any card to move it along.</div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <div><h1 id="board-title">Autumn Release · Sprint 24</h1><div class="sub">Sep 14 – Sep 27 · 4 columns · <span id="total-count">12</span> tasks</div></div>
+      <div class="tools"><input class="search" id="search" type="search" placeholder="Find a task…"><select class="tag-filter" id="tag-filter"><option value="all">All tags</option><option>Design</option><option>Content</option><option>Engineering</option><option>Ops</option></select><button class="btn ghost" id="reset-board">Reset</button><button class="btn" id="new-task">+ New task</button></div>
+    </header>
+
+    <main class="board" id="board"></main>
+    <footer><span>Flowboard · Cards save automatically in this session</span><span>Drop a card into any column to change its status</span></footer>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box"><h2>New task</h2><p>Add a card to one of the Sprint 24 columns.</p>
+  <form id="task-form"><label>Title</label><input required id="f-title" placeholder="Review pricing copy">
+  <label>Description</label><textarea id="f-desc" rows="2" placeholder="A short note for the team…"></textarea>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Tag</label><select id="f-tag"><option>Design</option><option>Content</option><option>Engineering</option><option>Ops</option></select></div><div><label>Priority</label><select id="f-prio"><option>Normal</option><option>High</option><option>Low</option></select></div></div>
+  <label>Column</label><select id="f-col"><option>Backlog</option><option>In progress</option><option>In review</option><option>Done</option></select>
+  <div class="box-actions"><button type="button" class="btn ghost" id="cancel-task">Cancel</button><button type="submit" class="btn">Add card</button></div></form>
+</div></div>
+<script>
+(function(){
+  var COLS=['Backlog','In progress','In review','Done'];
+  var COLORS={'Backlog':'#a4a8b0','In progress':'#3d63d6','In review':'#d79b3c','Done':'#2f9b6c'};
+  var INITIAL=[
+    {id:1,title:'Draft release announcement',desc:'Short post for the journal and email list.',tag:'Content',prio:'Normal',who:'MK',due:'Sep 18',col:'Backlog'},
+    {id:2,title:'Audit empty states',desc:'Check wording on all eight blank screens.',tag:'Design',prio:'Low',who:'IR',due:'Sep 20',col:'Backlog'},
+    {id:3,title:'Prepare translation strings',desc:'Export updated labels for the review pass.',tag:'Ops',prio:'Normal',who:'ST',due:'Sep 21',col:'Backlog'},
+    {id:4,title:'Permissions dialog',desc:'Finish guest expiry controls and keyboard focus.',tag:'Engineering',prio:'High',who:'DT',due:'Sep 17',col:'In progress'},
+    {id:5,title:'Onboarding checklist art',desc:'Three small spot illustrations for the welcome page.',tag:'Design',prio:'Normal',who:'IR',due:'Sep 19',col:'In progress'},
+    {id:6,title:'Pricing page FAQ',desc:'Answer billing and cancellation questions plainly.',tag:'Content',prio:'Normal',who:'MK',due:'Sep 18',col:'In progress'},
+    {id:7,title:'Document search ranking',desc:'Verify heading matches outrank comment matches.',tag:'Engineering',prio:'High',who:'AL',due:'Sep 16',col:'In review'},
+    {id:8,title:'Workspace switcher',desc:'Check narrow viewport spacing at 360px.',tag:'Design',prio:'Normal',who:'IR',due:'Sep 16',col:'In review'},
+    {id:9,title:'Set up staging data',desc:'Seed a realistic sample workspace for reviewers.',tag:'Ops',prio:'Low',who:'ST',due:'Sep 15',col:'Done'},
+    {id:10,title:'Define release checklist',desc:'Agree the final sign-off steps with the team.',tag:'Ops',prio:'Normal',who:'MK',due:'Sep 14',col:'Done'},
+    {id:11,title:'New icon set',desc:'Refine the sidebar glyphs for consistency.',tag:'Design',prio:'Low',who:'IR',due:'Sep 15',col:'Done'},
+    {id:12,title:'Cursor pagination',desc:'Handle page boundaries in the activity log.',tag:'Engineering',prio:'Normal',who:'AL',due:'Sep 15',col:'Done'}
+  ];
+  var tasks=INITIAL.map(function(t){return Object.assign({},t)}),nextId=13,dragId=null,query='',tag='all';
+  var board=document.getElementById('board'),modal=document.getElementById('modal');
+  function render(){
+    document.getElementById('total-count').textContent=tasks.length;
+    board.innerHTML=COLS.map(function(c){
+      var list=tasks.filter(function(t){return t.col===c&&(!query||(t.title+' '+t.desc).toLowerCase().indexOf(query)>-1)&&(tag==='all'||t.tag===tag)});
+      var cards=list.map(function(t){
+        return '<article class="task" draggable="true" data-id="'+t.id+'"><div class="t-top"><span class="chip '+t.tag+'">'+t.tag+'</span><span class="prio '+(t.prio==='Low'?'low':'')+'">'+(t.prio==='High'?'▲ HIGH':t.prio==='Low'?'· LOW':'')+'</span></div><h3>'+t.title+'</h3><p>'+t.desc+'</p><div class="task-foot"><span class="who"><i>'+t.who+'</i> '+t.due+'</span><button class="del" data-del="'+t.id+'" title="Remove card">×</button></div></article>';
+      }).join('');
+      return '<section class="col" data-col="'+c+'"><div class="col-head"><span><i class="cdot" style="background:'+COLORS[c]+'"></i>'+c+'</span><span class="count">'+list.length+'</span></div><div class="stack-col">'+cards+'<button class="add-btn" data-add="'+c+'">+ Add a card</button></div></section>';
+    }).join('');
+    document.querySelectorAll('.task').forEach(function(el){
+      el.addEventListener('dragstart',function(e){dragId=Number(el.getAttribute('data-id'));el.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(dragId))});
+      el.addEventListener('dragend',function(){el.classList.remove('dragging');dragId=null;document.querySelectorAll('.col').forEach(function(c){c.classList.remove('drag-over')})});
+    });
+    document.querySelectorAll('.col').forEach(function(col){
+      col.addEventListener('dragover',function(e){e.preventDefault();col.classList.add('drag-over')});
+      col.addEventListener('dragleave',function(e){if(!col.contains(e.relatedTarget))col.classList.remove('drag-over')});
+      col.addEventListener('drop',function(e){e.preventDefault();col.classList.remove('drag-over');var id=dragId||Number(e.dataTransfer.getData('text/plain'));var t=tasks.find(function(x){return x.id===id});if(t){t.col=col.getAttribute('data-col');render()}});
+    });
+    document.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){tasks=tasks.filter(function(t){return t.id!==Number(b.getAttribute('data-del'))});render()})});
+    document.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){document.getElementById('f-col').value=b.getAttribute('data-add');modal.classList.add('open')})});
+  }
+  document.getElementById('new-task').addEventListener('click',function(){modal.classList.add('open')});
+  document.getElementById('cancel-task').addEventListener('click',function(){modal.classList.remove('open')});
+  modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open')});
+  document.getElementById('task-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    tasks.push({id:nextId++,title:document.getElementById('f-title').value.trim(),desc:document.getElementById('f-desc').value.trim()||'No notes yet.',tag:document.getElementById('f-tag').value,prio:document.getElementById('f-prio').value,who:'ME',due:'Today',col:document.getElementById('f-col').value});
+    this.reset();modal.classList.remove('open');render();
+  });
+  document.getElementById('search').addEventListener('input',function(e){query=e.target.value.trim().toLowerCase();render()});
+  document.getElementById('tag-filter').addEventListener('change',function(e){tag=e.target.value;render()});
+  document.getElementById('reset-board').addEventListener('click',function(){tasks=INITIAL.map(function(t){return Object.assign({},t)});query='';tag='all';document.getElementById('search').value='';document.getElementById('tag-filter').value='all';render()});
+  document.querySelectorAll('[data-board]').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('[data-board]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    document.getElementById('board-title').textContent=(b.getAttribute('data-board')==='Sprint 24'?'Autumn Release · Sprint 24':b.getAttribute('data-board')+' · Autumn Release');
+  })});
+  render();
+})();
+</script>
+</body>
+</html>

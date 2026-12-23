@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIMBUS</title>
+<style>
+:root{--paper:#eef2f3;--card:#f8fafb;--ink:#142635;--muted:#5d7483;--line:#cbd7dd;--blue:#3f7396;--rust:#c4633e;--sky:#d9e6ec}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.utility{background:var(--ink);color:#b8ccd6;padding:7px 0}
+.utility .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8ed0a5;margin-right:7px;vertical-align:middle}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand svg{width:44px;height:34px}
+.brand b{font-size:1.55rem;letter-spacing:.24em;font-weight:700}
+.brand small{display:block;font-size:.6rem;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+nav{display:flex;gap:26px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;padding-bottom:3px;border-bottom:2px solid transparent}
+nav a:hover,nav a.active{border-color:var(--rust)}
+.hero{background:var(--sky);border-bottom:1px solid var(--line);padding:42px 0 36px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.eyebrow{color:var(--rust);font-weight:700}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;margin:10px 0 8px;letter-spacing:-.02em}
+.hero .sub{color:var(--muted);max-width:44ch;margin:0 0 22px;font-size:1rem}
+.readout{display:flex;align-items:flex-start;gap:22px;flex-wrap:wrap}
+.temp{font-size:clamp(4.5rem,12vw,7.6rem);line-height:.9;font-weight:200;letter-spacing:-.06em;font-family:"Helvetica Neue",Arial,sans-serif}
+.cond{font-family:Georgia,serif;font-size:1.3rem;margin-top:8px}
+.cond small{display:block;font-family:ui-monospace,monospace;font-size:.7rem;color:var(--muted);letter-spacing:.08em;margin-top:6px;text-transform:uppercase}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:8px 14px;font-size:.78rem;cursor:pointer;letter-spacing:.04em}
+.chip:hover{border-color:var(--blue)}
+.chip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.chip.unit{padding:8px 11px;font-family:ui-monospace,monospace}
+.diagram{background:var(--card);border:1px solid var(--line);padding:16px}
+.diagram-head{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:10px;color:var(--muted)}
+.diagram svg{width:100%;height:auto;display:block}
+.data-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.data-row div span{display:block;color:var(--muted)}
+.data-row div strong{font-family:ui-monospace,monospace;font-size:.95rem;font-weight:500}
+.alert{background:#f6e7df;border:1px solid #dfb79f;border-left:5px solid var(--rust);padding:14px 18px;margin:22px 0;display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.alert b{color:#8e3d20}
+.alert p{margin:4px 0 0;font-size:.9rem}
+.alert button{background:none;border:1px solid #c98e70;color:#8e3d20;padding:6px 10px;cursor:pointer;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+section{padding:34px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:20px;flex-wrap:wrap}
+h2{font-family:Georgia,serif;font-size:1.55rem;font-weight:400;margin:0}
+.sec-head span{color:var(--muted)}
+.hourly{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;overflow-x:auto;padding-bottom:6px}
+.hour{background:var(--card);border:1px solid var(--line);padding:12px 10px;min-width:96px;text-align:center}
+.hour .h{color:var(--muted)}
+.hour .glyph{font-size:1.3rem;margin:8px 0;color:var(--blue)}
+.hour .t{font-family:Georgia,serif;font-size:1.35rem}
+.hour .rain{color:var(--muted);font-size:.68rem;margin-top:4px}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:30px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--ink);padding:8px 6px}
+td{padding:10px 6px;border-bottom:1px solid var(--line)}
+.bar{height:6px;background:var(--sky);position:relative;min-width:70px}
+.bar i{display:block;height:100%;background:var(--blue)}
+.notes{background:var(--card);border:1px solid var(--line);padding:20px}
+.notes h3{font-family:Georgia,serif;font-weight:400;font-size:1.2rem;margin:0 0 8px}
+.notes p{font-size:.88rem;color:var(--muted);margin:0 0 14px}
+.notes .sig{border-top:1px solid var(--line);padding-top:10px;color:var(--ink)}
+footer{background:var(--ink);color:#b8ccd6;padding:30px 0;margin-top:20px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px;font-size:.82rem}
+.foot b{color:#fff;letter-spacing:.16em}
+.foot a{color:#b8ccd6;text-decoration:none;display:block;margin:5px 0}
+.foot a:hover{color:#fff}
+.foot p{margin:8px 0}
+@media(max-width:860px){.hero-grid,.two,.foot{grid-template-columns:1fr}.hourly{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:480px){.wrap{padding:0 16px}.mast{padding:14px 0}nav{gap:14px}.hourly{grid-template-columns:repeat(2,1fr)}.hero{padding:28px 0}.data-row{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="utility"><div class="wrap"><span><span class="dot"></span>LIVE TELEMETRY · NORTH ATLANTIC SECTOR</span><span class="mono" id="stamp">STATION 04 · 64°08′N 21°56′W</span></div></div>
+<header><div class="wrap mast">
+  <a class="brand" href="#top"><svg viewBox="0 0 64 44" fill="none" aria-hidden="true"><path d="M6 30h34a9 9 0 0 0 1-18 13 13 0 0 0-25-2A10 10 0 0 0 6 30Z" stroke="#142635" stroke-width="2"/><path d="M4 38h46M12 42h28" stroke="#c4633e" stroke-width="1.5"/></svg><span><b>NIMBUS</b><small>Nordic Weather Bureau · Est. 1928</small></span></a>
+  <nav><a href="#forecast" class="active">Forecast</a><a href="#alerts">Alerts</a><a href="#stations">Stations</a><a href="#journal">Field Notes</a></nav>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="mono eyebrow" id="eyebrow">Current conditions · Reykjavík</div>
+    <h1 id="cityTitle">Reykjavík</h1>
+    <p class="sub" id="citySub">Low stratus lifting off Faxaflói by midday, with a brisk northwesterly holding the air clean and cold.</p>
+    <div class="readout">
+      <div class="temp" id="temp">4°</div>
+      <div class="cond"><span id="condition">Overcast, clearing</span><small id="meta">Feels like 0° · Wind 24 km/h NW · Humidity 78%</small></div>
+    </div>
+    <div class="controls" id="cityBtns"></div>
+    <div class="controls">
+      <button class="chip unit on" data-unit="c">°C</button><button class="chip unit" data-unit="f">°F</button>
+      <button class="chip" id="refresh">↻ Update reading</button>
+    </div>
+  </div>
+  <div class="diagram">
+    <div class="diagram-head mono"><span>SYNOPTIC SECTION</span><span id="diagramCity">RVK · 04</span></div>
+    <svg viewBox="0 0 380 210" aria-label="Weather front diagram">
+      <rect width="380" height="210" fill="#eef2f3"/>
+      <path d="M0 150 Q60 130 120 146 T250 138 T380 150" fill="none" stroke="#3f7396" stroke-width="1.5"/>
+      <path d="M0 168 Q80 150 160 164 T380 160" fill="none" stroke="#3f7396" stroke-width="1" stroke-dasharray="4 4"/>
+      <path d="M20 60 Q80 30 140 62 T270 54 T370 66" fill="none" stroke="#8ba7b8" stroke-width="1"/>
+      <path d="M20 82 Q90 55 150 84 T280 74 T370 86" fill="none" stroke="#8ba7b8" stroke-width="1"/>
+      <path d="M40 112c0-9 7-16 16-16 2-11 12-19 24-19 13 0 24 9 26 21 10 1 17 8 17 17H40Z" fill="#f8fafb" stroke="#142635" stroke-width="1.5"/>
+      <path d="M220 98c0-8 6-14 14-14 2-10 11-17 22-17s21 8 23 18c9 1 15 7 15 15h-74Z" fill="#f8fafb" stroke="#142635" stroke-width="1.5"/>
+      <path d="M95 130l18 8-18 8M275 116l18 8-18 8" fill="none" stroke="#c4633e" stroke-width="1.5"/>
+      <text x="14" y="24" font-size="9" font-family="monospace" fill="#5d7483">700 hPa · FRONTAL BOUNDARY</text>
+      <text x="14" y="196" font-size="9" font-family="monospace" fill="#5d7483">SEA LEVEL · 1012 hPa</text>
+    </svg>
+    <div class="data-row"><div><span class="mono">Visibility</span><strong id="dVis">18 km</strong></div><div><span class="mono">Sunrise</span><strong id="dRise">08:41</strong></div><div><span class="mono">Daylight</span><strong id="dDay">5h 12m</strong></div></div>
+  </div>
+</div></div>
+<div class="wrap" id="alerts"><div class="alert" id="alertBox"><div><span class="mono" id="alertTag">Marine advisory · Yellow</span><b id="alertTitle">Strong gusts along exposed coastlines</b><p id="alertBody">Northwesterly gusts to 68 km/h expected between 15:00 and 21:00. Small craft should remain inside sheltered harbours; ferry crossings may be delayed.</p></div><button id="dismissAlert">Dismiss notice</button></div></div>
+<section class="wrap" id="forecast">
+  <div class="sec-head"><h2>Hour by hour</h2><span class="mono" id="hourLabel">REYKJAVÍK · NEXT 8 HOURS</span></div>
+  <div class="hourly" id="hourly"></div>
+</section>
+<section class="wrap"><div class="two">
+  <div><div class="sec-head"><h2>Five-day outlook</h2><span class="mono">FORECAST RUN 06:00 UTC</span></div>
+    <table><thead><tr><th>Day</th><th>Summary</th><th>Low / High</th><th>Precip</th><th>Wind</th></tr></thead><tbody id="fiveDay"></tbody></table>
+  </div>
+  <div class="notes" id="journal"><span class="mono eyebrow">Station journal</span><h3>Reading the light at 64° north</h3><p>Winter weather here arrives sideways. Our barometers tell only half the story; the rest is written in the low amber band that sits above the harbour before a southerly gale, and in the way the gulls turn inland an hour ahead of the front.</p><p>This week's log records a run of quiet high pressure broken by a single sharp trough moving northeast from the Denmark Strait. Expect rapid changes in cloud height rather than steady rain.</p><div class="sig mono">Filed by Elin Jónsdóttir · Duty Forecaster</div></div>
+</div></section>
+<section class="wrap" id="stations"><div class="sec-head"><h2>Our observing stations</h2><span class="mono">4 ACTIVE SITES · 1 MINUTE SAMPLING</span></div>
+  <div class="hourly" id="stationCards"></div>
+</section>
+</main>
+<footer><div class="wrap foot"><div><b>NIMBUS</b><p>Old Harbour House, Grandagarður 14, 101 Reykjavík<br>Open daily 07:00–22:00 · Observations archived since 1928</p></div><div><b class="mono">Services</b><a href="#forecast">Public forecast bulletins</a><a href="#alerts">Marine &amp; road warnings</a><a href="#stations">Station directory</a></div><div><b class="mono">Colophon</b><p class="mono">Barometer house · Aneroid 1904<br>Wind vane · Cu-Ni, 12 m mast<br>Printed on demand, no cookies kept.</p></div></div></footer>
+<script>(function(){
+var cities=[
+ {id:"RVK",name:"Reykjavík",coords:"64°08′N 21°56′W",temp:4,cond:"Overcast, clearing",feels:0,wind:"24 km/h NW",hum:78,vis:"18 km",rise:"08:41",day:"5h 12m",sub:"Low stratus lifting off Faxaflói by midday, with a brisk northwesterly holding the air clean and cold.",alert:{tag:"Marine advisory · Yellow",title:"Strong gusts along exposed coastlines",body:"Northwesterly gusts to 68 km/h expected between 15:00 and 21:00. Small craft should remain inside sheltered harbours; ferry crossings may be delayed."},hours:[["09:00","☁",4,10],["10:00","◐",5,10],["11:00","☀",6,5],["12:00","☀",7,5],["13:00","◐",6,10],["14:00","☁",5,20],["15:00","☂",4,55],["16:00","☂",3,60]],days:[["Mon","Clouds lifting","2 / 7","20%","24 NW"],["Tue","Bright spells","1 / 6","10%","18 N"],["Wed","Sleet showers","0 / 4","65%","32 NW"],["Thu","Clear &amp; crisp","-2 / 3","5%","14 N"],["Fri","Cloud build","1 / 5","30%","22 SW"]]},
+ {id:"AKR",name:"Akureyri",coords:"65°41′N 18°06′W",temp:-2,cond:"Snow flurries",feels:-8,wind:"19 km/h N",hum:86,vis:"9 km",rise:"09:02",day:"4h 48m",sub:"Cold northerly funneling down Eyjafjörður; inland valleys hold a thin dusting of fresh snow through the afternoon.",alert:{tag:"Road caution · Yellow",title:"Icy surfaces on Route 1 north of Vadlaheiði",body:"Freezing temperatures on untreated side roads. Studded tyres recommended after dusk; visibility may drop in blowing snow."},hours:[["09:00","☂",-2,70],["10:00","❄",-2,65],["11:00","❄",-1,55],["12:00","☁",-1,30],["13:00","◐",0,10],["14:00","☁",-1,20],["15:00","❄",-2,60],["16:00","❄",-3,70]],days:[["Mon","Snow flurries","-6 / -1","70%","19 N"],["Tue","Valley fog","-8 / -2","25%","9 NE"],["Wed","Crisp sun","-9 / -3","5%","12 E"],["Thu","Cloudy","-5 / 0","35%","20 S"],["Fri","Light snow","-4 / 1","55%","16 SW"]]},
+ {id:"BGW",name:"Bergen",coords:"60°23′N 05°19′E",temp:8,cond:"Rain bands",feels:5,wind:"31 km/h SW",hum:92,vis:"11 km",rise:"08:52",day:"7h 06m",sub:"A mild Atlantic front crosses the fjord twice today; sheltered streets stay wet while the hillside catches squalls.",alert:{tag:"Wind advisory · Amber",title:"Exposed gusts on coastal bridges",body:"Southwesterly gusts up to 82 km/h on the Askøy and Sotra bridges between 14:00 and 20:00. Secure loose garden furniture."},hours:[["09:00","☂",8,85],["10:00","☂",9,90],["11:00","☁",9,45],["12:00","☀",11,15],["13:00","◐",11,20],["14:00","☂",10,75],["15:00","☂",9,85],["16:00","☁",8,40]],days:[["Mon","Rain bands","5 / 11","85%","31 SW"],["Tue","Showers","4 / 9","60%","24 W"],["Wed","Bright breaks","3 / 8","25%","16 NW"],["Thu","Overcast","4 / 9","40%","22 SW"],["Fri","Steady rain","6 / 11","90%","36 S"]]},
+ {id:"TOS",name:"Tromsø",coords:"69°38′N 18°57′E",temp:-5,cond:"Polar twilight",feels:-11,wind:"14 km/h E",hum:74,vis:"24 km",rise:"10:48",day:"2h 51m",sub:"Blue-hour light over the sound with low ice crystals; harbour lamps reflect off glassy water until the early afternoon.",alert:{tag:"Cold notice · Information",title:"Sharp overnight dip on inner fjords",body:"Temperatures near -14°C inland after midnight. Check vehicle coolant and allow extra time for harbour stairs to de-ice."},hours:[["09:00","◐",-6,10],["10:00","☀",-5,5],["11:00","☀",-4,5],["12:00","◐",-4,5],["13:00","☁",-5,10],["14:00","☁",-5,15],["15:00","◐",-6,10],["16:00","☀",-7,5]],days:[["Mon","Polar twilight","-11 / -4","10%","14 E"],["Tue","Clear","-13 / -6","5%","9 E"],["Wed","Ice haze","-10 / -5","15%","11 SE"],["Thu","Cloud edge","-8 / -3","35%","18 S"],["Fri","Light snow","-7 / -2","50%","20 SW"]]}
+];
+var unit="c",active=0,alertVisible=true;
+function conv(t){return unit==="c"?t:Math.round(t*9/5+32)}
+function fmt(t){return conv(t)+"°"}
+function render(){
+ var c=cities[active];
+ document.getElementById("eyebrow").textContent="Current conditions · "+c.name+" · "+c.coords;
+ document.getElementById("cityTitle").textContent=c.name;
+ document.getElementById("citySub").textContent=c.sub;
+ document.getElementById("temp").textContent=fmt(c.temp);
+ document.getElementById("condition").textContent=c.cond;
+ document.getElementById("meta").textContent="Feels like "+fmt(c.feels)+" · Wind "+c.wind+" · Humidity "+c.hum+"%";
+ document.getElementById("diagramCity").textContent=c.id+" · "+c.coords;
+ document.getElementById("dVis").textContent=c.vis;
+ document.getElementById("dRise").textContent=c.rise;
+ document.getElementById("dDay").textContent=c.day;
+ document.getElementById("hourLabel").textContent=c.name.toUpperCase()+" · NEXT 8 HOURS";
+ document.getElementById("stamp").textContent="STATION "+c.id+" · "+c.coords;
+ document.getElementById("alertTag").textContent=c.alert.tag;
+ document.getElementById("alertTitle").textContent=c.alert.title;
+ document.getElementById("alertBody").textContent=c.alert.body;
+ document.getElementById("alertBox").style.display=alertVisible?"flex":"none";
+ document.getElementById("cityBtns").innerHTML="";
+ cities.forEach(function(x,i){var b=document.createElement("button");b.className="chip"+(i===active?" on":"");b.textContent=x.name;b.onclick=function(){active=i;alertVisible=true;render()};document.getElementById("cityBtns").appendChild(b)});
+ document.getElementById("hourly").innerHTML=c.hours.map(function(h){return '<div class="hour"><div class="h mono">'+h[0]+'</div><div class="glyph">'+h[1]+'</div><div class="t">'+fmt(h[2])+'</div><div class="rain mono">'+h[3]+'% precip</div></div>'}).join("");
+ document.getElementById("fiveDay").innerHTML=c.days.map(function(d){return '<tr><td><b>'+d[0]+'</b></td><td>'+d[1]+'</td><td class="mono">'+fmt(parseInt(d[2],10))+' / '+fmt(parseInt(d[2].split(" / ")[1],10))+'</td><td>'+d[3]+'</td><td class="mono">'+d[4]+'</td></tr>'}).join("");
+ document.getElementById("stationCards").innerHTML=cities.map(function(x){return '<div class="hour" style="text-align:left;min-width:0"><div class="mono" style="color:#c4633e">'+x.id+'</div><b style="font-family:Georgia,serif;font-size:1.1rem">'+x.name+'</b><div class="mono" style="color:#5d7483;margin:4px 0">'+x.coords+'</div><div class="mono">'+fmt(x.temp)+' · '+x.cond+'</div></div>'}).join("");
+}
+document.querySelectorAll(".unit").forEach(function(b){b.onclick=function(){unit=b.getAttribute("data-unit");document.querySelectorAll(".unit").forEach(function(x){x.classList.remove("on")});b.classList.add("on");render()}});
+document.getElementById("dismissAlert").onclick=function(){alertVisible=false;document.getElementById("alertBox").style.display="none"};
+document.getElementById("refresh").onclick=function(){var b=this;b.textContent="✓ Reading updated";setTimeout(function(){b.textContent="↻ Update reading"},1600)};
+document.querySelectorAll("nav a").forEach(function(a){a.onclick=function(){document.querySelectorAll("nav a").forEach(function(x){x.classList.remove("active")});a.classList.add("active")}});
+render();
+})();</script>
+</body>
+</html>

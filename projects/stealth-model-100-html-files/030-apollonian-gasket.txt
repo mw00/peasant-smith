@@ -1,5 +1,0 @@
-TITLE: Apollonian Gasket
-PROMPT: Pack circles inside circles until the gaps between them are themselves packed forever, each one tangent to its neighbours with exact curvature. Compose it like an illuminated manuscript diagram on a dark mineral ground: chalk rims, ochre and faded rose fills, and small bend numerals engraved in the largest discs. Clicking any circle should invert the entire packing through that circle, sending the whole tangent world turning inside out while preserving every tangency.
-DESCRIPTION: An exact Apollonian circle packing built by Descartes quadruple reflection, with Möbius circle inversion on click, pan and zoom, and engraved curvature labels.
-TECHNIQUES: Descartes circle theorem, bend-center quadruple reflection, circle inversion Möbius transform, tangent packing enumeration, curvature annotation
-INTERACTION: Click a circle to invert the entire packing through it; drag to pan; wheel to zoom; r restores the original gasket; +/- changes circle count; n toggles bend numerals.

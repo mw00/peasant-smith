@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Island of Sleep</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#efe5cd;color:#2b3d42;font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.cap{font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+header{background:#efe5cd;border-bottom:2px solid #2b3d42;position:sticky;top:0;z-index:20}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.brand b{font-size:22px;font-weight:normal;display:block}
+.brand small{display:block;color:#6d7f82}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+nav a{border-bottom:1px solid transparent;padding:3px 0}
+nav a:hover{border-color:#b86b5a;color:#b86b5a}
+.hero{padding:56px 0 46px;border-bottom:1px solid #c9bda1;display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+.hero h1{font-size:clamp(36px,5.8vw,64px);font-weight:normal;line-height:1.03;margin:12px 0 18px;letter-spacing:-.02em}
+.hero h1 em{color:#b86b5a;font-style:italic}
+.hero p{font-size:16px;color:#4c5e61;max-width:46ch;margin:0 0 24px}
+.btn{display:inline-block;border:1px solid #2b3d42;padding:10px 18px;background:none;cursor:pointer;color:#2b3d42;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.btn:hover{background:#2b3d42;color:#efe5cd}
+.btn.rose{background:#b86b5a;border-color:#b86b5a;color:#fff6ec}
+.compass{height:250px;border:1px solid #c9bda1;background:#e5dbc1;display:grid;place-items:center;position:relative}
+.compass .cap{position:absolute;top:12px;left:14px;color:#6d7f82}
+.compass .foot{position:absolute;bottom:10px;right:14px;font-size:11px;font-style:italic;color:#6d7f82}
+.section{padding:54px 0;border-bottom:1px solid #c9bda1}
+.shead{margin-bottom:22px}
+.shead h2{font-weight:normal;font-size:clamp(25px,3.4vw,36px);margin:5px 0 0}
+.mapwrap{display:grid;grid-template-columns:1.4fr .6fr;gap:22px;align-items:start}
+.mapframe{background:#7fa6b0;border:1px solid #2b3d42;padding:10px;position:relative;overflow:hidden;box-shadow:6px 6px 0 #d9cdb1}
+.mapframe svg{width:100%;height:auto;display:block;transform-origin:center center;transition:transform .25s}
+.zoom{position:absolute;top:18px;right:18px;display:flex;gap:5px;z-index:3}
+.zoom button{width:32px;height:32px;border:1px solid #2b3d42;background:#efe5cd;color:#2b3d42;cursor:pointer;font-family:"Courier New",monospace;font-size:15px}
+.zoom button:hover{background:#2b3d42;color:#efe5cd}
+.region-hit{cursor:pointer;transition:opacity .2s}
+.region-hit:hover{opacity:.82}
+.panel{background:#f7f0dd;border:1px solid #c9bda1;padding:20px;min-height:320px}
+.panel .cap{color:#b86b5a}
+.panel h3{font-size:26px;font-weight:normal;margin:6px 0 8px}
+.panel p{font-size:14px;color:#4c5e61}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;font-size:12.5px;margin-top:16px;border-top:1px solid #d8ccb2;padding-top:12px}
+.panel dt{font-family:"Trebuchet MS",Arial,sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#6d7f82}
+.panel dd{margin:0}
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.leg{background:#f7f0dd;border:1px solid #c9bda1;padding:14px;font-size:13px;color:#4c5e61}
+.leg svg{display:block;margin-bottom:8px}
+.leg b{display:block;font-weight:normal;font-size:16px;color:#2b3d42;margin-bottom:3px}
+.voyages{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.voy{border-top:3px solid #b86b5a;padding-top:14px;font-size:13.5px;color:#4c5e61}
+.voy .cap{color:#b86b5a}
+.voy h3{font-size:20px;font-weight:normal;color:#2b3d42;margin:5px 0}
+footer{background:#2b3d42;color:#dce5e2;padding:40px 0 24px;font-size:13px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+footer h4{color:#e2a292;margin:0 0 10px}
+footer p{color:#b2c5c6;margin:0 0 8px}
+footer a{border-bottom:1px dotted #6f8a8c}
+.fbot{border-top:1px solid #40595c;margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:900px){.hero,.mapwrap,.legend,.voyages,.foot{grid-template-columns:1fr}.legend{grid-template-columns:repeat(2,1fr)}.section{padding:40px 0}}
+@media(max-width:420px){.legend{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#2b3d42" stroke-width="1.2"/><path d="M16 2l3 11 11 3-11 3-3 11-3-11-11-3 11-3z" fill="#b86b5a"/><circle cx="16" cy="16" r="2" fill="#efe5cd"/></svg><span><b>The Island of Sleep</b><small class="cap">A chart of the drowsing archipelago</small></span></a>
+  <nav><a href="#map">The map</a><a href="#legend">Legend</a><a href="#voyages">Voyages</a><a href="#cartographer">Cartographer</a></nav>
+</div></header>
+<main id="top">
+<section class="wrap hero">
+  <div><div class="cap" style="color:#b86b5a">Survey sheet VII · Latitude unknown</div>
+  <h1>An island that <em>keeps its own hours.</em></h1>
+  <p>Charted in 1894 by a cartographer who fell asleep over his inkwell and woke to find the coast had moved. Explore five regions, use the glass to zoom in, and read the margin notes left behind.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn rose" href="#map">Open the map</a><a class="btn" href="#voyages">Read the voyages</a></div></div>
+  <div class="compass"><div class="cap">Meridian rose · drawn from memory</div>
+    <svg width="190" height="190" viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="84" fill="none" stroke="#2b3d42" stroke-width="1"/><circle cx="95" cy="95" r="66" fill="none" stroke="#2b3d42" stroke-width=".7" stroke-dasharray="3 3"/><g fill="#2b3d42" font-family="Georgia" font-size="13"><text x="91" y="20">N</text><text x="91" y="178">S</text><text x="168" y="100">E</text><text x="14" y="100">W</text></g><path d="M95 28l12 57 55 10-55 10-12 57-12-57-55-10 55-10z" fill="#b86b5a" opacity=".85"/><path d="M95 28l12 57-12 10z" fill="#efe5cd" opacity=".6"/><circle cx="95" cy="95" r="7" fill="#efe5cd" stroke="#2b3d42"/></svg>
+    <div class="foot">“North is wherever the sleeper turns.”</div>
+  </div>
+</section>
+<section class="section" id="map"><div class="wrap">
+  <div class="shead"><div><div class="cap" style="color:#b86b5a">01 / Interactive chart</div><h2>Select a region on the island</h2></div><p style="font-size:13px;color:#6d7f82">Use + and − to lean closer over the parchment.</p></div>
+  <div class="mapwrap"><div class="mapframe" id="mapframe">
+      <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset zoom">⌂</button></div>
+      <svg id="mapSvg" viewBox="0 0 640 440" aria-label="Fantasy map of the Island of Sleep">
+        <rect width="640" height="440" fill="#7fa6b0"/>
+        <g fill="none" stroke="#c9dce0" stroke-width="1" opacity=".55"><path d="M0 60c90-20 160 20 240 0s170-20 240 0 110 10 160 0M0 130c90-20 160 20 240 0s170-20 240 0 110 10 160 0M0 330c90-20 160 20 240 0s170-20 240 0 110 10 160 0M0 390c90-20 160 20 240 0s170-20 240 0 110 10 160 0"/></g>
+        <g fill="none" stroke="#efe5cd" stroke-width="1.2" opacity=".55"><path d="M80 220c30-100 130-160 240-150 120 10 200 70 210 150 10 80-90 150-220 150-120 0-240-50-230-150z"/><path d="M130 220c25-75 110-120 200-115 95 5 155 55 160 115 5 60-70 115-170 115-95 0-190-40-190-115z"/></g>
+        <path class="region-hit" data-r="0" d="M92 240c-10-55 30-120 100-145 30 35 45 75 40 120-35 30-85 45-140 25z" fill="#d8c9a6" stroke="#2b3d42" stroke-width="1.4"/>
+        <path class="region-hit" data-r="1" d="M192 95c40-30 110-35 165-10 15 45 5 95-30 125-60 5-115-20-135-115z" fill="#a8be9e" stroke="#2b3d42" stroke-width="1.4"/>
+        <path class="region-hit" data-r="2" d="M327 85c75-10 145 35 165 100-25 45-70 65-120 55-35-45-50-95-45-155z" fill="#c8b8c4" stroke="#2b3d42" stroke-width="1.4"/>
+        <path class="region-hit" data-r="3" d="M372 240c0-35 35-55 90-50 45 25 65 70 50 120-45 30-110 15-140-70z" fill="#d7b390" stroke="#2b3d42" stroke-width="1.4"/>
+        <path class="region-hit" data-r="4" d="M132 240c40-25 110-35 165-15 35 55 30 110-15 140-65 20-135-10-150-125z" fill="#b7cdd0" stroke="#2b3d42" stroke-width="1.4"/>
+        <g font-family="Georgia" font-size="13" fill="#2b3d42" text-anchor="middle" pointer-events="none"><text x="155" y="190">Drowsy Coast</text><text x="290" y="125">Moss Cathedral</text><text x="420" y="150">Salt Marshes</text><text x="445" y="275">Lantern Ridge</text><text x="250" y="310">The Still Basin</text></g>
+        <g fill="#b86b5a" pointer-events="none"><circle cx="170" cy="225" r="4"/><circle cx="305" cy="110" r="4"/><circle cx="425" cy="165" r="4"/><circle cx="445" cy="260" r="4"/><circle cx="250" cy="300" r="4"/></g>
+        <text x="18" y="26" font-family="Courier New" font-size="11" fill="#efe5cd">THE ISLAND OF SLEEP · SURVEY SHEET VII</text>
+        <text x="470" y="422" font-family="Georgia" font-style="italic" font-size="11" fill="#efe5cd">drawn in the small hours</text>
+      </svg>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"><div class="cap">Region 01 / 05</div><h3>The Drowsy Coast</h3><p>Long beaches of warm grey sand where the tide arrives two hours late and leaves behind shells that hum softly when held to the ear. Most visitors never quite reach the treeline.</p><dl><dt>Bearing</dt><dd>West by north</dd><dt>Notable</dt><dd>Sleeping stones, tide bells</dd><dt>Best hour</dt><dd>Just after the fourth yawn</dd></dl></aside>
+  </div>
+</div></section>
+<section class="section" id="legend"><div class="wrap">
+  <div class="shead"><div><div class="cap" style="color:#b86b5a">02 / Map legend</div><h2>Marks on the parchment</h2></div></div>
+  <div class="legend">
+    <div class="leg"><svg width="40" height="30" viewBox="0 0 40 30" aria-hidden="true"><circle cx="20" cy="15" r="6" fill="#b86b5a"/></svg><b>Red dot</b>A place where the mapmaker paused to rest.</div>
+    <div class="leg"><svg width="40" height="30" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 20c8-10 24-10 32 0" fill="none" stroke="#2b3d42" stroke-width="1.5"/></svg><b>Contour</b>Lines of equal drowsiness; they close inward toward the basin.</div>
+    <div class="leg"><svg width="40" height="30" viewBox="0 0 40 30" aria-hidden="true"><path d="M20 4v22M10 14h20" stroke="#2b3d42" stroke-width="1.5"/><circle cx="20" cy="15" r="4" fill="#efe5cd" stroke="#2b3d42"/></svg><b>Lantern</b>A ridge beacon lit only on nights without dreams.</div>
+    <div class="leg"><svg width="40" height="30" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 12c6-4 12 4 18 0s12 4 14 0M4 20c6-4 12 4 18 0s12 4 14 0" fill="none" stroke="#5f8791" stroke-width="1.5"/></svg><b>Tide wrack</b>Water that carries messages from islands not yet charted.</div>
+  </div>
+</div></section>
+<section class="section" id="voyages"><div class="wrap">
+  <div class="shead"><div><div class="cap" style="color:#b86b5a">03 / Margin notes</div><h2>Three voyages recorded</h2></div></div>
+  <div class="voyages">
+    <div class="voy"><div class="cap">Voyage I · 1894</div><h3>The inkwell crossing</h3><p>A small boat drifted onto the Drowsy Coast at dusk. The crew awoke three days later with dry boots, full water casks and no memory of having landed.</p></div>
+    <div class="voy"><div class="cap">Voyage II · 1901</div><h3>The bell beneath the moss</h3><p>Two surveyors followed a sound through the Moss Cathedral and found a bronze bell hanging from a living arch. Its clapper was a folded map of this island.</p></div>
+    <div class="voy"><div class="cap">Voyage III · 1912</div><h3>Lanterns on the ridge</h3><p>On the longest night, forty lamps appeared along Lantern Ridge at once. By morning only the stone niches remained, each warm to the touch.</p></div>
+  </div>
+</div></section>
+</main>
+<footer id="cartographer"><div class="wrap"><div class="foot">
+  <div><h4>The Island of Sleep</h4><p>Cabinet of Maps, Room 3<br>11 Quill Street, Edinburgh EH1 2QX</p><p>Open when the bell rings · Otherwise by candle</p></div>
+  <div><h4>Consult the chart</h4><p><a href="#map">Interactive map</a><br><a href="#legend">Legend</a><br><a href="#voyages">Voyages</a><br><a href="#top">Fold the map</a></p></div>
+  <div><h4>Cartographer's note</h4><p>Coordinates are deliberately withheld. Any island that can be fixed precisely on a chart ceases to be the Island of Sleep and becomes merely a place with a tide table.</p></div>
+</div><div class="fbot"><span>Survey sheet VII · Drawn in the small hours</span><span>© The Island of Sleep · Chart room 2026</span></div></div></footer>
+<script>(()=>{
+  var regions=[
+    ['The Drowsy Coast','Long beaches of warm grey sand where the tide arrives two hours late and leaves behind shells that hum softly when held to the ear. Most visitors never quite reach the treeline.','West by north','Sleeping stones, tide bells','Just after the fourth yawn'],
+    ['Moss Cathedral','A vault of living cedar and hanging lichen where no footfall makes a sound. Light enters in slow green columns, and the oldest trees are said to dream in century-long spans.','North','Bronze bell, root arches','Mid-morning, before the dew lifts'],
+    ['The Salt Marshes','Shallow pans of rose-tinted water crossed by wooden causeways that appear only at low tide. Herons stand here for hours without ever turning their heads.','East by north','Causeway markers, salt glass','When the wind falls silent'],
+    ['Lantern Ridge','A spine of dark rock crowned with forty empty niches. Once a year, without warning, each niche holds a small steady flame that casts no shadow.','East by south','Stone niches, echo shelf','The night without dreams'],
+    ['The Still Basin','A circular lake at the island&rsquo;s heart whose surface never shows a ripple, although rain falls upon it. Leaning over the edge makes a person remember a holiday they never took.','Centre','Reflection stone, quiet reeds','Any hour; all hours']
+  ];
+  var scale=1,frame=document.getElementById('mapframe'),svg=document.getElementById('mapSvg'),panel=document.getElementById('panel');
+  function setScale(v){scale=Math.max(0.8,Math.min(2.4,v));svg.style.transform='scale('+scale+')';frame.setAttribute('data-zoom',scale.toFixed(1))}
+  document.getElementById('zin').addEventListener('click',function(){setScale(scale+0.3)});
+  document.getElementById('zout').addEventListener('click',function(){setScale(scale-0.3)});
+  document.getElementById('zreset').addEventListener('click',function(){setScale(1)});
+  document.querySelectorAll('.region-hit').forEach(function(p){p.addEventListener('click',function(){var r=regions[parseInt(p.getAttribute('data-r'),10)],i=parseInt(p.getAttribute('data-r'),10);
+    panel.innerHTML='<div class="cap">Region 0'+(i+1)+' / 05</div><h3>'+r[0]+'</h3><p>'+r[1]+'</p><dl><dt>Bearing</dt><dd>'+r[2]+'</dd><dt>Notable</dt><dd>'+r[3]+'</dd><dt>Best hour</dt><dd>'+r[4]+'</dd></dl>';
+  })});
+})();</script>
+</body>
+</html>

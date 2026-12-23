@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE ARCHIVIST</title>
+<style>
+:root{--bg:#161412;--panel:#201c18;--paper:#ece2cd;--ink:#2b241c;--muted:#988a74;--brass:#b48c4a;--red:#8d392c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--paper);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid #3b3227;background:#12100e}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--paper)}
+.brand svg{width:38px;height:38px}
+.brand b{font-size:1.3rem;letter-spacing:.24em;font-weight:400}
+.brand small{display:block;font-family:ui-monospace,monospace;font-size:.59rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#b7a88f;text-decoration:none;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-family:ui-monospace,monospace;border-bottom:2px solid transparent;padding-bottom:3px}
+nav a:hover,nav a.on{color:#fff;border-color:var(--brass)}
+.hero{padding:38px 0 32px;border-bottom:1px solid #3b3227;background:radial-gradient(circle at 78% 30%,#2e2519 0%,#161412 62%)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center}
+.kicker{color:var(--brass)}
+h1{font-size:clamp(2.5rem,6vw,4.1rem);font-weight:400;letter-spacing:.06em;line-height:1.02;margin:8px 0 12px}
+.lead{color:#c9bda7;font-size:1rem;max-width:54ch;margin:0 0 18px}
+.story{color:#a99b84;font-size:.9rem;max-width:56ch;margin:0 0 22px;border-left:2px solid var(--brass);padding-left:16px}
+.btn{background:var(--brass);border:1px solid var(--brass);color:#161412;padding:11px 22px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:none;color:var(--paper);border-color:#5c5040}
+.clockbox{background:var(--panel);border:1px solid var(--brass);padding:20px;text-align:center}
+.clockbox .mono{color:var(--brass)}
+#timer{font-family:ui-monospace,monospace;font-size:clamp(2.8rem,7vw,4rem);letter-spacing:.04em;line-height:1.2;margin:10px 0}
+#phase{color:#b7a88f;font-size:.85rem;min-height:1.4em}
+.clockbox .penalty{font-family:ui-monospace,monospace;font-size:.66rem;color:var(--muted);border-top:1px solid #3b3227;padding-top:10px;margin-top:10px}
+section{padding:36px 0;border-bottom:1px solid #3b3227}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--brass);padding-bottom:9px;margin-bottom:18px}
+h2{font-weight:400;font-size:1.65rem;margin:0}
+.sec-head span{color:var(--muted)}
+.exhibits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.exhibit{background:var(--panel);border:1px solid #463b2c;padding:18px;cursor:pointer;transition:border-color .2s}
+.exhibit:hover,.exhibit.on{border-color:var(--brass)}
+.exhibit .mono{color:var(--brass)}
+.exhibit h3{font-size:1.12rem;font-weight:400;margin:8px 0 6px}
+.exhibit p{font-size:.84rem;color:#a99b84;margin:0}
+.exhibit .seal{width:34px;height:34px;border-radius:50%;border:1px solid var(--brass);display:flex;align-items:center;justify-content:center;color:var(--brass);font-family:ui-monospace,monospace;font-size:.7rem;margin-bottom:10px}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+.dossier{background:var(--paper);color:var(--ink);padding:24px;border:1px solid var(--brass);position:relative}
+.dossier:before{content:"";position:absolute;inset:6px;border:1px solid rgba(43,36,28,.25);pointer-events:none}
+.dossier .mono{color:var(--red)}
+.dossier h3{font-size:1.3rem;font-weight:400;margin:8px 0 12px}
+.dossier p{font-size:.92rem;margin:0 0 12px}
+.dossier .quote{font-style:italic;border-left:2px solid var(--red);padding-left:12px;color:#5c4b3c}
+.lock{background:var(--panel);border:1px solid #463b2c;padding:22px}
+.lock h3{font-weight:400;font-size:1.25rem;margin:0 0 6px}
+.lock p{font-size:.85rem;color:#a99b84;margin:0 0 14px}
+.codeform{display:flex;gap:8px;flex-wrap:wrap}
+.codeform input{flex:1;min-width:130px;background:#12100e;border:1px solid var(--brass);color:var(--paper);padding:10px 14px;font-family:ui-monospace,monospace;font-size:1.15rem;letter-spacing:.25em;text-align:center}
+.status{font-family:ui-monospace,monospace;font-size:.7rem;color:var(--brass);min-height:1.4em;margin-top:10px}
+.hints{margin-top:18px;border-top:1px solid #463b2c;padding-top:14px}
+.hintlist{font-size:.84rem;color:#c9bda7}
+.hintlist div{border-top:1px dashed #463b2c;padding:8px 0}
+.hintlist b{color:var(--brass);font-family:ui-monospace,monospace;font-size:.66rem;letter-spacing:.1em;margin-right:8px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rule{border-top:2px solid var(--brass);padding-top:10px}
+.rule h3{font-size:1rem;font-weight:400;margin:0 0 5px}
+.rule p{font-size:.82rem;color:#a99b84;margin:0}
+footer{background:#12100e;color:#988a74;padding:28px 0;font-size:.8rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.foot b{color:var(--paper);font-weight:400;letter-spacing:.18em}.foot a{color:#988a74;text-decoration:none;display:block;margin:5px 0}.foot p{margin:8px 0}
+@media(max-width:880px){.hero-grid,.two,.foot{grid-template-columns:1fr}.exhibits,.rules{grid-template-columns:1fr}}
+@media(max-width:480px){.wrap{padding:0 15px}.mast{padding:12px 0}nav{gap:12px}.hero{padding:26px 0}.dossier{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <a class="brand" href="#top"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#8d392c" stroke="#b48c4a" stroke-width="1.5"/><circle cx="20" cy="20" r="12" fill="none" stroke="#ece2cd" stroke-width=".8" opacity=".6"/><path d="M20 11v18M11 20h18" stroke="#ece2cd" stroke-width="1.2"/><text x="20" y="23" text-anchor="middle" font-size="8" font-family="Georgia,serif" fill="#ece2cd">A</text></svg><span><b>THE ARCHIVIST</b><small>Municipal Archive · Room III · 1894</small></span></a>
+  <nav><a href="#story" class="on">The Story</a><a href="#exhibits">The Room</a><a href="#clues">Clue Desk</a><a href="#rules">House Rules</a></nav>
+</div></header>
+<main id="top">
+<div class="hero" id="story"><div class="wrap hero-grid"><div>
+  <div class="mono kicker">An investigation in one room · 60 minutes</div>
+  <h1>The Archivist</h1>
+  <p class="lead">On the evening of 14 October 1894, the town's chief archivist vanished from Room III, leaving the door locked from inside and a ledger open to a blank page.</p>
+  <p class="story">You have been let into the room with fifteen minutes on the wall clock. Three exhibits remain on the table: a water-stained ledger, an unsent letter and a brass pocket clock. Find the combination to the cabinet, recover the missing folio, and put the archive right before the bell.</p>
+  <button class="btn" id="startBtn">Begin investigation</button> <button class="btn ghost" id="resetBtn">Start over</button>
+</div><div class="clockbox"><div class="mono">TIME REMAINING</div><div id="timer">15:00</div><div id="phase">Clock stopped · press Begin investigation</div><div class="penalty">Hints cost one minute each · Inspector on call via the brass bell</div></div></div></div>
+<section class="wrap" id="exhibits"><div class="sec-head"><h2>Exhibits on the table</h2><span class="mono" id="exhibitStatus">SELECT AN EXHIBIT TO INSPECT</span></div>
+  <div class="exhibits" id="exhibitCards"></div>
+</section>
+<section class="wrap" id="clues"><div class="two">
+  <div class="dossier" id="dossier"><span class="mono">Exhibit I · The Waxed Ledger</span><h3>A page torn from the 1894 register</h3><p>The entry for 14 October has been cut out with a razor, leaving only the year and a column of figures that do not add up: 18, 94, 4, 2, 7, 1. Beneath it, in pencil, someone wrote: <i>“Count the year twice, then read the last four.”</i></p><p class="quote">“Whoever closes the cabinet must first know when the door was shut.”</p><div class="mono" style="margin-top:16px">Select another exhibit to compare its markings.</div></div>
+  <div class="lock"><span class="mono" style="color:var(--brass)">The brass cabinet</span><h3 id="lockTitle">Locked · Four-digit dial</h3><p id="lockDesc">Enter the combination you have deduced from the exhibits. The dial accepts numbers only.</p>
+    <form class="codeform" id="codeForm"><input id="code" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="Four digit code"><button class="btn" type="submit">Try dial</button></form>
+    <div class="status" id="status">Awaiting the first attempt.</div>
+    <div class="hints"><span class="mono" style="color:var(--brass)">Hint system · +1 min per hint</span><div class="hintlist" id="hintList"><div><b>HINT 1</b>Read the torn date in the ledger again. The year is written twice in the margin.</div></div><button class="btn ghost" id="hintBtn" style="margin-top:12px;padding:8px 14px">Request next hint</button></div>
+  </div>
+</div></section>
+<section class="wrap" id="rules"><div class="sec-head"><h2>House rules</h2><span class="mono">PLEASE READ BEFORE ENTERING</span></div>
+  <div class="rules"><div class="rule"><h3>One room, one hour</h3><p>Your sixty minutes begin when the archivist closes the door. The wall clock above the cabinet is the only clock in the room.</p></div><div class="rule"><h3>Everything may be moved</h3><p>Open drawers, lift paperweights and read every margin. Nothing is trapped, nailed down or hidden above shoulder height.</p></div><div class="rule"><h3>Ask for a hint</h3><p>Ring the brass bell if you stall. Each hint adds one minute to the clock; there is no shame in needing them.</p></div></div>
+</section>
+</main>
+<footer><div class="wrap foot"><div><b>THE ARCHIVIST</b><p>Old Registry House, 3 Lamp Street, York.<br>Tuesday–Sunday, 11:00–21:00 · Six players maximum per room.</p></div><div><b class="mono">Visit</b><a href="#story">The story</a><a href="#exhibits">Exhibits</a><a href="#rules">House rules</a></div><div><b class="mono">Colophon</b><p>A fictional puzzle room built for careful readers. No locks are real, and no archivist was harmed in the making of this archive.</p></div></div></footer>
+<script>(function(){
+var exhibits=[
+ {id:"I",title:"The Waxed Ledger",sub:"Water-stained register · 1894",head:"A page torn from the 1894 register",body:'The entry for 14 October has been cut out with a razor, leaving only the year and a column of figures in the margin: 18, 94, 4, 2, 7, 1. Beneath it, in pencil: “Count the year twice, then read the last four.”',quote:"“Whoever closes the cabinet must first know when the door was shut.”"},
+ {id:"II",title:"The Unsent Letter",sub:"Addressed to M. Vale, Inspector",head:"A letter folded three times, never posted",body:'“I could not bring myself to destroy the folio. If I am gone, look to the hour the clock stopped — not the hour it was wound. The hands point to the answer, but only if you read them in the order a clockmaker would: hour, then minute.”',quote:"“The clock lies only to those who do not wind it.”"},
+ {id:"III",title:"The Brass Pocket Clock",sub:"Stopped at 4:27",head:"A chronometer with a hairline crack",body:'The hands are frozen at 4:27. On the inside of the case, scratched with a pin, are four digits: 4, 2, 7, 1 — the same figures pencilled in the ledger, now in a different order. Underneath is a note: “The letter tells you the order.”',quote:"“Hour, then minute, then the margin's trailing pair.”"}
+];
+var hints=["The year the cabinet was shut appears twice in the ledger's margin: 18 and 94. Put them together.","The clock stopped at 4:27. Read the hour, then the minute, then the trailing margin figure to open the inner envelope.","The first dial is 1894; the second is 4-2-7-1."];
+var cur=0,stage=0,running=false,left=900,tick=null,penalty=0,hintsShown=1;
+function fmt(s){return Math.floor(s/60)+":"+(s%60<10?"0":"")+(s%60)}
+function renderExhibits(){
+ document.getElementById("exhibitCards").innerHTML=exhibits.map(function(e,i){return '<div class="exhibit '+(i===cur?"on":"")+'" data-i="'+i+'"><div class="seal">'+e.id+'</div><div class="mono">'+e.sub+'</div><h3>'+e.title+'</h3><p>'+e.body.slice(0,96)+'…</p></div>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".exhibit"),function(el){el.onclick=function(){cur=+el.getAttribute("data-i");renderAll()}});
+}
+function renderDossier(){
+ var e=exhibits[cur];
+ document.getElementById("dossier").innerHTML='<span class="mono">Exhibit '+e.id+' · '+e.sub+'</span><h3>'+e.head+'</h3><p>'+e.body+'</p><p class="quote">'+e.quote+'</p><div class="mono" style="margin-top:16px">Exhibits examined: '+(cur+1)+' of 3 · click another on the table</div>';
+}
+function renderHints(){
+ document.getElementById("hintList").innerHTML=hints.slice(0,hintsShown).map(function(h,i){return '<div><b>HINT '+(i+1)+'</b>'+h+'</div>'}).join("");
+ document.getElementById("hintBtn").disabled=hintsShown>=hints.length;
+ document.getElementById("hintBtn").textContent=hintsShown>=hints.length?"All hints revealed":"Request next hint (+1 min)";
+}
+function renderClock(){
+ document.getElementById("timer").textContent=fmt(left);
+ document.getElementById("phase").textContent=running?(stage===0?"Investigation under way · cabinet still locked":"Folio recovered · archive restored"):(left===900?"Clock stopped · press Begin investigation":"Clock paused");
+ document.getElementById("exhibitStatus").textContent=running?"INVESTIGATION ACTIVE · "+penalty+" MIN PENALTY":"CLOCK NOT STARTED";
+}
+function renderAll(){renderExhibits();renderDossier();renderHints();renderClock()}
+function stop(){running=false;clearInterval(tick);tick=null}
+document.getElementById("startBtn").onclick=function(){if(running)return;running=true;document.getElementById("phase").textContent="Investigation under way";tick=setInterval(function(){left--;renderClock();if(left<=0){stop();left=0;document.getElementById("status").textContent="Time expired. The bell rings and the door opens.";renderClock()}},1000)};
+document.getElementById("resetBtn").onclick=function(){stop();left=900;stage=0;penalty=0;hintsShown=1;cur=0;document.getElementById("code").value="";document.getElementById("codeForm").style.display="flex";document.getElementById("lockTitle").textContent="Locked · Four-digit dial";document.getElementById("lockDesc").textContent="Enter the combination you have deduced from the exhibits. The dial accepts numbers only.";document.getElementById("status").textContent="Awaiting the first attempt.";renderAll()};
+document.getElementById("hintBtn").onclick=function(){if(hintsShown>=hints.length)return;hintsShown++;penalty++;left=Math.max(0,left-60);renderHints();renderClock();document.getElementById("status").textContent="Hint requested · one minute deducted from the clock."};
+document.getElementById("codeForm").onsubmit=function(e){
+ e.preventDefault();if(!running){document.getElementById("status").textContent="Begin the investigation before turning the dial.";return}
+ var v=document.getElementById("code").value.trim();
+ if(stage===0&&v==="1894"){stage=1;document.getElementById("lockTitle").textContent="Cabinet open · inner envelope";document.getElementById("lockDesc").textContent="Inside is a second slip: “The hour, the minute, and the two trailing figures of the margin — in that order.”";document.getElementById("status").textContent="The lock turns. An inner envelope remains sealed.";document.getElementById("code").value="";return}
+ if(stage===1&&v==="4271"){stage=2;stop();document.getElementById("codeForm").style.display="none";document.getElementById("lockTitle").textContent="Folio recovered";document.getElementById("lockDesc").textContent="You found the missing 1894 folio behind the false back of the cabinet. The archivist's name is cleared and the room is restored.";document.getElementById("status").textContent="✓ CASE CLOSED · "+(left>0?"Solved with "+fmt(left)+" remaining":"at the last bell");document.getElementById("phase").textContent="Folio recovered · archive restored";return}
+ document.getElementById("status").textContent="The dial does not move. Check the exhibits and try again.";
+};
+document.querySelectorAll("nav a").forEach(function(a){a.onclick=function(){document.querySelectorAll("nav a").forEach(function(x){x.classList.remove("on")});a.classList.add("on")}});
+renderAll();
+})();</script>
+</body>
+</html>

@@ -1,5 +1,0 @@
-TITLE: Granular Grain Cloud
-PROMPT: Scatter thousands of tiny sonic fragments across a dark field and let them overlap into a shimmering, breathing cloud. Each visible grain should correspond to a real audible sliver of a recorded tone, with its position governing pitch and stereo place, and its size governing duration. Draw the field like a sound ecologist's spectrogram: dusk indigo ground, sand-coloured grain capsules, faint density contours, and a small source-waveform strip along the bottom. Moving a hand through the field should stir the cloud and change its timbre.
-DESCRIPTION: A Web Audio granular synthesizer with a procedurally generated source buffer, real-time grain scheduling, and a synchronized visual field of drifting grain capsules and density contours.
-TECHNIQUES: Web Audio granular synthesis, Hann-windowed buffer grains, stereo panning, procedural harmonic buffer, particle field rendering, contour isolines
-INTERACTION: Move the pointer to steer pitch and stereo position, click to begin audio, wheel to adjust grain duration, keys 1-3 choose source textures, space pauses, r regenerates the buffer.

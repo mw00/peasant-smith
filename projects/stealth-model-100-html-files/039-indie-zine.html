@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RISO / ISSUE 07</title>
+<style>
+:root{--paper:#f4f0e6;--ink:#1d1d1b;--pink:#e94b7b;--teal:#008c89;--rule:#cbc4b4;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Arial Black",Arial,Helvetica,sans-serif;line-height:1.45}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opacity:.22;background-image:radial-gradient(#1d1d1b .55px,transparent .6px);background-size:5px 5px}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+.mono{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+header{border-bottom:3px solid var(--ink);background:var(--paper);position:sticky;top:0;z-index:30}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:66px;flex-wrap:wrap}
+.logo{font-size:24px;letter-spacing:-.04em}
+.logo span{color:var(--pink)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:5px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--pink);color:var(--pink)}
+.hero{padding:clamp(40px,6vw,76px) 0;border-bottom:3px solid var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);align-items:center}
+.kicker{display:inline-block;background:var(--teal);color:var(--paper);padding:4px 10px;transform:rotate(-2deg)}
+h1{font-size:clamp(50px,8.4vw,112px);line-height:.88;letter-spacing:-.04em;text-transform:uppercase;margin:18px 0 16px}
+h1 em{font-style:normal;color:var(--pink)}
+.dek{font-family:Arial,Helvetica,sans-serif;font-size:15px;max-width:44ch;color:#3d3d38;margin:0 0 24px;line-height:1.6}
+.btn{display:inline-block;border:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:11px 18px;font-family:"Courier New",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;cursor:pointer;box-shadow:4px 4px 0 var(--pink)}
+.btn:hover{background:var(--pink);border-color:var(--pink)}
+.btn.teal{box-shadow:4px 4px 0 var(--teal)}
+.zine-cover{background:var(--paper);border:3px solid var(--ink);aspect-ratio:3/3.8;position:relative;overflow:hidden;box-shadow:12px 12px 0 var(--teal);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,3vw,30px)}
+.zine-cover:before{content:"";position:absolute;right:-40px;top:-40px;width:220px;height:220px;border-radius:50%;background:var(--pink);opacity:.9}
+.zine-cover:after{content:"";position:absolute;left:-50px;bottom:-60px;width:260px;height:260px;border-radius:50%;background:var(--teal);opacity:.85;mix-blend-mode:multiply}
+.zine-cover .top,.zine-cover .bottom{position:relative;z-index:2;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.zine-cover h2{position:relative;z-index:2;font-size:clamp(40px,6vw,74px);line-height:.9;letter-spacing:-.04em;margin:0;text-transform:uppercase}
+.zine-cover .stamp{position:absolute;top:38%;right:8%;z-index:3;border:2px solid var(--ink);background:var(--paper);padding:6px 10px;transform:rotate(9deg)}
+section{padding:clamp(46px,6vw,78px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:26px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(26px,4vw,44px);letter-spacing:-.03em;text-transform:uppercase;margin:6px 0 0}
+.sec-head .mono{color:var(--pink)}
+.spread-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.spread-tools button{border:2px solid var(--ink);background:var(--paper);padding:9px 14px;font-family:"Courier New",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;cursor:pointer}
+.spread-tools button.active{background:var(--ink);color:var(--paper)}
+.spread-tools button.reg{background:var(--pink);color:var(--ink)}
+.spread{display:grid;grid-template-columns:1fr 1fr;border:3px solid var(--ink);background:var(--paper);position:relative;min-height:380px;box-shadow:8px 8px 0 var(--ink)}
+.spread:after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;background:repeating-linear-gradient(180deg,var(--ink) 0 6px,transparent 6px 12px)}
+.page{padding:clamp(18px,3vw,32px);position:relative;overflow:hidden}
+.page h3{font-size:clamp(24px,3vw,38px);line-height:1;letter-spacing:-.03em;text-transform:uppercase;margin:0 0 14px}
+.page p{font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;margin:0 0 12px;max-width:42ch}
+.halftone{position:absolute;pointer-events:none;background-image:radial-gradient(var(--pink) 1.4px,transparent 1.5px);background-size:7px 7px;opacity:.55}
+.mis .layer{transform:translate(3px,2px)}
+.layer{transition:transform .25s}
+.teal-dot{position:absolute;background:var(--teal);mix-blend-mode:multiply;border-radius:50%}
+.fold-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.fold{aspect-ratio:3/4;border:2px solid var(--ink);background:var(--paper);padding:12px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.fold .num{position:absolute;top:8px;right:8px;font-family:"Courier New",monospace;font-size:9px;font-weight:700}
+.fold b{font-size:16px;line-height:1.05;text-transform:uppercase;letter-spacing:-.02em;position:relative;z-index:2}
+.fold span{font-family:"Courier New",monospace;font-size:9px;text-transform:uppercase;position:relative;z-index:2}
+.fold:nth-child(1){background:#f4e3e9}.fold:nth-child(2){background:#dfeae8}.fold:nth-child(3){background:#ece6d8}.fold:nth-child(4){background:#e6dfea}
+.contributors{background:var(--ink);color:var(--paper)}
+.contributors .sec-head{border-color:#6a6a63}
+.contributors .sec-head .mono{color:#f58bb0}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px)}
+.person{border-top:2px solid var(--pink);padding-top:14px}
+.person .mono{color:#7fd4cf}
+.person h3{font-size:20px;text-transform:uppercase;letter-spacing:-.02em;margin:8px 0 6px}
+.person p{font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#d4d0c6;margin:0}
+.colophon{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.sw{border:2px solid var(--ink);padding:10px 12px;background:var(--paper);font-family:"Courier New",monospace;font-size:10px;font-weight:700;text-transform:uppercase}
+.sw i{display:block;width:34px;height:18px;margin-bottom:6px}
+.form{border:3px solid var(--ink);padding:20px;background:var(--paper);box-shadow:6px 6px 0 var(--teal);display:grid;gap:12px}
+.form label{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.form input,.form select{width:100%;padding:10px 12px;border:2px solid var(--ink);background:#fffdf7;font-family:Arial,Helvetica,sans-serif;font-size:13px}
+#order-msg{font-family:"Courier New",monospace;font-size:11px;font-weight:700;color:var(--teal);min-height:1.2em}
+footer{background:var(--ink);color:#d4d0c6;border-top:8px solid var(--pink);padding:42px 0 22px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px;padding-bottom:24px;border-bottom:1px solid #565650}
+footer h4{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#f58bb0;margin:0 0 12px}
+footer p,footer li{font-family:Arial,Helvetica,sans-serif;font-size:12px;margin:0 0 7px}
+footer ul{list-style:none;padding:0;margin:0}
+.foot-b{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:16px;font-family:"Courier New",monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#9c9a92}
+@media(max-width:900px){.hero-grid,.colophon{grid-template-columns:1fr}.fold-grid{grid-template-columns:repeat(2,1fr)}.people{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.spread{grid-template-columns:1fr}.spread:after{display:none}.fold-grid{grid-template-columns:1fr 1fr}.foot-grid{grid-template-columns:1fr}nav{gap:12px}.zine-cover{box-shadow:6px 6px 0 var(--teal)}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+  <a class="logo" href="#top">RISO<span>/</span>07</a>
+  <nav><a href="#spreads">Spreads</a><a href="#fold">Folded pages</a><a href="#people">Contributors</a><a href="#order">Order</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="mono kicker">Two-colour risograph · Edition of 300</span>
+    <h1>Off <em>Grid</em></h1>
+    <p class="dek">Issue 07 is printed in fluorescent pink and teal on off-white newsprint, folded twice by hand and stapled at the spine. Inside: twelve artists working with mistakes, misregistration and the accidental beauty of a stencil that slipped.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#spreads">Flip through</a><a class="btn teal" href="#order">Order a copy · € 12</a></div>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:28px;border-top:2px solid var(--ink);padding-top:14px" class="mono">
+      <span>32 pages</span><span>2 inks</span><span>210 × 148 mm</span><span>Printed in Ghent</span>
+    </div>
+  </div>
+  <div class="zine-cover">
+    <div class="top mono"><span>ISSUE 07 · AUTUMN</span><span>FLUORO PINK + TEAL</span></div>
+    <h2>Off<br>Grid</h2>
+    <span class="stamp mono">NOT QUITE<br>ALIGNED</span>
+    <div class="bottom mono"><span>A ZINE ABOUT PRINT</span><span>EDITION 300</span></div>
+  </div>
+</div></section>
+
+<section id="spreads"><div class="wrap">
+  <div class="sec-head"><div><span class="mono">01 / Inside the issue</span><h2>Three folded spreads</h2></div><span class="mono">Toggle registration to see the slip</span></div>
+  <div class="spread-tools" id="spread-tools">
+    <button class="active" type="button" data-i="0">Spread 01</button>
+    <button type="button" data-i="1">Spread 02</button>
+    <button type="button" data-i="2">Spread 03</button>
+    <button class="reg" type="button" id="reg-btn">Registration: Off</button>
+  </div>
+  <div class="spread layer" id="spread">
+    <div class="page" id="page-l"></div>
+    <div class="page" id="page-r"></div>
+  </div>
+</div></section>
+
+<section id="fold"><div class="wrap">
+  <div class="sec-head"><div><span class="mono">02 / How it folds</span><h2>Four sheets, one signature</h2></div><span class="mono">Fold at the dotted line</span></div>
+  <div class="fold-grid">
+    <div class="fold"><span class="num">P.01</span><span>Front cover</span><b>OFF GRID</b><div class="teal-dot" style="width:90px;height:90px;right:-20px;top:24px"></div></div>
+    <div class="fold"><span class="num">P.08</span><span>Opening</span><b>THE SLIP</b><div class="halftone" style="width:100px;height:100px;right:0;bottom:0"></div></div>
+    <div class="fold"><span class="num">P.16</span><span>Centre fold</span><b>INK ON INK</b><div class="teal-dot" style="width:70px;height:70px;left:-10px;bottom:20px"></div></div>
+    <div class="fold"><span class="num">P.32</span><span>Back cover</span><b>COLOPHON</b><div class="halftone" style="width:80px;height:80px;left:0;top:50px"></div></div>
+  </div>
+</div></section>
+
+<section class="contributors" id="people"><div class="wrap">
+  <div class="sec-head"><div><span class="mono">03 / Who made it</span><h2>Contributors</h2></div><span class="mono">Nine artists · Two printers</span></div>
+  <div class="people">
+    <div class="person"><span class="mono">COVER &amp; SPREAD 01</span><h3>Nora De Smet</h3><p>Works with torn stencils and overprinted type. Her cover for Issue 07 was printed three times before she accepted the second version, which had the worst alignment and the best rhythm.</p></div>
+    <div class="person"><span class="mono">SPREAD 02 · ESSAY</span><h3>Jules Ferrand</h3><p>Writes about cheap printing and the dignity of small editions. His piece “In Praise of the Misprint” appears alongside a table of ink colours mixed by eye.</p></div>
+    <div class="person"><span class="mono">SPREAD 03 · DRAWINGS</span><h3>Mira Kovač</h3><p>Draws machines that almost work. Six of her halftone drawings fill the centre fold, each printed with a deliberate two-millimetre shift between plates.</p></div>
+  </div>
+</div></section>
+
+<section id="order"><div class="wrap">
+  <div class="sec-head"><div><span class="mono">04 / Print run</span><h2>Colophon &amp; orders</h2></div><span class="mono">300 copies · No reprint</span></div>
+  <div class="colophon">
+    <div>
+      <p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.7;margin:0 0 18px">Printed on a two-drum risograph in Ghent, one colour at a time, with the paper fed by hand so the sheets dry between passes. Every copy has a slightly different registration; yours will not match the one beside it.</p>
+      <span class="mono" style="color:var(--teal)">Ink ledger</span>
+      <div class="swatches">
+        <div class="sw"><i style="background:#e94b7b"></i>Fluorescent Pink</div>
+        <div class="sw"><i style="background:#008c89"></i>Teal</div>
+        <div class="sw"><i style="background:#1d1d1b"></i>Black stamp only</div>
+      </div>
+      <p class="mono" style="margin-top:20px;color:#666">32 pp · 210 × 148 mm · Saddle-stitched · Folded &amp; wrapped in tissue</p>
+    </div>
+    <form class="form" id="order-form" novalidate>
+      <label for="o-name">Name</label><input id="o-name" type="text" placeholder="Your name">
+      <label for="o-mail">Email</label><input id="o-mail" type="email" placeholder="name@example.com">
+      <label for="o-qty">Quantity · € 12 each</label><select id="o-qty"><option>1 copy — € 12</option><option>2 copies — € 24</option><option>3 copies — € 36</option><option>5-copy bundle — € 55</option></select>
+      <button class="btn" type="submit">Reserve a copy</button>
+      <div id="order-msg" role="status"></div>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><h4>RISO / ISSUE 07</h4><p>A small independent risograph zine about print, misprints and making things by hand. Printed in an edition of 300 in Ghent, folded and numbered by the editors.</p><p>Studio · Vliegtuigstraat 14, 9000 Gent · Orders posted on Thursdays</p></div>
+    <div><h4>Issue</h4><ul><li><a href="#spreads">Three spreads</a></li><li><a href="#fold">Folded signature</a></li><li><a href="#people">Contributors</a></li><li><a href="#order">Colophon &amp; orders</a></li></ul></div>
+    <div><h4>Print notes</h4><ul><li>Two drums, two inks, one pass each</li><li>100g uncoated newsprint</li><li>Registration varies by copy</li><li>No reprint of Issue 07</li></ul></div>
+  </div>
+  <div class="foot-b"><span>© RISO · Ghent</span><span>Issue 07 · Off Grid · Edition of 300</span></div>
+</div></footer>
+<script>
+(function(){
+  var spreads=[
+    {l:'<span class="mono" style="color:var(--pink)">P. 08–09 · OPENING</span><h3>In praise of the misprint</h3><p>A stencil tears. A drum slips by two millimetres. The pink lands a fraction late and suddenly a black letter has a red shadow it was never meant to have. We keep that one.</p><p>The risograph is not a precision instrument. It is a machine that repeats a small accident three hundred times, and each copy chooses a slightly different place for the accident to happen.</p><div class="halftone" style="width:160px;height:120px;right:0;bottom:0"></div>',
+     r:'<span class="mono" style="color:var(--teal)">P. 10–11 · INK MIX</span><h3>Two inks, four colours</h3><p>Where fluorescent pink overlaps teal, the paper turns a dense plum that neither drum can produce alone. We left whole blocks empty so the overlap could do the drawing.</p><div class="teal-dot" style="width:130px;height:130px;right:10px;top:80px"></div><div class="teal-dot" style="width:80px;height:80px;left:20px;bottom:30px;background:var(--pink)"></div><p class="mono" style="margin-top:180px;position:relative;z-index:2">PINK 92% · TEAL 84% · OVERPRINT PLUM</p>'},
+    {l:'<span class="mono" style="color:var(--pink)">P. 14–15 · DRAWING</span><h3>Machines that almost work</h3><p>Six drawings by Mira Kovač: a press that feeds itself, a folder that never quite closes, a stapler built for paper that does not exist. Each plate was separated by hand in pencil before being burned onto a master.</p><div class="halftone" style="width:200px;height:140px;left:0;bottom:0"></div>',
+     r:'<span class="mono" style="color:var(--teal)">P. 16–17 · CENTRE FOLD</span><h3>The dotted line</h3><p>The centre of the signature is printed heavier, because the fold eats a little of the ink. We added an extra pass of teal along the spine so the colour survives the crease.</p><div class="teal-dot" style="width:150px;height:150px;right:-20px;bottom:-20px"></div><p style="position:relative;z-index:2">Hold the sheet up to a window and the two halves meet in the middle like a door left slightly ajar.</p>'},
+    {l:'<span class="mono" style="color:var(--pink)">P. 24–25 · INDEX</span><h3>List of little errors</h3><p>01 · Fold two millimetres high<br>02 · Pink drum cleaned too late<br>03 · One sheet fed backwards<br>04 · Teal master torn at the corner<br>05 · Staple through the margin note</p><p>Each was kept in the final edition. The list is printed in the same pink as the mistakes.</p>',
+     r:'<span class="mono" style="color:var(--teal)">P. 26–27 · BACK MATTER</span><h3>Numbered by hand</h3><p>Every copy carries a pencil number in the upper right of the back page and a small round stamp on the cover. When three hundred are gone, the masters are recycled and the file is closed.</p><div class="halftone" style="width:140px;height:140px;right:0;bottom:0"></div><p class="mono" style="margin-top:150px;position:relative;z-index:2">EDITION 001–300 · GHENT · 2026</p>'}
+  ];
+  var cur=0, mis=true;
+  function show(){
+    document.getElementById('page-l').innerHTML=spreads[cur].l;
+    document.getElementById('page-r').innerHTML=spreads[cur].r;
+  }
+  document.getElementById('spread-tools').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-i]');if(!b)return;
+    document.querySelectorAll('#spread-tools button[data-i]').forEach(function(x){x.classList.remove('active')});
+    b.classList.add('active');cur=+b.dataset.i;show();
+  });
+  document.getElementById('reg-btn').addEventListener('click',function(){
+    mis=!mis;document.getElementById('spread').classList.toggle('mis',mis);
+    this.textContent='Registration: '+(mis?'Off':'Aligned');
+  });
+  show();
+  document.getElementById('order-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('o-name').value.trim(), em=document.getElementById('o-mail').value.trim();
+    document.getElementById('order-msg').textContent=(!n||em.indexOf('@')<1)
+      ?'Add your name and a valid email to reserve a copy.'
+      :'Reserved for '+n+': '+document.getElementById('o-qty').value+'. We will write to '+em+' with a copy number and postage.';
+  });
+})();
+</script>
+</body>
+</html>

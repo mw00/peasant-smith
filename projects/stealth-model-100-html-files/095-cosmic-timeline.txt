@@ -1,5 +1,0 @@
-TITLE: Cosmic Timeline
-PROMPT: Compose a scrollable logarithmic history of the universe from ten to the minus forty-third second to the far future, where each equal scroll step covers ten times more time than the one before. Alongside the axis, change the entire visual field to match the epoch: inflation ripples, quark plasma, the first light of recombination, the first stars, assembling galaxies, a small solar system, life, language, and a thinning future. Include a vertical scale that can be clicked to travel directly to any era.
-DESCRIPTION: Scroll progress selects a continuous logarithmic exponent that interpolates between thirteen authored epochs, driving both the particle-field backdrop and a labelled power-of-ten axis, with a clickable miniature navigator.
-TECHNIQUES: logarithmic time mapping, epoch interpolation, procedural cosmic particle fields, power-of-ten axis, smooth-scroll navigation
-INTERACTION: Scroll to travel through cosmic history; click the vertical scale to jump to an era; arrow keys step between epochs.

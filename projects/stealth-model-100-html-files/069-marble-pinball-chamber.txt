@@ -1,5 +1,0 @@
-TITLE: Marble Pinball Chamber
-PROMPT: Build a brass-and-walnut pinball table whose playfield carries an etched sunburst backglass and three concentric pop bumpers. The steel marble must obey gravity, rebound off angled flippers with real angular impulse, trip triangular slingshots and drain through the central gap. Pull back a spring plunger to send the marble up the right-hand lane, and let the bumpers flash and throw sparks when struck. Provide keyboard and touch flipper controls, a score readout and three marbles per game.
-DESCRIPTION: A pinball simulation with sub-stepped gravity, rotating flipper segment collisions, radial bumper impulses, slingshot kickers, spring plunger launch, brass cabinet art and spark particles.
-TECHNIQUES: Canvas 2D, sub-stepped physics integration, rotating line-segment circle collision, radial impulse bumpers, procedural sunburst etching, metallic shading
-INTERACTION: Left/Right arrows (or A/D, Z/M) operate the flippers, hold and release Space to charge and fire the plunger, R resets; touch pad buttons or tapping the table halves and plunger lane control mobile play.

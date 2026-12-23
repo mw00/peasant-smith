@@ -1,5 +1,0 @@
-TITLE: Rotating Observatory Room
-PROMPT: Place the viewer inside a twelve-sided domed observatory at night, surrounded by tall arched windows showing a turning star field, a brass-and-wood telescope on a central pedestal, and an inlaid compass rose across the circular floor. Everything must be projected in true interior perspective so that dragging rotates the viewpoint smoothly and looking up reveals more of the sky. Clicking slews the telescope toward a new quarter of the heavens, and the wheel narrows or widens the field of view.
-DESCRIPTION: A perspective camera projects the room's polygonal walls, window reveals, floor compass inlay and telescope tube from yaw, pitch and field-of-view parameters, with a procedural star dome visible through the windows.
-TECHNIQUES: interior perspective projection, polygonal room walls, procedural star dome, inlaid floor compass, telescope slewing
-INTERACTION: Drag to look around the room; click to slew the telescope; wheel to change field of view; arrow keys also turn the view.

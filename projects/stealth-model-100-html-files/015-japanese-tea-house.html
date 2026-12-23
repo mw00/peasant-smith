@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kissa Midori</title>
+<style>
+:root{--washi:#f6f3e9;--moss:#3d5842;--deep:#243329;--ink:#2c3029;--seal:#b44a3a;--line:#d7d5c6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--washi);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.75}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(246,243,233,.96);z-index:10}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:70px;flex-wrap:wrap;padding:8px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.seal{width:34px;height:34px;background:var(--seal);color:#fff;font-size:13px;display:grid;place-items:center;letter-spacing:0;line-height:1;border-radius:2px}
+.brand b{display:block;font-size:18px;letter-spacing:.16em;text-transform:uppercase;font-weight:400}
+.brand small{display:block;font:9px/1.2 "Courier New",monospace;letter-spacing:.22em;color:var(--moss)}
+nav{display:flex;gap:20px;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;flex-wrap:wrap}
+nav a:hover{color:var(--seal)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;border-bottom:1px solid var(--line)}
+.hero-txt{padding:72px 44px 66px 0}
+.kicker{font:10px/1 "Courier New",monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--seal)}
+h1{font-size:clamp(40px,6.5vw,68px);font-weight:400;line-height:1.08;margin:18px 0 20px}
+h1 em{font-style:italic;color:var(--moss)}
+.hero p{font-size:16px;color:#525b50;max-width:470px}
+.btn{display:inline-block;background:var(--moss);color:var(--washi);border:1px solid var(--moss);padding:12px 24px;font:10px/1 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;margin-top:24px}
+.btn:hover{background:var(--deep)}
+.hero-art{border-left:1px solid var(--line);background:#e9ece1;display:grid;grid-template-columns:auto 1fr;min-height:400px}
+.vjp{writing-mode:vertical-rl;font-size:15px;letter-spacing:.5em;color:var(--moss);padding:22px 14px;border-right:1px solid #d1d6c8;display:flex;align-items:center;justify-content:center}
+.hero-art svg{width:100%;height:100%;min-height:380px;display:block}
+section{padding:64px 0}
+.sk{font:10px/1 "Courier New",monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--seal)}
+h2{font-weight:400;font-size:clamp(28px,4vw,40px);margin:10px 0 10px}
+.lead{color:#525b50;max-width:620px;margin:0 0 26px}
+.tealist{list-style:none;padding:0;margin:0;border-top:1px solid var(--moss)}
+.tea{display:grid;grid-template-columns:1.1fr 1.6fr 90px;gap:18px;padding:18px 6px;border-bottom:1px solid var(--line);align-items:baseline}
+.tea b{font-size:20px;font-weight:400}
+.tea .jp{font:11px/1 "Hiragino Kaku Gothic ProN",YuGothic,sans-serif;letter-spacing:.12em;color:var(--moss);display:block;margin-top:3px}
+.tea p{font-size:14px;color:#525b50;margin:0}
+.tea .pr{text-align:right;font:12px/1 "Courier New",monospace;color:var(--moss)}
+.ethos{background:var(--deep);color:#e6e9dd}
+.ethos h2{color:#fff}
+.ethos .sk{color:#d6a596}
+.ethos p{color:#c6d1c4;font-size:15px;max-width:640px}
+.egrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{border-top:1px solid #54705a;padding:14px 0;font-size:14px;color:#c6d1c4}
+.steps b{color:#e3c1a9;font:11px/1 "Courier New",monospace;letter-spacing:.16em;margin-right:10px}
+.ceremony{background:#ecece0;border-top:1px solid var(--line)}
+.formbox{max-width:680px;margin:0 auto;background:var(--washi);border:1px solid var(--line);padding:28px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--moss);margin-bottom:6px}
+input,select{width:100%;padding:11px;border:1px solid #c8c9b8;background:#fffef9;font:14px Georgia,serif;color:var(--ink)}
+.slots{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.slot{border:1px solid var(--moss);background:transparent;color:var(--moss);padding:9px 14px;font:11px/1 "Courier New",monospace;cursor:pointer}
+.slot.on,.slot:hover{background:var(--moss);color:var(--washi)}
+.formbox .btn{width:100%}
+#cmsg{margin-top:16px;border-left:3px solid var(--seal);padding:10px 14px;background:#f0ece0;font:12px/1.7 "Courier New",monospace;display:none}
+#cmsg.show{display:block}
+footer{padding:40px 0 22px;font-size:13px;color:#666c61}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer h4{font:10px/1 "Courier New",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--moss);margin:0 0 8px}
+.fbot{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font:10px/1 "Courier New",monospace;letter-spacing:.14em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero-txt{padding:46px 0}.hero-art{border-left:0;border-top:1px solid var(--line)}.egrid{grid-template-columns:1fr}}
+@media(max-width:580px){.fields,.fgrid{grid-template-columns:1fr}.tea{grid-template-columns:1fr;gap:6px}.tea .pr{text-align:left}section{padding:46px 0}.hrow{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+ <a class="brand" href="#top"><span class="seal">緑</span><span><b>Kissa Midori</b><small>茶房 · KYOTO · EST. 1998</small></span></a>
+ <nav aria-label="Primary"><a href="#menu">Tea Menu</a><a href="#ceremony">Ceremony</a><a href="#house">The Room</a><a href="#ceremony">Reserve</a></nav>
+</div></header>
+<main id="top">
+ <div class="hero"><div class="hero-txt">
+  <p class="kicker">Nishijin · Quiet Hours from 10:00</p>
+  <h1>A bowl of tea,<br><em>and nothing else.</em></h1>
+  <p>Kissa Midori is a six-seat tea room behind a lattice screen in Nishijin. We whisk matcha to order, steep single-cultivar sencha, and keep the conversation low enough to hear the kettle settle.</p>
+  <a class="btn" href="#menu">Read the Tea Menu</a>
+ </div>
+ <div class="hero-art"><div class="vjp">一服の静けさ</div>
+  <svg viewBox="0 0 400 400" aria-hidden="true">
+   <rect width="400" height="400" fill="#e9ece1"/>
+   <rect x="0" y="300" width="400" height="100" fill="#d8ddcb"/>
+   <path d="M0 300 H400" stroke="#b7bfae" stroke-width="2"/>
+   <circle cx="200" cy="170" r="92" fill="#dfe4d7"/>
+   <ellipse cx="200" cy="266" rx="104" ry="22" fill="#c7cebc"/>
+   <path d="M136 208 Q200 286 264 208 Z" fill="#4b5d47" stroke="#2f3e2d" stroke-width="2"/>
+   <ellipse cx="200" cy="208" rx="64" ry="15" fill="#8ba966" stroke="#2f3e2d" stroke-width="2"/>
+   <ellipse cx="200" cy="208" rx="50" ry="10" fill="#a7bf82"/>
+   <path d="M176 204 q14-8 26 0 M198 212 q14-8 24 0" fill="none" stroke="#dbe8c4" stroke-width="3"/>
+   <rect x="182" y="272" width="36" height="8" fill="#6b5945"/>
+   <circle cx="332" cy="88" r="22" fill="#b44a3a" opacity=".85"/>
+   <path d="M120 96 q18-26 40-8" stroke="#8fa089" stroke-width="2" fill="none"/>
+  </svg>
+ </div></div>
+ <section id="menu">
+  <div class="wrap"><p class="sk">お茶の献立</p><h2>Tea Menu</h2>
+   <p class="lead">Every tea is prepared at the counter in front of you. Prices include a small seasonal sweet — perhaps chestnut, yuzu or black sesame.</p>
+   <ul class="tealist">
+    <li class="tea"><div><b>Matcha · Usucha</b><span class="jp">薄茶 · 宇治</span></div><p>First-harvest Uji tencha, whisked thin with warm water. Grassy, creamy and gently sweet.</p><span class="pr">¥900</span></li>
+    <li class="tea"><div><b>Matcha · Koicha</b><span class="jp">濃茶 · 宇治</span></div><p>Thick ceremonial whisking from a single reserved tin. Deep, rounded, almost savoury.</p><span class="pr">¥1,600</span></li>
+    <li class="tea"><div><b>Sencha · Asahi</b><span class="jp">煎茶 · 朝日</span></div><p>Steamed green leaf from Shizuoka, brewed twice at 70 °C. Clear and lightly marine.</p><span class="pr">¥1,100</span></li>
+    <li class="tea"><div><b>Gyokuro · Ise</b><span class="jp">玉露 · 伊勢</span></div><p>Shade-grown for twenty-one days, steeped cool for a broth-like sweetness.</p><span class="pr">¥1,400</span></li>
+    <li class="tea"><div><b>Hojicha · Roasted</b><span class="jp">焙じ茶</span></div><p>Bancha roasted in small clay drums until nutty and warm. Served in winter in a lidded cup.</p><span class="pr">¥850</span></li>
+    <li class="tea"><div><b>Genmaicha &amp; Sweet</b><span class="jp">玄米茶</span></div><p>Green tea with toasted rice and a square of brown-sugar kinakomochi on the side.</p><span class="pr">¥950</span></li>
+   </ul>
+  </div>
+ </section>
+ <section id="house" class="ethos">
+  <div class="wrap egrid"><div><p class="sk">茶室について</p><h2>The Room</h2>
+   <p>The room was built in 1998 from cypress and plaster, with one low table and six cushions. Light enters through a paper screen facing the moss garden; it changes colour through the afternoon and tells you more about the hour than any clock.</p>
+   <p>We do not take photographs inside, and we ask guests to set their phones on the wooden tray by the door.</p></div>
+   <div><ol class="steps"><li><b>01</b>Choose a tea from the menu, or simply sit and let us choose for the weather.</li>
+    <li><b>02</b>Sweep the bowl with the chasen, measure the powder, and whisk in a rapid W.</li>
+    <li><b>03</b>Turn the bowl slightly before drinking, and finish it in three or four quiet mouthfuls.</li>
+    <li><b>04</b>Rinse the chasen in the basin before leaving. The rest of the afternoon is yours.</li></ol></div></div>
+ </section>
+ <section id="ceremony" class="ceremony">
+  <div class="wrap"><p class="sk">茶会の予約</p><h2>Book a Tea Ceremony</h2>
+   <p class="lead">A forty-minute private sitting with our host, Kaoru, including koicha, a whisking lesson and a seasonal sweet. Up to four guests per sitting.</p>
+   <div class="formbox"><form id="cf">
+    <div class="fields"><div><label for="dt">Date</label><input id="dt" type="date" value="2026-05-18" required></div>
+     <div><label for="gp">Guests</label><select id="gp"><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4 Guests</option></select></div></div>
+    <div style="margin-top:16px"><label>Sitting Time</label><div class="slots" role="group" aria-label="Sitting time"><button type="button" class="slot on" data-t="10:30">10:30</button><button type="button" class="slot" data-t="13:00">13:00</button><button type="button" class="slot" data-t="15:30">15:30</button></div></div>
+    <div class="fields" style="margin-top:16px"><div><label for="nm">Name</label><input id="nm" type="text" placeholder="Your name" required></div><div><label for="nt">Dietary Note</label><input id="nt" type="text" placeholder="Sweet allergy or preference"></div></div>
+    <button class="btn" type="submit" style="margin-top:20px">Request This Sitting</button>
+   </form><div id="cmsg" role="status"></div></div>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap">
+ <div class="fgrid"><div><h4>Kissa Midori</h4><p>3-14 Kamichojamachi, Kamigyo-ku<br>Kyoto 602-0873, Japan</p><p>Open 10:00–17:30 · Closed Wednesdays</p></div>
+ <div><h4>Notes</h4><p>Last tea ordered at 17:00.</p><p>No photography in the tea room.</p><p>Tea utensils by local potters.</p></div>
+ <div><h4>Colophon</h4><p>Set in Georgia, Courier New &amp; Gothic.</p><p>一服の静けさ — a moment of stillness.</p></div></div>
+ <div class="fbot"><span>© 2026 Kissa Midori</span><span>茶房 · Nishijin, Kyoto</span></div>
+</div></footer>
+<script>
+(function(){
+  var slots=document.querySelectorAll('.slot'),time='10:30';
+  slots.forEach(function(s){s.addEventListener('click',function(){slots.forEach(function(x){x.classList.remove('on')});s.classList.add('on');time=s.getAttribute('data-t')})});
+  document.getElementById('cf').addEventListener('submit',function(e){
+    e.preventDefault();var m=document.getElementById('cmsg');m.classList.add('show');
+    m.textContent='Sitting requested: '+document.getElementById('dt').value+' at '+time+' for '+document.getElementById('gp').value+' · '+document.getElementById('nm').value.trim()+'. Our host will confirm by reply and prepare the seasonal sweet.';
+  });
+})();
+</script>
+</body>
+</html>

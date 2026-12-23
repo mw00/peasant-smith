@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPTIK 1954</title>
+<style>
+:root{--cream:#f3ecdc;--paper:#faf6eb;--ink:#232622;--tortoise:#6d432a;--olive:#4b5c42;--gold:#c19245;--line:#d5cab3;--muted:#726d60;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Century Gothic","Avenir Next",Futura,Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+.tag{font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+header{background:var(--ink);color:var(--cream)}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:70px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:38px;height:38px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-size:19px;color:var(--gold)}
+.brand-name{font-size:17px;letter-spacing:.28em;font-weight:700}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:6px 0;border-bottom:2px solid transparent;color:#d5cfc0}
+nav a:hover{color:var(--gold);border-color:var(--gold)}
+.hero{padding:clamp(46px,6vw,86px) 0 clamp(46px,6vw,80px);background:radial-gradient(circle at 78% 40%,#e9dfc8 0%,var(--cream) 62%);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:center}
+.eyebrow{color:var(--olive);margin-bottom:16px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,6.4vw,78px);font-weight:400;line-height:1.03;margin:0 0 16px;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--tortoise)}
+.dek{font-size:16px;max-width:46ch;color:#4d4b43;margin:0 0 26px}
+.btn{display:inline-block;border:2px solid var(--ink);background:var(--ink);color:var(--cream);padding:12px 22px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--olive);border-color:var(--olive)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{color:var(--cream)}
+.hero-frame{background:var(--paper);border:1px solid var(--line);padding:24px;position:relative}
+.hero-frame:before{content:"EST. 1954";position:absolute;top:14px;right:16px;color:var(--gold);font-size:9px;letter-spacing:.2em;font-weight:700}
+.frame-svg{width:100%;height:auto;display:block}
+.hero-frame .sub{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:12px;padding-top:12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);flex-wrap:wrap;gap:8px}
+section{padding:clamp(48px,6vw,84px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:30px;border-bottom:1px solid var(--ink);padding-bottom:14px;flex-wrap:wrap}
+.sec-head h2{font-family:Georgia,serif;font-size:clamp(28px,3.8vw,46px);font-weight:400;margin:6px 0 0;line-height:1.1}
+.sec-head .tag{color:var(--olive)}
+.config{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,58px);align-items:start}
+.preview-box{background:var(--ink);padding:clamp(18px,3vw,34px);position:sticky;top:20px}
+.preview-box .frame-svg{width:min(100%,460px);margin:0 auto}
+.preview-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #4b4e47;margin-top:14px;padding-top:14px;color:var(--gold);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.opt-group{margin-bottom:26px}
+.opt-group h3{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:700}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--paper);padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;transition:.2s}
+.chip:hover{border-color:var(--ink)}
+.chip.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.chip i{width:16px;height:16px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.2)}
+.field label{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;font-weight:700}
+.field input{width:100%;padding:11px 13px;background:var(--paper);border:1px solid var(--line);color:var(--ink);font-size:14px}
+.summary{background:var(--paper);border:1px solid var(--line);padding:20px;margin-top:20px}
+.summary p{font-size:13px;color:#55534b;margin:0 0 14px}
+.sum-row{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:7px 0;border-bottom:1px solid var(--line)}
+.sum-total{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0}
+.sum-total strong{font-family:Georgia,serif;font-size:28px;font-weight:400;color:var(--olive)}
+.heritage{background:var(--olive);color:var(--cream)}
+.heritage .sec-head{border-color:#76866d}
+.heritage .sec-head .tag{color:#e5cfa0}
+.her-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px)}
+.her-grid p{font-size:15px;line-height:1.8;color:#e2e5db;margin:0 0 18px}
+.timeline{border-left:1px solid #8a9b80;padding-left:22px}
+.tl{position:relative;padding-bottom:24px}
+.tl:before{content:"";position:absolute;left:-27px;top:6px;width:9px;height:9px;background:#e5cfa0;border-radius:50%}
+.tl b{display:block;color:#e5cfa0;font-size:11px;letter-spacing:.18em;margin-bottom:4px}
+.tl span{font-size:13px;color:#d8ddd2;display:block}
+.fit-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,58px);align-items:start}
+.diagram{background:var(--paper);border:1px solid var(--line);padding:18px}
+.diagram svg{width:100%;height:auto;display:block}
+.fit-form{border:1px solid var(--line);background:var(--paper);padding:clamp(18px,3vw,28px)}
+.fit-form h3{font-family:Georgia,serif;font-size:26px;font-weight:400;margin:0 0 8px}
+.fit-form p{font-size:13px;color:var(--muted);margin:0 0 18px}
+.rng{width:100%;accent-color:var(--olive)}
+.size-out{background:var(--ink);color:var(--cream);padding:16px;margin-top:16px;font-size:13px}
+.size-out b{color:#e5cfa0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;display:block;margin-bottom:6px}
+table.fit{width:100%;border-collapse:collapse;margin-top:20px;font-size:12px}
+table.fit th,table.fit td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+table.fit th{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+footer{background:var(--ink);color:#c8c2b4;padding:48px 0 24px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;padding-bottom:28px;border-bottom:1px solid #454942}
+footer h4{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#e5cfa0;margin:0 0 12px;font-weight:700}
+footer p,footer li{font-size:12px;margin:0 0 7px;color:#b6b0a2}
+footer ul{list-style:none;padding:0;margin:0}
+.foot-b{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#8d877c}
+@media(max-width:880px){.hero-grid,.config,.her-grid,.fit-grid{grid-template-columns:1fr}.preview-box{position:static}}
+@media(max-width:560px){nav{gap:14px}.foot-grid{grid-template-columns:1fr}.chip{padding:8px 10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+  <a class="brand" href="#top"><span class="brand-mark">O</span><span class="brand-name">OPTIK 1954</span></a>
+  <nav><a href="#configurator">Configurator</a><a href="#heritage">Heritage</a><a href="#fitting">Fitting guide</a><a href="#workshop">Workshop</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow tag">Frame 14 · Hand-cut acetate · 1954 archive</div>
+      <h1>A frame with <em>a memory</em></h1>
+      <p class="dek">The Frame 14 began as a drawing for a Paris optician in 1954: a keyhole bridge, a gently squared lens, and a hinge reinforced with a single brass pin. We still cut it from cellulose acetate, one frame at a time.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#configurator">Configure your pair</a><a class="btn ghost" href="#fitting">Fitting guide</a></div>
+      <div style="display:flex;gap:28px;flex-wrap:wrap;margin-top:32px;border-top:1px solid var(--line);padding-top:18px">
+        <div><span class="tag" style="color:var(--olive);display:block">Lens width</span><strong style="font-family:Georgia,serif;font-weight:400;font-size:18px">47 mm</strong></div>
+        <div><span class="tag" style="color:var(--olive);display:block">Bridge</span><strong style="font-family:Georgia,serif;font-weight:400;font-size:18px">22 mm</strong></div>
+        <div><span class="tag" style="color:var(--olive);display:block">Temple</span><strong style="font-family:Georgia,serif;font-weight:400;font-size:18px">145 mm</strong></div>
+        <div><span class="tag" style="color:var(--olive);display:block">From</span><strong style="font-family:Georgia,serif;font-weight:400;font-size:18px">€ 340</strong></div>
+      </div>
+    </div>
+    <div class="hero-frame">
+      <svg class="frame-svg" viewBox="0 0 440 190" role="img" aria-label="Vintage keyhole acetate eyeglass frame illustration">
+        <g id="hero-frame-art">
+          <path d="M8 76 Q34 66 62 66 L128 66 Q140 50 166 50 Q192 50 204 66 L236 66 Q248 50 274 50 Q300 50 312 66 L378 66 Q406 66 432 76" fill="none" stroke="#6d432a" stroke-width="11" stroke-linecap="round"/>
+          <path d="M48 70 Q46 132 86 140 Q132 146 148 106 L156 74 Q130 66 100 66 Q66 66 48 70 Z" fill="rgba(205,224,214,.35)" stroke="#6d432a" stroke-width="10"/>
+          <path d="M392 70 Q394 132 354 140 Q308 146 292 106 L284 74 Q310 66 340 66 Q374 66 392 70 Z" fill="rgba(205,224,214,.35)" stroke="#6d432a" stroke-width="10"/>
+          <path d="M204 66 Q220 84 236 66" fill="none" stroke="#6d432a" stroke-width="9"/>
+          <circle cx="52" cy="72" r="4" fill="#c19245"/><circle cx="388" cy="72" r="4" fill="#c19245"/>
+          <path d="M72 80 Q84 76 102 76" stroke="#fff" stroke-width="2" opacity=".45" fill="none"/>
+          <path d="M308 80 Q320 76 338 76" stroke="#fff" stroke-width="2" opacity=".45" fill="none"/>
+        </g>
+      </svg>
+      <div class="sub"><span>Frame 14 · Havana / Clear</span><span>Cellulose acetate · 8 mm</span><span>Hand-polished 72 hours</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="configurator"><div class="wrap">
+  <div class="sec-head"><div><span class="tag">01 / Make it yours</span><h2>Frame configurator</h2></div><span class="tag">Six choices, one pair</span></div>
+  <div class="config">
+    <div class="preview-box">
+      <svg class="frame-svg" id="cfg-svg" viewBox="0 0 440 190" role="img" aria-label="Live frame configuration preview">
+        <path id="cfg-brow" d="M8 76 Q34 66 62 66 L128 66 Q140 50 166 50 Q192 50 204 66 L236 66 Q248 50 274 50 Q300 50 312 66 L378 66 Q406 66 432 76" fill="none" stroke="#6d432a" stroke-width="11" stroke-linecap="round"/>
+        <path id="cfg-lens-l" d="M48 70 Q46 132 86 140 Q132 146 148 106 L156 74 Q130 66 100 66 Q66 66 48 70 Z" fill="rgba(205,224,214,.35)" stroke="#6d432a" stroke-width="10"/>
+        <path id="cfg-lens-r" d="M392 70 Q394 132 354 140 Q308 146 292 106 L284 74 Q310 66 340 66 Q374 66 392 70 Z" fill="rgba(205,224,214,.35)" stroke="#6d432a" stroke-width="10"/>
+        <path id="cfg-bridge" d="M204 66 Q220 84 236 66" fill="none" stroke="#6d432a" stroke-width="9"/>
+        <circle cx="52" cy="72" r="4" fill="#c19245"/><circle cx="388" cy="72" r="4" fill="#c19245"/>
+        <text id="cfg-engrave" x="220" y="176" text-anchor="middle" fill="#c19245" font-family="Georgia,serif" font-size="11" font-style="italic"></text>
+      </svg>
+      <div class="preview-meta"><span id="cfg-label">Havana · Clear lenses</span><span id="cfg-ref">M14-HV-CL</span></div>
+    </div>
+    <div>
+      <div class="opt-group"><h3>1. Acetate colour</h3><div class="chips" id="frames">
+        <button class="chip sel" type="button" data-col="#6d432a" data-code="HV" data-name="Havana Tortoise" data-add="0"><i style="background:linear-gradient(135deg,#8c562f,#3d2418)"></i>Havana</button>
+        <button class="chip" type="button" data-col="#4b5c42" data-code="OL" data-name="Olive Marble" data-add="20"><i style="background:linear-gradient(135deg,#697b5b,#324030)"></i>Olive</button>
+        <button class="chip" type="button" data-col="#2b211c" data-code="ES" data-name="Espresso Horn" data-add="40"><i style="background:linear-gradient(135deg,#46362e,#1a1411)"></i>Espresso</button>
+      </div></div>
+      <div class="opt-group"><h3>2. Lens tint</h3><div class="chips" id="lenses">
+        <button class="chip sel" type="button" data-fill="rgba(205,224,214,.35)" data-code="CL" data-name="Clear optical" data-add="0"><i style="background:#e2ebe7"></i>Clear</button>
+        <button class="chip" type="button" data-fill="rgba(196,145,72,.45)" data-code="AM" data-name="Amber sunset" data-add="55"><i style="background:#c49148"></i>Amber</button>
+        <button class="chip" type="button" data-fill="rgba(66,74,72,.62)" data-code="SM" data-name="Smoke grey" data-add="55"><i style="background:#424a48"></i>Smoke</button>
+        <button class="chip" type="button" data-fill="rgba(94,132,148,.45)" data-code="GR" data-name="Sea glass" data-add="65"><i style="background:#5e8494"></i>Sea glass</button>
+      </div></div>
+      <div class="opt-group field"><label for="engrave">3. Inside-temple engraving (optional, 18 chars)</label><input id="engrave" type="text" maxlength="18" placeholder="Initials, date, or a short word"></div>
+      <div class="summary">
+        <p id="cfg-note">Havana tortoise with clear optical lenses, fitted with your prescription at no extra charge. Hand-engraved brass-core temples included.</p>
+        <div class="sum-row"><span>Base frame · Frame 14</span><span>€ 340</span></div>
+        <div class="sum-row" id="row-acetate"><span>Acetate · Havana</span><span>€ 0</span></div>
+        <div class="sum-row" id="row-lens"><span>Lenses · Clear optical</span><span>€ 0</span></div>
+        <div class="sum-row" id="row-eng"><span>Engraving</span><span>€ 0</span></div>
+        <div class="sum-total"><span class="tag">Your total</span><strong id="cfg-total">€ 340</strong></div>
+        <button class="btn" type="button" id="order-btn">Request this configuration</button>
+        <p class="tag" id="order-msg" style="color:var(--olive);margin:12px 0 0"></p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="heritage" id="heritage"><div class="wrap">
+  <div class="sec-head"><div><span class="tag">02 / Since 1954</span><h2>Seventy years of the same hinge</h2></div><span class="tag">Jura · Paris · Antwerp</span></div>
+  <div class="her-grid">
+    <div>
+      <p>Our workshop opened in a former watch-case maker's rooms on Rue des Archives in 1954. The first frames were cut from leftover acetate blocks and assembled with brass pins borrowed from the horological trade next door.</p>
+      <p>We never changed the Frame 14's proportions. What has changed is the polishing: seventy-two hours in wooden drums with walnut chips and beeswax, which gives the acetate a depth that machine buffing cannot imitate.</p>
+      <p style="font-style:italic;color:#e5cfa0;font-family:Georgia,serif;font-size:18px">“A pair of glasses should feel like a tool you have owned for years on the very first morning.”</p>
+    </div>
+    <div class="timeline">
+      <div class="tl"><b>1954</b><span>First Frame 14 cut in Paris; twelve frames in the opening batch.</span></div>
+      <div class="tl"><b>1967</b><span>The keyhole bridge is refined to fit a wider range of noses without a pad arm.</span></div>
+      <div class="tl"><b>1981</b><span>Workshop moves to the Jura, close to the acetate cutter and the optical glass grinders.</span></div>
+      <div class="tl"><b>2003</b><span>Archival dies recovered and restored; production returns to small numbered runs.</span></div>
+      <div class="tl"><b>2026</b><span>Three colours, four lens tints, and the same seven-piece brass hinge.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="fitting"><div class="wrap">
+  <div class="sec-head"><div><span class="tag">03 / Measurements</span><h2>Fitting guide</h2></div><span class="tag">47 □ 22 – 145</span></div>
+  <div class="fit-grid">
+    <div class="diagram">
+      <svg viewBox="0 0 360 230" role="img" aria-label="Eyeglass measurement diagram">
+        <rect x="36" y="54" width="112" height="88" rx="14" fill="none" stroke="#232622" stroke-width="3"/>
+        <rect x="212" y="54" width="112" height="88" rx="14" fill="none" stroke="#232622" stroke-width="3"/>
+        <path d="M148 74 Q180 96 212 74" fill="none" stroke="#232622" stroke-width="3"/>
+        <line x1="36" y1="166" x2="148" y2="166" stroke="#c19245" stroke-width="1.5"/>
+        <line x1="148" y1="158" x2="212" y2="158" stroke="#c19245" stroke-width="1.5"/>
+        <line x1="30" y1="40" x2="30" y2="142" stroke="#c19245" stroke-width="1.5"/>
+        <text x="92" y="184" text-anchor="middle" fill="#6d432a" font-family="Arial,sans-serif" font-size="11" font-weight="bold">47 mm LENS</text>
+        <text x="180" y="178" text-anchor="middle" fill="#6d432a" font-family="Arial,sans-serif" font-size="11" font-weight="bold">22</text>
+        <text x="18" y="96" fill="#6d432a" font-family="Arial,sans-serif" font-size="11" font-weight="bold">43</text>
+        <text x="326" y="96" fill="#6d432a" font-family="Arial,sans-serif" font-size="11" font-weight="bold">H</text>
+        <text x="180" y="216" text-anchor="middle" fill="#726d60" font-family="Arial,sans-serif" font-size="10" letter-spacing="2">TEMPLE 145 MM · TOTAL WIDTH 141 MM</text>
+      </svg>
+    </div>
+    <div class="fit-form">
+      <h3>Check your fit</h3><p>Slide to your approximate pupillary distance in millimetres. Most adults fall between 58 and 68 mm.</p>
+      <span class="tag" style="color:var(--olive)">Pupillary distance: <span id="pd-val">63</span> mm</span>
+      <input class="rng" id="pd" type="range" min="54" max="74" value="63">
+      <div class="size-out" id="fit-result"><b>Recommended size</b><span>Frame 14 standard (47-22) suits a 63 mm PD — the bridge will sit centred and the lenses cover the brow line evenly.</span></div>
+      <table class="fit">
+        <tr><th>PD range</th><th>Recommended fit</th><th>Note</th></tr>
+        <tr><td>54–59 mm</td><td>Frame 14 Petite (44-20)</td><td>Narrower bridge, 138 mm temple</td></tr>
+        <tr><td>60–67 mm</td><td>Frame 14 Standard (47-22)</td><td>The original 1954 proportion</td></tr>
+        <tr><td>68–74 mm</td><td>Frame 14 Large (50-24)</td><td>Extra temple length, 148 mm</td></tr>
+      </table>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer id="workshop"><div class="wrap">
+  <div class="foot-grid">
+    <div><h4>Optik 1954</h4><p>Hand-cut acetate eyewear from a small workshop in the Jura, based on a Paris drawing from 1954. Prescription lenses ground to order.</p><p>Rue des Horlogers 6, 2340 Le Noirmont, Switzerland</p></div>
+    <div><h4>Explore</h4><ul><li><a href="#configurator">Frame 14 configurator</a></li><li><a href="#heritage">Workshop heritage</a></li><li><a href="#fitting">Fitting guide</a></li><li>Archival reissues</li></ul></div>
+    <div><h4>Service</h4><ul><li>Workshop open Mon–Fri, 09:00–17:00</li><li>Complimentary adjustments for life</li><li>Acetate re-polishing &amp; re-hinging</li><li>Two-year frame warranty</li></ul></div>
+  </div>
+  <div class="foot-b"><span>© Optik 1954 · Le Noirmont</span><span>Cut, tumbled and polished by hand</span></div>
+</div></footer>
+<script>
+(function(){
+  var state={frame:document.querySelector('#frames .chip'),lens:document.querySelector('#lenses .chip')};
+  var cols=['cfg-brow','cfg-lens-l','cfg-lens-r','cfg-bridge'];
+  function upd(){
+    var f=state.frame.dataset, l=state.lens.dataset, eng=document.getElementById('engrave').value.trim();
+    cols.forEach(function(id){document.getElementById(id).setAttribute('stroke',f.col)});
+    document.getElementById('cfg-lens-l').setAttribute('fill',l.fill);
+    document.getElementById('cfg-lens-r').setAttribute('fill',l.fill);
+    document.getElementById('cfg-engrave').textContent=eng;
+    var ea=+f.add, la=+l.add, ga=eng?35:0, total=340+ea+la+ga;
+    document.getElementById('cfg-label').textContent=f.name+' · '+l.name+(eng?' · “'+eng+'”':'');
+    document.getElementById('cfg-ref').textContent='M14-'+f.code+'-'+l.code+(eng?' · ENG':'');
+    document.getElementById('cfg-note').textContent=f.name+' with '+l.name+', fitted with your prescription at no extra charge. '+(eng?'Your temple engraving will be cut by hand in brass.':'Add an inside-temple engraving for a personal finish.');
+    document.getElementById('row-acetate').innerHTML='<span>Acetate · '+f.name+'</span><span>€ '+ea+'</span>';
+    document.getElementById('row-lens').innerHTML='<span>Lenses · '+l.name+'</span><span>€ '+la+'</span>';
+    document.getElementById('row-eng').innerHTML='<span>Engraving</span><span>€ '+ga+'</span>';
+    document.getElementById('cfg-total').textContent='€ '+total;
+    document.getElementById('order-msg').textContent='';
+  }
+  ['frames','lenses'].forEach(function(gid){
+    var g=document.getElementById(gid);
+    g.addEventListener('click',function(e){
+      var c=e.target.closest('.chip');if(!c)return;
+      g.querySelectorAll('.chip').forEach(function(x){x.classList.remove('sel')});
+      c.classList.add('sel');state[gid==='frames'?'frame':'lens']=c;upd();
+    });
+  });
+  document.getElementById('engrave').addEventListener('input',upd);
+  document.getElementById('order-btn').addEventListener('click',function(){
+    document.getElementById('order-msg').textContent='Configuration '+document.getElementById('cfg-ref').textContent+' noted at € '+document.getElementById('cfg-total').textContent+'. Our workshop will confirm prescription and temple length by email.';
+  });
+  var pd=document.getElementById('pd');
+  pd.addEventListener('input',function(){
+    var v=+pd.value;document.getElementById('pd-val').textContent=v;
+    var size=v<60?'Frame 14 Petite (44-20)':(v>67?'Frame 14 Large (50-24)':'Frame 14 Standard (47-22)');
+    var note=v<60?'A narrower 20 mm bridge centres the lenses closer to your pupils without pinching.':(v>67?'The larger 50 mm lens and 24 mm bridge give the frame room to sit level across a wider face.':'The bridge will sit centred and the lenses cover the brow line evenly.');
+    document.getElementById('fit-result').innerHTML='<b>Recommended size · '+size+'</b><span>'+note+'</span>';
+  });
+  upd();
+})();
+</script>
+</body>
+</html>

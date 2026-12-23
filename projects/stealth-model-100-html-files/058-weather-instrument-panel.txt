@@ -1,5 +1,0 @@
-TITLE: Weather Instrument Panel
-PROMPT: Fit four brass-bezeled analog instruments into a dark walnut station panel: a barometer, anemometer, hygrometer and thermometer, each with an ivory face, engraved graduations, a counterweighted needle and a small digital window. Let the readings drift gently like real weather, trace their recent history in a strip chart below, and switch every dial to alternate units with a click.
-DESCRIPTION: Canvas analog gauge rendering with metallic gradients, needle shadows, engraved tick scales, random-walk data drift and multi-series strip chart.
-TECHNIQUES: analog dial drafting, brass gradient bezel, needle physics, random-walk telemetry, strip chart history
-INTERACTION: Click any dial to toggle all instruments between metric and alternate units; readings and the history chart update continuously.

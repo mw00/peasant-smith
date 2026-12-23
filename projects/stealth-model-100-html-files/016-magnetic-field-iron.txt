@@ -1,5 +1,0 @@
-TITLE: Magnetic Field & Iron Filings
-PROMPT: A sheet of warm drafting paper scattered with iron filings that snap into fine curved chains between red north and blue south poles, overlaid with inked flux lines and small directional arrows. Include a delicate brass-rimmed compass that follows the local field under the pointer so the viewer can probe the strength and direction of the field while sliding the poles around.
-DESCRIPTION: A dipole-like field summation around movable poles driving thousands of oriented iron-filing needles, RK2-traced flux lines with arrowheads, and a pointer-following compass needle with field magnitude readout.
-TECHNIQUES: Inverse-square vector field summation, RK2 flux-line tracing, field-aligned filing orientation, logarithmic stroke weighting, compass probe
-INTERACTION: Drag poles across the sheet, click empty paper to add a pole, scroll to change pole strength, press Space to flip the nearest polarity, F to toggle filings, and R to reset.

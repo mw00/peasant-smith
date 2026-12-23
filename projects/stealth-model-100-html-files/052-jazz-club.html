@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Blue Note Cellar</title>
+<style>
+:root{--ink:#080b16;--wall:#0d1222;--panel:#121a2e;--line:#26324f;--brass:#d9a655;--blue:#3b6bff;--cream:#f0e9d8;--muted:#8e9bb8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--cream);font:15px/1.6 Georgia,"Times New Roman",serif}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);background:rgba(8,11,22,.96);position:sticky;top:0;z-index:30}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:68px;flex-wrap:wrap}
+.brand{font:400 21px/1 Georgia,serif;font-style:italic;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.brand .note{width:20px;height:20px;border-radius:50%;background:var(--blue);box-shadow:0 0 14px rgba(59,107,255,.7)}
+.navlinks{display:flex;gap:22px;font:700 11px -apple-system,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);flex-wrap:wrap}
+.navlinks a:hover{color:var(--brass)}
+.btn{border:1px solid var(--brass);background:var(--brass);color:#120e08;padding:10px 18px;font:700 11px -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.btn:hover{background:var(--cream);border-color:var(--cream)}
+.hero{padding:66px 0 56px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 78% 22%,rgba(59,107,255,.22),transparent 55%),repeating-linear-gradient(90deg,transparent 0 68px,rgba(255,255,255,.02) 68px 69px);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.kicker{font:700 10px -apple-system,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:16px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(40px,5.5vw,70px)}
+h1 em{color:var(--blue);font-style:italic;text-shadow:0 0 24px rgba(59,107,255,.65)}
+.lead{color:#c4c9d8;max-width:46ch;font-size:16px;margin:20px 0 28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.neon{border:2px solid var(--blue);border-radius:10px;padding:26px 22px;text-align:center;box-shadow:inset 0 0 30px rgba(59,107,255,.25),0 0 34px rgba(59,107,255,.22);background:linear-gradient(180deg,#101a38,#0b1022);position:relative}
+.neon:before{content:"";position:absolute;inset:6px;border:1px dashed rgba(217,166,85,.4);border-radius:6px}
+.neon .small{font:700 10px -apple-system,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+.neon .big{font:italic 400 clamp(28px,4vw,44px)/1.05 Georgia,serif;color:#89a8ff;text-shadow:0 0 16px rgba(59,107,255,.9),0 0 36px rgba(59,107,255,.55);margin:14px 0}
+.neon .foot{font:700 10px -apple-system,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+h2{font-size:clamp(28px,3.6vw,42px)}
+.sec-head p{color:var(--muted);max-width:40ch;font-size:14px;margin:0}
+.tonight{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
+.setlist{background:var(--panel);border:1px solid var(--line);padding:22px}
+.set-row{display:grid;grid-template-columns:74px 1fr auto;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);cursor:pointer;align-items:baseline}
+.set-row:last-child{border:0}
+.set-row .tm{font:700 12px ui-monospace,Menlo,monospace;color:var(--brass)}
+.set-row h3{font-size:21px}.set-row small{display:block;font:11px -apple-system,sans-serif;color:var(--muted);margin-top:4px}
+.set-row .len{font:600 11px ui-monospace,monospace;color:var(--muted)}
+.set-row:hover h3{color:var(--brass)}
+.set-detail{background:#0d1426;border-left:2px solid var(--blue);padding:14px 18px;margin-top:16px;font-size:14px;color:#c7cede}
+.musicians{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bio{background:var(--panel);border:1px solid var(--line);padding:20px}
+.portrait{height:130px;background:linear-gradient(145deg,#1b2748,#0d1222);display:grid;place-items:center;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.portrait svg{width:100px;height:110px}
+.bio h3{font-size:22px}.bio .role{font:700 10px -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin:6px 0 10px}
+.bio p{font-size:13px;color:var(--muted);margin:0}
+.booking{background:var(--wall)}
+.book-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
+.hours{font-size:14px;color:var(--muted)}
+.hours b{color:var(--cream);display:block;font:700 10px -apple-system,sans-serif;letter-spacing:.16em;text-transform:uppercase;margin:18px 0 6px}
+.form{background:var(--panel);border:1px solid var(--line);padding:24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font:700 10px -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin-bottom:6px}
+input,select{width:100%;background:#0a1120;border:1px solid var(--line);padding:10px;outline:none;margin-bottom:14px}
+input:focus,select:focus{border-color:var(--blue)}
+.slots{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.slots button{border:1px solid var(--line);background:#0a1120;padding:8px 14px;font:600 12px ui-monospace,monospace;color:var(--muted)}
+.slots button.on{border-color:var(--blue);background:#152550;color:var(--cream)}
+.summary{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px}
+.summary b{color:var(--brass);font-size:20px}
+#book-note{color:var(--brass);font-size:13px;margin-top:12px}
+footer{background:#060912;padding:38px 0;font-size:12px;color:var(--muted)}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:26px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.foot h4{color:var(--cream);font:700 10px -apple-system,sans-serif;letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px}
+.foot a{display:block;margin:6px 0}.foot-b{padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.hero-grid,.tonight,.book-grid,.musicians{grid-template-columns:1fr}.foot{grid-template-columns:1fr}}
+@media(max-width:600px){.wrap{padding:0 18px}.nav{min-height:auto;padding:12px 0}.navlinks{order:3;width:100%;gap:14px}.hero{padding:40px 0 32px}.form-row{grid-template-columns:1fr}.set-row{grid-template-columns:60px 1fr;gap:8px}.set-row .len{grid-column:2}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#top" class="brand"><span class="note"></span>The Blue Note Cellar</a>
+  <nav class="navlinks" aria-label="Primary"><a href="#tonight">Tonight</a><a href="#musicians">Musicians</a><a href="#booking">Book a table</a><a href="#visit">Visit</a></nav>
+  <a href="#booking" class="btn">Reserve</a>
+</div></header>
+
+<main id="top">
+  <section class="hero"><div class="wrap hero-grid">
+    <div><div class="kicker">Below St. Anne's Street · Since 1987 · Doors 19:00</div><h1>Jazz after dark, <em>close enough to hear the brushes.</em></h1><p class="lead">A sixty-seat basement room with low ceilings, good whiskey and a house trio that has played every Thursday for thirty-nine years. No dress code, no cover before eight, no bad seats.</p><div class="hero-actions"><a class="btn" href="#booking">Book tonight's set</a><a href="#tonight" style="font:700 11px -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--brass);padding-bottom:3px">See the setlist ↓</a></div></div>
+    <div class="neon"><div class="small">Live tonight · Two sets</div><div class="big">The Imani<br>Morrison<br>Quartet</div><div class="foot">21:00 &amp; 23:15 · £24 / £18 concession</div></div>
+  </div></section>
+
+  <section id="tonight"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">01 / On the stand</div><h2>Tonight's set</h2></div><p>Thursday, 8 October · Select a tune for the arranger's note.</p></div>
+    <div class="tonight">
+      <div class="setlist" id="setlist"></div>
+      <div><div class="set-detail" id="set-detail"><b>Programme note</b><br>Select any tune on the left to read a note from the bandleader about how it arrived in tonight's set.</div>
+        <div style="margin-top:20px;border:1px solid var(--line);padding:18px;background:var(--panel)"><div class="kicker">The room</div><h3 style="font-size:24px;margin-bottom:8px">Two sets, one intermission</h3><p style="font-size:13px;color:var(--muted);margin:0">First set at 21:00, short break, second at 23:15. Tables are held for fifteen minutes after the start of each set. The bar serves until 01:30 with a short list of spirits, stout and a cold supper plate.</p></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="musicians" style="background:var(--wall)"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">02 / The players</div><h2>Musicians in residence</h2></div><p>Regulars of the Cellar, alongside visiting players from across the coast.</p></div>
+    <div class="musicians">
+      <article class="bio"><div class="portrait"><svg viewBox="0 0 100 110" role="img" aria-label="Portrait of Imani Morrison"><circle cx="50" cy="36" r="20" fill="#3a4c7d"/><path d="M16 110 Q20 64 50 64 Q80 64 84 110 Z" fill="#d9a655" opacity=".85"/><path d="M28 34 Q34 12 50 12 Q68 12 72 34 Q60 22 50 24 Q38 22 28 34 Z" fill="#1b2340"/></svg></div><h3>Imani Morrison</h3><div class="role">Tenor saxophone · Bandleader</div><p>Grew up above her parents' record shop in Bristol and has led the Thursday quartet since 2019. Her writing favours long, unhurried melodies.</p></article>
+      <article class="bio"><div class="portrait"><svg viewBox="0 0 100 110" role="img" aria-label="Portrait of Tomasz Zielinski"><circle cx="50" cy="36" r="20" fill="#5e5a4c"/><path d="M16 110 Q20 64 50 64 Q80 64 84 110 Z" fill="#3b6bff" opacity=".7"/><path d="M30 32 Q50 8 70 32 Z" fill="#201d18"/></svg></div><h3>Tomasz Zieliński</h3><div class="role">Upright bass</div><p>A patient accompanist who plays almost entirely by ear. He has been the first call for visiting trios at the Cellar for eleven years.</p></article>
+      <article class="bio"><div class="portrait"><svg viewBox="0 0 100 110" role="img" aria-label="Portrait of Ruth Delaney"><circle cx="50" cy="36" r="20" fill="#8a6a52"/><path d="M16 110 Q20 64 50 64 Q80 64 84 110 Z" fill="#25345c"/><circle cx="50" cy="20" r="14" fill="#2e2420"/></svg></div><h3>Ruth Delaney</h3><div class="role">Piano · Arranger</div><p>Classically trained, then converted to late-night quartets. Ruth writes the band's charts in pencil on the back of old set lists.</p></article>
+    </div>
+  </div></section>
+
+  <section id="booking" class="booking"><div class="wrap book-grid">
+    <div><div class="kicker">03 / Reservations</div><h2 style="margin-bottom:16px">Save a seat by the stage.</h2><p style="color:var(--muted);max-width:34ch">Tables for two to six are released two weeks ahead. Walk-ins are welcome at the bar for both sets.</p>
+      <div class="hours"><b>Hours</b>Doors Tue–Sun · 19:00<br>Music Tue–Thu 21:00 · Fri–Sat 20:30 &amp; 23:00 · Sun 19:30<br>Closed Mondays except bank holidays<br><b>Find us</b>12b St. Anne's Lane, below the bookshop<br>Nearest stop: Central Quay, 3 min walk<br><b>House notes</b>Keep conversation low during ballads<br>Photography without flash in the second set</div>
+    </div>
+    <form class="form" id="book-form">
+      <div class="form-row"><div><label>Name</label><input required id="b-name" placeholder="Your name"></div><div><label>Email</label><input required type="email" id="b-email" placeholder="you@example.com"></div></div>
+      <div class="form-row"><div><label>Date</label><select id="b-date"><option>Thu 8 Oct · Imani Morrison Quartet</option><option>Fri 9 Oct · Ruth Delaney Trio</option><option>Sat 10 Oct · Tomasz Zieliński Sextet</option><option>Sun 11 Oct · Sunday Session</option></select></div><div><label>Guests</label><select id="b-guests"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div></div>
+      <label>Preferred set</label><div class="slots" id="slots"><button type="button" class="on" data-set="21:00">21:00 · Early</button><button type="button" data-set="23:15">23:15 · Late</button></div>
+      <div class="summary"><span id="sum-line">2 guests · 21:00 set · £48 at the door</span><button class="btn" type="submit">Reserve table</button></div>
+      <div id="book-note" role="status"></div>
+    </form>
+  </div></section>
+</main>
+
+<footer id="visit"><div class="wrap"><div class="foot">
+  <div><div class="brand" style="margin-bottom:12px"><span class="note"></span>The Blue Note Cellar</div><p style="margin:0;max-width:36ch">A basement jazz room devoted to small ensembles, good company and the space between notes.</p></div>
+  <div><h4>Programme</h4><a href="#tonight">Tonight's set</a><a href="#musicians">Musicians</a><a href="#booking">Book a table</a></div>
+  <div><h4>Contact</h4><a href="#booking">12b St. Anne's Lane</a><a href="#booking">bookings@bluenotecellar.example</a><a href="#booking">+44 (0)20 7946 0814</a></div>
+</div><div class="foot-b"><span>© 2026 The Blue Note Cellar Ltd.</span><span>Live music every night except Monday · Est. 1987</span></div></div></footer>
+<script>
+(function(){
+  var TUNES=[
+    {t:'21:00',n:'Lantern on the Quay',l:'9 min',x:'Written on the ferry back from Bergen. Ruth opens it with a four-bar figure the band repeat like a distant bell.'},
+    {t:'21:14',n:'Blue Hour, No. 2',l:'7 min',x:'A slow blues in F with the brushes kept dry until the second chorus. Imani likes to leave two full bars of silence before the bridge.'},
+    {t:'21:26',n:'Something for Tomasz',l:'11 min',x:'An walking bass feature that turns into a trio improvisation; the piano drops out entirely for the middle section.'},
+    {t:'21:42',n:'Last Tram Home',l:'8 min',x:'A new chart from Ruth, built from the rhythm of the night tram outside the Cellar door.'},
+    {t:'21:55',n:'After the Rain',l:'10 min',x:'The closing number, taken at half the tempo of the original recording and ending with a five-minute collective fade.'}
+  ];
+  var chosenSet='21:00';
+  document.getElementById('setlist').innerHTML=TUNES.map(function(x,i){
+    return '<div class="set-row" data-t="'+i+'"><span class="tm">'+x.t+'</span><div><h3>'+x.n+'</h3><small>Imani Morrison Quartet · Live</small></div><span class="len">'+x.l+'</span></div>';
+  }).join('');
+  document.querySelectorAll('[data-t]').forEach(function(r){r.addEventListener('click',function(){
+    var x=TUNES[Number(r.getAttribute('data-t'))];
+    document.getElementById('set-detail').innerHTML='<b>'+x.n+' · '+x.t+'</b><br>'+x.x;
+  })});
+  function updateSum(){
+    var g=Number(document.getElementById('b-guests').value);
+    document.getElementById('sum-line').textContent=g+' guests · '+chosenSet+' set · £'+(g*24)+' at the door';
+  }
+  document.getElementById('b-guests').addEventListener('change',updateSum);
+  document.querySelectorAll('[data-set]').forEach(function(b){b.addEventListener('click',function(){
+    chosenSet=b.getAttribute('data-set');document.querySelectorAll('[data-set]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');updateSum();
+  })});
+  document.getElementById('book-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    document.getElementById('book-note').textContent='Table held for '+document.getElementById('b-name').value.trim()+' — '+document.getElementById('b-guests').value+' guests at the '+chosenSet+' set. Pay at the door.';
+  });
+  updateSum();
+})();
+</script>
+</body>
+</html>

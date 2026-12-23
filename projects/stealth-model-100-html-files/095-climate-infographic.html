@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Warmer Century</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f7f2e8;color:#202b2b;font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.sans{font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+header{background:#f7f2e8;border-bottom:3px solid #202b2b;position:sticky;top:0;z-index:20}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand b{font-size:20px;font-weight:normal;display:block}
+.brand small{display:block;color:#7b7568}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+nav a{border-bottom:1px solid transparent;padding:3px 0}
+nav a:hover{border-color:#c1543e;color:#c1543e}
+.hero{padding:52px 0 42px;border-bottom:2px solid #202b2b;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:end}
+.hero h1{font-size:clamp(38px,6vw,66px);font-weight:normal;line-height:1.02;margin:10px 0 16px;letter-spacing:-.025em}
+.hero h1 em{color:#c1543e;font-style:italic}
+.hero p{font-size:16px;color:#505b59;max-width:48ch;margin:0}
+.stat{background:#202b2b;color:#f7f2e8;padding:22px}
+.stat .big{font-family:Georgia,serif;font-size:56px;line-height:1;color:#e88d72;margin:6px 0}
+.stat p{color:#bac7c3;font-size:13px;margin:0}
+.section{padding:52px 0;border-bottom:1px solid #cdc5b4}
+.shead{margin-bottom:22px}
+.shead h2{font-weight:normal;font-size:clamp(25px,3.5vw,36px);margin:5px 0 0}
+.filterbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.fgroup{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid #b6ad9c;background:none;color:#505b59;padding:7px 12px;cursor:pointer;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.chip.on,.chip:hover{background:#202b2b;color:#f7f2e8;border-color:#202b2b}
+.chip.teal.on{background:#2d6b6b;border-color:#2d6b6b}
+.chartbox{background:#fffdf6;border:1px solid #d3cbb9;padding:20px}
+.chartbox svg{width:100%;height:auto;display:block}
+.caption{font-size:13px;color:#5b6562;margin-top:12px;border-left:3px solid #c1543e;padding-left:12px}
+.tbl{width:100%;border-collapse:collapse;font-family:"Trebuchet MS",Arial,sans-serif;font-size:12px;margin-top:20px}
+.tbl th{text-align:left;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#7b7568;border-bottom:2px solid #202b2b;padding:8px 4px}
+.tbl td{padding:9px 4px;border-bottom:1px solid #d8d0c0}
+.tbl td:last-child{color:#c1543e;font-weight:bold}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.method{border-top:3px solid #2d6b6b;padding-top:14px;font-size:13.5px;color:#505b59}
+.method h3{font-size:19px;font-weight:normal;color:#202b2b;margin:5px 0}
+footer{background:#202b2b;color:#c9d2cf;padding:40px 0 24px;font-size:13px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+footer h4{color:#e88d72;margin:0 0 10px}
+footer p{color:#aebbb7;margin:0 0 8px}
+footer a{border-bottom:1px dotted #677774}
+.fbot{border-top:1px solid #3b4947;margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:880px){.hero,.methods,.foot{grid-template-columns:1fr}.section{padding:40px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><b>A Warmer Century</b><small class="sans">Climate desk · Issue 04 · 1925–2025</small></a>
+  <nav><a href="#charts">Charts</a><a href="#data">Decade table</a><a href="#method">Methodology</a><a href="#notes">Notes</a></nav>
+</div></header>
+<main id="top">
+<section class="wrap hero">
+  <div><div class="sans" style="color:#c1543e">A century of measurements, plainly drawn</div>
+  <h1>The shape of <em>a warming world.</em></h1>
+  <p>Temperature, sea level and sea ice, read across four regions and one hundred years. Every line below comes from the same annual series; change the filters to see which regions move fastest and which records run longest.</p></div>
+  <div class="stat"><div class="sans" style="color:#e88d72">Global temperature anomaly · 2025</div><div class="big">+1.28 °C</div><p>Relative to the 1925–1950 average, the warmest decade in the assembled record.</p></div>
+</section>
+<section class="section" id="charts"><div class="wrap">
+  <div class="shead"><div class="sans" style="color:#c1543e">01 / Interactive charts</div><h2>One hundred years, three measures</h2></div>
+  <div class="filterbar"><div class="fgroup" id="regions"><span class="sans" style="color:#7b7568;margin-right:4px">Region</span><button class="chip on" data-r="0">Global</button><button class="chip" data-r="1">Northern land</button><button class="chip" data-r="2">Tropics</button><button class="chip" data-r="3">Southern Ocean</button></div>
+  <div class="fgroup" id="metrics"><span class="sans" style="color:#7b7568;margin-right:4px">Measure</span><button class="chip teal on" data-m="0">Temperature</button><button class="chip teal" data-m="1">Sea level</button><button class="chip teal" data-m="2">Sea ice</button></div></div>
+  <div class="chartbox"><svg id="chart" viewBox="0 0 760 320" aria-label="Line chart of climate measurements"></svg><p class="caption" id="chartCap"></p></div>
+  <table class="tbl" id="data"><thead><tr><th>Decade</th><th id="col1">Temperature anomaly</th><th id="col2">Five-year mean</th><th>Reading</th></tr></thead><tbody></tbody></table>
+</div></section>
+<section class="section" id="method"><div class="wrap">
+  <div class="shead"><div class="sans" style="color:#c1543e">02 / Methodology</div><h2>How the lines are drawn</h2></div>
+  <div class="methods">
+    <div class="method"><div class="sans" style="color:#2d6b6b">Baseline</div><h3>1925–1950 reference</h3><p>Temperature anomalies are differences from the mean of the first twenty-six years of the record, chosen because observations from that period are dense enough to compare fairly across regions.</p></div>
+    <div class="method"><div class="sans" style="color:#2d6b6b">Smoothing</div><h3>Five-year running mean</h3><p>Individual years bounce with El Niño, volcanic dust and winter storms. The thicker line in each chart is a centred five-year average; the thin line shows the raw annual reading.</p></div>
+    <div class="method"><div class="sans" style="color:#2d6b6b">Coverage</div><h3>Uneven early records</h3><p>Southern Ocean sea-ice extent is complete only from 1979 onward, and its line begins there rather than being extrapolated backwards. Gaps are shown as gaps.</p></div>
+  </div>
+</div></section>
+<section class="section" id="notes"><div class="wrap">
+  <div class="shead"><div class="sans" style="color:#c1543e">03 / Reading the charts</div><h2>Three cautions for the careful reader</h2></div>
+  <div class="methods">
+    <div class="method" style="border-color:#c1543e"><div class="sans" style="color:#c1543e">Anomaly, not absolute</div><h3>Difference is the point</h3><p>An anomaly of +1.28 °C does not mean the planet is 1.28 °C warm. It means the year was that much warmer than the reference decades, in the same way a bank balance can rise without telling you the price of bread.</p></div>
+    <div class="method" style="border-color:#c1543e"><div class="sans" style="color:#c1543e">Regional variance</div><h3>Land warms faster</h3><p>Northern land stations climb roughly twice as quickly as the global average because snow retreat exposes darker ground, while the Southern Ocean absorbs a great deal of heat into deep water.</p></div>
+    <div class="method" style="border-color:#c1543e"><div class="sans" style="color:#c1543e">Sea ice &amp; sea level</div><h3>Different clocks</h3><p>Sea ice responds within seasons; sea level responds over centuries as deep water warms and land ice drains. Plotting them on the same century reveals how differently the parts of the climate system keep time.</p></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="foot">
+  <div><h4>A Warmer Century</h4><p>Climate Desk, Meridian House<br>12 Observatory Street, Edinburgh EH1 3DG</p><p>Print edition issued each spring</p></div>
+  <div><h4>Sections</h4><p><a href="#charts">Interactive charts</a><br><a href="#data">Decade table</a><br><a href="#method">Methodology</a><br><a href="#top">Back to the top</a></p></div>
+  <div><h4>Data desk</h4><p>Series assembled from national meteorological archives, tide-gauge records and polar observation logs. Values shown here are rounded for clarity; the full table is available in the printed supplement.</p></div>
+</div><div class="fbot"><span>1925 – 2025 · Measurements, not predictions</span><span>© A Warmer Century · Desk ledger 2026</span></div></div></footer>
+<script>(()=>{
+  var years=[1925,1935,1945,1955,1965,1975,1985,1995,2005,2015,2025];
+  var data={
+    temp:[[0.00,0.06,0.10,0.04,-0.02,0.08,0.28,0.48,0.72,0.94,1.28],[0.02,0.12,0.18,0.06,-0.05,0.14,0.42,0.72,1.08,1.42,1.86],[-0.04,0.04,0.08,0.02,0.00,0.06,0.20,0.36,0.54,0.72,0.98],[-0.02,0.02,0.05,0.00,-0.06,0.04,0.18,0.30,0.46,0.62,0.84]],
+    sea:[[0,2,5,9,14,21,30,43,62,88,118],[0,2,5,9,14,21,30,43,62,88,118],[0,1,4,7,11,17,25,36,52,74,99],[0,1,3,6,10,16,23,33,48,68,92]],
+    ice:[[11.8,11.6,11.4,11.5,11.2,10.9,10.5,9.8,9.1,8.2,7.1],[11.8,11.6,11.4,11.5,11.2,10.9,10.5,9.8,9.1,8.2,7.1],[null,null,null,null,null,null,null,7.4,6.9,6.2,5.4],[null,null,null,null,null,null,null,4.8,4.5,4.1,3.6]]
+  };
+  var meta=[
+    {name:'Temperature anomaly',unit:'°C',labels:['Global','Northern land','Tropics','Southern Ocean'],fmt:function(v){return (v>0?'+':'')+v.toFixed(2)+' °C'},cap:'Temperature anomalies relative to the 1925–1950 mean. Regional values diverge most sharply after 1985, with northern land climbing fastest.'},
+    {name:'Cumulative sea level rise',unit:'cm',labels:['Global','Northern land','Tropics','Southern Ocean'],fmt:function(v){return '+'+v+' cm'},cap:'Sea level is a global measure; regional columns show the local relative rise after correcting for gradual land movement.'},
+    {name:'September sea-ice extent',unit:'M km²',labels:['Global','Northern land','Tropics','Southern Ocean'],fmt:function(v){return v.toFixed(1)+' M km²'},cap:'Minimum annual sea-ice extent in millions of square kilometres. Continuous regional satellite records begin in 1979, so earlier years are left blank.'}
+  ];
+  var r=0,m=0,regions=document.getElementById('regions'),metrics=document.getElementById('metrics');
+  function render(){var series=data[['temp','sea','ice'][m]][r],info=meta[m],svg=document.getElementById('chart');
+    var vals=series.filter(function(v){return v!==null}),min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),pad=(max-min)*0.15||1;min-=pad;max+=pad;
+    var X=function(i){return 62+i*64},Y=function(v){return 268-((v-min)/(max-min))*218};
+    var out='<rect x="0" y="0" width="760" height="320" fill="#fffdf6"/>';
+    for(var g=0;g<=4;g++){var yy=50+g*54.5,v=max-(max-min)*g/4;out+='<line x1="62" y1="'+yy.toFixed(1)+'" x2="726" y2="'+yy.toFixed(1)+'" stroke="#e2dbcb"/><text x="8" y="'+(yy+4).toFixed(1)+'" font-family="Courier New" font-size="10" fill="#7b7568">'+v.toFixed(1)+'</text>'}
+    years.forEach(function(y,i){out+='<text x="'+X(i)+'" y="302" text-anchor="middle" font-family="Courier New" font-size="10" fill="#7b7568">'+y+'</text>'});
+    var seg=[],pts=[];series.forEach(function(v,i){if(v===null){if(seg.length){out+='<polyline fill="none" stroke="#c1543e" stroke-width="2" points="'+seg.join(' ')+'"/>';seg=[]}return}seg.push(X(i)+','+Y(v).toFixed(1));pts.push([X(i),Y(v),v,i])});
+    if(seg.length)out+='<polyline fill="none" stroke="#c1543e" stroke-width="2" points="'+seg.join(' ')+'"/>';
+    pts.forEach(function(p){out+='<circle cx="'+p[0]+'" cy="'+p[1].toFixed(1)+'" r="3.5" fill="#c1543e"/>'});
+    pts.forEach(function(p){if(p[3]===0||p[3]===5||p[3]===10){out+='<text x="'+p[0]+'" y="'+(p[1]-10).toFixed(1)+'" text-anchor="middle" font-family="Courier New" font-size="10" fill="#202b2b">'+info.fmt(p[2])+'</text>'}});
+    out+='<rect x="62" y="14" width="12" height="3" fill="#c1543e"/><text x="82" y="19" font-family="Trebuchet MS" font-size="10" fill="#505b59">'+info.name.toUpperCase()+' · '+info.labels[r].toUpperCase()+'</text>';
+    svg.innerHTML=out;
+    document.getElementById('chartCap').textContent=info.cap+' ('+info.labels[r]+' series, '+info.unit+').';
+    var tb=document.querySelector('#data tbody'),last=series[10],first=series[0];
+    document.getElementById('col1').textContent=info.name;document.getElementById('col2').textContent='Change since 1925';
+    tb.innerHTML=years.map(function(y,i){var v=series[i];return '<tr><td>'+y+'s</td><td>'+(v===null?'No record':info.fmt(v))+'</td><td>'+(v===null||first===null?'—':info.fmt(v-first))+'</td><td>'+(i===10?'Latest decade':(v!==null&&v===Math.max.apply(null,vals)?'Series high':'Annual mean'))+'</td></tr>'}).join('');
+  }
+  regions.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(regions.querySelectorAll('.chip'),function(x){x.classList.toggle('on',x===b)});r=parseInt(b.getAttribute('data-r'),10);render()});
+  metrics.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(metrics.querySelectorAll('.chip'),function(x){x.classList.toggle('on',x===b)});m=parseInt(b.getAttribute('data-m'),10);render()});
+  render();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+TITLE: The Orient Meridian
+PROMPT: Create a website for The Orient Meridian, a luxury rail journey from Vienna to Istanbul: dark carriage green, brass and aged cream, a journey ticket summary in the hero, a schematic Danube route map with station stops, three carriage classes with fares, a filterable autumn timetable, and a reservations desk enquiry form. It should evoke brass lamp fittings and a dining car at dusk.
+DESCRIPTION: Symmetric railway-office masthead with a circular brass emblem and double rules, a deep green hero pairing headline with a perforated ticket panel, a full-width schematic route diagram with station dots and kilometre marks, dark carriage cards, and a ruled timetable with directional tabs.
+TECHNIQUES: SVG railway route diagram, ticket-style fact panel, double-rule brass borders, carriage class cards, tab-filtered timetable, green and brass palette
+INTERACTION: Direction tabs filter timetable departures, carriage buttons preselect the class in the enquiry form, and the form returns a written reservation acknowledgement.

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wunderkammer</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#241a14;color:#eee3cc;font-family:Georgia,"Times New Roman",serif;line-height:1.55;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 2px,transparent 2px 46px)}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.cap{font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+header{background:#1a120e;border-bottom:2px solid #b28a45;position:sticky;top:0;z-index:20}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.crest{width:36px;height:36px;border:1.5px solid #b28a45;display:grid;place-items:center;color:#b28a45;font-size:18px}
+.brand b{font-size:22px;font-weight:normal;letter-spacing:.05em;display:block}
+.brand small{display:block;color:#9c8a72;font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-family:"Trebuchet MS",Arial,sans-serif}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+nav a{border-bottom:1px solid transparent;padding:3px 0}
+nav a:hover{border-color:#b28a45;color:#e6c58a}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;padding:58px 0 50px;border-bottom:1px solid #4a3728;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,68px);font-weight:normal;line-height:1.02;margin:12px 0 18px;letter-spacing:-.02em}
+.hero h1 em{color:#b28a45;font-style:italic}
+.hero p{font-size:16px;color:#c3b49c;max-width:46ch;margin:0 0 24px}
+.btn{display:inline-block;border:1px solid #b28a45;padding:10px 18px;background:none;color:#e6c58a;cursor:pointer;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.btn:hover{background:#b28a45;color:#1a120e}
+.cabinet{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#3b271d;border:8px solid #4a3224;padding:12px;box-shadow:inset 0 0 24px rgba(0,0,0,.45),8px 8px 0 #16100c}
+.cubby{background:#5a2229;border:1px solid #b28a45;min-height:104px;display:grid;place-items:center;padding:8px;text-align:center}
+.cubby svg{width:100%;max-width:110px;height:70px}
+.cubby span{display:block;font-family:"Trebuchet MS",Arial,sans-serif;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:#d9c39b;margin-top:4px}
+.section{padding:54px 0;border-bottom:1px solid #4a3728}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.shead h2{font-weight:normal;font-size:clamp(25px,3.4vw,36px);margin:5px 0 0}
+.drawers{display:flex;gap:8px;flex-wrap:wrap}
+.drawer{border:1px solid #8a6b3d;background:none;color:#c3b49c;padding:9px 15px;cursor:pointer;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.drawer.on,.drawer:hover{background:#5a2229;border-color:#b28a45;color:#f2e6d0}
+.cabview{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.spec{border:1px solid #5b4330;background:#2d2018;padding:14px;cursor:pointer;position:relative}
+.spec:hover,.spec.on{border-color:#b28a45;background:#38271d}
+.spec .num{font-family:"Trebuchet MS",Arial,sans-serif;font-size:9px;letter-spacing:.14em;color:#b28a45}
+.spec .art{height:110px;display:grid;place-items:center;margin:6px 0}
+.spec .art svg{width:100%;max-width:130px;height:100px}
+.spec h3{font-size:17px;font-weight:normal;margin:0 0 3px;color:#f2e6d0}
+.spec p{font-size:12px;color:#b7a58c;margin:0}
+.record{background:#eee3cc;color:#241a14;padding:22px;min-height:360px}
+.record .cap{color:#8a3d32}
+.record h3{font-size:26px;font-weight:normal;margin:6px 0}
+.record .art{background:#e2d5bb;border:1px solid #b8a585;padding:12px;text-align:center;margin:12px 0}
+.record .art svg{width:100%;max-width:190px;height:130px}
+.record p{font-size:13.5px;color:#4a3d31}
+.record dl{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;border-top:1px solid #b8a585;padding-top:12px;margin-top:14px}
+.record dt{color:#8a6b3d}
+.record dd{margin:0;letter-spacing:0;text-transform:none;font-size:12px;color:#241a14}
+.prov{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.prov .p{border-top:2px solid #b28a45;padding-top:14px;font-size:13.5px;color:#c3b49c}
+.prov h3{font-weight:normal;font-size:19px;color:#f2e6d0;margin:5px 0}
+.visit{background:#3b271d;border:1px solid #b28a45;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:24px}
+.visit p{font-size:13.5px;color:#c3b49c}
+footer{background:#160f0b;color:#a99880;padding:40px 0 24px;font-size:13px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+footer h4{color:#e6c58a;margin:0 0 10px}
+footer p{color:#9b8a74;margin:0 0 8px}
+footer a{border-bottom:1px dotted #6d5b47}
+.fbot{border-top:1px solid #35271d;margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:900px){.hero,.cabview,.prov,.visit,.foot{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.cabinet{grid-template-columns:1fr}.cubby{min-height:70px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><span class="crest">W</span><span><b>Wunderkammer</b><small class="cap">Cabinet of curiosities · Est. 1889</small></span></a>
+  <nav><a href="#drawers">Drawers</a><a href="#provenance">Provenance</a><a href="#visit">Visiting</a></nav>
+</div></header>
+<main id="top">
+<section class="wrap hero">
+  <div><div class="cap" style="color:#b28a45">Four drawers · Two hundred and six entries</div>
+  <h1>A cabinet of things that <em>resist explanation.</em></h1>
+  <p>Collected over four generations in a back room off the old market: fossils that look like handwriting, instruments with no maker's mark, and small wonders brought home from harbours and attics. Open a drawer and inspect the catalogue cards.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#drawers">Open the drawers</a><a class="btn" href="#provenance">Read the provenance</a></div></div>
+  <div class="cabinet" aria-label="Walnut cabinet with four velvet-lined cubbies">
+    <div class="cubby"><svg viewBox="0 0 110 70" aria-hidden="true"><path d="M18 56c8-30 24-42 38-42s30 12 38 42z" fill="#d8ccb2" stroke="#b28a45"/><path d="M35 52c4-16 12-24 21-24s17 8 21 24" fill="none" stroke="#8a6b3d"/></svg><span>Naturalia</span></div>
+    <div class="cubby"><svg viewBox="0 0 110 70" aria-hidden="true"><circle cx="55" cy="35" r="20" fill="none" stroke="#e6c58a" stroke-width="1.5"/><path d="M55 15v40M35 35h40" stroke="#e6c58a"/><circle cx="55" cy="35" r="5" fill="#b28a45"/></svg><span>Artificialia</span></div>
+    <div class="cubby"><svg viewBox="0 0 110 70" aria-hidden="true"><path d="M55 8l10 22 24 2-18 16 6 24-22-12-22 12 6-24-18-16 24-2z" fill="#b28a45" opacity=".7"/></svg><span>Exotica</span></div>
+    <div class="cubby"><svg viewBox="0 0 110 70" aria-hidden="true"><rect x="28" y="18" width="54" height="38" fill="#e6d8bd" stroke="#b28a45"/><path d="M38 28h34M38 36h28M38 44h32" stroke="#8a6b3d"/></svg><span>Memorabilia</span></div>
+  </div>
+</section>
+<section class="section" id="drawers"><div class="wrap">
+  <div class="shead"><div><div class="cap" style="color:#b28a45">01 / The catalogue</div><h2>Choose a drawer</h2></div>
+  <div class="drawers" id="drawers"><button class="drawer on" data-d="0">Naturalia</button><button class="drawer" data-d="1">Artificialia</button><button class="drawer" data-d="2">Exotica</button><button class="drawer" data-d="3">Memorabilia</button></div></div>
+  <div class="cabview"><div class="grid" id="specGrid"></div>
+    <aside class="record" id="record" aria-live="polite"></aside>
+  </div>
+</div></section>
+<section class="section" id="provenance"><div class="wrap">
+  <div class="shead"><div><div class="cap" style="color:#b28a45">02 / Provenance</div><h2>How the cabinet was gathered</h2></div></div>
+  <div class="prov">
+    <div class="p"><div class="cap" style="color:#b28a45">1889 – 1921</div><h3>The first shelf</h3><p>Apothecary Theobald Finch began with mineral specimens and a jar of unusual seeds, recorded in a leather ledger with a nib that splattered on damp days.</p></div>
+    <div class="p"><div class="cap" style="color:#b28a45">1921 – 1964</div><h3>The harbour years</h3><p>His daughter Clara traded shells, charts and small mechanical toys with sailors at the docks, insisting that every object arrive with a name and a story attached.</p></div>
+    <div class="p"><div class="cap" style="color:#b28a45">1964 – today</div><h3>The quiet inventory</h3><p>The fourth generation keeps the drawers in order, refuses to polish away old labels, and adds at most three new specimens in any year.</p></div>
+  </div>
+</div></section>
+<section class="section"><div class="wrap visit" id="visit">
+  <div><div class="cap" style="color:#b28a45">03 / Visiting the cabinet</div><h2 style="font-weight:normal;font-size:28px;margin:6px 0">Four drawers, one long table</h2><p>Visitors sit at the oak table and may request up to three drawers at a time. White cotton gloves are provided; pencils are encouraged, fountain pens are not.</p></div>
+  <div><div class="cap" style="color:#b28a45">Hours &amp; address</div><p>24 Candlewick Lane, York YO1 9RT<br>Thursday – Saturday 11:00 – 16:30<br>Sunday 12:00 – 15:00 · Other days by letter</p><p>Group visits on Tuesday mornings; please write six weeks ahead so the drawers can be aired.</p><button class="btn" id="visitBtn" style="margin-top:8px">Request a viewing</button><div id="visitMsg" style="display:none;margin-top:10px;color:#e6c58a;font-size:13px"></div></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="foot">
+  <div><h4>Wunderkammer</h4><p>24 Candlewick Lane, York<br>Cabinet room behind the bookbinder's shop</p><p>Family collection, open to the curious since 1889</p></div>
+  <div><h4>Explore</h4><p><a href="#drawers">Open a drawer</a><br><a href="#provenance">Provenance</a><br><a href="#visit">Visiting hours</a><br><a href="#top">Back to the crest</a></p></div>
+  <div><h4>Catalogue note</h4><p>Where a specimen's origin is uncertain, the older label is transcribed verbatim in quotation marks. We have found that a confident wrong date is often more interesting than a cautious blank.</p></div>
+</div><div class="fbot"><span>Naturalia · Artificialia · Exotica · Memorabilia</span><span>© Wunderkammer · Ledger volume IV</span></div></div></footer>
+<script>(()=>{
+  var D=[
+    [['Fossil Fern Plate','SC-N-014','A slice of dark shale bearing a fern impression so crisp that the veins look freshly pressed.','Shale, iron pyrite','Yorkshire, 1892','“Found split beside the old railway cutting after a storm.”'],
+     ['Glass Sea Egg','SC-N-031','A hollow, latticed silica sphere no wider than a thumbnail, catalogued by Clara Finch in 1907.','Silica spicule','Unknown sea, before 1907','“Shipped in a pillbox; the sender swore it washed ashore whole.”'],
+     ['Double Yolk Stone','SC-N-048','Two smooth ovoid pebbles fused along a seam of pale quartz, kept as a curiosity of chance.','Quartz, river stone','Cumbria, 1911','“Two stones that refused to part company.”'],
+     ['Moth Wing Palette','SC-N-062','Fourteen wings mounted on a faded card, arranged in a graded series of dusk browns.','Lepidoptera','Somerset, 1924','“Collected from a lampshade, not from the living insect.”'],
+     ['Bone Whistle','SC-N-077','A small carved whistle with three finger holes that produces a note only when blown sideways.','Bone','Channel Islands, 1899','“Use in fog, according to the note pinned to it.”'],
+     ['Amber with a Fly','SC-N-091','A honey-coloured resin bead holding a tiny winged insect in mid-turn, polished only on one face.','Amber','Baltic coast, 1903','“Left unpolished on one side so the wings remain legible.”']],
+    [['Brass Orrery Fragment','SC-A-006','A single toothed arm from a tabletop planetary mechanism, its numerals worn nearly smooth.','Brass, steel','London, c. 1780','“Acquired with a box of clockmaker&rsquo;s offcuts.”'],
+     ['Pocket Sundial','SC-A-019','A folding ivory dial with a brass gnomon and a scratch marking the hour of the owner&rsquo;s wedding.','Ivory, brass','Bath, 1814','“Keeps honest time only in clear weather.”'],
+     ['Clockwork Songbird','SC-A-027','A tin bird that sings three thin notes when wound with a key no bigger than a fingernail.','Tinplate, steel','Saxony, c. 1890','“The key was lost in 1938; the tune remains in the teeth.”'],
+     ['Microscope Slide','SC-A-038','A hand-lettered slide labelled “river dust” containing a neat circle of unidentifiable filaments.','Glass, balsam','York, 1902','“Prepare with care; do not heat.”'],
+     ['Surveyor&rsquo;s Pendulum','SC-A-044','A brass bob on braided silk, once used to test the level of a cellar floor.','Brass, silk','Leeds, 1867','“The silk is original and somewhat impatient.”'],
+     ['Engraved Calling Card','SC-A-059','A silver card whose engraving reads only “The Bearer Knows” with a small star in the corner.','Silver','Unplaced, c. 1875','“Found inside a hollow bookbinding.”']],
+    [['Carved Coconut Cup','SC-X-003','A coconut shell carved with a ring of patient faces, darkened by decades of handling.','Coconut, coconut oil','South Seas, before 1895','“Label in Clara Finch&rsquo;s hand: ‘a bowl for serious conversation.’”'],
+     ['Painted Fish Mask','SC-X-017','A flat wooden mask painted in ochre and charcoal, with slits that align with human eyes.','Wood, earth pigment','Unknown, before 1908','“Collected at the harbour sale; no further provenance recorded.”'],
+     ['Woven Seed Pod','SC-X-024','A basket-like pod woven from fibres fine as hair, light enough to balance on a fingertip.','Plant fibre','Canary Islands, 1912','“We have never discovered what made it.”'],
+     ['Tide-Worn Compass','SC-X-035','A brass compass case without its needle, its glass replaced by a disk of polished shell.','Brass, shell','Atlantic, c. 1880','“Points nowhere, reliably.”'],
+     ['Feather Cloak Fragment','SC-X-041','A small square of dark blue weave stitched with rows of glossy green feathers.','Feather, flax','Pacific, before 1900','“Mounted flat; do not expose to strong daylight.”'],
+     ['Stone Tambour','SC-X-052','A hand drum of hollow clay with a skin head long since gone, decorated with spiral bands.','Clay','Andes, before 1898','“The mouth fits a palm exactly.”']],
+    [['Letter from a Lighthouse','SC-M-002','An unposted letter written in pencil on the back of a tide table, signed only “M.”','Paper, graphite','Flamborough, 1916','“The light was out for three nights; nobody mentioned it in the morning.”'],
+     ['Theatre Ticket Stub','SC-M-014','A torn orange stub for a performance of “The Sleeping Harbour”, seat B12, dated 1903.','Card','York, 1903','“Kept in a waistcoat pocket for sixty years.”'],
+     ['Lock of Poetry','SC-M-021','A braided strand of hair tied with grey thread and accompanied by four lines in a neat hand.','Hair, thread','Yorkshire, 1888','“The verse is about rain, not about the hair.”'],
+     ['Pocket Notebook','SC-M-033','A calf-bound notebook of weather observations with drawings of storms in the margins.','Paper, leather','Scarborough, 1894','“Last entry reads: ‘the sea looked like tin today.’”'],
+     ['Wedding Glove','SC-M-045','One left-hand kid glove, pale cream, with a pressed snowdrop folded inside the cuff.','Kid leather','York, 1927','“Its partner is said to be in a drawer in Bath.”'],
+     ['Brass Door Token','SC-M-058','A small round token stamped with a keyhole and the number 17, used for a house no longer standing.','Brass','York, c. 1890','“Found under the floorboards during repairs.”']]
+  ];
+  var drawers=document.getElementById('drawers'),grid=document.getElementById('specGrid'),rec=document.getElementById('record'),cur=0,sel=0;
+  var icons=['<svg viewBox="0 0 120 100"><path d="M60 12c-24 20-36 40-36 58a36 36 0 0 0 72 0c0-18-12-38-36-58z" fill="#d8ccb2" stroke="#b28a45"/><path d="M60 32v56M60 48l18-10M60 62l-18-10" stroke="#8a6b3d"/></svg>',
+             '<svg viewBox="0 0 120 100"><circle cx="60" cy="50" r="28" fill="none" stroke="#e6c58a" stroke-width="1.5"/><circle cx="60" cy="50" r="16" fill="none" stroke="#b28a45"/><path d="M60 16v68M26 50h68" stroke="#b28a45"/><circle cx="60" cy="50" r="4" fill="#e6c58a"/></svg>',
+             '<svg viewBox="0 0 120 100"><path d="M60 12l11 25 27 3-20 19 6 27-24-13-24 13 6-27-20-19 27-3z" fill="#b28a45" opacity=".75"/></svg>',
+             '<svg viewBox="0 0 120 100"><rect x="28" y="18" width="64" height="64" fill="#e8dcc4" stroke="#b28a45"/><path d="M38 32h44M38 44h34M38 56h42M38 68h26" stroke="#8a6b3d"/></svg>'];
+  function render(){grid.innerHTML=D[cur].map(function(s,i){return '<div class="spec '+(i===sel?'on':'')+'" data-i="'+i+'"><div class="num">'+s[1]+'</div><div class="art">'+icons[cur]+'</div><h3>'+s[0]+'</h3><p>'+s[2].slice(0,64)+'…</p></div>'}).join('');
+    var s=D[cur][sel];rec.innerHTML='<div class="cap">Catalogue record · '+s[1]+'</div><h3>'+s[0]+'</h3><div class="art">'+icons[cur]+'</div><p>'+s[2]+'</p><dl><dt>Material</dt><dd>'+s[3]+'</dd><dt>Origin</dt><dd>'+s[4]+'</dd><dt>Old label</dt><dd>'+s[5]+'</dd></dl>';
+  }
+  drawers.addEventListener('click',function(e){var b=e.target.closest('.drawer');if(!b)return;[].forEach.call(drawers.children,function(x){x.classList.toggle('on',x===b)});cur=parseInt(b.getAttribute('data-d'),10);sel=0;render()});
+  grid.addEventListener('click',function(e){var c=e.target.closest('.spec');if(c){sel=parseInt(c.getAttribute('data-i'),10);render()}});
+  document.getElementById('visitBtn').addEventListener('click',function(){var m=document.getElementById('visitMsg');m.style.display='block';m.textContent='Viewing requested. We will set out three drawers and sharpen the pencils before you arrive.'});
+  render();
+})();</script>
+</body>
+</html>

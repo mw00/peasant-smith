@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAPOR</title>
+<style>
+:root{--paper:#f2f0eb;--ink:#1e1f1d;--mute:#7a7b75;--line:#d2d0c8;--cedar:#9c6a45;--cold:#7fa5ae}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:10}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
+.brand{font-size:19px;letter-spacing:.42em;font-weight:400}
+.brand small{display:block;font:9px/1.3 "Courier New",monospace;letter-spacing:.22em;color:var(--mute);margin-top:2px}
+nav{display:flex;gap:24px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;flex-wrap:wrap}
+nav a{border-bottom:1px solid transparent;padding:4px 0}
+nav a:hover{border-color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;border-bottom:1px solid var(--line);padding:92px 0 78px;gap:40px;align-items:end}
+.eyebrow{font:10px/1 "Courier New",monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--cedar)}
+h1{font-size:clamp(58px,11vw,132px);font-weight:200;line-height:.88;letter-spacing:-.06em;margin:22px 0 0}
+.hero p{font-size:16px;color:#555751;max-width:360px;margin:0}
+.hero .btn{margin-top:24px}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:12px 24px;font:10px/1 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:var(--cedar);border-color:var(--cedar)}
+section{padding:78px 0;border-bottom:1px solid var(--line)}
+.snum{font:10px/1 "Courier New",monospace;letter-spacing:.26em;color:var(--cedar);display:block;margin-bottom:14px}
+h2{font-size:clamp(26px,4vw,42px);font-weight:200;letter-spacing:-.03em;margin:0 0 14px}
+.lead{font-size:16px;color:#555751;max-width:600px}
+.temps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px}
+.temp{background:var(--paper);padding:28px}
+.temp .deg{font-size:clamp(44px,6vw,68px);font-weight:200;letter-spacing:-.05em;line-height:1}
+.temp.cold .deg{color:var(--cold)}
+.temp h3{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;margin:14px 0 6px}
+.temp p{font-size:13px;color:var(--mute);margin:0}
+.days{display:flex;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:24px}
+.day{background:none;border:0;border-bottom:2px solid transparent;padding:10px 2px;font:11px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);cursor:pointer}
+.day.on{color:var(--ink);border-color:var(--ink)}
+.sched{list-style:none;padding:0;margin:0}
+.sched li{display:grid;grid-template-columns:110px 1fr 160px 90px;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sched .time{font:12px/1 "Courier New",monospace;letter-spacing:.1em;color:var(--cedar)}
+.sched .name b{font-weight:500}
+.sched .name small{display:block;color:var(--mute);font-size:12px}
+.sched .who{font:10px/1.4 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.sched button{background:transparent;border:1px solid var(--line);padding:9px 10px;font:10px/1 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.sched button:hover,.sched button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ethos{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.ethos p{font-size:15px;color:#555751}
+.ethos .quote{font-size:22px;font-weight:200;line-height:1.4;border-left:1px solid var(--cedar);padding-left:22px}
+#booking{margin-top:28px;border:1px solid var(--line);padding:22px;display:none}
+#booking.show{display:block}
+#booking .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+label{display:block;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+input{width:100%;padding:10px;border:1px solid var(--line);background:#fbfaf7;font:14px Georgia,serif;color:var(--ink)}
+footer{padding:44px 0 24px;font-size:12px;color:var(--mute)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer h4{font:10px/1 "Courier New",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin:0 0 8px}
+.fbot{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:10px/1 "Courier New",monospace;letter-spacing:.14em}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding:56px 0}.temps{grid-template-columns:1fr}.ethos{grid-template-columns:1fr}.sched li{grid-template-columns:90px 1fr 80px}.sched .who{display:none}}
+@media(max-width:560px){.sched li{grid-template-columns:1fr;gap:8px}.sched button{width:100%}.booking .fields,#booking .fields,.fgrid{grid-template-columns:1fr}.hrow{justify-content:flex-start}section{padding:52px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+ <a class="brand" href="#top">VAPOR<small>SAUNA &amp; COLD PLUNGE · OSLO</small></a>
+ <nav aria-label="Primary"><a href="#heat">Heat &amp; Cold</a><a href="#rituals">Rituals</a><a href="#ethos">The Bath</a><a href="#rituals">Book</a></nav>
+</div></header>
+<main id="top">
+ <div class="wrap"><div class="hero">
+  <div><p class="eyebrow">Grünerløkka · Open Daily 06:00–22:00</p><h1>VAPOR</h1></div>
+  <div><p>Three rooms of heat, one basin of cold water, and a quiet place to sit between them. No clocks on the walls, no music in the steam — only water on stone and the sound of your own breathing.</p><a class="btn" href="#rituals">Reserve a Ritual</a></div>
+ </div></div>
+ <section id="heat">
+  <div class="wrap"><span class="snum">01 / THE ROOMS</span><h2>Heat &amp; Cold</h2>
+   <p class="lead">We keep the temperatures steady and the benches wide. Bring a towel or borrow one of ours; leave your phone in the locker.</p>
+   <div class="temps">
+    <div class="temp"><div class="deg">85°</div><h3>Finnish Sauna</h3><p>Dry heat on aspen benches, with a stone stove and ladle. Löyly is poured on the half hour.</p></div>
+    <div class="temp"><div class="deg">60°</div><h3>Steam Room</h3><p>Humid, low-lit and scented faintly with birch leaf. The gentlest room for a first visit.</p></div>
+    <div class="temp cold"><div class="deg">6°</div><h3>Cold Plunge</h3><p>Fresh water changed twice daily. One minute is plenty; two is a conversation piece.</p></div>
+   </div>
+  </div>
+ </section>
+ <section id="rituals">
+  <div class="wrap"><span class="snum">02 / SCHEDULE</span><h2>Ritual Schedule</h2>
+   <p class="lead">Guided sessions are limited to eight bathers. All other hours are open bath, included in the day pass of NOK 220.</p>
+   <div class="days" role="group" aria-label="Choose day"><button class="day on" data-day="mon">Monday</button><button class="day" data-day="wed">Wednesday</button><button class="day" data-day="sat">Saturday</button></div>
+   <ul class="sched" id="sched"></ul>
+   <div id="booking"><span class="snum">RESERVATION</span><h2 style="font-size:26px" id="b-title">Morning Löyly</h2>
+    <div class="fields"><div><label for="nm">Name</label><input id="nm" type="text" placeholder="Full name" required></div><div><label for="em">Email</label><input id="em" type="email" placeholder="name@example.com" required></div></div>
+    <button class="btn" id="confirm" type="button">Confirm Place</button>
+    <p id="bmsg" style="font:12px/1.6 'Courier New',monospace;color:var(--cedar);margin:12px 0 0" role="status"></p>
+   </div>
+  </div>
+ </section>
+ <section id="ethos" style="border-bottom:0">
+  <div class="wrap ethos"><div><span class="snum">03 / THE BATH</span><h2>A Room for Doing Less</h2>
+   <p>VAPOR occupies a former tram depot from 1932. We kept the concrete floor, added cedar screens and lowered the lights to a level where nobody checks the time.</p>
+   <p>Bathing here follows no doctrine. Alternate heat and cold as you please, drink water, and rest long enough in the lounge to feel the quiet settle. Most people find that the second hour matters more than the first.</p></div>
+   <div><div class="quote">"Heat opens what the week has closed. Cold reminds you that you are here."</div>
+    <p style="font:11px/1.8 'Courier New',monospace;letter-spacing:.14em;color:var(--mute);margin-top:22px">HOUSE ETIQUETTE<br>Shower before entering the sauna.<br>Keep voices low in the steam.<br>No glass containers beyond the changing room.<br>Towels on the benches, always.</p></div></div>
+ </section>
+</main>
+<footer><div class="wrap">
+ <div class="fgrid"><div><h4>VAPOR</h4><p>Thorvald Meyers gate 44<br>0552 Oslo, Norway</p><p>+47 22 55 01 90</p></div>
+ <div><h4>Hours</h4><p>Daily 06:00–22:00<br>Last entry 21:00<br>Guided rituals by booking</p></div>
+ <div><h4>Colophon</h4><p>Set in Helvetica Neue &amp; Courier New.</p><p>Day pass NOK 220 · Student NOK 160.</p></div></div>
+ <div class="fbot"><span>© 2026 VAPOR Oslo</span><span>85° · 60° · 6°</span></div>
+</div></footer>
+<script>
+(function(){
+  var data={
+   mon:[{t:'07:00',n:'Morning Löyly',d:'Gentle heat, three pours of birch infusion',w:'8 places · 45 min',p:'390'},
+        {t:'12:30',n:'Midday Reset',d:'Sauna, cold plunge and quiet tea',w:'8 places · 60 min',p:'420'},
+        {t:'18:00',n:'Evening Stillness',d:'Slow heat cycle with guided breathing',w:'8 places · 50 min',p:'390'}],
+   wed:[{t:'07:00',n:'Morning Löyly',d:'Gentle heat, three pours of birch infusion',w:'8 places · 45 min',p:'390'},
+        {t:'16:30',n:'Cold Immersion',d:'Breathwork before and after the plunge',w:'6 places · 40 min',p:'420'},
+        {t:'19:00',n:'Candle Sauna',d:'Low light, cedar branches, no talking',w:'8 places · 60 min',p:'450'}],
+   sat:[{t:'08:30',n:'Weekend Long Bath',d:'Two hours alternating heat, cold and rest',w:'8 places · 120 min',p:'590'},
+        {t:'13:00',n:'Cold Immersion',d:'Breathwork before and after the plunge',w:'6 places · 40 min',p:'420'},
+        {t:'17:30',n:'Candle Sauna',d:'Low light, cedar branches, no talking',w:'8 places · 60 min',p:'450'}]
+  };
+  var day='mon',slot=null;
+  function render(){
+    document.getElementById('sched').innerHTML=data[day].map(function(x,i){
+      return '<li><span class="time">'+x.t+'</span><span class="name"><b>'+x.n+'</b><small>'+x.d+'</small></span><span class="who">'+x.w+' · NOK '+x.p+'</span><button data-i="'+i+'">'+(slot&&slot.i===i?'Selected':'Book')+'</button></li>';
+    }).join('');
+    document.querySelectorAll('#sched button').forEach(function(b){
+      b.addEventListener('click',function(){
+        slot={i:Number(b.getAttribute('data-i')),item:data[day][Number(b.getAttribute('data-i'))]};
+        render();
+        document.getElementById('booking').classList.add('show');
+        document.getElementById('b-title').textContent=slot.item.n+' · '+slot.item.t;
+        document.getElementById('bmsg').textContent='';
+        document.getElementById('booking').scrollIntoView({behavior:'smooth',block:'center'});
+      });
+    });
+  }
+  document.querySelectorAll('.day').forEach(function(d){d.addEventListener('click',function(){
+    document.querySelectorAll('.day').forEach(function(x){x.classList.remove('on')});d.classList.add('on');day=d.getAttribute('data-day');slot=null;document.getElementById('booking').classList.remove('show');render();
+  })});
+  document.getElementById('confirm').addEventListener('click',function(){
+    var n=document.getElementById('nm').value.trim();
+    if(!n){document.getElementById('nm').focus();return}
+    document.getElementById('bmsg').textContent='Reserved for '+n+': '+slot.item.n+' at '+slot.item.t+' · NOK '+slot.item.p+'. Pay at the desk on arrival.';
+  });
+  render();
+})();
+</script>
+</body>
+</html>

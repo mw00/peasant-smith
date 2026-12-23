@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cacao Noir</title>
+<style>
+:root{--cocoa:#211411;--deep:#160d0b;--wine:#5c2330;--gold:#c9a45f;--cream:#f6eee1;--mute:#a99489}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--cocoa);font-family:Georgia,"Times New Roman",serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+header{background:var(--deep);color:var(--cream);border-bottom:1px solid var(--gold);position:sticky;top:0;z-index:10}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:72px;flex-wrap:wrap;padding:8px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.mon{width:36px;height:36px;border:1px solid var(--gold);transform:rotate(45deg);display:grid;place-items:center}
+.mon span{transform:rotate(-45deg);color:var(--gold);font-size:13px;letter-spacing:.04em}
+.brand b{display:block;font-size:18px;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
+.brand small{display:block;font:9px/1.2 "Courier New",monospace;letter-spacing:.22em;color:var(--gold)}
+nav{display:flex;gap:20px;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;flex-wrap:wrap}
+nav a:hover{color:var(--gold)}
+.hero{background:linear-gradient(180deg,#2b181a,#160d0b);color:var(--cream);border-bottom:3px double var(--gold)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:72px 0 64px}
+.kicker{font:9px/1 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(40px,6.6vw,72px);font-weight:400;line-height:1.02;margin:18px 0 20px}
+h1 em{font-style:italic;color:#e3c693}
+.hero p{font-size:16px;color:#d8c8bb;max-width:490px}
+.btn{display:inline-block;background:var(--gold);color:var(--deep);border:1px solid var(--gold);padding:12px 24px;font:10px/1 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;margin-top:22px}
+.btn:hover{background:#e3c693}
+.boxart{display:grid;place-items:center;border:1px solid #59413a;padding:28px;background:#1e1210}
+.boxart svg{width:100%;max-width:320px;height:auto}
+section{padding:66px 0}
+.sk{font:10px/1 "Courier New",monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--wine)}
+h2{font-weight:400;font-size:clamp(28px,4vw,42px);margin:10px 0 10px}
+.lead{color:#63524b;max-width:640px;margin:0 0 26px}
+.mapbox{background:#f0e4d3;border:1px solid #d4c1a8;padding:18px}
+.mapbox svg{width:100%;height:auto;display:block}
+.origins{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.origin{border-top:2px solid var(--wine);padding-top:14px}
+.origin h3{font-weight:400;font-size:21px;margin:0 0 4px}
+.origin .pct{font:10px/1 "Courier New",monospace;letter-spacing:.16em;color:var(--wine);margin-bottom:8px}
+.origin p{font-size:13px;color:#63524b;margin:0}
+.truffles{background:#efe4d5;border-top:1px solid #d4c1a8;border-bottom:1px solid #d4c1a8}
+.tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.truf{background:var(--cream);border:1px solid #d4c1a8;padding:20px;display:grid;grid-template-columns:80px 1fr;gap:18px;align-items:center}
+.ball{width:76px;height:76px;border-radius:50%;box-shadow:inset -12px -12px 18px rgba(0,0,0,.24),inset 8px 8px 12px rgba(255,255,255,.12);border:1px solid rgba(33,20,17,.25);margin:0 auto}
+.truf h3{font-weight:400;font-size:21px;margin:0 0 4px}
+.truf .price{font:10px/1 "Courier New",monospace;letter-spacing:.14em;color:var(--wine)}
+.truf p{font-size:13px;color:#63524b;margin:8px 0 12px}
+.truf button{background:transparent;border:1px solid var(--cocoa);padding:8px 14px;font:10px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.truf button:hover,.truf button.on{background:var(--cocoa);color:var(--cream)}
+.gift{background:var(--cocoa);color:var(--cream)}
+.gift .sk{color:var(--gold)}
+.gift h2{color:var(--cream)}
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.gbox{border:1px solid #5c433b;padding:24px;background:#2b1a16}
+.gline{display:flex;justify-content:space-between;font:12px/2 "Courier New",monospace;border-bottom:1px dotted #5c433b;gap:10px}
+.gtotal{display:flex;justify-content:space-between;font-size:24px;margin-top:14px;color:var(--gold)}
+.ribbon{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.rb{border:1px solid #6b4f45;background:transparent;color:var(--cream);padding:8px 12px;font:10px/1 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.rb.on{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+.gift .btn{width:100%;margin-top:20px}
+#gmsg{margin-top:14px;font:12px/1.7 "Courier New",monospace;color:var(--gold);min-height:18px}
+.house p{font-size:15px;color:#63524b}
+footer{background:var(--deep);color:#a99489;padding:38px 0 22px;font-size:13px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer h4{font:10px/1 "Courier New",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.fbot{margin-top:26px;padding-top:12px;border-top:1px solid #3c2a25;font:10px/1 "Courier New",monospace;letter-spacing:.14em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:880px){.hero-grid,.ggrid,.origins{grid-template-columns:1fr}.tgrid{grid-template-columns:1fr}}
+@media(max-width:560px){.truf{grid-template-columns:1fr;text-align:center}.fgrid{grid-template-columns:1fr}.hero{padding:44px 0}.hrow{justify-content:center;text-align:center}section{padding:46px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+ <a class="brand" href="#top"><span class="mon"><span>CN</span></span><span><b>Cacao Noir</b><small>CHOCOLATIER · LYON · EST. 1989</small></span></a>
+ <nav aria-label="Primary"><a href="#origins">Origins</a><a href="#truffles">Truffles</a><a href="#gift">Gift Box</a><a href="#gift">Compose</a></nav>
+</div></header>
+<main id="top">
+ <div class="hero"><div class="wrap hero-grid">
+  <div><p class="kicker">Bean-to-Bar · Four Origins · One Atelier</p>
+   <h1>Cacao, treated<br><em>like a vintage.</em></h1>
+   <p>We roast whole beans in small copper drums, conche for seventy-two hours, and mould each truffle by hand in our vaulted workshop off Rue des Marronniers. Nothing leaves the house without a tasting date.</p>
+   <a class="btn" href="#gift">Compose a Gift Box</a>
+  </div>
+  <div class="boxart"><svg viewBox="0 0 320 300" aria-hidden="true">
+   <rect x="40" y="90" width="240" height="160" fill="#3d1f24" stroke="#c9a45f" stroke-width="2"/>
+   <path d="M40 90 L160 46 L280 90 L160 134Z" fill="#5c2330" stroke="#c9a45f" stroke-width="2"/>
+   <path d="M160 134 V250" stroke="#c9a45f" stroke-width="3"/>
+   <path d="M40 90 L160 134 L280 90" fill="none" stroke="#c9a45f" stroke-width="2"/>
+   <rect x="130" y="160" width="60" height="50" fill="#c9a45f"/>
+   <text x="160" y="182" text-anchor="middle" font-family="Georgia" font-size="11" fill="#211411">CACAO</text>
+   <text x="160" y="198" text-anchor="middle" font-family="Georgia" font-size="11" fill="#211411">NOIR</text>
+   <circle cx="160" cy="80" r="12" fill="#c9a45f"/>
+   <path d="M40 250 L160 290 L280 250" fill="none" stroke="#c9a45f" stroke-width="1"/>
+  </svg></div>
+ </div></div>
+ <section id="origins">
+  <div class="wrap"><p class="sk">The Source</p><h2>Where the Cacao Grows</h2>
+   <p class="lead">We buy from four named cooperatives and publish the farmgate price on every box. Our roast profiles are kept separate so each origin speaks in its own voice.</p>
+   <div class="mapbox"><svg viewBox="0 0 900 340" aria-hidden="true">
+    <rect width="900" height="340" fill="#f0e4d3"/>
+    <g fill="#dfd0ba" stroke="#c7b297" stroke-width="1">
+     <path d="M40 70 Q140 40 240 70 Q270 130 220 180 Q150 210 70 160Z"/>
+     <path d="M200 170 Q260 160 290 220 Q270 300 210 310 Q180 250 200 170Z"/>
+     <path d="M380 60 Q530 40 640 75 Q680 140 610 190 Q480 200 390 160Z"/>
+     <path d="M540 190 Q650 175 730 210 Q750 290 660 310 Q560 290 540 190Z"/>
+     <path d="M710 65 Q810 50 870 90 L870 150 Q790 160 720 130Z"/>
+    </g>
+    <path d="M265 205 Q340 140 400 110 M265 205 Q300 250 320 285 M400 110 Q460 210 590 235" fill="none" stroke="#5c2330" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <g fill="#5c2330" stroke="#c9a45f" stroke-width="2">
+     <circle cx="265" cy="205" r="8"/><circle cx="320" cy="285" r="8"/><circle cx="590" cy="235" r="8"/>
+    </g>
+    <g font-family="Courier New" font-size="11" fill="#211411">
+     <text x="120" y="120">SOUTH AMERICA</text><text x="450" y="120">AFRICA</text><text x="740" y="110">INDONESIA</text>
+     <text x="180" y="215">ECUADOR</text><text x="340" y="305">PERU</text><text x="610" y="255">MADAGASCAR</text>
+    </g>
+   </svg></div>
+   <div class="origins">
+    <article class="origin"><h3>Arrayan, Ecuador</h3><div class="pct">72% · NATIONAL CACAO</div><p>Floral and gently citric, with a long finish of toasted hazelnut. Fermented in cedar boxes for six days.</p></article>
+    <article class="origin"><h3>Sambirano, Madagascar</h3><div class="pct">68% · CRIOLLO</div><p>Bright raspberry and redcurrant acidity. Our most sought-after origin, reserved for the spring release.</p></article>
+    <article class="origin"><h3>Piura, Peru</h3><div class="pct">75% · BLENDED FOR GANACHE</div><p>Deep cocoa, dried fig and a whisper of smoke. The backbone of every dark truffle in the case.</p></article>
+   </div>
+  </div>
+ </section>
+ <section id="truffles" class="truffles">
+  <div class="wrap"><p class="sk">La Sélection</p><h2>Truffles by the Piece</h2>
+   <p class="lead">Hand-rolled daily and best eaten within five days. Add pieces to the box below; we pack them in paper cups inside a rigid presentation case.</p>
+   <div class="tgrid" id="tgrid"></div>
+  </div>
+ </section>
+ <section id="gift" class="gift">
+  <div class="wrap"><p class="sk">Coffret Cadeau</p><h2>Compose a Gift Box</h2>
+   <div class="ggrid"><div>
+    <p style="color:#d8c5b7">Each case holds up to twelve truffles and comes with a printed tasting card naming every piece. Choose a ribbon colour and add a handwritten card at no extra charge.</p>
+    <div style="margin-top:22px"><p class="sk" style="color:var(--gold)">RIBBON</p><div class="ribbon" role="group" aria-label="Ribbon colour"><button class="rb on" data-r="Burgundy">Burgundy</button><button class="rb" data-r="Gold">Gold</button><button class="rb" data-r="Ivory">Ivory</button></div></div>
+    <div style="margin-top:22px"><label for="card" style="font:10px/1 'Courier New',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)">CARD MESSAGE</label><input id="card" type="text" placeholder="For someone with excellent taste..." style="width:100%;padding:11px;background:#2b1a16;border:1px solid #5c433b;color:var(--cream);font:14px Georgia,serif"></div>
+   </div>
+   <div class="gbox"><p class="sk" style="color:var(--gold)">YOUR COFFRET</p><h3 style="font-weight:400;font-size:26px;margin:8px 0 14px">The Selection</h3>
+    <div id="glines"><div class="gline"><span>No truffles selected yet</span><span>—</span></div></div>
+    <div class="gline" style="margin-top:10px"><span>Presentation case &amp; ribbon</span><span>Included</span></div>
+    <div class="gtotal"><span>TOTAL</span><span id="gtot">€0.00</span></div>
+    <button class="btn" id="order" type="button">Prepare This Gift Box</button>
+    <div id="gmsg" role="status"></div>
+   </div></div>
+  </div>
+ </section>
+ <section id="house" style="border-bottom:0">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:32px"><div><p class="sk">The Atelier</p><h2>Seventy-Two Hours of Patience</h2></div>
+   <div><p>Conching is where chocolate becomes chocolate. Our melangeurs turn for three days at a temperature just below body heat, smoothing the particles until the texture disappears on the tongue.</p>
+    <p>The shop on Rue des Marronniers has six stools and a single window facing the courtyard. Sit for a tasting of all four origins, served with water and a small spoon.</p></div></div>
+ </section>
+</main>
+<footer><div class="wrap">
+ <div class="fgrid"><div><h4>Cacao Noir</h4><p>12 Rue des Marronniers<br>69002 Lyon, France</p><p>+33 4 72 55 01 89</p></div>
+ <div><h4>Atelier Hours</h4><p>Tuesday – Saturday 10:00–19:00<br>Sunday 11:00–17:00<br>Tastings at 11:00 and 16:00</p></div>
+ <div><h4>Colophon</h4><p>Set in Georgia &amp; Courier New.</p><p>Origin map and gift case drawn in SVG/CSS.</p></div></div>
+ <div class="fbot"><span>© 2026 Cacao Noir · Lyon</span><span>Roasted, conched &amp; rolled by hand</span></div>
+</div></footer>
+<script>
+(function(){
+  var truffles=[
+   {n:'Sambirano Ganache',n2:'Raspberry &amp; redcurrant, 68%',c:'#4b232c',p:3.2},
+   {n:'Sel de Guérande',n2:'Dark ganache, flaky salt, 72%',c:'#2b1917',p:3.0},
+   {n:'Noisette Torréfiée',n2:'Hazelnut praline, milk chocolate',c:'#6b3f2b',p:3.4},
+   {n:'Fleur d’Oranger',n2:'Orange blossom &amp; honey, 64%',c:'#8a5a37',p:3.2}
+  ];
+  var cart={},ribbon='Burgundy';
+  function draw(){
+    document.getElementById('tgrid').innerHTML=truffles.map(function(t,i){
+      return '<article class="truf"><div class="ball" style="background:'+t.c+'"></div><div><h3>'+t.n+'</h3><div class="price">€'+t.p.toFixed(2)+' / PIECE</div><p>'+t.n2+'</p><button data-t="'+i+'">'+(cart[i]?'ADD ANOTHER ('+cart[i]+')':'ADD TO BOX')+'</button></div></article>';
+    }).join('');
+    var keys=Object.keys(cart),total=0;
+    document.getElementById('glines').innerHTML=keys.length?keys.map(function(k){
+      var t=truffles[k];total+=t.p*cart[k];
+      return '<div class="gline"><span>'+cart[k]+' × '+t.n+'</span><span><button data-min="'+k+'" style="background:none;border:0;color:#c9a45f;cursor:pointer;font:inherit">−</button> €'+(t.p*cart[k]).toFixed(2)+'</span></div>';
+    }).join(''):'<div class="gline"><span>No truffles selected yet</span><span>—</span></div>';
+    document.getElementById('gtot').textContent='€'+total.toFixed(2);
+    document.querySelectorAll('[data-t]').forEach(function(b){b.addEventListener('click',function(){var i=b.getAttribute('data-t');cart[i]=(cart[i]||0)+1;draw()})});
+    document.querySelectorAll('[data-min]').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-min');cart[k]--;if(cart[k]<=0)delete cart[k];draw()})});
+    document.getElementById('gmsg').textContent='';
+  }
+  document.querySelectorAll('.rb').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.rb').forEach(function(x){x.classList.remove('on')});b.classList.add('on');ribbon=b.getAttribute('data-r')})});
+  document.getElementById('order').addEventListener('click',function(){
+    if(!Object.keys(cart).length){document.getElementById('gmsg').textContent='Select at least one truffle first.';return}
+    var msg='Gift box prepared · '+ribbon+' ribbon · '+document.getElementById('gtot').textContent+'.';
+    var c=document.getElementById('card').value.trim();if(c){msg+=' Card: "'+c.replace(/</g,'&lt;')+'".'}
+    document.getElementById('gmsg').textContent=msg;
+  });
+  draw();
+})();
+</script>
+</body>
+</html>

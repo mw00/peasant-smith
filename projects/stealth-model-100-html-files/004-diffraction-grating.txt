@@ -1,5 +1,0 @@
-TITLE: Diffraction Grating
-PROMPT: Set an optical bench in a near-black laboratory: a laser strikes a finely ruled grating and throws a ladder of crisp interference maxima onto a distant screen, with a delicate intensity curve inked beside it. Changing the slit pitch should visibly tighten or widen the fringe spacing, and switching to white light should bloom each order into a miniature spectrum while the engraved instrument markings stay quietly legible.
-DESCRIPTION: A Fraunhofer interference bench computing single-slit envelope times multi-slit array factor across the observation screen, with orders marked by angle, a live intensity trace, a ruled grating mount, and a broad-spectrum mode.
-TECHNIQUES: Fraunhofer diffraction formula, sinc envelope, N-slit interference, angular order markers, additive fringe glow
-INTERACTION: Drag the grating mount to change slit pitch, drag the laser body to tilt the incident angle, scroll to change slit count, and click the screen or press W to switch between monochromatic and broadband light.

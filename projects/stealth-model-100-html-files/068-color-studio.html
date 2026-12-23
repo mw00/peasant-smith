@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHROMA LAB</title>
+<style>
+:root{--paper:#f1f0ea;--card:#fbfaf6;--ink:#151515;--muted:#6c6b65;--line:#cfcdc3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Avenir Next","Century Gothic","Futura", "Trebuchet MS",sans-serif;line-height:1.5}
+.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+header{background:var(--card);border-bottom:2px solid var(--ink)}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand svg{width:38px;height:34px}
+.brand b{font-size:1.3rem;letter-spacing:.18em;font-weight:700}
+.brand small{display:block;font-family:ui-monospace,monospace;font-size:.6rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-family:ui-monospace,monospace;border-bottom:2px solid transparent;padding-bottom:3px}
+nav a:hover,nav a.on{border-color:var(--ink)}
+.hero{padding:38px 0 30px;border-bottom:1px solid var(--line)}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.kicker{color:#c6472c;font-weight:700}
+h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1;letter-spacing:-.035em;margin:8px 0 10px;font-weight:700;text-transform:uppercase}
+.lead{color:var(--muted);max-width:54ch;margin:0}
+.builder{background:var(--card);border:1px solid var(--ink);margin-top:26px}
+.ctrlrow{display:flex;gap:18px;flex-wrap:wrap;align-items:end;padding:18px;border-bottom:1px solid var(--line)}
+.field label{display:block;font-family:ui-monospace,monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.field input[type=color]{width:54px;height:38px;border:1px solid var(--ink);padding:2px;background:var(--card);cursor:pointer}
+.field input[type=text]{width:120px;height:38px;border:1px solid var(--ink);padding:0 10px;background:var(--paper);font-family:ui-monospace,monospace;font-size:.85rem;color:var(--ink);text-transform:uppercase}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode{border:1px solid var(--line);background:var(--paper);padding:9px 12px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.mode.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.swatches{display:grid;grid-template-columns:repeat(5,1fr)}
+.sw{height:210px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;cursor:pointer;border-right:1px solid rgba(0,0,0,.08);transition:transform .15s}
+.sw:last-child{border-right:none}
+.sw:hover{transform:translateY(-3px)}
+.sw .info{background:var(--card);padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.sw .info b{display:block;font-family:ui-monospace,monospace;font-size:.76rem;font-weight:400;letter-spacing:.06em}
+.sw .info span{font-size:.6rem;color:var(--muted);font-family:ui-monospace,monospace;text-transform:uppercase}
+.sw .copy{background:none;border:1px solid var(--line);padding:3px 6px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.6rem;color:var(--ink)}
+.toast{padding:9px 18px;background:var(--ink);color:var(--card);font-family:ui-monospace,monospace;font-size:.68rem;letter-spacing:.08em;min-height:34px;display:flex;align-items:center}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:9px;margin-bottom:18px}
+h2{font-size:1.35rem;text-transform:uppercase;letter-spacing:.06em;margin:0;font-weight:700}
+.sec-head span{color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.panel{background:var(--card);border:1px solid var(--line);padding:20px}
+.panel h3{font-size:1.05rem;letter-spacing:.02em;margin:0 0 6px}
+.panel p{font-size:.86rem;color:var(--muted);margin:0 0 14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.pair .field input[type=color]{width:100%;height:56px}
+.ratio{font-family:ui-monospace,monospace;font-size:3rem;line-height:1;letter-spacing:-.05em}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.badge{border:1px solid var(--line);padding:5px 9px;font-family:ui-monospace,monospace;font-size:.66rem;letter-spacing:.08em;color:var(--muted)}
+.badge.pass{border-color:#2e7d52;background:#e4f2e9;color:#1e5b39}
+.sample{height:82px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:700;padding:12px;text-align:center}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.note{background:var(--card);border-top:4px solid var(--ink);padding:16px}
+.note h3{font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}
+.note p{font-size:.83rem;color:var(--muted);margin:0}
+.arch{display:flex;gap:10px;flex-wrap:wrap}
+.preset{border:1px solid var(--line);background:var(--card);padding:10px;cursor:pointer;text-align:left;min-width:190px}
+.preset:hover{border-color:var(--ink)}
+.preset .mini{display:flex;height:26px;margin-bottom:7px}
+.preset .mini i{flex:1}
+.preset b{font-family:ui-monospace,monospace;font-size:.68rem;font-weight:400;letter-spacing:.06em}
+footer{background:var(--ink);color:#c8c7c0;padding:28px 0;font-size:.8rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.foot b{color:#fff;letter-spacing:.14em}.foot a{color:#c8c7c0;text-decoration:none;display:block;margin:5px 0}.foot p{margin:8px 0}
+@media(max-width:860px){.two,.foot{grid-template-columns:1fr}.swatches{grid-template-columns:repeat(2,1fr)}.sw{height:165px}.notes{grid-template-columns:1fr}}
+@media(max-width:480px){.wrap{padding:0 15px}.mast{padding:12px 0}nav{gap:12px}.swatches{grid-template-columns:1fr 1fr}.sw{height:145px}.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <a class="brand" href="#top"><svg viewBox="0 0 40 34" fill="none" aria-hidden="true"><rect x="2" y="2" width="16" height="16" fill="#e13b23"/><circle cx="29" cy="10" r="8" fill="#2c5cb8"/><path d="M10 18l8 14H2l8-14Z" fill="#e7b53a"/></svg><span><b>CHROMA LAB</b><small>Colour workshop · Basel · Est. 1961</small></span></a>
+  <nav><a href="#builder" class="on">Builder</a><a href="#contrast">Contrast</a><a href="#harmony">Harmonies</a><a href="#archive">Archive</a></nav>
+</div></header>
+<main id="top">
+<div class="hero" id="builder"><div class="wrap">
+  <div class="hero-top"><div><div class="mono kicker">Studio tool · Swatch sheet No. 04</div><h1>Colour, with a ruler.</h1><p class="lead">Build a palette from a single starting hue, check whether your type will actually read, and copy any swatch straight onto your desk. No mystery, just measured relationships.</p></div><div class="mono" style="color:var(--muted)">SHEET 04 / 12<br>MATT COATED STOCK</div></div>
+  <div class="builder">
+    <div class="ctrlrow"><div class="field"><label for="baseColor">Base colour</label><input id="baseColor" type="color" value="#c65b3c"></div><div class="field"><label for="hexText">Hex value</label><input id="hexText" type="text" value="#C65B3C" maxlength="7" aria-label="Hex value"></div><div style="flex:1;min-width:240px"><label class="mono" style="display:block;color:var(--muted);margin-bottom:6px">Harmony mode</label><div class="modes" id="modes"></div></div></div>
+    <div class="swatches" id="swatches"></div>
+    <div class="toast" id="toast">CLICK A SWATCH OR ITS HEX TO COPY TO THE CLIPBOARD</div>
+  </div>
+</div></div>
+<section class="wrap" id="contrast"><div class="two">
+  <div class="panel"><span class="mono" style="color:#c6472c">Legibility check</span><h3>Contrast pair</h3><p>Compare any two colours for text use. Ratios follow the familiar 4.5:1 body and 3:1 large-type thresholds.</p>
+    <div class="pair"><div class="field"><label for="fg">Text colour</label><input id="fg" type="color" value="#151515"></div><div class="field"><label for="bg">Background</label><input id="bg" type="color" value="#F1F0EA"></div></div>
+    <div class="ratio" id="ratio">0.00:1</div><div class="badges" id="badges"></div>
+    <div class="sample" id="sample">A well-set line of type should never need to shout.</div>
+  </div>
+  <div class="panel"><span class="mono" style="color:#c6472c">Quick pairs</span><h3>Try a known combination</h3><p>Load a pairing from the workshop wall to see how it measures up.</p><div class="arch" id="pairs"></div>
+    <div style="margin-top:20px;border-top:1px solid var(--line);padding-top:14px;font-size:.84rem;color:var(--muted)"><b style="color:var(--ink)">Reading room rule:</b> warm paper with soft black ink holds a long paragraph better than pure white and pure black; reserve maximum contrast for signs and small captions.</div>
+  </div>
+</div></section>
+<section class="wrap" id="harmony"><div class="sec-head"><h2>How the modes work</h2><span class="mono">FOUR WAYS TO TURN A HUE</span></div>
+  <div class="notes"><div class="note" style="border-color:#c65b3c"><h3>Complementary</h3><p>Opposites on the wheel: one warm, one cool. Use the opposite sparingly — a single line or a button is enough to make the whole sheet wake up.</p></div><div class="note" style="border-color:#2c5cb8"><h3>Analogous</h3><p>Neighbouring hues that share an undertone. Good for quiet editorial spreads where colour should separate sections without starting an argument.</p></div><div class="note" style="border-color:#e7b53a"><h3>Triadic &amp; Split</h3><p>Three evenly spaced points, or a base with the two neighbours of its opposite. Livelier than analogous, more forgiving than a strict complement.</p></div></div>
+</section>
+<section class="wrap" id="archive"><div class="sec-head"><h2>Sheet archive</h2><span class="mono">CLICK A SHEET TO LOAD IT</span></div><div class="arch" id="archiveList"></div></section>
+</main>
+<footer><div class="wrap foot"><div><b>CHROMA LAB</b><p>Stampengasse 14, 4051 Basel.<br>Pigment samples and printed swatch books on the ground floor, Tues–Sat 10:00–17:00.</p></div><div><b class="mono">Workshop</b><a href="#builder">Palette builder</a><a href="#contrast">Contrast checker</a><a href="#archive">Archived sheets</a></div><div><b class="mono">Colophon</b><p>Mixed by eye, verified by arithmetic. Swatch values are illustrative; colour always looks different on paper.</p></div></div></footer>
+<script>(function(){
+var modes=["Complementary","Analogous","Triadic","Split","Monochrome"],mode="Complementary",base="#c65b3c",fg="#151515",bg="#f1f0ea";
+function h2r(h){h=h.replace("#","");return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function r2h(r){return "#"+r.map(function(x){var v=Math.max(0,Math.min(255,Math.round(x))).toString(16);return v.length<2?"0"+v:v}).join("").toUpperCase()}
+function rgb2hsl(r){r=r.map(function(x){return x/255});var mx=Math.max.apply(null,r),mn=Math.min.apply(null,r),l=(mx+mn)/2,h=0,s=0,d=mx-mn;
+ if(d){s=d/(1-Math.abs(2*l-1));if(mx===r[0])h=((r[1]-r[2])/d)%6;else if(mx===r[1])h=(r[2]-r[0])/d+2;else h=(r[0]-r[1])/d+4;h*=60;if(h<0)h+=360}
+ return [h,s,l]}
+function hsl2rgb(h){var c=(1-Math.abs(2*h[2]-1))*h[1],x=c*(1-Math.abs((h[0]/60)%2-1)),m=h[2]-c/2,r,g,b;
+ if(h[0]<60){r=c;g=x;b=0}else if(h[0]<120){r=x;g=c;b=0}else if(h[0]<180){r=0;g=c;b=x}else if(h[0]<240){r=0;g=x;b=c}else if(h[0]<300){r=x;g=0;b=c}else{r=c;g=0;b=x}
+ return [(r+m)*255,(g+m)*255,(b+m)*255]}
+function shift(h,d,l){var v=rgb2hsl(h);return r2h(hsl2rgb([(v[0]+d+360)%360,v[1],Math.max(.08,Math.min(.94,l!==undefined?l:v[2]))]))}
+function palette(hex,m){
+ var h=h2r(hex),v=rgb2hsl(h),hue=v[0],l=v[2];
+ if(m==="Complementary")return [["Base",hex],["Tint",shift(h,0,Math.min(.92,l+.28))],["Shade",shift(h,0,Math.max(.12,l-.24))],["Opposite",shift(h,180)],["Neutral",r2h(hsl2rgb([hue,Math.min(.12,v[1]*.2),.90]))]];
+ if(m==="Analogous")return [["−40°",shift(h,-40)],["−20°",shift(h,-20)],["Base",hex],["+20°",shift(h,20)],["+40°",shift(h,40)]];
+ if(m==="Triadic")return [["Base",hex],["Tint",shift(h,0,Math.min(.92,l+.26))],["+120°",shift(h,120)],["+240°",shift(h,240)],["Paper",r2h(hsl2rgb([hue,.08,.96]))]];
+ if(m==="Split")return [["Base",hex],["Shade",shift(h,0,Math.max(.14,l-.22))],["+150°",shift(h,150)],["+210°",shift(h,210)],["Paper",r2h(hsl2rgb([hue,.06,.95]))]];
+ return [["Shade 2",shift(h,0,Math.max(.1,l-.34))],["Shade 1",shift(h,0,Math.max(.16,l-.17))],["Base",hex],["Tint 1",shift(h,0,Math.min(.88,l+.17))],["Tint 2",shift(h,0,Math.min(.95,l+.34))]];
+}
+function lum(hex){return h2r(hex).map(function(x){x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)}).reduce(function(a,b,i){return a+b*[.2126,.7152,.0722][i]},0)}
+function ratio(a,b){var l1=lum(a),l2=lum(b);return (Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05)}
+function toast(msg){document.getElementById("toast").textContent=msg}
+function copy(hex){
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(hex);toast("COPIED "+hex+" TO THE CLIPBOARD");return}}catch(e){}
+ toast("SWATCH VALUE: "+hex+" · SELECT AND COPY ABOVE");
+}
+function render(){
+ document.getElementById("baseColor").value=base.toLowerCase();document.getElementById("hexText").value=base.toUpperCase();
+ document.getElementById("modes").innerHTML=modes.map(function(m){return '<button class="mode '+(m===mode?"on":"")+'" data-m="'+m+'">'+m+'</button>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".mode"),function(b){b.onclick=function(){mode=b.getAttribute("data-m");render()}});
+ var p=palette(base,mode);
+ document.getElementById("swatches").innerHTML=p.map(function(x){return '<div class="sw" style="background:'+x[1]+'" data-hex="'+x[1]+'"><div class="info"><div><b>'+x[1]+'</b><span>'+x[0]+'</span></div><button class="copy" type="button" data-c="'+x[1]+'">COPY</button></div></div>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".sw"),function(el){el.onclick=function(){copy(el.getAttribute("data-hex"))}});
+ Array.prototype.forEach.call(document.querySelectorAll(".copy"),function(b){b.onclick=function(e){e.stopPropagation();copy(b.getAttribute("data-c"))}});
+ var r=ratio(fg,bg),aa=r>=4.5,aaa=r>=7,aaL=r>=3;
+ document.getElementById("ratio").textContent=r.toFixed(2)+":1";
+ document.getElementById("sample").style.color=fg;document.getElementById("sample").style.background=bg;
+ document.getElementById("badges").innerHTML='<span class="badge '+(aa?"pass":"")+'">Body AA '+(aa?"PASS":"FAIL")+'</span><span class="badge '+(aaa?"pass":"")+'">Body AAA '+(aaa?"PASS":"FAIL")+'</span><span class="badge '+(aaL?"pass":"")+'">Large AA '+(aaL?"PASS":"FAIL")+'</span>';
+ document.getElementById("fg").value=fg.toLowerCase();document.getElementById("bg").value=bg.toLowerCase();
+}
+document.getElementById("baseColor").oninput=function(){base=this.value.toUpperCase();render()};
+document.getElementById("hexText").onchange=function(){var v=this.value.trim().toUpperCase();if(/^#?[0-9A-F]{6}$/.test(v)){base=v.charAt(0)==="#"?v:"#"+v;render()}else{this.value=base;toast("ENTER SIX HEX DIGITS, e.g. #C65B3C")}};
+document.getElementById("fg").oninput=function(){fg=this.value.toUpperCase();render()};
+document.getElementById("bg").oninput=function(){bg=this.value.toUpperCase();render()};
+var known=[["Ink on paper","#151515","#F1F0EA"],["Rust on cream","#B64A2C","#FBF7EE"],["Cobalt on white","#214F9E","#FFFFFF"],["Olive on sand","#3D4A32","#E7DCC4"],["Gold on navy","#E2B64B","#16283D"]];
+document.getElementById("pairs").innerHTML=known.map(function(k,i){return '<button class="preset" data-p="'+i+'">'+k[0]+'</button>'}).join("");
+Array.prototype.forEach.call(document.querySelectorAll("#pairs .preset"),function(b){b.onclick=function(){var k=known[+b.getAttribute("data-p")];fg=k[1];bg=k[2];render();toast("LOADED PAIR: "+k[0])}});
+var sheets=[["Sheet 01 · Ochre","#C98A2E","Complementary"],["Sheet 02 · Harbour","#2D6078","Analogous"],["Sheet 03 · Verdigris","#3B7A67","Triadic"],["Sheet 04 · Terracotta","#C65B3C","Split"],["Sheet 05 · Plum","#6E4263","Monochrome"]];
+document.getElementById("archiveList").innerHTML=sheets.map(function(s,i){return '<button class="preset" data-s="'+i+'"><span class="mini">'+palette(s[1],s[2]).map(function(x){return '<i style="background:'+x[1]+'"></i>'}).join("")+'</span><b>'+s[0]+'</b></button>'}).join("");
+Array.prototype.forEach.call(document.querySelectorAll("#archive .preset"),function(b){b.onclick=function(){var s=sheets[+b.getAttribute("data-s")];base=s[1];mode=s[2];render();toast("LOADED "+s[0].toUpperCase())}});
+document.querySelectorAll("nav a").forEach(function(a){a.onclick=function(){document.querySelectorAll("nav a").forEach(function(x){x.classList.remove("on")});a.classList.add("on")}});
+render();
+})();</script>
+</body>
+</html>

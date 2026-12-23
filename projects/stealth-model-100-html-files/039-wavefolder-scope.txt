@@ -1,5 +1,0 @@
-TITLE: Wavefolder Scope
-PROMPT: Feed a pure sine wave into a folding transfer curve until its peaks turn back on themselves and produce a family of bright harmonics, then display the result on a green phosphor X-Y oscilloscope. Draw the graticule, the folded transfer curve inset, a persistence trail that lingers like real glass, and knurled drive and fold controls that reshape the figure under your hand. It should feel like a laboratory instrument from an era of glowing vacuum tubes.
-DESCRIPTION: A Web Audio wavefolding synthesizer with a recalculated WaveShaper transfer curve, quadrature X-Y oscilloscope with phosphor persistence, transfer-curve inset, and tactile controls.
-TECHNIQUES: WaveShaperNode triangle folding curve, quadrature X-Y oscilloscope, phosphor persistence rendering, graticule and CRT bezel, LFO modulation
-INTERACTION: Drag the fold, drive and frequency knobs, click the screen to toggle X-Y and time modes, keys 1-3 load presets, space freezes the LFO.

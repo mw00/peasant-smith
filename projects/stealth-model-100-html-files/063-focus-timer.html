@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Work</title>
+<style>
+:root{--bg:#121516;--panel:#1b1f20;--panel2:#232829;--line:#343b3c;--ink:#ece7dc;--muted:#909b98;--amber:#e0a458;--sage:#8aa88f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.5}
+.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);background:#0e1112}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand b{font-size:1.25rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.brand small{display:block;font-size:.62rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-family:ui-monospace,monospace}
+nav{display:flex;gap:24px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;font-family:ui-monospace,monospace;border-bottom:2px solid transparent;padding-bottom:3px}
+nav a:hover,nav a.on{color:var(--ink);border-color:var(--amber)}
+.hero{padding:42px 0 36px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:start}
+.kicker{color:var(--amber)}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.08;margin:10px 0 10px;letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:48ch;margin:0 0 24px;font-size:.96rem}
+.timer{background:var(--panel);border:1px solid var(--line);padding:26px 24px;text-align:center;position:relative}
+.timer:before{content:"";position:absolute;top:0;left:0;width:36px;height:2px;background:var(--amber)}
+.modes{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.mode{background:none;border:1px solid var(--line);color:var(--muted);padding:7px 14px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+.mode.on{background:var(--amber);color:#161311;border-color:var(--amber);font-weight:700}
+.clock-wrap{position:relative;width:230px;height:230px;margin:0 auto 16px}
+.clock-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.clock-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#clock{font-family:ui-monospace,monospace;font-size:3.5rem;font-weight:400;letter-spacing:-.04em;line-height:1}
+#phase{color:var(--amber);margin-top:8px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{background:var(--amber);border:1px solid var(--amber);color:#161311;padding:10px 22px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(1.08)}
+.ambient{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bars{display:flex;align-items:flex-end;gap:3px;height:18px}
+.bars i{width:3px;height:4px;background:var(--amber);display:block;transition:height .3s}
+.ambient.on .bars i{animation:lift .7s ease-in-out infinite alternate}
+.ambient.on .bars i:nth-child(2){animation-delay:.15s}.ambient.on .bars i:nth-child(3){animation-delay:.3s}.ambient.on .bars i:nth-child(4){animation-delay:.45s}.ambient.on .bars i:nth-child(5){animation-delay:.2s}
+@keyframes lift{to{height:17px}}
+.toggle{background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:7px 12px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}
+.toggle.on{border-color:var(--sage);color:var(--sage)}
+.daygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:20px}
+.panel h2{font-family:Georgia,serif;font-weight:400;font-size:1.3rem;margin:0 0 4px}
+.panel .hint{color:var(--muted);font-size:.84rem;margin:0 0 16px}
+.task{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:11px 0;cursor:pointer;font-size:.92rem}
+.task .box{width:17px;height:17px;border:1px solid var(--muted);flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--bg)}
+.task.done .box{background:var(--sage);border-color:var(--sage)}
+.task.done span.txt{text-decoration:line-through;color:var(--muted)}
+.task.active span.txt{color:var(--amber)}
+.task .tag{margin-left:auto;font-family:ui-monospace,monospace;font-size:.6rem;color:var(--amber);letter-spacing:.08em;text-transform:uppercase}
+.taskform{display:flex;gap:8px;margin-top:12px}
+.taskform input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:9px 11px;font-size:.88rem}
+.taskform button{background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:9px 13px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.72rem}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+h2.sec{font-family:Georgia,serif;font-size:1.55rem;font-weight:400;margin:0}
+.sec-head span{color:var(--muted)}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:30px}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th{text-align:left;color:var(--muted);font-weight:400;border-bottom:1px solid var(--line);padding:8px 6px}
+td{padding:10px 6px;border-bottom:1px solid #292f30}
+td.pill{color:var(--sage);font-family:ui-monospace,monospace;font-size:.7rem;letter-spacing:.06em}
+.method{background:var(--panel);border:1px solid var(--line);padding:20px}
+.method h3{font-family:Georgia,serif;font-weight:400;font-size:1.15rem;margin:0 0 8px}
+.method p{font-size:.86rem;color:var(--muted);margin:0 0 12px}
+.method ol{margin:0;padding-left:20px;font-size:.85rem;color:var(--muted)}
+.method li{margin:6px 0}
+footer{background:#0e1112;padding:28px 0;color:var(--muted);font-size:.82rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.foot b{color:var(--ink);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+.foot p{margin:8px 0}.foot a{color:var(--muted);text-decoration:none;display:block;margin:5px 0}.foot a:hover{color:var(--amber)}
+@media(max-width:860px){.hero-grid,.two,.foot{grid-template-columns:1fr}}
+@media(max-width:480px){.wrap{padding:0 15px}.mast{padding:12px 0}nav{gap:13px}.clock-wrap{width:196px;height:196px}#clock{font-size:3rem}.hero{padding:28px 0}.daygrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <a class="brand" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="17" r="15" stroke="#e0a458" stroke-width="1.2"/><circle cx="17" cy="17" r="10" stroke="#909b98" stroke-width="1"/><path d="M17 17V7M17 17l7 4" stroke="#ece7dc" stroke-width="1.4" stroke-linecap="round"/><circle cx="17" cy="17" r="1.8" fill="#e0a458"/></svg><span><b>Deep Work</b><small>Quiet hours, measured</small></span></a>
+  <nav><a href="#timer" class="on">Timer</a><a href="#tasks">Tasks</a><a href="#log">Session Log</a><a href="#method">Method</a></nav>
+</div></header>
+<main id="top">
+<div class="hero" id="timer"><div class="wrap hero-grid">
+  <div>
+    <div class="mono kicker">Studio discipline · Edition 03</div>
+    <h1>Protect the quiet.</h1>
+    <p class="lead">One window, one intention, twenty-five minutes. Deep Work is a plain countdown with a memory for what you finished — no streaks to chase, no noise to manage.</p>
+    <div class="panel">
+      <h2 id="taskLabel">Current intention</h2>
+      <p class="hint">Click any task to make it the focus of the next block.</p>
+      <div id="taskList"></div>
+      <form class="taskform" id="taskForm"><input id="taskInput" placeholder="Add a task for this block…" maxlength="70"><button type="submit">Add</button></form>
+    </div>
+  </div>
+  <div class="timer">
+    <div class="modes" id="modes"><button class="mode on" data-min="25" data-phase="Focus block">Focus · 25</button><button class="mode" data-min="5" data-phase="Short pause">Pause · 5</button><button class="mode" data-min="15" data-phase="Long pause">Long · 15</button></div>
+    <div class="clock-wrap"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="100" fill="none" stroke="#2e3536" stroke-width="6"/><circle id="arc" cx="110" cy="110" r="100" fill="none" stroke="#e0a458" stroke-width="6" stroke-linecap="round" stroke-dasharray="628.3" stroke-dashoffset="0"/></svg><div class="clock-face"><div id="clock">25:00</div><div class="mono" id="phase">Focus block</div></div></div>
+    <div class="actions"><button class="btn" id="startBtn">Start session</button><button class="btn ghost" id="resetBtn">Reset</button></div>
+    <div class="ambient" id="ambient"><div style="text-align:left"><div class="mono" style="color:var(--muted)">Ambient room tone</div><div style="font-size:.8rem;color:var(--muted)" id="ambState">Silent · off</div></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><button class="toggle" id="ambBtn">Enable</button></div>
+  </div>
+</div></div>
+<section class="wrap" id="log"><div class="two">
+  <div><div class="sec-head"><h2 class="sec">Session log</h2><span class="mono" id="logCount">3 BLOCKS RECORDED</span></div>
+    <table><thead><tr><th>Date</th><th>Intention</th><th>Length</th><th>Status</th></tr></thead><tbody id="logRows"></tbody></table>
+  </div>
+  <div class="method" id="method"><span class="mono" style="color:var(--amber)">The method</span><h3>Three rules for a good block</h3><p>Borrowed from the workshop of a bookbinder who finished forty volumes without ever working a twelve-hour day.</p><ol><li>Write the single finished thing down before you start the clock.</li><li>Leave the desk only when the bell sounds, not when inspiration thins.</li><li>Record what happened honestly, including the blocks that wandered.</li></ol></div>
+</div></section>
+<section class="wrap"><div class="sec-head"><h2 class="sec">The shape of a day</h2><span class="mono">SUGGESTED CADENCE</span></div>
+  <div class="daygrid">
+    <div class="panel"><div class="mono" style="color:var(--amber)">08:30</div><h3>First block</h3><p class="hint">Hardest task, before the inbox opens.</p></div>
+    <div class="panel"><div class="mono" style="color:var(--amber)">10:30</div><h3>Second block</h3><p class="hint">Drafting, sketches, careful reading.</p></div>
+    <div class="panel"><div class="mono" style="color:var(--amber)">14:00</div><h3>Third block</h3><p class="hint">Revision and the small loose ends.</p></div>
+    <div class="panel"><div class="mono" style="color:var(--amber)">16:30</div><h3>Shut down</h3><p class="hint">Write tomorrow's first line, close the book.</p></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap foot"><div><b>Deep Work</b><p>An instrument for quiet rooms. Kept by the Alder Street Printshop, 42 Alder St, Portland.<br>Open Mon–Fri, 08:00–18:00. Bring your own tea.</p></div><div><b class="mono">Navigate</b><a href="#timer">Countdown</a><a href="#tasks">Task list</a><a href="#log">Session history</a></div><div><b class="mono">Colophon</b><p>Set in book serif and tabular mono on charcoal stock. No accounts, no telemetry, no alarms beyond the one you ask for.</p></div></div></footer>
+<script>(function(){
+var modes={25:"Focus block",5:"Short pause",15:"Long pause"},total=25*60,left=total,running=false,tick=null,activeTask=0,ambOn=false,actx=null,node=null;
+var tasks=[{t:"Outline the winter catalogue",done:false},{t:"Read chapter four with notes",done:false},{t:"Reply to the bindery quote",done:true},{t:"Sketch the new colophon mark",done:false}];
+var log=[{date:"22 Dec",task:"Outline the winter catalogue",len:"25 min",status:"COMPLETE"},{date:"22 Dec",task:"Read chapter four with notes",len:"25 min",status:"COMPLETE"},{date:"21 Dec",task:"Reply to the bindery quote",len:"25 min",status:"COMPLETE"}];
+function fmt(s){var m=Math.floor(s/60),x=s%60;return (m<10?"0":"")+m+":"+(x<10?"0":"")+x}
+function draw(){document.getElementById("clock").textContent=fmt(left);document.getElementById("arc").setAttribute("stroke-dashoffset",(628.3*(1-left/total)).toFixed(1))}
+function renderTasks(){
+ document.getElementById("taskList").innerHTML=tasks.map(function(x,i){return '<div class="task '+(x.done?"done":"")+" "+(i===activeTask?"active":"")+'" data-i="'+i+'"><span class="box">'+(x.done?"✓":"")+'</span><span class="txt">'+x.t+'</span>'+(i===activeTask?'<span class="tag">Focus</span>':"")+'</div>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".task"),function(el){el.onclick=function(){var i=+el.getAttribute("data-i");if(i===activeTask){tasks[i].done=!tasks[i].done}else{activeTask=i}renderTasks()}});
+ document.getElementById("taskLabel").textContent=tasks[activeTask]?"Current intention":"Add an intention";
+}
+function renderLog(){
+ document.getElementById("logCount").textContent=log.length+" BLOCK"+(log.length===1?"":"S")+" RECORDED";
+ document.getElementById("logRows").innerHTML=log.map(function(r){return '<tr><td class="mono">'+r.date+'</td><td>'+r.task+'</td><td class="mono">'+r.len+'</td><td class="pill">'+r.status+'</td></tr>'}).join("");
+}
+function stop(){running=false;clearInterval(tick);tick=null;document.getElementById("startBtn").textContent="Start session"}
+function complete(){
+ stop();
+ if(total/60===25){var task=tasks[activeTask]?tasks[activeTask].t:"Unassigned block";log.unshift({date:"23 Dec",task:task,len:"25 min",status:"COMPLETE"});renderLog()}
+ left=total;draw();
+}
+document.getElementById("startBtn").onclick=function(){
+ if(running){stop();return}
+ running=true;this.textContent="Pause";
+ tick=setInterval(function(){left--;draw();if(left<=0)complete()},1000);
+};
+document.getElementById("resetBtn").onclick=function(){stop();left=total;draw()};
+Array.prototype.forEach.call(document.querySelectorAll(".mode"),function(b){b.onclick=function(){
+ stop();Array.prototype.forEach.call(document.querySelectorAll(".mode"),function(x){x.classList.remove("on")});b.classList.add("on");
+ total=+b.getAttribute("data-min")*60;left=total;document.getElementById("phase").textContent=b.getAttribute("data-phase");draw();
+}});
+document.getElementById("taskForm").onsubmit=function(e){e.preventDefault();var el=document.getElementById("taskInput"),v=el.value.trim();if(!v)return;tasks.push({t:v,done:false});activeTask=tasks.length-1;el.value="";renderTasks()};
+function tone(){
+ try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;if(!actx)actx=new AC();
+  if(ambOn){var buf=actx.createBuffer(1,actx.sampleRate*2,actx.sampleRate),ch=buf.getChannelData(0),last=0;
+   for(var i=0;i<ch.length;i++){last=(last+0.02*(Math.random()*2-1))/1.02;ch[i]=last*2.5}
+   node=actx.createBufferSource();node.buffer=buf;node.loop=true;var f=actx.createBiquadFilter();f.type="lowpass";f.frequency.value=380;var g=actx.createGain();g.gain.value=0.22;
+   node.connect(f);f.connect(g);g.connect(actx.destination);node.start();
+  }else if(node){try{node.stop()}catch(err){}node=null}
+  return true;
+ }catch(err){return false}
+}
+document.getElementById("ambBtn").onclick=function(){ambOn=!ambOn;tone();this.textContent=ambOn?"Mute":"Enable";this.classList.toggle("on",ambOn);document.getElementById("ambient").classList.toggle("on",ambOn);document.getElementById("ambState").textContent=ambOn?"Soft room tone · on":"Silent · off"};
+document.querySelectorAll("nav a").forEach(function(a){a.onclick=function(){document.querySelectorAll("nav a").forEach(function(x){x.classList.remove("on")});a.classList.add("on")}});
+renderTasks();renderLog();draw();
+})();</script>
+</body>
+</html>

@@ -1,38 +1,39 @@
-# Stealth-model · 100 HTML Files
+# Stealth-model · 100 Themed Websites
 
-One hundred self-contained HTML visual studies — generative art, physics
-simulations, playable instruments and games, editorial layouts, small tools and
-scenes. Every page is a single offline HTML file with all CSS and JavaScript
-inline, and ships with the exact prompt that produced it.
+One hundred self-contained websites, each with its own brand, palette,
+typography, layout and voice — hotels and restaurants, editorial publications,
+storefronts, dashboards, portfolios, museums, tools, travel journals, stories
+and interactive microsites. Every site is a single offline HTML file with all
+CSS and JavaScript inline, and ships with the exact prompt that produced it.
 
 ## Browse the gallery
 
 **Live:** https://mw00.github.io/peasant-smith/stealth-model/
 
 Open [`index.html`](index.html) locally too. It shows a screenshot of every
-page, its title, description and prompt, with live search across all fields
-(press `/` to focus). Clicking a piece opens the rendered page in a new tab.
+site, its title, description and prompt, with live search across all fields
+(press `/` to focus). Clicking a card opens the rendered website in a new tab.
 
 ## Structure
 
 ```
-├── index.html     ← gallery index (screenshot, description and prompt for every page)
+├── index.html     ← gallery index (screenshot, description and prompt for every site)
 ├── thumbs/        ← first-frame screenshots, 001–100 (1200×750 JPEG)
-├── NNN-*.html     ← the 100 standalone pages
+├── NNN-*.html     ← the 100 standalone websites
 └── NNN-*.txt      ← exact prompt, description, techniques and interaction model
 ```
 
 ## The rules
 
-1. **One self-contained file per piece.** `<!DOCTYPE html>` on line 1, one
+1. **One self-contained file per website.** `<!DOCTYPE html>` on line 1, one
    `<style>` in `<head>`, one `<script>` IIFE at the end of `<body>`.
 2. **Zero external references.** No CDN, no web fonts, no images, no libraries,
-   no network requests. Every page works offline by double-clicking it.
-3. **Responsive to 360px.** Fluid type and layout, `devicePixelRatio`-aware
-   canvases that fit once at boot and handle resize.
-4. **No post-editing.** Each piece stands on its own as a single-shot study,
-   published raw with its original creative brief.
-5. **Verified in a real browser.** Every page was rendered at desktop and phone
+   no network requests. Every site works offline by double-clicking it.
+3. **Responsive to 360px.** Fluid type and layout, clean navigation at small
+   widths, no horizontal overflow.
+4. **A website, not an animation.** Navigation, hero, substantive themed
+   sections with real copy, a working interaction, and a footer.
+5. **Verified in a real browser.** Every site was rendered at desktop and phone
    widths and checked for uncaught script errors, failed requests, horizontal
    overflow, and external references.
 

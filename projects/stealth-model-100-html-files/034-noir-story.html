@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rain on 6th</title>
+<style>
+:root{--ink:#111211;--paper:#e6e3d8;--sodium:#d9b452;--rust:#a54837;--grey:#8f918b;--line:#3a3c39;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:"Courier New",Courier,monospace;line-height:1.65}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(16px,4vw,42px)}
+.stamp{font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+header{border-bottom:1px solid var(--line);background:#0a0b0a;position:sticky;top:0;z-index:20}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
+.brand{font-family:Impact,"Arial Black",sans-serif;font-size:20px;letter-spacing:.06em;color:var(--sodium)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#a5a79f;padding:5px 0;border-bottom:1px solid transparent}
+nav a:hover{color:var(--sodium);border-color:var(--sodium)}
+.hero{padding:clamp(40px,6vw,76px) 0;background:linear-gradient(180deg,#0d0f10 0%,#1a1d1d 100%);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:center}
+.case-no{display:inline-block;border:1px solid var(--rust);color:var(--rust);padding:4px 9px;transform:rotate(-2deg);margin-bottom:18px}
+h1{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(56px,10vw,128px);line-height:.88;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 16px;color:var(--paper)}
+h1 em{font-style:normal;color:var(--sodium)}
+.dek{font-size:15px;color:#b7b8b0;max-width:46ch;margin:0 0 24px}
+.hero-meta{display:flex;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;color:var(--grey)}
+.window{background:#0b0c0c;border:1px solid #3e403d;padding:14px;position:relative}
+.window svg{width:100%;height:auto;display:block}
+.window .cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:10px;padding-top:10px;color:var(--sodium);font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#171918;padding:9px 0;overflow:hidden}
+.ticker .wrap{display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between;color:var(--sodium)}
+section{padding:clamp(42px,6vw,74px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1px solid var(--sodium);padding-bottom:12px;margin-bottom:24px;flex-wrap:wrap}
+.sec-head h2{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(26px,3.6vw,42px);font-weight:400;letter-spacing:.04em;text-transform:uppercase;margin:6px 0 0}
+.sec-head .stamp{color:var(--sodium)}
+.reader{display:grid;grid-template-columns:1.5fr .75fr;gap:clamp(22px,4vw,48px);align-items:start}
+.chapters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.chapters button{border:1px solid var(--line);background:transparent;color:var(--grey);padding:9px 13px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.chapters button:hover{border-color:var(--sodium);color:var(--sodium)}
+.chapters button.active{background:var(--sodium);border-color:var(--sodium);color:var(--ink);font-weight:700}
+.story{background:#181a19;border:1px solid var(--line);padding:clamp(20px,3.5vw,40px);min-height:440px}
+.story .ch-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:20px;color:var(--sodium)}
+.story h3{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(22px,3vw,34px);font-weight:400;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.story p{margin:0 0 18px;font-size:var(--ts,14px);color:#d8d6cb;max-width:66ch;line-height:1.85}
+.story .red{display:inline-block;background:var(--rust);color:var(--rust);padding:0 4px;user-select:none}
+.story .note{color:var(--sodium);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border-top:1px dashed var(--line);padding-top:12px;margin-top:22px}
+.dossier{border:1px solid var(--line);background:#151716;padding:20px;position:sticky;top:84px}
+.dossier h3{font-family:Impact,"Arial Black",sans-serif;font-size:21px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--sodium);margin:0 0 6px}
+.dossier p{font-size:11px;color:var(--grey);margin:0 0 16px}
+.clue{border-top:1px solid var(--line);padding:11px 0}
+.clue b{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--sodium);margin-bottom:4px}
+.clue span{font-size:12px;color:#c7c8bf}
+.clue.locked span{color:#5c5e59;font-style:italic}
+.progress-note{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools button{border:1px solid var(--line);background:transparent;color:var(--paper);padding:7px 11px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.tools button:hover{border-color:var(--sodium);color:var(--sodium)}
+.paper-section{background:var(--paper);color:var(--ink)}
+.paper-section .sec-head{border-color:var(--ink)}
+.paper-section .sec-head .stamp{color:var(--rust)}
+.exhibits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ex{border:1px solid #b7b3a5;padding:16px;background:#f2efe5;position:relative}
+.ex .stamp{color:var(--rust)}
+.ex h3{font-size:17px;margin:10px 0 6px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.ex p{font-size:12px;margin:0;color:#4c4a44}
+.ex .tag{position:absolute;top:12px;right:12px;border:1px solid var(--rust);color:var(--rust);padding:2px 6px;font-size:9px;letter-spacing:.14em}
+footer{background:#0a0b0a;color:#8f918b;border-top:2px solid var(--rust);padding:42px 0 22px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+footer h4{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--sodium);font-weight:400;margin:0 0 12px}
+footer p,footer li{font-size:12px;margin:0 0 7px}
+footer ul{list-style:none;padding:0;margin:0}
+.foot-b{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:16px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#666861}
+@media(max-width:900px){.hero-grid,.reader{grid-template-columns:1fr}.dossier{position:static}.exhibits{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.foot-grid{grid-template-columns:1fr}nav{gap:12px}.chapters button{padding:7px 9px;font-size:9px}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+  <a class="brand" href="#top">RAIN ON 6TH</a>
+  <nav><a href="#story">The story</a><a href="#dossier">Case dossier</a><a href="#exhibits">Exhibits</a><a href="#colophon">Colophon</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <span class="stamp case-no">CASE FILE 44-B · FICTION</span>
+      <h1>Rain on <em>6th</em></h1>
+      <p class="dek">A hardboiled short story in four chapters about a missing ledger, a coat left on a tram, and a detective who stops taking cases the week the city starts to dry out.</p>
+      <div class="hero-meta stamp"><span>By D. K. Vance</span><span>Reading time · 9 min</span><span>Setting · November, unnamed city</span></div>
+    </div>
+    <div class="window">
+      <svg viewBox="0 0 360 250" role="img" aria-label="Noir illustration of a rain-streaked window and streetlamp">
+        <rect width="360" height="250" fill="#0e1011"/>
+        <rect x="20" y="18" width="320" height="214" fill="none" stroke="#444743" stroke-width="4"/>
+        <line x1="180" y1="18" x2="180" y2="232" stroke="#444743" stroke-width="3"/>
+        <path d="M0 168 L360 168" stroke="#343733" stroke-width="2"/>
+        <circle cx="252" cy="72" r="34" fill="#d9b452" opacity=".14"/>
+        <circle cx="252" cy="72" r="10" fill="#d9b452" opacity=".8"/>
+        <path d="M252 82 L252 168" stroke="#525550" stroke-width="3"/>
+        <path d="M20 190 L340 190" stroke="#3b3e3a" stroke-width="1"/>
+        <g stroke="#a9aea4" stroke-width="1" opacity=".45"><line x1="44" y1="24" x2="36" y2="92"/><line x1="92" y1="38" x2="84" y2="126"/><line x1="146" y1="20" x2="138" y2="74"/><line x1="214" y1="32" x2="206" y2="110"/><line x1="278" y1="24" x2="270" y2="104"/><line x1="318" y1="52" x2="310" y2="140"/><line x1="60" y1="132" x2="54" y2="202"/><line x1="230" y1="126" x2="224" y2="212"/></g>
+        <path d="M20 18 L340 232 M340 18 L20 232" stroke="#1d2020" stroke-width="1"/>
+      </svg>
+      <div class="cap"><span>EXHIBIT A · 6TH STREET, 23:40</span><span>RAIN, HEAVY</span></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="ticker"><div class="wrap stamp"><span>DISPATCH · 23:40 · RAIN CONTINUES</span><span>TRAM 14 · LAST SERVICE CANCELLED</span><span>FOUND: ONE GREY COAT, NO TICKET</span></div></div>
+
+<section id="story"><div class="wrap">
+  <div class="sec-head"><div><span class="stamp">01 / Serial reading</span><h2>Four chapters</h2></div><div class="tools"><button type="button" id="size-btn">Type: Normal</button><button type="button" id="reset-btn">Restart case</button></div></div>
+  <div class="reader">
+    <div>
+      <div class="chapters" id="chapters">
+        <button class="active" type="button" data-i="0">I · The Coat</button>
+        <button type="button" data-i="1">II · The Ledger</button>
+        <button type="button" data-i="2">III · The Witness</button>
+        <button type="button" data-i="3">IV · Dry Weather</button>
+      </div>
+      <article class="story" id="story">
+        <div class="ch-head"><span id="ch-label">CHAPTER I · 23:40</span><span>CASE 44-B</span></div>
+        <h3 id="ch-title">The Coat</h3>
+        <div id="ch-body"></div>
+      </article>
+      <div style="display:flex;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap">
+        <button class="tools" type="button" id="prev-btn" style="padding:9px 14px">← Previous</button>
+        <button class="tools" type="button" id="next-btn" style="padding:9px 14px;border-color:var(--sodium);color:var(--sodium)">Next chapter →</button>
+      </div>
+    </div>
+    <aside class="dossier" id="dossier">
+      <h3>Case Dossier</h3><p>Clues are entered as you read. Nothing is solved; only recorded.</p>
+      <div id="clues"></div>
+      <div class="progress-note" id="read-note">1 of 4 chapters read</div>
+    </aside>
+  </div>
+</div></section>
+
+<section class="paper-section" id="exhibits"><div class="wrap">
+  <div class="sec-head"><div><span class="stamp">02 / Evidence index</span><h2>Things left behind</h2></div><span class="stamp">Photographed on 6th Street, November</span></div>
+  <div class="exhibits">
+    <article class="ex"><span class="tag">EX. 01</span><span class="stamp">ITEM</span><h3>Grey Wool Coat</h3><p>Left on the rear platform of Tram 14. Inside pocket lined with newspaper from a town ninety miles upriver. No label, no ticket, one button replaced with bone.</p></article>
+    <article class="ex"><span class="tag">EX. 02</span><span class="stamp">DOCUMENT</span><h3>Half a Ledger</h3><p>Pages 14 to 31 torn cleanly from a bound cash book. The surviving ink shows weekly entries in two hands, one steady and one hurried.</p></article>
+    <article class="ex"><span class="tag">EX. 03</span><span class="stamp">NOTE</span><h3>Matchbook, Damp</h3><p>From the Harbour Rooms café. On the inside cover, an address written twice: once in pencil, once in ink, with the second attempt crossed out.</p></article>
+  </div>
+</div></section>
+</main>
+
+<footer id="colophon"><div class="wrap">
+  <div class="foot-grid">
+    <div><h4>Rain on 6th</h4><p>A short story in four chapters by D. K. Vance, first printed in a winter anthology of city mysteries. Set in an unnamed port during eleven days of rain.</p><p>Fictional case file 44-B · All persons, streets and businesses invented.</p></div>
+    <div><h4>Read</h4><ul><li><a href="#story">Chapter I · The Coat</a></li><li><a href="#story">Chapter II · The Ledger</a></li><li><a href="#story">Chapter III · The Witness</a></li><li><a href="#story">Chapter IV · Dry Weather</a></li></ul></div>
+    <div><h4>Colophon</h4><ul><li>Set in a worn typewriter face</li><li>Redactions added by the evidence clerk</li><li>Dossier entries unlock as you read</li><li>No sequel is planned</li></ul></div>
+  </div>
+  <div class="foot-b"><span>© D. K. Vance · Fiction</span><span>Case 44-B · Closed, unsolved</span></div>
+</div></footer>
+<script>
+(function(){
+  var chapters=[
+    {label:'CHAPTER I · 23:40',title:'The Coat',
+     html:'<p>The rain had been falling since Tuesday and had made a bargain of the city: everything slick, everything cheap, everyone honest because nobody had the energy to lie. I was standing under the awning of the Harbour Rooms with a cold coffee when Tram 14 pulled up empty and the conductor climbed down to retrieve a grey wool coat from the rear platform.</p>'+
+     '<p>“Nobody claimed it,” he said, as if that were a philosophical finding. He held it by the collar. Water ran out of the sleeve in a thin, patient line.</p>'+
+     '<p>I should have walked away. Instead I put my hand in the inside pocket and found a torn corner of a ledger page, folded twice, with four numbers and the word <span class="red">[REDACTED]</span> written in a hand that had been in a hurry. The conductor watched me watch the paper.</p>'+
+     '<p>“You a detective?” he asked. “No,” I said. “I’m just waiting for the rain to stop.” That was nearly true. The coat smelled of cedar soap and river mud, and I had already decided to take it home.</p>'},
+    {label:'CHAPTER II · 01:15',title:'The Ledger',
+     html:'<p>By one o’clock I had spread the page on the kitchen table between two saucers to hold it flat. The numbers were weekly totals: 14, 31, 46, 90. Someone had been skimming a little at a time from a company that kept its books on 6th Street, and had been careful enough to make the errors look like arithmetic.</p>'+
+     '<p>The paper was from a bound cash book, torn along the spine with a steady pull. Twenty-two missing leaves, give or take, and one of them had ridden across town in a coat whose owner had not wanted to be seen carrying it.</p>'+
+     '<p>Under the lamp I held the page to the glass. A second set of figures showed through from the reverse, written in pencil: a tram number, a time, and two initials that could have been <span class="red">[REDACTED]</span> or M. R. Depending on how much you wanted them to be either.</p>'+
+     '<p>Outside, the gutters were running brown past the window. Somewhere on 6th Street a ledger was being closed for good, and somebody had forgotten that paper remembers what people try to take back.</p>'},
+    {label:'CHAPTER III · 04:50',title:'The Witness',
+     html:'<p>The woman at the kiosk on the corner sold newspapers and nothing else, and had done so for nineteen years. She remembered the coat because the man who left it had asked for a match and then changed his mind about the smoking.</p>'+
+     '<p>“He kept looking up at the clock,” she said. “Not the one on the tower. The little one above the tram stop, the one that’s been five minutes slow since the war.” She poured tea into a chipped enamel mug and pushed it across the counter.</p>'+
+     '<p>I asked what he had been carrying. “A parcel, flat, tied with string. About the size of a ledger.” She touched the corner of her own sleeve, a habit that comes from watching people hide things for a living. “He wasn’t nervous. Nervous people talk. He was patient, like a man waiting for a train he knows won’t come.”</p>'+
+     '<p>When I asked for a name she looked at the rain, then at the door, and wrote something on the back of a receipt before sliding it over: <span class="red">[REDACTED]</span>, and beneath it, in smaller letters, <em>ask at the Harbour Rooms after six</em>.</p>'},
+    {label:'CHAPTER IV · 08:05',title:'Dry Weather',
+     html:'<p>At six the sky broke clean, the way it does in ports when a front has finally had enough of everyone. The Harbour Rooms had changed hands twice since I was last there, and the clerk behind the desk had never heard of the parcel or the ledger or the man in the grey coat.</p>'+
+     '<p>On the wall beside the stairs hung a board of old photographs. In one of them, taken outside this very building eleven winters ago, a man stood holding a flat parcel tied with string. His coat was grey. His face was turned towards the clock, which in the photograph also read five minutes slow.</p>'+
+     '<p>I went back to the kitchen, folded the torn ledger page along its original creases, and put it in the pocket of the grey coat. There was no name in the collar, no address in the lining, and no reason left to keep looking.</p>'+
+     '<p>By noon the pavement on 6th Street was dry enough to sit on. I left the coat on the bench outside the tram stop, folded neatly over the slats, and walked home without it. Some cases end because you solve them. This one ended because the rain stopped.</p>'}
+  ];
+  var clues=['Grey wool coat left on Tram 14; bone button, cedar soap, river mud.','Torn ledger page, four weekly totals, one redacted name.','Tram-stop clock five minutes slow; witness saw a flat parcel.','Receipt name redacted; Harbour Rooms photograph, eleven winters old.'];
+  var cur=0, read={0:true}, size=false;
+  function render(){
+    var c=chapters[cur];
+    document.getElementById('ch-label').textContent=c.label;
+    document.getElementById('ch-title').textContent=c.title;
+    document.getElementById('ch-body').innerHTML=c.html;
+    document.querySelectorAll('#chapters button').forEach(function(b,i){b.classList.toggle('active',i===cur)});
+    var box=document.getElementById('clues');box.innerHTML='';
+    clues.forEach(function(t,i){
+      var unlocked=!!read[i];
+      var d=document.createElement('div');d.className='clue'+(unlocked?'':' locked');
+      d.innerHTML='<b>CLUE 0'+(i+1)+' · '+(unlocked?'ENTERED':'SEALED')+'</b><span>'+(unlocked?t:'Read chapter '+['I','II','III','IV'][i]+' to enter this entry.')+'</span>';
+      box.appendChild(d);
+    });
+    var n=Object.keys(read).length;
+    document.getElementById('read-note').textContent=n+' of 4 chapters read · Case 44-B';
+  }
+  document.getElementById('chapters').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;read[cur]=true;render();
+  });
+  document.getElementById('next-btn').addEventListener('click',function(){cur=Math.min(3,cur+1);read[cur]=true;render()});
+  document.getElementById('prev-btn').addEventListener('click',function(){cur=Math.max(0,cur-1);render()});
+  document.getElementById('size-btn').addEventListener('click',function(){
+    size=!size;document.getElementById('story').style.setProperty('--ts',size?'16px':'14px');
+    this.textContent=size?'Type: Large':'Type: Normal';
+  });
+  document.getElementById('reset-btn').addEventListener('click',function(){cur=0;read={0:true};render()});
+  render();
+})();
+</script>
+</body>
+</html>

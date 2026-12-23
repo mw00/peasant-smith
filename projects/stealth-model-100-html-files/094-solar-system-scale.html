@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Long Way Out</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0b1320;color:#e6e9ee;font-family:Helvetica,Arial,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.mono{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+header{background:#0b1320;border-bottom:1px solid #2a3b50;position:sticky;top:0;z-index:20}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0;flex-wrap:wrap}
+.brand b{font-size:18px;letter-spacing:.12em;text-transform:uppercase;display:block}
+.brand small{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#8fa3b8}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+nav a{border-bottom:1px solid transparent;padding:3px 0}
+nav a:hover{border-color:#d8a657;color:#f0d29c}
+.hero{padding:62px 0 50px;border-bottom:1px solid #24374d;background:radial-gradient(circle at 80% 30%,rgba(216,166,87,.14),transparent 50%)}
+.hero h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,68px);font-weight:normal;line-height:1.04;margin:12px 0 18px;letter-spacing:-.02em}
+.hero h1 em{color:#d8a657;font-style:italic}
+.hero p{max-width:56ch;color:#a9b7c8;font-size:16px;margin:0 0 24px}
+.btn{display:inline-block;border:1px solid #d8a657;padding:10px 18px;background:none;color:#f0d29c;cursor:pointer;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.btn:hover{background:#d8a657;color:#0b1320}
+.journey{background:#121e30;border:1px solid #2a3b50;padding:22px;margin-top:28px}
+.jrow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.jrow .big{font-family:Georgia,serif;font-size:34px;color:#f0d29c}
+.track{position:relative;height:56px;margin:18px 0 8px;border-bottom:1px solid #3b516b}
+.track .sun{position:absolute;left:0;bottom:0;width:24px;height:24px;border-radius:50%;background:#d8a657;box-shadow:0 0 24px rgba(216,166,87,.5)}
+.planet-dot{position:absolute;bottom:0;width:10px;height:10px;border-radius:50%;background:#8fa3b8;transform:translateX(-50%)}
+.ship{position:absolute;bottom:18px;left:0;font-size:18px;transform:translateX(-50%);color:#f0d29c;transition:left .08s linear}
+input[type=range]{width:100%;accent-color:#d8a657;cursor:pointer}
+.section{padding:54px 0;border-bottom:1px solid #24374d}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.shead h2{font-family:Georgia,serif;font-weight:normal;font-size:clamp(25px,3.5vw,36px);margin:5px 0 0}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{border:1px solid #42576f;background:none;color:#a9b7c8;padding:7px 12px;cursor:pointer;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.chip.on,.chip:hover{background:#d8a657;color:#0b1320;border-color:#d8a657}
+.planets{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pl{border:1px solid #2a3b50;background:#101b2b;padding:16px;cursor:pointer;transition:border-color .2s}
+.pl:hover,.pl.on{border-color:#d8a657}
+.pl .orb{height:88px;display:grid;place-items:center}
+.pl .orb span{border-radius:50%;display:block}
+.pl h3{font-family:Georgia,serif;font-weight:normal;font-size:20px;margin:4px 0 2px}
+.pl .au{font-family:"Courier New",monospace;font-size:10px;color:#d8a657;letter-spacing:.08em}
+.pl p{font-size:12px;color:#92a4b8;margin:8px 0 0}
+.light{display:grid;grid-template-columns:1.1fr .9fr;gap:32px}
+table{width:100%;border-collapse:collapse;font-family:"Courier New",monospace;font-size:11px}
+td{padding:11px 0;border-bottom:1px solid #24374d;color:#a9b7c8}
+td:last-child{text-align:right;color:#f0d29c}
+.note{background:#101b2b;border-left:3px solid #d8a657;padding:18px;font-size:13.5px;color:#a9b7c8}
+.note h3{font-family:Georgia,serif;color:#e6e9ee;font-weight:normal;font-size:20px;margin:0 0 8px}
+footer{background:#070d16;color:#8fa3b8;padding:40px 0 24px;font-size:13px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+footer h4{color:#d8a657;margin:0 0 10px}
+footer p{color:#8296ab;margin:0 0 8px}
+footer a{border-bottom:1px dotted #3d536a}
+.fbot{border-top:1px solid #1d2c3e;margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:"Courier New",monospace;font-size:10px;text-transform:uppercase}
+@media(max-width:940px){.planets{grid-template-columns:repeat(2,1fr)}.light,.foot{grid-template-columns:1fr}}
+@media(max-width:420px){.planets{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><b>The Long Way Out</b><small>An atlas of distance &amp; light time</small></a>
+  <nav><a href="#journey">Journey</a><a href="#planets">Planet cards</a><a href="#light">Light time</a><a href="#scale">Scale notes</a></nav>
+</div></header>
+<main id="top">
+<section class="wrap hero">
+  <div class="mono" style="color:#d8a657">One astronomical unit = 149,597,870 km</div>
+  <h1>The solar system is <em>mostly emptiness.</em></h1>
+  <p>Textbooks draw the planets close together so they fit on a page. Here we give you the distance back: drag the journey slider, switch between compressed and true linear scale, and see how long sunlight takes to arrive at each stop.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#journey">Start from the Sun</a><a class="btn" href="#planets">Browse the planets</a></div>
+  <div class="journey" id="journey"><div class="jrow"><div><div class="mono" style="color:#8fa3b8">Distance from the Sun</div><div class="big" id="jAU">0.00 AU</div></div><div style="text-align:right"><div class="mono" style="color:#8fa3b8">Light travel time</div><div class="big" id="jLight">0 min 00 s</div></div></div>
+    <div class="track" id="track"><div class="sun"></div><div class="ship" id="ship">✦</div></div>
+    <input type="range" id="dist" min="0" max="1000" value="0" aria-label="Distance from the Sun">
+    <div class="mono" style="color:#8fa3b8;margin-top:8px" id="jCaption">At the Sun's surface: 0 seconds of light time. Start outward.</div>
+    <div class="chips" style="margin-top:14px"><button class="chip on" id="logBtn">Compressed scale</button><button class="chip" id="linBtn">True linear scale</button></div>
+  </div>
+</section>
+<section class="section" id="planets"><div class="wrap">
+  <div class="shead"><div><div class="mono" style="color:#d8a657">01 / The eight stops</div><h2>Planet cards</h2></div><div class="mono" style="color:#8fa3b8">Select a card to travel there</div></div>
+  <div class="planets" id="planets">
+    <article class="pl on" data-au="0.39" data-light="3 min 12 s" data-name="Mercury" data-note="A scorched iron world that circles the Sun in eighty-eight days."><div class="orb"><span style="width:26px;height:26px;background:#a99e90"></span></div><h3>Mercury</h3><div class="au">0.39 AU · 3 min 12 s</div><p>Small, cratered and quick; the closest planet has almost no air to hold its heat.</p></article>
+    <article class="pl" data-au="0.72" data-light="6 min 00 s" data-name="Venus" data-note="A thick cloud deck hides a surface hot enough to melt lead."><div class="orb"><span style="width:40px;height:40px;background:#d8b982"></span></div><h3>Venus</h3><div class="au">0.72 AU · 6 min 00 s</div><p>Earth's near twin in size, wrapped in a crushing blanket of golden cloud.</p></article>
+    <article class="pl" data-au="1.00" data-light="8 min 20 s" data-name="Earth" data-note="Our whole world is a blue point eight light-minutes from home."><div class="orb"><span style="width:42px;height:42px;background:radial-gradient(circle at 35% 35%,#7fc2c9,#2d5e88 75%)"></span></div><h3>Earth</h3><div class="au">1.00 AU · 8 min 20 s</div><p>One unit of distance, one familiar clock; every number beyond this is a multiple of home.</p></article>
+    <article class="pl" data-au="1.52" data-light="12 min 40 s" data-name="Mars" data-note="Rusty plains, thin air and the tallest volcano in the system."><div class="orb"><span style="width:32px;height:32px;background:#c46d4a"></span></div><h3>Mars</h3><div class="au">1.52 AU · 12 min 40 s</div><p>Cold desert with polar ice caps and a day almost exactly as long as ours.</p></article>
+    <article class="pl" data-au="5.20" data-light="43 min 20 s" data-name="Jupiter" data-note="A gas giant wide enough to hold more than a thousand Earths."><div class="orb"><span style="width:76px;height:76px;background:repeating-linear-gradient(180deg,#d3ac83 0 9px,#a87552 9px 16px,#e0c5a2 16px 22px)"></span></div><h3>Jupiter</h3><div class="au">5.20 AU · 43 min 20 s</div><p>Banded clouds, a centuries-old storm and dozens of moons of its own.</p></article>
+    <article class="pl" data-au="9.58" data-light="1 h 19 m" data-name="Saturn" data-note="Rings of ice and dust, impossibly thin for their breadth."><div class="orb"><span style="width:64px;height:64px;background:#d9c294;box-shadow:0 0 0 8px rgba(217,194,148,.22)"></span></div><h3>Saturn</h3><div class="au">9.58 AU · 1 h 19 m</div><p>Light takes over an hour to reach its rings; a radio message needs the same again to return.</p></article>
+    <article class="pl" data-au="19.2" data-light="2 h 40 m" data-name="Uranus" data-note="An ice giant tipped onto its side, rolling around the Sun."><div class="orb"><span style="width:50px;height:50px;background:#8ecad0"></span></div><h3>Uranus</h3><div class="au">19.2 AU · 2 h 40 m</div><p>Pale blue methane clouds and seasons that last twenty-one Earth years each.</p></article>
+    <article class="pl" data-au="30.1" data-light="4 h 10 m" data-name="Neptune" data-note="The outermost planet, where sunlight is a faint distant lamp."><div class="orb"><span style="width:48px;height:48px;background:#3b62a8"></span></div><h3>Neptune</h3><div class="au">30.1 AU · 4 h 10 m</div><p>Winds faster than sound sweep across a deep blue world four light-hours out.</p></article>
+  </div>
+</div></section>
+<section class="section" id="light"><div class="wrap light">
+  <div><div class="mono" style="color:#d8a657">02 / Light-time notes</div><h2 style="font-family:Georgia,serif;font-weight:normal;font-size:clamp(25px,3.5vw,36px);margin:6px 0 14px">Looking is always looking back</h2><p style="color:#a9b7c8;font-size:14.5px">Light travels at roughly 300,000 km each second — fast enough to cross a room before you blink, slow enough that nothing in the sky is ever quite present.</p>
+  <table><tbody><tr><td>Moon → Earth</td><td>1.3 seconds</td></tr><tr><td>Sun → Earth</td><td>8 min 20 s</td></tr><tr><td>Sun → Mars (closest)</td><td>3 min 03 s</td></tr><tr><td>Sun → Jupiter</td><td>43 min 20 s</td></tr><tr><td>Sun → Saturn</td><td>1 h 19 m</td></tr><tr><td>Sun → Neptune</td><td>4 h 10 m</td></tr><tr><td>Edge of the heliosphere</td><td>~16 hours</td></tr></tbody></table></div>
+  <div class="note" id="scale"><h3>Why the scale matters</h3><p>If the Sun were the size of a dinner plate on a table, Earth would be a peppercorn two metres away and Neptune a small bead sixty metres down the road. Everything between them would be nearly empty air.</p><p>In compressed scale, inner planets are spread out so you can read them; in linear scale, Mercury, Venus, Earth and Mars crowd into the first few centimetres while the outer giants vanish toward the horizon. Switch above to see the difference.</p><p class="mono" style="color:#d8a657;margin-bottom:0">One AU ≈ 8 min 20 s of sunlight</p></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="foot">
+  <div><h4>The Long Way Out</h4><p>A distance atlas of the solar neighbourhood<br>Reading room and print archive</p><p>All distances are mean orbital radii, rounded.</p></div>
+  <div><h4>Navigate</h4><p><a href="#journey">Journey slider</a><br><a href="#planets">Planet cards</a><br><a href="#light">Light-time notes</a><br><a href="#top">Return to the Sun</a></p></div>
+  <div><h4>Scale note</h4><p>Orbits are elliptical, so real travel times vary through the year. The values shown are averages for a clear evening's reading.</p></div>
+</div><div class="fbot"><span>From 0 AU outward · Measured in light and silence</span><span>© The Long Way Out · Distance ledger 2026</span></div></div></footer>
+<script>(()=>{
+  var slider=document.getElementById('dist'),ship=document.getElementById('ship'),jAU=document.getElementById('jAU'),jLight=document.getElementById('jLight'),jCap=document.getElementById('jCaption'),pls=[].slice.call(document.querySelectorAll('.pl')),linear=false;
+  function pos(au){return linear?Math.min(1,au/30.1):Math.log(1+au*9)/Math.log(1+30.1*9)}
+  function fmt(min){if(min<1){return Math.round(min*60)+' s'}var h=Math.floor(min/60),m=Math.round(min%60);return h?(h+' h '+(m<10?'0':'')+m+' m'):(m+' min '+(Math.round((min-m)*60)<10?'0':'')+Math.round((min-m)*60)+' s')}
+  var dots=pls.map(function(p){var d=document.createElement('div');d.className='planet-dot';d.style.left=(pos(parseFloat(p.getAttribute('data-au')))*100)+'%';document.getElementById('track').appendChild(d);return d});
+  function render(){var v=parseInt(slider.value,10)/1000,au=v*30.1,min=au*8.3333;
+    jAU.textContent=au.toFixed(2)+' AU';jLight.textContent=fmt(min);ship.style.left=(v*100)+'%';
+    var nearest=null,best=99;pls.forEach(function(p,i){var d=Math.abs(parseFloat(p.getAttribute('data-au'))-au);if(d<best){best=d;nearest=i}});
+    pls.forEach(function(p,i){p.classList.toggle('on',i===nearest)});
+    jCap.textContent=best<1.2?'Passing '+pls[nearest].getAttribute('data-name')+': '+pls[nearest].getAttribute('data-note'):'In open space at '+au.toFixed(2)+' AU — sunlight is '+fmt(min)+' old when it arrives here.';
+  }
+  slider.addEventListener('input',render);
+  pls.forEach(function(p,i){p.addEventListener('click',function(){linear=false;document.getElementById('logBtn').classList.add('on');document.getElementById('linBtn').classList.remove('on');dots.forEach(function(d,k){d.style.left=(pos(parseFloat(pls[k].getAttribute('data-au')))*100)+'%'});slider.value=Math.round((pos(parseFloat(p.getAttribute('data-au'))))*1000);render()})});
+  document.getElementById('logBtn').addEventListener('click',function(){linear=false;this.classList.add('on');document.getElementById('linBtn').classList.remove('on');dots.forEach(function(d,k){d.style.left=(pos(parseFloat(pls[k].getAttribute('data-au')))*100)+'%'});render()});
+  document.getElementById('linBtn').addEventListener('click',function(){linear=true;this.classList.add('on');document.getElementById('logBtn').classList.remove('on');dots.forEach(function(d,k){d.style.left=(pos(parseFloat(pls[k].getAttribute('data-au')))*100)+'%'});render()});
+  render();
+})();</script>
+</body>
+</html>

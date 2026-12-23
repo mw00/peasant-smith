@@ -1,5 +1,0 @@
-TITLE: Orbital Sandbox
-PROMPT: A celestial cartographer's dark chart with faint polar rings and a scatter of stars, where a bright central sun and two smaller gravity wells hold a swarm of luminous bodies in elliptical orbits. Trails should fade like long-exposure plates, bodies that collide should merge with a spark, and dragging a well through the field should bend every trajectory around it.
-DESCRIPTION: A leapfrog N-body gravity sandbox with draggable massive wells, softened inverse-square forces, fading orbital trails, collision merging with particle sparks, and a live probe for launching new orbits.
-TECHNIQUES: Leapfrog integration, softened Newtonian gravity, circular-orbit velocity seeding, trail accumulation, inelastic body merging
-INTERACTION: Tap to place a body in a circular orbit, drag from empty space to set a launch vector, drag a well to move it, scroll to change mass, Space to pause, C to clear, G to add a well, and R to reset.

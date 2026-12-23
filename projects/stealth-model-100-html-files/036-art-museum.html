@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shape of Silence</title>
+<style>
+:root{--white:#f8f7f4;--wall:#efede8;--ink:#20211f;--ochre:#b98a3c;--grey:#6f706b;--line:#d8d6ce;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,46px)}
+.cap{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey)}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(248,247,244,.97);z-index:20;backdrop-filter:blur(6px)}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:68px;flex-wrap:wrap}
+.brand{font-size:15px;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
+.brand span{display:block;font-size:9px;letter-spacing:.18em;color:var(--ochre);font-weight:400;margin-top:2px}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:5px 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--ochre);color:var(--ochre)}
+.hero{padding:clamp(46px,6vw,86px) 0 clamp(38px,5vw,64px);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,70px);align-items:center}
+.eyebrow{color:var(--ochre)}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(44px,6.8vw,86px);font-weight:400;line-height:1.02;margin:0 0 18px;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--ochre)}
+.dek{font-size:16px;color:#4f514c;max-width:46ch;margin:0 0 26px}
+.btn{display:inline-block;border:1px solid var(--ink);background:var(--ink);color:var(--white);padding:12px 22px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:var(--ochre);border-color:var(--ochre)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{color:var(--white)}
+.gallery-wall{background:var(--wall);border:1px solid var(--line);padding:clamp(20px,3vw,34px);position:relative;min-height:340px;display:grid;place-items:center}
+.gallery-wall svg{width:min(100%,360px);height:auto}
+.plaque{position:absolute;left:16px;bottom:14px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);border-top:1px solid #c7c4bb;padding-top:6px;width:calc(100% - 32px);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+section{padding:clamp(48px,6vw,82px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;border-bottom:1px solid var(--ink);padding-bottom:14px;margin-bottom:30px;flex-wrap:wrap}
+.sec-head h2{font-family:Georgia,serif;font-size:clamp(26px,3.6vw,42px);font-weight:400;margin:8px 0 0}
+.sec-head .cap{color:var(--ochre)}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px)}
+.room{border-top:2px solid var(--ink);padding-top:18px}
+.room .cap{color:var(--ochre)}
+.room h3{font-family:Georgia,serif;font-size:24px;font-weight:400;margin:10px 0 8px}
+.room p{font-size:13.5px;color:#575952;margin:0}
+.room .wallno{font-family:Georgia,serif;font-size:46px;color:#dedcd4;float:right;line-height:1;margin:0 0 4px 8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tab{border:1px solid var(--line);background:transparent;padding:9px 14px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;color:var(--grey)}
+.tab:hover{border-color:var(--ink);color:var(--ink)}
+.tab.active{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px)}
+.work{border:1px solid var(--line);background:var(--wall);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.work:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(32,33,31,.07)}
+.work.hide{display:none}
+.work-art{aspect-ratio:1/1;display:grid;place-items:center;padding:18px;border-bottom:1px solid var(--line)}
+.work-art svg{width:100%;height:100%;max-height:250px}
+.work-cap{padding:14px 16px;background:var(--white)}
+.work-cap h3{font-family:Georgia,serif;font-size:18px;font-weight:400;margin:0 0 3px}
+.work-cap p{font-size:11px;letter-spacing:.08em;color:var(--grey);margin:0}
+.tickets{background:var(--wall);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tick-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,64px)}
+.visit-list{border-top:1px solid var(--line)}
+.visit-list div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
+.visit-list span:first-child{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey)}
+.form{border:1px solid var(--line);background:var(--white);padding:clamp(20px,3vw,30px);display:grid;gap:14px}
+.form label{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);margin-bottom:6px}
+.form input,.form select{width:100%;padding:11px 12px;border:1px solid var(--line);background:var(--wall);font-size:14px}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);padding-top:12px;font-size:14px}
+.total-row strong{font-family:Georgia,serif;font-size:26px;font-weight:400;color:var(--ochre)}
+#tick-msg{font-size:12px;color:var(--ochre);min-height:1.2em}
+.modal{position:fixed;inset:0;background:rgba(32,33,31,.72);display:none;place-items:center;z-index:60;padding:18px}
+.modal.open{display:grid}
+.modal-card{background:var(--white);max-width:820px;width:100%;max-height:90vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;position:relative}
+.modal-art{background:var(--wall);display:grid;place-items:center;padding:28px;min-height:320px}
+.modal-art svg{width:100%;max-height:360px}
+.modal-text{padding:30px}
+.modal-text h3{font-family:Georgia,serif;font-size:30px;font-weight:400;margin:8px 0 4px}
+.modal-text .meta{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);margin:0 0 18px}
+.modal-text p{font-size:14px;color:#555750;margin:0 0 14px}
+.close{position:absolute;top:12px;right:12px;background:var(--white);border:1px solid var(--ink);width:32px;height:32px;cursor:pointer;font-size:18px}
+footer{border-top:1px solid var(--ink);padding:44px 0 24px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+footer h4{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ochre);font-weight:500;margin:0 0 12px}
+footer p,footer li{font-size:12px;color:#666861;margin:0 0 7px}
+footer ul{list-style:none;padding:0;margin:0}
+.foot-b{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:16px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey)}
+@media(max-width:900px){.hero-grid,.tick-grid,.modal-card{grid-template-columns:1fr}.rooms,.works{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.rooms,.works{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}nav{gap:14px}.modal-art{min-height:220px}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+  <a class="brand" href="#top">Kunsthalle Nord<span>The Shape of Silence · Autumn 2026</span></a>
+  <nav><a href="#rooms">Rooms</a><a href="#works">Artworks</a><a href="#tickets">Tickets</a><a href="#visit">Visit</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="cap eyebrow">Exhibition · 12 September – 18 January</div>
+    <h1>The Shape of <em>Silence</em></h1>
+    <p class="dek">Sixteen sculptures and wall reliefs in plaster, limestone and pale wood, arranged across three quiet rooms. An exhibition about the space an object leaves around itself.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#tickets">Book tickets</a><a class="btn line" href="#rooms">Walk the rooms</a></div>
+    <div style="display:flex;gap:26px;flex-wrap:wrap;margin-top:32px;border-top:1px solid var(--line);padding-top:18px">
+      <div><span class="cap" style="display:block">Curator</span><strong style="font-weight:400;font-size:15px">Ines Halvorsen</strong></div>
+      <div><span class="cap" style="display:block">Works</span><strong style="font-weight:400;font-size:15px">16, three rooms</strong></div>
+      <div><span class="cap" style="display:block">Admission</span><strong style="font-weight:400;font-size:15px">€ 14 / € 8</strong></div>
+    </div>
+  </div>
+  <div class="gallery-wall">
+    <svg viewBox="0 0 360 320" role="img" aria-label="Minimalist sculpture composition in a gallery">
+      <rect x="0" y="252" width="360" height="68" fill="#e4e1d9"/>
+      <line x1="0" y1="252" x2="360" y2="252" stroke="#cfccc2"/>
+      <ellipse cx="180" cy="258" rx="92" ry="10" fill="#d5d2c8"/>
+      <path d="M116 252 L142 96 Q180 72 218 96 L244 252 Z" fill="#f6f4ef" stroke="#b9b6ac" stroke-width="1.5"/>
+      <path d="M142 96 Q180 134 218 96" fill="none" stroke="#b98a3c" stroke-width="2"/>
+      <circle cx="180" cy="168" r="26" fill="#e4e0d6" stroke="#b9b6ac"/>
+      <rect x="268" y="176" width="44" height="76" fill="#d8d3c8" stroke="#b9b6ac"/>
+      <path d="M268 176 L312 176" stroke="#b98a3c" stroke-width="2"/>
+      <rect x="34" y="40" width="66" height="88" fill="#f3f1eb" stroke="#d3d0c6"/>
+    </svg>
+    <div class="plaque"><span>INSTALLATION VIEW · ROOM II</span><span>PLASTER, LIMESTONE, PINE</span></div>
+  </div>
+</div></section>
+
+<section id="rooms"><div class="wrap">
+  <div class="sec-head"><div><span class="cap">01 / The exhibition</span><h2>Three rooms, three kinds of quiet</h2></div><span class="cap">Follow the sequence in order</span></div>
+  <div class="rooms">
+    <article class="room"><span class="wallno">I</span><span class="cap">Room I · Threshold</span><h3>Weight Held Lightly</h3><p>Four standing forms in unfinished pine and cast plaster, spaced so that each can only be seen alone. The room is deliberately underlit; visitors are asked to walk around rather than through the arcs of floor chalk.</p></article>
+    <article class="room"><span class="wallno">II</span><span class="cap">Room II · Interval</span><h3>Where Two Forms Meet</h3><p>The central room pairs limestone reliefs with suspended paper arcs. No label is placed beside the work itself; a single wall text at the doorway gives the curator's note for the whole room.</p></article>
+    <article class="room"><span class="wallno">III</span><span class="cap">Room III · Return</span><h3>The Space Left Behind</h3><p>Eight small objects arranged on a low oak table, each corresponding to a larger piece in the first two rooms. A bench faces a blank plaster wall, and the exhibition ends without a final statement.</p></article>
+  </div>
+</div></section>
+
+<section><div class="wrap" id="works">
+  <div class="sec-head"><div><span class="cap">02 / Catalogue</span><h2>Selected works</h2></div><span class="cap">Select a work for wall text</span></div>
+  <div class="tabs" id="tabs"><button class="active" type="button" data-r="all">All rooms</button><button type="button" data-r="1">Room I</button><button type="button" data-r="2">Room II</button><button type="button" data-r="3">Room III</button></div>
+  <div class="works" id="works-grid">
+    <article class="work" data-r="1" data-title="Standing Form No. 4" data-meta="2025 · Cast plaster &amp; pine · 184 × 52 × 38 cm" data-room="ROOM I · THRESHOLD" data-text="A tall plaster shell cast around a pine core that was later withdrawn, leaving a hollow the eye cannot quite measure. Its surface carries the faint grain of the timber that shaped it. Halvorsen describes it as “a record of something that stood here and then declined to remain”.">
+      <div class="work-art"><svg viewBox="0 0 200 200"><rect x="0" y="0" width="200" height="200" fill="#efede8"/><path d="M64 172 L76 42 Q100 28 124 42 L136 172 Z" fill="#faf9f5" stroke="#b9b6ac"/><path d="M76 42 Q100 76 124 42" fill="none" stroke="#b98a3c" stroke-width="2"/><ellipse cx="100" cy="174" rx="48" ry="6" fill="#dedbd2"/></svg></div>
+      <div class="work-cap"><h3>Standing Form No. 4</h3><p>2025 · Plaster &amp; pine · Room I</p></div>
+    </article>
+    <article class="work" data-r="1" data-title="Low Arch" data-meta="2024 · Limestone · 96 × 140 × 44 cm" data-room="ROOM I · THRESHOLD" data-text="Cut from a single block of pale limestone with hand tools, the arch is too low to walk beneath and too wide to lift alone. Its underside is polished smooth; the outer faces retain the quarry's chisel marks.">
+      <div class="work-art"><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#efede8"/><path d="M34 168 L34 108 Q100 42 166 108 L166 168 L136 168 L136 116 Q100 78 64 116 L64 168 Z" fill="#e3dfd5" stroke="#b9b6ac"/><line x1="20" y1="170" x2="180" y2="170" stroke="#c9c6bc"/></svg></div>
+      <div class="work-cap"><h3>Low Arch</h3><p>2024 · Limestone · Room I</p></div>
+    </article>
+    <article class="work" data-r="2" data-title="Interval for Two" data-meta="2026 · Plaster, brass rod · 210 × 88 × 62 cm" data-room="ROOM II · INTERVAL" data-text="Two near-identical plaster volumes stand sixty centimetres apart, linked only by a thin brass rod at shoulder height. The space between them becomes the most substantial element in the room.">
+      <div class="work-art"><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#efede8"/><rect x="34" y="66" width="42" height="102" fill="#faf9f5" stroke="#b9b6ac"/><rect x="124" y="66" width="42" height="102" fill="#e5e1d7" stroke="#b9b6ac"/><line x1="76" y1="106" x2="124" y2="106" stroke="#b98a3c" stroke-width="2"/><line x1="20" y1="170" x2="180" y2="170" stroke="#c9c6bc"/></svg></div>
+      <div class="work-cap"><h3>Interval for Two</h3><p>2026 · Plaster &amp; brass · Room II</p></div>
+    </article>
+    <article class="work" data-r="2" data-title="Folded Wall" data-meta="2025 · Hand-made paper, oak · 152 × 120 cm" data-room="ROOM II · INTERVAL" data-text="Nine sheets of thick cotton paper folded once and hung from an oak rail without fixings. Air from the doorway moves them gently through the day, so the relief is never quite the same twice.">
+      <div class="work-art"><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#efede8"/><line x1="28" y1="46" x2="172" y2="46" stroke="#8a785a" stroke-width="3"/><g fill="#faf9f5" stroke="#c9c5ba"><path d="M40 46 L60 46 L56 160 L36 160 Z"/><path d="M68 46 L88 46 L92 160 L72 160 Z"/><path d="M96 46 L116 46 L112 160 L92 160 Z"/><path d="M124 46 L144 46 L148 160 L128 160 Z"/></g><path d="M40 46 L56 160 M96 46 L112 160" stroke="#b98a3c" stroke-width="1"/></svg></div>
+      <div class="work-cap"><h3>Folded Wall</h3><p>2025 · Paper &amp; oak · Room II</p></div>
+    </article>
+    <article class="work" data-r="3" data-title="Remainder (Small)" data-meta="2026 · Cast plaster · 21 × 14 × 11 cm" data-room="ROOM III · RETURN" data-text="A palm-sized fragment cast from the hollow left inside Standing Form No. 4. It fits the negative space of the larger work but cannot be displayed beside it; the catalogue places it here instead.">
+      <div class="work-art"><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#efede8"/><path d="M74 140 Q62 98 92 66 Q122 54 132 90 Q138 126 106 142 Z" fill="#faf9f5" stroke="#b9b6ac"/><path d="M92 66 Q110 88 106 142" fill="none" stroke="#b98a3c" stroke-width="1.5"/></svg></div>
+      <div class="work-cap"><h3>Remainder (Small)</h3><p>2026 · Plaster · Room III</p></div>
+    </article>
+    <article class="work" data-r="3" data-title="Bench for One" data-meta="2024 · Pale oak · 180 × 42 × 45 cm" data-room="ROOM III · RETURN" data-text="A narrow bench facing an unpainted wall. The seat is worn slightly concave at its centre from use in the artist's studio, and the work is presented as part of the exhibition rather than as museum furniture.">
+      <div class="work-art"><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#efede8"/><rect x="28" y="104" width="144" height="14" fill="#ded3be" stroke="#b9b6ac"/><line x1="44" y1="118" x2="44" y2="162" stroke="#8a785a" stroke-width="4"/><line x1="156" y1="118" x2="156" y2="162" stroke="#8a785a" stroke-width="4"/><line x1="20" y1="164" x2="180" y2="164" stroke="#c9c6bc"/></svg></div>
+      <div class="work-cap"><h3>Bench for One</h3><p>2024 · Pale oak · Room III</p></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="tickets" id="tickets"><div class="wrap tick-grid">
+  <div>
+    <span class="cap" style="color:var(--ochre)">Plan your visit</span>
+    <h2 style="font-family:Georgia,serif;font-size:clamp(26px,3.4vw,40px);font-weight:400;margin:8px 0 18px">Hours &amp; admission</h2>
+    <div class="visit-list">
+      <div><span>Tuesday – Friday</span><b>11:00 – 18:00</b></div>
+      <div><span>Saturday – Sunday</span><b>10:00 – 17:00</b></div>
+      <div><span>Monday</span><b>Closed</b></div>
+      <div><span>Thursday late</span><b>Until 21:00, free after 18:00</b></div>
+      <div><span>Standard admission</span><b>€ 14</b></div>
+      <div><span>Concession / student</span><b>€ 8</b></div>
+      <div><span>Under 18</span><b>Free</b></div>
+      <div><span>Address</span><b>Vasagatan 19, Göteborg</b></div>
+    </div>
+  </div>
+  <form class="form" id="tick-form" novalidate>
+    <span class="cap" style="color:var(--ochre)">Timed entry · 20 visitors per slot</span>
+    <div><label for="t-date">Visit date</label><input id="t-date" type="date"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div><label for="t-slot">Entry time</label><select id="t-slot"><option>11:00</option><option>12:30</option><option>14:00</option><option>15:30</option><option>18:30 (Thursday only)</option></select></div>
+      <div><label for="t-qty">Visitors</label><select id="t-qty"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+    </div>
+    <div><label for="t-type">Ticket type</label><select id="t-type"><option>Standard · € 14</option><option>Concession · € 8</option><option>Member · € 0</option></select></div>
+    <div><label for="t-mail">Email for confirmation</label><input id="t-mail" type="email" placeholder="name@example.com"></div>
+    <div class="total-row"><span>Total due at desk</span><strong id="t-total">€ 14</strong></div>
+    <button class="btn" type="submit">Reserve tickets</button>
+    <div id="tick-msg" role="status"></div>
+  </form>
+</div></section>
+</main>
+
+<div class="modal" id="modal" aria-hidden="true"><div class="modal-card">
+  <button class="close" id="close-modal" type="button" aria-label="Close">×</button>
+  <div class="modal-art" id="m-art"></div>
+  <div class="modal-text"><span class="cap" id="m-room" style="color:var(--ochre)"></span><h3 id="m-title"></h3><p class="meta" id="m-meta"></p><p id="m-text"></p><p style="font-size:11px;color:var(--grey)">Wall text · Kunsthalle Nord, The Shape of Silence (2026)</p></div>
+</div></div>
+
+<footer id="visit"><div class="wrap">
+  <div class="foot-grid">
+    <div><h4>Kunsthalle Nord</h4><p>A municipal exhibition space for sculpture and architectural drawing, housed in a former shipping office beside the harbour canal.</p><p>Vasagatan 19, 411 18 Göteborg · +46 31 555 0140</p></div>
+    <div><h4>Exhibition</h4><ul><li><a href="#rooms">Rooms I–III</a></li><li><a href="#works">Selected works</a></li><li><a href="#tickets">Timed tickets</a></li><li>Curator's talk · first Thursday, 18:30</li></ul></div>
+    <div><h4>Visitor notes</h4><ul><li>Cloakroom and accessible lift</li><li>Photography without flash welcome</li><li>Seating available in every room</li><li>Catalogue on sale at the desk, € 24</li></ul></div>
+  </div>
+  <div class="foot-b"><span>© Kunsthalle Nord · Göteborg</span><span>The Shape of Silence · 12 Sept – 18 Jan</span></div>
+</div></footer>
+<script>
+(function(){
+  var grid=document.getElementById('works-grid');
+  document.getElementById('tabs').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    document.querySelectorAll('#tabs button').forEach(function(x){x.classList.remove('active')});
+    b.classList.add('active');
+    grid.querySelectorAll('.work').forEach(function(w){w.classList.toggle('hide',b.dataset.r!=='all'&&w.dataset.r!==b.dataset.r)});
+  });
+  var modal=document.getElementById('modal');
+  grid.addEventListener('click',function(e){
+    var w=e.target.closest('.work');if(!w)return;
+    document.getElementById('m-room').textContent=w.dataset.room;
+    document.getElementById('m-title').textContent=w.dataset.title;
+    document.getElementById('m-meta').textContent=w.dataset.meta;
+    document.getElementById('m-text').textContent=w.dataset.text;
+    document.getElementById('m-art').innerHTML=w.querySelector('svg').outerHTML;
+    modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+  });
+  function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}
+  document.getElementById('close-modal').addEventListener('click',close);
+  modal.addEventListener('click',function(e){if(e.target===modal)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  var date=document.getElementById('t-date'), d=new Date();
+  date.min=d.toISOString().slice(0,10);date.value=d.toISOString().slice(0,10);
+  function price(){
+    var p=document.getElementById('t-type').value.indexOf('14')>-1?14:(document.getElementById('t-type').value.indexOf('8')>-1?8:0);
+    document.getElementById('t-total').textContent='€ '+(p*(+document.getElementById('t-qty').value));
+  }
+  ['t-type','t-qty'].forEach(function(id){document.getElementById(id).addEventListener('change',price)});price();
+  document.getElementById('tick-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var em=document.getElementById('t-mail').value.trim();
+    document.getElementById('tick-msg').textContent=em.indexOf('@')<1
+      ?'Please enter a valid email address for your ticket confirmation.'
+      :'Reserved: '+document.getElementById('t-qty').value+' × '+document.getElementById('t-type').value.split(' · ')[0]+' for '+date.value+' at '+document.getElementById('t-slot').value+'. Confirmation sent to '+em+'.';
+  });
+})();
+</script>
+</body>
+</html>

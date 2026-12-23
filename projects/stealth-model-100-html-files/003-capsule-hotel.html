@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEST/9</title>
+<style>
+:root{--bg:#151617;--panel:#1e2022;--line:#34383a;--txt:#e9e6df;--dim:#90948f;--amber:#e8a34a;--mint:#8fb9a8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Courier New",monospace;font-size:13px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#151617f2;z-index:10}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;flex-wrap:wrap}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.04em}
+.brand em{font-style:normal;color:var(--amber)}
+.brand small{display:block;font-size:9px;letter-spacing:.24em;color:var(--dim);font-weight:400}
+nav{display:flex;gap:18px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;flex-wrap:wrap}
+nav a:hover{color:var(--amber)}
+.hero{padding:56px 0 44px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1.3fr .7fr;gap:36px;align-items:end}
+.kicker{font-size:10px;letter-spacing:.28em;color:var(--amber);text-transform:uppercase;margin:0 0 14px}
+h1{font-size:clamp(36px,6.4vw,64px);line-height:1.02;letter-spacing:-.05em;margin:0;font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700}
+h1 span{color:var(--amber)}
+.jp{font-family:"Hiragino Kaku Gothic ProN",YuGothic,sans-serif;font-size:12px;letter-spacing:.24em;color:var(--mint);margin:14px 0 0}
+.hero p{color:#b9bcb6;max-width:500px;margin:16px 0 0}
+.hero-right{border:1px solid var(--line);padding:16px;background:var(--panel)}
+.hero-right .row{display:flex;justify-content:space-between;border-bottom:1px dotted var(--line);padding:6px 0;font-size:11px}
+.hero-right .row:last-child{border:0}
+.hero-right .row b{color:var(--amber)}
+.btn{display:inline-block;background:var(--amber);color:#151617;border:1px solid var(--amber);padding:11px 18px;font:11px/1 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:#f6c27b}
+section{padding:60px 0;border-bottom:1px solid var(--line)}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.shead h2{font-family:"Helvetica Neue",Arial,sans-serif;font-size:clamp(24px,3.4vw,34px);letter-spacing:-.03em;margin:6px 0 0;font-weight:700}
+.shead p{color:var(--dim);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:0}
+.podgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pod{background:var(--panel);border:1px solid var(--line);padding:18px;text-align:left;color:var(--txt);cursor:pointer;position:relative;min-height:156px;transition:border-color .15s}
+.pod:hover{border-color:var(--amber)}
+.pod.active{border-color:var(--amber);background:#26231d}
+.pod .num{font-family:"Helvetica Neue",Arial,sans-serif;font-size:34px;font-weight:700;letter-spacing:-.05em;line-height:1}
+.pod .jp-tag{position:absolute;top:16px;right:16px;font-size:10px;color:var(--mint);letter-spacing:.1em}
+.pod .podname{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:12px 0 4px}
+.pod .spec{font-size:10px;color:var(--dim)}
+.pod .dot{position:absolute;bottom:16px;right:16px;width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.pod.occupied .dot{background:#666}
+.pod.occupied{opacity:.62}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:22px;border:1px solid var(--line);background:#1a1c1d;padding:24px}
+.detail h3{font-family:"Helvetica Neue",Arial,sans-serif;font-size:26px;margin:0 0 6px;letter-spacing:-.03em}
+.detail .sub{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
+.detail p{color:#b9bcb6;font-size:13px;margin:12px 0}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:var(--dim)}
+.specs div{border-top:1px solid var(--line);padding-top:6px}
+.specs b{color:var(--txt);display:block}
+.ratebox{border-left:1px solid var(--line);padding-left:24px;display:flex;flex-direction:column;justify-content:space-between}
+.rate{font-family:"Helvetica Neue",Arial,sans-serif;font-size:36px;font-weight:700;letter-spacing:-.04em;margin:0}
+.rate small{font-size:11px;color:var(--dim);font-weight:400}
+.nights{display:flex;align-items:center;gap:10px;margin:14px 0;font-size:11px}
+.nights button{width:28px;height:28px;background:var(--panel);border:1px solid var(--line);color:var(--txt);cursor:pointer;font-size:15px}
+.nights button:hover{border-color:var(--amber)}
+#total{font-size:11px;color:var(--mint);margin-bottom:14px;letter-spacing:.1em}
+.amen{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.amen div{border:1px solid var(--line);padding:18px;background:var(--panel)}
+.amen b{display:block;color:var(--amber);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.amen span{font-size:11px;color:var(--dim)}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.rules h3{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin:0 0 10px}
+.rules p{color:#a8aca6;font-size:12px;margin:0 0 10px}
+footer{padding:36px 0 22px;font-size:11px;color:var(--dim)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer h4{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--txt);margin:0 0 8px}
+.fbot{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:10px;letter-spacing:.1em}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.podgrid{grid-template-columns:repeat(2,1fr)}.amen{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.podgrid,.detail,.ratebox,.rules,.amen,.fgrid{grid-template-columns:1fr}.ratebox{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:18px}.hrow{justify-content:flex-start}section{padding:42px 0}.hero{padding:36px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+ <a class="brand" href="#top">NEST<em>/</em>9<small>カプセルホテル · NAKAMEGURO</small></a>
+ <nav aria-label="Primary"><a href="#pods">Pods / ポッド</a><a href="#amenities">Facilities</a><a href="#house">House Rules</a><a href="#pods">Book</a></nav>
+</div></header>
+<main id="top">
+ <div class="wrap">
+  <div class="hero">
+   <div><p class="kicker">Tokyo · 2 min from Meguro Station · Open 24h</p>
+    <h1>Sleep well.<br><span>Take less.</span></h1>
+    <p class="jp">小さな空間、静かな夜。 / A small space, a quiet night.</p>
+    <p>Nine sleeping pods above a coffee counter on a quiet side street in Nakameguro. Everything you need for a clean night's rest; nothing you have to carry up the stairs.</p>
+    <div style="margin-top:22px"><a class="btn" href="#pods">Choose a Pod / 予約する</a></div>
+   </div>
+   <div class="hero-right" aria-label="At a glance">
+    <div class="row"><span>CHECK-IN / チェックイン</span><b>15:00 – 23:00</b></div>
+    <div class="row"><span>CHECK-OUT / チェックアウト</span><b>Until 10:00</b></div>
+    <div class="row"><span>RATES / 料金</span><b>from ¥5,800</b></div>
+    <div class="row"><span>PODS / ポッド数</span><b>9 (7 available)</b></div>
+    <div class="row"><span>QUIET HOURS / 静粛時間</span><b>23:00 – 07:00</b></div>
+    <div class="row"><span>LANGUAGE / 対応言語</span><b>JP · EN</b></div>
+   </div>
+  </div>
+ </div>
+ <section id="pods">
+  <div class="wrap">
+   <div class="shead"><div><p class="kicker">Floor Plan · 2F / 二階</p><h2>Select Your Pod</h2></div><p>Click any pod to view details · ポッドを選択</p></div>
+   <div class="podgrid" id="podgrid">
+    <button class="pod active" data-id="01" data-name="Corner / 隅" data-type="Standard Pod" data-price="5800" data-features="Window blind, reading lamp, USB-C, linen set"><span class="num">01</span><span class="jp-tag">空室</span><div class="podname">Standard · 隅</div><div class="spec">2.0 × 1.1 m · ¥5,800</div><span class="dot"></span></button>
+    <button class="pod" data-id="02" data-name="Upper / 上段" data-type="Standard Pod" data-price="5800" data-features="Quiet zone, reading lamp, USB-C, linen set"><span class="num">02</span><span class="jp-tag">空室</span><div class="podname">Standard · 上段</div><div class="spec">2.0 × 1.1 m · ¥5,800</div><span class="dot"></span></button>
+    <button class="pod occupied" data-id="03" data-name="upper / 上段" data-type="Standard Pod" data-price="5800" data-features="Currently occupied until 10:00 tomorrow"><span class="num">03</span><span class="jp-tag">使用中</span><div class="podname">Standard · 上段</div><div class="spec">2.0 × 1.1 m · ¥5,800</div><span class="dot"></span></button>
+    <button class="pod" data-id="04" data-name="Wide / 広め" data-type="Wide Pod" data-price="7200" data-features="1.4 m width, side shelf, dimmable lamp, steam towel"><span class="num">04</span><span class="jp-tag">空室</span><div class="podname">Wide · 広め</div><div class="spec">2.0 × 1.4 m · ¥7,200</div><span class="dot"></span></button>
+    <button class="pod" data-id="05" data-name="Center / 中央" data-type="Standard Pod" data-price="5800" data-features="Central aisle, blackout curtain, USB-C, linen set"><span class="num">05</span><span class="jp-tag">空室</span><div class="podname">Standard · 中央</div><div class="spec">2.0 × 1.1 m · ¥5,800</div><span class="dot"></span></button>
+    <button class="pod occupied" data-id="06" data-name="Corner / 隅" data-type="Standard Pod" data-price="5800" data-features="Currently occupied until 10:00 tomorrow"><span class="num">06</span><span class="jp-tag">使用中</span><div class="podname">Standard · 隅</div><div class="spec">2.0 × 1.1 m · ¥5,800</div><span class="dot"></span></button>
+    <button class="pod" data-id="07" data-name="Twin / 並び" data-type="Twin Platform" data-price="12400" data-features="Two adjoining pods for companions, shared privacy curtain"><span class="num">07+08</span><span class="jp-tag">空室</span><div class="podname">Twin · 並び</div><div class="spec">2 × 2.0 m · ¥12,400</div><span class="dot"></span></button>
+    <button class="pod" data-id="09" data-name="Window / 窓辺" data-type="Window Pod" data-price="7800" data-features="Frosted street window, low desk, kettle, extra pillow"><span class="num">09</span><span class="jp-tag">空室</span><div class="podname">Window · 窓辺</div><div class="spec">2.1 × 1.2 m · ¥7,800</div><span class="dot"></span></button>
+   </div>
+   <div class="detail">
+    <div><div class="sub" id="d-sub">POD 01 · STANDARD POD</div><h3 id="d-name">Corner / 隅</h3><p id="d-feat">Window blind, reading lamp, USB-C, linen set</p>
+     <div class="specs"><div><span>SLEEP SURFACE</span><b>140 mm memory foam</b></div><div><span>VENTILATION</span><b>Individual low-noise fan</b></div><div><span>LINEN</span><b>Changed daily / 毎日交換</b></div><div><span>STORAGE</span><b>Lockable bag locker 1F</b></div></div>
+    </div>
+    <div class="ratebox"><div><div class="sub">NIGHTLY RATE / 一泊</div><p class="rate" id="d-rate">¥5,800 <small>/ night</small></p>
+     <div class="nights"><button type="button" id="minus" aria-label="Fewer nights">−</button><span id="nval">1 night</span><button type="button" id="plus" aria-label="More nights">+</button></div>
+     <div id="total">TOTAL: ¥5,800 · TAX INCLUDED</div></div>
+     <div><button class="btn" id="reserve" style="width:100%">Hold This Pod / 予約確定</button><div id="msg" style="font-size:10px;color:var(--mint);margin-top:10px;min-height:18px" role="status"></div></div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="amenities">
+  <div class="wrap"><div class="shead"><div><p class="kicker">1F / 一階</p><h2>Shared Facilities</h2></div><p>Clean, compact, always open</p></div>
+   <div class="amen">
+    <div><b>01 / Shower Room</b><span>Six stalls with warm water, cypress benches and unscented soap. Towels are provided at the counter.</span></div>
+    <div><b>02 / Coffee Bar</b><span>Filtered coffee, hojicha and canned sodas from 06:00 to 23:00. Guests receive one morning coffee.</span></div>
+    <div><b>03 / Lockers</b><span>Full-height lockers with an electronic wristband. Large suitcases can be stored for a small fee.</span></div>
+    <div><b>04 / Reading Nook</b><span>Two seats, a shared shelf of design magazines, and a charging strip. Please use indoor voices.</span></div>
+   </div>
+  </div>
+ </section>
+ <section id="house" style="border-bottom:0">
+  <div class="wrap rules">
+   <div><h3>House Rules / ご利用案内</h3><p>Shoes are left at the entrance. The upper floor is a sleeping space: voices drop below a whisper after 23:00, and screens are dimmed in the aisle.</p><p>Check-in is handled at the ground-floor counter. A wristband serves as your pod key and locker key; please return it on departure.</p></div>
+   <div><h3>Access / アクセス</h3><p>2-11-4 Kamimeguro, Meguro-ku, Tokyo. A two-minute walk from Meguro Station's East Exit along the canal, beside the grey shuttered florist.</p><p>We are a cashless house. Payment is taken at check-in by card or transit wallet. Receipts are available in Japanese and English.</p></div>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap">
+ <div class="fgrid"><div><h4>NEST/9</h4><p>2-11-4 Kamimeguro, Meguro-ku<br>Tokyo 153-0051</p><p>Open 24 hours · Reception 15:00–23:00</p></div>
+ <div><h4>Information</h4><p>checkin@nest9.example</p><p>+81 3 5555 0199</p></div>
+ <div><h4>Colophon</h4><p>Japanese &amp; English microcopy.</p><p>Signage set in grotesque &amp; monospace.</p></div></div>
+ <div class="fbot"><span>© 2026 NEST/9 Nakameguro</span><span>小さな空間、静かな夜。</span></div>
+</div></footer>
+<script>
+(function(){
+  var pods=Array.prototype.slice.call(document.querySelectorAll('.pod'));
+  var nights=1,current=pods[0];
+  function render(){
+    var p=current,price=Number(p.getAttribute('data-price'));
+    document.getElementById('d-sub').textContent='POD '+p.getAttribute('data-id')+' · '+p.getAttribute('data-type').toUpperCase();
+    document.getElementById('d-name').textContent=p.getAttribute('data-name');
+    document.getElementById('d-feat').textContent=p.getAttribute('data-features');
+    document.getElementById('d-rate').innerHTML='¥'+price.toLocaleString()+' <small>/ night</small>';
+    document.getElementById('nval').textContent=nights+(nights===1?' night':' nights');
+    document.getElementById('total').textContent='TOTAL: ¥'+(price*nights).toLocaleString()+' · TAX INCLUDED';
+    document.getElementById('msg').textContent='';
+  }
+  pods.forEach(function(p){
+    p.addEventListener('click',function(){
+      pods.forEach(function(x){x.classList.remove('active')});
+      p.classList.add('active');current=p;render();
+    });
+  });
+  document.getElementById('minus').addEventListener('click',function(){if(nights>1){nights--;render()}});
+  document.getElementById('plus').addEventListener('click',function(){if(nights<7){nights++;render()}});
+  document.getElementById('reserve').addEventListener('click',function(){
+    var occ=current.classList.contains('occupied');
+    document.getElementById('msg').textContent=occ?'This pod is occupied. Please choose an available pod (空室).':'Held: Pod '+current.getAttribute('data-id')+' for '+nights+(nights===1?' night':' nights')+'. Show this screen at the 1F counter.';
+  });
+  render();
+})();
+</script>
+</body>
+</html>

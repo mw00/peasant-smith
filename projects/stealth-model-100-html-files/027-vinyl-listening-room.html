@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warm Groove</title>
+<style>
+:root{--walnut:#231812;--wood:#342319;--paper:#f0e5d2;--amber:#e0a454;--rust:#b4603c;--muted:#b6a28c;--line:#5a4030;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--walnut);color:var(--paper);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,46px)}
+.mono{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+header{border-bottom:1px solid var(--line);background:rgba(35,24,18,.96);position:sticky;top:0;z-index:20}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:72px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.disc{width:34px;height:34px;border-radius:50%;border:1px solid var(--amber);position:relative;display:grid;place-items:center}
+.disc:before{content:"";width:18px;height:18px;border-radius:50%;background:var(--amber)}
+.disc:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:var(--walnut)}
+.brand b{font-size:20px;font-weight:400;letter-spacing:.18em;text-transform:uppercase}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:6px 0;border-bottom:1px solid transparent;color:var(--muted)}
+nav a:hover{color:var(--amber);border-color:var(--amber)}
+.hero{background:radial-gradient(ellipse at 76% 38%,#4a301e 0%,var(--walnut) 65%);padding:clamp(48px,6vw,86px) 0;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,64px);align-items:center}
+.eyebrow{color:var(--amber)}
+h1{font-size:clamp(44px,6.6vw,82px);font-weight:400;line-height:1.02;margin:0 0 18px;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--amber)}
+.dek{font-size:16px;color:#d6c5b0;max-width:44ch;margin:0 0 26px}
+.btn{display:inline-block;border:1px solid var(--amber);background:var(--amber);color:var(--walnut);padding:12px 20px;font-family:"Courier New",monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:#f0bd79;border-color:#f0bd79}
+.btn.out{background:transparent;color:var(--paper)}
+.btn.out:hover{background:rgba(224,164,84,.12);color:var(--amber)}
+.deck{background:#2b1c14;border:1px solid var(--line);padding:22px;position:relative}
+.deck svg{width:100%;height:auto;display:block}
+.spin{transform-origin:158px 158px;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.deck-label{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:14px;padding-top:12px;color:var(--amber)}
+section{padding:clamp(48px,6vw,84px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:28px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(28px,3.8vw,44px);font-weight:400;margin:8px 0 0;line-height:1.1}
+.sec-head .mono{color:var(--amber)}
+.now{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);background:#2d1e16;border:1px solid var(--line);padding:clamp(20px,3vw,32px)}
+.now-label{color:var(--amber)}
+.now h3{font-size:30px;font-weight:400;margin:8px 0 4px}
+.now .artist{font-style:italic;color:var(--muted);margin:0 0 16px}
+.now p{font-size:14px;color:#d3c2ac;margin:0 0 18px}
+.queue{border-top:1px solid var(--line)}
+.queue button{width:100%;background:none;border:none;border-bottom:1px solid var(--line);color:var(--paper);padding:13px 4px;text-align:left;display:flex;justify-content:space-between;gap:12px;cursor:pointer;font-size:13px}
+.queue button:hover{color:var(--amber)}
+.queue button.on{color:var(--amber)}
+.queue button span:last-child{font-family:"Courier New",monospace;font-size:10px;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filt{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 14px;font-family:"Courier New",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.filt:hover{border-color:var(--amber);color:var(--amber)}
+.filt.active{background:var(--amber);border-color:var(--amber);color:var(--walnut)}
+.records{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rec{border:1px solid var(--line);background:#2b1c14;padding:16px;display:flex;gap:14px;align-items:flex-start}
+.rec.hide{display:none}
+.sleeve{width:76px;height:76px;flex:none;border:1px solid #6b4b37;position:relative;display:grid;place-items:center;overflow:hidden}
+.sleeve svg{width:100%;height:100%}
+.rec h3{font-size:17px;font-weight:400;margin:0 0 3px;line-height:1.3}
+.rec .mono{color:var(--amber);display:block;margin-bottom:6px}
+.rec p{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+.rec button{background:none;border:1px solid var(--amber);color:var(--amber);padding:6px 10px;font-family:"Courier New",monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.rec button:hover{background:var(--amber);color:var(--walnut)}
+.spec-bar{background:var(--paper);color:var(--walnut)}
+.spec-bar .sec-head{border-color:#cbbba5}
+.spec-bar .sec-head .mono{color:var(--rust)}
+.equip{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,60px)}
+table.spec{width:100%;border-collapse:collapse;font-size:14px}
+table.spec th,table.spec td{padding:11px 8px;border-bottom:1px solid #d4c6b0;text-align:left}
+table.spec th{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8c6a52;font-weight:400;width:44%}
+.bar-list{border-top:1px solid #d4c6b0}
+.bar-item{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #d4c6b0;font-size:14px}
+.bar-item span:last-child{font-family:"Courier New",monospace;color:var(--rust)}
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+.hours h3{font-size:24px;font-weight:400;margin:0 0 14px}
+.hours p{font-size:14px;color:#d3c2ac;margin:0 0 12px}
+.day{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;font-family:"Courier New",monospace;font-size:11px;color:var(--muted)}
+.day b{color:var(--paper);font-weight:400}
+.seat-form{display:grid;gap:12px;border:1px solid var(--line);background:#2d1e16;padding:20px}
+.seat-form label{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.seat-form input,.seat-form select{width:100%;padding:10px 12px;background:var(--walnut);border:1px solid var(--line);color:var(--paper);font-size:13px}
+#seat-msg{font-size:12px;color:var(--amber);min-height:1.2em}
+footer{background:#170f0b;color:var(--muted);border-top:1px solid var(--line);padding:46px 0 24px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;padding-bottom:28px;border-bottom:1px solid #3a281d}
+footer h4{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);font-weight:400;margin:0 0 12px}
+footer p,footer li{font-size:12px;margin:0 0 7px}
+footer ul{list-style:none;padding:0;margin:0}
+.foot-b{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;font-family:"Courier New",monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#8a7663}
+@media(max-width:900px){.hero-grid,.now,.equip,.hours{grid-template-columns:1fr}.records{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.records{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}.deck-label{font-size:9px}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+  <a class="brand" href="#top"><span class="disc"></span><b>Warm Groove</b></a>
+  <nav><a href="#now">Now spinning</a><a href="#records">Record shelf</a><a href="#equipment">Hi-fi &amp; bar</a><a href="#visit">Visit</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow mono">Listening bar · Lisbon · Since 2018</div>
+      <h1>Stay for the <em>long side</em></h1>
+      <p class="dek">Twenty-two seats, one horn-loaded system, and a shelf of two thousand records played all the way through. No requests on the wall, no television, no rush between sets.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#visit">Reserve a chair</a><a class="btn out" href="#records">Browse the shelf</a></div>
+      <div style="display:flex;gap:26px;flex-wrap:wrap;margin-top:32px;border-top:1px solid var(--line);padding-top:18px" class="mono">
+        <span style="color:var(--amber)">Turntable · Thorens TD 124</span><span style="color:var(--amber)">Amplification · Valve, 18 W</span><span style="color:var(--amber)">Doors · 17:00 till late</span>
+      </div>
+    </div>
+    <div class="deck">
+      <svg viewBox="0 0 320 320" role="img" aria-label="Vintage turntable illustration">
+        <rect x="12" y="20" width="296" height="280" rx="6" fill="#4a3223" stroke="#8c6748" stroke-width="2"/>
+        <circle cx="158" cy="158" r="126" fill="#231812" stroke="#8c6748" stroke-width="2"/>
+        <g class="spin">
+          <circle cx="158" cy="158" r="118" fill="#111"/>
+          <circle cx="158" cy="158" r="106" fill="none" stroke="#3a332c" stroke-width="1"/>
+          <circle cx="158" cy="158" r="94" fill="none" stroke="#3a332c" stroke-width="1"/>
+          <circle cx="158" cy="158" r="82" fill="none" stroke="#3a332c" stroke-width="1"/>
+          <circle cx="158" cy="158" r="70" fill="none" stroke="#3a332c" stroke-width="1"/>
+          <circle cx="158" cy="158" r="42" fill="#b4603c"/>
+          <circle cx="158" cy="158" r="34" fill="none" stroke="#e0a454" stroke-width="1"/>
+          <text x="158" y="154" text-anchor="middle" fill="#f0e5d2" font-family="Georgia,serif" font-size="10" letter-spacing="2">WARM</text>
+          <text x="158" y="168" text-anchor="middle" fill="#f0e5d2" font-family="Georgia,serif" font-size="9" letter-spacing="2">GROOVE</text>
+          <circle cx="158" cy="158" r="4" fill="#f0e5d2"/>
+        </g>
+        <circle cx="279" cy="58" r="9" fill="#e0a454"/>
+        <path d="M279 58 L248 128 L214 196" stroke="#c9b28e" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <rect x="200" y="190" width="28" height="16" rx="2" fill="#e0a454" transform="rotate(-28 214 198)"/>
+        <circle cx="279" cy="58" r="3" fill="#231812"/>
+      </svg>
+      <div class="deck-label mono"><span>Side A · 33⅓ rpm</span><span id="deck-now">Bill Evans — Peace Piece</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="now"><div class="wrap">
+  <div class="sec-head"><div><span class="mono">01 / On the platter</span><h2>Tonight's sequence</h2></div><span class="mono">Select a record to cue it</span></div>
+  <div class="now">
+    <div>
+      <span class="mono now-label" id="np-genre">Jazz · 1962 · Riverside</span>
+      <h3 id="np-title">Peace Piece / Everybody Digs Bill Evans</h3>
+      <p class="artist" id="np-artist">Bill Evans · Piano</p>
+      <p id="np-copy">Put on just before the room fills, when the street outside is still loud enough to make the quiet feel deliberate. The first two minutes are played at conversation level; by the end of the side nobody is talking.</p>
+      <div class="mono" id="np-meta" style="color:var(--amber)">Pressed 1962 · Original mono · 17 min 12 sec</div>
+    </div>
+    <div>
+      <span class="mono now-label">Up next / full sequence</span>
+      <div class="queue" id="queue">
+        <button class="on" type="button" data-i="0"><span>01 · Bill Evans — Peace Piece</span><span>21:00</span></button>
+        <button type="button" data-i="1"><span>02 · Caetano Veloso — Alegria, Alegria</span><span>21:26</span></button>
+        <button type="button" data-i="2"><span>03 · Alice Coltrane — Journey in Satchidananda</span><span>21:52</span></button>
+        <button type="button" data-i="3"><span>04 · Art Blakey — Moanin'</span><span>22:24</span></button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="records"><div class="wrap">
+  <div class="sec-head"><div><span class="mono">02 / The shelf</span><h2>From two thousand records</h2></div><span class="mono">Reserve any title for your seat</span></div>
+  <div class="filters" id="filters">
+    <button class="filt active" type="button" data-g="all">All genres</button>
+    <button class="filt" type="button" data-g="jazz">Jazz</button>
+    <button class="filt" type="button" data-g="soul">Soul &amp; Funk</button>
+    <button class="filt" type="button" data-g="global">Global</button>
+  </div>
+  <div class="records" id="records-grid">
+    <article class="rec" data-g="jazz" data-title="Peace Piece / Everybody Digs Bill Evans" data-artist="Bill Evans · Piano" data-genre="Jazz · 1962 · Riverside" data-copy="Put on just before the room fills, when the street outside is still loud enough to make the quiet feel deliberate. The first two minutes are played at conversation level; by the end of the side nobody is talking." data-meta="Pressed 1962 · Original mono · 17 min 12 sec" data-short="Bill Evans — Peace Piece">
+      <div class="sleeve"><svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#2f3e46"/><circle cx="42" cy="38" r="20" fill="#d8a35d"/><path d="M0 62 Q40 48 80 64 L80 80 L0 80 Z" fill="#18232a"/><rect x="8" y="8" width="64" height="4" fill="#e8dcc8"/></svg></div>
+      <div><span class="mono">Jazz · 1962</span><h3>Everybody Digs Bill Evans</h3><p>Original mono pressing, deep-groove label. Quiet piano that lets the room breathe.</p><button type="button" class="cue">Cue tonight</button></div>
+    </article>
+    <article class="rec" data-g="soul" data-title="What's Going On" data-artist="Marvin Gaye · Vocals" data-genre="Soul · 1971 · Tamla" data-copy="A record that sounds best with the lamps turned low and a glass of something cold. The bass sits forward on our altered speakers without ever crowding the voices." data-meta="Pressed 1971 · Gatefold · 35 min 38 sec" data-short="Marvin Gaye — What's Going On">
+      <div class="sleeve"><svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#5c3324"/><circle cx="40" cy="40" r="26" fill="none" stroke="#e0a454" stroke-width="3"/><circle cx="40" cy="40" r="14" fill="#b4603c"/><rect x="0" y="66" width="80" height="14" fill="#231812"/></svg></div>
+      <div><span class="mono">Soul · 1971</span><h3>What's Going On</h3><p>First US pressing with the lyric insert. Warm, unhurried, endlessly revisited.</p><button type="button" class="cue">Cue tonight</button></div>
+    </article>
+    <article class="rec" data-g="global" data-title="Alegria, Alegria" data-artist="Caetano Veloso · Guitar &amp; vocals" data-genre="Tropicália · 1967 · Philips" data-copy="The second side is where the room usually wakes up: electric guitar, brass, and a rhythm that makes the wooden floor feel alive beneath the chairs." data-meta="Brazilian reissue · 180g · 38 min 04 sec" data-short="Caetano Veloso — Alegria, Alegria">
+      <div class="sleeve"><svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#e0a454"/><path d="M0 50 Q20 30 40 50 T80 50 L80 80 L0 80 Z" fill="#2c6e58"/><circle cx="58" cy="20" r="9" fill="#b4603c"/></svg></div>
+      <div><span class="mono">Global · 1967</span><h3>Alegria, Alegria</h3><p>Bright, restlessly inventive Tropicália from São Paulo. A favourite of the late set.</p><button type="button" class="cue">Cue tonight</button></div>
+    </article>
+    <article class="rec" data-g="jazz" data-title="Journey in Satchidananda" data-artist="Alice Coltrane · Harp &amp; piano" data-genre="Spiritual Jazz · 1971 · Impulse!" data-copy="Harp, tanpura and saxophone drifting into one another. We play this when the last table has ordered its second drink and the street has finally gone quiet." data-meta="Original gatefold · 37 min 19 sec" data-short="Alice Coltrane — Journey in Satchidananda">
+      <div class="sleeve"><svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#453055"/><g stroke="#e0a454" stroke-width="1.5" fill="none"><circle cx="40" cy="40" r="28"/><circle cx="40" cy="40" r="18"/><circle cx="40" cy="40" r="8"/></g><circle cx="40" cy="40" r="3" fill="#e0a454"/></svg></div>
+      <div><span class="mono">Jazz · 1971</span><h3>Journey in Satchidananda</h3><p>Meditative, luminous, and best heard with your eyes closed.</p><button type="button" class="cue">Cue tonight</button></div>
+    </article>
+    <article class="rec" data-g="soul" data-title="Moanin'" data-artist="Art Blakey &amp; the Jazz Messengers" data-genre="Hard Bop · 1958 · Blue Note" data-copy="The title track is an old lesson in how a rhythm section can lift a room. It has opened the Friday late set here since the year we built the cabinets." data-meta="1958 mono reissue · 40 min 12 sec" data-short="Art Blakey — Moanin'">
+      <div class="sleeve"><svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#1e1d1c"/><rect x="10" y="10" width="60" height="60" fill="#b4603c"/><circle cx="40" cy="40" r="18" fill="#1e1d1c"/><circle cx="40" cy="40" r="5" fill="#e0a454"/></svg></div>
+      <div><span class="mono">Soul / Jazz · 1958</span><h3>Moanin'</h3><p>Blue Note hard bop with a gospel pulse and a solo worth hearing twice.</p><button type="button" class="cue">Cue tonight</button></div>
+    </article>
+    <article class="rec" data-g="global" data-title="Salvador, Salvador" data-artist="Caetano Veloso · Live" data-genre="MPB · 1992 · PolyGram" data-copy="Recorded live in a small theatre; you can hear the chairs shift between songs. A reminder that a room listening together is part of the instrument." data-meta="Japanese pressing · 44 min 50 sec" data-short="Caetano Veloso — Salvador">
+      <div class="sleeve"><svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#2c6e58"/><path d="M10 62 L30 24 L48 62 Z" fill="#e0a454"/><circle cx="62" cy="22" r="8" fill="#f0e5d2"/></svg></div>
+      <div><span class="mono">Global · 1992</span><h3>Salvador, Salvador</h3><p>A live set with an intimacy that studio perfection could never match.</p><button type="button" class="cue">Cue tonight</button></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="spec-bar" id="equipment"><div class="wrap">
+  <div class="sec-head"><div><span class="mono">03 / The chain &amp; the bar</span><h2>What you are hearing, and drinking</h2></div><span class="mono">Serviced every six months</span></div>
+  <div class="equip">
+    <div>
+      <table class="spec">
+        <tr><th>Turntable</th><td>Thorens TD 124, rebuilt motor, new platter mat</td></tr>
+        <tr><th>Cartridge</th><td>Ortofon SPU Classic GM E, 2.5 mV output</td></tr>
+        <tr><th>Phono stage</th><td>Valve RIAA, 68 dB gain, MM/MC switchable</td></tr>
+        <tr><th>Amplification</th><td>18 W per channel, single-ended triode</td></tr>
+        <tr><th>Speakers</th><td>Horn-loaded 15-inch field-coil pair, built in Porto</td></tr>
+        <tr><th>Tracking force</th><td>2.0 g, anti-skate 2.0, VTA set by ear each set</td></tr>
+        <tr><th>Room</th><td>22 seats, timber ceiling baffles, 0.4 s decay</td></tr>
+      </table>
+    </div>
+    <div>
+      <span class="mono" style="color:var(--rust)">Small bar · served during sets</span>
+      <div class="bar-list" style="margin-top:14px">
+        <div class="bar-item"><span>House red · Douro, carafe 500 ml</span><span>€ 16</span></div>
+        <div class="bar-item"><span>Dry sherry · Jerez, 75 ml</span><span>€ 9</span></div>
+        <div class="bar-item"><span>Negroni · orange peel, one ice cube</span><span>€ 12</span></div>
+        <div class="bar-item"><span>Filter coffee · decaf available</span><span>€ 4</span></div>
+        <div class="bar-item"><span>Olives, bread &amp; cultured butter</span><span>€ 8</span></div>
+        <div class="bar-item"><span>Side A supper plate · changes daily</span><span>€ 18</span></div>
+      </div>
+      <p style="font-size:13px;color:#6b5542;margin-top:16px">We ask that phones stay in pockets during a side. The needle is lifted only between full albums.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="visit"><div class="wrap">
+  <div class="sec-head"><div><span class="mono">04 / Find the room</span><h2>Hours &amp; chairs</h2></div><span class="mono">Rua da Boavista 84, Lisboa</span></div>
+  <div class="hours">
+    <div>
+      <h3>When the door is open</h3>
+      <div class="day"><span>Tuesday</span><b>Closed · record cleaning</b></div>
+      <div class="day"><span>Wednesday – Thursday</span><b>17:00 – 23:30</b></div>
+      <div class="day"><span>Friday – Saturday</span><b>17:00 – 01:00</b></div>
+      <div class="day"><span>Sunday</span><b>16:00 – 22:00</b></div>
+      <p style="margin-top:18px">Walk-ins are welcome when chairs are free. The front six seats face the horns and are held by reservation until fifteen minutes after the first needle drop.</p>
+    </div>
+    <form class="seat-form" id="seat-form" novalidate>
+      <label for="s-name">Reserve a listening chair</label>
+      <input id="s-name" type="text" placeholder="Your name">
+      <input id="s-mail" type="email" placeholder="name@example.com">
+      <select id="s-day"><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select>
+      <select id="s-seat"><option>Front horn chair (1–6)</option><option>Side table chair (7–16)</option><option>Back bench (17–22)</option></select>
+      <button class="btn" type="submit">Request seat</button>
+      <div id="seat-msg" role="status"></div>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><h4>Warm Groove</h4><p>A twenty-two-seat listening bar in Lisbon built around one turntable, two horn cabinets and a shelf of records played side to side.</p><p>Rua da Boavista 84, 1200-069 Lisboa · +351 21 555 0188</p></div>
+    <div><h4>Explore</h4><ul><li><a href="#now">Tonight's sequence</a></li><li><a href="#records">Record shelf</a></li><li><a href="#equipment">Hi-fi chain</a></li><li><a href="#visit">Hours &amp; reservations</a></li></ul></div>
+    <div><h4>House rules</h4><ul><li>Phones away during a side</li><li>No requests between album sides</li><li>Gentle conversation, no raised voices</li><li>Records cleaned before every set</li></ul></div>
+  </div>
+  <div class="foot-b"><span>© Warm Groove · Lisboa</span><span>Played all the way through, since 2018</span></div>
+</div></footer>
+<script>
+(function(){
+  var seq=[
+    {title:'Peace Piece / Everybody Digs Bill Evans',artist:'Bill Evans · Piano',genre:'Jazz · 1962 · Riverside',copy:'Put on just before the room fills, when the street outside is still loud enough to make the quiet feel deliberate. The first two minutes are played at conversation level; by the end of the side nobody is talking.',meta:'Pressed 1962 · Original mono · 17 min 12 sec',short:'Bill Evans — Peace Piece'},
+    {title:'Alegria, Alegria',artist:'Caetano Veloso · Guitar & vocals',genre:'Tropicália · 1967 · Philips',copy:'The second side is where the room usually wakes up: electric guitar, brass, and a rhythm that makes the wooden floor feel alive beneath the chairs.',meta:'Brazilian reissue · 180g · 38 min 04 sec',short:'Caetano Veloso — Alegria, Alegria'},
+    {title:'Journey in Satchidananda',artist:'Alice Coltrane · Harp & piano',genre:'Spiritual Jazz · 1971 · Impulse!',copy:'Harp, tanpura and saxophone drifting into one another. We play this when the last table has ordered its second drink and the street has finally gone quiet.',meta:'Original gatefold · 37 min 19 sec',short:'Alice Coltrane — Journey in Satchidananda'},
+    {title:"Moanin'",artist:'Art Blakey & the Jazz Messengers',genre:'Hard Bop · 1958 · Blue Note',copy:'The title track is an old lesson in how a rhythm section can lift a room. It has opened the Friday late set here since the year we built the cabinets.',meta:'1958 mono reissue · 40 min 12 sec',short:"Art Blakey — Moanin'"}
+  ];
+  function load(i){
+    var r=seq[i];
+    document.getElementById('np-title').textContent=r.title;
+    document.getElementById('np-artist').textContent=r.artist;
+    document.getElementById('np-genre').textContent=r.genre;
+    document.getElementById('np-copy').textContent=r.copy;
+    document.getElementById('np-meta').textContent=r.meta;
+    document.getElementById('deck-now').textContent=r.short;
+    document.querySelectorAll('#queue button').forEach(function(b){b.classList.toggle('on',+b.dataset.i===i)});
+  }
+  document.getElementById('queue').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(b)load(+b.dataset.i);
+  });
+  var grid=document.getElementById('records-grid');
+  document.getElementById('filters').addEventListener('click',function(e){
+    var b=e.target.closest('.filt');if(!b)return;
+    document.getElementById('filters').querySelectorAll('.filt').forEach(function(x){x.classList.remove('active')});
+    b.classList.add('active');
+    grid.querySelectorAll('.rec').forEach(function(r){r.classList.toggle('hide',b.dataset.g!=='all'&&r.dataset.g!==b.dataset.g)});
+  });
+  grid.addEventListener('click',function(e){
+    var b=e.target.closest('.cue');if(!b)return;
+    var r=b.closest('.rec');
+    seq.unshift({title:r.dataset.title,artist:r.dataset.artist,genre:r.dataset.genre,copy:r.dataset.copy,meta:r.dataset.meta,short:r.dataset.short});
+    var q=document.getElementById('queue');q.innerHTML='';
+    seq.slice(0,4).forEach(function(s,i){
+      var mins=21*60+i*26, hh=Math.floor(mins/60)%24, mm=mins%60;
+      var clock=(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;
+      var btn=document.createElement('button');btn.type='button';btn.dataset.i=i;
+      btn.innerHTML='<span>0'+(i+1)+' · '+s.short+'</span><span>'+clock+'</span>';
+      q.appendChild(btn);
+    });
+    load(0);b.textContent='Cued ✓';
+  });
+  var form=document.getElementById('seat-form'), msg=document.getElementById('seat-msg');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('s-name').value.trim(), m=document.getElementById('s-mail').value.trim();
+    if(!n||m.indexOf('@')<1){msg.textContent='Please add your name and a valid email address.';return;}
+    msg.textContent='Thank you, '+n+'. We have noted a '+document.getElementById('s-seat').value+' for '+document.getElementById('s-day').value+' and will confirm by email.';
+  });
+})();
+</script>
+</body>
+</html>

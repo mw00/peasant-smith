@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Night Atlas</title>
+<style>
+:root{--bg:#0b1424;--panel:#111e33;--line:#283b56;--ink:#e9e4d6;--muted:#92a6bf;--gold:#d7b878;--blue:#8fb8d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);background:#08101c}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand svg{width:38px;height:38px}
+.brand b{font-size:1.35rem;font-weight:400;letter-spacing:.08em}
+.brand small{display:block;font-family:ui-monospace,monospace;font-size:.6rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-family:ui-monospace,monospace;border-bottom:2px solid transparent;padding-bottom:3px}
+nav a:hover,nav a.on{color:var(--gold);border-color:var(--gold)}
+.hero{padding:42px 0 32px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.kicker{color:var(--gold)}
+h1{font-size:clamp(2.4rem,6vw,4.1rem);font-weight:400;line-height:1.02;margin:8px 0 12px;letter-spacing:-.01em}
+.lead{color:#b9c8d9;max-width:52ch;margin:0 0 20px}
+.seasons{display:flex;gap:7px;flex-wrap:wrap}
+.season{border:1px solid var(--line);background:none;color:var(--muted);padding:8px 14px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+.season.on{background:var(--gold);color:#0b1424;border-color:var(--gold);font-weight:700}
+.skybox{background:var(--panel);border:1px solid var(--line);padding:18px}
+.skybox svg{width:100%;height:auto;display:block}
+.skybox .cap{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:10px;margin-top:8px;color:var(--muted)}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--gold);padding-bottom:9px;margin-bottom:18px}
+h2{font-size:1.65rem;font-weight:400;margin:0}
+.sec-head span{color:var(--muted)}
+.chart{background:#08111f;border:1px solid var(--line);padding:14px}
+.chart svg{width:100%;height:auto;display:block}
+.lines{glow:none}
+.con-lines{stroke:var(--gold);stroke-width:1;fill:none;opacity:.45;cursor:pointer}
+.con-lines.on{opacity:1;stroke-width:1.8}
+.con-label{font-family:ui-monospace,monospace;font-size:9px;fill:var(--gold);letter-spacing:.14em;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.ccard{background:var(--panel);border:1px solid var(--line);padding:18px;cursor:pointer;transition:border-color .2s}
+.ccard:hover,.ccard.on{border-color:var(--gold)}
+.ccard .mono{color:var(--gold)}
+.ccard h3{font-weight:400;font-size:1.25rem;margin:6px 0 4px}
+.ccard p{font-size:.85rem;color:#a9bbd0;margin:0 0 10px}
+.ccard .meta{font-family:ui-monospace,monospace;font-size:.64rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+.detail{background:var(--panel);border:1px solid var(--line);padding:22px}
+.detail h3{font-weight:400;font-size:1.35rem;margin:0 0 8px}
+.detail p{font-size:.9rem;color:#b9c8d9;margin:0 0 12px}
+.starlist{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.starlist span{border:1px solid var(--line);padding:5px 9px;font-family:ui-monospace,monospace;font-size:.65rem;color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{text-align:left;font-weight:400;color:var(--gold);border-bottom:1px solid var(--gold);padding:8px 6px}
+td{border-bottom:1px solid var(--line);padding:9px 6px;color:#b9c8d9}
+footer{background:#08101c;color:var(--muted);padding:30px 0;font-size:.82rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.foot b{color:var(--ink);font-weight:400;font-size:1.1rem}.foot a{color:var(--muted);text-decoration:none;display:block;margin:5px 0}.foot p{margin:8px 0}
+@media(max-width:900px){.hero-grid,.two,.foot{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.wrap{padding:0 15px}.mast{padding:12px 0}nav{gap:12px}.cards{grid-template-columns:1fr}.hero{padding:26px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <a class="brand" href="#top"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="16" stroke="#d7b878" stroke-width="1"/><ellipse cx="20" cy="20" rx="7" ry="16" stroke="#d7b878" stroke-width=".8"/><path d="M4 20h32M8 11h24M8 29h24" stroke="#d7b878" stroke-width=".7"/><circle cx="20" cy="20" r="2.5" fill="#d7b878"/></svg><span><b>The Night Atlas</b><small>Celestial charts &amp; observing notes</small></span></a>
+  <nav><a href="#chart" class="on">Star Chart</a><a href="#constellations">Constellations</a><a href="#notes">Sky Notes</a><a href="#almanac">Almanac</a></nav>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap hero-grid"><div>
+  <div class="mono kicker">Northern hemisphere · Latitude 52° N · Plate VII</div>
+  <h1>A map for looking up.</h1>
+  <p class="lead">Old stories drawn between bright stars, with the practical notes an observer needs to find them on a clear night. Choose a season, then trace the constellations across the chart.</p>
+  <div class="seasons" id="seasons"></div>
+</div><div class="skybox"><span class="mono" style="color:var(--gold)" id="seasonLabel">WINTER SKY · DECEMBER</span>
+  <svg viewBox="0 0 320 150" aria-label="Seasonal horizon diagram"><rect width="320" height="150" fill="#0c1728"/><path d="M0 122 Q80 100 160 122 T320 118V150H0Z" fill="#152338"/><path d="M0 122 Q80 100 160 122 T320 118" fill="none" stroke="#d7b878" stroke-width="1"/><path d="M160 122V28" stroke="#283b56" stroke-dasharray="3 4"/><circle cx="160" cy="122" r="3" fill="#d7b878"/><text x="166" y="136" font-size="8" font-family="monospace" fill="#92a6bf">N</text><g id="seasonStars"></g></svg>
+  <div class="cap mono"><span id="seasonObj">ORION · 21:00</span><span id="seasonVis">BEST AT 21:00 LOCAL</span></div>
+</div></div></div>
+<section class="wrap" id="chart"><div class="sec-head"><h2>The chart</h2><span class="mono">CLICK A CONSTELLATION TO TRACE ITS LINES</span></div>
+  <div class="chart"><svg viewBox="0 0 780 400" aria-label="Antique star chart of six constellations">
+    <rect width="780" height="400" fill="#08111f"/>
+    <circle cx="390" cy="200" r="168" fill="none" stroke="#283b56" stroke-width="1"/>
+    <circle cx="390" cy="200" r="110" fill="none" stroke="#1d2c43" stroke-width="1"/>
+    <circle cx="390" cy="200" r="52" fill="none" stroke="#1d2c43" stroke-width="1"/>
+    <path d="M390 16v368M206 200h368" stroke="#1d2c43" stroke-width="1"/>
+    <g id="bgStars"></g>
+    <g id="constellationMarks"></g>
+    <text x="14" y="24" font-size="9" font-family="monospace" fill="#92a6bf">PLATE VII · STEREOGRAPHIC PROJECTION · EPOCH 2026</text>
+    <text x="680" y="388" font-size="9" font-family="monospace" fill="#92a6bf">MAGNITUDE ≤ 3.5</text>
+  </svg></div>
+</section>
+<section class="wrap" id="constellations"><div class="sec-head"><h2>Constellation cards</h2><span class="mono" id="selLabel">SELECTED: ORION</span></div>
+  <div class="cards" id="cards"></div>
+  <div class="detail" id="detail" style="margin-top:18px"></div>
+</section>
+<section class="wrap" id="notes"><div class="two">
+  <div><div class="sec-head"><h2>Sky notes</h2><span class="mono">OBSERVING WITH THE NAKED EYE</span></div>
+    <div class="detail"><h3>Let your eyes arrive</h3><p>Twenty minutes away from a bright street lamp does more for your sight than any instrument. Sit with your back to the light, use a red cloth over the torch if you must read a chart, and resist the habit of checking a screen every few minutes.</p><p>The faintest stars you can see will appear off to the side of your gaze rather than straight at it; look slightly past the object and let the edge of your eye do the work.</p><div class="starlist"><span>NO OPTICS REQUIRED</span><span>BEST FROM 21:00</span><span>MOONLESS NIGHTS</span></div></div>
+  </div>
+  <div id="almanac"><div class="sec-head"><h2>Observing almanac</h2><span class="mono">RECENT LOG</span></div>
+    <table><thead><tr><th>Date</th><th>Object</th><th>Sky</th><th>Note</th></tr></thead><tbody>
+      <tr><td class="mono">18 DEC</td><td>Orion Nebula</td><td>Clear</td><td>Faint haze below the belt; frost on the tripod.</td></tr>
+      <tr><td class="mono">11 DEC</td><td>Pleiades</td><td>Thin haze</td><td>Six stars plainly, a seventh in flashes.</td></tr>
+      <tr><td class="mono">29 NOV</td><td>Cassiopeia</td><td>Clear</td><td>The W hung high above the roofline at dusk.</td></tr>
+      <tr><td class="mono">14 NOV</td><td>Leonids</td><td>Bright moon</td><td>Three slow trails before midnight; moon won.</td></tr>
+      <tr><td class="mono">02 NOV</td><td>Andromeda</td><td>Clear</td><td>A soft smudge beside the double cluster.</td></tr>
+    </tbody></table>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><div><b>The Night Atlas</b><p>Observing room at 7 Beacon Hill, Edinburgh.<br>Chart nights Thursdays, 20:00–23:00, weather permitting.</p></div><div><b class="mono">Contents</b><a href="#chart">The star chart</a><a href="#constellations">Constellations</a><a href="#almanac">Observing log</a></div><div><b class="mono">Colophon</b><p>Ink-gold lines on midnight stock, with positions rounded for a patient eye. All stars and stories are drawn from the northern sky.</p></div></div></footer>
+<script>(function(){
+var cons=[
+ {id:"orion",name:"Orion",lat:"The Hunter",season:"Winter",star:"Rigel · Betelgeuse",myth:"A giant hunter placed among the stars, recognised by the three bright stars of his belt and the sword that hangs below them. In winter he rises in the east after sunset and dominates the southern sky by ten o'clock.",pts:[[170,120],[212,108],[188,162],[202,166],[216,170],[178,212],[232,220]],edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[1,5],[2,6],[4,6]],label:[120,250]},
+ {id:"cass",name:"Cassiopeia",lat:"The Queen",season:"Autumn",star:"Schedar · Caph",myth:"A vain queen set in a chair that circles the pole, forever turning upside down for half of the night. Her five bright stars form an unmistakable W above the northern horizon in autumn.",pts:[[500,78],[540,102],[578,72],[618,104],[660,80]],edges:[[0,1],[1,2],[2,3],[3,4]],label:[540,52]},
+ {id:"ursa",name:"Ursa Major",lat:"The Great Bear",season:"Spring",star:"Dubhe · Merak",myth:"The bear whose seven brightest stars form the plough. Follow the two pointer stars at the bowl's edge five times their separation and you arrive at Polaris, the star that holds still.",pts:[[70,90],[112,98],[148,120],[182,108],[220,86],[250,116],[214,140]],edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]],label:[70,64]},
+ {id:"cygnus",name:"Cygnus",lat:"The Swan",season:"Summer",star:"Deneb · Albireo",myth:"A swan flying down the Milky Way with wings spread wide, its tail at bright Deneb and its beak at the golden double star Albireo. Summer evenings find it nearly overhead from northern latitudes.",pts:[[600,250],[600,200],[600,158],[548,206],[652,196]],edges:[[0,1],[1,2],[1,3],[1,4]],label:[630,265]},
+ {id:"lyra",name:"Lyra",lat:"The Lyre",season:"Summer",star:"Vega",myth:"The small harp of Orpheus, anchored by brilliant blue-white Vega and a little parallelogram of fainter stars. It is compact enough to fit in a fist held at arm's length, yet impossible to miss.",pts:[[470,255],[492,268],[510,258],[488,244],[502,288]],edges:[[0,1],[1,2],[2,3],[3,0],[1,4]],label:[440,312]},
+ {id:"scorpius",name:"Scorpius",lat:"The Scorpion",season:"Summer",star:"Antares",myth:"A scorpion sent from the earth to humble the hunter, curling low across the southern horizon with the red supergiant Antares at its heart. Best seen from a dark field with a clear southern view.",pts:[[110,310],[142,296],[170,302],[198,326],[224,348],[252,340],[272,316]],edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]],label:[130,360]}
+];
+var seasons=["Winter","Spring","Summer","Autumn"],season="Winter",sel="orion";
+var seasonData={Winter:["ORION THE HUNTER","DECEMBER · 21:00"],Spring:["URSA MAJOR","APRIL · 21:00"],Summer:["CYGNUS &amp; LYRA","JULY · 21:00"],Autumn:["CASSIOPEIA","OCTOBER · 21:00"]};
+function renderSeasons(){
+ document.getElementById("seasons").innerHTML=seasons.map(function(s){return '<button class="season '+(s===season?"on":"")+'" data-s="'+s+'">'+s+'</button>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".season"),function(b){b.onclick=function(){season=b.getAttribute("data-s");document.getElementById("seasonLabel").textContent=season.toUpperCase()+" SKY · "+seasonData[season][1].split(" · ")[0];document.getElementById("seasonObj").textContent=seasonData[season][0];renderSeasons();renderSeasonStars()}});
+}
+function renderSeasonStars(){
+ var seed=season.length*37,out="";
+ for(var i=0;i<24;i++){seed=(seed*1103515245+12345)%2147483648;var x=20+seed%280;seed=(seed*1103515245+12345)%2147483648;var y=16+seed%96;var r=(seed%5===0)?1.8:1;out+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#e9e4d6" opacity="'+(0.35+(seed%50)/100)+'"/>'}
+ document.getElementById("seasonStars").innerHTML=out;
+}
+function renderChart(){
+ var bg="",seed=918273;
+ for(var i=0;i<110;i++){seed=(seed*1103515245+12345)%2147483648;var x=12+seed%756;seed=(seed*1103515245+12345)%2147483648;var y=12+seed%376;var r=(seed%17===0)?1.7:.85;bg+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#c9d8e8" opacity="'+(0.2+(seed%60)/100)+'"/>'}
+ document.getElementById("bgStars").innerHTML=bg;
+ document.getElementById("constellationMarks").innerHTML=cons.map(function(c){
+  var lines=c.edges.map(function(e){var a=c.pts[e[0]],b=c.pts[e[1]];return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" class="con-lines '+(c.id===sel?"on":"")+'" data-c="'+c.id+'"/>'}).join("");
+  var dots=c.pts.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(c.id===sel?3.6:2.6)+'" fill="'+(c.id===sel?"#f7e7bd":"#e9e4d6")+'" stroke="'+(c.id===sel?"#d7b878":"none")+'" stroke-width="1" data-c="'+c.id+'" style="cursor:pointer"/>'}).join("");
+  return lines+dots+'<text class="con-label" x="'+c.label[0]+'" y="'+c.label[1]+'" data-c="'+c.id+'">'+c.name.toUpperCase()+'</text>';
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("#constellationMarks [data-c]"),function(el){el.onclick=function(){sel=el.getAttribute("data-c");renderAll()}});
+}
+function renderCards(){
+ document.getElementById("selLabel").textContent="SELECTED: "+sel.toUpperCase();
+ document.getElementById("cards").innerHTML=cons.map(function(c){return '<div class="ccard '+(c.id===sel?"on":"")+'" data-c="'+c.id+'"><div class="mono">'+c.season+' · '+c.lat+'</div><h3>'+c.name+'</h3><p>'+c.myth.slice(0,118)+'…</p><div class="meta">BRIGHTEST · '+c.star+'</div></div>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".ccard"),function(el){el.onclick=function(){sel=el.getAttribute("data-c");renderAll()}});
+ var c=cons.filter(function(x){return x.id===sel})[0];
+ document.getElementById("detail").innerHTML='<span class="mono" style="color:var(--gold)">'+c.season+' SKY · '+c.lat+'</span><h3>'+c.name+'</h3><p>'+c.myth+'</p><div class="starlist"><span>'+c.star+'</span><span>'+c.pts.length+' CHARTED STARS</span><span>VISIBLE '+c.season.toUpperCase()+'</span></div>';
+}
+function renderAll(){renderChart();renderCards()}
+document.querySelectorAll("nav a").forEach(function(a){a.onclick=function(){document.querySelectorAll("nav a").forEach(function(x){x.classList.remove("on")});a.classList.add("on")}});
+renderSeasons();renderSeasonStars();renderAll();
+})();</script>
+</body>
+</html>

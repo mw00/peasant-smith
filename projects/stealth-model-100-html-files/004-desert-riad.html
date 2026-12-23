@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dar Sable</title>
+<style>
+:root{--sand:#f2e6d3;--clay:#c46c4a;--terra:#9c4b32;--indigo:#243552;--ink:#3a2a20;--tile:#d9b996;--gold:#b88746}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+header{background:var(--sand);border-bottom:1px solid #d3bda0;position:sticky;top:0;z-index:10}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:70px;flex-wrap:wrap}
+.brand{font-size:23px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra)}
+.brand small{display:block;font:9px/1.3 "Courier New",monospace;letter-spacing:.24em;color:var(--indigo)}
+nav{display:flex;gap:20px;font:11px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;flex-wrap:wrap}
+nav a:hover{color:var(--terra)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:480px;background:var(--clay);color:#fff8ec;border-bottom:5px solid var(--indigo)}
+.hero-txt{padding:74px 46px;display:flex;flex-direction:column;justify-content:center}
+.kicker{font:10px/1 "Courier New",monospace;letter-spacing:.3em;text-transform:uppercase;color:#f8ddc3;margin:0 0 18px}
+.hero h1{font-size:clamp(44px,7vw,80px);font-weight:400;line-height:1;margin:0 0 18px;letter-spacing:.02em}
+.hero h1 em{font-style:italic;color:#ffe6c2}
+.hero p{max-width:460px;font-size:16px;color:#fbeee0}
+.btn{display:inline-block;background:var(--indigo);color:#fff8ec;border:1px solid var(--indigo);padding:13px 24px;font:11px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;margin-top:26px}
+.btn:hover{background:#17253d}
+.btn.light{background:transparent;border-color:#fff8ec;color:#fff8ec;margin-left:10px}
+.btn.light:hover{background:#fff8ec;color:var(--clay)}
+.archwrap{padding:26px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#d9805c,#a95436)}
+.arch{width:100%;max-width:360px;background:var(--sand);border-radius:180px 180px 0 0;border:8px solid #f6e3c7;box-shadow:0 18px 0 rgba(36,53,82,.25);overflow:hidden}
+.arch svg{display:block;width:100%;height:430px}
+section{padding:70px 0}
+.sk{font:10px/1 "Courier New",monospace;letter-spacing:.3em;text-transform:uppercase;color:var(--terra)}
+h2{font-weight:400;font-size:clamp(28px,4.2vw,42px);margin:10px 0 10px;color:var(--indigo)}
+.lead{max-width:640px;color:#60483a;font-size:15px}
+.plan-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start;margin-top:26px}
+.plan{border:1px solid #cbb094;background:#f8efe0;padding:16px}
+.plan svg{width:100%;height:auto;display:block}
+.plan-key{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:6px;font:11px/1.5 "Courier New",monospace}
+.plan-key span{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:middle}
+.suites{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}
+.suite{border:1px solid #d1b493;background:#f9f1e4}
+.tile{height:140px;position:relative;overflow:hidden;border-bottom:1px solid #d1b493}
+.pat-zellige{background-color:#c46c4a;background-image:linear-gradient(45deg,transparent 46%,#f2e6d3 46%,#f2e6d3 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,#243552 46%,#243552 54%,transparent 54%);background-size:34px 34px}
+.pat-star{background-color:#243552;background-image:radial-gradient(circle at 50% 50%,#e7c89f 0 16%,transparent 17%),conic-gradient(from 45deg,#c46c4a 0 25%,#243552 25% 50%,#c46c4a 50% 75%,#243552 75%);background-size:48px 48px}
+.pat-arch{background:repeating-linear-gradient(90deg,#d9b996 0 30px,#b98a63 30px 32px,#f2e6d3 32px 62px,#9c4b32 62px 64px)}
+.tile .badge{position:absolute;bottom:10px;left:10px;background:rgba(36,53,82,.88);color:#fff8ec;font:9px/1 "Courier New",monospace;letter-spacing:.18em;padding:6px 8px}
+.sbody{padding:18px}
+.sbody h3{font-weight:400;font-size:22px;margin:0 0 4px;color:var(--indigo)}
+.sbody .pr{font:11px/1 "Courier New",monospace;letter-spacing:.12em;color:var(--terra);margin-bottom:10px}
+.sbody p{font-size:14px;color:#5d4739;margin:0 0 14px}
+.pick{background:transparent;border:1px solid var(--indigo);color:var(--indigo);width:100%;padding:10px;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.pick:hover,.pick.on{background:var(--indigo);color:#fff8ec}
+.courtyard{background:var(--indigo);color:#f4e7d3}
+.courtyard h2{color:#fff8ec}
+.courtyard .lead{color:#cad5e4}
+.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:24px}
+.qgrid h3{font-weight:400;font-size:20px;color:#f2c79c;margin:0 0 8px}
+.qgrid p{font-size:14px;color:#d5dfe9;margin:0}
+.book{background:#e8d6bd}
+.formbox{max-width:720px;margin:0 auto;background:#f9f1e4;border:1px solid #c5a582;padding:28px}
+label{display:block;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--indigo);margin-bottom:6px}
+input,select{width:100%;background:#fffaf1;border:1px solid #c5a582;color:var(--ink);padding:11px;font-family:Georgia,serif;font-size:14px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.full{grid-column:1/-1}
+.formbox .btn{margin-top:20px;width:100%}
+#res{display:none;margin-top:18px;border-left:3px solid var(--terra);padding:12px 14px;background:#f2e3cb;font:12px/1.7 "Courier New",monospace}
+#res.show{display:block}
+footer{background:#2a1c15;color:#c9b59e;padding:38px 0 22px;font-size:13px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px}
+footer h4{font:10px/1 "Courier New",monospace;letter-spacing:.22em;text-transform:uppercase;color:#f2c79c;margin:0 0 8px}
+.fbot{margin-top:26px;padding-top:12px;border-top:1px solid #4b3629;font:10px/1 "Courier New",monospace;letter-spacing:.14em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:880px){.hero,.plan-grid{grid-template-columns:1fr}.suites,.qgrid{grid-template-columns:1fr 1fr}.arch svg{height:320px}}
+@media(max-width:580px){.suites,.qgrid,.fields,.fgrid,.plan-key{grid-template-columns:1fr}.hero-txt{padding:46px 24px}.btn.light{margin-left:0;margin-top:8px}section{padding:48px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+ <a class="brand" href="#top">Dar Sable<small>RIAD &amp; JARDIN · MARRAKECH</small></a>
+ <nav aria-label="Primary"><a href="#courtyard">Courtyard</a><a href="#suites">Suites</a><a href="#house">The House</a><a href="#book">Book</a></nav>
+</div></header>
+<main id="top">
+ <div class="hero">
+  <div class="hero-txt">
+   <p class="kicker">Medina of Marrakech · Rue Sidi Ghanem</p>
+   <h1>Dar <em>Sable</em></h1>
+   <p>Behind a plain cedar door in the southern medina lies a house built around water, shade and the slow rhythm of the courtyard. Six suites, one orange tree, and a roof that catches the evening breeze.</p>
+   <a class="btn" href="#book">Reserve a Suite</a><a class="btn light" href="#suites">View Suites</a>
+  </div>
+  <div class="archwrap"><div class="arch">
+   <svg viewBox="0 0 340 430" aria-hidden="true">
+    <rect width="340" height="430" fill="#edd8bc"/>
+    <path d="M0 300 Q90 270 170 295 T340 285 L340 430 L0 430Z" fill="#d7b38e"/>
+    <circle cx="260" cy="82" r="34" fill="#f7e8ce"/>
+    <path d="M28 300 V150 A142 142 0 0 1 312 150 V300" fill="none" stroke="#9c4b32" stroke-width="12"/>
+    <path d="M52 300 V158 A118 118 0 0 1 288 158 V300" fill="none" stroke="#243552" stroke-width="4"/>
+    <rect x="122" y="252" width="96" height="62" rx="48" fill="#243552"/>
+    <path d="M122 282 Q170 242 218 282" fill="none" stroke="#e7c89f" stroke-width="2"/>
+    <ellipse cx="170" cy="330" rx="96" ry="26" fill="#86a5a4"/>
+    <ellipse cx="170" cy="330" rx="72" ry="17" fill="#bcd2cb"/>
+    <g fill="#46644a"><circle cx="62" cy="322" r="28"/><circle cx="278" cy="322" r="30"/><circle cx="170" cy="212" r="3"/></g>
+    <circle cx="88" cy="310" r="5" fill="#d98b3c"/><circle cx="252" cy="312" r="5" fill="#d98b3c"/>
+   </svg>
+  </div></div>
+ </div>
+ <div class="deco" style="height:6px;background:repeating-linear-gradient(45deg,#243552 0 12px,#f2e6d3 12px 24px)"></div>
+ <section id="courtyard">
+  <div class="wrap">
+   <p class="sk">Plan of the Ground Floor</p><h2>The Courtyard</h2>
+   <p class="lead">Every room in Dar Sable opens inward to the central patio. The plan below shows how the house gathers around the fountain: cool tiled corridors by day, lantern-lit by night.</p>
+   <div class="plan-grid">
+    <div class="plan">
+     <svg viewBox="0 0 560 380" aria-hidden="true">
+      <rect x="10" y="10" width="540" height="360" fill="#f7ecda" stroke="#9c4b32" stroke-width="3"/>
+      <rect x="180" y="110" width="200" height="160" fill="#a8c4bf" stroke="#243552" stroke-width="2"/>
+      <circle cx="280" cy="190" r="34" fill="#6a9795" stroke="#f7ecda" stroke-width="3"/>
+      <circle cx="280" cy="190" r="14" fill="#e6d7bc"/>
+      <rect x="24" y="24" width="140" height="72" fill="#d9a98a" stroke="#9c4b32"/><text x="94" y="64" text-anchor="middle" font-family="Courier New" font-size="11" fill="#3a2a20">SUITE AMBER</text>
+      <rect x="396" y="24" width="140" height="72" fill="#d9a98a" stroke="#9c4b32"/><text x="466" y="64" text-anchor="middle" font-family="Courier New" font-size="11" fill="#3a2a20">SUITE ZELLIGE</text>
+      <rect x="24" y="284" width="140" height="72" fill="#d9a98a" stroke="#9c4b32"/><text x="94" y="324" text-anchor="middle" font-family="Courier New" font-size="11" fill="#3a2a20">SUITE INDIGO</text>
+      <rect x="396" y="284" width="140" height="72" fill="#d9a98a" stroke="#9c4b32"/><text x="466" y="324" text-anchor="middle" font-family="Courier New" font-size="11" fill="#3a2a20">SUITE SAFFRON</text>
+      <rect x="180" y="24" width="200" height="62" fill="#e7c89f" stroke="#9c4b32"/><text x="280" y="60" text-anchor="middle" font-family="Courier New" font-size="11" fill="#3a2a20">ENTRANCE &amp; SALON</text>
+      <rect x="180" y="294" width="200" height="62" fill="#e7c89f" stroke="#9c4b32"/><text x="280" y="330" text-anchor="middle" font-family="Courier New" font-size="11" fill="#3a2a20">DINING ROOM</text>
+      <text x="280" y="145" text-anchor="middle" font-family="Courier New" font-size="10" fill="#243552">PATIO · ORANGE TREE</text>
+      <path d="M164 190 H180 M380 190 H396 M280 86 V110 M280 270 V294" stroke="#9c4b32" stroke-width="4"/>
+     </svg>
+     <ul class="plan-key"><li><span style="background:#d9a98a"></span>Suite</li><li><span style="background:#a8c4bf"></span>Patio &amp; fountain</li><li><span style="background:#e7c89f"></span>Shared salon</li><li><span style="background:#6a9795"></span>Water basin</li></ul>
+    </div>
+    <div><p style="font-size:15px;color:#60483a">The patio is planted with one bitter-orange tree, two jasmine pots and a border of mint that the kitchen cuts for tea. In the heat of the afternoon the shutters are drawn halfway and the air moves across the zellige tiles.</p>
+     <p style="font-size:15px;color:#60483a">Breakfast is served on the low tables until 11:00: warm msemen bread, olive oil from the Ourika valley, figs when they are in season, and mint tea poured from a height.</p>
+     <div style="border-top:1px solid #d1b493;margin-top:18px;padding-top:14px;font:11px/2 'Courier New',monospace;color:var(--indigo)">MORNING — 07:30–11:00 · BREAKFAST<br>AFTERNOON — 13:00–17:00 · POOL &amp; READING<br>EVENING — 19:30 · DINNER BY CANDLELIGHT<br>ROOF — OPEN AT SUNSET FOR TEA</div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="suites" style="background:#f7ecda;border-top:1px solid #d1b493;border-bottom:1px solid #d1b493">
+  <div class="wrap">
+   <p class="sk">Six Rooms · Four Types</p><h2>Suite Gallery</h2>
+   <p class="lead">Each suite has a different tile pattern, a carved plaster alcove and its own shuttered window onto the courtyard or the roof terraces.</p>
+   <div class="suites">
+    <article class="suite"><div class="tile pat-zellige"><span class="badge">32 m² · PATIO</span></div><div class="sbody"><h3>Suite Amber</h3><div class="pr">MAD 1,450 / night</div><p>Terracotta zellige, a deep window seat and a bathroom tiled in honey-coloured lime plaster.</p><button class="pick" data-s="Suite Amber" data-p="1450">Choose Suite</button></div></article>
+    <article class="suite"><div class="tile pat-star"><span class="badge">40 m² · ROOF VIEW</span></div><div class="sbody"><h3>Suite Zellige</h3><div class="pr">MAD 1,850 / night</div><p>Indigo star tilework, a private roof terrace and a bath with a carved cedar screen.</p><button class="pick" data-s="Suite Zellige" data-p="1850">Choose Suite</button></div></article>
+    <article class="suite"><div class="tile pat-arch"><span class="badge">54 m² · TWO ROOMS</span></div><div class="sbody"><h3>Suite Indigo</h3><div class="pr">MAD 2,400 / night</div><p>A family suite with a separate salon, twin alcoves and a long balcony over the orange tree.</p><button class="pick" data-s="Suite Indigo" data-p="2400">Choose Suite</button></div></article>
+   </div>
+  </div>
+ </section>
+ <section id="house" class="courtyard">
+  <div class="wrap"><p class="sk">The House</p><h2>Craft &amp; Keeping</h2>
+   <div class="qgrid"><div><h3>The Walls</h3><p>Built in 1926 for a silk merchant, the house was restored over four years by local plasterers and tile cutters from Fez. Original cedar lintels were kept wherever they were sound.</p></div>
+    <div><h3>The Kitchen</h3><p>Dinner is a single seasonal menu written each morning after the market. Vegetables arrive from the Ourika valley; bread is baked in the communal oven two doors down.</p></div>
+    <div><h3>The Road</h3><p>We are eight minutes on foot from the Koutoubia, deep enough in the lanes to hear the call to prayer without the traffic. A porter meets guests at the square.</p></div></div>
+  </div>
+ </section>
+ <section id="book" class="book">
+  <div class="wrap"><div class="formbox">
+   <p class="sk">Reservations</p><h2 style="margin-top:8px">Book Your Stay</h2>
+   <form id="bf">
+    <div class="fields">
+     <div><label for="s">Suite</label><select id="s"><option value="1450">Suite Amber — MAD 1,450</option><option value="1850">Suite Zellige — MAD 1,850</option><option value="2400">Suite Indigo — MAD 2,400</option><option value="1650">Suite Saffron — MAD 1,650</option></select></div>
+     <div><label for="n">Nights</label><select id="n"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></div>
+     <div><label for="arr">Arrival Date</label><input id="arr" type="date" value="2026-04-10" required></div>
+     <div><label for="g">Guests</label><select id="g"><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4 Guests</option></select></div>
+     <div class="full"><label for="nm">Your Name</label><input id="nm" type="text" placeholder="Full name" required></div>
+    </div>
+    <button class="btn" type="submit">Request Reservation</button>
+   </form>
+   <div id="res" role="status"></div>
+  </div></div>
+ </section>
+</main>
+<footer><div class="wrap">
+ <div class="fgrid"><div><h4>Dar Sable</h4><p>Derb El Arous, Rue Sidi Ghanem<br>Medina, Marrakech 40000</p><p>+212 5 24 55 01 92</p></div>
+ <div><h4>House Notes</h4><p>Check-in from 14:00 · Check-out 12:00<br>Airport transfer arranged on request<br>Dinner served nightly except Mondays</p></div>
+ <div><h4>Colophon</h4><p>Set in Georgia &amp; Courier New.</p><p>Zellige patterns drawn in CSS.</p></div></div>
+ <div class="fbot"><span>© 2026 Dar Sable · A Family Riad</span><span>Marrakech, Morocco</span></div>
+</div></footer>
+<script>
+(function(){
+  var sel=document.getElementById('s');
+  document.querySelectorAll('.pick').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.pick').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      sel.value=b.getAttribute('data-p');
+      document.getElementById('book').scrollIntoView({behavior:'smooth'});
+    });
+  });
+  document.getElementById('bf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var r=Number(sel.value),n=Number(document.getElementById('n').value);
+    var box=document.getElementById('res');box.classList.add('show');
+    box.innerHTML='Reservation request received for '+document.getElementById('nm').value.replace(/</g,'&lt;')+'.<br>'+sel.options[sel.selectedIndex].text+' × '+n+' nights = MAD '+(r*n).toLocaleString()+'.<br>Our house will reply with arrival instructions and the porter arrangement.';
+  });
+})();
+</script>
+</body>
+</html>

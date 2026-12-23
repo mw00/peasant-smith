@@ -1,5 +1,0 @@
-TITLE: Double Pendulum
-PROMPT: A chalkboard-dark mechanics diagram of a two-link brass pendulum swinging from a fixed pivot, leaving a luminous fading trail that records every looping turn of the lower bob. Show a nearly identical ghost twin in pale blue so the viewer can watch two almost equal starting states drift apart, and add a small phase-space sketch in the corner for the mathematically curious.
-DESCRIPTION: An RK4-integrated double pendulum with two brass bobs, a decaying colour-graded trail of the lower bob, a faint divergent twin state, protractor arcs, and a live angular phase-space inset.
-TECHNIQUES: Runge-Kutta ODE integration, chaotic twin divergence, velocity-mapped fading trails, phase-space plotting, protractor drafting
-INTERACTION: Drag either bob to set a new starting angle and release, scroll to change gravity, press Space to toggle the ghost twin, C to clear the trail, and R to reset.

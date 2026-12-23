@@ -1,5 +1,0 @@
-TITLE: Cabinet of Curiosities
-PROMPT: Build a dark walnut cabinet of twelve brass-numbered glass compartments, each holding a small animated impossibility: a patient pendulum, a turning astrolabe, a breathing glass lung, magnetic sand, a moth circling a cold flame, an inverted hourglass, a growing salt crystal, a bottled heartbeat, a compass of almost, a folding paper flower, a water strider and a nautilus whose spiral exceeds its jar. Illuminate the shelves with a warm lamp that can be switched off, and give each drawer a fictional label that appears when opened.
-DESCRIPTION: Twelve independent procedural canvas animations share one animation loop inside a CSS wood-and-brass cabinet grid, with glass reflections, a lamp toggle and per-specimen perturbation on click.
-TECHNIQUES: twelve distinct procedural animations, wood-and-brass cabinet layout, glass glare overlay, shared RAF scheduler, specimen labels
-INTERACTION: Click any compartment to read its label and stir the mechanism; use Left and Right to browse drawers; toggle the lamp or disturb all specimens.

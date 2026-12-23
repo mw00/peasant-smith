@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gelo Vero</title>
+<style>
+:root{--cream:#fffaf1;--ink:#2f2a26;--pist:#b8d39b;--frag:#f6b8c6;--lemon:#f7e3a1;--cocoa:#7b4c3a;--line:#e8dfd0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Trebuchet MS","Helvetica Neue",Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{background:var(--cream);border-bottom:2px solid var(--line);position:sticky;top:0;z-index:10}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px;flex-wrap:wrap;padding:8px 0}
+.brand{font-size:26px;font-weight:800;letter-spacing:-.04em}
+.brand em{font-style:normal;color:#e27d96}
+.brand small{display:block;font:9px/1.2 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;color:#9a8d7f;font-weight:400}
+nav{display:flex;gap:20px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;flex-wrap:wrap}
+nav a:hover{color:#e27d96}
+.hero{background:linear-gradient(180deg,#fde7ec,#fffaf1);border-bottom:2px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;padding:60px 0}
+.kicker{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:30px;padding:5px 14px;font:10px/1 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;margin:0 0 16px}
+h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-.045em;margin:0 0 18px;font-weight:800}
+h1 em{font-style:italic;color:#e27d96;font-weight:400}
+.hero p{font-size:16px;max-width:460px;color:#5c524b}
+.btn{display:inline-block;background:var(--ink);color:var(--cream);border:2px solid var(--ink);padding:12px 22px;border-radius:40px;font:11px/1 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;margin-top:22px}
+.btn:hover{background:#e27d96;border-color:#e27d96}
+.wheelbox{display:grid;place-items:center}
+.wheel{width:min(330px,80vw);aspect-ratio:1;border-radius:50%;position:relative;border:2px solid var(--ink);box-shadow:0 12px 0 rgba(47,42,38,.08);background:conic-gradient(#b8d39b 0deg 60deg,#f6b8c6 60deg 120deg,#f7e3a1 120deg 180deg,#d7b7e8 180deg 240deg,#f2c79a 240deg 300deg,#a8d7d2 300deg 360deg)}
+.wheel:after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--cream);border:2px solid var(--ink)}
+.wheel span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;text-align:center;font-size:12px;font-weight:800;line-height:1.2;width:100px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--line);background:#f7efe2}
+.strip div{padding:14px 18px;border-right:1px solid var(--line);font:10px/1.4 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;color:#7c6f63}
+.strip div:last-child{border:0}
+.strip b{display:block;font-family:inherit;font-size:16px;color:var(--ink);letter-spacing:0;text-transform:none}
+section{padding:64px 0}
+.sk{font:10px/1 "Courier New",monospace;letter-spacing:.24em;text-transform:uppercase;color:#d26f8c}
+h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.035em;margin:10px 0 10px;font-weight:800}
+.lead{color:#5c524b;max-width:620px;margin:0 0 26px}
+.flavors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fl{border:2px solid var(--ink);border-radius:18px;padding:18px;background:#fff}
+.fl .dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);margin-bottom:10px}
+.fl h3{font-size:19px;margin:0 0 4px}
+.fl small{font:10px/1 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;color:#8c7e72}
+.fl p{font-size:13px;color:#5c524b;margin:10px 0 0}
+.builder{background:#f6ebd7;border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+.bgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}
+.preview{min-height:320px;border:2px solid var(--ink);border-radius:22px;background:#fffdf8;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:22px;position:relative;overflow:hidden}
+.preview .lbl{position:absolute;top:14px;left:16px;font:10px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;color:#8c7e72}
+.scoop{width:78px;height:70px;border-radius:50% 50% 46% 46%;border:2px solid var(--ink);margin-top:-18px;position:relative;box-shadow:inset -8px -8px 0 rgba(0,0,0,.06)}
+.scoop:first-of-type{margin-top:0}
+.cone{width:0;height:0;border-left:44px solid transparent;border-right:44px solid transparent;border-top:110px solid #e0b276;position:relative;margin-top:-2px}
+.cone:after{content:"";position:absolute;left:-44px;top:-4px;width:88px;height:8px;background:#c99456}
+.cup{width:104px;height:78px;background:#f6b8c6;border:2px solid var(--ink);border-top:0;border-radius:0 0 16px 16px;margin-top:-2px}
+.kind{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.kbtn{border:2px solid var(--ink);background:#fff;border-radius:30px;padding:9px 16px;font:10px/1 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.kbtn.on{background:var(--ink);color:#fff}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ch{border:2px solid var(--ink);border-radius:14px;background:#fff;padding:10px 12px;display:flex;align-items:center;gap:10px;cursor:pointer;text-align:left;font:inherit;font-size:13px;font-weight:700;color:var(--ink)}
+.ch:hover,.ch.on{background:#ffeef2;box-shadow:3px 3px 0 var(--ink)}
+.ch i{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--ink);flex:none}
+.btotal{margin-top:20px;border-top:2px dashed var(--ink);padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.btotal b{font-size:26px}
+#bmsg{font:12px/1.6 "Courier New",monospace;color:#b45876;margin:12px 0 0;min-height:18px}
+.story{background:#e9f2e2}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.sgrid p{color:#4f5a4b;font-size:15px}
+footer{background:var(--ink);color:#d8d0c6;padding:38px 0 22px;font-size:13px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer h4{font:10px/1 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;color:#f6b8c6;margin:0 0 8px}
+.fbot{margin-top:26px;padding-top:12px;border-top:1px solid #4d463f;font:10px/1 "Courier New",monospace;letter-spacing:.14em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:880px){.hero-grid,.bgrid{grid-template-columns:1fr}.flavors{grid-template-columns:1fr 1fr}.strip{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.flavors,.choices,.sgrid,.fgrid{grid-template-columns:1fr}.hrow{justify-content:flex-start}section{padding:46px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+ <a class="brand" href="#top">Gelo <em>Vero</em><small>GELATERIA ARTIGIANALE · BOLOGNA</small></a>
+ <nav aria-label="Primary"><a href="#flavors">Flavours</a><a href="#builder">Build a Cone</a><a href="#story">Our Way</a><a href="#builder">Order</a></nav>
+</div></header>
+<main id="top">
+ <div class="hero"><div class="wrap hero-grid">
+  <div><p class="kicker">Churned Fresh Every Morning · Via Santo Stefano</p>
+   <h1>Real gelato,<br><em>ridiculous joy.</em></h1>
+   <p>Milk from a single farm outside Modena, egg yolks from the next village, seasonal fruit and nuts ground in house. Low overrun, slow churn, served with a smile that has nothing to do with marketing.</p>
+   <a class="btn" href="#builder">Build Your Cone →</a>
+  </div>
+  <div class="wheelbox"><div class="wheel" aria-label="Six signature gelato colour wheel"><span>SEI<br>GUSTI<br>VERI</span></div></div>
+ </div></div>
+ <div class="strip"><div><b>6–10 flavours</b>On the counter daily</div><div><b>Zero mixes</b>Everything made from scratch</div><div><b>€3.50</b>Single scoop, cone included</div><div><b>11:00–23:00</b>Every day in summer</div></div>
+ <section id="flavors">
+  <div class="wrap"><p class="sk">Il Banco</p><h2>On the Counter Today</h2>
+   <p class="lead">The wheel shows our six permanent flavours. Each week one seasonal addition joins the case — today it is fig &amp; honey.</p>
+   <div class="flavors">
+    <article class="fl"><div class="dot" style="background:#b8d39b"></div><h3>Pistacchio di Bronte</h3><small>SICILY · NO COLOURING</small><p>Sicilian pistachios ground to a paste each morning. Nutty, grey-green and deeply savoury.</p></article>
+    <article class="fl"><div class="dot" style="background:#f6b8c6"></div><h3>Fragola e Panna</h3><small>STRAWBERRY &amp; CREAM</small><p>Mashed local strawberries folded into fresh cream. Tastes like June in a bowl.</p></article>
+    <article class="fl"><div class="dot" style="background:#f7e3a1"></div><h3>Limone di Amalfi</h3><small>SORBETTO · DAIRY FREE</small><p>Hand-zested lemons, sugar and water only. Sharp, cold and impossibly bright.</p></article>
+    <article class="fl"><div class="dot" style="background:#d7b7e8"></div><h3>Fico e Miele</h3><small>SEASONAL · THIS WEEK</small><p>Black figs roasted with a spoon of wildflower honey, then churned with mascarpone.</p></article>
+    <article class="fl"><div class="dot" style="background:#f2c79a"></div><h3>Creme Caramel</h3><small>BURNT SUGAR</small><p>Egg custard with a dark caramel swirl stirred in at the last moment.</p></article>
+    <article class="fl"><div class="dot" style="background:#a8d7d2"></div><h3>Menta e Cioccolato</h3><small>MINT &amp; DARK CHIP</small><p>Fresh garden mint steeped overnight, finished with shards of 70% chocolate.</p></article>
+   </div>
+  </div>
+ </section>
+ <section id="builder" class="builder">
+  <div class="wrap"><p class="sk">Il Tuo Cono</p><h2>Build Your Cone</h2>
+   <p class="lead">Choose a cone or a cup, then tap up to three scoops. We'll stack them in the order you pick.</p>
+   <div class="bgrid">
+    <div class="preview" id="preview"><span class="lbl">YOUR GELATO</span><div id="stack" style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:260px"></div></div>
+    <div><div class="kind"><button class="kbtn on" data-k="cone">Waffle Cone (+€0.50)</button><button class="kbtn" data-k="cup">Paper Cup (+€0)</button></div>
+     <div class="choices" id="choices"></div>
+     <div class="btotal"><span id="summary">0 scoops · choose a flavour</span><b id="price">€0.00</b></div>
+     <button class="btn" id="order" type="button">Call This Order at the Counter</button>
+     <p id="bmsg" role="status"></p>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="story" class="story">
+  <div class="wrap sgrid"><div><p class="sk">Il Nostro Modo</p><h2>Why "Vero"</h2></div><div><p>Our grandfather Pietro opened the first window in 1962 with two flavours and a second-hand churn. The rule he wrote on the back of the shutter is still taped beside the machine: if you cannot name the farm, do not put it in the milk.</p>
+   <p>Gelato is served slightly softer than ice cream because it is churned slower and holds less air. Eat it quickly, standing on the step outside, and come back tomorrow for something different.</p></div></div>
+ </section>
+</main>
+<footer><div class="wrap">
+ <div class="fgrid"><div><h4>Gelo Vero</h4><p>Via Santo Stefano 41<br>40125 Bologna, Italy</p><p>+39 051 555 0148</p></div>
+ <div><h4>Hours</h4><p>Monday – Thursday 12:00–22:30<br>Friday – Sunday 11:00–23:00<br>Winter hours shorten with the daylight</p></div>
+ <div><h4>Colophon</h4><p>Set in Trebuchet MS &amp; Courier New.</p><p>Flavour wheel drawn with CSS conic gradients.</p></div></div>
+ <div class="fbot"><span>© 2026 Gelo Vero · Bologna</span><span>Fatto a mano, ogni mattina</span></div>
+</div></footer>
+<script>
+(function(){
+  var flav=[
+   {n:'Pistacchio',c:'#b8d39b',p:1},{n:'Fragola',c:'#f6b8c6',p:1},{n:'Limone',c:'#f7e3a1',p:0},{n:'Fico e Miele',c:'#d7b7e8',p:1},{n:'Creme Caramel',c:'#f2c79a',p:0},{n:'Menta',c:'#a8d7d2',p:0}
+  ];
+  var scoops=[],kind='cone';
+  function draw(){
+    var html='';
+    scoops.forEach(function(s){html+='<div class="scoop" style="background:'+s.c+'"></div>'});
+    html+=kind==='cone'?'<div class="cone"></div>':'<div class="cup"></div>';
+    document.getElementById('stack').innerHTML=html;
+    var total=scoops.length*3.5+(kind==='cone'?0.5:0);
+    document.getElementById('summary').textContent=scoops.length+' scoop'+(scoops.length===1?'':'s')+' · '+(scoops.length?scoops.map(function(s){return s.n}).join(', '):'choose a flavour');
+    document.getElementById('price').textContent='€'+total.toFixed(2);
+    document.querySelectorAll('.ch').forEach(function(b,i){b.classList.toggle('on',scoops.indexOf(flav[i])>-1)});
+    document.getElementById('bmsg').textContent='';
+  }
+  document.getElementById('choices').innerHTML=flav.map(function(f){return '<button type="button" class="ch"><i style="background:'+f.c+'"></i>'+f.n+'</button>'}).join('');
+  document.querySelectorAll('.ch').forEach(function(b){
+    b.addEventListener('click',function(){
+      var i=Array.prototype.indexOf.call(document.querySelectorAll('.ch'),b),f=flav[i],at=scoops.indexOf(f);
+      if(at>-1){scoops.splice(at,1)}
+      else{if(scoops.length>=3){document.getElementById('bmsg').textContent='Three scoops is our limit — tap a scoop to remove one first.';return}scoops.push(f)}
+      draw();
+    });
+  });
+  document.querySelectorAll('.kbtn').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.kbtn').forEach(function(x){x.classList.remove('on')});b.classList.add('on');kind=b.getAttribute('data-k');draw()})});
+  document.getElementById('order').addEventListener('click',function(){
+    if(!scoops.length){document.getElementById('bmsg').textContent='Pick at least one scoop first.';return}
+    document.getElementById('bmsg').textContent='Order called: '+kind+' with '+scoops.map(function(s){return s.n}).join(' + ')+' · €'+document.getElementById('price').textContent+'.';
+  });
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Kova</title>
+<style>
+:root{--cream:#f3efe7;--paper:#faf8f3;--ink:#22201d;--muted:#6d675e;--line:#ddd6c9;--terra:#bd5a3d;--sage:#7c8c73;--ochre:#c99a4b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 26px}
+header{border-bottom:1px solid var(--line);background:var(--cream);position:sticky;top:0;z-index:20}
+.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{font:400 25px/1 Georgia,serif;letter-spacing:-.03em;display:flex;align-items:center;gap:10px}
+.brand .k{display:inline-grid;place-items:center;width:30px;height:30px;background:var(--ink);color:var(--cream);font-size:17px;transform:rotate(-4deg)}
+.navlinks{display:flex;gap:26px;font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);flex-wrap:wrap}
+.navlinks a:hover{color:var(--terra)}
+.nav .mail{font-size:12px;text-transform:uppercase;letter-spacing:.1em;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.hero{padding:64px 0 48px}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:34px}
+.kicker{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);margin-bottom:14px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.03em;line-height:1.08;margin:0}
+h1{font-size:clamp(40px,6.4vw,82px);max-width:14ch}
+h1 em{font-style:italic;color:var(--terra)}
+.hero-side{max-width:34ch;font-size:15px;color:var(--muted);padding-bottom:6px}
+.hero-side a{display:inline-block;margin-top:14px;color:var(--ink);border-bottom:1px solid var(--terra);padding-bottom:3px;font-weight:600}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{border:1px solid var(--line);background:transparent;border-radius:99px;padding:7px 15px;font:600 12px inherit;cursor:pointer;color:var(--muted)}
+.filters button.on{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.card{position:relative;border:1px solid var(--line);background:var(--paper);overflow:hidden;cursor:pointer;transition:transform .22s}
+.card:hover{transform:translateY(-3px)}
+.card.wide{grid-column:span 7;min-height:330px}.card.half{grid-column:span 5;min-height:330px}
+.card.third{grid-column:span 4;min-height:250px}.card.small{grid-column:span 4;min-height:250px}
+.art{height:65%;display:grid;place-items:center;overflow:hidden;position:relative}
+.art.a1{background:#ded5c3}.art.a2{background:#26312e}.art.a3{background:#e8c9b7}.art.a4{background:#c9d2c3}.art.a5{background:#efe6d6}.art.a6{background:#34302c}
+.meta{padding:14px 18px 18px;border-top:1px solid var(--line)}
+.meta .cat{font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--terra)}
+.meta h3{font-size:21px;margin:6px 0 4px}
+.meta p{margin:0;font-size:12px;color:var(--muted)}
+/* CSS / SVG artwork */
+.poster{width:62%;aspect-ratio:.72;background:#f5efe3;box-shadow:10px 14px 30px rgba(0,0,0,.18);display:flex;flex-direction:column;justify-content:space-between;padding:16px;transform:rotate(-3deg)}
+.poster b{font:400 32px/1 Georgia,serif;letter-spacing:-.04em}.poster .sun{width:100%;aspect-ratio:1;border-radius:50%;background:linear-gradient(160deg,#e38b5a,#b7482b);margin:auto}
+.poster small{font:600 9px ui-monospace,monospace;letter-spacing:.2em}
+.bottle{width:86px;height:170px;border-radius:10px 10px 16px 16px;background:linear-gradient(180deg,#d9c6a6,#b59b74);position:relative;box-shadow:12px 16px 24px rgba(0,0,0,.2)}
+.bottle:before{content:"";position:absolute;top:-26px;left:30px;width:26px;height:28px;background:#3b3128;border-radius:3px}
+.bottle:after{content:"KOVA / 04";position:absolute;top:58px;left:8px;right:8px;text-align:center;font:600 9px ui-monospace,monospace;letter-spacing:.16em;color:#3b3128;border-top:1px solid #6e5c44;border-bottom:1px solid #6e5c44;padding:8px 0}
+.swatch-row{display:flex;gap:8px;align-items:flex-end}
+.swatch{width:46px;height:115px;box-shadow:4px 8px 16px rgba(0,0,0,.12);position:relative}
+.type-spec{font:400 74px/1 Georgia,serif;color:#f3efe7;letter-spacing:-.06em}
+.type-spec span{display:block;font:11px ui-monospace,monospace;letter-spacing:.2em;color:#c99a4b;margin-top:8px}
+.arch-form{width:74%;height:80%;border:2px solid #2c3b34;position:relative;background:linear-gradient(135deg,#e5ebdf 50%,#b9c7b4 50%)}
+.arch-form:before{content:"";position:absolute;inset:18px;border:1px solid #2c3b34;border-radius:50% 50% 0 0}
+.pack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:76%}
+.pack{aspect-ratio:.7;border:1px solid #8d7c68;display:grid;place-items:center;font:400 20px Georgia,serif;color:#3b332b;background:#f7f0e4}
+.paper-fold{width:72%;height:76%;background:#f6f1e8;box-shadow:0 10px 24px rgba(0,0,0,.2);transform:skewY(-4deg);display:grid;place-items:center;font:italic 46px Georgia,serif;color:#bd5a3d}
+section{padding:76px 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:36px}
+h2{font-size:clamp(32px,4vw,52px)}
+.sec-head p{color:var(--muted);margin:0;max-width:44ch;font-size:15px}
+.services{border-top:1px solid var(--line)}
+.service{display:grid;grid-template-columns:60px 1fr 1.4fr auto;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.service .num{font:600 11px ui-monospace,Menlo,monospace;color:var(--terra)}
+.service h3{font-size:26px}
+.service p{font-size:13px;color:var(--muted);margin:0}
+.service .price{font:600 12px ui-monospace,Menlo,monospace;color:var(--ink);white-space:nowrap}
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.portrait{background:#dfd6c6;padding:34px;display:grid;place-items:center;min-height:320px}
+.portrait svg{width:100%;max-width:260px;height:auto}
+.about h2{margin-bottom:18px}.about p{color:var(--muted);max-width:52ch}
+.stats{display:flex;gap:36px;margin-top:28px;border-top:1px solid var(--line);padding-top:20px;flex-wrap:wrap}
+.stats div b{font:400 34px/1 Georgia,serif;display:block}.stats div span{font:600 10px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.contact{background:var(--ink);color:var(--cream);padding:72px 0}
+.contact h2{font-size:clamp(34px,5vw,60px);margin-bottom:18px}.contact p{color:#b8b1a5;max-width:46ch}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px;max-width:720px}
+.form label{font:600 10px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#a8a094;display:block;margin-bottom:6px}
+.form input,.form textarea,.form select{width:100%;background:#2e2b27;border:1px solid #47423c;color:var(--cream);padding:12px;font:inherit;outline:none;border-radius:0}
+.form input:focus,.form textarea:focus,.form select:focus{border-color:var(--terra)}
+.form .full{grid-column:1/-1}
+.form button{grid-column:1/-1;justify-self:start;background:var(--terra);border:0;color:#fff;padding:13px 28px;font:600 12px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+footer{background:#171614;color:#8e887d;padding:40px 0;font-size:12px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;padding-bottom:28px;border-bottom:1px solid #302d28}
+footer h4{color:var(--cream);font:600 11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+footer a{display:block;margin:6px 0}.foot-b{padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:rgba(24,22,19,.7);display:none;place-items:center;padding:20px;z-index:60}
+.modal.open{display:grid}
+.modal-box{background:var(--paper);max-width:620px;width:100%;padding:30px;border:1px solid var(--line);max-height:88vh;overflow:auto}
+.modal-box h3{font-size:32px;margin:10px 0 12px}.modal-box p{color:var(--muted)}
+.modal-close{float:right;background:none;border:1px solid var(--line);padding:6px 11px;cursor:pointer}
+.detail-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;font-size:12px}
+.detail-list b{display:block;color:var(--terra);font:600 10px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:960px){.card.wide,.card.half,.card.third,.card.small{grid-column:span 6}.sec-head,.about{grid-template-columns:1fr}.service{grid-template-columns:40px 1fr}.service .price{grid-column:2}.foot{grid-template-columns:1fr}}
+@media(max-width:600px){.wrap{padding:0 18px}.nav{min-height:auto;padding:12px 0}.navlinks{order:3;width:100%;gap:16px}.hero{padding:40px 0 30px}.card.wide,.card.half,.card.third,.card.small{grid-column:span 12}.form{grid-template-columns:1fr}.service{grid-template-columns:1fr;gap:6px}.detail-list{grid-template-columns:1fr}.type-spec{font-size:54px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#top" class="brand"><span class="k">K</span>Studio Kova</a>
+  <nav class="navlinks" aria-label="Primary"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">Studio</a><a href="#contact">Contact</a></nav>
+  <a href="#contact" class="mail">Start a project ↗</a>
+</div></header>
+
+<main id="top">
+  <section class="hero" style="border:0">
+    <div class="wrap">
+      <div class="hero-top">
+        <div><div class="kicker">Independent design practice · Copenhagen &amp; Lisbon</div><h1>We make things <em>worth keeping.</em></h1></div>
+        <div class="hero-side">Studio Kova is a small team of designers and art directors building identities, printed matter and calm digital spaces for cultural institutions and thoughtful companies.<br><a href="#work">Selected work, 2022–2026 ↗</a></div>
+      </div>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="on" data-filter="all">All work</button><button data-filter="identity">Identity</button><button data-filter="print">Print &amp; packaging</button><button data-filter="digital">Digital</button><button data-filter="type">Type</button>
+      </div>
+      <div class="bento" id="work">
+        <article class="card wide" data-cat="identity" data-title="Solstice Botanical Press" data-year="2026" data-scope="Identity, packaging, art direction" data-note="A warm, unhurried visual identity for an independent seed library and small-run botanical publisher. Hand-drawn plate illustrations pair with a sturdy serif and a palette drawn from dried stems, clay and linen.">
+          <div class="art a1"><div class="poster"><small>SOLSTICE PRESS · NO. 07</small><div class="sun"></div><b>Growing<br>Slowly</b></div></div>
+          <div class="meta"><span class="cat">Identity · 2026</span><h3>Solstice Botanical Press</h3><p>Visual identity and seed packet system for an independent publisher.</p></div>
+        </article>
+        <article class="card half" data-cat="print" data-title="Kova No. 04 — Fig &amp; Cedar" data-year="2025" data-scope="Fragrance packaging, bottle design" data-note="A small-batch fragrance released with a ceramic bottle, recycled paper sleeve and a typographic label that reads like an apothecary ledger.">
+          <div class="art a2"><div class="bottle"></div></div>
+          <div class="meta"><span class="cat">Print &amp; packaging · 2025</span><h3>Kova No. 04 — Fig &amp; Cedar</h3><p>Object design and packaging for a six-week fragrance edition.</p></div>
+        </article>
+        <article class="card third" data-cat="type" data-title="Copenhagen Grotesk" data-year="2025" data-scope="Custom display lettering" data-note="A set of high-contrast display letters cut for theatre posters, exhibition titles and the studio's own printed ephemera.">
+          <div class="art a3"><div class="type-spec" style="color:#3d2a22">Aa<span>GLYPHS / 01—48</span></div></div>
+          <div class="meta"><span class="cat">Type · 2025</span><h3>Copenhagen Grotesk</h3><p>Display lettering for posters and exhibition titles.</p></div>
+        </article>
+        <article class="card third" data-cat="identity" data-title="Haverford Architecture" data-year="2024" data-scope="Identity, signage, website" data-note="An understated mark and wayfinding system for a practice working in timber and lime plaster, built around the proportion of a doorway.">
+          <div class="art a4"><div class="arch-form"></div></div>
+          <div class="meta"><span class="cat">Identity · 2024</span><h3>Haverford Architecture</h3><p>Signage, stationery and a quiet portfolio system.</p></div>
+        </article>
+        <article class="card third" data-cat="digital" data-title="Museu do Papel" data-year="2024" data-scope="Digital exhibition, editorial system" data-note="A digital reading room for a museum collection of handmade papers, watermarks and letterpress ephemera.">
+          <div class="art a5"><div class="pack-grid"><div class="pack" style="background:#e2c9a8">I</div><div class="pack" style="background:#c4d0c1">II</div><div class="pack" style="background:#d9b5a5">III</div></div></div>
+          <div class="meta"><span class="cat">Digital · 2024</span><h3>Museu do Papel</h3><p>A digital exhibition catalogue and archive interface.</p></div>
+        </article>
+        <article class="card half" data-cat="print" data-title="Notes on Making" data-year="2023" data-scope="Book design, 240 pages" data-note="A monograph gathering twelve years of studio sketchbooks, material trials and correspondence with printers, bound in uncoated stock with an exposed spine.">
+          <div class="art a6"><div class="paper-fold">Notes<br>on Making</div></div>
+          <div class="meta"><span class="cat">Print · 2023</span><h3>Notes on Making</h3><p>240-page studio monograph, second printing.</p></div>
+        </article>
+        <article class="card small" data-cat="digital" data-title="Rua Festival" data-year="2023" data-scope="Poster series, ticketing site" data-note="A bold letterpress-inspired poster series and companion programme site for a neighbourhood music and food festival.">
+          <div class="art a3"><div class="swatch-row"><div class="swatch" style="background:#c45b3b"></div><div class="swatch" style="background:#e0b35c"></div><div class="swatch" style="background:#5b6f5c"></div><div class="swatch" style="background:#2d2926"></div></div></div>
+          <div class="meta"><span class="cat">Digital · 2023</span><h3>Rua Festival</h3><p>Poster series and programme microsite.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="kicker">What we do</div><h2>Small team, full attention.</h2></div><p>We take on four to six projects a year so that the people who pitch the work are the people who make it.</p></div>
+      <div class="services">
+        <div class="service"><span class="num">01</span><h3>Identity systems</h3><p>Marks, typography, colour, voice and the practical guidelines that keep them coherent in the real world.</p><span class="price">from €14,000</span></div>
+        <div class="service"><span class="num">02</span><h3>Print &amp; packaging</h3><p>Books, catalogues, labels and objects, developed with trusted printers from paper choice to press check.</p><span class="price">from €8,500</span></div>
+        <div class="service"><span class="num">03</span><h3>Digital spaces</h3><p>Editorial websites, portfolios and small interactive catalogues designed and built in-house.</p><span class="price">from €16,000</span></div>
+        <div class="service"><span class="num">04</span><h3>Art direction</h3><p>Photography, illustration and campaign direction for launches, exhibitions and seasonal editions.</p><span class="price">by arrangement</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="portrait"><svg viewBox="0 0 240 280" role="img" aria-label="Illustrated studio portrait"><rect width="240" height="280" fill="#dfd6c6"/><circle cx="120" cy="96" r="42" fill="#b9a891"/><path d="M38 280 Q44 178 120 178 Q196 178 202 280 Z" fill="#34302c"/><path d="M78 96 Q82 48 120 48 Q158 48 162 96 Q150 70 120 72 Q90 70 78 96 Z" fill="#3a332c"/><circle cx="106" cy="96" r="2.5" fill="#2c2721"/><circle cx="134" cy="96" r="2.5" fill="#2c2721"/><path d="M110 116 Q120 122 130 116" stroke="#6f5a48" stroke-width="2" fill="none"/><rect x="16" y="16" width="208" height="248" fill="none" stroke="#8e8371" stroke-dasharray="3 4"/></svg></div>
+      <div><div class="kicker">The studio</div><h2>Founded in 2019 by Mira Kova and Tomás Lind.</h2><p>We work from a bright second-floor room in Copenhagen and a smaller outpost in Lisbon. Our practice sits somewhere between a traditional design office and a print workshop: we draw, we make, we visit the press, and we stay involved after launch.</p><p>We believe a good identity is not loud. It is specific, repeatable and generous enough for the people who use it to make it their own.</p>
+        <div class="stats"><div><b>28</b><span>Projects shipped</span></div><div><b>06</b><span>Countries</span></div><div><b>02</b><span>Studios</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap"><div class="kicker" style="color:var(--terra)">Inquiries · 2026 / 2027</div><h2>Tell us what you're making.</h2><p>We reply to every serious inquiry within three working days. Include a timeline, a rough budget and what success would look like.</p>
+      <form class="form" id="inquiry-form">
+        <div><label>Your name</label><input required placeholder="Mira Kova"></div>
+        <div><label>Email</label><input required type="email" placeholder="you@studio.example"></div>
+        <div><label>Project type</label><select><option>Identity system</option><option>Print or packaging</option><option>Digital space</option><option>Art direction</option></select></div>
+        <div><label>Target start</label><select><option>Within a month</option><option>1–3 months</option><option>3–6 months</option><option>Just exploring</option></select></div>
+        <div class="full"><label>Brief</label><textarea rows="4" required placeholder="A few sentences about the project, the people involved, and what you need from us…"></textarea></div>
+        <button type="submit">Send inquiry ↗</button>
+      </form>
+      <p id="form-note" style="margin-top:14px;color:var(--terra);font-size:13px" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><div class="foot">
+  <div><div class="brand" style="color:var(--cream);margin-bottom:12px"><span class="k">K</span>Studio Kova</div><p style="margin:0;max-width:34ch">An independent design practice working across identity, print and digital spaces.</p></div>
+  <div><h4>Studios</h4><a href="#contact">Bredgade 41, 3. sal</a><a href="#contact">1260 Copenhagen K</a><a href="#contact">Rua da Boavista 88, Lisboa</a></div>
+  <div><h4>Elsewhere</h4><a href="#work">Selected work</a><a href="#about">Studio notes</a><a href="#contact">hello@studiokova.example</a><a href="#top">Instagram · Are.na</a></div>
+</div><div class="foot-b"><span>© 2026 Studio Kova ApS</span><span>Set in Georgia &amp; system sans · Printed on uncoated stock</span></div></div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-box"><button class="modal-close" id="modal-close">Close ×</button><div class="kicker" id="m-cat"></div><h3 id="m-title"></h3><p id="m-note"></p><div class="detail-list"><div><b>Year</b><span id="m-year"></span></div><div><b>Scope</b><span id="m-scope"></span></div></div><a href="#contact" class="mail" id="m-cta" style="border-bottom:1px solid var(--terra);padding-bottom:3px;font-weight:600;font-size:13px">Discuss a similar project ↗</a></div></div>
+<script>
+(function(){
+  var cards=document.querySelectorAll('.card'),modal=document.getElementById('modal');
+  document.querySelectorAll('[data-filter]').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('[data-filter]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+      var f=b.getAttribute('data-filter');
+      cards.forEach(function(c){c.style.display=(f==='all'||c.getAttribute('data-cat')===f)?'':'none'});
+    });
+  });
+  cards.forEach(function(c){c.addEventListener('click',function(){
+    document.getElementById('m-cat').textContent=c.querySelector('.cat').textContent;
+    document.getElementById('m-title').textContent=c.getAttribute('data-title');
+    document.getElementById('m-note').textContent=c.getAttribute('data-note');
+    document.getElementById('m-year').textContent=c.getAttribute('data-year');
+    document.getElementById('m-scope').textContent=c.getAttribute('data-scope');
+    modal.classList.add('open');
+  })});
+  document.getElementById('modal-close').addEventListener('click',function(){modal.classList.remove('open')});
+  document.getElementById('m-cta').addEventListener('click',function(){modal.classList.remove('open')});
+  modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open')});
+  document.getElementById('inquiry-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    document.getElementById('form-note').textContent='Thank you — your inquiry has been noted. We will write back within three working days.';
+    this.reset();
+  });
+})();
+</script>
+</body>
+</html>

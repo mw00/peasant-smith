@@ -1,5 +1,0 @@
-TITLE: Memory Constellation
-PROMPT: Turn a memory matching game into a night-sky chart: sixteen cards with engraved astrolabe backs, and when turned over each reveals a distinct constellation of linked stars and its name in small serif capitals. When two matching cards are found, a dotted golden line should arc across the chart between them as if the stars were being joined into one figure. Keep a restrained midnight indigo palette with dust grain and faint coordinate grid, and allow both pointer selection and keyboard cursor play.
-DESCRIPTION: A sixteen-card constellation matching game with astrolabe card backs, eight hand-drawn star patterns, flip animations, luminous pair arcs, star dust and turn tracking.
-TECHNIQUES: Canvas 2D, scaleX card flip interpolation, constellation graph rendering, dotted bezier pair links, astrolabe line work, celestial dust field
-INTERACTION: Click or tap cards to turn them; arrow keys move a highlight and Enter or Space flips; the button or R recharts a fresh shuffled sky.

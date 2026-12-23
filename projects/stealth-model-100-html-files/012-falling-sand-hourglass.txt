@@ -1,5 +1,0 @@
-TITLE: Hourglass
-PROMPT: A warm brass-and-wood hourglass standing on a dark table under a low lamp, filled with fine ochre sand that narrows through the waist into a slender falling stream and gathers into a cone below. The grains must settle with a believable angle of repose, the glass should carry soft curved highlights, and turning the vessel should reverse the flow with a satisfying mechanical weight.
-DESCRIPTION: A cellular-automaton granular simulation constrained to a mathematical hourglass mask, with randomized vertical and diagonal settling rules, multiple sand tones, brass caps and posts, and a 180-degree flip animation.
-TECHNIQUES: Cellular-automaton sand physics, angle of repose via diagonal relaxation, parametric glass mask, pixel grain buffer, brass shading
-INTERACTION: Click the glass to turn the hourglass over, drag inside to add sand, scroll to widen or narrow the neck, and press R to refill.

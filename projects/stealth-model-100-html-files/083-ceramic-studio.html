@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln &amp; Clay</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#efeae0;color:#302b27;font-family:Arial,Helvetica,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#a44f36;font-weight:bold}
+header{background:#efeae0;border-bottom:1px solid #d3c9b9;position:sticky;top:0;z-index:15}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:15px 0;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:11px}
+.mark svg{flex:none}
+.mark b{font-family:Georgia,"Times New Roman",serif;font-size:25px;font-weight:normal;letter-spacing:.01em;line-height:1}
+.mark small{display:block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#8a7f72;margin-top:3px}
+nav{display:flex;gap:22px;flex-wrap:wrap;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+nav a{padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:#a44f36;color:#a44f36}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;padding:66px 0 60px;border-bottom:1px solid #d3c9b9;align-items:center}
+.hero>*{min-width:0}
+.serif{font-family:Georgia,"Times New Roman",serif;font-weight:normal}
+.hero h1{font-size:clamp(38px,6vw,70px);line-height:1.02;margin:14px 0 20px;letter-spacing:-.025em}
+.hero h1 em{color:#a44f36;font-style:italic}
+.hero p{color:#665d53;max-width:44ch;font-size:16px;margin:0 0 26px}
+.btn{display:inline-block;border:1px solid #302b27;padding:11px 19px;background:none;color:#302b27;cursor:pointer;font-size:11px;letter-spacing:.16em;text-transform:uppercase;transition:background .2s,color .2s}
+.btn:hover{background:#302b27;color:#efeae0}
+.btn.red{background:#a44f36;border-color:#a44f36;color:#fbf8f2}
+.btn.red:hover{background:#853d27}
+.shelf{background:#e4dcd0;padding:26px 24px 20px;position:relative;border:1px solid #cfc4b3;min-width:0}
+.shelf:before{content:"SHELF B · WORKS IN PROGRESS";position:absolute;top:11px;left:18px;font-size:9px;letter-spacing:.18em;color:#8a7f72}
+.pot-line{display:flex;align-items:flex-end;justify-content:center;gap:18px;height:260px;padding-top:30px}
+.pot{display:flex;flex-direction:column;align-items:center;min-width:0}
+.pot svg{max-width:100%;height:auto}
+.plinth{width:100%;height:16px;background:#cfc4b3;border-top:2px solid #b9ac99;margin-top:8px}
+.caption{font-family:Georgia,serif;font-style:italic;font-size:12px;color:#7a6f63;margin-top:12px;text-align:center}
+.section{padding:60px 0;border-bottom:1px solid #d3c9b9}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.shead h2{font-size:clamp(26px,3.6vw,40px);margin:6px 0 0;letter-spacing:-.015em}
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+.filters button{border:1px solid #c4b9a8;background:none;padding:7px 13px;cursor:pointer;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#595046}
+.filters button.on,.filters button:hover{background:#302b27;color:#efeae0;border-color:#302b27}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.piece{background:#f9f6ef;border:1px solid #ddd4c6;padding:16px;display:flex;flex-direction:column}
+.art{height:158px;background:#eee8dc;display:grid;place-items:center;margin-bottom:12px}
+.piece h3{font-family:Georgia,serif;font-size:20px;font-weight:normal;margin:0 0 3px}
+.spec{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#a44f36}
+.piece p{font-size:13px;color:#665d53;margin:9px 0 12px;flex:1}
+.pfoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e3dacc;padding-top:10px;font-family:Georgia,serif;font-size:16px}
+.pfoot span.badge{font-family:Arial,sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#8a7f72}
+.journal{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px}
+.note{border-top:1px solid #c4b9a8;padding:16px 0}
+.note-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;cursor:pointer;background:none;border:0;width:100%;text-align:left;padding:0;color:#302b27}
+.note-head h3{font-family:Georgia,serif;font-size:21px;font-weight:normal;margin:0}
+.note-head .date{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#a44f36;white-space:nowrap}
+.note-body{display:none;margin-top:12px;font-size:13.5px;color:#665d53}
+.note.open .note-body{display:block}
+.firing{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.firing div{background:#e9e2d6;padding:9px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#595046}
+.firing b{display:block;font-family:Georgia,serif;font-size:16px;letter-spacing:0;text-transform:none;color:#302b27;margin-top:2px;font-weight:normal}
+.workshops{display:grid;grid-template-columns:.95fr 1.05fr;gap:40px}
+.session{display:block;border:1px solid #d3c9b9;background:#f9f6ef;padding:13px 15px;margin-bottom:9px;cursor:pointer}
+.session input{margin-right:9px;accent-color:#a44f36}
+.session b{font-size:14px}
+.session small{display:block;color:#8a7f72;font-size:11px;margin-left:25px}
+form{background:#f9f6ef;border:1px solid #d3c9b9;padding:24px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#7a6f63;margin-bottom:5px}
+input,select{width:100%;padding:10px;border:1px solid #cfc4b3;background:#fffdf8;color:#302b27}
+.field{margin-bottom:14px}
+#ack{display:none;margin-top:14px;padding:12px;background:#e7ebe2;border-left:3px solid #59704d;font-size:13px;color:#33452c}
+footer{background:#302b27;color:#e9e2d6;padding:42px 0 24px;font-size:13px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+footer h4{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#d7957e;margin:0 0 10px}
+footer p{color:#c4baae;margin:0 0 8px}
+footer a{border-bottom:1px dotted #8f8478}
+.fbot{border-top:1px solid #4b443d;margin-top:26px;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9d9388}
+@media(max-width:860px){.hero,.journal,.workshops,.foot{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.section{padding:44px 0}}
+@media(max-width:520px){.gallery{grid-template-columns:1fr}.firing,.f2{grid-template-columns:1fr}}
+@media(max-width:400px){.wrap{padding:0 15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="mark" href="#top"><svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path d="M10 5c0 5 3 6 3 10 0 3-3 5-3 8 0 5 4 9 7 11 3-2 7-6 7-11 0-3-3-5-3-8 0-4 3-5 3-10" fill="none" stroke="#a44f36" stroke-width="1.8"/><path d="M8 35h18" stroke="#302b27" stroke-width="1.5"/></svg><span><b class="serif">Kiln &amp; Clay</b><small>Ceramic studio · Shelf &amp; firing</small></span></a>
+  <nav><a href="#collection">Collection</a><a href="#journal">Kiln journal</a><a href="#workshops">Workshops</a><a href="#studio">Studio</a></nav>
+</div></header>
+<main id="top">
+<section class="wrap hero">
+  <div><div class="eyebrow">Hand-thrown in Hastings · since 2013</div>
+  <h1 class="serif">Objects that hold <em>the heat</em> of the hand.</h1>
+  <p>Every bowl, jug and vase in our shed is thrown from locally dug stoneware, trimmed while leather-hard, and fired in a small gas kiln we tend through the night. Slightly uneven on purpose; made to be used every day.</p>
+  <div style="display:flex;gap:11px;flex-wrap:wrap"><a class="btn red" href="#collection">See this month's shelf</a><a class="btn" href="#workshops">Book a workshop</a></div>
+  <p style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a7f72;margin-top:24px">Next firing: 18 January · cone 6 reduction · 24 pieces</p></div>
+  <div class="shelf"><div class="eyebrow">Shelf B · works in progress</div>
+    <div class="pot-line">
+      <div class="pot"><svg width="86" height="150" viewBox="0 0 86 150" aria-hidden="true"><path d="M22 28h42c0 18 14 28 14 56 0 30-14 48-35 48S8 114 8 84c0-28 14-38 14-56z" fill="#b57b5b" stroke="#6e4934" stroke-width="1.5"/><path d="M22 28c0 8 42 8 42 0" fill="none" stroke="#6e4934"/><path d="M10 77c20 8 46 8 66 0M14 99c18 6 40 6 58 0" fill="none" stroke="#d8b294" stroke-width="2" opacity=".7"/></svg></div>
+      <div class="pot"><svg width="110" height="170" viewBox="0 0 110 170" aria-hidden="true"><path d="M34 12h42v18c0 18 20 28 20 62 0 42-18 60-41 60s-41-18-41-60c0-34 20-44 20-62z" fill="#d8cbb5" stroke="#8c7d66" stroke-width="1.5"/><path d="M34 12c0 7 42 7 42 0" fill="none" stroke="#8c7d66"/><path d="M12 92c28 12 58 12 86 0" fill="none" stroke="#a44f36" stroke-width="3" opacity=".55"/></svg></div>
+      <div class="pot"><svg width="70" height="115" viewBox="0 0 70 115" aria-hidden="true"><ellipse cx="35" cy="22" rx="26" ry="8" fill="#8a9480" stroke="#4f5947" stroke-width="1.5"/><path d="M9 22c0 40 6 76 26 76s26-36 26-76" fill="#8a9480" stroke="#4f5947" stroke-width="1.5"/><path d="M11 45c16 8 32 8 48 0" fill="none" stroke="#c8d0bd" stroke-width="2"/></svg></div>
+    </div>
+    <div class="plinth"></div>
+    <div class="caption">Left to right: Ash-glaze jar · Iron-spotted vase · Moss tea bowl</div>
+  </div>
+</section>
+<section class="section" id="collection"><div class="wrap">
+  <div class="shead"><div><div class="eyebrow">01 / Available now</div><h2 class="serif">The winter shelf</h2></div>
+  <div class="filters" id="filters"><button class="on" data-type="all">Everything</button><button data-type="bowl">Bowls</button><button data-type="vase">Vases</button><button data-type="table">Tableware</button></div></div>
+  <div class="gallery" id="gallery">
+    <article class="piece" data-type="bowl"><div class="art"><svg width="130" height="100" viewBox="0 0 130 100" aria-hidden="true"><path d="M12 30h106c-2 42-22 58-53 58S14 72 12 30z" fill="#8a9480" stroke="#4f5947" stroke-width="1.5"/><ellipse cx="65" cy="30" rx="53" ry="10" fill="#aab5a0" stroke="#4f5947" stroke-width="1.5"/></svg></div><h3>Moss Tea Bowl</h3><div class="spec">Speckled stoneware · Moss ash</div><p>Thumb-print foot ring, generous lip. Glaze breaks warm over the rim where the ash thins.</p><div class="pfoot">£38 <span class="badge">Ø 13 cm · 1 of 6</span></div></article>
+    <article class="piece" data-type="vase"><div class="art"><svg width="100" height="120" viewBox="0 0 100 120" aria-hidden="true"><path d="M36 10h28l-2 24c14 10 22 24 22 44 0 26-16 38-34 38s-34-12-34-38c0-20 8-34 22-44z" fill="#d8cbb5" stroke="#8c7d66" stroke-width="1.5"/><path d="M36 10c0 6 28 6 28 0" fill="none" stroke="#8c7d66"/></svg></div><h3>Iron-Spotted Vase</h3><div class="spec">Buff stoneware · Iron slip</div><p>Tall enough for a handful of winter branches; the iron speckle blooms like rain on plaster.</p><div class="pfoot">£64 <span class="badge">H 24 cm · 1 of 3</span></div></article>
+    <article class="piece" data-type="table"><div class="art"><svg width="130" height="100" viewBox="0 0 130 100" aria-hidden="true"><path d="M16 26h98l-8 60H24z" fill="#b57b5b" stroke="#6e4934" stroke-width="1.5"/><ellipse cx="65" cy="26" rx="49" ry="9" fill="#cda082" stroke="#6e4934" stroke-width="1.5"/><path d="M22 58c26 8 60 8 86 0" fill="none" stroke="#f0d5bd" stroke-width="2"/></svg></div><h3>Serving Bowl, No. 12</h3><div class="spec">Red clay · Oatmeal glaze</div><p>Deep enough for a winter stew, light enough to pass around a crowded table with both hands.</p><div class="pfoot">£72 <span class="badge">Ø 26 cm · unique</span></div></article>
+    <article class="piece" data-type="table"><div class="art"><svg width="100" height="120" viewBox="0 0 100 120" aria-hidden="true"><path d="M28 16h44l-4 88H32z" fill="#d8cbb5" stroke="#8c7d66" stroke-width="1.5"/><ellipse cx="50" cy="16" rx="22" ry="7" fill="#e7dcc8" stroke="#8c7d66" stroke-width="1.5"/><path d="M72 36c18 2 18 34 0 36" fill="none" stroke="#8c7d66" stroke-width="4"/></svg></div><h3>Everyday Jug</h3><div class="spec">Buff stoneware · Clear ash</div><p>Pours without a drip, holds a full pint, and feels balanced even when you are half asleep.</p><div class="pfoot">£46 <span class="badge">1.1 L · 1 of 8</span></div></article>
+    <article class="piece" data-type="bowl"><div class="art"><svg width="130" height="95" viewBox="0 0 130 95" aria-hidden="true"><path d="M18 32h94c-4 34-20 48-47 48S22 66 18 32z" fill="#d8cbb5" stroke="#8c7d66" stroke-width="1.5"/><ellipse cx="65" cy="32" rx="47" ry="8" fill="#e9dfcc" stroke="#8c7d66" stroke-width="1.5"/><path d="M30 52c22 8 48 8 70 0" fill="none" stroke="#a44f36" stroke-width="2" opacity=".6"/></svg></div><h3>Breakfast Bowl</h3><div class="spec">Buff stoneware · Iron band</div><p>A wide, low bowl with a brushed iron stripe. Made in a set of four, sold singly or together.</p><div class="pfoot">£32 <span class="badge">Ø 17 cm · 1 of 12</span></div></article>
+    <article class="piece" data-type="vase"><div class="art"><svg width="100" height="120" viewBox="0 0 100 120" aria-hidden="true"><ellipse cx="50" cy="16" rx="16" ry="6" fill="#5d574d" stroke="#3a352e" stroke-width="1.5"/><path d="M36 16c0 22-18 28-18 58 0 24 14 36 32 36s32-12 32-36c0-30-18-36-18-58" fill="#5d574d" stroke="#3a352e" stroke-width="1.5"/></svg></div><h3>Cinder Bud Vase</h3><div class="spec">Dark stoneware · Tenmoku</div><p>Glossy black-brown with a rusty halo at the shoulder. Best with one stem, or none at all.</p><div class="pfoot">£42 <span class="badge">H 17 cm · 1 of 5</span></div></article>
+  </div>
+</div></section>
+<section class="section" id="journal"><div class="wrap journal">
+  <div><div class="eyebrow">02 / Kiln journal</div><h2 class="serif" style="font-size:clamp(26px,3.6vw,38px);margin:6px 0 14px">Notes from the fire</h2><p style="color:#665d53;font-size:14.5px">We keep a log for every firing: weather, clay batch, reduction timing, and what surprised us when the lid came off. Open an entry for the details.</p></div>
+  <div id="journalList">
+    <div class="note open"><button class="note-head"><h3>Firing 091 · The long reduction</h3><span class="date">12 Dec</span></button><div class="note-body"><p>Held reduction from cone 010 to cone 6 with the damper closed two turns. The ash glazes went honey-gold on the front row and stayed pale green at the back — a reminder that a kiln has its own weather. One jar slumped onto the shelf; the rest came out singing.</p><div class="firing"><div>Top temp<b>1222 °C</b></div><div>Atmosphere<b>Reduction</b></div><div>Yield<b>21 / 24</b></div></div></div></div>
+    <div class="note"><button class="note-head"><h3>Firing 090 · Testing local ash</h3><span class="date">28 Nov</span></button><div class="note-body"><p>Sieved ash from the apple orchard behind the shed, washed three times and blended 40/40/20 with feldspar and whiting. At 1 mm thick it crawls beautifully; at 2 mm it runs straight for the kiln floor. Six test tiles now live by the door.</p><div class="firing"><div>Top temp<b>1218 °C</b></div><div>Atmosphere<b>Neutral</b></div><div>Yield<b>18 / 18</b></div></div></div></div>
+    <div class="note"><button class="note-head"><h3>Firing 089 · First winter bisque</h3><span class="date">09 Nov</span></button><div class="note-body"><p>Damp winters mean the greenware sits an extra four days on the rack before bisque. Slow candling overnight prevented any cracking. The red clay bowls took the oatmeal glaze better than expected this time.</p><div class="firing"><div>Top temp<b>998 °C</b></div><div>Atmosphere<b>Oxidation</b></div><div>Yield<b>30 / 30</b></div></div></div></div>
+  </div>
+</div></section>
+<section class="section" id="workshops"><div class="wrap workshops">
+  <div><div class="eyebrow">03 / Get your hands muddy</div><h2 class="serif" style="font-size:clamp(26px,3.6vw,38px);margin:6px 0 14px">Workshops at the shed</h2><p style="color:#665d53;font-size:14.5px">Small groups of six, aprons and clay included, tea brewed constantly. No experience needed; we will forgive your first lopsided cylinder.</p>
+  <form id="bookForm" style="margin-top:20px" novalidate>
+    <label>Choose a session</label>
+    <label class="session"><input type="radio" name="sess" value="Wheel Throwing · Saturday 24 Jan · £65" checked><b>Wheel Throwing</b><small>Saturday 24 Jan · 10:00–13:00 · 2 seats left · £65</small></label>
+    <label class="session"><input type="radio" name="sess" value="Handbuilding · Sunday 8 Feb · £55"><b>Handbuilding &amp; Pinch Pots</b><small>Sunday 8 Feb · 14:00–17:00 · 4 seats left · £55</small></label>
+    <label class="session"><input type="radio" name="sess" value="Glaze Lab · Saturday 21 Feb · £48"><b>Glaze Mixing Lab</b><small>Saturday 21 Feb · 10:00–12:30 · 5 seats left · £48</small></label>
+    <div class="f2"><div class="field"><label for="name">Your name</label><input id="name" placeholder="Full name"></div><div class="field"><label for="contact">Email</label><input id="contact" type="email" placeholder="you@example.com"></div></div>
+    <button class="btn red" type="submit">Request a place</button><div id="ack" role="status"></div>
+  </form></div>
+  <div style="background:#e4dcd0;border:1px solid #cfc4b3;padding:24px;align-self:start">
+    <div class="eyebrow">What happens on the day</div>
+    <h3 class="serif" style="font-size:26px;font-weight:normal;margin:6px 0 14px">From lump to shelf</h3>
+    <p style="font-size:14px;color:#665d53">You arrive to a wedged ball of stoneware and a wheel set up and waiting. We spend the first twenty minutes on centring, then you make two or three pieces at your own pace. We trim, glaze and fire everything for you; collect four weeks later, or we can post it.</p>
+    <ul style="font-size:13.5px;color:#595046;padding-left:18px;line-height:2"><li>All tools, aprons and clay provided</li><li>Firing and glazing included in the fee</li><li>Sturdy footwear recommended</li><li>Under-14s welcome with an adult</li><li>Tea, coffee and seed cake on the house</li></ul>
+    <div style="border-top:1px solid #cfc4b3;margin-top:18px;padding-top:14px;font-family:Georgia,serif;font-style:italic;font-size:13px;color:#7a6f63">“Nobody makes a straight pot on their first try. That is the whole point.” — Nell Barrow, potter</div>
+  </div>
+</div></section>
+</main>
+<footer id="studio"><div class="wrap"><div class="foot">
+  <div><h4>Kiln &amp; Clay</h4><p>The Old Shed, 22 Coastguard Lane<br>Hastings TN34 3RG</p><p>Studio open Thu–Sun 10:00–17:00<br>Firing nights are always elsewhere</p></div>
+  <div><h4>Explore</h4><p><a href="#collection">Winter shelf</a><br><a href="#journal">Kiln journal</a><br><a href="#workshops">Workshops</a><br><a href="#top">Back to top</a></p></div>
+  <div><h4>Commissions</h4><p>We take a handful of tableware commissions each year for restaurants and long-established kitchens. Write with a note about your space and a rough headcount.</p></div>
+</div><div class="fbot"><span>Thrown, trimmed, fired · Hastings, England</span><span>© Kiln &amp; Clay · Studio ledger 2026</span></div></div></footer>
+<script>(()=>{
+  var f=document.getElementById('filters'),p=[].slice.call(document.querySelectorAll('#gallery .piece'));
+  f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(f.children,function(x){x.classList.toggle('on',x===b)});var t=b.getAttribute('data-type');p.forEach(function(c){c.style.display=(t==='all'||c.getAttribute('data-type')===t)?'flex':'none'})});
+  var j=document.getElementById('journalList');
+  j.addEventListener('click',function(e){var b=e.target.closest('.note-head');if(!b)return;var n=b.parentElement,note=n.querySelector('.note-body');[].forEach.call(j.querySelectorAll('.note'),function(x){x.classList.remove('open')});n.classList.add('open')});
+  var form=document.getElementById('bookForm'),ack=document.getElementById('ack');
+  form.addEventListener('submit',function(e){e.preventDefault();var name=document.getElementById('name').value.trim(),mail=document.getElementById('contact').value.trim(),sess=form.querySelector('input[name="sess"]:checked').value;
+    if(!name||mail.indexOf('@')<0){ack.style.display='block';ack.style.background='#f5e2dc';ack.style.borderColor='#a44f36';ack.style.color='#7b3523';ack.textContent='Please add your name and a valid email so we can hold a seat.';return}
+    ack.style.display='block';ack.style.background='#e7ebe2';ack.style.borderColor='#59704d';ack.style.color='#33452c';
+    ack.textContent='Thank you, '+name+'. Your request for '+sess+' is in the studio diary — we will email the directions and a seashell knob for your first pot.';
+  });
+})();</script>
+</body>
+</html>

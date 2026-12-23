@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dog-Eared Page</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f8f3e7;color:#1b2b3d;font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.sans{font-family:"Trebuchet MS",Arial,sans-serif}
+.cap{font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.17em;text-transform:uppercase}
+.masthead{border-bottom:4px double #1b2b3d;background:#f8f3e7;position:sticky;top:0;z-index:20}
+.mast-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid #c9c1ae;color:#6c6658}
+.mast-main{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:10px 0 12px;flex-wrap:wrap}
+.logo{font-size:clamp(22px,3.4vw,32px);letter-spacing:-.02em;line-height:1}
+.logo i{color:#b34a35}
+.logo small{display:block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#6c6658;margin-top:4px}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{font-family:"Trebuchet MS",Arial,sans-serif;font-size:11px;letter-spacing:.11em;text-transform:uppercase;border-bottom:2px solid transparent;padding:3px 0}
+nav a:hover{border-color:#b34a35;color:#b34a35}
+.hero{padding:50px 0 46px;border-bottom:2px solid #1b2b3d;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(36px,5.5vw,62px);font-weight:normal;line-height:1.04;margin:10px 0 18px;letter-spacing:-.02em}
+.hero h1 em{color:#b34a35;font-style:italic}
+.hero p{font-size:16px;color:#475465;max-width:46ch;margin:0 0 24px}
+.btn{display:inline-block;border:1.5px solid #1b2b3d;padding:10px 18px;background:none;color:#1b2b3d;cursor:pointer;font-family:"Trebuchet MS",Arial,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.btn:hover{background:#1b2b3d;color:#f8f3e7}
+.btn.red{background:#b34a35;border-color:#b34a35;color:#fff8ec}
+.btn.red:hover{background:#923825}
+.stack{display:flex;align-items:flex-end;justify-content:center;gap:8px;height:260px;background:#ece4d2;border:1px solid #c9c1ae;padding:22px;position:relative}
+.stack:before{content:"USED, LOVED, RE-SHELVED";position:absolute;top:10px;left:12px;color:#8d8574}
+.spine{width:44px;border:1px solid rgba(0,0,0,.25);box-shadow:4px 4px 8px rgba(27,43,61,.18);display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;letter-spacing:.08em;padding:10px 0;text-align:center}
+.s1{height:186px;background:#b34a35;color:#fff4e2}
+.s2{height:212px;background:#d99b2b;color:#1b2b3d}
+.s3{height:170px;background:#1b2b3d;color:#f8f3e7}
+.s4{height:200px;background:#5d7a68;color:#f8f3e7}
+.s5{height:158px;background:#e8d9b8;color:#1b2b3d}
+.section{padding:52px 0;border-bottom:1px solid #c9c1ae}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.shead h2{font-weight:normal;font-size:clamp(25px,3.4vw,36px);margin:5px 0 0}
+.shead .accent{color:#b34a35}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pick{background:#fffcf3;border:1px solid #d5ccb8;padding:18px;display:flex;gap:16px}
+.cover{width:86px;min-width:86px;height:124px;background:#1b2b3d;color:#f8f3e7;padding:10px;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;line-height:1.25;position:relative;box-shadow:3px 3px 0 #c9c1ae}
+.cover.c2{background:#b34a35}.cover.c3{background:#4f6c5b}
+.cover b{font-size:12px;font-weight:normal}
+.pick h3{font-size:18px;font-weight:normal;margin:0 0 3px}
+.pick .by{font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#b34a35}
+.pick p{font-size:13px;color:#475465;margin:9px 0 0}
+.events{border-top:2px solid #1b2b3d}
+.event{display:grid;grid-template-columns:90px 1fr auto;gap:16px;align-items:center;padding:15px 0;border-bottom:1px solid #ddd5c3}
+.date-box{background:#1b2b3d;color:#f8f3e7;text-align:center;padding:7px 4px}
+.date-box b{display:block;font-size:20px;line-height:1}
+.date-box span{font-family:"Trebuchet MS",Arial,sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+.event h3{font-size:18px;font-weight:normal;margin:0 0 2px}
+.event p{font-size:13px;color:#5d6673;margin:0}
+.event button{border:1px solid #b34a35;color:#b34a35;background:none;padding:7px 12px;cursor:pointer;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.event button:hover{background:#b34a35;color:#fff}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.searchbar input{flex:1;min-width:200px;padding:10px 12px;border:1.5px solid #1b2b3d;background:#fffcf3;color:#1b2b3d}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid #b9b09d;background:none;padding:7px 11px;cursor:pointer;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#475465}
+.chip.on,.chip:hover{background:#1b2b3d;color:#f8f3e7;border-color:#1b2b3d}
+.catalog{border-top:1px solid #1b2b3d}
+.bookrow{display:grid;grid-template-columns:1.5fr 1fr 90px;gap:12px;padding:11px 8px;border-bottom:1px solid #ddd5c3;align-items:baseline;font-size:14px}
+.bookrow:nth-child(even){background:#f1ead9}
+.bookrow b{font-weight:normal}
+.bookrow .author{color:#5d6673;font-style:italic}
+.bookrow .genre{font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#b34a35}
+.bookrow .price{text-align:right}
+#count{font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6c6658;margin:10px 0 0}
+.members{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tier{border:1.5px solid #1b2b3d;padding:20px;background:#fffcf3;display:flex;flex-direction:column}
+.tier.featured{background:#1b2b3d;color:#f8f3e7}
+.tier h3{font-weight:normal;font-size:23px;margin:6px 0}
+.tier .cost{font-size:32px;margin-bottom:12px}
+.tier .cost small{font-size:12px;color:#6c6658}
+.tier.featured .cost small{color:#b9c3cc}
+.tier p{font-size:13.5px;flex:1;margin:0 0 16px;color:#475465}
+.tier.featured p{color:#d1d9e0}
+.tier button{width:100%}
+#memberMsg{display:none;margin-top:16px;padding:12px 14px;background:#e4ecdf;border-left:3px solid #5d7a68;font-size:13.5px;color:#28452e}
+footer{background:#1b2b3d;color:#e8e1d0;padding:40px 0 24px;font-size:13px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px}
+footer h4{color:#d99b2b;margin:0 0 10px}
+footer p{color:#c3cbd2;margin:0 0 8px}
+footer a{border-bottom:1px dotted #8899a8}
+.fbot{border-top:1px solid #33475c;margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9aa8b5}
+@media(max-width:860px){.hero,.picks,.members,.foot{grid-template-columns:1fr}.section{padding:40px 0}}
+@media(max-width:520px){.event{grid-template-columns:70px 1fr}.event button{grid-column:2;justify-self:start}.bookrow{grid-template-columns:1fr auto}.bookrow .genre{grid-column:1}}
+</style>
+</head>
+<body>
+<div class="masthead"><div class="wrap">
+  <div class="mast-top cap"><span>Independent booksellers since 1988</span><span>Open every day · 09:30–19:00</span></div>
+  <div class="mast-main"><a class="logo" href="#top">The <i>Dog-Eared</i> Page<small>Fiction, poetry &amp; second-hand bargains</small></a>
+  <nav><a href="#picks">Staff picks</a><a href="#events">Events</a><a href="#catalog">Catalog</a><a href="#membership">Membership</a></nav></div>
+</div></div>
+<main id="top"><section class="wrap hero">
+  <div><div class="cap" style="color:#b34a35">Shelf no. 1 · A shop with a pencil behind the counter</div>
+  <h1>Books that have been <em>loved</em> before you.</h1>
+  <p>We buy, shelve and recommend new and second-hand books from a tall, creaky corner shop. Margins are pencilled in, jackets are a little faded, and the coffee pot is always on.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn red" href="#catalog">Search the catalog</a><a class="btn" href="#events">What's on this month</a></div>
+  <p class="cap" style="color:#6c6658;margin-top:22px">17,400 volumes on the shelves · 6 cats in residence</p></div>
+  <div class="stack" aria-label="Illustration of five book spines"><div class="spine s1">The Shipping News</div><div class="spine s2">A Pattern of Roses</div><div class="spine s3">Winter Equal</div><div class="spine s4">Small Hours</div><div class="spine s5">Letters to a Young Gardener</div></div>
+</section>
+<section class="section" id="picks"><div class="wrap">
+  <div class="shead"><div><div class="cap" style="color:#b34a35">01 / From the counter</div><h2>Staff picks <span class="accent">for January</span></h2></div><p style="max-width:36ch;font-size:14px;color:#5d6673">No algorithms here — just three people who read too much and argue politely.</p></div>
+  <div class="picks">
+    <article class="pick"><div class="cover"><span class="cap">Faber-ish</span><b>THE SALT<br>WALK</b><span>M. Harrow</span></div><div><div class="by">Chosen by Priya</div><h3>The Salt Walk</h3><p>“I read the last forty pages on a train and missed my stop on purpose. Quiet, coastal, and quietly devastating.”</p><p class="cap" style="color:#6c6658;margin-top:10px">Hardback · £14.99</p></div></article>
+    <article class="pick"><div class="cover c2"><span class="cap">Second-hand</span><b>NOTES FROM<br>A SMALL<br>TOWN</b><span>R. Bell</span></div><div><div class="by">Chosen by Tom</div><h3>Notes from a Small Town</h3><p>“A 1974 edition with a bus timetable tucked inside. Buy it for the footnotes; stay for the argument in chapter six.”</p><p class="cap" style="color:#6c6658;margin-top:10px">1974 · £6.50</p></div></article>
+    <article class="pick"><div class="cover c3"><span class="cap">Poetry</span><b>WINTER<br>ORCHARD</b><span>E. Maw</span></div><div><div class="by">Chosen by June</div><h3>Winter Orchard</h3><p>“Short poems that smell of frost and coal smoke. Keep it by the bed and read one a night, slowly.”</p><p class="cap" style="color:#6c6658;margin-top:10px">Pamphlet · £9.00</p></div></article>
+  </div>
+</div></section>
+<section class="section" id="events"><div class="wrap">
+  <div class="shead"><div><div class="cap" style="color:#b34a35">02 / The back room</div><h2>Events &amp; readings</h2></div><p style="font-size:13px;color:#5d6673">Free unless noted. Fold a chair out from the wall and bring a friend.</p></div>
+  <div class="events">
+    <div class="event"><div class="date-box"><b>09</b><span>Jan · Fri</span></div><div><h3>First Friday: read aloud night</h3><p>Bring a page you love — yours or someone else's — and read it to twelve patient strangers. Tea at 18:15.</p></div><button data-event="First Friday: read aloud night">Reserve seat</button></div>
+    <div class="event"><div class="date-box"><b>17</b><span>Jan · Sat</span></div><div><h3>M. Harrow in conversation</h3><p>Author of <em>The Salt Walk</em> talks tide tables, notebooks and why she writes standing up. £5, redeemable against a book.</p></div><button data-event="M. Harrow in conversation">Reserve seat</button></div>
+    <div class="event"><div class="date-box"><b>28</b><span>Jan · Wed</span></div><div><h3>Repair a paperback clinic</h3><p>Bring a broken spine; we have glue, bone folders and a steady hand. Drop in any time between 17:00 and 19:00.</p></div><button data-event="Repair a paperback clinic">Reserve seat</button></div>
+    <div class="event"><div class="date-box"><b>07</b><span>Feb · Sat</span></div><div><h3>Small press swap</h3><p>Trade a pamphlet for a pamphlet. Six local presses will have tables in the back room from midday.</p></div><button data-event="Small press swap">Reserve seat</button></div>
+  </div><div id="eventMsg" style="display:none;margin-top:14px;padding:11px 14px;background:#e8eee4;border-left:3px solid #5d7a68;font-size:13.5px;color:#2b462f"></div>
+</div></section>
+<section class="section" id="catalog"><div class="wrap">
+  <div class="shead"><div><div class="cap" style="color:#b34a35">03 / Browse the shelves</div><h2>Catalog search</h2></div><div class="cap" id="count">Showing 8 of 8 titles</div></div>
+  <div class="searchbar"><input id="q" type="search" placeholder="Search by title, author or a subject…" aria-label="Search catalog"><div class="chips" id="genres"><button class="chip on" data-g="all">All</button><button class="chip" data-g="Fiction">Fiction</button><button class="chip" data-g="Poetry">Poetry</button><button class="chip" data-g="History">History</button><button class="chip" data-g="Nature">Nature</button></div></div>
+  <div class="catalog" id="bookList">
+    <div class="bookrow" data-g="Fiction"><b>The Salt Walk</b><span class="author">M. Harrow</span><span class="genre">Fiction</span><span class="price">£14.99</span></div>
+    <div class="bookrow" data-g="History"><b>Notes from a Small Town</b><span class="author">R. Bell</span><span class="genre">History</span><span class="price">£6.50</span></div>
+    <div class="bookrow" data-g="Poetry"><b>Winter Orchard</b><span class="author">E. Maw</span><span class="genre">Poetry</span><span class="price">£9.00</span></div>
+    <div class="bookrow" data-g="Nature"><b>A Field Guide to Puddles</b><span class="author">C. Larkin</span><span class="genre">Nature</span><span class="price">£11.00</span></div>
+    <div class="bookrow" data-g="Fiction"><b>The Clockmaker's Daughter</b><span class="author">A. Fenwick</span><span class="genre">Fiction</span><span class="price">£4.00</span></div>
+    <div class="bookrow" data-g="History"><b>Maps of Vanished Rivers</b><span class="author">J. Tolhurst</span><span class="genre">History</span><span class="price">£18.00</span></div>
+    <div class="bookrow" data-g="Nature"><b>Hedgerow Almanac</b><span class="author">S. Pike</span><span class="genre">Nature</span><span class="price">£12.50</span></div>
+    <div class="bookrow" data-g="Poetry"><b>Selected Poems 1962–1989</b><span class="author">I. Vale</span><span class="genre">Poetry</span><span class="price">£7.50</span></div>
+  </div><p style="font-size:12.5px;color:#6c6658;margin-top:14px">Can't find it? Write the title on a slip and leave it in the brass box by the till — we hunt second-hand stock every Tuesday.</p>
+</div></section>
+<section class="section" id="membership"><div class="wrap">
+  <div class="shead"><div><div class="cap" style="color:#b34a35">04 / Join the shelf</div><h2>Membership</h2></div><p style="font-size:14px;color:#5d6673">A small yearly fee keeps the independent lamps on and gets you first refusal on new arrivals.</p></div>
+  <div class="members">
+    <div class="tier"><div class="cap" style="color:#b34a35">Reader</div><h3>The Bookmark</h3><div class="cost">£12 <small>/ year</small></div><p>10% off every purchase, a birthday postcard with a hand-picked paperback, and early notice of signings.</p><button class="btn" data-tier="The Bookmark · £12/year">Choose Bookmark</button></div>
+    <div class="tier featured"><div class="cap" style="color:#d99b2b">Most popular</div><h3>The Dog-Ear</h3><div class="cost">£28 <small>/ year</small></div><p>15% off, one reserved copy each month from our staff selection, free wrapping, and a mug that never leaves the counter.</p><button class="btn red" data-tier="The Dog-Ear · £28/year">Choose Dog-Ear</button></div>
+    <div class="tier"><div class="cap" style="color:#b34a35">Patron</div><h3>The First Edition</h3><div class="cost">£60 <small>/ year</small></div><p>20% off, two seats at every author evening, first look at estate collections, and your name in the back-room ledger.</p><button class="btn" data-tier="The First Edition · £60/year">Choose First Edition</button></div>
+  </div><div id="memberMsg" role="status"></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="foot">
+  <div><h4>The Dog-Eared Page</h4><p>41 Lampwick Street<br>Oxford OX1 4LP</p><p>Mon–Sat 09:30–19:00 · Sun 11:00–17:00</p></div>
+  <div><h4>In the shop</h4><p><a href="#picks">Staff picks</a><br><a href="#events">Events calendar</a><br><a href="#catalog">Catalog search</a><br><a href="#membership">Membership</a><br><a href="#top">Back to top</a></p></div>
+  <div><h4>Small print</h4><p>We pay cash for books in good condition and give store credit for boxes. Please do not bring damp encyclopaedias; we have tried.</p></div>
+</div><div class="fbot"><span>Set in Georgia · Shelved by hand</span><span>© The Dog-Eared Page · Est. 1988</span></div></div></footer>
+<script>(()=>{
+  var q=document.getElementById('q'),genres=document.getElementById('genres'),rows=[].slice.call(document.querySelectorAll('#bookList .bookrow')),count=document.getElementById('count'),g='all';
+  function filt(){var term=q.value.trim().toLowerCase(),n=0;rows.forEach(function(r){var ok=(g==='all'||r.getAttribute('data-g')===g)&&r.textContent.toLowerCase().indexOf(term)>=0;r.style.display=ok?'grid':'none';if(ok)n++});count.textContent='Showing '+n+' of '+rows.length+' titles'}
+  q.addEventListener('input',filt);
+  genres.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(genres.children,function(x){x.classList.toggle('on',x===b)});g=b.getAttribute('data-g');filt()});
+  var evMsg=document.getElementById('eventMsg');
+  document.querySelectorAll('[data-event]').forEach(function(b){b.addEventListener('click',function(){evMsg.style.display='block';evMsg.textContent='One seat noted for “'+b.getAttribute('data-event')+'”. Pay at the door; the kettle goes on fifteen minutes before.'})});
+  var mMsg=document.getElementById('memberMsg');
+  document.querySelectorAll('[data-tier]').forEach(function(b){b.addEventListener('click',function(){mMsg.style.display='block';mMsg.textContent='You chose '+b.getAttribute('data-tier')+'. Leave your name at the counter and we will write it into the ledger with a nib, not a ballpoint.'})});
+})();</script>
+</body>
+</html>

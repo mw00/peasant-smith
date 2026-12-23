@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wayfarer</title>
+<style>
+:root{--paper:#f6f0e2;--card:#fffbf1;--ink:#123c42;--muted:#5d7778;--line:#d6ccb5;--ochre:#cf9438;--rust:#b85c3d;--deep:#0d2c31}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.55}
+.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{background:var(--deep);color:var(--paper);border-bottom:4px solid var(--ochre)}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--paper)}
+.brand svg{width:38px;height:38px}
+.brand b{font-family:Georgia,serif;font-size:1.5rem;font-weight:400;letter-spacing:.06em}
+.brand small{display:block;font-family:ui-monospace,monospace;font-size:.6rem;color:#a7c1bf;letter-spacing:.16em;text-transform:uppercase}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:#c4d5d2;text-decoration:none;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;font-family:ui-monospace,monospace;border-bottom:2px solid transparent;padding-bottom:3px}
+nav a:hover,nav a.on{color:#fff;border-color:var(--ochre)}
+.hero{padding:40px 0 30px;background:#14464d;color:var(--paper);border-bottom:1px solid #2a6166;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(255,255,255,.025) 22px 23px);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr .95fr;gap:30px;align-items:center;position:relative;z-index:1}
+.kicker{color:#e9bc71}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.3rem,6vw,4rem);line-height:1.02;margin:8px 0 12px;letter-spacing:-.02em}
+.lead{color:#c9dcd9;max-width:46ch;margin:0 0 20px}
+.hero-stats{display:flex;gap:22px;flex-wrap:wrap;font-family:ui-monospace,monospace;font-size:.7rem;color:#a7c1bf}
+.hero-stats b{display:block;font-size:1.05rem;color:#fff;font-family:Georgia,serif;font-weight:400}
+.ticket{background:var(--paper);color:var(--ink);padding:18px 20px;border:2px solid var(--ochre);box-shadow:8px 8px 0 rgba(0,0,0,.18)}
+.ticket .mono{color:var(--rust)}
+.ticket svg{width:100%;height:auto;display:block;margin:10px 0 6px}
+.ticket-row{display:flex;justify-content:space-between;border-top:1px dashed var(--line);padding-top:10px;margin-top:6px;font-size:.82rem}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:9px;margin-bottom:18px}
+h2{font-family:Georgia,serif;font-weight:400;font-size:1.6rem;margin:0}
+.sec-head span{color:var(--muted)}
+.days{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}
+.day{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+.day.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.itin{display:grid;grid-template-columns:1.4fr .6fr;gap:26px}
+.timeline{position:relative;border-left:2px solid var(--ochre);padding-left:22px}
+.event{position:relative;padding:0 0 20px}
+.event:before{content:"";position:absolute;left:-28px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--rust)}
+.event .time{font-family:ui-monospace,monospace;font-size:.7rem;color:var(--rust);letter-spacing:.1em}
+.event h3{font-family:Georgia,serif;font-weight:400;font-size:1.22rem;margin:3px 0 5px}
+.event p{margin:0;font-size:.88rem;color:#4c6463;max-width:58ch}
+.event .note{display:inline-block;margin-top:7px;padding:3px 8px;background:#e8dfcb;font-family:ui-monospace,monospace;font-size:.64rem;color:var(--ink)}
+.daycard{background:var(--card);border:1px solid var(--line);padding:20px;align-self:start}
+.daycard h3{font-family:Georgia,serif;font-weight:400;font-size:1.2rem;margin:0 0 8px}
+.daycard p{font-size:.86rem;color:var(--muted);margin:0 0 14px}
+.daycard .stamp{border:2px solid var(--rust);color:var(--rust);display:inline-block;padding:6px 10px;font-family:ui-monospace,monospace;font-size:.68rem;letter-spacing:.12em;transform:rotate(-4deg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.panel{background:var(--card);border:1px solid var(--line);padding:20px}
+.progress{height:8px;background:#e8dfcb;margin:10px 0 16px}
+.progress i{display:block;height:100%;background:var(--ochre);transition:width .2s}
+.pack{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.pk{display:flex;align-items:center;gap:8px;font-size:.86rem;cursor:pointer;border-top:1px solid var(--line);padding:7px 0}
+.pk input{accent-color:var(--ink);cursor:pointer}
+.pk.done span{text-decoration:line-through;color:var(--muted)}
+.bline{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:9px 0;font-size:.86rem}
+.bline .mono{color:var(--muted)}
+.btrack{height:6px;background:#e8dfcb;margin-top:4px}.btrack i{display:block;height:100%;background:var(--ink)}
+.total{border-top:2px solid var(--ink);margin-top:10px;padding-top:12px;display:flex;justify-content:space-between;font-family:Georgia,serif;font-size:1.15rem}
+.notes{background:#e7dfca;border-left:4px solid var(--ochre);padding:20px;margin-top:24px}
+.notes h3{font-family:Georgia,serif;font-weight:400;margin:0 0 6px}
+.notes p{margin:0;font-size:.88rem;color:#4d605e}
+footer{background:var(--deep);color:#b9cecb;padding:30px 0;font-size:.82rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.foot b{font-family:Georgia,serif;font-weight:400;font-size:1.1rem;color:#fff}
+.foot a{color:#b9cecb;text-decoration:none;display:block;margin:5px 0}.foot p{margin:8px 0}
+@media(max-width:880px){.hero-grid,.itin,.two,.foot{grid-template-columns:1fr}}
+@media(max-width:480px){.wrap{padding:0 15px}.mast{padding:12px 0}nav{gap:12px}.pack{grid-template-columns:1fr}.hero{padding:28px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <a class="brand" href="#top"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke="#cf9438" stroke-width="1.5"/><path d="M20 3v34M3 20h34" stroke="#cf9438" stroke-width=".8"/><path d="M20 8l4 12-4 12-4-12 4-12Z" fill="#cf9438"/><circle cx="20" cy="20" r="2.5" fill="#0d2c31"/></svg><span><b>Wayfarer</b><small>Journal &amp; route office · Lisbon to Porto</small></span></a>
+  <nav><a href="#itinerary" class="on">Itinerary</a><a href="#packing">Packing</a><a href="#budget">Budget</a><a href="#notes">Field Notes</a></nav>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap hero-grid"><div>
+  <div class="mono kicker">Trip No. 17 · 4–9 April 2027 · Six days</div>
+  <h1>Two cities,<br>one slow coastline.</h1>
+  <p class="lead">A rail-and-foot journey from the tiled hills of Lisbon to the granite quays of Porto, with two unplanned afternoons kept deliberately empty.</p>
+  <div class="hero-stats"><div><b>6 days</b>on the ground</div><div><b>294 km</b>by rail &amp; foot</div><div><b>2</b>base towns</div></div>
+</div><div class="ticket"><span class="mono">RAIL PASS · INTERCITY</span>
+  <svg viewBox="0 0 340 120" aria-label="Coastal rail route diagram"><path d="M22 92 C80 92 92 40 150 42 S220 86 260 62 300 30 318 28" fill="none" stroke="#123c42" stroke-width="2.5"/><path d="M22 92 C80 92 92 40 150 42 S220 86 260 62 300 30 318 28" fill="none" stroke="#cf9438" stroke-width="1" stroke-dasharray="4 5"/><circle cx="22" cy="92" r="6" fill="#b85c3d"/><circle cx="150" cy="42" r="5" fill="#fffbf1" stroke="#123c42" stroke-width="2"/><circle cx="260" cy="62" r="5" fill="#fffbf1" stroke="#123c42" stroke-width="2"/><circle cx="318" cy="28" r="6" fill="#123c42"/><text x="10" y="112" font-size="9" font-family="monospace" fill="#123c42">LISBOA</text><text x="133" y="30" font-size="9" font-family="monospace" fill="#123c42">SINTRA</text><text x="244" y="82" font-size="9" font-family="monospace" fill="#123c42">AVEIRO</text><text x="285" y="18" font-size="9" font-family="monospace" fill="#123c42">PORTO</text></svg>
+  <div class="ticket-row"><span>Depart Lisboa-Oriente 08:42</span><span class="mono">2h 49m</span></div>
+</div></div></div>
+<section class="wrap" id="itinerary"><div class="sec-head"><h2>Day-by-day itinerary</h2><span class="mono">SELECT A DAY BELOW</span></div>
+  <div class="days" id="dayTabs"></div>
+  <div class="itin"><div class="timeline" id="timeline"></div><aside class="daycard" id="daycard"></aside></div>
+</section>
+<section class="wrap" id="packing"><div class="sec-head"><h2>Packing &amp; provisions</h2><span class="mono" id="packPct">0% PACKED</span></div>
+  <div class="two"><div class="panel"><span class="mono" style="color:var(--rust)">The small case</span><h3 style="font-family:Georgia,serif;font-weight:400;font-size:1.25rem;margin:6px 0 0">One carry-on, one camera, one paperback</h3><div class="progress"><i id="packBar" style="width:0%"></i></div><div class="pack" id="packList"></div></div>
+  <div class="panel" id="budget"><span class="mono" style="color:var(--rust)">Trip budget</span><h3 style="font-family:Georgia,serif;font-weight:400;font-size:1.25rem;margin:6px 0 12px">Estimated in euros</h3><div id="budgetRows"></div><div class="total"><span>Total planned</span><span id="budgetTotal">€0</span></div></div>
+</div>
+<div class="notes" id="notes"><h3>Field notes before departure</h3><p>Book the intercity seat a week ahead for a window on the left heading north. Pack a linen shirt for the evenings and shoes with grip for the calçada pavements — they are polished smooth by rain and treacherous after a glass of vinho verde. Leave Day 5 entirely unscheduled; the best hour of the last trip came from a missed tram.</p></div>
+</section>
+</main>
+<footer><div class="wrap foot"><div><b>Wayfarer</b><p>Route office at Rua da Rosa 22, Lisboa.<br>Open weekdays 10:00–18:00; closed on ferry days.</p></div><div><b class="mono">This journey</b><a href="#itinerary">Six-day itinerary</a><a href="#packing">Packing list</a><a href="#budget">Budget</a></div><div><b class="mono">Colophon</b><p>Drawn with ink rules, ticket perforations and a hand-inked coastline. Fares and hours are illustrative; the hills are real.</p></div></div></footer>
+<script>(function(){
+var days=[
+ {n:"Day 1",place:"Lisbon · Alfama",title:"Arrival and the sound of trams",stamp:"LISBOA",sum:"Settle into the tiled rooms above Rua dos Remédios, walk the hill to the river, and eat late.",events:[["14:20","Check in at Casa Azulejo","Three rooms with shutters facing the courtyard; the keeper leaves a key under the ceramic frog."],["16:00","Miradouro das Portas do Sol","Late sun over the Tagus; sketch the roofs before the tour groups arrive."],["19:30","Supper at A Tia Lurdes","Grilled sardines, tomato salad and a carafe of house white, no menu."],["21:15","Fado on the corner","Two sets in a room the size of a chapel; arrive early for a chair."]]},
+ {n:"Day 2",place:"Lisbon · Belém &amp; Chiado",title:"Pastries, tile rooms, and a long lunch",stamp:"BELÉM",sum:"An early tram west for custard tarts, then back through the museum quarter on foot.",events:[["08:45","Pastéis de Belém","Take a numbered ticket, eat two standing at the counter with cinnamon."],["10:30","Mosteiro dos Jerónimos","Manueline stonework; sit in the cloister for twenty minutes with nothing in hand."],["13:00","Lunch at the river market","Rice with clams and a walk along the boardwalk."],["16:30","Chiado bookshops","Browse the old editions on Rua Garrett; one paperback allowed."]]},
+ {n:"Day 3",place:"Sintra &amp; Cascais",title:"Mist on the hill, salt on the coast",stamp:"SINTRA",sum:"A short train ride into the wooded hills, then downhill to the Atlantic for the evening.",events:[["08:12","Train to Sintra","Sit right for the view of the palace on the ridge."],["09:30","Quinta da Regaleira","Walk the initiation well and the shaded paths before the crowds."],["13:30","Cloud bakery &amp; demás","A warm travesseiro and coffee in the old town."],["16:40","Coast bus to Cascais","Swim from Praia da Rainha if the wind allows, or watch the surf."]]},
+ {n:"Day 4",place:"Lisbon → Aveiro → Porto",title:"The northbound line",stamp:"EN ROUTE",sum:"Pack after breakfast, board the 08:42 intercity, break at Aveiro for the canals.",events:[["08:42","Intercity 520 north","Reserved seats 11–12, carriage 3; coffee from the platform kiosk."],["10:18","Aveiro canal walk","Forty minutes among the moliceiro boats and blue-tiled façades."],["11:40","Ovos moles from Confeitaria Glória","A box wrapped in waxed paper for the train."],["13:25","Arrive Porto Campanhã","Local transfer to São Bento; check in above the river."]]},
+ {n:"Day 5",place:"Porto · Ribeira",title:"Deliberately unscheduled",stamp:"PORTO",sum:"No tickets, no timetable. Cross the bridge, read by the water, follow whichever lane smells of bread.",events:[["09:30","Coffee at the station hall","The azulejo panels at São Bento are worth an unhurried morning."],["11:00","Cross the Ponte Luís I","Upper deck for the view, lower deck on the way back."],["14:00","Lunch in Ribeira","Francesinha for one, bacalhau for the other, extra bread."],["17:00","Nothing planned","A notebook, a bench by the water, and the late light on the bridges."]]},
+ {n:"Day 6",place:"Porto · Gaia",title:"Cellars and the journey home",stamp:"GAIA",sum:"A final morning across the river, then an afternoon flight from Francisco Sá Carneiro.",events:[["09:30","Ferry across the Douro","Six minutes, the cheapest crossing in Europe."],["10:30","Old port lodges","A short tasting of ten-year tawny in the cool stone cellar."],["13:00","Last lunch on the quay","Sardines and a pot of coffee before the bags go downstairs."],["16:20","Metro to the airport","Allow an hour; the E line runs every twenty minutes."]]}
+];
+var pack=["Passport &amp; rail pass","Two linen shirts","Walking shoes, broken in","Light rain jacket","Camera &amp; one lens","Notebook &amp; pen","Toiletries, small tin","Paperback for the train","Portable charger","Sunglasses","Sunscreen","Folded tote bag"],packed=[0,1,3,4,5,6,8,9];
+var budget=[["Rail passes",148,220],["Rooms (5 nights)",420,520],["Tables &amp; coffee",210,260],["Museums &amp; ferries",64,80],["Local transit",38,50]];
+var cur=0;
+function renderDays(){
+ document.getElementById("dayTabs").innerHTML=days.map(function(d,i){return '<button class="day '+(i===cur?"on":"")+'" data-i="'+i+'">'+d.n+' · '+d.place.split(" · ")[0]+'</button>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".day"),function(b){b.onclick=function(){cur=+b.getAttribute("data-i");renderDays();renderDay()}});
+}
+function renderDay(){
+ var d=days[cur];
+ document.getElementById("timeline").innerHTML=d.events.map(function(e){return '<div class="event"><div class="time">'+e[0]+'</div><h3>'+e[1]+'</h3><p>'+e[2]+'</p></div>'}).join("");
+ document.getElementById("daycard").innerHTML='<span class="mono" style="color:var(--rust)">'+d.n+' · '+d.place+'</span><h3>'+d.title+'</h3><p>'+d.sum+'</p><div class="stamp">'+d.stamp+'</div>';
+}
+function renderPack(){
+ var pct=Math.round(packed.length/pack.length*100);
+ document.getElementById("packPct").textContent=pct+"% PACKED";
+ document.getElementById("packBar").style.width=pct+"%";
+ document.getElementById("packList").innerHTML=pack.map(function(x,i){return '<label class="pk '+(packed.indexOf(i)>=0?"done":"")+'"><input type="checkbox" data-i="'+i+'" '+(packed.indexOf(i)>=0?"checked":"")+'><span>'+x+'</span></label>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".pk input"),function(cb){cb.onchange=function(){var i=+cb.getAttribute("data-i"),p=packed.indexOf(i);if(p>=0)packed.splice(p,1);else packed.push(i);renderPack()}});
+}
+function renderBudget(){
+ var spent=0,cap=0;
+ document.getElementById("budgetRows").innerHTML=budget.map(function(b){spent+=b[1];cap+=b[2];var p=Math.round(b[1]/b[2]*100);return '<div><div class="bline"><span>'+b[0]+'</span><span class="mono">€'+b[1]+' / €'+b[2]+'</span></div><div class="btrack"><i style="width:'+p+'%"></i></div></div>'}).join("");
+ document.getElementById("budgetTotal").textContent="€"+spent+" – €"+cap;
+}
+document.querySelectorAll("nav a").forEach(function(a){a.onclick=function(){document.querySelectorAll("nav a").forEach(function(x){x.classList.remove("on")});a.classList.add("on")}});
+renderDays();renderDay();renderPack();renderBudget();
+})();</script>
+</body>
+</html>

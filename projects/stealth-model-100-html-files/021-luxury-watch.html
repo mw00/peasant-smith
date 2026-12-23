@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halden Meridian 38</title>
+<style>
+:root{--ink:#121d2b;--deep:#0c1521;--navy:#1c2f4a;--paper:#f4f0e7;--ivory:#fbf9f4;--brass:#b9975b;--brass2:#d9bd85;--muted:#6a7078;--line:#d8d1c2;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.micro{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.24em;text-transform:uppercase}
+.topbar{background:var(--deep);color:#c9c4b8;border-bottom:1px solid #2b3a4c}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:9px;padding-bottom:9px;gap:12px;flex-wrap:wrap}
+.topbar span:last-child{color:var(--brass2)}
+header{background:var(--ivory);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:78px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.crest{width:34px;height:34px;border:1px solid var(--brass);border-radius:50%;display:grid;place-items:center;color:var(--brass);font-size:16px;position:relative}
+.crest:after{content:"";position:absolute;inset:3px;border:1px solid rgba(185,151,91,.45);border-radius:50%}
+.brand-name{font-size:19px;letter-spacing:.28em;text-transform:uppercase;font-weight:400}
+.brand-sub{display:block;font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:.28em;color:var(--muted);margin-top:2px}
+nav{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+nav a{font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#374252;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+nav a:hover,nav a.on{color:var(--brass);border-bottom-color:var(--brass)}
+.nav-cta{border:1px solid var(--ink)!important;padding:10px 16px!important;border-radius:2px}
+.hero{background:linear-gradient(180deg,var(--deep) 0%,var(--navy) 100%);color:var(--paper);padding:clamp(48px,7vw,96px) 0 clamp(54px,7vw,92px);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(217,189,133,.04) 0 1px,transparent 1px 120px);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center;position:relative}
+.eyebrow{color:var(--brass2);display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.eyebrow:before{content:"";width:28px;height:1px;background:var(--brass)}
+h1{font-size:clamp(42px,6.4vw,84px);font-weight:400;line-height:1.02;letter-spacing:-.015em;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--brass2)}
+.hero p.dek{font-size:clamp(15px,1.5vw,18px);color:#cfd4d8;max-width:47ch;margin:0 0 28px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 24px;border:1px solid var(--brass);background:var(--brass);color:var(--deep);font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--brass2);border-color:var(--brass2)}
+.btn.ghost{background:transparent;color:var(--paper);border-color:rgba(244,240,231,.45)}
+.btn.ghost:hover{background:rgba(244,240,231,.1);border-color:var(--paper)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.dark:hover{background:var(--navy);border-color:var(--navy)}
+.watch-stage{position:relative;display:flex;justify-content:center;align-items:center;padding:22px;min-height:360px}
+.watch-stage:before{content:"";position:absolute;width:min(84%,380px);aspect-ratio:1;border:1px solid rgba(217,189,133,.25);border-radius:50%}
+.watch-stage:after{content:"";position:absolute;width:min(70%,316px);aspect-ratio:1;border:1px dashed rgba(217,189,133,.18);border-radius:50%}
+.watch-svg{width:min(100%,390px);height:auto;position:relative;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
+.strap{fill:#1b1a19;stroke:#3a3835;stroke-width:1}
+.case{fill:url(#steel);stroke:#e6dfd0;stroke-width:1.5}
+.dial{fill:var(--dial,#1a2c44);transition:fill .35s}
+.hand{fill:var(--brass2)}
+.hero-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-top:1px solid rgba(217,189,133,.28);margin-top:44px;padding-top:22px}
+.hero-meta div span{display:block;color:#9fa8b3;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+.hero-meta div strong{font-weight:400;font-size:17px;color:var(--paper)}
+section{padding:clamp(54px,7vw,96px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:38px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(28px,3.6vw,46px);font-weight:400;line-height:1.12;margin:8px 0 0}
+.sec-head .micro{color:var(--brass)}
+.sec-note{font-size:13px;color:var(--muted);max-width:34ch}
+.config{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(28px,5vw,68px);align-items:start}
+.config-preview{background:var(--deep);padding:26px;border:1px solid #26364a;position:sticky;top:100px}
+.config-preview .watch-svg{width:min(100%,310px);margin:0 auto;display:block}
+.ref-row{display:flex;justify-content:space-between;border-top:1px solid rgba(217,189,133,.3);margin-top:18px;padding-top:14px;color:var(--brass2);font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;flex-wrap:wrap;gap:8px}
+.opt-label{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 12px}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:30px}
+.swatch{border:1px solid var(--line);background:#fff;padding:16px 12px;text-align:center;cursor:pointer;transition:border-color .2s,transform .2s}
+.swatch:hover{transform:translateY(-2px)}
+.swatch.active{border-color:var(--brass);box-shadow:inset 0 0 0 1px var(--brass)}
+.swatch i{display:block;width:34px;height:34px;border-radius:50%;margin:0 auto 10px;border:2px solid #e8e2d6;box-shadow:0 2px 6px rgba(0,0,0,.14)}
+.swatch b{display:block;font-weight:400;font-size:14px}
+.swatch small{font-family:Arial,Helvetica,sans-serif;font-size:10px;color:var(--muted);letter-spacing:.08em}
+.dial-desc{font-size:15px;color:#3a444f;border-left:2px solid var(--brass);padding-left:18px;margin:0 0 32px}
+.spec-table{width:100%;border-collapse:collapse;font-size:14px}
+.spec-table th,.spec-table td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}
+.spec-table th{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:400;width:46%}
+.spec-table td{color:var(--ink)}
+.spec-table tr:last-child th,.spec-table tr:last-child td{border-bottom:none}
+.craft{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.craft-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3vw,42px)}
+.craft-card{border-top:1px solid var(--brass);padding-top:18px}
+.craft-num{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.22em;color:var(--brass)}
+.craft-card h3{font-size:22px;font-weight:400;margin:10px 0 10px}
+.craft-card p{font-size:14px;color:#4d555d;margin:0}
+.quote{margin:48px 0 0;text-align:center;font-size:clamp(20px,2.6vw,30px);font-style:italic;color:var(--navy);line-height:1.5}
+.quote cite{display:block;font-style:normal;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+.inquiry{background:var(--ivory)}
+.form-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,5vw,64px)}
+.form-box{display:grid;gap:18px}
+.field label{display:block;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.field input,.field select{width:100%;padding:12px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:0;font-size:14px}
+.field input:focus,.field select:focus{outline:1px solid var(--brass);border-color:var(--brass)}
+.confirm{padding:18px 20px;border:1px solid var(--brass);background:#f8f3e8;font-size:14px;display:none}
+.confirm.show{display:block}
+.boutiques{display:grid;gap:18px}
+.boutique{border:1px solid var(--line);padding:20px 22px;background:#fff}
+.boutique h3{font-size:19px;font-weight:400;margin:0 0 6px}
+.boutique p{margin:0;font-size:13px;color:var(--muted)}
+.boutique .micro{color:var(--brass);margin-bottom:8px}
+footer{background:var(--deep);color:#b9c0c8;padding:54px 0 28px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding-bottom:34px;border-bottom:1px solid #2a394a}
+footer h4{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass2);margin:0 0 14px;font-weight:400}
+footer p,footer li{font-size:13px;margin:0 0 8px;color:#aeb7c0}
+footer ul{list-style:none;padding:0;margin:0}
+footer a:hover{color:var(--brass2)}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7f8a96}
+@media(max-width:900px){.hero-grid,.config,.form-grid{grid-template-columns:1fr}.config-preview{position:static}.hero-meta{margin-top:30px}.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.header-in{min-height:66px}nav{gap:14px;width:100%;justify-content:flex-start;overflow-x:auto;padding-bottom:8px}.nav-cta{padding:8px 12px!important}.hero{padding-top:40px}.watch-stage{min-height:280px}.craft-grid{grid-template-columns:1fr}.swatches{gap:8px}.foot-grid{grid-template-columns:1fr}.topbar .micro{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span class="micro">Maison Halden · Genève · Fleurier</span><span class="micro">Private client service · By appointment</span></div></div>
+<header><div class="wrap header-in">
+  <a class="brand" href="#top" aria-label="Halden home"><span class="crest">H</span><span><span class="brand-name">Halden</span><span class="brand-sub">Horlogerie · Est. 1892</span></span></a>
+  <nav><a href="#meridian" class="on">The Meridian</a><a href="#finishes">Finishes</a><a href="#calibre">Calibre</a><a href="#boutiques">Boutiques</a><a href="#inquiry" class="nav-cta">Enquire</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero" id="meridian"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow micro">Ref. HM38-01 · Limited to 180 pieces</div>
+      <h1>The <em>Meridian</em> 38</h1>
+      <p class="dek">A dress watch stripped to its essentials: a hand-guilloché dial, a micro-rotor calibre visible through the caseback, and a case proportioned for the wrist rather than the display.</p>
+      <div class="hero-actions"><a class="btn" href="#inquiry">Request a private viewing</a><a class="btn ghost" href="#finishes">Explore finishes</a></div>
+      <div class="hero-meta">
+        <div><span>Case</span><strong>38 mm · 18k white gold</strong></div>
+        <div><span>Movement</span><strong>Calibre HM-380</strong></div>
+        <div><span>Price</span><strong id="hero-price">CHF 18,400</strong></div>
+      </div>
+    </div>
+    <div class="watch-stage">
+      <svg class="watch-svg" viewBox="0 0 360 460" role="img" aria-label="Halden Meridian 38 watch illustration">
+        <defs>
+          <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2eee4"/><stop offset=".45" stop-color="#b9b6ad"/><stop offset="1" stop-color="#e8e3d8"/></linearGradient>
+          <radialGradient id="glass" cx=".35" cy=".28"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".6" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="strapGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#141414"/><stop offset=".5" stop-color="#2c2a28"/><stop offset="1" stop-color="#141414"/></linearGradient>
+        </defs>
+        <rect class="strap" x="142" y="8" width="76" height="150" rx="9" fill="url(#strapGrad)"/>
+        <rect class="strap" x="142" y="302" width="76" height="150" rx="9" fill="url(#strapGrad)"/>
+        <g stroke="#45423d" stroke-width="1" opacity=".6"><line x1="148" y1="36" x2="212" y2="36"/><line x1="148" y1="62" x2="212" y2="62"/><line x1="148" y1="88" x2="212" y2="88"/><line x1="148" y1="372" x2="212" y2="372"/><line x1="148" y1="398" x2="212" y2="398"/><line x1="148" y1="424" x2="212" y2="424"/></g>
+        <rect x="136" y="336" width="88" height="12" rx="3" fill="url(#steel)"/>
+        <circle class="case" cx="180" cy="230" r="118"/>
+        <circle cx="180" cy="230" r="109" fill="#0e1722" stroke="#d9bd85" stroke-width="1.5"/>
+        <circle class="dial" cx="180" cy="230" r="102"/>
+        <circle cx="180" cy="230" r="102" fill="url(#glass)"/>
+        <g id="indices" stroke="#d9bd85" stroke-width="2">
+          <line x1="180" y1="136" x2="180" y2="150"/><line x1="180" y1="310" x2="180" y2="324"/>
+          <line x1="86" y1="230" x2="100" y2="230"/><line x1="260" y1="230" x2="274" y2="230"/>
+        </g>
+        <g stroke="#d9bd85" stroke-width="1" opacity=".75">
+          <line x1="133" y1="149" x2="140" y2="160"/><line x1="227" y1="149" x2="220" y2="160"/>
+          <line x1="133" y1="311" x2="140" y2="300"/><line x1="227" y1="311" x2="220" y2="300"/>
+          <line x1="99" y1="183" x2="110" y2="188"/><line x1="99" y1="277" x2="110" y2="272"/>
+          <line x1="261" y1="183" x2="250" y2="188"/><line x1="261" y1="277" x2="250" y2="272"/>
+        </g>
+        <circle cx="180" cy="279" r="26" fill="none" stroke="#d9bd85" stroke-width=".8" opacity=".7"/>
+        <circle cx="180" cy="279" r="2" fill="#d9bd85"/>
+        <line x1="180" y1="279" x2="195" y2="268" stroke="#d9bd85" stroke-width="1.2"/>
+        <rect x="214" y="222" width="24" height="16" fill="#f4f0e7" stroke="#b9975b" stroke-width=".8"/>
+        <text x="226" y="234" text-anchor="middle" fill="#1c2f4a" font-family="Georgia,serif" font-size="10">23</text>
+        <text x="180" y="198" text-anchor="middle" fill="#d9bd85" font-family="Georgia,serif" font-size="13" letter-spacing="3">HALDEN</text>
+        <text x="180" y="210" text-anchor="middle" fill="#d9bd85" font-family="Arial,sans-serif" font-size="6" letter-spacing="2">GENÈVE</text>
+        <text x="180" y="345" text-anchor="middle" fill="#d9bd85" font-family="Arial,sans-serif" font-size="6" letter-spacing="2">SWISS MADE</text>
+        <g class="hand"><line x1="180" y1="230" x2="180" y2="176" stroke="#d9bd85" stroke-width="4" stroke-linecap="round"/><line x1="180" y1="230" x2="225" y2="210" stroke="#d9bd85" stroke-width="3" stroke-linecap="round"/><circle cx="180" cy="230" r="4.5"/></g>
+        <rect x="292" y="222" width="9" height="16" rx="2" fill="url(#steel)"/>
+      </svg>
+    </div>
+  </div>
+</div></section>
+
+<section id="finishes"><div class="wrap">
+  <div class="sec-head"><div><div class="micro">01 · Configuration</div><h2>Three dials, one restraint</h2></div><p class="sec-note">Each dial is turned from solid gold and finished by hand in our Fleurier atelier. Select a finish to preview the reference.</p></div>
+  <div class="config">
+    <div class="config-preview">
+      <svg class="watch-svg" id="cfg-watch" viewBox="0 0 360 460" role="img" aria-label="Selected dial preview">
+        <rect x="142" y="8" width="76" height="150" rx="9" fill="#1d1b1a"/><rect x="142" y="302" width="76" height="150" rx="9" fill="#1d1b1a"/>
+        <circle cx="180" cy="230" r="118" fill="url(#steel)" stroke="#e6dfd0" stroke-width="1.5"/>
+        <circle cx="180" cy="230" r="109" fill="#101926" stroke="#d9bd85" stroke-width="1.5"/>
+        <circle id="cfg-dial" class="dial" cx="180" cy="230" r="102"/>
+        <g stroke="#d9bd85" stroke-width="2"><line x1="180" y1="136" x2="180" y2="150"/><line x1="180" y1="310" x2="180" y2="324"/><line x1="86" y1="230" x2="100" y2="230"/><line x1="260" y1="230" x2="274" y2="230"/></g>
+        <circle cx="180" cy="279" r="26" fill="none" stroke="#d9bd85" stroke-width=".8" opacity=".7"/>
+        <line x1="180" y1="279" x2="195" y2="268" stroke="#d9bd85" stroke-width="1.2"/>
+        <text x="180" y="198" text-anchor="middle" fill="#d9bd85" font-family="Georgia,serif" font-size="13" letter-spacing="3">HALDEN</text>
+        <text x="180" y="210" text-anchor="middle" fill="#d9bd85" font-family="Arial,sans-serif" font-size="6" letter-spacing="2">GENÈVE</text>
+        <line x1="180" y1="230" x2="180" y2="176" stroke="#d9bd85" stroke-width="4" stroke-linecap="round"/><line x1="180" y1="230" x2="225" y2="210" stroke="#d9bd85" stroke-width="3" stroke-linecap="round"/><circle cx="180" cy="230" r="4.5" fill="#d9bd85"/>
+        <rect x="292" y="222" width="9" height="16" rx="2" fill="url(#steel)"/>
+      </svg>
+      <div class="ref-row"><span id="cfg-ref">Ref. HM38-01 · Midnight Blue</span><span id="cfg-price">CHF 18,400</span></div>
+    </div>
+    <div>
+      <span class="opt-label">Choose a dial finish</span>
+      <div class="swatches" id="swatches">
+        <button class="swatch active" type="button" data-dial="#1a2c44" data-ref="HM38-01" data-name="Midnight Blue" data-price="CHF 18,400" data-note="Sunburst-brushed midnight blue over a solid 18k gold dial, with applied white-gold batons and a hand-frosted small seconds."><i style="background:#1a2c44"></i><b>Midnight Blue</b><small>01 / 180</small></button>
+        <button class="swatch" type="button" data-dial="#d8c49a" data-ref="HM38-02" data-name="Champagne Grainé" data-price="CHF 18,900" data-note="A grainé-finished champagne dial with a fine concentric guilloché on the small seconds register. Warm, quiet, and unhurried."><i style="background:#d8c49a"></i><b>Champagne</b><small>02 / 180</small></button>
+        <button class="swatch" type="button" data-dial="#4a4f4e" data-ref="HM38-03" data-name="Ardoise Slate" data-price="CHF 18,400" data-note="Matte slate grey applied in seven thin lacquer passes, paired with rhodium-plated hands for maximum legibility in low light."><i style="background:#4a4f4e"></i><b>Ardoise Slate</b><small>03 / 180</small></button>
+      </div>
+      <p class="dial-desc" id="dial-desc">Sunburst-brushed midnight blue over a solid 18k gold dial, with applied white-gold batons and a hand-frosted small seconds.</p>
+      <span class="opt-label">Calibre &amp; case specification</span>
+      <table class="spec-table" id="calibre">
+        <tr><th>Movement</th><td>Calibre HM-380, manual winding with 22k gold micro-rotor</td></tr>
+        <tr><th>Power reserve</th><td>72 hours, twin barrels in series</td></tr>
+        <tr><th>Frequency</th><td>28,800 vibrations/hour (4 Hz)</td></tr>
+        <tr><th>Jewels / Components</th><td>31 jewels · 214 components</td></tr>
+        <tr><th>Finishing</th><td>Côtes de Genève, hand-beveled bridges, black-polished steel</td></tr>
+        <tr><th>Case</th><td>38.0 mm × 9.4 mm, 18k white gold, sapphire front and back</td></tr>
+        <tr><th>Water resistance</th><td>5 ATM / 50 metres</td></tr>
+        <tr><th>Strap</th><td>Hand-stitched alligator, white gold pin buckle</td></tr>
+        <tr><th>Certification</th><td>COSC chronometer, individually numbered</td></tr>
+      </table>
+    </div>
+  </div>
+</div></section>
+
+<section class="craft" id="craft"><div class="wrap">
+  <div class="sec-head"><div><div class="micro">02 · The hand</div><h2>Four hundred hours before it keeps time</h2></div><p class="sec-note">From the first blank of gold to the final regulation in six positions, every Meridian passes through eleven pairs of hands.</p></div>
+  <div class="craft-grid">
+    <article class="craft-card"><span class="craft-num">I / DIAL</span><h3>Guilloché &amp; grain</h3><p>Our engine-turner works on a nineteenth-century rose engine, cutting the concentric pattern into the dial blank by feel. Each pass is examined under raking light; a single stray groove begins the piece anew.</p></article>
+    <article class="craft-card"><span class="craft-num">II / MOVEMENT</span><h3>The micro-rotor</h3><p>Set flush into the movement plate rather than mounted above it, the 22k gold rotor keeps the profile under ten millimetres while winding the twin barrels with an unusually direct motion.</p></article>
+    <article class="craft-card"><span class="craft-num">III / ADJUSTMENT</span><h3>Six positions, fifteen days</h3><p>Each calibre rests in a regulated cabinet for fifteen days before its final rate is recorded on a card that accompanies the watch to its owner, signed by the adjuster.</p></article>
+  </div>
+  <blockquote class="quote">“A watch should be read at a glance and understood over a lifetime.”<cite>— Henri Halden, notebook, 1924</cite></blockquote>
+</div></section>
+
+<section class="inquiry" id="inquiry"><div class="wrap">
+  <div class="sec-head"><div><div class="micro">03 · Private client service</div><h2>Arrange a viewing</h2></div><p class="sec-note">Meridian references are allocated through our salons in Genève, Paris, and Kyoto. Allow six to eight weeks between order and delivery.</p></div>
+  <div class="form-grid">
+    <div class="boutiques" id="boutiques">
+      <div class="boutique"><div class="micro">Genève · Flagship salon</div><h3>Rue du Rhône 42</h3><p>Monday–Saturday, 10:00–18:30 · +41 22 555 0184<br>Private viewing room on the second floor, by appointment.</p></div>
+      <div class="boutique"><div class="micro">Paris · Place Vendôme</div><h3>14 Rue de la Paix</h3><p>Tuesday–Saturday, 10:30–19:00 · +33 1 55 55 01 92<br>With our resident watchmaker on Thursdays.</p></div>
+      <div class="boutique"><div class="micro">Kyoto · Gion</div><h3>Shijō-dōri, Higashiyama</h3><p>Wednesday–Sunday, 11:00–19:00 · +81 75 555 0130<br>Tea service and strap fitting available.</p></div>
+    </div>
+    <form class="form-box" id="enquiry-form" novalidate>
+      <div class="field"><label for="fname">Full name</label><input id="fname" name="fname" type="text" placeholder="Your name" required></div>
+      <div class="field"><label for="femail">Email address</label><input id="femail" name="femail" type="email" placeholder="name@example.com" required></div>
+      <div class="field"><label for="fsalon">Preferred salon</label><select id="fsalon" name="fsalon"><option>Genève — Rue du Rhône</option><option>Paris — Rue de la Paix</option><option>Kyoto — Gion</option></select></div>
+      <div class="field"><label for="fref">Reference of interest</label><select id="fref" name="fref"><option>HM38-01 · Midnight Blue</option><option>HM38-02 · Champagne Grainé</option><option>HM38-03 · Ardoise Slate</option></select></div>
+      <div class="field"><label for="fnote">A note for our concierge (optional)</label><input id="fnote" name="fnote" type="text" placeholder="Wrist size, preferred strap, or dates"></div>
+      <button class="btn dark" type="submit">Submit enquiry</button>
+      <div class="confirm" id="confirm" role="status"></div>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><h4>Halden &amp; Fils SA</h4><p>Maison fondée à Fleurier en 1892. Horlogerie de haute précision, assemblée et réglée à la main en Suisse.</p><p>Rue de l'Horlogerie 8, 2114 Fleurier · Genève · Paris · Kyoto</p></div>
+    <div><h4>Explore</h4><ul><li><a href="#meridian">The Meridian 38</a></li><li><a href="#finishes">Dial finishes</a></li><li><a href="#calibre">Calibre HM-380</a></li><li><a href="#craft">Atelier craft</a></li></ul></div>
+    <div><h4>Client care</h4><ul><li>Five-year international warranty</li><li>Annual regulation service</li><li>Strap &amp; buckle replacement</li><li>Private appointment only</li></ul></div>
+  </div>
+  <div class="foot-bottom"><span>© Halden &amp; Fils SA · Fleurier, Switzerland</span><span>Swiss made · Individually numbered</span></div>
+</div></footer>
+<script>
+(function(){
+  var sw=document.getElementById('swatches'), dial=document.getElementById('cfg-dial');
+  var ref=document.getElementById('cfg-ref'), price=document.getElementById('cfg-price');
+  var desc=document.getElementById('dial-desc'), heroPrice=document.getElementById('hero-price');
+  var sel=document.getElementById('fref');
+  sw.addEventListener('click',function(e){
+    var b=e.target.closest('.swatch'); if(!b) return;
+    var all=sw.querySelectorAll('.swatch');
+    for(var i=0;i<all.length;i++) all[i].classList.remove('active');
+    b.classList.add('active');
+    dial.style.fill=b.dataset.dial;
+    ref.textContent='Ref. '+b.dataset.ref+' · '+b.dataset.name;
+    price.textContent=b.dataset.price;
+    desc.textContent=b.dataset.note;
+    heroPrice.textContent=b.dataset.price;
+    for(var j=0;j<sel.options.length;j++){
+      if(sel.options[j].value.indexOf(b.dataset.ref)>-1){sel.selectedIndex=j;break;}
+    }
+  });
+  var form=document.getElementById('enquiry-form'), conf=document.getElementById('confirm');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('fname').value.trim(), em=document.getElementById('femail').value.trim();
+    if(!n||em.indexOf('@')<1){conf.textContent='Please provide your name and a valid email address so our concierge can reply.';conf.classList.add('show');return;}
+    conf.textContent='Thank you, '+n+'. Your request for '+sel.value+' at '+document.getElementById('fsalon').value+' has been noted. A client advisor will write to '+em+' within one business day.';
+    conf.classList.add('show');
+  });
+  var links=document.querySelectorAll('nav a');
+  links.forEach(function(a){a.addEventListener('click',function(){links.forEach(function(x){x.classList.remove('on')});a.classList.add('on');});});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N. VEX</title>
+<style>
+:root{--bg:#0a0a0a;--fg:#f2f1ec;--acid:#d8ff3e;--grey:#7d7d78;--line:#2c2c2a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:hidden}
+::selection{background:var(--acid);color:#000}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1320px;margin:0 auto;padding:0 22px}
+header{border-bottom:2px solid var(--fg);position:sticky;top:0;background:#0a0a0a;z-index:40}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;flex-wrap:wrap}
+.brand{font:900 26px/1 "Arial Black",Impact,"Helvetica Neue",sans-serif;letter-spacing:-.06em;position:relative;display:inline-block}
+.brand span{color:var(--acid)}
+.navlinks{display:flex;gap:20px;font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;flex-wrap:wrap}
+.navlinks a:hover{color:var(--acid)}
+.distort-btn{border:1px solid var(--acid);background:transparent;color:var(--acid);font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.12em;padding:7px 10px;text-transform:uppercase}
+.distort-btn.on{background:var(--acid);color:#000}
+body.glitch .brand,body.glitch h1,body.glitch .big-type{text-shadow:-3px 0 #ff3b5c,3px 0 #35e6ff}
+body.glitch .index-row:hover .ititle{text-shadow:-4px 0 #ff3b5c,4px 0 #35e6ff}
+.hero{padding:48px 0 30px;border-bottom:1px solid var(--line);position:relative}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 4px,rgba(255,255,255,.025) 4px 5px);pointer-events:none}
+.kicker{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--acid);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h1{font:900 clamp(52px,11vw,148px)/.86 "Arial Black",Impact,"Helvetica Neue",sans-serif;letter-spacing:-.075em;margin:0;text-transform:uppercase}
+.hero-sub{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:32px;align-items:end}
+.hero-sub p{font-size:16px;max-width:46ch;margin:0;color:#c9c9c2}
+.hero-sub .right-col{text-align:right;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;color:var(--grey);text-transform:uppercase}
+.hero-sub .right-col b{display:block;color:var(--acid);font-size:22px;letter-spacing:0;margin-bottom:6px}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;overflow:hidden;white-space:nowrap;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.16em;color:var(--grey)}
+.ticker b{color:var(--acid)}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.sec-label{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--acid);margin-bottom:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.index-head{display:grid;grid-template-columns:70px 2.1fr 1.3fr 1fr 90px;gap:12px;padding:0 10px 10px;border-bottom:2px solid var(--fg);font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--grey);text-transform:uppercase}
+.index-row{display:grid;grid-template-columns:70px 2.1fr 1.3fr 1fr 90px;gap:12px;padding:18px 10px;border-bottom:1px solid var(--line);align-items:center;cursor:pointer;transition:background .12s}
+.index-row:hover{background:var(--acid);color:#000}
+.index-row:hover .i-meta,.index-row:hover .i-yr{color:#222}
+.index-row .inum{font:700 12px ui-monospace,Menlo,monospace;color:var(--grey)}
+.index-row .ititle{font:900 clamp(20px,2.6vw,34px)/1 "Arial Black",Impact,sans-serif;letter-spacing:-.04em;text-transform:uppercase}
+.index-row .i-meta{font:11px ui-monospace,Menlo,monospace;color:var(--grey);text-transform:uppercase;letter-spacing:.08em}
+.index-row .i-yr{font:700 12px ui-monospace,Menlo,monospace;text-align:right;color:var(--grey)}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+.work{background:#141414;cursor:pointer}
+.work-art{aspect-ratio:1.25;position:relative;overflow:hidden;display:grid;place-items:center}
+.wa1{background:#d8ff3e}.wa2{background:#e9e4d8}.wa3{background:#161a2e}.wa4{background:#ff4f3a}.wa5{background:#1f3d38}.wa6{background:#ecece6}
+.art-word{font:900 54px/1 "Arial Black",sans-serif;letter-spacing:-.08em;color:#0a0a0a;transform:rotate(-8deg)}
+.wa2 .art-word{color:#161616;transform:scaleY(1.8)}
+.wa3 .art-word,.wa5 .art-word{color:#d8ff3e;transform:rotate(4deg)}
+.wa4 .art-word{color:#fff;transform:skewX(-12deg)}
+.wa6 .art-word{color:#ff4f3a}
+.stripes{position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(0,0,0,.14) 14px 18px)}
+.work-cap{padding:12px;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px}
+.manifesto{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.manifesto .big-type{font:900 clamp(34px,4.5vw,60px)/1 "Arial Black",Impact,sans-serif;letter-spacing:-.05em;text-transform:uppercase}
+.manifesto .big-type em{font-style:normal;color:var(--acid)}
+.manifesto p{color:#b6b6ae;font-size:16px;max-width:52ch;margin:0 0 16px}
+.disc{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.disc span{border:1px solid var(--line);padding:7px 11px;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase}
+.contact{background:var(--acid);color:#000;padding:58px 0}
+.contact h2{font:900 clamp(40px,7vw,92px)/.92 "Arial Black",Impact,sans-serif;letter-spacing:-.06em;text-transform:uppercase;margin:0 0 24px}
+.contact-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;border-top:2px solid #000;padding-top:20px;font:700 12px ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.08em}
+.contact-row a{border-bottom:2px solid #000;padding-bottom:2px}
+footer{background:#0a0a0a;padding:34px 0;font:11px ui-monospace,Menlo,monospace;color:var(--grey);text-transform:uppercase;letter-spacing:.08em}
+.foot-row{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:#111;border-left:2px solid var(--acid);transform:translateX(102%);transition:transform .25s;z-index:70;padding:26px;overflow:auto}
+.drawer.open{transform:none}
+.drawer .close{background:none;border:1px solid var(--line);padding:8px 12px;font:700 11px ui-monospace,monospace;letter-spacing:.1em}
+.drawer .dnum{font:700 11px ui-monospace,monospace;color:var(--acid);letter-spacing:.16em;margin:26px 0 8px}
+.drawer h3{font:900 40px/1 "Arial Black",Impact,sans-serif;letter-spacing:-.05em;text-transform:uppercase;margin:0 0 16px}
+.drawer p{color:#b7b7ae;margin:0 0 16px}
+.drawer dl{display:grid;grid-template-columns:1fr 2fr;gap:8px 14px;border-top:1px solid var(--line);padding-top:16px;font:11px ui-monospace,monospace;text-transform:uppercase}
+.drawer dt{color:var(--grey)}.drawer dd{margin:0}
+@media(max-width:900px){.index-head{display:none}.index-row{grid-template-columns:42px 1fr 70px}.index-row .i-meta,.index-row .i-disc{display:none}.works{grid-template-columns:1fr 1fr}.manifesto{grid-template-columns:1fr}}
+@media(max-width:600px){.wrap{padding:0 16px}.nav{min-height:auto;padding:10px 0}.navlinks{order:3;width:100%;gap:14px}.hero{padding:30px 0 22px}.hero-sub{grid-template-columns:1fr}.hero-sub .right-col{text-align:left}.works{grid-template-columns:1fr}.art-word{font-size:42px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#top" class="brand">N.<span>VEX</span></a>
+  <nav class="navlinks" aria-label="Primary"><a href="#index">Index</a><a href="#works">Works</a><a href="#manifesto">Statement</a><a href="#contact">Contact</a></nav>
+  <button class="distort-btn" id="distort" aria-pressed="false">Distort: off</button>
+</div></header>
+
+<main id="top">
+  <section class="hero"><div class="wrap">
+    <div class="kicker"><span>ART DIRECTION / IMAGE MAKING / BERLIN</span><span>AVAILABLE FOR COMMISSIONS · Q4 2026</span></div>
+    <h1 class="big-type">NOISE<br>IS A<br><span style="color:var(--acid)">MATERIAL.</span></h1>
+    <div class="hero-sub"><p>N. Vex is an independent art director working across record sleeves, stage visuals, experimental type and short-form moving images. Built from print scraps, xerox textures and an allergy to polish.</p><div class="right-col"><b>19 / 23</b>Selected projects<br>2019 — 2026</div></div>
+  </div></section>
+  <div class="ticker"><div class="wrap"><b>✳</b> NEW: STATIC BLOOM EXHIBITION, KUNSTHALLE NORD &nbsp; <b>✳</b> SLEEVE DESIGN FOR KALT/FRONT &nbsp; <b>✳</b> LECTURE AT TYPE WEEK BERLIN &nbsp; <b>✳</b> STUDIO OPEN HOUSE NOV 14</div></div>
+
+  <section id="index"><div class="wrap">
+    <div class="sec-label"><span>01 / PROJECT INDEX</span><span>CLICK ANY ROW FOR DOSSIER</span></div>
+    <div class="index-head"><span>No.</span><span>Project</span><span>Discipline</span><span>Client</span><span style="text-align:right">Year</span></div>
+    <div id="index-rows"></div>
+  </div></section>
+
+  <section id="works"><div class="wrap">
+    <div class="sec-label"><span>02 / SELECTED ARTWORKS</span><span>HIGH-CONTRAST STUDIES</span></div>
+    <div class="works">
+      <div class="work" data-ref="0"><div class="work-art wa1"><span class="stripes"></span><span class="art-word">KALT</span></div><div class="work-cap"><span>Static Bloom</span><span>2026</span></div></div>
+      <div class="work" data-ref="1"><div class="work-art wa2"><span class="art-word">FORM</span></div><div class="work-cap"><span>Xerox Type 04</span><span>2025</span></div></div>
+      <div class="work" data-ref="2"><div class="work-art wa3"><span class="art-word">NOCT</span></div><div class="work-cap"><span>Nocturne Stage</span><span>2025</span></div></div>
+      <div class="work" data-ref="3"><div class="work-art wa4"><span class="art-word">RIOT</span></div><div class="work-cap"><span>Hard Copy Zine</span><span>2024</span></div></div>
+      <div class="work" data-ref="4"><div class="work-art wa5"><span class="art-word">ECHO</span></div><div class="work-cap"><span>Echo Chamber LP</span><span>2024</span></div></div>
+      <div class="work" data-ref="5"><div class="work-art wa6"><span class="art-word">VOID</span></div><div class="work-cap"><span>Void Press Poster</span><span>2023</span></div></div>
+    </div>
+  </div></section>
+
+  <section id="manifesto"><div class="wrap manifesto">
+    <div class="big-type">MAKE IT<br>STRANGE,<br>MAKE IT <em>HONEST.</em></div>
+    <div><p>I work with musicians, small publishers and cultural spaces who would rather be remembered than be agreeable. A sleeve, a poster or a title sequence should carry a trace of the hand that made it: a bad photocopy, a torn edge, a letter set slightly too tight.</p><p>Most projects begin with a stack of printed references and a conversation about what the work should feel like in a room, not what it should look like on a grid. Everything is made in Berlin with ink, paper, scanners and a stubborn attention to timing.</p><div class="disc"><span>Record sleeves</span><span>Exhibition graphics</span><span>Type experiments</span><span>Stage projections</span><span>Zines</span><span>Art direction</span></div></div>
+  </div></section>
+
+  <section id="contact" class="contact"><div class="wrap"><h2>LET'S MAKE<br>A SCENE.</h2><div class="contact-row"><span>COMMISSIONS · n.vex@studio.example</span><span>BERLIN, DE · CET</span><a href="#top">BACK TO TOP ↑</a></div></div></section>
+</main>
+
+<footer><div class="wrap foot-row"><span>© 2026 N. VEX · ALL IMAGES HAND-ASSEMBLED</span><span>NO TRACKING · NO COOKIES · NO CLEAN LINES</span></div></footer>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true"><button class="close" id="drawer-close">CLOSE ×</button><div class="dnum" id="d-num"></div><h3 id="d-title"></h3><p id="d-desc"></p><dl><dt>Discipline</dt><dd id="d-disc"></dd><dt>Client</dt><dd id="d-client"></dd><dt>Year</dt><dd id="d-year"></dd><dt>Format</dt><dd id="d-fmt"></dd></dl></aside>
+<script>
+(function(){
+  var PROJECTS=[
+    {t:'Static Bloom',d:'Exhibition identity',c:'Kunsthalle Nord',y:'2026',f:'Posters, wall graphics, catalogue',x:'An exhibition about interference patterns in analogue print. Letters were scanned through frosted glass until the edges frayed, then set against hard acid-yellow fields.'},
+    {t:'Xerox Type 04',d:'Type experiment',c:'Self-initiated',y:'2025',f:'24-page specimen, risograph',x:'A alphabet drawn from three generations of office photocopiers. Each glyph was degraded across twelve passes, catalogued and reassembled into a workable display face.'},
+    {t:'Nocturne Stage',d:'Stage visuals',c:'Kalt/Front Tour',y:'2025',f:'Projection mapping, 14 dates',x:'Slow-moving high-contrast frames built from hand-cut paper silhouettes, synced to the band’s lighting desk across fourteen European rooms.'},
+    {t:'Hard Copy Zine',d:'Editorial design',c:'Void Press',y:'2024',f:'Newsprint, 48 pages',x:'A collage anthology of music writing and xeroxed flyers, bound with exposed staples and printed on cheap newsprint that stains the fingertips.'},
+    {t:'Echo Chamber LP',d:'Record sleeve',c:'Marrow Records',y:'2024',f:'12-inch gatefold, screenprint',x:'Two-colour screenprinted sleeves with a die-cut aperture that reveals a different fragment of the inner artwork as the record slides out.'},
+    {t:'Void Press Poster',d:'Poster series',c:'Void Press',y:'2023',f:'A1 silkscreen, edition of 90',x:'A run of nine posters for a late-night reading series, each built around a single oversized word and a deliberate printing mistake.'}
+  ];
+  var drawer=document.getElementById('drawer');
+  function open(i){var p=PROJECTS[i];
+    document.getElementById('d-num').textContent='DOSSIER / '+String(i+1).padStart(2,'0');
+    document.getElementById('d-title').textContent=p.t;document.getElementById('d-desc').textContent=p.x;
+    document.getElementById('d-disc').textContent=p.d;document.getElementById('d-client').textContent=p.c;
+    document.getElementById('d-year').textContent=p.y;document.getElementById('d-fmt').textContent=p.f;
+    drawer.classList.add('open');
+  }
+  document.getElementById('index-rows').innerHTML=PROJECTS.map(function(p,i){
+    return '<div class="index-row" data-open="'+i+'"><span class="inum">'+String(i+1).padStart(2,'0')+'</span><span class="ititle">'+p.t+'</span><span class="i-meta">'+p.d+'</span><span class="i-meta i-disc">'+p.c+'</span><span class="i-yr">'+p.y+'</span></div>';
+  }).join('');
+  document.querySelectorAll('[data-open]').forEach(function(r){r.addEventListener('click',function(){open(Number(r.getAttribute('data-open')))})});
+  document.querySelectorAll('[data-ref]').forEach(function(c){c.addEventListener('click',function(){open(Number(c.getAttribute('data-ref')))})});
+  document.getElementById('drawer-close').addEventListener('click',function(){drawer.classList.remove('open')});
+  var dbtn=document.getElementById('distort');
+  dbtn.addEventListener('click',function(){var on=document.body.classList.toggle('glitch');dbtn.classList.toggle('on',on);dbtn.setAttribute('aria-pressed',on);dbtn.textContent='Distort: '+(on?'on':'off')});
+})();
+</script>
+</body>
+</html>

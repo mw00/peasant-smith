@@ -1,5 +1,0 @@
-TITLE: Tidal Pool Ecosystem
-PROMPT: Look straight down into a rocky tidal pool at low water: a wet stone rim encrusted with barnacles, clear teal water crossed by a shifting caustic lattice, submerged pebbles, a five-armed starfish, small darting fish and several sea anemones whose tentacles wave and retract when approached. Clicking should drop a morsel that sends ripples outward and draws the fish, while a key raises or lowers the tide to reveal more of the stone shelf. Keep the colors salt-washed and natural.
-DESCRIPTION: A top-down intertidal ecosystem with procedural rocky rim, animated caustics, retracting anemones, fish steering toward food, bubbles, ripples and adjustable tide.
-TECHNIQUES: Canvas 2D, quadratic curve pool clipping, intersecting sine caustic lattice, radial tentacle animation, steering behavior, concentric ripple decay
-INTERACTION: Move the pointer to disturb anemones and stir micro-ripples, click to drop food and a stone ripple, scroll to change ripple amplitude, R or Up/Down changes tide level.

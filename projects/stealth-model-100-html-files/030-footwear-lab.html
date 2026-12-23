@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STRIDE/01</title>
+<style>
+:root{--lab:#f4f5f1;--white:#ffffff;--ink:#171b18;--volt:#b9e82e;--muted:#687068;--line:#d6dbd2;--ember:#e05b35;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--lab);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+.mono{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+header{border-bottom:1px solid var(--ink);position:sticky;top:0;background:rgba(244,245,241,.97);z-index:20}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:66px;flex-wrap:wrap}
+.logo{font-size:20px;font-weight:800;letter-spacing:-.03em}
+.logo span{display:inline-block;background:var(--volt);padding:1px 6px;margin-left:4px}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--ink)}
+.bag{background:var(--ink);color:var(--lab);border:1px solid var(--ink);padding:8px 13px;font-family:"Courier New",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.hero{padding:clamp(40px,5vw,72px) 0;background:linear-gradient(180deg,#fff 0%,var(--lab) 100%);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,4vw,56px);align-items:center}
+.eyebrow{color:var(--muted)}
+h1{font-size:clamp(48px,7.4vw,98px);font-weight:800;line-height:.92;letter-spacing:-.04em;margin:0 0 16px;text-transform:uppercase}
+h1 em{font-style:normal;color:#6f8c14}
+.dek{font-size:16px;max-width:44ch;color:#4a514a;margin:0 0 24px}
+.btn{display:inline-block;border:1px solid var(--ink);background:var(--ink);color:var(--white);padding:12px 21px;font-family:"Courier New",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:#3a4238}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--volt);border-color:var(--volt)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px;border-top:1px solid var(--line);padding-top:18px}
+.metrics b{display:block;font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-.03em}
+.metrics span{font-family:"Courier New",monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.shoe-lab{background:var(--white);border:1px solid var(--line);padding:clamp(14px,2.5vw,24px);position:relative}
+.shoe-lab:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(23,27,24,.035) 0 1px,transparent 1px 48px);pointer-events:none}
+.shoe-svg{width:100%;height:auto;display:block;position:relative}
+.shoe-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:10px;padding-top:10px;color:var(--muted)}
+section{padding:clamp(46px,6vw,80px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:28px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(26px,3.6vw,42px);font-weight:800;letter-spacing:-.03em;text-transform:uppercase;margin:6px 0 0;line-height:1}
+.sec-head .mono{color:#6f8c14;font-weight:700}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+.color-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.color{border:1px solid var(--line);background:var(--white);padding:14px 10px;text-align:center;cursor:pointer}
+.color.sel{border:2px solid var(--ink)}
+.color i{display:block;width:46px;height:22px;margin:0 auto 10px;border:1px solid rgba(0,0,0,.15)}
+.color b{display:block;font-size:13px;font-weight:600}
+.color small{font-family:"Courier New",monospace;font-size:9px;color:var(--muted)}
+.spec-panel{border:1px solid var(--line);background:var(--white);padding:clamp(16px,2.5vw,24px)}
+.spec-panel h3{font-size:18px;font-weight:700;margin:0 0 14px}
+table.spec{width:100%;border-collapse:collapse;font-size:13px}
+table.spec th,table.spec td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}
+table.spec th{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400;width:48%}
+.stack{margin-top:20px}
+.bar-row{margin-bottom:12px}
+.bar-lab{display:flex;justify-content:space-between;font-family:"Courier New",monospace;font-size:10px;text-transform:uppercase;margin-bottom:5px}
+.track{height:10px;background:#e6eae2;display:flex}
+.seg{height:100%}
+.buy{border:1px solid var(--ink);background:var(--white)}
+.buy .sec-head{border:none;border-bottom:1px solid var(--line);margin-bottom:0}
+.buy-wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,50px);padding-top:24px}
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+.sz{border:1px solid var(--line);background:var(--white);padding:10px 4px;text-align:center;cursor:pointer;font-family:"Courier New",monospace;font-size:12px;font-weight:700}
+.sz.sel{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.sz.out{color:#b4bab2;text-decoration:line-through;cursor:not-allowed}
+.sz small{display:block;font-size:8px;font-weight:400;letter-spacing:.06em;color:var(--muted)}
+.sz.sel small{color:var(--volt)}
+.price-box{border:1px solid var(--line);padding:20px;background:var(--lab)}
+.price-box .big{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1;margin:8px 0 6px}
+.price-box p{font-size:12px;color:var(--muted);margin:0 0 16px}
+#bag-msg{font-family:"Courier New",monospace;font-size:10px;color:#6f8c14;margin:12px 0 0;min-height:1.2em}
+.notes{background:var(--ink);color:var(--lab)}
+.notes .sec-head{border-color:#475047}
+.notes .sec-head .mono{color:var(--volt)}
+.note-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,32px)}
+.note{border-top:2px solid var(--volt);padding-top:16px}
+.note .mono{color:var(--volt)}
+.note h3{font-size:20px;font-weight:700;margin:10px 0 8px}
+.note p{font-size:13px;color:#c1c8be;margin:0}
+footer{border-top:1px solid var(--ink);padding:44px 0 24px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+footer h4{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px;color:#6f8c14}
+footer p,footer li{font-size:12px;color:#555d55;margin:0 0 7px}
+footer ul{list-style:none;padding:0;margin:0}
+.foot-b{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:16px;font-family:"Courier New",monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#7b837a}
+@media(max-width:900px){.hero-grid,.lab-grid,.buy-wrap{grid-template-columns:1fr}.note-grid{grid-template-columns:1fr}.color-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.sizes{grid-template-columns:repeat(2,1fr)}.foot-grid{grid-template-columns:1fr}nav{gap:14px}.color-grid{gap:6px}.color{padding:10px 4px}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+  <a class="logo" href="#top">STRIDE<span>/01</span></a>
+  <nav><a href="#lab">Colourway &amp; specs</a><a href="#sizing">Sizing</a><a href="#notes">Lab notes</a><a href="#footer">Lab</a></nav>
+  <button class="bag" type="button" id="bag-btn">Bag [<span id="bag-n">0</span>]</button>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow mono">Prototype 01 · Road racing · Spring 2026</div>
+      <h1>Built for the <em>negative split</em></h1>
+      <p class="dek">A 214-gram everyday racer with a full-length carbon plate, a supercritical foam midsole, and an upper woven from a single piece of engineered mesh. No overlays, no wasted grams.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#sizing">Choose your size</a><a class="btn line" href="#lab">See the lab data</a></div>
+      <div class="metrics">
+        <div><b>214 g</b><span>Mass · EU 42</span></div>
+        <div><b>8 mm</b><span>Heel-to-toe drop</span></div>
+        <div><b>36 / 28</b><span>Stack · mm</span></div>
+      </div>
+    </div>
+    <div class="shoe-lab">
+      <svg class="shoe-svg" id="shoe-svg" viewBox="0 0 460 230" role="img" aria-label="Technical running shoe side profile">
+        <path id="sh-upper" d="M46 112 Q72 88 108 84 L156 60 Q174 54 186 72 L216 96 Q268 106 318 110 Q382 112 420 134 Q436 144 428 160 L72 160 Q42 158 46 112 Z" fill="#f0f1ec" stroke="#171b18" stroke-width="2"/>
+        <path id="sh-toe" d="M318 110 Q382 112 420 134 Q436 144 428 152 L320 148 Z" fill="#b9e82e"/>
+        <path id="sh-mid" d="M44 156 Q160 148 280 154 Q372 158 430 156 L432 176 Q350 184 250 184 Q130 184 46 176 Z" fill="#ffffff" stroke="#171b18" stroke-width="1.5"/>
+        <path id="sh-plate" d="M66 170 Q220 178 410 168" fill="none" stroke="#171b18" stroke-width="4"/>
+        <path id="sh-out" d="M46 176 Q140 184 250 184 Q350 184 432 176 L430 188 Q340 196 240 196 Q130 194 48 186 Z" fill="#171b18"/>
+        <path id="sh-logo" d="M164 100 L204 118 L182 118 L214 136" fill="none" stroke="#171b18" stroke-width="5" stroke-linecap="square"/>
+        <g stroke="#171b18" stroke-width="1.5" opacity=".55"><line x1="150" y1="78" x2="168" y2="104"/><line x1="164" y1="72" x2="182" y2="98"/><line x1="178" y1="68" x2="196" y2="96"/></g>
+        <line x1="30" y1="196" x2="446" y2="196" stroke="#9aa39a" stroke-width="1" stroke-dasharray="3 4"/>
+        <text x="30" y="214" fill="#687068" font-family="Courier New,monospace" font-size="9">36 MM STACK</text>
+        <text x="410" y="214" fill="#687068" font-family="Courier New,monospace" font-size="9">28 MM</text>
+      </svg>
+      <div class="shoe-foot mono"><span id="lab-code">CW-01 / CHALK · VOLT</span><span>LAST: S/01 MEDIUM</span><span>214 G · EU 42</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <div class="sec-head"><div><span class="mono">01 / Configuration &amp; construction</span><h2>Colourway &amp; specs</h2></div><span class="mono">Three launch colourways</span></div>
+  <div class="lab-grid">
+    <div>
+      <span class="mono">Select a colourway</span>
+      <div class="color-grid" id="colors" style="margin-top:12px">
+        <button class="color sel" type="button" data-upper="#f0f1ec" data-toe="#b9e82e" data-mid="#ffffff" data-logo="#171b18" data-code="CW-01 / CHALK · VOLT" data-name="Chalk / Volt" data-add="0"><i style="background:linear-gradient(90deg,#f0f1ec 60%,#b9e82e 60%)"></i><b>Chalk / Volt</b><small>€ 210</small></button>
+        <button class="color" type="button" data-upper="#242825" data-toe="#e05b35" data-mid="#3a403b" data-logo="#e05b35" data-code="CW-02 / OBSIDIAN · EMBER" data-name="Obsidian / Ember" data-add="10"><i style="background:linear-gradient(90deg,#242825 60%,#e05b35 60%)"></i><b>Obsidian / Ember</b><small>€ 220</small></button>
+        <button class="color" type="button" data-upper="#8998a3" data-toe="#eef3f2" data-mid="#cfd8da" data-logo="#171b18" data-code="CW-03 / SLATE · ICE" data-name="Slate / Ice" data-add="0"><i style="background:linear-gradient(90deg,#8998a3 60%,#eef3f2 60%)"></i><b>Slate / Ice</b><small>€ 210</small></button>
+      </div>
+      <div class="spec-panel">
+        <h3>Midsole &amp; geometry breakdown</h3>
+        <div class="stack">
+          <div class="bar-row"><div class="bar-lab"><span>Outsole rubber · 3 mm</span><span>42 g</span></div><div class="track"><div class="seg" style="width:12%;background:#171b18"></div></div></div>
+          <div class="bar-row"><div class="bar-lab"><span>Carbon propulsion plate · 1.2 mm</span><span>19 g</span></div><div class="track"><div class="seg" style="width:8%;background:#687068"></div></div></div>
+          <div class="bar-row"><div class="bar-lab"><span>Supercritical PEBA foam</span><span>104 g</span></div><div class="track"><div class="seg" style="width:56%;background:#b9e82e"></div></div></div>
+          <div class="bar-row"><div class="bar-lab"><span>Mono-mesh upper &amp; laces</span><span>49 g</span></div><div class="track"><div class="seg" style="width:24%;background:#aeb7ae"></div></div></div>
+        </div>
+        <table class="spec" style="margin-top:18px">
+          <tr><th>Weight (EU 42)</th><td>214 g / 7.5 oz</td></tr>
+          <tr><th>Stack height</th><td>36 mm heel / 28 mm forefoot</td></tr>
+          <tr><th>Heel-to-toe offset</th><td>8 mm</td></tr>
+          <tr><th>Plate</th><td>Full-length, 1.2 mm woven carbon</td></tr>
+          <tr><th>Foam</th><td>Nitrogen-infused PEBA, 72C durometer</td></tr>
+          <tr><th>Upper</th><td>Seamless mono-mesh, 38% recycled yarn</td></tr>
+          <tr><th>Outsole</th><td>3 mm high-abrasion rubber, wet-grip compound</td></tr>
+          <tr><th>Intended use</th><td>Daily tempo, 5K to marathon</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="spec-panel">
+      <span class="mono">Wear-trial data · 400 km</span>
+      <h3 style="margin-top:10px">Measured in the field, not on a poster</h3>
+      <p style="font-size:13px;color:#5b635b">Sixteen runners logged 400 kilometres each across road, bridge and track. Every figure below is an average of their measured sessions, not a laboratory projection.</p>
+      <div class="bar-row" style="margin-top:20px"><div class="bar-lab"><span>Energy return · heel strike</span><span>84%</span></div><div class="track"><div class="seg" style="width:84%;background:#b9e82e"></div></div></div>
+      <div class="bar-row"><div class="bar-lab"><span>Wet-road traction score</span><span>91 / 100</span></div><div class="track"><div class="seg" style="width:91%;background:#171b18"></div></div></div>
+      <div class="bar-row"><div class="bar-lab"><span>Upper breathability score</span><span>88 / 100</span></div><div class="track"><div class="seg" style="width:88%;background:#687068"></div></div></div>
+      <div class="bar-row"><div class="bar-lab"><span>Midsole compression after 400 km</span><span>6.2%</span></div><div class="track"><div class="seg" style="width:16%;background:#e05b35"></div></div></div>
+      <div style="border-top:1px solid var(--line);margin-top:22px;padding-top:16px">
+        <span class="mono">Fit note</span>
+        <p style="font-size:13px;color:#5b635b;margin:8px 0 0">The S/01 last runs true to size with a slightly generous toe box and a secure midfoot wrap. If you are between sizes and prefer a snug racing fit, go down half a size.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="sizing" class="buy"><div class="wrap">
+  <div class="sec-head"><div><span class="mono">02 / Order</span><h2>Pick your size</h2></div><span class="mono">Free 30-day road trial</span></div>
+  <div class="buy-wrap">
+    <div>
+      <span class="mono">EU sizes · limited first run</span>
+      <div class="sizes" id="sizes" style="margin-top:12px">
+        <button class="sz" type="button" data-eu="39" data-uk="6" data-us="6.5">39<small>UK 6 · US 6.5</small></button>
+        <button class="sz" type="button" data-eu="40" data-uk="7" data-us="7.5">40<small>UK 7 · US 7.5</small></button>
+        <button class="sz" type="button" data-eu="41" data-uk="7.5" data-us="8">41<small>UK 7.5 · US 8</small></button>
+        <button class="sz sel" type="button" data-eu="42" data-uk="8.5" data-us="9">42<small>UK 8.5 · US 9</small></button>
+        <button class="sz" type="button" data-eu="43" data-uk="9" data-us="9.5">43<small>UK 9 · US 9.5</small></button>
+        <button class="sz out" type="button" data-eu="44" data-uk="9.5" data-us="10">44<small>Sold out</small></button>
+        <button class="sz" type="button" data-eu="45" data-uk="10.5" data-us="11">45<small>UK 10.5 · US 11</small></button>
+        <button class="sz" type="button" data-eu="46" data-uk="11" data-us="11.5">46<small>UK 11 · US 11.5</small></button>
+      </div>
+      <p style="font-size:13px;color:#5b635b">Run in them on pavement, not just indoors. If they are not right within 30 days, send them back unworn outdoors for a full refund or a size exchange.</p>
+    </div>
+    <div class="price-box">
+      <span class="mono">Your configuration</span>
+      <div class="big" id="buy-price">€ 210</div>
+      <p id="buy-desc">Chalk / Volt · EU 42 · UK 8.5 · US 9</p>
+      <button class="btn" type="button" id="add-btn" style="width:100%">Add to bag →</button>
+      <p class="mono" id="bag-msg" role="status"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="notes" id="notes"><div class="wrap">
+  <div class="sec-head"><div><span class="mono">03 / From the test bench</span><h2>Three decisions that matter</h2></div><span class="mono">Design log · Winter 2025</span></div>
+  <div class="note-grid">
+    <article class="note"><span class="mono">LOG 01 / PLATE</span><h3>A plate that bends, not a board</h3><p>Early prototypes felt fast over 400 metres and punishing over 10K. We cut the carbon layup to flex 14% more at the forefoot, keeping propulsion while letting the foot settle naturally on long runs.</p></article>
+    <article class="note"><span class="mono">LOG 02 / UPPER</span><h3>One piece, seven seams fewer</h3><p>We knit the upper as a single tubular shell so there is no stitched edge over the toes or the instep. It takes longer to develop and less time to assemble, and it disappears on the foot.</p></article>
+    <article class="note"><span class="mono">LOG 03 / RUBBER</span><h3>Grip for wet bridges</h3><p>Half our test route crossed painted steel and slick stone. The outsole compound was reformulated nine times until the 400-kilometre runners reported no slips in the rain.</p></article>
+  </div>
+</div></section>
+</main>
+
+<footer id="footer"><div class="wrap">
+  <div class="foot-grid">
+    <div><h4>STRIDE/01 Laboratory</h4><p>A small footwear studio making one shoe at a time, tested over real kilometres before anything reaches the shelf. Prototypes assembled in Porto.</p><p>Rua de São João 118, 4000-550 Porto · Mon–Fri, 09:00–17:00</p></div>
+    <div><h4>Explore</h4><ul><li><a href="#lab">Colourways &amp; geometry</a></li><li><a href="#sizing">Size selection</a></li><li><a href="#notes">Lab notes</a></li><li>Wear-test application</li></ul></div>
+    <div><h4>Order terms</h4><ul><li>30-day road trial, full refund</li><li>Free size exchange, one per order</li><li>Ships in a recycled paper box</li><li>6-month outsole warranty</li></ul></div>
+  </div>
+  <div class="foot-b"><span>© STRIDE/01 Laboratory · Porto</span><span>One shoe, measured honestly</span></div>
+</div></footer>
+<script>
+(function(){
+  var color=document.querySelector('#colors .color'), size=document.querySelector('#sizes .sz.sel'), bag=0;
+  var up=document.getElementById('sh-upper'), toe=document.getElementById('sh-toe'), mid=document.getElementById('sh-mid'), logo=document.getElementById('sh-logo');
+  function desc(){
+    var price=210+(+color.dataset.add);
+    document.getElementById('buy-price').textContent='€ '+price;
+    document.getElementById('lab-code').textContent=color.dataset.code;
+    document.getElementById('buy-desc').textContent=color.dataset.name+' · EU '+size.dataset.eu+' · UK '+size.dataset.uk+' · US '+size.dataset.us;
+    document.getElementById('bag-msg').textContent='';
+  }
+  document.getElementById('colors').addEventListener('click',function(e){
+    var b=e.target.closest('.color');if(!b)return;
+    document.querySelectorAll('#colors .color').forEach(function(x){x.classList.remove('sel')});
+    b.classList.add('sel');color=b;
+    up.setAttribute('fill',b.dataset.upper);toe.setAttribute('fill',b.dataset.toe);
+    mid.setAttribute('fill',b.dataset.mid);logo.setAttribute('stroke',b.dataset.logo);
+    desc();
+  });
+  document.getElementById('sizes').addEventListener('click',function(e){
+    var b=e.target.closest('.sz');if(!b||b.classList.contains('out'))return;
+    document.querySelectorAll('#sizes .sz').forEach(function(x){x.classList.remove('sel')});
+    b.classList.add('sel');size=b;desc();
+  });
+  document.getElementById('add-btn').addEventListener('click',function(){
+    bag++;document.getElementById('bag-n').textContent=bag;
+    document.getElementById('bag-msg').textContent='Added: '+color.dataset.name+', EU '+size.dataset.eu+' · € '+(210+(+color.dataset.add))+'. '+bag+' item(s) in bag.';
+  });
+  document.getElementById('bag-btn').addEventListener('click',function(){
+    alert(bag===0?'Your bag is empty. Choose a colourway and size first.':bag+' pair(s) in your bag. Proceed to the laboratory checkout.');
+  });
+})();
+</script>
+</body>
+</html>

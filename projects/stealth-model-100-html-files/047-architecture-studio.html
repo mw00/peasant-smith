@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A+R WORKS</title>
+<style>
+:root{--paper:#faf9f6;--ink:#1a1a18;--sub:#6d6c66;--line:#d9d7d0;--rust:#8c4a2f;--concrete:#eae8e1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(250,249,246,.96);z-index:20}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:72px;flex-wrap:wrap}
+.brand{font:600 17px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;display:flex;align-items:center;gap:10px}
+.brand i{display:inline-block;width:22px;height:22px;border:1.5px solid var(--ink);transform:skewY(-12deg)}
+.navlinks{display:flex;gap:24px;font:11px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);flex-wrap:wrap}
+.navlinks a:hover{color:var(--rust)}
+.hero{padding:74px 0 56px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end}
+.eyebrow{font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--rust);margin-bottom:20px}
+h1,h2,h3{font:400 1px/1 Georgia,serif;margin:0}
+h1{font-size:clamp(40px,5.5vw,76px);letter-spacing:-.035em;line-height:1.06}
+h1 em{font-style:italic;color:var(--rust)}
+.hero-note{font-size:15px;color:var(--sub);max-width:40ch;margin:22px 0 0}
+.hero-actions{display:flex;gap:16px;margin-top:26px;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:11px 20px;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:var(--rust);border-color:var(--rust)}
+.btn.line{background:transparent;color:var(--ink)}.btn.line:hover{color:#fff}
+.elev{border:1px solid var(--line);background:#fff;padding:16px}
+.elev svg{width:100%;height:auto;display:block}
+.elev-cap{display:flex;justify-content:space-between;font:10px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+section{padding:68px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:30px}
+h2{font-size:clamp(28px,3.6vw,44px)}
+.sec-head p{color:var(--sub);max-width:40ch;font-size:14px;margin:0}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{border:1px solid var(--line);background:none;padding:7px 13px;font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);cursor:pointer}
+.filters button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.proj{display:grid;grid-template-columns:64px 1.25fr 1fr 120px 140px;gap:18px;align-items:center;padding:20px 0;border-top:1px solid var(--line);cursor:pointer;transition:padding-left .18s}
+.proj:hover{padding-left:10px}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.proj .pn{font:600 11px ui-monospace,Menlo,monospace;color:var(--rust)}
+.proj h3{font-size:24px;letter-spacing:-.02em}
+.proj h3 small{display:block;font:11px -apple-system,sans-serif;color:var(--sub);margin-top:5px;letter-spacing:0}
+.proj .ptype,.proj .ploc{font:11px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.proj .pyear{font:600 12px ui-monospace,Menlo,monospace;text-align:right}
+.viewer{display:grid;grid-template-columns:1.25fr .75fr;gap:26px;margin-top:34px;border:1px solid var(--line);padding:22px;background:#fff}
+.viewer-art{background:var(--concrete);padding:20px;min-height:290px;display:grid;place-items:center}
+.viewer-art svg{width:100%;max-width:520px;height:auto}
+.viewer h3{font-size:30px;margin-bottom:10px}
+.viewer p{color:var(--sub);font-size:14px;margin:0 0 16px}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;border-top:1px solid var(--line);padding-top:14px;font:11px ui-monospace,Menlo,monospace}
+.spec b{color:var(--rust);display:block;letter-spacing:.1em;text-transform:uppercase}
+.philosophy{background:var(--concrete)}
+.phil-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.phil-grid p{color:#4c4b45;max-width:50ch}
+.principles{list-style:none;padding:0;margin:0;counter-reset:p}
+.principles li{counter-increment:p;padding:14px 0;border-bottom:1px solid #cfccc3;display:grid;grid-template-columns:40px 1fr;gap:12px}
+.principles li:before{content:"0" counter(p);font:600 11px ui-monospace,Menlo,monospace;color:var(--rust)}
+.principles b{display:block;font:400 20px Georgia,serif}
+.principles span{font-size:13px;color:var(--sub)}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.note{border-top:2px solid var(--ink);padding-top:14px}
+.note time{font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--rust)}
+.note h3{font-size:22px;margin:8px 0}
+.note p{font-size:13px;color:var(--sub);margin:0}
+.inquiry{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+input,textarea{width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;padding:9px 0;outline:none;margin-bottom:14px}
+input:focus,textarea:focus{border-bottom-color:var(--rust)}
+footer{background:var(--ink);color:#a7a59d;padding:44px 0 26px;font-size:12px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:26px;padding-bottom:26px;border-bottom:1px solid #35342f}
+.foot-grid h4{color:#fff;font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+.foot-grid a{display:block;margin:6px 0}.foot-grid a:hover{color:#fff}
+.foot-b{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px}
+#form-status{font-size:13px;color:var(--rust);margin-top:6px}
+@media(max-width:920px){.hero-grid,.viewer,.phil-grid,.inquiry{grid-template-columns:1fr}.notes{grid-template-columns:1fr 1fr}.proj{grid-template-columns:44px 1fr 90px}.proj .ptype,.proj .ploc{display:none}.foot-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.wrap{padding:0 18px}.nav{min-height:auto;padding:12px 0}.navlinks{order:3;width:100%;gap:14px}.hero{padding:42px 0 34px}section{padding:48px 0}.notes{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.viewer{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#top" class="brand"><i></i> A+R WORKS</a>
+  <nav class="navlinks" aria-label="Primary"><a href="#projects">Projects</a><a href="#philosophy">Philosophy</a><a href="#notes">Studio notes</a><a href="#inquiry">Inquiry</a></nav>
+</div></header>
+
+<main id="top">
+  <section class="hero"><div class="wrap hero-grid">
+    <div><div class="eyebrow">Architecture &amp; spatial practice · Oslo / Porto</div><h1>Buildings that<br><em>hold the light</em><br>and the years.</h1><p class="hero-note">A+R Works is a twelve-person architecture studio designing houses, civic spaces and careful adaptations of existing buildings. We draw slowly, build with honest materials and stay on site until the last joint is settled.</p><div class="hero-actions"><a class="btn" href="#projects">View project index</a><a class="btn line" href="#inquiry">Begin an inquiry</a></div></div>
+    <div class="elev"><div id="elev-art"></div><div class="elev-cap"><span id="elev-label">South elevation · Fjord House</span><span>Scale 1:200</span></div></div>
+  </div></section>
+
+  <section id="projects"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">01 / Selected works</div><h2>Project index, 2018–2026</h2></div><p>Select a line to study its elevation and construction notes.</p></div>
+    <div class="filters" role="group" aria-label="Filter by typology"><button class="on" data-t="all">All</button><button data-t="residential">Residential</button><button data-t="civic">Civic</button><button data-t="adaptive">Adaptive reuse</button></div>
+    <div id="proj-list"></div>
+    <div class="viewer" id="viewer">
+      <div class="viewer-art" id="viewer-art"></div>
+      <div><div class="eyebrow" id="v-num">Project 01</div><h3 id="v-title">Fjord House</h3><p id="v-desc"></p><div class="spec"><div><b>Typology</b><span id="v-type"></span></div><div><b>Location</b><span id="v-loc"></span></div><div><b>Area</b><span id="v-area"></span></div><div><b>Completed</b><span id="v-year"></span></div></div></div>
+    </div>
+  </div></section>
+
+  <section id="philosophy" class="philosophy"><div class="wrap phil-grid">
+    <div><div class="eyebrow">02 / Philosophy</div><h2 style="margin-bottom:20px">Enough, and made well.</h2><p>We begin every commission by listening to a place: the angle of winter light, the way water runs off a roof, the habits of the people who will live there. Drawings follow observation, never the other way around.</p><p>Our buildings favour timber, lime plaster, local stone and deep window reveals. Details are designed to be repaired rather than replaced. A house should grow more convincing with ten years of use, not less.</p></div>
+    <ol class="principles"><li><div><b>Orientation before form</b><span>Sun, wind and sightlines set the plan long before a façade is drawn.</span></div></li><li><div><b>Repairable by default</b><span>Exposed fixings, standard sections and materials a local craftsperson knows.</span></div></li><li><div><b>Quiet thresholds</b><span>We spend most of our design time on the moments between rooms and outside.</span></div></li><li><div><b>On site, regularly</b><span>The drawing is a proposal; the building is the argument.</span></div></li></ol>
+  </div></section>
+
+  <section id="notes"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">03 / Studio notes</div><h2>From the drawing board</h2></div><p>Short observations on materials, sites and the slow work of making.</p></div>
+    <div class="notes">
+      <article class="note"><time>14 Sep 2026 · Material</time><h3>Lime that remembers the trowel</h3><p>Notes from a two-day plastering trial at the Hordaland site, where three finishes were tested against low autumn light.</p></article>
+      <article class="note"><time>02 Aug 2026 · Fieldwork</time><h3>Measuring a courtyard in Porto</h3><p>How a 40mm step and a fig tree changed the section of the archive conversion by an entire storey.</p></article>
+      <article class="note"><time>19 May 2026 · Practice</time><h3>Drawing at 1:1</h3><p>Why we still build full-size joinery mock-ups in the studio before a single kitchen cabinet is ordered.</p></article>
+    </div>
+  </div></section>
+
+  <section id="inquiry"><div class="wrap inquiry">
+    <div><div class="eyebrow">04 / Inquiry</div><h2 style="margin-bottom:16px">Tell us about your site.</h2><p style="color:var(--sub);max-width:36ch">We accept a limited number of residential and civic commissions each year. Send a short description, the location and any constraints you already know about.</p><p style="font:11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--rust);margin-top:28px">Studio · Storgata 18, 0155 Oslo<br>Branch · Rua de Cedofeita 214, Porto<br>studio@arworks.example</p></div>
+    <form id="inquiry-form"><div class="form-row"><div><label>Name</label><input required placeholder="Full name"></div><div><label>Email</label><input required type="email" placeholder="you@example.com"></div></div>
+      <div class="form-row"><div><label>Site location</label><input required placeholder="City, region"></div><div><label>Project type</label><select><option>New residence</option><option>Adaptive reuse</option><option>Civic or cultural</option><option>Interior &amp; joinery</option></select></div></div>
+      <label>Brief</label><textarea rows="4" required placeholder="Describe the building, the site and the timeline…"></textarea>
+      <button class="btn" type="submit">Send inquiry</button><div id="form-status" role="status"></div>
+    </form>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><div class="foot-grid">
+  <div><div class="brand" style="color:#fff;margin-bottom:12px"><i></i> A+R WORKS</div><p style="margin:0;max-width:36ch">Architecture and spatial design with offices in Oslo and Porto. Founded 2014 by Ingrid Aasen and Rafael Costa.</p></div>
+  <div><h4>Index</h4><a href="#projects">Projects</a><a href="#philosophy">Philosophy</a><a href="#notes">Studio notes</a><a href="#inquiry">Inquiry</a></div>
+  <div><h4>Contact</h4><a href="#inquiry">Storgata 18, Oslo</a><a href="#inquiry">Rua de Cedofeita 214, Porto</a><a href="#inquiry">studio@arworks.example</a></div>
+</div><div class="foot-b"><span>© 2026 A+R Works AS · All drawings drawn in-house</span><span>Registered architects · Oslo / Porto</span></div></div></footer>
+<script>
+(function(){
+  var P=[
+    {n:'01',t:'Fjord House',ty:'residential',tl:'Residential',loc:'Hardanger, Norway',area:'240 m²',year:'2025',desc:'A long timber house set along a rocky shoreline, with a single pitched roof that lifts toward the water. Every main room faces the fjord through deep, oiled-oak reveals; a sheltered courtyard sits behind the kitchen for the windy months.',art:'elev'},
+    {n:'02',t:'Hordaland Reading Room',ty:'civic',tl:'Civic',loc:'Bergen, Norway',area:'610 m²',year:'2024',desc:'A small public library inserted into a former tram depot. Original cast-iron columns were left exposed, with new oak shelving and a continuous clerestory bringing north light deep into the reading hall.',art:'civic'},
+    {n:'03',t:'Cedofeita Archive',ty:'adaptive',tl:'Adaptive reuse',loc:'Porto, Portugal',area:'380 m²',year:'2024',desc:'Conversion of a 1920s wine warehouse into a working archive and workshop. Lime-washed masonry, a new steel mezzanine and a fig-shaded courtyard preserve the building’s original rhythm.',art:'archive'},
+    {n:'04',t:'House for Two Gardeners',ty:'residential',tl:'Residential',loc:'Alentejo, Portugal',area:'165 m²',year:'2023',desc:'A compact house of rammed earth and cork insulation organised around a shaded loggia. Rainwater is collected in a stone cistern and reused across the kitchen garden.',art:'elev'},
+    {n:'05',t:'Vika Ferry Shelter',ty:'civic',tl:'Civic',loc:'Oslofjord, Norway',area:'95 m²',year:'2022',desc:'A weatherproof timber canopy for a commuter pier, designed to frame the crossing and shelter bicycles. Built from prefabricated glulam sections in six days.',art:'civic'},
+    {n:'06',t:'Møller Printworks',ty:'adaptive',tl:'Adaptive reuse',loc:'Oslo, Norway',area:'720 m²',year:'2021',desc:'A letterpress workshop and studio converted from an old electrical substation, keeping the brick shell and adding a sawtooth roof of translucent polycarbonate.',art:'archive'}
+  ];
+  function svgFor(kind,label){
+    var common='stroke="#1a1a18" fill="none" stroke-width="1.2"';
+    if(kind==='civic')return '<svg viewBox="0 0 520 280" role="img" aria-label="'+label+' architectural drawing"><g '+common+'><line x1="20" y1="240" x2="500" y2="240"/><rect x="55" y="90" width="410" height="150"/><path d="M55 90 L260 46 L465 90"/><line x1="55" y1="140" x2="465" y2="140"/><line x1="125" y1="90" x2="125" y2="240"/><line x1="195" y1="90" x2="195" y2="240"/><line x1="325" y1="90" x2="325" y2="240"/><line x1="395" y1="90" x2="395" y2="240"/><rect x="175" y="160" width="70" height="80"/><path d="M175 160 L245 240 M245 160 L175 240"/></g><text x="20" y="264" font="10px monospace" fill="#8c4a2f">SOUTH ELEVATION · 1:200</text></svg>';
+    if(kind==='archive')return '<svg viewBox="0 0 520 280" role="img" aria-label="'+label+' architectural drawing"><g '+common+'><line x1="20" y1="240" x2="500" y2="240"/><path d="M60 240 L60 80 L170 50 L280 80 L280 240"/><path d="M280 240 L280 110 L460 110 L460 240"/><line x1="60" y1="165" x2="280" y2="165"/><line x1="280" y1="175" x2="460" y2="175"/><rect x="100" y="100" width="40" height="65"/><rect x="180" y="100" width="40" height="65"/><rect x="320" y="130" width="50" height="45"/><rect x="395" y="130" width="40" height="45"/></g><text x="20" y="264" font="10px monospace" fill="#8c4a2f">SECTION THROUGH COURTYARD · 1:150</text></svg>';
+    return '<svg viewBox="0 0 520 280" role="img" aria-label="'+label+' architectural drawing"><g '+common+'><line x1="20" y1="240" x2="500" y2="240"/><path d="M50 240 L50 150 L265 95 L470 150 L470 240"/><line x1="50" y1="150" x2="470" y2="150"/><line x1="110" y1="150" x2="110" y2="240"/><line x1="410" y1="150" x2="410" y2="240"/><rect x="140" y="170" width="120" height="70"/><rect x="280" y="170" width="100" height="70"/><path d="M140 170 L260 240 M260 170 L140 240"/></g><text x="20" y="264" font="10px monospace" fill="#8c4a2f">SOUTH ELEVATION · 1:200</text></svg>';
+  }
+  var cur=0;
+  function show(i){cur=i;var p=P[i];
+    document.getElementById('v-num').textContent='Project '+p.n+' / 06';
+    document.getElementById('v-title').textContent=p.t;
+    document.getElementById('v-desc').textContent=p.desc;
+    document.getElementById('v-type').textContent=p.tl;
+    document.getElementById('v-loc').textContent=p.loc;
+    document.getElementById('v-area').textContent=p.area;
+    document.getElementById('v-year').textContent=p.year;
+    document.getElementById('viewer-art').innerHTML=svgFor(p.art,p.t);
+    document.getElementById('elev-art').innerHTML=svgFor(p.art,p.t);
+    document.getElementById('elev-label').textContent=(p.art==='archive'?'Section':p.art==='civic'?'Front elevation':'South elevation')+' · '+p.t;
+  }
+  function render(t){
+    var list=P.filter(function(p){return t==='all'||p.ty===t});
+    document.getElementById('proj-list').innerHTML=list.map(function(p){
+      return '<div class="proj" data-i="'+P.indexOf(p)+'"><span class="pn">'+p.n+'</span><h3>'+p.t+'<small>'+p.desc.split('.')[0]+'.</small></h3><span class="ptype">'+p.tl+'</span><span class="ploc">'+p.loc+'</span><span class="pyear">'+p.year+'</span></div>';
+    }).join('');
+    document.querySelectorAll('[data-i]').forEach(function(r){r.addEventListener('click',function(){show(Number(r.getAttribute('data-i')));document.getElementById('viewer').scrollIntoView({behavior:'smooth',block:'center'})})});
+  }
+  document.querySelectorAll('[data-t]').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('[data-t]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');render(b.getAttribute('data-t'));
+  })});
+  document.getElementById('inquiry-form').addEventListener('submit',function(e){
+    e.preventDefault();document.getElementById('form-status').textContent='Inquiry received — we will respond within five working days.';this.reset();
+  });
+  render('all');show(0);
+})();
+</script>
+</body>
+</html>

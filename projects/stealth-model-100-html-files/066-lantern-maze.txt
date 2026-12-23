@@ -1,5 +1,0 @@
-TITLE: Lantern Maze
-PROMPT: Create a procedurally carved labyrinth seen through the small warm circle of a hand-carried lantern. Walls should be stone blocks lit from one side, paths remembered faintly on a dark cartographer's chart after you pass, and the lantern flame should flicker while dust motes drift through its cone. Cast real shadows from wall edges so the light cuts sharply around corners, and set a pale moon gate at the far end of the maze. Make it playable by keyboard and by swipe or directional pad.
-DESCRIPTION: A recursive-backtracker maze with angular field-of-view raycasting, flickering lantern falloff, shadow polygons, fog of war, drifting dust motes and a moon-gate goal.
-TECHNIQUES: Canvas 2D, recursive backtracker maze generation, ray-to-segment visibility polygon, angular sorting, clip-path radial lighting, fog of war
-INTERACTION: Arrow keys or WASD move through the maze, swipes or the on-screen directional pad work on touch, and R generates a new labyrinth.

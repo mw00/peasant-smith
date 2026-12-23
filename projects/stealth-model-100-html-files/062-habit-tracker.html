@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Rituals</title>
+<style>
+:root{--paper:#f7f3ea;--card:#fffdf7;--ink:#24302b;--muted:#727d74;--line:#ddd5c5;--clay:#b95d3c;--sage:#5c7c66;--gold:#c9a45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,rgba(36,48,43,.035) 32px)}
+.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid var(--ink);background:rgba(247,243,234,.94)}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.brand svg{width:34px;height:34px}
+.brand b{font-size:1.4rem;font-weight:400;letter-spacing:.01em}
+.brand span{display:block;font-size:.62rem;color:var(--muted);font-family:ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--ink);font-size:.78rem;font-family:ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid transparent;padding-bottom:2px}
+nav a:hover,nav a.on{border-color:var(--clay);color:var(--clay)}
+.hero{padding:44px 0 36px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:center}
+.kicker{color:var(--clay)}
+h1{font-size:clamp(2.5rem,6vw,4.2rem);font-weight:400;line-height:1.04;margin:10px 0 14px;letter-spacing:-.02em}
+.lead{font-size:1.06rem;color:#526058;max-width:52ch;margin:0 0 20px}
+.hero-meta{display:flex;gap:20px;flex-wrap:wrap;font-family:ui-monospace,monospace;font-size:.72rem;color:var(--muted)}
+.hero-meta b{color:var(--ink);font-size:1.1rem;font-family:Georgia,serif;display:block}
+.ring-card{background:var(--card);border:1px solid var(--line);padding:20px;text-align:center;box-shadow:4px 4px 0 rgba(36,48,43,.07)}
+.ring-card svg{width:140px;height:140px;display:block;margin:0 auto}
+.ring-card .pct{font-family:ui-monospace,monospace;font-size:1.4rem;fill:var(--ink)}
+.ring-card h3{font-size:1.1rem;font-weight:400;margin:10px 0 2px}
+.ring-card p{font-size:.82rem;color:var(--muted);margin:0}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+h2{font-size:1.65rem;font-weight:400;margin:0}
+.sec-head .mono{color:var(--muted)}
+.habit{background:var(--card);border:1px solid var(--line);padding:15px 18px;margin-bottom:10px;display:grid;grid-template-columns:1.6fr 1fr auto;gap:16px;align-items:center}
+.habit h3{margin:0 0 3px;font-size:1.12rem;font-weight:400}
+.habit p{margin:0;font-size:.82rem;color:var(--muted)}
+.streak{font-family:ui-monospace,monospace;font-size:.72rem;color:var(--clay);letter-spacing:.06em}
+.week{display:flex;gap:5px;margin-top:7px}
+.week i{width:17px;height:17px;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:.6rem;font-family:ui-monospace,monospace;color:var(--muted)}
+.week i.did{background:var(--sage);border-color:var(--sage);color:#fff}
+.check{border:1px solid var(--ink);background:transparent;color:var(--ink);padding:8px 14px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.check:hover{background:var(--ink);color:var(--card)}
+.check.done{background:var(--sage);border-color:var(--sage);color:#fff}
+.two{display:grid;grid-template-columns:1.25fr .75fr;gap:28px}
+.cal-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cal-nav{display:flex;gap:6px}
+.cal-nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:5px 10px;cursor:pointer;font-family:ui-monospace,monospace}
+.cal-nav button:hover{border-color:var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal .dow{text-align:center;color:var(--muted);padding-bottom:4px}
+.cell{aspect-ratio:1/1;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-family:ui-monospace,monospace;font-size:.76rem;position:relative;min-height:44px}
+.cell.empty{background:none;border:none;cursor:default}
+.cell:hover:not(.empty){border-color:var(--clay)}
+.cell.sel{outline:2px solid var(--clay);outline-offset:1px}
+.cell .dots{display:flex;gap:2px;margin-top:4px}
+.cell .dots i{width:4px;height:4px;border-radius:50%;background:var(--sage)}
+.cell.l1{background:#eef3ec}.cell.l2{background:#dbe7d9}.cell.l3{background:#c2d6c0}.cell.l4{background:#a6c4a4}
+.daylog{background:var(--card);border:1px solid var(--line);padding:20px}
+.daylog h3{font-weight:400;font-size:1.3rem;margin:0 0 4px}
+.daylog p{font-size:.85rem;color:var(--muted);margin:0 0 16px}
+.logrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 0;font-size:.9rem}
+.logrow button{border:1px solid var(--line);background:var(--paper);cursor:pointer;width:28px;height:28px;flex:none;color:var(--ink);font-size:.9rem}
+.logrow button.on{background:var(--sage);color:#fff;border-color:var(--sage)}
+.quote{background:#eae3d3;border-left:4px solid var(--clay);padding:22px 24px;margin-top:24px}
+.quote blockquote{margin:0;font-size:1.18rem;font-style:italic;line-height:1.5}
+.quote cite{display:block;margin-top:10px;font-style:normal;font-family:ui-monospace,monospace;font-size:.7rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.addform{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.addform input{background:var(--card);border:1px solid var(--line);padding:9px 11px;font-family:Georgia,serif;font-size:.92rem;color:var(--ink);flex:1;min-width:160px}
+.addform button{background:var(--clay);color:#fff;border:1px solid var(--clay);padding:9px 16px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+footer{padding:30px 0;background:#24302b;color:#d8d3c5}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px;font-size:.82rem}
+.foot b{font-size:1.15rem;font-weight:400}
+.foot a{color:#d8d3c5;text-decoration:none;display:block;margin:5px 0}
+.foot p{margin:8px 0;color:#b5b6a9}
+@media(max-width:820px){.hero-grid,.two,.foot{grid-template-columns:1fr}.habit{grid-template-columns:1fr auto}.week{grid-column:1/-1}}
+@media(max-width:480px){.wrap{padding:0 15px}.mast{padding:12px 0}nav{gap:12px}.hero{padding:28px 0}.cell{min-height:36px}.habit{padding:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <a class="brand" href="#top"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="16" stroke="#24302b" stroke-width="1.2"/><path d="M20 6v28M6 20h28" stroke="#ddd5c5" stroke-width="1"/><path d="M20 20a7 7 0 0 1 7-7" stroke="#b95d3c" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="20" r="2.2" fill="#b95d3c"/></svg><span><b>Small Rituals</b><span>A quiet ledger of daily practice</span></span></a>
+  <nav><a href="#today" class="on">Today</a><a href="#calendar">Calendar</a><a href="#rituals">Rituals</a><a href="#notes">Notes</a></nav>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap hero-grid"><div>
+  <div class="mono kicker">Wednesday, 23 December 2026 · Week 51</div>
+  <h1>Nothing grand.<br>Just show up.</h1>
+  <p class="lead">A paper-thin habit book for the practices that survive real life: a glass of water before the kettle, ten minutes with a pen, a walk after lunch. Mark what happened; the calendar keeps the rest.</p>
+  <div class="hero-meta"><div><b id="statDone">0</b>check-ins today</div><div><b id="statStreak">0 days</b>longest current streak</div><div><b id="statMonth">0</b>marks this month</div></div>
+</div><div class="ring-card">
+  <svg viewBox="0 0 140 140" aria-label="Daily completion ring"><circle cx="70" cy="70" r="56" fill="none" stroke="#e5dfd1" stroke-width="11"/><circle id="ring" cx="70" cy="70" r="56" fill="none" stroke="#5c7c66" stroke-width="11" stroke-linecap="round" stroke-dasharray="351.9" stroke-dashoffset="351.9" transform="rotate(-90 70 70)"/><text x="70" y="68" text-anchor="middle" class="pct" id="ringPct">0%</text><text x="70" y="86" text-anchor="middle" font-size="8" font-family="monospace" fill="#727d74" letter-spacing="1.5">OF TODAY</text></svg>
+  <h3 id="ringTitle">A fresh page</h3><p id="ringSub">Select a ritual below to begin.</p>
+</div></div></div>
+<section class="wrap" id="today"><div class="sec-head"><h2>Today's check-in</h2><span class="mono">DECEMBER 23 · 5 PRACTICES</span></div><div id="habitList"></div></section>
+<section class="wrap" id="calendar"><div class="two">
+  <div><div class="sec-head"><h2>Monthly calendar</h2><span class="mono" id="monthLabel">DECEMBER 2026</span></div>
+    <div class="cal-bar"><span class="mono" style="color:var(--muted)">Select a day to review or edit</span><div class="cal-nav"><button id="prevMonth" aria-label="Previous month">←</button><button id="nextMonth" aria-label="Next month">→</button></div></div>
+    <div class="cal" id="cal"></div>
+  </div>
+  <div class="daylog" id="daylog"><span class="mono" style="color:var(--clay)">Day ledger</span><h3 id="logDate">23 December</h3><p id="logIntro">Five small markers, each one earned.</p><div id="logRows"></div></div>
+</div></section>
+<section class="wrap" id="rituals"><div class="sec-head"><h2>Your ritual list</h2><span class="mono">KEEP IT SHORT · KEEP IT HONEST</span></div>
+  <p style="max-width:60ch;color:#526058;margin-top:0">Every practice here has a low floor on purpose. On a hard day, one line is enough to keep the thread unbroken. Add a sixth only if you truly miss it.</p>
+  <div class="addform"><input id="newHabit" placeholder="Name a new small ritual…" maxlength="46"><button id="addHabit">+ Add ritual</button></div>
+</section>
+<section class="wrap" id="notes"><div class="sec-head"><h2>Field note</h2><span class="mono">FROM THE MARGIN · NO. 14</span></div>
+  <div class="quote"><blockquote>“The point is not to become a different person by January. It is to keep one quiet promise to yourself on an ordinary Tuesday.”</blockquote><cite>Margot Vale · Keeper of the ledger, since 2019</cite></div>
+</section>
+</main>
+<footer><div class="wrap foot"><div><b>Small Rituals</b><p>Printed in the back room of Fenn &amp; Co., 18 Alder Lane, Bristol.<br>A private book: nothing here leaves this page.</p></div><div><b class="mono">Sections</b><a href="#today">Today's check-in</a><a href="#calendar">Month at a glance</a><a href="#rituals">Edit your list</a></div><div><b class="mono">Colophon</b><p>Set in an old book serif and typewriter mono. Ruled at 32 lines to the folio; bound with good intentions.</p></div></div></footer>
+<script>(function(){
+var habits=[
+ {name:"Water before coffee",note:"One full glass, before the kettle clicks.",color:"#5c7c66"},
+ {name:"Ten lines by hand",note:"Morning pages in the black notebook.",color:"#b95d3c"},
+ {name:"Walk without a phone",note:"Around the park, fifteen minutes.",color:"#5c7c66"},
+ {name:"Stretch the shoulders",note:"At the kitchen counter, three slow breaths.",color:"#c9a45c"},
+ {name:"Lights out by 22:30",note:"Book instead of screen.",color:"#5c7c66"}
+];
+var months=[{y:2026,m:10,label:"November 2026"},{y:2026,m:11,label:"December 2026"}];
+var mi=1,sel={y:2026,m:11,d:23},done={};
+function key(y,m,d){return y+"-"+(m+1)+"-"+d}
+function seed(y,m,d,n){var k=key(y,m,d);done[k]=[];for(var i=0;i<n;i++)done[k].push(i)}
+// Plausible history for November and December up to the 22nd
+for(var d=1;d<=30;d++){var v=(d%7===0)?2:((d%3===0)?5:((d%2===0)?4:3));if(d>24)v=3;seed(2026,10,d,v)}
+for(var d=1;d<=22;d++){var v=(d%6===0)?2:((d%4===0)?5:((d%2===0)?4:3));seed(2026,11,d,v)}
+done[key(2026,11,23)]=[0,1,3];
+function has(y,m,d,h){return (done[key(y,m,d)]||[]).indexOf(h)>=0}
+function toggle(y,m,d,h){var k=key(y,m,d);if(!done[k])done[k]=[];var p=done[k].indexOf(h);if(p>=0)done[k].splice(p,1);else done[k].push(h)}
+function streak(h){var n=0,y=2026,m=11,d=23;while(d>=1){if(has(y,m,d,h)){n++;d--}else break}if(n===0)return 0;for(var i=0;i<5&&d<1;i++){m--;if(m<0){m=11;y--}d=new Date(y,m+1,0).getDate();for(var j=d;j>=1;j--){if(has(y,m,j,h))n++;else return n}}return n}
+function renderHabits(){
+ document.getElementById("habitList").innerHTML=habits.map(function(h,i){
+   var week="";for(var d=17;d<=23;d++)week+='<i class="'+(has(2026,11,d,i)?"did":"")+'">'+d+"</i>";
+   var today=has(2026,11,23,i);
+   return '<div class="habit"><div><h3>'+h.name+'</h3><p>'+h.note+'</p></div><div><div class="streak">✦ '+streak(i)+' day streak</div><div class="week">'+week+'</div></div><button class="check '+(today?"done":"")+'" data-h="'+i+'">'+(today?"✓ Checked":"Check in")+'</button></div>'
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".check"),function(b){b.onclick=function(){var i=+b.getAttribute("data-h");toggle(2026,11,23,i);renderAll()}});
+}
+function renderCal(){
+ var M=months[mi],first=new Date(M.y,M.m,1).getDay(),days=new Date(M.y,M.m+1,0).getDate();
+ var html=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(function(x){return '<div class="dow mono">'+x+"</div>"}).join("");
+ for(var i=0;i<first;i++)html+='<div class="cell empty"></div>';
+ for(var d=1;d<=days;d++){
+   var c=(done[key(M.y,M.m,d)]||[]).length,cls="cell"+(c>=4?" l4":c===3?" l3":c===2?" l2":c===1?" l1":"");
+   if(sel.y===M.y&&sel.m===M.m&&sel.d===d)cls+=" sel";
+   html+='<div class="'+cls+'" data-d="'+d+'">'+d+'<span class="dots">'+(c?"<i></i>".repeat(Math.min(c,3)):"")+'</span></div>';
+ }
+ document.getElementById("cal").innerHTML=html;
+ document.getElementById("monthLabel").textContent=M.label.toUpperCase();
+ Array.prototype.forEach.call(document.querySelectorAll(".cell[data-d]"),function(c){c.onclick=function(){sel={y:M.y,m:M.m,d:+c.getAttribute("data-d")};renderCal();renderDay()}});
+}
+function dateStr(y,m,d){var mo=["January","February","March","April","May","June","July","August","September","October","November","December"];return d+" "+mo[m]+" "+y}
+function renderDay(){
+ document.getElementById("logDate").textContent=dateStr(sel.y,sel.m,sel.d);
+ var c=(done[key(sel.y,sel.m,sel.d)]||[]).length;
+ document.getElementById("logIntro").textContent=c+" of "+habits.length+" practices marked on this day.";
+ document.getElementById("logRows").innerHTML=habits.map(function(h,i){var on=has(sel.y,sel.m,sel.d,i);return '<div class="logrow"><span>'+h.name+'</span><button class="'+(on?"on":"")+'" data-i="'+i+'" aria-label="Toggle '+h.name+'">'+(on?"✓":"+")+'</button></div>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("#logRows button"),function(b){b.onclick=function(){toggle(sel.y,sel.m,sel.d,+b.getAttribute("data-i"));renderAll()}});
+}
+function renderAll(){
+ var today=(done[key(2026,11,23)]||[]).length,pct=Math.round(today/habits.length*100);
+ document.getElementById("statDone").textContent=today;
+ document.getElementById("statStreak").textContent=Math.max.apply(null,habits.map(function(_,i){return streak(i)}))+" days";
+ var mc=0,M=months[mi];for(var d=1;d<=31;d++)mc+=(done[key(M.y,M.m,d)]||[]).length;
+ document.getElementById("statMonth").textContent=mc;
+ document.getElementById("ring").setAttribute("stroke-dashoffset",(351.9*(1-pct/100)).toFixed(1));
+ document.getElementById("ringPct").textContent=pct+"%";
+ document.getElementById("ringTitle").textContent=pct===100?"Every thread kept":pct>=60?"Well under way":"A fresh page";
+ document.getElementById("ringSub").textContent=today+" of "+habits.length+" practices marked today.";
+ renderHabits();renderCal();renderDay();
+}
+document.getElementById("prevMonth").onclick=function(){if(mi>0){mi--;sel={y:months[mi].y,m:months[mi].m,d:1};renderAll()}};
+document.getElementById("nextMonth").onclick=function(){if(mi<months.length-1){mi++;sel={y:months[mi].y,m:months[mi].m,d:1};renderAll()}};
+document.getElementById("addHabit").onclick=function(){var el=document.getElementById("newHabit"),t=el.value.trim();if(!t)return;habits.push({name:t,note:"A new practice, begun today.",color:"#5c7c66"});el.value="";renderAll()};
+document.getElementById("newHabit").addEventListener("keydown",function(e){if(e.key==="Enter")document.getElementById("addHabit").click()});
+document.querySelectorAll("nav a").forEach(function(a){a.onclick=function(){document.querySelectorAll("nav a").forEach(function(x){x.classList.remove("on")});a.classList.add("on")}});
+renderAll();
+})();</script>
+</body>
+</html>

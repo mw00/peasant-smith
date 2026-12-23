@@ -1,5 +1,0 @@
-TITLE: Prism — Chromatic Dispersion
-PROMPT: Picture a dark optical bench at dusk, a single collimated beam entering a hand-ground equilateral glass prism and leaving as a patient, luminous ribbon of spectral colour across a chalk-white screen. Make the glass feel heavy and real, with faint internal bevels, restrained brass annotations, and wavelengths that separate according to true dispersion rather than a painted rainbow; let the viewer turn the prism and watch the geometry of refraction rewrite the spectrum.
-DESCRIPTION: A dark spectroscopic bench built around ray-by-ray Snell refraction through a rotatable triangular glass prism, with Cauchy dispersion across 31 spectral rays, internal reflections, Fresnel-style attenuation, and a glowing spectrum accumulated on a calibrated viewing screen.
-TECHNIQUES: Snell refraction, Cauchy dispersion, additive spectral ray tracing, ray-polygon intersection, Fresnel attenuation
-INTERACTION: Drag the prism to reposition it, drag its vertex handle to rotate, drag the source vertically, scroll to exaggerate or soften dispersion, and press R to reset.

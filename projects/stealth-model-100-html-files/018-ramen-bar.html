@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuro Noodle</title>
+<style>
+:root{--black:#12100f;--panel:#1c1917;--red:#c8322b;--amber:#e8a648;--cream:#f2ead9;--dim:#9d9588}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--cream);font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+header{border-bottom:2px solid var(--red);background:var(--black);position:sticky;top:0;z-index:10}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px;flex-wrap:wrap;padding:8px 0}
+.brand{display:flex;align-items:center;gap:10px}
+.lantern{width:30px;height:40px;border:2px solid var(--red);border-radius:14px;display:grid;place-items:center;color:var(--amber);font:12px/1 "Hiragino Kaku Gothic ProN",YuGothic,sans-serif}
+.brand b{font-size:19px;letter-spacing:.16em;text-transform:uppercase}
+.brand small{display:block;font:9px/1.2 "Courier New",monospace;letter-spacing:.2em;color:var(--dim)}
+nav{display:flex;gap:18px;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;flex-wrap:wrap}
+nav a:hover{color:var(--amber)}
+.hero{border-bottom:2px solid var(--red);background:radial-gradient(circle at 82% 40%,#33201a,#12100f 62%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:58px 0}
+.jp{font-family:"Hiragino Kaku Gothic ProN",YuGothic,sans-serif;letter-spacing:.35em;color:var(--red);font-size:12px}
+.kicker{font:10px/1 "Courier New",monospace;letter-spacing:.26em;text-transform:uppercase;color:var(--amber);margin:14px 0}
+h1{font-size:clamp(42px,7vw,76px);font-weight:800;letter-spacing:-.04em;line-height:.95;margin:0 0 18px;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--red)}
+.hero p{font-size:15px;color:#cfc6b6;max-width:480px}
+.btn{display:inline-block;background:var(--red);color:#fff;border:1px solid var(--red);padding:12px 22px;font:11px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;margin-top:22px}
+.btn:hover{background:#e2433b}
+.ticketboard{border:2px solid var(--amber);background:var(--panel);padding:20px;text-align:center}
+.ticketboard .hd{font:10px/1 "Courier New",monospace;letter-spacing:.24em;color:var(--amber);border-bottom:1px dashed #6b5a46;padding-bottom:10px}
+.now{font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1.1;color:var(--amber);margin:10px 0 0}
+.ticketboard .sub{font:11px/1.6 "Courier New",monospace;color:var(--dim)}
+.queue{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:12px 0 16px}
+.qn{border:1px solid #5d4f40;padding:5px 9px;font:11px/1 "Courier New",monospace;color:var(--cream)}
+.qn.next{border-color:var(--red);color:var(--amber)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--amber);border-bottom:2px solid var(--amber);background:#1c1714}
+.strip div{padding:14px 18px;border-right:1px solid #3d332b;font:10px/1.4 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.strip div:last-child{border:0}
+.strip b{display:block;font-family:"Helvetica Neue",Arial,sans-serif;font-size:17px;color:var(--cream);letter-spacing:0;text-transform:none}
+section{padding:60px 0}
+.sk{font:10px/1 "Courier New",monospace;letter-spacing:.26em;text-transform:uppercase;color:var(--red)}
+h2{font-size:clamp(28px,4.2vw,42px);font-weight:800;letter-spacing:-.035em;text-transform:uppercase;margin:10px 0 10px}
+.lead{color:#bfb5a4;max-width:640px;margin:0 0 24px}
+.menu{list-style:none;padding:0;margin:0;border-top:2px solid var(--cream)}
+.mrow{display:grid;grid-template-columns:1fr 130px 90px;gap:16px;align-items:baseline;border-bottom:1px dashed #494036;padding:16px 4px}
+.mrow b{font-size:20px;font-weight:600}
+.mrow small{display:block;color:var(--dim);font-size:12px}
+.mrow .jpname{font:11px/1 "Hiragino Kaku Gothic ProN",YuGothic,sans-serif;color:var(--amber);letter-spacing:.12em}
+.mrow .pr{text-align:right;font:14px/1 "Courier New",monospace;color:var(--amber)}
+.builder{background:#1a1613;border-top:2px solid var(--red);border-bottom:2px solid var(--red)}
+.bgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:start}
+.optgroup{margin-bottom:20px}
+.optgroup h3{font:10px/1 "Courier New",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin:0 0 10px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:1px solid #5b4d40;background:#221d19;color:var(--cream);padding:9px 13px;font:11px/1 "Courier New",monospace;cursor:pointer}
+.opt.on{background:var(--red);border-color:var(--red);color:#fff}
+.toppings{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.top{border:1px solid #5b4d40;background:#221d19;padding:9px 11px;display:flex;justify-content:space-between;gap:8px;font:11px/1.3 "Courier New",monospace;cursor:pointer;text-align:left;color:var(--cream)}
+.top.on{border-color:var(--amber);background:#33251c;color:var(--amber)}
+.top span{color:var(--dim)}
+.receipt{border:1px dashed var(--amber);background:#12100f;padding:22px}
+.receipt h3{font-size:22px;margin:0 0 12px;text-transform:uppercase}
+.rline{display:flex;justify-content:space-between;font:12px/1.9 "Courier New",monospace;border-bottom:1px dotted #453a2f;gap:10px}
+.rtotal{display:flex;justify-content:space-between;font-size:22px;font-weight:800;margin-top:14px;color:var(--amber)}
+#tk{width:100%;margin-top:18px}
+#tmsg{margin-top:14px;border:1px solid var(--red);padding:12px;font:12px/1.6 "Courier New",monospace;color:var(--amber);display:none}
+#tmsg.show{display:block}
+.house{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.house p{font-size:14px;color:#bfb5a4}
+footer{background:#0b0a09;color:#8d8578;padding:38px 0 22px;font-size:12px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer h4{font:10px/1 "Courier New",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin:0 0 8px}
+.fbot{margin-top:24px;padding-top:12px;border-top:1px solid #2b2520;font:10px/1 "Courier New",monospace;letter-spacing:.14em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:880px){.hero-grid,.bgrid{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.toppings,.house,.fgrid{grid-template-columns:1fr}.mrow{grid-template-columns:1fr 80px}.mrow .jpname{grid-column:1/-1}.mrow .pr{text-align:right}.hrow{justify-content:flex-start}section{padding:44px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+ <a class="brand" href="#top"><span class="lantern">麺</span><span><b>Kuro Noodle</b><small>LATE-NIGHT RAMEN COUNTER · 18:00–03:00</small></span></a>
+ <nav aria-label="Primary"><a href="#menu">Menu Board</a><a href="#builder">Bowl Builder</a><a href="#house">The Counter</a><a href="#builder">Take a Ticket</a></nav>
+</div></header>
+<main id="top">
+ <div class="hero"><div class="wrap hero-grid">
+  <div><p class="jp">黒麺 · 深夜営業</p><p class="kicker">Twelve Stools · One Broth Pot · Open Till Three</p>
+   <h1>Broth at midnight,<br><em>no apologies.</em></h1>
+   <p>A twelve-seat counter under the railway arches. We simmer pork bones for eighteen hours, roll our noodles each afternoon, and hand out paper tickets from a brass dispenser by the door.</p>
+   <a class="btn" href="#builder">Build Your Bowl</a>
+  </div>
+  <div class="ticketboard"><div class="hd">NOW SERVING · お呼び出し</div><div class="now" id="now">#047</div>
+   <div class="sub">Average wait: 12 minutes · 2 seats at the counter</div>
+   <div class="queue" id="queue"><span class="qn next">048</span><span class="qn">049</span><span class="qn">050</span><span class="qn">051</span></div>
+   <button class="btn" id="quick" type="button">Take a Queue Ticket</button>
+  </div>
+ </div></div>
+ <div class="strip"><div><b>18 HOURS</b>Broth simmer</div><div><b>12 SEATS</b>Counter only</div><div><b>¥980–¥1,480</b>Bowl range</div><div><b>CASH OR CARD</b>At the door</div></div>
+ <section id="menu">
+  <div class="wrap"><p class="sk">Menu Board</p><h2>What's on Tonight</h2>
+   <p class="lead">All bowls come with house-pickled ginger and a paper napkin. Extra noodles (kaedama) can be added at the counter for ¥150.</p>
+   <ul class="menu">
+    <li class="mrow"><div><b>Tonkotsu Kuro</b><small>Eighteen-hour pork bone broth, black garlic oil, chashu, ajitama</small></div><span class="jpname">豚骨黒</span><span class="pr">¥1,280</span></li>
+    <li class="mrow"><div><b>Shoyu Classic</b><small>Clear chicken-and-dashi broth, aged soy tare, menma, spring onion</small></div><span class="jpname">醤油</span><span class="pr">¥1,080</span></li>
+    <li class="mrow"><div><b>Spicy Miso</b><small>Red miso, toasted sesame, chili threads, minced pork</small></div><span class="jpname">辛味噌</span><span class="pr">¥1,380</span></li>
+    <li class="mrow"><div><b>Shio &amp; Yuzu</b><small>Light salt broth, citrus peel, poached chicken, Singapore noodles</small></div><span class="jpname">塩柚子</span><span class="pr">¥1,180</span></li>
+    <li class="mrow"><div><b>Vegetable Dashi</b><small>Kombu, shiitake and roasted onion broth, tofu, seasonal greens</small></div><span class="jpname">野菜出汁</span><span class="pr">¥980</span></li>
+    <li class="mrow"><div><b>Gyoza (6 pieces)</b><small>Pan-fried, crisp skirt, black vinegar and chili dipping sauce</small></div><span class="jpname">餃子</span><span class="pr">¥620</span></li>
+   </ul>
+  </div>
+ </section>
+ <section id="builder" class="builder">
+  <div class="wrap"><p class="sk">Your Order</p><h2>Bowl Builder</h2>
+   <p class="lead">Pick a broth, noodle firmness and up to four toppings. Print your ticket at the counter when you arrive.</p>
+   <div class="bgrid">
+    <div>
+     <div class="optgroup"><h3>01 / BROTH</h3><div class="opts" id="broths"></div></div>
+     <div class="optgroup"><h3>02 / NOODLE FIRMNESS</h3><div class="opts" id="firm"></div></div>
+     <div class="optgroup"><h3>03 / TOPPINGS (UP TO 4)</h3><div class="toppings" id="tops"></div></div>
+    </div>
+    <div class="receipt"><p class="sk" style="color:var(--amber)">Kuro Noodle · Order Slip</p><h3 id="bname">Tonkotsu Kuro</h3>
+     <div class="rline"><span>Broth</span><span id="rbroth">Tonkotsu Kuro</span></div>
+     <div class="rline"><span>Noodles</span><span id="rfirm">Regular</span></div>
+     <div class="rline"><span>Toppings</span><span id="rtops">Chashu, Ajitama</span></div>
+     <div class="rline"><span>Base price</span><span id="rbase">¥1,280</span></div>
+     <div class="rline"><span>Extras</span><span id="rextra">¥0</span></div>
+     <div class="rtotal"><span>TOTAL</span><span id="rtot">¥1,280</span></div>
+     <button class="btn" id="tk" type="button">Print My Order Ticket</button>
+     <div id="tmsg" role="status"></div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="house">
+  <div class="wrap house"><div><p class="sk">The Counter</p><h2>Eat While It's Hot</h2>
+   <p>There is no table service. Take your ticket, wait on the bench under the arch, and sit wherever there is a free stool. The broth is at its best within two minutes of hitting the counter.</p></div>
+   <div><p class="sk" style="margin-top:8px">House Etiquette</p><p style="margin-top:12px">Slurping is encouraged and cools the noodles. Please finish your bowl — we keep the broth stock for the next pot, and we dislike waste. Napkins are in the tin by the door; the chopstick return bin is on your left.</p></div></div>
+ </section>
+</main>
+<footer><div class="wrap">
+ <div class="fgrid"><div><h4>Kuro Noodle</h4><p>Arch 4, Whitworth Street<br>Railway Arches, Manchester</p><p>+44 161 555 0148</p></div>
+ <div><h4>Hours</h4><p>Monday – Thursday 18:00–01:00<br>Friday – Saturday 18:00–03:00<br>Sunday 18:00–23:00</p></div>
+ <div><h4>Colophon</h4><p>Set in Helvetica Neue, Gothic &amp; Courier New.</p><p>Ticket numbers illustrative.</p></div></div>
+ <div class="fbot"><span>© 2026 Kuro Noodle</span><span>深夜営業 · OPEN LATE</span></div>
+</div></footer>
+<script>
+(function(){
+  var broths=[{n:'Tonkotsu Kuro',p:1280},{n:'Shoyu Classic',p:1080},{n:'Spicy Miso',p:1380},{n:'Shio & Yuzu',p:1180},{n:'Vegetable Dashi',p:980}];
+  var firm=['Soft','Regular','Firm','Extra Firm'];
+  var tops=[{n:'Chashu',p:180},{n:'Ajitama Egg',p:150},{n:'Menma',p:110},{n:'Nori Sheet',p:90},{n:'Extra Noodles',p:150},{n:'Chili Oil',p:80}];
+  var bi=0,fi=1,sel=[0,1],ticket=47,queue=[48,49,50,51];
+  function draw(){
+    document.getElementById('broths').innerHTML=broths.map(function(b,i){return '<button type="button" class="opt'+(bi===i?' on':'')+'" data-b="'+i+'">'+b.n+' · ¥'+b.p+'</button>'}).join('');
+    document.getElementById('firm').innerHTML=firm.map(function(f,i){return '<button type="button" class="opt'+(fi===i?' on':'')+'" data-f="'+i+'">'+f+'</button>'}).join('');
+    document.getElementById('tops').innerHTML=tops.map(function(t,i){return '<button type="button" class="top'+(sel.indexOf(i)>-1?' on':'')+'" data-t="'+i+'">'+t.n+'<span>+¥'+t.p+'</span></button>'}).join('');
+    var base=broths[bi].p,extra=sel.reduce(function(a,i){return a+tops[i].p},0);
+    document.getElementById('bname').textContent=broths[bi].n;
+    document.getElementById('rbroth').textContent=broths[bi].n;
+    document.getElementById('rfirm').textContent=firm[fi];
+    document.getElementById('rtops').textContent=sel.length?sel.map(function(i){return tops[i].n}).join(', '):'None';
+    document.getElementById('rbase').textContent='¥'+base;
+    document.getElementById('rextra').textContent='¥'+extra;
+    document.getElementById('rtot').textContent='¥'+(base+extra);
+    document.querySelectorAll('[data-b]').forEach(function(x){x.addEventListener('click',function(){bi=Number(x.getAttribute('data-b'));draw()})});
+    document.querySelectorAll('[data-f]').forEach(function(x){x.addEventListener('click',function(){fi=Number(x.getAttribute('data-f'));draw()})});
+    document.querySelectorAll('[data-t]').forEach(function(x){x.addEventListener('click',function(){
+      var i=Number(x.getAttribute('data-t')),at=sel.indexOf(i);
+      if(at>-1){sel.splice(at,1)}else{if(sel.length>=4){document.getElementById('tmsg').classList.add('show');document.getElementById('tmsg').textContent='Four toppings maximum — remove one to add another.';return}sel.push(i)}
+      draw();
+    })});
+  }
+  function queueDraw(){
+    document.getElementById('now').textContent='#'+String(ticket).padStart(3,'0');
+    document.getElementById('queue').innerHTML=queue.slice(0,4).map(function(n,i){return '<span class="qn'+(i===0?' next':'')+'">'+n+'</span>'}).join('');
+  }
+  function take(){
+    var n=queue[queue.length-1]+1;queue.push(n);
+    document.getElementById('tmsg').classList.add('show');
+    document.getElementById('tmsg').textContent='Ticket #'+String(n).padStart(3,'0')+' printed · '+broths[bi].n+' · '+firm[fi]+' · '+document.getElementById('rtot').textContent+'. Show this at the counter.';
+  }
+  document.getElementById('tk').addEventListener('click',take);
+  document.getElementById('quick').addEventListener('click',function(){
+    var n=queue[queue.length-1]+1;queue.push(n);
+    document.getElementById('tmsg').classList.add('show');document.getElementById('tmsg').textContent='Queue ticket #'+String(n).padStart(3,'0')+' issued. The bench is through the arch.';
+    document.getElementById('builder').scrollIntoView({behavior:'smooth'});
+  });
+  draw();queueDraw();
+})();
+</script>
+</body>
+</html>

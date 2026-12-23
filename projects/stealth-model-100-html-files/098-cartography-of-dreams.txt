@@ -1,5 +1,0 @@
-TITLE: Cartography of Dreams
-PROMPT: Draw an antique nautical chart of an imaginary archipelago from layered Gaussian hills and subtle harmonic noise: a hand-inked coastline, nested elevation contours, a compass rose with sixteen points, rhumb lines, a dashed drifting route, a scale bar and a small whale in the sea. Name the features in italic serif — Mount Perhaps, the Bay of Unfinished Sentences, the Sleeping Causeway, Lantern Reef — and give each a symbol listed in a clickable legend. The chart should pan by dragging and zoom smoothly with the wheel.
-DESCRIPTION: A deterministic height function generates coastline and contour curves by radial bisection; all map elements share a pan-and-zoom transform, with a toggleable graticule and legend-linked highlights.
-TECHNIQUES: procedural height field, radial contour tracing, rhumb-line graticule, ornamental compass rose, pan-and-zoom transform
-INTERACTION: Drag to pan; wheel or plus and minus to zoom; click a legend entry to highlight its feature; C toggles the graticule, R resets.

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wax &amp; Wane</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#171513;color:#f0e7d5;font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.mono{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+header{background:#171513;border-bottom:1px solid #3a342d;position:sticky;top:0;z-index:20}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.disc{width:36px;height:36px;border-radius:50%;background:repeating-radial-gradient(circle at center,#171513 0 2px,#2e2a25 2px 3px);border:2px solid #d8a33a;display:grid;place-items:center}
+.disc:after{content:"";width:9px;height:9px;border-radius:50%;background:#c74a32}
+.brand b{font-size:22px;letter-spacing:.06em;display:block}
+.brand small{display:block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#9c9182}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{font-size:11px;letter-spacing:.14em;text-transform:uppercase;border-bottom:2px solid transparent;padding:3px 0}
+nav a:hover{border-color:#d8a33a;color:#d8a33a}
+.hold{border:1px solid #d8a33a;background:none;color:#d8a33a;padding:6px 11px;cursor:pointer;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+.hold:hover{background:#d8a33a;color:#171513}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;padding:62px 0 54px;border-bottom:1px solid #3a342d;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:.98;margin:12px 0 18px;letter-spacing:-.03em;text-transform:uppercase;font-weight:900}
+.hero h1 em{color:#d8a33a;font-style:normal}
+.hero p{color:#b9ae9e;max-width:45ch;font-size:16px;margin:0 0 24px}
+.btn{display:inline-block;border:1.5px solid #f0e7d5;padding:11px 19px;background:none;color:#f0e7d5;cursor:pointer;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.btn:hover{background:#f0e7d5;color:#171513}
+.btn.gold{background:#d8a33a;border-color:#d8a33a;color:#171513}
+.btn.gold:hover{background:#e6b551}
+.sleeves{position:relative;height:310px;background:#221f1b;border:1px solid #3a342d;display:grid;place-items:center;overflow:hidden}
+.vinyl{position:absolute;width:270px;height:270px;border-radius:50%;background:repeating-radial-gradient(circle at center,#10100f 0 3px,#22211f 3px 4px);right:28px;top:20px;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:spin 18s linear infinite}
+.vinyl:before{content:"";position:absolute;inset:96px;border-radius:50%;background:#c74a32;border:4px solid #171513}
+.vinyl:after{content:"";position:absolute;inset:126px;border-radius:50%;background:#171513}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sleeve{position:absolute;left:36px;top:42px;width:220px;height:220px;box-shadow:12px 12px 0 rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);padding:16px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-2deg)}
+.sleeve .big{font-size:34px;font-weight:900;line-height:.95;letter-spacing:-.02em}
+.sleeve .small{font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.s1{background:#c74a32;color:#f7edd8}
+.s2{background:#d8a33a;color:#171513;left:52px;top:56px;transform:rotate(3deg)}
+.s3{background:#3d6154;color:#f0e7d5;left:44px;top:48px;transform:rotate(-.5deg)}
+.now{position:absolute;bottom:12px;left:16px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#9c9182}
+.section{padding:56px 0;border-bottom:1px solid #3a342d}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+.shead h2{font-size:clamp(25px,3.5vw,38px);font-weight:900;text-transform:uppercase;letter-spacing:-.01em;margin:5px 0 0}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{border:1px solid #4b443b;background:none;color:#c7bcab;padding:7px 12px;cursor:pointer;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+.chip.on,.chip:hover{background:#d8a33a;color:#171513;border-color:#d8a33a}
+.crate{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rec{background:#211e1a;border:1px solid #3a342d;padding:14px;display:flex;flex-direction:column;gap:9px}
+.art{aspect-ratio:1;position:relative;overflow:hidden;border:1px solid #3a342d}
+.art.a1{background:linear-gradient(135deg,#c74a32 0 50%,#e6cfa8 50%)}
+.art.a2{background:radial-gradient(circle at 65% 35%,#d8a33a 0 34%,#2d4e46 35%)}
+.art.a3{background:repeating-linear-gradient(45deg,#1e2c40 0 18px,#e2d7be 18px 30px)}
+.art.a4{background:linear-gradient(180deg,#7c3c4b,#231a20);display:grid;place-items:center}
+.art.a5{background:#e9dfc8;display:grid;place-items:center}
+.art.a6{background:linear-gradient(90deg,#2d3a2c 0 33%,#c96a3b 33% 66%,#d7c39d 66%)}
+.art span{position:absolute;left:12px;bottom:10px;font-size:15px;font-weight:900;letter-spacing:-.01em;color:#f7edd8;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.art.a5 span{color:#1b1a17;text-shadow:none}
+.art .circle{width:96px;height:96px;border:14px solid #d8a33a;border-radius:50%}
+.rec h3{font-size:17px;margin:0;font-weight:bold;line-height:1.25}
+.rec .meta{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9c9182}
+.rec .price{font-family:Georgia,serif;font-size:18px;color:#d8a33a}
+.rec button{border:1px solid #c74a32;background:none;color:#f0e7d5;padding:6px 10px;cursor:pointer;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.rec button:hover{background:#c74a32}
+.rfoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #3a342d;padding-top:8px;margin-top:auto}
+.detail{background:#211e1a;border:1px solid #d8a33a;padding:22px;margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.detail h3{font-size:24px;margin:4px 0 8px;text-transform:uppercase;font-weight:900}
+.detail p{font-size:13.5px;color:#c3b8a8;margin:0}
+.detail ol{margin:8px 0 0;padding-left:20px;font-size:13px;color:#d5cbbc;line-height:1.8}
+.bar{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.hours{width:100%;border-collapse:collapse;font-size:14px}
+.hours td{padding:9px 0;border-bottom:1px solid #3a342d}
+.hours td:last-child{text-align:right;color:#d8a33a;font-family:"Courier New",monospace}
+.card{background:#211e1a;border:1px solid #3a342d;padding:20px}
+.card p{color:#b9ae9e;font-size:13.5px}
+#holdMsg{display:none;margin-top:18px;padding:12px 14px;background:#2c3c2b;border-left:3px solid #d8a33a;font-size:13.5px;color:#ecf0e4}
+footer{background:#0e0d0c;color:#a89e8e;padding:40px 0 24px;font-size:13px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+footer h4{color:#d8a33a;margin:0 0 10px}
+footer p{margin:0 0 8px}
+footer a{border-bottom:1px dotted #6a6155}
+.fbot{border-top:1px solid #2c2823;margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:880px){.hero,.crate,.detail,.bar,.foot{grid-template-columns:1fr}.sleeves{height:270px}.vinyl{width:210px;height:210px;right:10px}.vinyl:before{inset:74px}.vinyl:after{inset:98px}.sleeve{width:175px;height:175px;left:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><span class="disc" aria-hidden="true"></span><span><b>WAX &amp; WANE</b><small>Records &amp; listening bar · Bristol</small></span></a>
+  <nav><a href="#crates">Crates</a><a href="#bar">Listening bar</a><a href="#grading">Grading</a><button class="hold" id="openHold">Held copies (0)</button></nav>
+</div></header>
+<main id="top">
+<section class="wrap hero">
+  <div><div class="mono" style="color:#d8a33a">New, used &amp; dead-stock pressings · since 2004</div>
+  <h1>Dig deeper <em>than the sleeve.</em></h1>
+  <p>Six thousand records in wooden crates, sorted by ear rather than by chart. Pull anything out, drop it on the house deck, and stay for a coffee while side A runs.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn gold" href="#crates">Browse the crates</a><a class="btn" href="#bar">Listening bar hours</a></div>
+  <p class="mono" style="color:#8f8576;margin-top:22px">Every record played clean before it is priced · Grading honest, never inflated</p></div>
+  <div class="sleeves" aria-label="Record sleeves beside a turning vinyl disc">
+    <div class="vinyl"></div>
+    <div class="sleeve s3"><div class="small">Wax &amp; Wane · 041</div><div class="big">NIGHT<br>SHIFT</div></div>
+    <div class="sleeve s2"><div class="small">Wax &amp; Wane · 041</div><div class="big">NIGHT<br>SHIFT</div></div>
+    <div class="sleeve s1"><div class="small">Wax &amp; Wane · 041</div><div class="big">NIGHT<br>SHIFT</div></div>
+    <div class="now">Now spinning · The Harlow Quartet, “Blue Hour” (1963)</div>
+  </div>
+</section>
+<section class="section" id="crates"><div class="wrap">
+  <div class="shead"><div><div class="mono" style="color:#c74a32">01 / In the crates this week</div><h2>Fresh from the boxes</h2></div>
+  <div class="chips" id="chips"><button class="chip on" data-g="all">All crates</button><button class="chip" data-g="Jazz">Jazz</button><button class="chip" data-g="Soul">Soul</button><button class="chip" data-g="Electronic">Electronic</button><button class="chip" data-g="Folk">Folk</button></div></div>
+  <div class="crate" id="crate">
+    <article class="rec" data-g="Jazz" data-title="Blue Hour" data-artist="The Harlow Quartet, 1963" data-tracks="Blue Hour · Tram at Dawn · Six Below · Rain on the Brass · Last Call" data-note="Original deep-groove mono pressing, light sleeve wear at the top seam, vinyl visually VG+ and plays cleanly through the quiet passages."><div class="art a1"><span>BLUE HOUR</span></div><h3>Blue Hour</h3><div class="meta">The Harlow Quartet · 1963 · Jazz</div><div class="rfoot"><span class="price">£34</span><button class="pull">Pull record</button></div></article>
+    <article class="rec" data-g="Soul" data-title="Keep the Light On" data-artist="Marla Dean &amp; the Verses, 1972" data-tracks="Keep the Light On · Sunday Best · Tell Me Twice · Hold My Coat · Amen" data-note="Warm Southern soul on a small Detroit label. Sleeve has a handwritten phone number inside; record itself is a strong VG with faint paper scuffs."><div class="art a2"><span>KEEP THE LIGHT ON</span></div><h3>Keep the Light On</h3><div class="meta">Marla Dean &amp; the Verses · 1972 · Soul</div><div class="rfoot"><span class="price">£48</span><button class="pull">Pull record</button></div></article>
+    <article class="rec" data-g="Electronic" data-title="Signal Patterns" data-artist="O. Rankin, 1984" data-tracks="Signal Patterns · Cold Wire · Oscillator Two · Slow Static · Return" data-note="Private-press synth studies with a hand-printed insert. A small click in the run-out only; otherwise bright and dynamic."><div class="art a3"><span>SIGNAL PATTERNS</span></div><h3>Signal Patterns</h3><div class="meta">O. Rankin · 1984 · Electronic</div><div class="rfoot"><span class="price">£62</span><button class="pull">Pull record</button></div></article>
+    <article class="rec" data-g="Jazz" data-title="Riverbank Sessions" data-artist="Eliot Moss Trio, 1968" data-tracks="Riverbank · Three for Tuesday · Autumn Walk · Low Bridge" data-note="British jazz piano trio, later reissue on heavy vinyl with the original gatefold artwork faithfully reproduced."><div class="art a4"><div class="circle"></div><span>RIVERBANK</span></div><h3>Riverbank Sessions</h3><div class="meta">Eliot Moss Trio · 1968 · Jazz</div><div class="rfoot"><span class="price">£26</span><button class="pull">Pull record</button></div></article>
+    <article class="rec" data-g="Folk" data-title="The Orchard Year" data-artist="C. &amp; M. Alder, 1975" data-tracks="March Wind · The Orchard Year · Milkmaid's Lane · Harvest Home · November" data-note="Acoustic guitar and fiddle duets recorded in a village hall. Sleeve is ex-library with a neat stamp on the back; disc is close to mint."><div class="art a5"><span>THE ORCHARD YEAR</span></div><h3>The Orchard Year</h3><div class="meta">C. &amp; M. Alder · 1975 · Folk</div><div class="rfoot"><span class="price">£19</span><button class="pull">Pull record</button></div></article>
+    <article class="rec" data-g="Soul" data-title="Southside Groove" data-artist="The Candlelight Five, 1976" data-tracks="Southside Groove · Honey Jar · Do It Again · You Know I Do · Close the Door" data-note="Funky, horn-led club record that spent decades in a basement collection. Light surface noise between tracks, big sound once the needle lands."><div class="art a6"><span>SOUTHSIDE</span></div><h3>Southside Groove</h3><div class="meta">The Candlelight Five · 1976 · Soul</div><div class="rfoot"><span class="price">£38</span><button class="pull">Pull record</button></div></article>
+  </div>
+  <div class="detail" id="detail" aria-live="polite"><div><div class="mono" style="color:#d8a33a">On the listening deck</div><h3 id="dTitle">Blue Hour</h3><p id="dNote">Original deep-groove mono pressing, light sleeve wear at the top seam, vinyl visually VG+ and plays cleanly through the quiet passages.</p></div><div><div class="mono" style="color:#d8a33a">Side A</div><ol id="dTracks" style="list-style:none;padding:0;columns:2"><li>Blue Hour</li><li>Tram at Dawn</li><li>Six Below</li><li>Rain on the Brass</li><li>Last Call</li></ol><button class="btn gold" id="holdBtn" style="margin-top:14px">Hold this copy for 48 hours</button></div></div>
+  <div id="holdMsg" role="status"></div>
+</div></section>
+<section class="section" id="bar"><div class="wrap bar">
+  <div><div class="mono" style="color:#c74a32">02 / The listening bar</div><h2 style="font-size:clamp(25px,3.5vw,36px);text-transform:uppercase;font-weight:900;margin:6px 0 14px">Stay for the whole side</h2><p style="color:#b9ae9e;font-size:14.5px">Four chairs, two turntables, a bowl of peanuts and no wifi. We play one full album per request and ask that you let the needle reach the run-out.</p>
+  <table class="hours"><tbody><tr><td>Tuesday</td><td>11:00 – 19:00</td></tr><tr><td>Wednesday – Friday</td><td>11:00 – 21:00</td></tr><tr><td>Saturday</td><td>10:00 – 21:00</td></tr><tr><td>Sunday</td><td>12:00 – 18:00</td></tr><tr><td>Monday</td><td>Closed · crate day</td></tr></tbody></table></div>
+  <div class="card" id="grading"><div class="mono" style="color:#d8a33a">03 / Grading notes</div><h3 style="text-transform:uppercase;font-weight:900;font-size:22px;margin:6px 0 12px">How we rate a sleeve</h3><p><b>M / Near Mint</b> — Unplayed or barely handled, crisp corners, no ring wear.</p><p><b>VG+</b> — Light creasing or a soft seam split; disc plays quietly with no skips.</p><p><b>VG</b> — Honest wear, some surface noise in quiet gaps, plenty of life left.</p><p>Every record is cleaned on a rotary brush and play-graded on the shop deck before it goes in a crate. If a pressing disappoints, bring it back within 14 days with the receipt and we will swap it.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="foot">
+  <div><h4>WAX &amp; WANE</h4><p>8 Raddle Passage, Stokes Croft<br>Bristol BS1 3QP</p><p>Tue–Sat 11:00–21:00 · Sun 12:00–18:00</p></div>
+  <div><h4>Crates &amp; counter</h4><p><a href="#crates">New arrivals</a><br><a href="#bar">Listening bar hours</a><br><a href="#grading">Grading notes</a><br><a href="#top">Back to top</a></p></div>
+  <div><h4>Sell us your collection</h4><p>We buy tidy collections of jazz, soul, folk and 20th-century electronics. Bring a list or turn up with a box on a Monday; we do not buy anything we would not play ourselves.</p></div>
+</div><div class="fbot"><span>Cleaned, graded &amp; played in full</span><span>© Wax &amp; Wane · Crate ledger no. 88</span></div></div></footer>
+<script>(()=>{
+  var chips=document.getElementById('chips'),recs=[].slice.call(document.querySelectorAll('#crate .rec'));
+  chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(chips.children,function(x){x.classList.toggle('on',x===b)});var g=b.getAttribute('data-g');recs.forEach(function(r){r.style.display=(g==='all'||r.getAttribute('data-g')===g)?'flex':'none'})});
+  var current={title:'Blue Hour',artist:'The Harlow Quartet, 1963'},holdBtn=document.getElementById('holdBtn'),holdMsg=document.getElementById('holdMsg'),held=[];
+  recs.forEach(function(r){r.querySelector('.pull').addEventListener('click',function(){
+    current={title:r.getAttribute('data-title'),artist:r.getAttribute('data-artist')};
+    document.getElementById('dTitle').textContent=current.title+' — '+current.artist;
+    document.getElementById('dNote').textContent=r.getAttribute('data-note');
+    document.getElementById('dTracks').innerHTML=r.getAttribute('data-tracks').split(' · ').map(function(t){return '<li>'+t+'</li>'}).join('');
+    document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'center'});
+  })});
+  holdBtn.addEventListener('click',function(){held.push(current.title);document.getElementById('openHold').textContent='Held copies ('+held.length+')';holdMsg.style.display='block';holdMsg.textContent='“'+current.title+'” is behind the counter under your name for 48 hours. Bring a bag; sleeves are heavy.'});
+  document.getElementById('openHold').addEventListener('click',function(){holdMsg.style.display='block';holdMsg.textContent=held.length?'Held for you: '+held.join(', ')+'. Call the shop before Sunday if you are running late.':'No copies on hold yet — pull a record from a crate first.'});
+})();</script>
+</body>
+</html>

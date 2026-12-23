@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grand Junction</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5efe0;color:#1c3128;font-family:"Trebuchet MS",Arial,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.mono{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.08em}
+.cap{font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+header{background:#1d3b2f;color:#f5efe0;border-bottom:4px solid #b89143;position:sticky;top:0;z-index:20}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.roundel{width:38px;height:38px;border:2px solid #b89143;border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-weight:bold;font-size:12px;color:#b89143}
+.brand b{display:block;font-size:21px;letter-spacing:.09em;text-transform:uppercase}
+.brand small{display:block;font-size:9px;letter-spacing:.18em;color:#a7c0ad;text-transform:uppercase}
+nav{display:flex;gap:17px;flex-wrap:wrap;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+nav a{border-bottom:2px solid transparent;padding:3px 0}
+nav a:hover{border-color:#b89143;color:#e8c982}
+.order-tab{border:1px solid #b89143;background:none;color:#f5efe0;padding:6px 10px;cursor:pointer;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.order-tab:hover{background:#b89143;color:#1d3b2f}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:34px;padding:56px 0 50px;border-bottom:2px solid #1d3b2f;align-items:center}
+.hero h1{font-family:Georgia,serif;font-size:clamp(35px,5.4vw,60px);font-weight:normal;line-height:1.04;margin:12px 0 18px;letter-spacing:-.02em}
+.hero h1 em{color:#a83b2c;font-style:italic}
+.hero p{font-size:15.5px;color:#465d50;max-width:45ch;margin:0 0 24px}
+.btn{display:inline-block;border:1.5px solid #1d3b2f;padding:10px 17px;background:none;color:#1d3b2f;cursor:pointer;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.btn:hover{background:#1d3b2f;color:#f5efe0}
+.btn.red{background:#a83b2c;border-color:#a83b2c;color:#fff5e8}
+.timetable{background:#1d3b2f;color:#f5efe0;padding:18px;border:1px solid #b89143;box-shadow:7px 7px 0 #d8cbb0}
+.tt-head{display:flex;justify-content:space-between;border-bottom:2px solid #b89143;padding-bottom:9px;margin-bottom:12px}
+.tt-head b{font-family:Georgia,serif;font-size:18px;font-weight:normal}
+.loco-svg{width:100%;height:auto;display:block;background:#e9e0c9;margin-bottom:12px;border:1px solid #b89143}
+.tt-row{display:flex;justify-content:space-between;border-bottom:1px dotted #587565;padding:6px 0;font-family:"Courier New",monospace;font-size:11px}
+.tt-row:last-child{border:0}
+.tt-row span:last-child{color:#e8c982}
+.section{padding:54px 0;border-bottom:2px solid #1d3b2f}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.shead h2{font-family:Georgia,serif;font-weight:normal;font-size:clamp(24px,3.4vw,36px);margin:5px 0 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid #1d3b2f;background:none;padding:6px 12px;cursor:pointer;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+.chip.on,.chip:hover{background:#1d3b2f;color:#f5efe0}
+.catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.item{background:#fffcf2;border:1px solid #cfc3a8;padding:15px;display:flex;flex-direction:column}
+.item .art{height:132px;background:#e9e0c9;border:1px solid #d5c8ab;display:grid;place-items:center;margin-bottom:10px}
+.item .code{font-family:"Courier New",monospace;font-size:10px;color:#a83b2c}
+.item h3{font-family:Georgia,serif;font-size:19px;font-weight:normal;margin:4px 0}
+.item p{font-size:12.5px;color:#465d50;flex:1;margin:0 0 10px}
+.ifoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ded3bb;padding-top:9px}
+.ifoot b{font-size:17px}
+.ifoot button{border:1px solid #1d3b2f;background:none;padding:6px 10px;cursor:pointer;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.ifoot button:hover{background:#1d3b2f;color:#f5efe0}
+.layout{display:grid;grid-template-columns:1.35fr .65fr;gap:22px;align-items:start}
+.mapbox{background:#e9e0c9;border:1px solid #b8aa8d;padding:14px}
+.mapbox svg{width:100%;height:auto;display:block}
+.station-hit{cursor:pointer}
+.station-hit:hover circle{fill:#a83b2c}
+.station-hit:hover text{fill:#fff5e8}
+.station-panel{background:#1d3b2f;color:#f5efe0;padding:20px;min-height:260px}
+.station-panel h3{font-family:Georgia,serif;font-size:23px;font-weight:normal;margin:6px 0 8px;color:#e8c982}
+.station-panel p{font-size:13px;color:#c6d5c8}
+.station-panel dl{font-family:"Courier New",monospace;font-size:11px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin-top:14px}
+.station-panel dt{color:#9db6a3}
+.station-panel dd{margin:0}
+.club{display:grid;grid-template-columns:1.1fr .9fr;gap:30px}
+table.sched{width:100%;border-collapse:collapse;font-size:13px}
+table.sched td{padding:10px 0;border-bottom:1px solid #d5c9b0}
+table.sched td:first-child{font-family:"Courier New",monospace;color:#a83b2c;width:110px}
+form{background:#fffcf2;border:1px solid #cfc3a8;padding:20px}
+label{display:block;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#5a6f61;margin-bottom:5px}
+input,select{width:100%;padding:9px;border:1px solid #c4b79a;background:#fffdf7;color:#1c3128;margin-bottom:12px}
+#orderList{list-style:none;padding:0;margin:8px 0 12px;font-size:12px}
+#orderList li{display:flex;justify-content:space-between;border-bottom:1px dotted #d5c9b0;padding:5px 0}
+#orderMsg{display:none;padding:10px 12px;background:#e2ecdf;border-left:3px solid #1d3b2f;font-size:12.5px;color:#1d3b2f}
+footer{background:#14261e;color:#c9d6cb;padding:40px 0 24px;font-size:13px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+footer h4{color:#e8c982;margin:0 0 10px}
+footer p{color:#a9bdae;margin:0 0 8px}
+footer a{border-bottom:1px dotted #6f8876}
+.fbot{border-top:1px solid #2b4639;margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:"Courier New",monospace;font-size:10px;color:#8fa795}
+@media(max-width:880px){.hero,.catalog,.layout,.club,.foot{grid-template-columns:1fr}.section{padding:40px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><span class="roundel">GJ</span><span><b>Grand Junction</b><small>Scale railways &amp; layout supplies</small></span></a>
+  <nav><a href="#catalog">Catalog</a><a href="#layout">Layout map</a><a href="#club">Club schedule</a><button class="order-tab" id="toOrder">Order desk (0)</button></nav>
+</div></header>
+<main id="top">
+<section class="wrap hero">
+  <div><div class="cap" style="color:#a83b2c">New &amp; pre-owned · gauges N, OO, O &amp; G</div>
+  <h1>Small worlds, <em>accurately signalled.</em></h1>
+  <p>A proper railway shop with a working 14-foot layout around the walls. We stock locomotives, coaches, track, ballast and hand-built scenery, and we will gladly check that the coupling you bought fits the stock you own.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn red" href="#catalog">Browse the catalog</a><a class="btn" href="#layout">Explore the layout</a></div>
+  <p class="mono" style="color:#5a6f61;margin-top:22px">Opening times follow the timetable · Demonstration running every Saturday at 14:00</p></div>
+  <div class="timetable"><div class="tt-head"><b>Departures · Saturday running</b><span class="mono" style="color:#e8c982">Platform 1</span></div>
+    <svg class="loco-svg" viewBox="0 0 360 150" aria-hidden="true"><rect width="360" height="150" fill="#e9e0c9"/><path d="M0 128h360" stroke="#1d3b2f" stroke-width="3"/><g fill="#1d3b2f"><rect x="52" y="66" width="180" height="44" rx="4"/><rect x="232" y="48" width="64" height="62"/><rect x="86" y="42" width="24" height="26"/><rect x="250" y="28" width="12" height="22"/></g><g fill="#a83b2c"><rect x="52" y="102" width="244" height="8"/></g><g fill="#b89143"><circle cx="80" cy="118" r="13"/><circle cx="128" cy="118" r="13"/><circle cx="176" cy="118" r="13"/><circle cx="252" cy="118" r="13"/><circle cx="280" cy="118" r="10"/><rect x="246" y="58" width="34" height="16"/></g><path d="M52 66c-20 0-28 14-28 26M24 92h28" stroke="#1d3b2f" stroke-width="4" fill="none"/><g fill="#f5efe0"><circle cx="264" cy="68" r="5"/><circle cx="284" cy="68" r="5"/></g></svg>
+    <div class="tt-row"><span>14:00 · 4-6-2 Pacific “Harbour Mist”</span><span>On time</span></div>
+    <div class="tt-row"><span>14:18 · Railcar to Quarry Halt</span><span>On time</span></div>
+    <div class="tt-row"><span>14:35 · Goods train, 12 wagons</span><span>On time</span></div>
+    <div class="tt-row"><span>15:00 · Joint display, both loops</span><span>Board 2</span></div>
+  </div>
+</section>
+<section class="section" id="catalog"><div class="wrap">
+  <div class="shead"><div><div class="cap" style="color:#a83b2c">01 / Shop stock</div><h2>Catalog</h2></div>
+  <div class="chips" id="chips"><button class="chip on" data-s="all">All scales</button><button class="chip" data-s="N">N</button><button class="chip" data-s="OO">OO</button><button class="chip" data-s="O">O</button><button class="chip" data-s="G">G</button></div></div>
+  <div class="catalog" id="catalog">
+    <article class="item" data-s="OO"><div class="art"><svg width="150" height="70" viewBox="0 0 150 70" aria-hidden="true"><rect x="16" y="24" width="88" height="26" fill="#1d3b2f"/><rect x="104" y="16" width="30" height="34" fill="#1d3b2f"/><rect x="16" y="44" width="118" height="6" fill="#a83b2c"/><circle cx="36" cy="54" r="7" fill="#b89143"/><circle cx="66" cy="54" r="7" fill="#b89143"/><circle cx="116" cy="54" r="7" fill="#b89143"/><rect x="112" y="22" width="14" height="8" fill="#b89143"/></svg></div><div class="code">GJ-OO-204 · OO</div><h3>Pacific "Harbour Mist"</h3><p>Diecast body, factory weathered with a soft grey tender and brass nameplates. Directional lighting and smooth slow-speed running.</p><div class="ifoot"><b>£138</b><button data-add="Pacific Harbour Mist · £138">Add to order</button></div></article>
+    <article class="item" data-s="N"><div class="art"><svg width="150" height="70" viewBox="0 0 150 70" aria-hidden="true"><rect x="22" y="30" width="74" height="20" fill="#4c6754"/><rect x="96" y="22" width="26" height="28" fill="#4c6754"/><rect x="122" y="26" width="12" height="24" fill="#e9e0c9"/><g fill="#b89143"><circle cx="40" cy="51" r="5"/><circle cx="74" cy="51" r="5"/><circle cx="106" cy="51" r="5"/></g></svg></div><div class="code">GJ-N-088 · N</div><h3>Tank Locomotive No. 12</h3><p>A neat little shunter for tight industrial layouts, with a carved coal load and easy-glide wheels.</p><div class="ifoot"><b>£64</b><button data-add="Tank Locomotive No. 12 · £64">Add to order</button></div></article>
+    <article class="item" data-s="OO"><div class="art"><svg width="150" height="70" viewBox="0 0 150 70" aria-hidden="true"><rect x="14" y="26" width="122" height="26" rx="3" fill="#7f3a30"/><rect x="22" y="20" width="106" height="8" fill="#3d4d42"/><g fill="#f5efe0"><rect x="26" y="32" width="14" height="10"/><rect x="48" y="32" width="14" height="10"/><rect x="70" y="32" width="14" height="10"/><rect x="92" y="32" width="14" height="10"/><rect x="114" y="32" width="14" height="10"/></g><g fill="#b89143"><circle cx="36" cy="54" r="5"/><circle cx="112" cy="54" r="5"/></g></svg></div><div class="code">GJ-OO-311 · OO</div><h3>Corridor Coach, Crimson</h3><p>Six-window first-class coach with interior partitions, sprung bogies and metal handrails at both ends.</p><div class="ifoot"><b>£42</b><button data-add="Corridor Coach Crimson · £42">Add to order</button></div></article>
+    <article class="item" data-s="O"><div class="art"><svg width="150" height="70" viewBox="0 0 150 70" aria-hidden="true"><rect x="12" y="28" width="94" height="28" fill="#1d3b2f"/><rect x="106" y="18" width="32" height="38" fill="#1d3b2f"/><rect x="114" y="10" width="10" height="10" fill="#a83b2c"/><g fill="#b89143"><circle cx="32" cy="56" r="8"/><circle cx="64" cy="56" r="8"/><circle cx="96" cy="56" r="8"/><circle cx="122" cy="56" r="8"/></g></svg></div><div class="code">GJ-O-017 · O</div><h3>0-6-0 Goods Locomotive</h3><p>Heavy brass-and-steel build for the garden or the big loft, hand-painted in lined Brunswick green.</p><div class="ifoot"><b>£295</b><button data-add="0-6-0 Goods Locomotive · £295">Add to order</button></div></article>
+    <article class="item" data-s="G"><div class="art"><svg width="150" height="70" viewBox="0 0 150 70" aria-hidden="true"><rect x="20" y="30" width="76" height="22" fill="#b89143"/><rect x="96" y="22" width="30" height="30" fill="#b89143"/><rect x="126" y="32" width="10" height="20" fill="#a83b2c"/><circle cx="112" cy="28" r="4" fill="#1d3b2f"/><g fill="#1d3b2f"><circle cx="38" cy="54" r="7"/><circle cx="72" cy="54" r="7"/><circle cx="108" cy="54" r="7"/></g></svg></div><div class="code">GJ-G-004 · G</div><h3>Garden Steam Railcar</h3><p>Weatherproof, battery-assisted live steam with a generous water gauge and a very satisfying whistle.</p><div class="ifoot"><b>£440</b><button data-add="Garden Steam Railcar · £440">Add to order</button></div></article>
+    <article class="item" data-s="N"><div class="art"><svg width="150" height="70" viewBox="0 0 150 70" aria-hidden="true"><rect x="16" y="34" width="118" height="18" fill="#5a6d5c"/><rect x="26" y="26" width="26" height="8" fill="#b89143"/><rect x="64" y="26" width="26" height="8" fill="#b89143"/><rect x="102" y="26" width="26" height="8" fill="#b89143"/><g fill="#1d3b2f"><circle cx="36" cy="52" r="4"/><circle cx="114" cy="52" r="4"/></g></svg></div><div class="code">GJ-N-142 · N</div><h3>Open Wagon Pack (4)</h3><p>Four mineral wagons with separate coal loads, ideal for a quarry branch or a winter goods train.</p><div class="ifoot"><b>£28</b><button data-add="Open Wagon Pack (4) · £28">Add to order</button></div></article>
+  </div>
+</div></section>
+<section class="section" id="layout"><div class="wrap">
+  <div class="shead"><div><div class="cap" style="color:#a83b2c">02 / The shop layout</div><h2>Map of the junction</h2></div><p style="font-size:13px;color:#465d50">Select a station on the diagram to read what runs there.</p></div>
+  <div class="layout"><div class="mapbox"><svg viewBox="0 0 600 330" aria-label="Schematic map of the shop railway layout">
+    <rect width="600" height="330" fill="#e9e0c9"/>
+    <path d="M70 250H530V82H70Z" fill="none" stroke="#1d3b2f" stroke-width="5"/>
+    <path d="M70 250L180 165H430L530 82" fill="none" stroke="#a83b2c" stroke-width="3" stroke-dasharray="7 4"/>
+    <path d="M180 165V250M430 165V250" stroke="#1d3b2f" stroke-width="3"/>
+    <path d="M300 82v-40h130" fill="none" stroke="#1d3b2f" stroke-width="3"/>
+    <g class="station-hit" data-st="0"><circle cx="70" cy="250" r="13" fill="#b89143" stroke="#1d3b2f" stroke-width="2"/><text x="34" y="284" font-family="Courier New" font-size="11" fill="#1d3b2f">GOODS YARD</text></g>
+    <g class="station-hit" data-st="1"><circle cx="180" cy="165" r="13" fill="#b89143" stroke="#1d3b2f" stroke-width="2"/><text x="130" y="148" font-family="Courier New" font-size="11" fill="#1d3b2f">SIGNAL BOX</text></g>
+    <g class="station-hit" data-st="2"><circle cx="300" cy="82" r="13" fill="#b89143" stroke="#1d3b2f" stroke-width="2"/><text x="256" y="64" font-family="Courier New" font-size="11" fill="#1d3b2f">VIADUCT</text></g>
+    <g class="station-hit" data-st="3"><circle cx="430" cy="165" r="13" fill="#b89143" stroke="#1d3b2f" stroke-width="2"/><text x="402" y="148" font-family="Courier New" font-size="11" fill="#1d3b2f">TUNNEL</text></g>
+    <g class="station-hit" data-st="4"><circle cx="530" cy="250" r="13" fill="#b89143" stroke="#1d3b2f" stroke-width="2"/><text x="478" y="284" font-family="Courier New" font-size="11" fill="#1d3b2f">JUNCTION</text></g>
+    <text x="20" y="24" font-family="Courier New" font-size="10" fill="#5a6f61">GRAND JUNCTION · 14 FT × 8 FT · DOUBLE TRACK MAIN LINE + QUARRY BRANCH</text>
+  </svg></div>
+  <aside class="station-panel" id="stationPanel" aria-live="polite"><div class="cap" style="color:#9db6a3">Station 01 / 05</div><h3>Goods Yard</h3><p>Five sidings, a hand-cranked turntable and a wooden crane that actually lifts. The morning goods train drops four wagons here while visitors watch.</p><dl><dt>Grid</dt><dd>B2</dd><dt>Sidings</dt><dd>5</dd><dt>Run-around</dt><dd>Yes</dd></dl></aside>
+  </div>
+</div></section>
+<section class="section" id="club"><div class="wrap club">
+  <div><div class="cap" style="color:#a83b2c">03 / The Junction Club</div><h2 style="font-family:Georgia,serif;font-weight:normal;font-size:clamp(24px,3.4vw,34px);margin:6px 0 14px">Club schedule</h2><p style="font-size:14px;color:#465d50">Bring your own stock to run on our test track, or just come to watch the Saturday display. Tea is included in the table fee.</p>
+  <table class="sched"><tbody><tr><td>Mon</td><td>Shop closed · layout maintenance</td></tr><tr><td>Tue</td><td>10:00–17:00 · Trade counter &amp; repairs</td></tr><tr><td>Wed</td><td>18:30–21:00 · Beginners' building night</td></tr><tr><td>Thu</td><td>10:00–17:00 · Test track open</td></tr><tr><td>Fri</td><td>18:00–20:30 · Club running evening</td></tr><tr><td>Sat</td><td>10:00–17:00 · 14:00 public display</td></tr><tr><td>Sun</td><td>11:00–16:00 · Family running session</td></tr></tbody></table></div>
+  <form id="orderForm" novalidate><div class="cap" style="color:#a83b2c">04 / Order desk</div><h3 style="font-family:Georgia,serif;font-weight:normal;font-size:22px;margin:6px 0">Your order</h3>
+    <ul id="orderList"><li style="color:#5a6f61">No items added yet — choose stock from the catalog.</li></ul>
+    <div style="display:flex;justify-content:space-between;border-top:2px solid #1d3b2f;padding-top:8px;margin-bottom:14px;font-weight:bold"><span>Estimated total</span><span id="orderTotal">£0</span></div>
+    <label for="cust">Name</label><input id="cust" placeholder="Your name">
+    <label for="mail">Email</label><input id="mail" type="email" placeholder="you@example.com">
+    <label for="collect">Collection or delivery</label><select id="collect"><option>Collect at the shop</option><option>Insured post (£7)</option></select>
+    <button class="btn red" type="submit" style="width:100%">Place order request</button>
+    <div id="orderMsg" role="status" style="margin-top:12px"></div>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="foot">
+  <div><h4>Grand Junction</h4><p>6 Signal Road, Derby DE1 2DR</p><p>Tue–Fri 10:00–17:00 · Sat 10:00–17:00 · Sun 11:00–16:00</p></div>
+  <div><h4>Departments</h4><p><a href="#catalog">Catalog</a><br><a href="#layout">Layout map</a><br><a href="#club">Club schedule</a><br><a href="#top">Back to top</a></p></div>
+  <div><h4>Repairs &amp; conversions</h4><p>We rewheel, re-motor and repaint locomotives of every scale, and build bespoke static scenery to order. Bring a bag of parts on a Tuesday and we will look at it over the counter.</p></div>
+</div><div class="fbot"><span>Est. 1978 · All scales, both loops</span><span>© Grand Junction · Order book 2026</span></div></div></footer>
+<script>(()=>{
+  var chips=document.getElementById('chips'),items=[].slice.call(document.querySelectorAll('#catalog .item'));
+  chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(chips.children,function(x){x.classList.toggle('on',x===b)});var s=b.getAttribute('data-s');items.forEach(function(c){c.style.display=(s==='all'||c.getAttribute('data-s')===s)?'flex':'none'})});
+  var stations=[
+    ['Goods Yard','Five sidings, a hand-cranked turntable and a wooden crane that actually lifts. The morning goods train drops four wagons here while visitors watch.','B2','5','Yes'],
+    ['Signal Box','A full lever frame with twenty-six working levers and a painted interlocking diagram. Visitors may pull a lever under supervision.','C2','2','Yes'],
+    ['Viaduct','Seven arched spans crossing the lower quarry branch, built from individual cork and plaster stones over six weekends.','D1','2','No'],
+    ['Tunnel','A double-bore mountain section with interior lamp brackets and a hidden passing place to stage timed meets.','E2','2','Yes'],
+    ['Junction','The crossover where the main line meets the quarry branch. Point motors are controlled from the central panel.','F3','4','Yes']
+  ];
+  document.querySelectorAll('.station-hit').forEach(function(g){g.addEventListener('click',function(){var s=stations[parseInt(g.getAttribute('data-st'),10)],p=document.getElementById('stationPanel');
+    p.innerHTML='<div class="cap" style="color:#9db6a3">Station 0'+(parseInt(g.getAttribute('data-st'),10)+1)+' / 05</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p><dl><dt>Grid</dt><dd>'+s[2]+'</dd><dt>Tracks</dt><dd>'+s[3]+'</dd><dt>Run-around</dt><dd>'+s[4]+'</dd></dl>';
+  })});
+  var order=[],list=document.getElementById('orderList'),total=document.getElementById('orderTotal'),tab=document.getElementById('toOrder');
+  function render(){tab.textContent='Order desk ('+order.length+')';list.innerHTML=order.length?order.map(function(o,i){return '<li><span>'+o.name+'</span><span>£'+o.price+' <button data-del="'+i+'" aria-label="Remove" style="border:none;background:none;cursor:pointer;color:#a83b2c">×</button></span></li>'}).join(''):'<li style="color:#5a6f61">No items added yet — choose stock from the catalog.</li>';total.textContent='£'+order.reduce(function(s,o){return s+o.price},0)}
+  document.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-add');order.push({name:v.split(' · ')[0],price:parseInt(v.split('£')[1],10)});render()})});
+  list.addEventListener('click',function(e){var d=e.target.closest('[data-del]');if(d){order.splice(parseInt(d.getAttribute('data-del'),10),1);render()}});
+  tab.addEventListener('click',function(){document.getElementById('orderForm').scrollIntoView({behavior:'smooth',block:'center'})});
+  document.getElementById('orderForm').addEventListener('submit',function(e){e.preventDefault();var m=document.getElementById('orderMsg');m.style.display='block';
+    if(!order.length||!document.getElementById('cust').value.trim()||document.getElementById('mail').value.indexOf('@')<0){m.style.background='#f5e1dc';m.style.borderColor='#a83b2c';m.textContent='Please add at least one item, your name and a valid email address.';return}
+    m.style.background='#e2ecdf';m.style.borderColor='#1d3b2f';m.textContent='Order request recorded for '+document.getElementById('cust').value.trim()+': '+order.length+' item(s), '+total.textContent+'. We will check stock and reply with a dispatch date.';
+  });
+})();</script>
+</body>
+</html>

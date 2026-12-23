@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAISON VEL</title>
+<style>
+:root{--paper:#f6f4f0;--ink:#141210;--ox:#7b2b26;--grey:#75716b;--rule:#d9d5cd;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Times New Roman",Georgia,serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,52px)}
+.lab{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+header{border-bottom:1px solid var(--ink);position:sticky;top:0;background:rgba(246,244,240,.96);z-index:30;backdrop-filter:blur(6px)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;flex-wrap:wrap}
+.wordmark{font-size:26px;letter-spacing:.34em;font-weight:400;line-height:1}
+.wordmark span{color:var(--ox)}
+nav{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+nav a{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:5px 0;border-bottom:1px solid transparent}
+nav a:hover{border-bottom-color:var(--ox);color:var(--ox)}
+.nav-right{display:flex;gap:16px;align-items:center}
+.bag{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--ink);padding:8px 12px;cursor:pointer;background:transparent}
+.bag:hover{background:var(--ink);color:var(--paper)}
+.hero{padding:clamp(30px,5vw,64px) 0 0;border-bottom:1px solid var(--rule)}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.hero-top .lab{color:var(--ox)}
+.season{font-size:clamp(56px,11vw,152px);line-height:.86;font-weight:400;letter-spacing:-.04em;margin:0;text-transform:uppercase}
+.season em{font-style:italic;color:var(--ox);font-weight:400;letter-spacing:-.02em}
+.hero-split{display:grid;grid-template-columns:1.55fr .45fr;gap:clamp(20px,3vw,48px);margin-top:28px;align-items:stretch}
+.hero-art{background:#e8e4dc;min-height:clamp(300px,44vw,540px);position:relative;overflow:hidden;display:grid;place-items:center}
+.hero-art svg{width:min(78%,440px);height:auto;display:block}
+.hero-art .caption{position:absolute;left:18px;bottom:16px;background:var(--paper);padding:6px 10px;font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+.hero-aside{border-top:2px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;justify-content:space-between}
+.hero-aside p{font-size:16px;line-height:1.65;margin:0 0 18px}
+.hero-aside .meta{border-top:1px solid var(--rule);padding-top:14px;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.12em;color:var(--grey);line-height:1.9}
+.btn{display:inline-block;border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:12px 20px;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--ox);border-color:var(--ox)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{color:var(--paper)}
+section{padding:clamp(48px,6vw,88px) 0}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;border-bottom:1px solid var(--ink);padding-bottom:14px;margin-bottom:28px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(30px,4.5vw,58px);font-weight:400;line-height:1;margin:6px 0 0;letter-spacing:-.02em}
+.section-head .lab{color:var(--ox)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filt{border:1px solid var(--rule);background:transparent;padding:9px 15px;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;color:var(--grey)}
+.filt:hover{border-color:var(--ink);color:var(--ink)}
+.filt.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,30px)}
+.look{border:1px solid var(--rule);background:#fffdf9;cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative}
+.look:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(20,18,16,.08)}
+.look.hide{display:none}
+.look-fig{background:#e6e1d8;aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden;position:relative}
+.look-fig svg{width:82%;height:82%;transition:transform .35s}
+.look:hover .look-fig svg{transform:scale(1.04)}
+.look-fig .no{position:absolute;top:12px;left:12px;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.14em;color:var(--ox)}
+.look-body{padding:14px 16px 18px;border-top:1px solid var(--rule)}
+.look-body h3{font-size:19px;font-weight:400;margin:0 0 4px}
+.look-body p{font-size:12px;color:var(--grey);margin:0;font-family:Arial,Helvetica,sans-serif;letter-spacing:.04em}
+.look-body .price{float:right;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:.1em}
+.story{background:var(--ink);color:var(--paper)}
+.story .section-head{border-color:#4d4843}
+.story .section-head .lab{color:#d4a39c}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,72px);align-items:start}
+.story-grid p{font-size:17px;line-height:1.8;color:#d9d4cc;margin:0 0 20px}
+.story-grid .drop:first-letter{float:left;font-size:66px;line-height:.82;padding:8px 12px 0 0;color:#d4a39c}
+.pull{border-left:2px solid #d4a39c;padding-left:22px;font-size:clamp(22px,3vw,34px);font-style:italic;line-height:1.35;margin:26px 0;color:#f6f4f0}
+.story-list{border-top:1px solid #4d4843}
+.story-list div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #4d4843;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#bfb8ae}
+.story-list b{color:#d4a39c;font-weight:400}
+.appoint{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,70px)}
+.salon-list{display:grid;gap:14px;margin-top:22px}
+.salon{border-left:2px solid var(--ox);padding:4px 0 4px 16px}
+.salon h3{font-size:19px;font-weight:400;margin:0 0 4px}
+.salon p{font-size:13px;color:var(--grey);margin:0}
+.form{display:grid;gap:16px;border:1px solid var(--rule);padding:clamp(18px,3vw,30px);background:#fffdf9}
+.form label{display:block;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);margin-bottom:6px}
+.form input,.form select{width:100%;padding:11px 12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font-size:14px}
+.form input:focus,.form select:focus{outline:1px solid var(--ox)}
+.note{display:none;border:1px solid var(--ox);background:#f8eeec;padding:14px;font-size:13px}
+.note.show{display:block}
+.modal{position:fixed;inset:0;background:rgba(20,18,16,.68);display:none;place-items:center;z-index:60;padding:18px}
+.modal.open{display:grid}
+.modal-card{background:var(--paper);max-width:760px;width:100%;display:grid;grid-template-columns:1fr 1fr;max-height:90vh;overflow:auto;position:relative}
+.modal-art{background:#e6e1d8;display:grid;place-items:center;min-height:340px}
+.modal-art svg{width:80%}
+.modal-text{padding:28px}
+.modal-text h3{font-size:32px;font-weight:400;margin:8px 0 12px}
+.modal-text p{font-size:14px;color:#4e4a45;line-height:1.7}
+.close{position:absolute;top:12px;right:14px;border:1px solid var(--ink);background:var(--paper);width:32px;height:32px;cursor:pointer;font-family:Arial,Helvetica,sans-serif}
+footer{border-top:1px solid var(--ink);padding:40px 0 24px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;padding-bottom:28px}
+footer h4{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ox);font-weight:400;margin:0 0 12px}
+footer p,footer li{font-size:12px;color:var(--grey);margin:0 0 7px;line-height:1.6}
+footer ul{list-style:none;padding:0;margin:0}
+.foot-b{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:18px;font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey)}
+@media(max-width:900px){.hero-split,.story-grid,.appoint,.modal-card{grid-template-columns:1fr}.looks{grid-template-columns:repeat(2,1fr)}.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.looks{grid-template-columns:1fr}.season{font-size:clamp(48px,14vw,86px)}.foot-grid{grid-template-columns:1fr}nav{gap:14px}.wordmark{font-size:22px}.modal-art{min-height:240px}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+  <a class="wordmark" href="#top">MAISON <span>VEL</span></a>
+  <nav><a href="#looks">Lookbook</a><a href="#story">Collection</a><a href="#appoint">Appointments</a><a href="#atelier">Atelier</a></nav>
+  <div class="nav-right"><span class="lab" id="bag-count">0 pieces</span><button class="bag" type="button" id="bag-btn">Saved looks</button></div>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="hero-top"><span class="lab">Autumn / Winter 2026 · Look 01–24</span><span class="lab">Paris · Milan · Tokyo</span></div>
+  <h1 class="season">The Quiet <em>Armour</em></h1>
+  <div class="hero-split">
+    <div class="hero-art">
+      <svg viewBox="0 0 340 440" role="img" aria-label="Illustrated couture coat silhouette">
+        <defs><linearGradient id="wool" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3533"/><stop offset="1" stop-color="#1c1918"/></linearGradient></defs>
+        <path d="M126 64 L152 48 L170 66 L188 48 L214 64 L276 96 L258 168 L232 156 L224 386 L116 386 L108 156 L82 168 L64 96 Z" fill="url(#wool)" stroke="#141210" stroke-width="2"/>
+        <path d="M152 48 L170 190 L188 48" fill="none" stroke="#7b2b26" stroke-width="2"/>
+        <path d="M170 190 L170 386" stroke="#0d0c0b" stroke-width="2"/>
+        <path d="M126 64 L142 174 M214 64 L198 174" stroke="#5c5550" stroke-width="1.5" opacity=".7"/>
+        <rect x="163" y="196" width="14" height="5" fill="#7b2b26"/>
+        <rect x="163" y="238" width="14" height="5" fill="#7b2b26"/>
+        <rect x="163" y="280" width="14" height="5" fill="#7b2b26"/>
+        <path d="M108 156 L232 156" stroke="#7b2b26" stroke-width="3"/>
+        <ellipse cx="170" cy="34" rx="19" ry="22" fill="#d9d2c7"/>
+        <path d="M148 30 Q170 6 192 30 Q186 18 170 16 Q154 18 148 30" fill="#262220"/>
+      </svg>
+      <span class="caption">Look 01 · Double-faced wool cape coat</span>
+    </div>
+    <div class="hero-aside">
+      <div>
+        <p>For winter, Maison Vel pares the silhouette to its structure: a shoulder held by hand-padded canvas, a hem weighted so it falls without fuss, and colour kept to ink, chalk, ash and a single note of dried oxblood.</p>
+        <p>Twenty-four looks cut in our Rue Saint-Honoré atelier from Italian double-faced wool, silk crêpe and washed cashmere.</p>
+      </div>
+      <div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px"><a class="btn" href="#looks">View the looks</a><a class="btn line" href="#appoint">Book a fitting</a></div>
+        <div class="meta">Creative direction · Élodie Vel<br>Atelier · 28 Rue Saint-Honoré, Paris<br>Season delivered · September 2026</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="looks"><div class="wrap">
+  <div class="section-head"><div><span class="lab">01 / The collection</span><h2>Twenty-four looks, six ideas</h2></div><span class="lab">Select a look for details · Click to save</span></div>
+  <div class="filters" id="filters">
+    <button class="filt active" type="button" data-cat="all">All looks</button>
+    <button class="filt" type="button" data-cat="outerwear">Outerwear</button>
+    <button class="filt" type="button" data-cat="tailoring">Tailoring</button>
+    <button class="filt" type="button" data-cat="evening">Evening</button>
+  </div>
+  <div class="looks" id="looks-grid">
+    <article class="look" data-cat="outerwear" data-no="Look 02" data-name="Cape Coat in Ink Wool" data-price="€ 4,850" data-copy="Cut from 680g double-faced Biella wool with a single oxblood horn button and hand-finished seams. The collar stands or folds flat depending on the weather." data-fill="#262425" data-shape="coat">
+      <div class="look-fig"><span class="no">02</span><svg viewBox="0 0 220 280" role="img" aria-label="Cape coat drawing"><path d="M72 42 L96 28 L110 42 L124 28 L148 42 L190 70 L176 146 L152 134 L144 252 L76 252 L68 134 L44 146 L30 70 Z" fill="#262425" stroke="#141210" stroke-width="2"/><path d="M110 42 L110 252" stroke="#4a4542"/><path d="M68 134 L152 134" stroke="#7b2b26" stroke-width="3"/><circle cx="110" cy="140" r="4" fill="#7b2b26"/><ellipse cx="110" cy="18" rx="13" ry="15" fill="#d9d2c7"/></svg></div>
+      <div class="look-body"><span class="price">€ 4,850</span><h3>Cape Coat in Ink Wool</h3><p>Double-faced Biella wool · Outerwear</p></div>
+    </article>
+    <article class="look" data-cat="evening" data-no="Look 05" data-name="Column Dress in Oxblood Crêpe" data-price="€ 3,600" data-copy="A bias-cut column of heavy silk crêpe with a sculpted cowl back and a train finished by hand in five hours of invisible stitching." data-fill="#7b2b26" data-shape="dress">
+      <div class="look-fig"><span class="no">05</span><svg viewBox="0 0 220 280" role="img" aria-label="Column dress drawing"><ellipse cx="110" cy="20" rx="12" ry="14" fill="#d9d2c7"/><path d="M90 42 Q110 56 130 42 L144 70 L128 92 L126 118 L152 252 L68 252 L94 118 L92 92 L76 70 Z" fill="#7b2b26" stroke="#141210" stroke-width="2"/><path d="M94 118 Q110 128 126 118" fill="none" stroke="#d4a39c" stroke-width="2"/><path d="M76 70 Q110 88 144 70" fill="none" stroke="#521c19" stroke-width="2"/></svg></div>
+      <div class="look-body"><span class="price">€ 3,600</span><h3>Column Dress in Crêpe</h3><p>Silk crêpe · Evening</p></div>
+    </article>
+    <article class="look" data-cat="tailoring" data-no="Look 08" data-name="High-Waist Trouser in Ash" data-price="€ 1,280" data-copy="A single pleat, a long rise, and a crease pressed with a tailor's board. Cut to break once over a low leather shoe." data-fill="#8d8880" data-shape="trouser">
+      <div class="look-fig"><span class="no">08</span><svg viewBox="0 0 220 280" role="img" aria-label="Tailored trouser drawing"><path d="M70 36 L150 36 L158 104 L146 254 L118 254 L110 126 L102 254 L74 254 L62 104 Z" fill="#8d8880" stroke="#141210" stroke-width="2"/><path d="M70 36 L150 36 L150 48 L70 48 Z" fill="#6e6962"/><path d="M110 48 L110 126" stroke="#5d5852" stroke-width="1.5"/><path d="M88 60 L86 240 M132 60 L134 240" stroke="#a8a39b" stroke-width="1" opacity=".6"/></svg></div>
+      <div class="look-body"><span class="price">€ 1,280</span><h3>Ash Pleated Trouser</h3><p>Worsted wool · Tailoring</p></div>
+    </article>
+    <article class="look" data-cat="outerwear" data-no="Look 11" data-name="Unlined Leather Blouson" data-price="€ 5,400" data-copy="Vegetable-tanned calfskin with a natural grain, unlined so it softens to the wearer. Raglan sleeves and a brass zip made in Lyon." data-fill="#4b3026" data-shape="jacket">
+      <div class="look-fig"><span class="no">11</span><svg viewBox="0 0 220 280" role="img" aria-label="Leather jacket drawing"><path d="M76 44 L98 30 L110 50 L122 30 L144 44 L186 72 L170 148 L150 138 L148 232 L72 232 L70 138 L50 148 L34 72 Z" fill="#4b3026" stroke="#141210" stroke-width="2"/><path d="M98 30 L110 50 L122 30" fill="none" stroke="#b9975b" stroke-width="2"/><line x1="110" y1="50" x2="110" y2="232" stroke="#c8a972" stroke-width="2"/><rect x="80" y="160" width="22" height="4" fill="#c8a972"/><rect x="118" y="160" width="22" height="4" fill="#c8a972"/></svg></div>
+      <div class="look-body"><span class="price">€ 5,400</span><h3>Unlined Leather Blouson</h3><p>Calfskin · Outerwear</p></div>
+    </article>
+    <article class="look" data-cat="tailoring" data-no="Look 14" data-name="Sculpted Wool Jacket" data-price="€ 2,950" data-copy="A cropped jacket with an exaggerated lapel and a waist shaped by two internal stays. Fully lined in habotai silk printed with the house's chalk mark." data-fill="#c9c2b6" data-shape="jacket">
+      <div class="look-fig"><span class="no">14</span><svg viewBox="0 0 220 280" role="img" aria-label="Sculpted wool jacket drawing"><path d="M78 48 L100 34 L110 56 L120 34 L142 48 L180 74 L164 148 L146 138 L144 214 L76 214 L74 138 L56 148 L40 74 Z" fill="#c9c2b6" stroke="#141210" stroke-width="2"/><path d="M100 34 L110 112 L120 34" fill="#e8e3da" stroke="#141210" stroke-width="1.5"/><line x1="110" y1="112" x2="110" y2="214" stroke="#8a8378"/><circle cx="110" cy="150" r="3" fill="#141210"/></svg></div>
+      <div class="look-body"><span class="price">€ 2,950</span><h3>Sculpted Wool Jacket</h3><p>Wool &amp; silk · Tailoring</p></div>
+    </article>
+    <article class="look" data-cat="evening" data-no="Look 19" data-name="Chalk Silk Cape Gown" data-price="€ 4,200" data-copy="A floor-length cape gathered at one shoulder, cut on the bias in matte silk georgette. Worn alone or over the column slip." data-fill="#e2dcd0" data-shape="dress">
+      <div class="look-fig"><span class="no">19</span><svg viewBox="0 0 220 280" role="img" aria-label="Cape gown drawing"><ellipse cx="110" cy="20" rx="12" ry="14" fill="#d9d2c7"/><path d="M96 42 L124 42 L172 68 L196 252 L24 252 L48 68 Z" fill="#e2dcd0" stroke="#141210" stroke-width="2"/><path d="M96 42 Q110 76 124 42" fill="none" stroke="#7b2b26" stroke-width="3"/><path d="M110 58 L110 252" stroke="#c4bcb0" stroke-width="1"/></svg></div>
+      <div class="look-body"><span class="price">€ 4,200</span><h3>Chalk Silk Cape Gown</h3><p>Silk georgette · Evening</p></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="story" id="story"><div class="wrap">
+  <div class="section-head"><div><span class="lab">02 / Collection notes</span><h2>Dressing for a quieter winter</h2></div><span class="lab">Élodie Vel, Paris · August 2026</span></div>
+  <div class="story-grid">
+    <div>
+      <p class="drop">There is a kind of elegance that asks for nothing. It does not announce itself across a room; it becomes apparent when you sit down, when you reach for a glass, when the coat is lifted from a chair at the end of a long evening.</p>
+      <p>This season we began not with sketches but with cloth. We asked the mill in Biella for a wool heavy enough to hold its own architecture, then took away every seam that did not earn its place. What remained is a wardrobe of eight precise shapes, repeated in ink, ash, chalk and oxblood.</p>
+      <blockquote class="pull">“We removed the decoration until only the intention was left.”</blockquote>
+      <p>Each piece is made in numbered runs of fewer than forty. The buttons are horn from a single workshop in Burgundy; the linings are woven in Lyon; the finishing is done by the six tailors who have worked with us since the first collection.</p>
+    </div>
+    <div>
+      <p class="lab" style="color:#d4a39c;margin:0 0 14px">Construction ledger</p>
+      <div class="story-list">
+        <div><span>Cloth origin</span><b>Biella, Italy</b></div>
+        <div><span>Atelier</span><b>Paris 1er, France</b></div>
+        <div><span>Edition size</span><b>12–40 per style</b></div>
+        <div><span>Hand hours, average coat</span><b>31 hours</b></div>
+        <div><span>Button maker</span><b>Maison Corne, Burgundy</b></div>
+        <div><span>Delivery window</span><b>6–9 weeks</b></div>
+        <div><span>Alterations</span><b>Included for two years</b></div>
+        <div><span>Care</span><b>Specialist dry clean only</b></div>
+      </div>
+      <p style="font-size:14px;color:#bfb8ae;margin-top:22px">Made-to-measure fittings take place in Paris and Milan by appointment. A client liaison can arrange a cloth consultation in Tokyo during the first week of each month.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="appoint"><div class="wrap">
+  <div class="section-head"><div><span class="lab">03 / Private salon</span><h2>Book an appointment</h2></div><span class="lab">Complimentary · 60 minutes</span></div>
+  <div class="appoint">
+    <div>
+      <p style="font-size:16px;max-width:42ch">Try the collection in person, bring a garment from your own wardrobe to compare cloth, or discuss a bespoke commission with our head of atelier.</p>
+      <div class="salon-list">
+        <div class="salon"><h3>Paris — Rue Saint-Honoré</h3><p>28 Rue Saint-Honoré, 75001 · Tue–Sat, 10:30–18:30</p></div>
+        <div class="salon"><h3>Milan — Via Solferino</h3><p>Via Solferino 14, 20121 · Tue–Sat, 11:00–19:00</p></div>
+        <div class="salon"><h3>Tokyo — Minami-Aoyama</h3><p>5-7-21 Minami-Aoyama · Wed–Sun, 11:00–19:00</p></div>
+      </div>
+    </div>
+    <form class="form" id="app-form" novalidate>
+      <div><label for="a-name">Name</label><input id="a-name" type="text" placeholder="Full name"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div><label for="a-salon">Salon</label><select id="a-salon"><option>Paris — Rue Saint-Honoré</option><option>Milan — Via Solferino</option><option>Tokyo — Minami-Aoyama</option></select></div><div><label for="a-day">Preferred day</label><select id="a-day"><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div></div>
+      <div><label for="a-interest">Interest</label><select id="a-interest"><option>Autumn / Winter 2026 fitting</option><option>Bespoke commission consultation</option><option>Cloth &amp; colour consultation</option><option>Collection preview only</option></select></div>
+      <div><label for="a-mail">Email</label><input id="a-mail" type="email" placeholder="name@example.com"></div>
+      <button class="btn" type="submit">Request appointment</button>
+      <div class="note" id="app-note" role="status"></div>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<div class="modal" id="modal" aria-hidden="true"><div class="modal-card">
+  <button class="close" id="close" type="button" aria-label="Close">×</button>
+  <div class="modal-art" id="modal-art"></div>
+  <div class="modal-text"><span class="lab" style="color:var(--ox)" id="modal-no"></span><h3 id="modal-name"></h3><p id="modal-price" class="lab"></p><p id="modal-copy"></p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><button class="btn" type="button" id="modal-save">Save this look</button><a class="btn line" href="#appoint">Enquire about fitting</a></div></div>
+</div></div>
+
+<footer id="atelier"><div class="wrap">
+  <div class="foot-grid">
+    <div><h4>Maison Vel</h4><p>A couture house working in wool, silk and leather since 1998. Twenty-four looks each season, cut and finished by hand in Paris.</p><p>28 Rue Saint-Honoré, 75001 Paris</p></div>
+    <div><h4>Collection</h4><ul><li><a href="#looks">Autumn / Winter 2026</a></li><li><a href="#story">Collection notes</a></li><li><a href="#appoint">Private appointments</a></li><li>Bespoke commissions</li></ul></div>
+    <div><h4>Client care</h4><ul><li>Two years of complimentary alterations</li><li>Garment storage and seasonal care</li><li>Atelier repairs, Paris</li><li>Appointment only, Tuesday to Sunday</li></ul></div>
+  </div>
+  <div class="foot-b"><span>© Maison Vel · Paris, Milan, Tokyo</span><span>Composed in-house, Autumn 2026</span></div>
+</div></footer>
+<script>
+(function(){
+  var grid=document.getElementById('looks-grid'), filts=document.getElementById('filters');
+  var items=Array.prototype.slice.call(grid.querySelectorAll('.look'));
+  var saved=[], modal=document.getElementById('modal'), current=null;
+  function refreshBag(){document.getElementById('bag-count').textContent=saved.length+' '+(saved.length===1?'piece':'pieces');}
+  filts.addEventListener('click',function(e){
+    var b=e.target.closest('.filt'); if(!b) return;
+    filts.querySelectorAll('.filt').forEach(function(x){x.classList.remove('active')});
+    b.classList.add('active');
+    items.forEach(function(it){it.classList.toggle('hide',b.dataset.cat!=='all'&&it.dataset.cat!==b.dataset.cat)});
+  });
+  function openModal(it){
+    current=it;
+    document.getElementById('modal-no').textContent=it.dataset.no+' · '+it.dataset.cat.toUpperCase();
+    document.getElementById('modal-name').textContent=it.dataset.name;
+    document.getElementById('modal-price').textContent=it.dataset.price;
+    document.getElementById('modal-copy').textContent=it.dataset.copy;
+    document.getElementById('modal-art').innerHTML=it.querySelector('svg').outerHTML;
+    modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+  }
+  items.forEach(function(it){it.addEventListener('click',function(){openModal(it)})});
+  function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}
+  document.getElementById('close').addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeModal()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+  document.getElementById('modal-save').addEventListener('click',function(){
+    if(current&&saved.indexOf(current.dataset.no)<0){saved.push(current.dataset.no);refreshBag();this.textContent='Saved to your looks ✓';}
+    closeModal();
+  });
+  document.getElementById('bag-btn').addEventListener('click',function(){
+    if(saved.length===0){alert('No looks saved yet. Select any look from the grid to keep it in your list.');return;}
+    alert('Saved looks: '+saved.join(' · ')+'. Bring this list to your salon appointment.');
+  });
+  var form=document.getElementById('app-form'), note=document.getElementById('app-note');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('a-name').value.trim(), m=document.getElementById('a-mail').value.trim();
+    if(!n||m.indexOf('@')<1){note.textContent='Please add your name and a valid email address.';note.classList.add('show');return;}
+    note.textContent='Thank you, '+n+'. Our '+document.getElementById('a-salon').value+' salon will confirm a '+document.getElementById('a-day').value+' appointment for '+document.getElementById('a-interest').value.toLowerCase()+' by email.';
+    note.classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRUMB</title>
+<style>
+:root{--yellow:#ffe347;--ink:#141414;--pink:#ff6aa6;--blue:#8fdcff;--white:#fffdf6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--yellow);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.4}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+header{background:var(--white);border-bottom:4px solid var(--ink);position:sticky;top:0;z-index:10}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:72px;flex-wrap:wrap;padding:10px 0}
+.brand{font-family:Impact,"Arial Black",sans-serif;font-size:34px;letter-spacing:-.03em;background:var(--pink);border:3px solid var(--ink);padding:4px 12px;box-shadow:4px 4px 0 var(--ink)}
+.brand small{display:block;font:9px/1.2 "Courier New",monospace;letter-spacing:.16em;background:var(--ink);color:var(--yellow);padding:2px 6px;margin-top:4px}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+nav a{font:11px/1 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;border:3px solid var(--ink);padding:9px 12px;background:var(--white);font-weight:700}
+nav a:hover{background:var(--blue);box-shadow:3px 3px 0 var(--ink);transform:translate(-1px,-1px)}
+.hero{border-bottom:4px solid var(--ink);padding:54px 0 44px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center}
+.kicker{display:inline-block;background:var(--ink);color:var(--yellow);font:10px/1 "Courier New",monospace;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px}
+h1{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(48px,8.4vw,100px);line-height:.9;letter-spacing:-.025em;margin:18px 0 18px;text-transform:uppercase}
+h1 em{font-style:normal;background:var(--pink);padding:0 8px;box-shadow:5px 5px 0 var(--ink);display:inline-block;transform:rotate(-1.5deg)}
+.hero p{font-size:16px;font-weight:600;max-width:480px}
+.btn{display:inline-block;background:var(--ink);color:var(--yellow);border:3px solid var(--ink);padding:13px 22px;font:12px/1 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;font-weight:700;cursor:pointer;box-shadow:5px 5px 0 var(--pink);margin-top:22px}
+.btn:hover{background:var(--pink);color:var(--ink)}
+.poster{border:4px solid var(--ink);background:var(--white);box-shadow:9px 9px 0 var(--ink);padding:16px}
+.poster svg{width:100%;height:auto;display:block}
+.ticker{background:var(--ink);color:var(--yellow);font:12px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;padding:12px 0;border-bottom:4px solid var(--ink);overflow:hidden;white-space:nowrap}
+section{padding:62px 0;border-bottom:4px solid var(--ink)}
+.sk{display:inline-block;background:var(--blue);border:3px solid var(--ink);padding:5px 10px;font:10px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+h2{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(34px,5.5vw,58px);line-height:1;margin:14px 0 10px;text-transform:uppercase;letter-spacing:-.02em}
+.lead{font-size:15px;font-weight:600;max-width:620px;margin:0 0 26px}
+.bakes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bake{background:var(--white);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column}
+.bake-top{padding:14px;border-bottom:3px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bake-top b{font-family:Impact,"Arial Black",sans-serif;font-size:24px;letter-spacing:-.01em;text-transform:uppercase}
+.bake-top .price{background:var(--yellow);border:2px solid var(--ink);padding:4px 8px;font:12px/1 "Courier New",monospace;font-weight:700}
+.bake-icon{height:110px;display:grid;place-items:center;border-bottom:3px solid var(--ink)}
+.bake-icon svg{width:94px;height:94px}
+.bake-body{padding:14px;flex:1}
+.bake-body p{font-size:13px;font-weight:600;margin:0 0 14px}
+.bake-body .tag{display:inline-block;background:var(--pink);border:2px solid var(--ink);font:9px/1 "Courier New",monospace;letter-spacing:.1em;padding:4px 6px;margin-bottom:10px}
+.add{width:100%;background:var(--yellow);border:3px solid var(--ink);padding:10px;font:11px/1 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;font-weight:700;cursor:pointer}
+.add:hover{background:var(--pink)}
+.how{background:var(--blue);border-bottom:4px solid var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+.step{border:3px solid var(--ink);background:var(--white);padding:18px;box-shadow:5px 5px 0 var(--ink)}
+.step b{display:inline-block;background:var(--ink);color:var(--yellow);padding:4px 8px;font:12px/1 "Courier New",monospace;margin-bottom:10px}
+.step h3{font-family:Impact,"Arial Black",sans-serif;font-size:22px;text-transform:uppercase;margin:0 0 6px}
+.step p{font-size:13px;margin:0}
+.order{background:var(--pink);border-bottom:0}
+.cart{max-width:740px;margin:0 auto;background:var(--white);border:4px solid var(--ink);box-shadow:9px 9px 0 var(--ink);padding:24px}
+#items{min-height:44px;margin-bottom:16px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px dashed var(--ink);padding:8px 0;font:12px/1.3 "Courier New",monospace;font-weight:700}
+.line button{border:2px solid var(--ink);background:var(--yellow);padding:4px 8px;cursor:pointer;font-weight:700}
+.empty{font:12px/1.5 "Courier New",monospace;color:#555}
+.total{font-family:Impact,"Arial Black",sans-serif;font-size:28px;text-transform:uppercase;border-top:4px solid var(--ink);padding-top:12px;display:flex;justify-content:space-between}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+label{display:block;font:10px/1 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:6px}
+input,select{width:100%;padding:10px;border:3px solid var(--ink);background:var(--yellow);font:13px "Courier New",monospace;color:var(--ink);font-weight:700}
+.cart .btn{width:100%;box-shadow:4px 4px 0 var(--blue)}
+#omsg{font:12px/1.6 "Courier New",monospace;font-weight:700;margin-top:14px;min-height:16px}
+footer{background:var(--ink);color:var(--yellow);padding:36px 0 22px;font:12px/1.7 "Courier New",monospace}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer h4{color:var(--pink);letter-spacing:.18em;margin:0 0 8px}
+.fbot{margin-top:24px;padding-top:12px;border-top:2px solid #444;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:10px;letter-spacing:.14em}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr}.bakes,.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.bakes,.steps,.fields,.fgrid{grid-template-columns:1fr}.hrow{justify-content:flex-start}section{padding:44px 0}.brand{font-size:28px}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+ <a class="brand" href="#top">CRUMB<small>BAKERY · OPEN AT 6AM</small></a>
+ <nav aria-label="Primary"><a href="#bakes">Today's Bakes</a><a href="#how">How It Works</a><a href="#order">Order</a><a href="#order">Pickup</a></nav>
+</div></header>
+<main id="top">
+ <div class="hero"><div class="wrap hero-grid">
+  <div><p class="kicker">NO PRE-ORDERS AFTER 11AM · NO SAD LOAVES</p>
+   <h1>BREAD FOR<br><em>EARLY RISERS.</em></h1>
+   <p>Wild yeast, cold nights, loud ovens. We bake everything by hand on Bishop Street and sell out when we sell out. Order ahead for morning pickup and skip the queue.</p>
+   <a class="btn" href="#bakes">See What's Baking →</a>
+  </div>
+  <div class="poster"><svg viewBox="0 0 380 280" aria-hidden="true">
+   <rect width="380" height="280" fill="#ffe347"/>
+   <rect x="10" y="10" width="360" height="260" fill="none" stroke="#141414" stroke-width="4"/>
+   <circle cx="190" cy="138" r="88" fill="#ff6aa6" stroke="#141414" stroke-width="4"/>
+   <path d="M110 155 Q190 58 270 155 Q190 205 110 155Z" fill="#f3b86c" stroke="#141414" stroke-width="4"/>
+   <path d="M136 140 l18-26 M176 120 l18-28 M218 122 l18-26" stroke="#141414" stroke-width="4"/>
+   <rect x="30" y="228" width="320" height="28" fill="#141414"/>
+   <text x="190" y="247" text-anchor="middle" font-family="Courier New" font-size="10" font-weight="bold" letter-spacing="1.5" fill="#ffe347">BAKED AT 06:00 · GONE BY 14:00</text>
+  </svg></div>
+ </div></div>
+ <div class="ticker">SOURDOUGH ★ CARDAMOM BUNS ★ BROWN BUTTER COOKIES ★ FOCACCIA ★ CINNAMON MORNING ROLLS ★ BAGUETTES AT 10:30 ★</div>
+ <section id="bakes">
+  <div class="wrap"><p class="sk">Friday · 23 May</p><h2>Today's Bakes</h2>
+   <p class="lead">Everything leaves the oven warm. Click ADD to build a pickup bag; adjust quantities in the order box below.</p>
+   <div class="bakes">
+    <article class="bake"><div class="bake-top"><b>Country Loaf</b><span class="price">$7</span></div><div class="bake-icon" style="background:#ffe347"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="58" rx="40" ry="26" fill="#d6924d" stroke="#141414" stroke-width="3"/><path d="M26 46 l10-9 M45 40 l10-9 M64 44 l10-9" stroke="#141414" stroke-width="3"/></svg></div><div class="bake-body"><span class="tag">36-HOUR FERMENT</span><p>Blistered crust, open crumb, flour dusted on top. The loaf we judge every other bake by.</p><button class="add" data-n="Country Loaf" data-p="7">+ ADD TO BAG</button></div></article>
+    <article class="bake"><div class="bake-top"><b>Cardamom Bun</b><span class="price">$4.50</span></div><div class="bake-icon" style="background:#8fdcff"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" fill="#e3a865" stroke="#141414" stroke-width="3"/><path d="M50 16 Q62 34 50 50 Q38 66 50 84 M22 38 Q42 40 50 50 Q58 60 78 62" fill="none" stroke="#141414" stroke-width="3"/><circle cx="50" cy="50" r="5" fill="#ff6aa6" stroke="#141414" stroke-width="2"/></svg></div><div class="bake-body"><span class="tag">FRESH AT 07:00</span><p>Twisted dough, crushed green cardamom and coarse sugar. Best eaten standing up outside.</p><button class="add" data-n="Cardamom Bun" data-p="4.5">+ ADD TO BAG</button></div></article>
+    <article class="bake"><div class="bake-top"><b>Rosemary Focaccia</b><span class="price">$8</span></div><div class="bake-icon" style="background:#ff6aa6"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="22" width="76" height="56" rx="8" fill="#eab76d" stroke="#141414" stroke-width="3"/><circle cx="32" cy="40" r="4" fill="#141414"/><circle cx="55" cy="50" r="4" fill="#141414"/><circle cx="72" cy="36" r="4" fill="#141414"/><path d="M24 64 l12-6 M50 34 l14 6 M62 68 l14-8" stroke="#2a6b3f" stroke-width="3"/></svg></div><div class="bake-body"><span class="tag">OLIVE OIL &amp; SEA SALT</span><p>Dimpled, olive-oil heavy, scattered with rosemary and flaky salt. Half sheet, cut to order.</p><button class="add" data-n="Rosemary Focaccia" data-p="8">+ ADD TO BAG</button></div></article>
+    <article class="bake"><div class="bake-top"><b>Brown Butter Cookie</b><span class="price">$3.50</span></div><div class="bake-icon" style="background:#ffe347"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" fill="#c98c55" stroke="#141414" stroke-width="3"/><circle cx="38" cy="40" r="4" fill="#141414"/><circle cx="62" cy="44" r="4" fill="#141414"/><circle cx="50" cy="64" r="4" fill="#141414"/><circle cx="63" cy="63" r="3" fill="#141414"/></svg></div><div class="bake-body"><span class="tag">CHOCOLATE CHUNKS</span><p>Nutty brown butter, dark chocolate pools and a pinch of salt on top. Two in a paper sleeve.</p><button class="add" data-n="Brown Butter Cookie" data-p="3.5">+ ADD TO BAG</button></div></article>
+    <article class="bake"><div class="bake-top"><b>Morning Roll</b><span class="price">$4</span></div><div class="bake-icon" style="background:#8fdcff"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 62 Q24 30 50 30 Q76 30 80 62 Q50 76 20 62Z" fill="#dfa25f" stroke="#141414" stroke-width="3"/><path d="M30 58 Q40 40 50 58 Q60 40 70 58" fill="none" stroke="#141414" stroke-width="3"/></svg></div><div class="bake-body"><span class="tag">CINNAMON &amp; ORANGE</span><p>Soft laminated spiral with cinnamon sugar and a little orange zest in the filling.</p><button class="add" data-n="Morning Roll" data-p="4">+ ADD TO BAG</button></div></article>
+    <article class="bake"><div class="bake-top"><b>Baguette</b><span class="price">$5</span></div><div class="bake-icon" style="background:#ff6aa6"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="40" width="80" height="24" rx="12" fill="#db9c56" stroke="#141414" stroke-width="3"/><path d="M26 42 l8 20 M44 42 l8 20 M62 42 l8 20" stroke="#141414" stroke-width="3"/></svg></div><div class="bake-body"><span class="tag">OUT AT 10:30</span><p>Thin, crackly and built for tearing. Straight flour, water, salt and yeast — nothing else.</p><button class="add" data-n="Baguette" data-p="5">+ ADD TO BAG</button></div></article>
+   </div>
+  </div>
+ </section>
+ <section id="how" class="how">
+  <div class="wrap"><p class="sk">No Mystery</p><h2>How Pickup Works</h2>
+   <div class="steps"><div class="step"><b>01</b><h3>Build your bag</h3><p>Add whatever looks good from today's board. You can change quantities right up to 11:00.</p></div>
+    <div class="step"><b>02</b><h3>We bake at dawn</h3><p>Everything is made in small batches overnight, packed into paper bags at 05:45.</p></div>
+    <div class="step"><b>03</b><h3>Grab &amp; go</h3><p>Pick up between 07:00 and 14:00 at the green door on Bishop Street. Pay at the counter.</p></div></div>
+  </div>
+ </section>
+ <section id="order" class="order">
+  <div class="wrap"><div class="cart"><p class="sk">Your Pickup Bag</p><h2 style="margin-top:12px">ORDER BOX</h2>
+   <div id="items"><div class="empty">Your bag is empty. Add a bake from the board above.</div></div>
+   <div class="total"><span>ESTIMATED TOTAL</span><span id="tot">$0.00</span></div>
+   <form id="of" style="margin-top:20px"><div class="fields">
+    <div><label for="nm">Name for the bag</label><input id="nm" type="text" placeholder="Your name" required></div>
+    <div><label for="pk">Pickup window</label><select id="pk"><option>07:00 – 09:00</option><option>09:00 – 11:00</option><option>11:00 – 14:00</option></select></div>
+   </div><button class="btn" type="submit">LOCK IN MY BAG →</button></form>
+   <p id="omsg" role="status"></p>
+  </div></div>
+ </section>
+</main>
+<footer><div class="wrap">
+ <div class="fgrid"><div><h4>CRUMB BAKERY</h4><div>82 Bishop Street<br>Northside, NS 02118</div><div>Open Tue–Sun, 06:00–14:00</div></div>
+ <div><h4>THE FINE PRINT</h4><div>Whole loaves only, no slicing.<br>Bring a bag if you can.<br>Card or cash at pickup.</div></div>
+ <div><h4>COLOPHON</h4><div>Set in Impact, Helvetica &amp; Courier New.<br>Icons drawn in SVG, no photos.</div></div></div>
+ <div class="fbot"><span>© 2026 CRUMB · BISHOP STREET</span><span>GET UP EARLY</span></div>
+</div></footer>
+<script>
+(function(){
+  var cart={};
+  function render(){
+    var keys=Object.keys(cart),total=0;
+    if(!keys.length){document.getElementById('items').innerHTML='<div class="empty">Your bag is empty. Add a bake from the board above.</div>'}
+    else{document.getElementById('items').innerHTML=keys.map(function(k){
+      var it=cart[k];total+=it.p*it.q;
+      return '<div class="line"><span>'+it.q+' × '+k+'</span><span><button data-minus="'+k+'">−</button> '+it.q+' <button data-plus="'+k+'">+</button> &nbsp;$'+(it.p*it.q).toFixed(2)+'</span></div>';
+    }).join('')}
+    document.getElementById('tot').textContent='$'+total.toFixed(2);
+    document.querySelectorAll('[data-plus]').forEach(function(b){b.addEventListener('click',function(){cart[b.getAttribute('data-plus')].q++;render()})});
+    document.querySelectorAll('[data-minus]').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-minus');cart[k].q--;if(cart[k].q<=0)delete cart[k];render()})});
+  }
+  document.querySelectorAll('.add').forEach(function(b){b.addEventListener('click',function(){
+    var n=b.getAttribute('data-n'),p=Number(b.getAttribute('data-p'));
+    if(cart[n])cart[n].q++;else cart[n]={p:p,q:1};render();
+    document.getElementById('omsg').textContent='';
+  })});
+  document.getElementById('of').addEventListener('submit',function(e){
+    e.preventDefault();if(!Object.keys(cart).length){document.getElementById('omsg').textContent='Add at least one bake first.';return}
+    document.getElementById('omsg').textContent='Bag held for '+document.getElementById('nm').value.trim()+' · '+document.getElementById('pk').value+' · '+document.getElementById('tot').textContent+'. Pay at the green door.';
+  });
+  render();
+})();
+</script>
+</body>
+</html>

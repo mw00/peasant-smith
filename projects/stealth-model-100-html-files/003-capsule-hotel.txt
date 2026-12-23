@@ -1,0 +1,5 @@
+TITLE: NEST/9
+PROMPT: Build a website for NEST/9, a nine-pod capsule hotel in Nakameguro, Tokyo: graphite panels, warm amber highlights, Japanese and English microcopy, a 3-by-3 interactive pod floor plan, a detailed pod selector with nightly rate and night stepper, shared facility cards and house rules. It should feel like a precise boarding pass and locker system — compact, tidy and calm.
+DESCRIPTION: Monospace-first dark interface with amber accents and a mint availability dot, a numbered pod grid styled like lockers with Japanese occupancy tags, and a split detail panel showing features, specifications and running total. Tight borders and small uppercase labels give the site the efficiency of Japanese wayfinding.
+TECHNIQUES: Monospace grid, locker-style pod tiles, Japanese and English bilingual microcopy, amber accent system, availability dots, ticket-like key facts panel
+INTERACTION: Clicking a pod updates the detail panel and price, the plus and minus controls adjust nights with a live yen total, and the hold button confirms availability or flags occupied pods.

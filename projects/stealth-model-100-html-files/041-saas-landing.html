@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lattice</title>
+<style>
+:root{--paper:#f7f6f2;--ink:#1b1e26;--muted:#666c79;--line:#e2e0d8;--blue:#2b4cff;--blue-pale:#e9edff;--mint:#e7f4ed;--sand:#f4ede0;--radius:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:30;background:rgba(247,246,242,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:19px}
+.mark{width:28px;height:28px;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:3px;transform:rotate(8deg)}
+.mark i{background:var(--ink);border-radius:3px;display:block}.mark i:nth-child(2){background:var(--blue)}.mark i:nth-child(3){background:var(--blue)}
+.navlinks{display:flex;gap:26px;font-size:14px;color:var(--muted);align-items:center;flex-wrap:wrap}
+.navlinks a:hover{color:var(--ink)}
+.nav-cta{display:flex;gap:10px;align-items:center}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;padding:10px 18px;border-radius:9px;font:600 14px/1 inherit;cursor:pointer;transition:.18s;white-space:nowrap}
+.btn:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:#fff;border-color:var(--ink);color:var(--ink)}
+.hero{padding:72px 0 56px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;opacity:.45;mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);background:var(--blue-pale);padding:7px 11px;border-radius:99px;margin-bottom:20px}
+.eyebrow b{width:6px;height:6px;border-radius:50%;background:var(--blue)}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.025em;line-height:1.12;margin:0}
+h1{font-size:clamp(38px,5vw,62px);margin-bottom:20px}
+h1 em{font-style:italic;color:var(--blue)}
+.lead{font-size:18px;color:var(--muted);max-width:46ch;margin:0 0 28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.small-note{font-size:12px;color:var(--muted);margin-top:16px}
+.mock{border:1px solid #d7d5cc;border-radius:16px;background:#fff;box-shadow:0 24px 60px -28px rgba(27,30,38,.35),0 2px 6px rgba(0,0,0,.04);overflow:hidden}
+.mock-bar{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);background:#fcfcfa}
+.dot{width:9px;height:9px;border-radius:50%;background:#dedbd2}.dot.r{background:#e98b7b}.dot.y{background:#e5c076}.dot.g{background:#8cc5a2}
+.mock-path{margin-left:8px;font:11px ui-monospace,Menlo,monospace;color:var(--muted)}
+.mock-body{display:grid;grid-template-columns:31% 69%;min-height:330px}
+.mock-side{border-right:1px solid var(--line);padding:16px 12px;background:#faf9f6;font-size:12px}
+.mock-side .tree-h{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#9a9da6;text-transform:uppercase;margin:0 0 10px 6px}
+.tree-item{padding:6px 8px;border-radius:6px;color:#5b606c;display:flex;gap:7px;align-items:center;cursor:pointer}
+.tree-item.active{background:var(--blue-pale);color:var(--blue);font-weight:600}
+.tree-item:hover{background:#efeee9}
+.mock-doc{padding:22px 24px}
+.doc-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.doc-tab{border:0;background:none;padding:6px 10px;font:600 12px inherit;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.doc-tab.on{color:var(--blue);border-bottom-color:var(--blue)}
+.doc-title{font:400 22px/1.2 Georgia,serif;margin:0 0 6px}
+.doc-meta{font:11px ui-monospace,Menlo,monospace;color:#9598a1;margin-bottom:16px}
+.doc-p{height:8px;background:#eceae4;border-radius:4px;margin:8px 0}
+.doc-p.w80{width:80%}.doc-p.w95{width:95%}.doc-p.w65{width:65%}
+.doc-callout{margin-top:18px;padding:12px 14px;border-left:3px solid var(--blue);background:var(--blue-pale);border-radius:0 8px 8px 0;font-size:12px;color:#2c3a78}
+.doc-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.doc-card{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:11px;color:var(--muted);background:#fcfcfa}
+.doc-card b{display:block;color:var(--ink);margin-bottom:3px}
+.logo-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;padding:20px 0}
+.logo-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.logo-row span{font:700 15px Georgia,serif;color:#9b9eaa;letter-spacing:.02em}
+.logo-row span:nth-child(2){font-family:ui-monospace,Menlo,monospace;letter-spacing:.14em;font-size:12px}
+.logo-row span:nth-child(4){font-family:"Arial Narrow",Arial,sans-serif;letter-spacing:.18em;font-size:13px}
+section{padding:76px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.sec-kicker{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+h2{font-size:clamp(28px,3.5vw,42px)}
+.sec-head p{color:var(--muted);max-width:42ch;margin:0;font-size:15px}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;justify-content:space-between;min-height:210px;overflow:hidden}
+.tile.big{grid-column:span 7;background:var(--ink);color:#fff;border-color:var(--ink)}
+.tile.tall{grid-column:span 5;background:var(--blue-pale);border-color:#d5dcfb}
+.tile.s4{grid-column:span 4}.tile.s5{grid-column:span 5}.tile.s3{grid-column:span 3}
+.tile h3{font:400 22px/1.2 Georgia,serif;margin-bottom:8px}
+.tile p{font-size:14px;color:var(--muted);margin:0;max-width:38ch}
+.tile.big p{color:#b9becb}.tile.tall p{color:#48527e}
+.tile-tag{font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.65;margin-bottom:18px}
+.tile-art{margin-top:20px}
+.tile.big .bars{display:flex;align-items:flex-end;gap:8px;height:70px}
+.tile.big .bars i{flex:1;background:linear-gradient(180deg,#6d89ff,#2b4cff);border-radius:4px 4px 0 0;display:block}
+.tile.tall .pill-row{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font:600 11px inherit;padding:5px 10px;border-radius:99px;background:#fff;border:1px solid #cfd6f7;color:var(--blue)}
+.mini-check{list-style:none;padding:0;margin:16px 0 0;font-size:13px;color:var(--muted)}
+.mini-check li{padding:4px 0;display:flex;gap:8px;align-items:center}
+.mini-check li:before{content:"✓";color:var(--blue);font-weight:700}
+.pricing{background:#efeee8;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.toggle{display:inline-flex;background:#fff;border:1px solid var(--line);padding:4px;border-radius:99px;gap:2px;margin:0 auto 36px}
+.toggle button{border:0;background:none;padding:8px 18px;border-radius:99px;font:600 13px inherit;color:var(--muted);cursor:pointer}
+.toggle button.on{background:var(--ink);color:#fff}
+.toggle-center{display:flex;justify-content:center}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column}
+.plan.featured{border:2px solid var(--blue);box-shadow:0 14px 34px -20px rgba(43,76,255,.5)}
+.plan-name{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.plan h3{font-size:26px;margin:8px 0 6px}
+.plan .price{font:400 40px/1.1 Georgia,serif;margin:12px 0 4px}
+.plan .price small{font:14px -apple-system,sans-serif;color:var(--muted)}
+.plan ul{list-style:none;padding:0;margin:20px 0 26px;font-size:14px;color:#4c5260;flex:1}
+.plan li{padding:7px 0 7px 24px;position:relative}
+.plan li:before{content:"—";position:absolute;left:0;color:var(--blue)}
+.testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.quote{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.quote blockquote{margin:0 0 20px;font:400 18px/1.5 Georgia,serif}
+.quote .who{display:flex;gap:11px;align-items:center;border-top:1px solid var(--line);padding-top:16px}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 13px Georgia,serif;background:var(--sand);color:#7a5a36}
+.quote .who b{display:block;font-size:13px}.quote .who span{font-size:12px;color:var(--muted)}
+.faq{max-width:760px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+details summary{cursor:pointer;font:400 19px Georgia,serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"+";color:var(--blue);font-family:monospace}
+details[open] summary:after{content:"−"}
+details p{color:var(--muted);font-size:14px;margin:12px 0 2px;max-width:62ch}
+.cta-band{background:var(--ink);color:#fff;text-align:center;padding:70px 24px}
+.cta-band h2{font-size:clamp(30px,4vw,46px);margin-bottom:14px}
+.cta-band p{color:#aeb4c1;margin:0 auto 26px;max-width:48ch}
+footer{background:#14161c;color:#9ba1ae;padding:46px 0 30px;font-size:13px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;padding-bottom:32px;border-bottom:1px solid #2a2e38}
+footer h4{color:#fff;font-size:13px;font-family:inherit;font-weight:700;margin:0 0 12px}
+footer a{display:block;margin:7px 0;color:#9ba1ae}
+footer a:hover{color:#fff}
+.foot-bot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:22px}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:9px;font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:60}
+.toast.show{opacity:1;transform:none}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr;gap:36px}.tile.big,.tile.tall,.tile.s4,.tile.s5,.tile.s3{grid-column:span 6}.plans,.testimonials{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.nav{min-height:auto;padding:12px 0}.navlinks{order:3;width:100%;gap:14px}.hero{padding:42px 0 36px}section{padding:52px 0}.tile.big,.tile.tall,.tile.s4,.tile.s5,.tile.s3{grid-column:span 12}.mock-body{grid-template-columns:1fr}.mock-side{display:none}.doc-cols{grid-template-columns:1fr}.btn{padding:10px 14px}.foot-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand"><span class="mark"><i></i><i></i><i></i><i></i></span>Lattice</a>
+    <nav class="navlinks" aria-label="Primary">
+      <a href="#features">Product</a><a href="#workflow">Workflow</a><a href="#pricing">Pricing</a><a href="#stories">Customers</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta"><a class="btn ghost" href="#faq">Sign in</a><a class="btn" href="#pricing">Start free</a></div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><b></b> Docs that stay in step with the work</span>
+        <h1>Every team decision,<br><em>finally in one place.</em></h1>
+        <p class="lead">Lattice is the shared documentation workspace for teams who ship together. Draft specs, gather comments in the margins, and keep every handbook and launch note current without chasing a second copy.</p>
+        <div class="hero-actions"><a class="btn" href="#pricing">Create your workspace</a><a class="btn ghost" href="#features">See how it works</a></div>
+        <p class="small-note">Free for up to 8 people · No credit card · Sets up in under four minutes</p>
+      </div>
+      <div class="mock" aria-label="Lattice document workspace preview">
+        <div class="mock-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="mock-path">lattice / product / Q3-launch-spec</span></div>
+        <div class="mock-body">
+          <div class="mock-side">
+            <p class="tree-h">Workspace</p>
+            <div class="tree-item" data-doc="Product handbook">▤ Product handbook</div>
+            <div class="tree-item active" data-doc="Q3 launch spec">▤ Q3 launch spec</div>
+            <div class="tree-item" data-doc="Design principles">▤ Design principles</div>
+            <div class="tree-item" data-doc="Onboarding guide">▤ Onboarding guide</div>
+            <div class="tree-item" data-doc="Meeting notes">▤ Meeting notes</div>
+            <p class="tree-h" style="margin-top:20px">Spaces</p>
+            <div class="tree-item">◈ Product &amp; Engineering</div>
+            <div class="tree-item">◈ Studio &amp; Brand</div>
+            <div class="tree-item">◈ Operations</div>
+          </div>
+          <div class="mock-doc">
+            <div class="doc-tabs"><button class="doc-tab on" data-tab="doc">Document</button><button class="doc-tab" data-tab="comments">Comments (4)</button><button class="doc-tab" data-tab="history">History</button></div>
+            <div id="doc-panel">
+              <h3 class="doc-title" id="doc-title">Q3 launch specification</h3>
+              <div class="doc-meta">Edited 14 min ago · 6 collaborators · v2.4</div>
+              <div class="doc-p w95"></div><div class="doc-p w80"></div><div class="doc-p w65"></div>
+              <div class="doc-callout"><b>Margo:</b> Confirm the regional rollout dates before Friday's review.</div>
+              <div class="doc-cols"><div class="doc-card"><b>Scope</b>Workspace permissions, guest links and audit trail</div><div class="doc-card"><b>Owner</b>Product trio · Target Sep 18</div></div>
+            </div>
+            <div id="comments-panel" hidden>
+              <h3 class="doc-title">Marginal notes</h3>
+              <div class="doc-meta">4 open threads · sorted by newest</div>
+              <div class="doc-callout"><b>Iris K.</b> “Can we link the pricing FAQ here?” · 9m ago</div>
+              <div class="doc-callout" style="border-color:#c05b3e;background:#fbf0eb"><b>Devon R.</b> “Approved the migration window.” · 42m ago</div>
+            </div>
+            <div id="history-panel" hidden>
+              <h3 class="doc-title">Revision trail</h3>
+              <div class="doc-meta">Every edit attributed, nothing lost</div>
+              <div class="doc-card" style="margin-bottom:8px"><b>v2.4 · Today, 10:14</b>Margo added rollout checklist</div>
+              <div class="doc-card" style="margin-bottom:8px"><b>v2.3 · Yesterday, 16:40</b>Sam revised the permissions table</div>
+              <div class="doc-card"><b>v2.2 · Sep 02</b>Iris created the specification</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="logo-strip"><div class="wrap logo-row"><span>Alder &amp; Co.</span><span>NORTHBOUND</span><span>Fieldwork Studio</span><span>PAPERKITE</span><span>Marlow Supply</span></div></div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="sec-kicker">Built for shared memory</div><h2>Docs that behave like a team, not a folder.</h2></div><p>Structure where you need it, freedom where you don't. Every page in Lattice is a living record of how the work got done.</p></div>
+      <div class="bento">
+        <article class="tile big"><div><div class="tile-tag">01 · Decision trail</div><h3>Know why, not just what.</h3><p>Every edit, comment and approval is attached to the page it belongs to. New teammates can trace a decision back to the conversation that settled it.</p></div><div class="tile-art bars"><i style="height:34%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:68%"></i><i style="height:60%"></i><i style="height:86%"></i><i style="height:100%"></i><i style="height:76%"></i></div></article>
+        <article class="tile tall"><div><div class="tile-tag">02 · Living templates</div><h3>Start from a ritual.</h3><p>Weekly updates, project briefs, incident reviews and onboarding checklists — pre-built formats your team can adapt without starting from a blank page.</p></div><div class="tile-art pill-row"><span class="pill">RFC</span><span class="pill">Retro</span><span class="pill">Launch brief</span><span class="pill">Handbook</span><span class="pill">Incident</span></div></article>
+        <article class="tile s4"><div><div class="tile-tag">03 · Margin comments</div><h3>Conversations in context.</h3><p>Threaded feedback sits beside the exact line it refers to. Resolve threads once the change lands and keep the page readable.</p></div></article>
+        <article class="tile s4"><div><div class="tile-tag">04 ·Permissions</div><h3>Open or closed by page.</h3><p>Share a public handbook with the whole company while keeping one draft restricted to five reviewers. Guest links expire on a date you choose.</p></div></article>
+        <article class="tile s4"><div><div class="tile-tag">05 · Search</div><h3>Find the answer in seconds.</h3><p>Filter by space, owner, tag or date. Search reads headings, tables and comment threads so the real answer surfaces first.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="sec-kicker">How teams use it</div><h2>From first draft to company habit.</h2></div><p>A simple rhythm that keeps documentation from going stale between releases.</p></div>
+      <div class="plans" style="gap:16px">
+        <div class="plan"><span class="plan-name">Step 01 / Capture</span><h3>Write where the work happens</h3><p style="font-size:14px;color:var(--muted)">Turn meeting scribbles into a structured brief in minutes. Drag in checklists, tables and owners as the conversation unfolds.</p></div>
+        <div class="plan"><span class="plan-name">Step 02 / Review</span><h3>Collect the room's judgment</h3><p style="font-size:14px;color:var(--muted)">Invite reviewers by name, pin decisions to specific paragraphs, and mark a page approved when there is real agreement.</p></div>
+        <div class="plan"><span class="plan-name">Step 03 / Maintain</span><h3>Let pages age gracefully</h3><p style="font-size:14px;color:var(--muted)">Gentle ownership reminders flag pages that haven't been checked in ninety days, so your handbook stays trustworthy.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="pricing">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:8px"><div><div class="sec-kicker">Straightforward pricing</div><h2>Room to grow, no surprises.</h2></div><p>Every plan includes unlimited pages, version history and offline export.</p></div>
+      <div class="toggle-center"><div class="toggle" role="group" aria-label="Billing period"><button class="on" data-billing="monthly">Monthly</button><button data-billing="annual">Annual · save 20%</button></div></div>
+      <div class="plans">
+        <div class="plan"><span class="plan-name">Starter</span><h3>For small crews</h3><div class="price"><span data-m="0" data-a="0">$0</span> <small>/ month</small></div><p style="font-size:13px;color:var(--muted);margin:0">Up to 8 members · 3 spaces</p><ul><li>Unlimited documents</li><li>30-day revision history</li><li>Margin comments</li><li>Community support</li></ul><button class="btn ghost" data-plan="Starter">Start for free</button></div>
+        <div class="plan featured"><span class="plan-name">Team · Most popular</span><h3>For growing studios</h3><div class="price"><span data-m="12" data-a="10">$12</span> <small>/ seat / month</small></div><p style="font-size:13px;color:var(--muted);margin:0">Unlimited members &amp; spaces</p><ul><li>Full revision history</li><li>Approvals &amp; ownership reminders</li><li>Custom templates and tags</li><li>Priority email support</li></ul><button class="btn" data-plan="Team">Choose Team</button></div>
+        <div class="plan"><span class="plan-name">Organization</span><h3>For multi-team companies</h3><div class="price"><span data-m="22" data-a="18">$22</span> <small>/ seat / month</small></div><p style="font-size:13px;color:var(--muted);margin:0">Everything in Team, plus</p><ul><li>Single sign-on &amp; directory sync</li><li>Granular guest expiry</li><li>Audit log export</li><li>Dedicated onboarding</li></ul><button class="btn ghost" data-plan="Organization">Talk to us</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="sec-kicker">From our customers</div><h2>Quietly becomes the source of truth.</h2></div><p>Three teams on how Lattice replaced scattered drafts and stale binders.</p></div>
+      <div class="testimonials">
+        <div class="quote"><blockquote>“We stopped asking which spreadsheet held the final launch plan. Now there is one page, and everyone knows where to look.”</blockquote><div class="who"><span class="avatar">MK</span><div><b>Margo Kell</b><span>Head of Operations, Northbound</span></div></div></div>
+        <div class="quote"><blockquote>“Comments in the margin changed our design reviews. Feedback lands next to the sentence it concerns instead of in a separate chat.”</blockquote><div class="who"><span class="avatar">IR</span><div><b>Iris Ravel</b><span>Design Lead, Fieldwork Studio</span></div></div></div>
+        <div class="quote"><blockquote>“Onboarding a new producer used to take a week of shadowing. The handbook in Lattice got it down to an afternoon.”</blockquote><div class="who"><span class="avatar">DT</span><div><b>Devon Takahashi</b><span>Co-founder, Paperkite</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="sec-kicker">Questions</div><h2>Details worth knowing.</h2></div></div>
+      <div class="faq">
+        <details open><summary>Can I import our existing handbook?</summary><p>Yes. Paste Markdown, drop in plain text files, or connect a folder of notes during setup. Headings, tables and checklists carry over with their structure intact, and you can reorganize before anyone else sees the space.</p></details>
+        <details><summary>What happens if we cancel?</summary><p>Your workspace stays readable for 30 days and you can export every page as Markdown or PDF at any time. There are no export fees and no lock-in on your own writing.</p></details>
+        <details><summary>Does Lattice work offline?</summary><p>Pages you've opened recently remain available to read without a connection. Edits queue locally and sync as soon as you are back online, with conflict notices if two people changed the same paragraph.</p></details>
+        <details><summary>How are guest links controlled?</summary><p>Set an expiry date, restrict access to one page or a whole space, and revoke any link instantly from the sharing panel. Every guest view is listed in the audit trail on Organization plans.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band"><div class="wrap"><h2>Give your team a place to remember.</h2><p>Start a workspace today, invite two colleagues, and write the first page together before lunch.</p><a class="btn" style="background:#fff;color:var(--ink);border-color:#fff" href="#pricing">Create your workspace</a></div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><div class="brand" style="color:#fff;margin-bottom:12px"><span class="mark"><i></i><i></i><i></i><i></i></span>Lattice</div><p style="margin:0;max-width:32ch">A calmer home for the notes, specs and decisions that keep a team moving in the same direction.</p></div>
+      <div><h4>Product</h4><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#workflow">Workflow</a><a href="#faq">FAQ</a></div>
+      <div><h4>Company</h4><a href="#stories">Customers</a><a href="#top">About Lattice</a><a href="#top">Journal</a><a href="#top">Careers</a></div>
+      <div><h4>Visit</h4><a href="#top">18 Mercer Lane, Suite 4</a><a href="#top">Portland, OR 97209</a><a href="#top">hello@lattice.example</a></div>
+    </div>
+    <div class="foot-bot"><span>© 2026 Lattice Document Co. All rights reserved.</span><span>Made for teams who write things down.</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var toast=document.getElementById('toast'),timer;
+  function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},2600)}
+  document.querySelectorAll('[data-billing]').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('[data-billing]').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      var annual=b.getAttribute('data-billing')==='annual';
+      document.querySelectorAll('.price span[data-m]').forEach(function(p){
+        p.textContent='$'+(annual?p.getAttribute('data-a'):p.getAttribute('data-m'));
+      });
+      say(annual?'Annual billing applied — 20% off':'Switched to monthly billing');
+    });
+  });
+  document.querySelectorAll('.doc-tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('.doc-tab').forEach(function(x){x.classList.remove('on')});
+      t.classList.add('on');
+      ['doc','comments','history'].forEach(function(k){document.getElementById(k+'-panel').hidden=k!==t.getAttribute('data-tab')});
+    });
+  });
+  document.querySelectorAll('.tree-item[data-doc]').forEach(function(item){
+    item.addEventListener('click',function(){
+      document.querySelectorAll('.tree-item').forEach(function(x){x.classList.remove('active')});
+      item.classList.add('active');
+      document.getElementById('doc-title').textContent=item.getAttribute('data-doc');
+      document.querySelectorAll('.doc-tab').forEach(function(x){x.classList.remove('on')});
+      document.querySelector('.doc-tab').classList.add('on');
+      ['doc','comments','history'].forEach(function(k){document.getElementById(k+'-panel').hidden=k!=='doc'});
+    });
+  });
+  document.querySelectorAll('[data-plan]').forEach(function(b){
+    b.addEventListener('click',function(){say(b.getAttribute('data-plan')+' selected — workspace setup ready')});
+  });
+})();
+</script>
+</body>
+</html>

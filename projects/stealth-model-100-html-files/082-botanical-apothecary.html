@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wild &amp; Bitter</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5f0e3;color:#22372d;font-family:"Palatino Linotype",Palatino,Georgia,serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.cap{font-family:Verdana,Geneva,sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+header{border-bottom:1px solid #22372d;background:#f5f0e3;position:sticky;top:0;z-index:20}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{flex:none}
+.brand b{font-size:23px;font-weight:normal;letter-spacing:.02em;display:block;line-height:1.1}
+.brand span{color:#6a7955;display:block;margin-top:2px}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{font-family:Verdana,Geneva,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid transparent;padding:3px 0}
+nav a:hover{border-color:#8d5a2b}
+.satchel{border:1px solid #22372d;padding:6px 11px;cursor:pointer;background:none;color:#22372d}
+.satchel:hover{background:#22372d;color:#f5f0e3}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;padding:58px 0 54px;border-bottom:1px solid #c8c9b6;align-items:center}
+.hero h1{font-size:clamp(36px,5.5vw,64px);font-weight:normal;line-height:1.02;margin:12px 0 18px;letter-spacing:-.02em}
+.hero h1 em{color:#8d5a2b;font-style:italic}
+.hero p{font-size:16.5px;color:#4b5d4f;max-width:46ch}
+.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;border:1px solid #22372d;background:none;padding:10px 18px;cursor:pointer;color:#22372d;font-family:Verdana,Geneva,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.btn:hover{background:#e6e3d2}
+.btn.solid{background:#22372d;color:#f5f0e3}
+.btn.solid:hover{background:#16281f}
+.apothecary-case{background:#e9e5d4;border:1px solid #b9bc9f;padding:24px 22px;position:relative;box-shadow:8px 8px 0 #dcd8c3}
+.apothecary-case .cap{position:absolute;top:12px;left:16px;color:#6a7955}
+.bottles{display:flex;justify-content:center;align-items:flex-end;gap:18px;height:250px;padding-top:26px}
+.bottle{display:flex;flex-direction:column;align-items:center}
+.bottle .neck{width:14px;height:24px;background:#4a3524;border-radius:2px 2px 0 0}
+.bottle .glass{width:62px;height:116px;border:1.5px solid #2c3d31;background:linear-gradient(180deg,rgba(141,90,43,.25),rgba(88,58,25,.72));position:relative;border-radius:3px 3px 7px 7px;box-shadow:inset -8px 0 0 rgba(255,255,255,.22)}
+.bottle .glass.tall{height:140px;background:linear-gradient(180deg,rgba(107,122,75,.25),rgba(50,70,42,.75))}
+.bottle .glass.pale{height:100px;background:linear-gradient(180deg,rgba(179,140,62,.2),rgba(141,90,43,.55))}
+.bottle .label{position:absolute;left:5px;right:5px;top:34%;background:#f7f2e4;border:1px solid #9a8d68;padding:5px 2px;text-align:center;font-size:8px;line-height:1.25;letter-spacing:.06em;color:#2a382c;text-transform:uppercase}
+.bottle .base{width:66px;height:5px;background:#2c3d31;border-radius:2px}
+.sprig{position:absolute;bottom:14px;left:18px;font-size:11px;color:#6a7955;letter-spacing:.1em;text-transform:uppercase;font-family:Verdana,sans-serif}
+.section{padding:54px 0;border-bottom:1px solid #c8c9b6}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+.head h2{font-size:clamp(25px,3.5vw,36px);font-weight:normal;margin:6px 0 0}
+.head p{max-width:38ch;margin:0;color:#5d7060;font-size:14px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{border:1px solid #8f9a80;background:none;color:#3b5142;padding:6px 11px;cursor:pointer;font-family:Verdana,sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.chip.on,.chip:hover{background:#22372d;color:#f5f0e3;border-color:#22372d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:18px}
+.card{background:#faf7ed;border:1px solid #c6c6ae;padding:17px;display:flex;flex-direction:column;gap:8px}
+.tag{color:#8d5a2b}
+.card h3{font-size:20px;font-weight:normal;margin:0;line-height:1.2}
+.dose{font-family:Verdana,sans-serif;font-size:10px;letter-spacing:.08em;color:#6a7955;text-transform:uppercase}
+.card p{font-size:13.5px;color:#4b5d4f;margin:0;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #dcdac4;padding-top:10px;margin-top:4px}
+.row b{font-weight:normal;font-size:18px}
+.add{border:1px solid #8d5a2b;color:#8d5a2b;background:none;padding:6px 10px;cursor:pointer;font-family:Verdana,sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.add:hover{background:#8d5a2b;color:#faf7ed}
+.index{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.herb-list{list-style:none;margin:0;padding:0;border-top:1px solid #b9bc9f}
+.herb-list button{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:10px;text-align:left;background:none;border:0;border-bottom:1px solid #d8d8c4;padding:10px 6px;cursor:pointer;color:#22372d}
+.herb-list button:hover,.herb-list button.on{background:#e9e5d4}
+.herb-list em{font-size:12px;color:#6a7955}
+.detail{background:#22372d;color:#f2ede0;padding:24px;min-height:250px}
+.detail h3{font-size:28px;font-weight:normal;margin:6px 0 2px}
+.detail .latin{font-style:italic;color:#c9d3b6;font-size:15px}
+.detail dl{margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:13.5px}
+.detail dt{color:#c3cfa9;font-family:Verdana,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding-top:3px}
+.detail dd{margin:0}
+.ritual{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{border-top:2px solid #22372d;padding-top:14px}
+.step .num{font-size:34px;color:#8d5a2b;line-height:1}
+.step h3{font-weight:normal;font-size:19px;margin:6px 0}
+.step p{font-size:13.5px;color:#4b5d4f}
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+.ritual-note{display:none;margin-top:14px;padding:12px 14px;background:#e9e5d4;border-left:3px solid #8d5a2b;font-size:13px}
+.ritual-note.on{display:block}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(340px,92vw);background:#faf7ed;border-left:2px solid #22372d;box-shadow:-8px 0 24px rgba(20,40,28,.2);transform:translateX(105%);transition:transform .25s;z-index:40;padding:22px;overflow:auto}
+.drawer.open{transform:translateX(0)}
+.drawer h3{font-weight:normal;font-size:24px;margin:0 0 4px}
+.drawer ul{list-style:none;padding:0;margin:18px 0}
+.drawer li{display:flex;justify-content:space-between;border-bottom:1px solid #dcdac4;padding:9px 0;font-size:14px;gap:8px}
+.drawer .total{font-size:18px;border-top:2px solid #22372d;padding-top:12px;display:flex;justify-content:space-between}
+.close{position:absolute;top:14px;right:14px;border:1px solid #22372d;background:none;cursor:pointer;width:30px;height:30px}
+footer{background:#22372d;color:#e8e6d6;padding:40px 0 26px;font-size:13px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+footer h4{color:#c3cfa9;margin:0 0 10px}
+footer p{color:#cbd5c4;margin:0 0 8px}
+footer a{border-bottom:1px dotted #8fa382}
+.bottom{border-top:1px solid #3b5445;margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#9bb09b}
+@media(max-width:800px){.hero,.index,.ritual,.foot{grid-template-columns:1fr}.section{padding:40px 0}}
+@media(max-width:400px){.wrap{padding:0 14px}.bottles{gap:8px}.bottle .glass{width:52px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top"><svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 32V6M15 14c-6 0-10-4-11-9 6 0 10 3 11 9zm0 6c6 0 10-4 11-9-6 0-10 3-11 9z" fill="none" stroke="#22372d" stroke-width="1.5"/></svg><span><b>Wild &amp; Bitter</b><span class="cap">Herbal dispensary · Est. 2011</span></span></a>
+  <nav><a href="#tinctures">Tinctures</a><a href="#index">Ingredient Index</a><a href="#ritual">Ritual Guide</a><button class="satchel cap" id="openSatchel">Satchel (0)</button></nav>
+</div></header>
+<main id="top">
+<section class="wrap hero">
+  <div><div class="cap" style="color:#8d5a2b">Small-batch · hedgerow &amp; garden</div>
+  <h1>Bottled from the <em>hedge</em>, not the laboratory.</h1>
+  <p>We macerate freshly gathered roots, leaves and flowers in grain spirit for six full moons, then decant by hand in our stone dispensary. Nothing stripped, nothing sweetened — just the honest flavour of the plant.</p>
+  <div class="actions"><a class="btn solid" href="#tinctures">Explore the tinctures</a><a class="btn" href="#ritual">The daily ritual</a></div>
+  <p class="cap" style="color:#6a7955;margin-top:22px">Autumn harvest now bottled · 14 botanicals · no. 042–058</p></div>
+  <div class="apothecary-case"><div class="cap">Dispensary shelf · 30 ml amber glass</div>
+    <div class="bottles">
+      <div class="bottle"><div class="neck"></div><div class="glass pale"><div class="label">Hawthorn<br>Berry</div></div><div class="base"></div></div>
+      <div class="bottle"><div class="neck"></div><div class="glass tall"><div class="label">Bitter<br>Herb No. 3</div></div><div class="base"></div></div>
+      <div class="bottle"><div class="neck"></div><div class="glass"><div class="label">Lemon<br>Balm</div></div><div class="base"></div></div>
+    </div>
+    <div class="sprig">Collected within 12 miles of the shop</div>
+  </div>
+</section>
+<section class="section" id="tinctures"><div class="wrap">
+  <div class="head"><div><div class="cap tag">01 / The shelf</div><h2>Tinctures for ordinary days</h2><p>Twenty drops under the tongue or in a little warm water. Each bottle lasts roughly six weeks.</p></div>
+  <div class="chips" id="tinctureFilters"><button class="chip on" data-kind="all">All</button><button class="chip" data-kind="bitter">Bitter</button><button class="chip" data-kind="calm">Calming</button><button class="chip" data-kind="digest">Digestive</button></div></div>
+  <div class="grid" id="tinctureGrid">
+    <article class="card" data-kind="bitter"><span class="cap tag">Bitter · No. 04</span><h3>Hedgerow Bitter</h3><div class="dose">20 drops before meals · 30 ml</div><p>Dandelion root, gentian, burnt orange peel and a whisper of wormwood. A bracing, golden-flavoured tonic for grey afternoons.</p><div class="row"><b>£22</b><button class="add" data-add="Hedgerow Bitter · £22">Add to satchel</button></div></article>
+    <article class="card" data-kind="calm"><span class="cap tag">Calming · No. 11</span><h3>Evening Lemon Balm</h3><div class="dose">25 drops in warm water · 30 ml</div><p>Fresh lemon balm, chamomile flowers and a little lavender from the walled garden. Soft, green and faintly citrus-scented.</p><div class="row"><b>£19</b><button class="add" data-add="Evening Lemon Balm · £19">Add to satchel</button></div></article>
+    <article class="card" data-kind="digest"><span class="cap tag">Digestive · No. 07</span><h3>Fennel &amp; Cardamom</h3><div class="dose">15 drops after food · 30 ml</div><p>Sweet fennel seed, crushed cardamom and peppermint leaf. The bottle we reach for after a long supper.</p><div class="row"><b>£20</b><button class="add" data-add="Fennel &amp; Cardamom · £20">Add to satchel</button></div></article>
+    <article class="card" data-kind="bitter"><span class="cap tag">Bitter · No. 14</span><h3>Hawthorn &amp; Rosehip</h3><div class="dose">20 drops · 30 ml</div><p>Autumn hawthorn berries with tart rosehips and a slice of rowan. Deep ruby, pleasantly astringent, faintly like winter jam.</p><div class="row"><b>£23</b><button class="add" data-add="Hawthorn &amp; Rosehip · £23">Add to satchel</button></div></article>
+  </div>
+</div></section>
+<section class="section" id="index"><div class="wrap">
+  <div class="head"><div><div class="cap tag">02 / Ingredient index</div><h2>What grows in our bottles</h2><p>Select a botanical for its harvest window, plant part and tasting note.</p></div></div>
+  <div class="index">
+    <ul class="herb-list" id="herbList">
+      <li><button class="on" data-herb="0"><span>Burdock · Arctium lappa</span><em>Root</em></button></li>
+      <li><button data-herb="1"><span>Chamomile · Matricaria recutita</span><em>Flower</em></button></li>
+      <li><button data-herb="2"><span>Dandelion · Taraxacum officinale</span><em>Root &amp; leaf</em></button></li>
+      <li><button data-herb="3"><span>Hawthorn · Crataegus monogyna</span><em>Berry</em></button></li>
+      <li><button data-herb="4"><span>Lemon Balm · Melissa officinalis</span><em>Leaf</em></button></li>
+      <li><button data-herb="5"><span>Yarrow · Achillea millefolium</span><em>Flowering top</em></button></li>
+    </ul>
+    <div class="detail" id="herbDetail" aria-live="polite"><div class="cap" style="color:#c3cfa9">Botanical record 01 / 06</div><h3>Burdock</h3><div class="latin">Arctium lappa</div><dl><dt>Part used</dt><dd>Fresh first-year root, scrubbed and sliced</dd><dt>Harvest</dt><dd>September to November, before the frost</dd><dt>Flavour</dt><dd>Earthy, faintly sweet, with a clean bitter finish</dd><dt>In</dt><dd>Hedgerow Bitter, Autumn Stock</dd></dl></div>
+  </div>
+</div></section>
+<section class="section" id="ritual"><div class="wrap">
+  <div class="head"><div><div class="cap tag">03 / Ritual guide</div><h2>Twenty drops, three quiet minutes</h2></div>
+  <div class="tabs"><button class="chip on" data-time="morning">Morning</button><button class="chip" data-time="evening">Evening</button></div></div>
+  <div class="ritual">
+    <div class="step"><div class="num">I</div><h3>Warm the water</h3><p>Not boiling — just hot enough to steam a cup. Herbal volatiles are shy; a rolling boil sends the best of them away.</p></div>
+    <div class="step"><div class="num">II</div><h3>Measure by drop</h3><p>Count aloud. Dropper pipettes vary, and twenty slow drops make a ritual of it rather than a habit.</p></div>
+    <div class="step"><div class="num">III</div><h3>Wait before the day</h3><p>Let the cup rest by the window for three minutes. Taste first, then check the post, then open the door.</p></div>
+  </div>
+  <div class="ritual-note on" id="ritualNote"><b>Morning blend:</b> Hedgerow Bitter, fifteen drops in a small cup of warm water ten minutes before breakfast. Keep the bottle on the windowsill, away from direct sun.</div>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="foot">
+  <div><h4 class="cap">Wild &amp; Bitter</h4><p>3 Apothecary Yard, Frome<br>Somerset BA11 1BX</p><p>Wed–Sat 10:00–17:00 · Sun 11:00–15:00</p></div>
+  <div><h4 class="cap">Visit &amp; learn</h4><p><a href="#tinctures">Shop the shelf</a><br><a href="#index">Botanical index</a><br><a href="#ritual">Ritual guide</a><br><a href="#top">Return to top</a></p></div>
+  <div><h4 class="cap">A note on plants</h4><p>Our tinctures are traditional herbal preparations, not medicines. Consult a qualified practitioner if you are pregnant, nursing or taking prescribed remedies.</p></div>
+</div><div class="bottom"><span>Decanted by hand · Amber glass, returned and reused</span><span>© Wild &amp; Bitter · Dispensary ledger 2026</span></div></div></footer>
+<div class="drawer" id="drawer" aria-label="Satchel"><button class="close" id="closeSatchel" aria-label="Close satchel">×</button><h3>Your satchel</h3><div class="cap" style="color:#6a7955">Collect in store or by post</div><ul id="satchelItems"><li style="color:#6a7955">Empty for now — the shelf is waiting.</li></ul><div class="total"><span>Subtotal</span><span id="satchelTotal">£0</span></div><p style="font-size:12px;color:#5d7060;margin-top:16px">Postage £4, or free on orders over £45. We wrap each bottle in shredded brown paper and tuck in a harvest card.</p><button class="btn solid" id="checkout" style="width:100%">Reserve for collection</button><div id="satchelMsg" style="font-size:13px;margin-top:12px;color:#3d6647"></div></div>
+<script>(()=>{
+  var tf=document.getElementById('tinctureFilters'),tc=[].slice.call(document.querySelectorAll('#tinctureGrid .card'));
+  tf.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(tf.children,function(x){x.classList.toggle('on',x===b)});var k=b.getAttribute('data-kind');tc.forEach(function(c){c.style.display=(k==='all'||c.getAttribute('data-kind')===k)?'flex':'none'})});
+  var herbs=[
+    ['Burdock','Arctium lappa','Fresh first-year root, scrubbed and sliced','September to November, before the frost','Earthy, faintly sweet, with a clean bitter finish','Hedgerow Bitter, Autumn Stock'],
+    ['Chamomile','Matricaria recutita','Whole flower heads, dried on linen trays','June and July, picked on dry mornings','Apple-like, honeyed, softly grassy','Evening Lemon Balm'],
+    ['Dandelion','Taraxacum officinale','Young spring leaves and washed autumn root','Leaves April; roots October','Leaf is peppery; root is roasty and deep','Hedgerow Bitter'],
+    ['Hawthorn','Crataegus monogyna','Ripe dark red haws, destemmed by hand','Late September to mid October','Tart, winey, with a dry tannic edge','Hawthorn & Rosehip'],
+    ['Lemon Balm','Melissa officinalis','Fresh leafy tops, cut before flowering','May through August','Bright citron, green and gently sweet','Evening Lemon Balm'],
+    ['Yarrow','Achillea millefolium','Flowering tops, stripped of coarse stems','July and August','Peppery, camphorous, slightly floral','Hedgerow Bitter, seasonal stock']
+  ];
+  var list=document.getElementById('herbList'),detail=document.getElementById('herbDetail');
+  function showHerb(i){var h=herbs[i];[].forEach.call(list.querySelectorAll('button'),function(b,idx){b.classList.toggle('on',idx===i)});
+    detail.innerHTML='<div class="cap" style="color:#c3cfa9">Botanical record 0'+(i+1)+' / 06</div><h3>'+h[0]+'</h3><div class="latin">'+h[1]+'</div><dl><dt>Part used</dt><dd>'+h[2]+'</dd><dt>Harvest</dt><dd>'+h[3]+'</dd><dt>Flavour</dt><dd>'+h[4]+'</dd><dt>In</dt><dd>'+h[5]+'</dd></dl>';
+  }
+  list.addEventListener('click',function(e){var b=e.target.closest('button[data-herb]');if(b)showHerb(parseInt(b.getAttribute('data-herb'),10))});
+  var rt=document.querySelector('.tabs'),note=document.getElementById('ritualNote');
+  rt.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(rt.children,function(x){x.classList.toggle('on',x===b)});
+    note.innerHTML=b.getAttribute('data-time')==='morning'?'<b>Morning blend:</b> Hedgerow Bitter, fifteen drops in a small cup of warm water ten minutes before breakfast. Keep the bottle on the windowsill, away from direct sun.':'<b>Evening blend:</b> Evening Lemon Balm, twenty-five drops in warm water after supper. Dim the lamp, put the kettle to soak, and let the Mint family do the rest.';
+  });
+  var bag=[],drawer=document.getElementById('drawer'),count=document.getElementById('openSatchel'),items=document.getElementById('satchelItems'),total=document.getElementById('satchelTotal'),msg=document.getElementById('satchelMsg');
+  function render(){count.textContent='Satchel ('+bag.length+')';items.innerHTML=bag.length?bag.map(function(x,i){return '<li><span>'+x.name+'</span><span>'+x.price+' <button data-remove="'+i+'" style="border:none;background:none;cursor:pointer;color:#8d5a2b;padding:0 0 0 6px" aria-label="Remove">×</button></span></li>'}).join(''):'<li style="color:#6a7955">Empty for now — the shelf is waiting.</li>';
+    total.textContent='£'+bag.reduce(function(s,x){return s+x.price},0);}
+  document.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-add');bag.push({name:v.split(' · ')[0],price:parseInt(v.split('£')[1],10)});render();drawer.classList.add('open');msg.textContent=''})});
+  items.addEventListener('click',function(e){var r=e.target.closest('[data-remove]');if(r){bag.splice(parseInt(r.getAttribute('data-remove'),10),1);render()}});
+  document.getElementById('openSatchel').addEventListener('click',function(){drawer.classList.add('open')});
+  document.getElementById('closeSatchel').addEventListener('click',function(){drawer.classList.remove('open')});
+  document.getElementById('checkout').addEventListener('click',function(){msg.textContent=bag.length?'Reserved for collection at Apothecary Yard. We will have the bottles wrapped by Wednesday.':'Add a tincture from the shelf first.'});
+})();</script>
+</body>
+</html>

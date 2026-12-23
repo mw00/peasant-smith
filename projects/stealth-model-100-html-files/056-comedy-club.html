@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Laughing Stock</title>
+<style>
+:root{--cream:#f6ecdc;--ink:#1b1715;--red:#9e2b25;--gold:#e0aa4b;--paper:#fbf7ee;--muted:#6d6459;--line:#dccfb9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.6 Georgia,"Times New Roman",serif}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:30}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:66px;flex-wrap:wrap}
+.brand{font:400 22px/1 Georgia,serif;font-style:italic;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--red)}
+.navlinks{display:flex;gap:22px;font:700 11px -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);flex-wrap:wrap}
+.navlinks a:hover{color:var(--red)}
+.btn{border:1px solid var(--red);background:var(--red);color:#fff;padding:10px 18px;font:700 11px -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.marquee{background:var(--ink);color:var(--gold);padding:18px 0 14px;border-bottom:4px solid var(--red);position:relative;overflow:hidden}
+.marquee-frame{border:2px dashed rgba(224,170,75,.45);padding:28px 16px 20px;text-align:center}
+.bulbs{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+.bulbs i{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(224,170,75,.85);animation:glow 1.8s infinite alternate}
+.bulbs i:nth-child(even){animation-delay:.9s}
+@keyframes glow{from{opacity:.45}to{opacity:1}}
+.marquee h1{font:400 clamp(32px,5vw,58px)/1 Georgia,serif;font-style:italic;margin:0;color:var(--cream);text-shadow:0 2px 0 #6e1e1a}
+.marquee .tag{font:700 10px -apple-system,sans-serif;letter-spacing:.24em;text-transform:uppercase;margin-top:12px}
+.hero-info{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:26px 0;border-bottom:1px solid var(--line)}
+.hero-info p{margin:0;max-width:58ch;font-size:15px;color:#4c443c}
+section{padding:62px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.kicker{font:700 10px -apple-system,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+h2,h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin:0}
+h2{font-size:clamp(28px,3.6vw,42px)}
+.sec-head p{color:var(--muted);max-width:40ch;font-size:14px;margin:0}
+.cal{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.cal button{border:1px solid var(--line);background:var(--paper);padding:10px 14px;text-align:left;min-width:96px}
+.cal button b{display:block;font:700 16px/1 Georgia,serif}
+.cal button span{font:700 9px -apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cal button.on{background:var(--red);border-color:var(--red);color:#fff}
+.cal button.on span{color:#f5d8d0}
+.shows{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.show{border:1px solid var(--line);background:var(--paper);padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.show .top{display:flex;justify-content:space-between;gap:10px;font:700 10px -apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.show h3{font-size:25px;margin:12px 0 6px}.show p{font-size:13px;color:var(--muted);margin:0 0 16px}
+.show .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;font-size:13px}
+.comics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.comic{background:var(--paper);border:1px solid var(--line);padding:18px}
+.comic-art{height:150px;background:linear-gradient(155deg,#efe0c8,#d9c2a2);display:grid;place-items:center;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.comic-art svg{width:110px;height:125px}
+.comic h3{font-size:23px}.comic .role{font:700 10px -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:6px 0 10px}
+.comic p{font-size:13px;color:var(--muted);margin:0}
+.book{background:var(--ink);color:var(--cream)}
+.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.book h2{color:var(--cream)}
+.book .kicker{color:var(--gold)}
+.book p{color:#bdb4a8;font-size:14px;max-width:36ch}
+.rules{list-style:none;padding:0;margin-top:24px;font-size:13px;color:#bdb4a8}
+.rules li{padding:8px 0;border-top:1px solid #3a332e}.rules li b{color:var(--gold)}
+.form{background:#2b2420;border:1px solid #4a3f38;padding:22px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font:700 10px -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+input,select{width:100%;background:#1a1614;border:1px solid #4a3f38;padding:10px;color:var(--cream);outline:none;margin-bottom:14px}
+input:focus,select:focus{border-color:var(--gold)}
+.qty{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.qty button{width:34px;height:32px;background:#1a1614;border:1px solid #4a3f38;color:var(--gold);font-size:16px}
+.qty span{font:700 15px ui-monospace,monospace}
+.total{border-top:1px solid #4a3f38;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.total b{color:var(--gold);font-size:22px}
+#book-note{color:var(--gold);font-size:13px;margin-top:12px}
+.faq{max-width:740px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--red)}
+details[open] summary:after{content:"−"}
+details p{font-size:13px;color:var(--muted);margin:10px 0 2px}
+footer{background:#141110;color:#a79e93;padding:38px 0;font-size:12px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;padding-bottom:24px;border-bottom:1px solid #332c28}
+.foot h4{color:var(--cream);font:700 10px -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+.foot a{display:block;margin:6px 0}.foot-b{padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:920px){.shows,.book-grid,.comics{grid-template-columns:1fr 1fr}.foot{grid-template-columns:1fr}}
+@media(max-width:600px){.wrap{padding:0 18px}.nav{min-height:auto;padding:12px 0}.navlinks{order:3;width:100%;gap:12px}.shows,.comics,.book-grid,.row{grid-template-columns:1fr}.marquee-frame{padding:22px 10px 14px}.cal button{min-width:80px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#top" class="brand"><span class="dot"></span>The Laughing Stock</a>
+  <nav class="navlinks" aria-label="Primary"><a href="#calendar">Shows</a><a href="#comics">Comics</a><a href="#booking">Book</a><a href="#faq">House rules</a></nav>
+  <a href="#booking" class="btn">Book tickets</a>
+</div></header>
+
+<main id="top">
+  <div class="marquee"><div class="wrap marquee-frame"><div class="bulbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h1>The Laughing Stock</h1><div class="tag">Live comedy in a converted chapel · Est. 2004 · Two shows nightly</div></div></div>
+  <div class="wrap hero-info"><p>A 110-seat room above the old market, where new material gets tested and seasoned acts come to remember what small rooms feel like. No sticky floors, no heckling, no aisles too far from the mic.</p><a href="#calendar" class="btn">This week's calendar ↓</a></div>
+
+  <section id="calendar"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">01 / On sale now</div><h2>Show calendar</h2></div><p>Pick a date to see that evening's bill. Doors open 45 minutes before curtain.</p></div>
+    <div class="cal" id="cal"></div>
+    <div class="shows" id="shows"></div>
+  </div></section>
+
+  <section id="comics" style="background:var(--paper)"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">02 / On the bill</div><h2>Comics we book</h2></div><p>A rotating roster of touring acts and the sharpest regulars on the local circuit.</p></div>
+    <div class="comics">
+      <article class="comic"><div class="comic-art"><svg viewBox="0 0 110 125" role="img" aria-label="Portrait of Edie Fenn"><circle cx="55" cy="44" r="24" fill="#9e2b25" opacity=".85"/><path d="M15 125 Q20 78 55 78 Q90 78 95 125 Z" fill="#1b1715"/><path d="M31 38 Q40 14 55 14 Q72 14 79 38 Q65 26 55 30 Q42 26 31 38Z" fill="#1b1715"/><rect x="44" y="86" width="22" height="24" fill="#e0aa4b"/></svg></div><h3>Edie Fenn</h3><div class="role">Observational · London</div><p>Deadpan stories about shared kitchens, slow trains and the small humiliations of adulthood. New hour touring now.</p></article>
+      <article class="comic"><div class="comic-art"><svg viewBox="0 0 110 125" role="img" aria-label="Portrait of Marcus Bell"><circle cx="55" cy="44" r="24" fill="#c59256"/><path d="M15 125 Q20 78 55 78 Q90 78 95 125 Z" fill="#2f3d38"/><path d="M32 32 Q55 10 78 32 Z" fill="#1b1715"/><circle cx="47" cy="44" r="2" fill="#1b1715"/><circle cx="63" cy="44" r="2" fill="#1b1715"/></svg></div><h3>Marcus Bell</h3><div class="role">Storytelling · Manchester</div><p>Long, meandering tales that somehow land like a punchline. Twelve years on the northern club circuit.</p></article>
+      <article class="comic"><div class="comic-art"><svg viewBox="0 0 110 125" role="img" aria-label="Portrait of Priya Nair"><circle cx="55" cy="44" r="24" fill="#8c5a42"/><path d="M15 125 Q20 78 55 78 Q90 78 95 125 Z" fill="#9e2b25"/><circle cx="55" cy="24" r="18" fill="#1b1715"/><path d="M38 30 Q55 42 72 30" stroke="#1b1715" stroke-width="6" fill="none"/></svg></div><h3>Priya Nair</h3><div class="role">Character &amp; improv · Bristol</div><p>Quick-fire character work built from overheard conversations in waiting rooms and Saturday queues.</p></article>
+    </div>
+  </div></section>
+
+  <section id="booking" class="book"><div class="wrap book-grid">
+    <div><div class="kicker">03 / Box office</div><h2 style="margin-bottom:14px">Reserve your seats.</h2><p>Tables of two to six are held until fifteen minutes before curtain. Tickets are £16 for a single bill, £26 for both shows in one evening.</p>
+      <ul class="rules"><li><b>Doors:</b> 45 minutes before the first set; bar stays open after the late show.</li><li><b>Age:</b> 18+ unless stated on a family matinee.</li><li><b>Heckling:</b> Enthusiastic laughter very welcome; heckles politely retired in 2011.</li><li><b>Access:</b> Step-free entrance, two reserved accessible seats; contact the box office.</li></ul>
+    </div>
+    <form class="form" id="book-form">
+      <div class="row"><div><label>Name</label><input required id="b-name" placeholder="Your name"></div><div><label>Email</label><input required type="email" id="b-email" placeholder="you@example.com"></div></div>
+      <div class="row"><div><label>Show</label><select id="b-show"><option>Fri 16 Oct · Edie Fenn + support · 20:00</option><option>Fri 16 Oct · Late Fringe · 22:30</option><option>Sat 17 Oct · Marcus Bell · 20:00</option><option>Sat 17 Oct · Late Fringe · 22:30</option><option>Sun 18 Oct · Priya Nair · 19:30</option></select></div><div><label>Seats</label><select id="b-seats"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div></div>
+      <label>Tickets</label><div class="qty"><button type="button" id="q-minus">−</button><span id="q-val">2</span><button type="button" id="q-plus">+</button><span style="margin-left:auto;font-size:12px;color:#bdb4a8">£16 per seat</span></div>
+      <div class="total"><span id="sum-line">2 seats · £32 total</span><button class="btn" type="submit">Book seats</button></div>
+      <div id="book-note" role="status"></div>
+    </form>
+  </div></section>
+
+  <section id="faq"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">04 / Before you arrive</div><h2>House notes</h2></div></div>
+    <div class="faq">
+      <details open><summary>Where is the entrance?</summary><p>Use the green door on the east side of the old market building, beside the flower stall. The chapel doors on the front are locked for acoustic reasons.</p></details>
+      <details><summary>Can I bring food or drink?</summary><p>Our bar serves draught ale, cider, soft drinks and a small plate menu until midnight. Outside food isn't permitted, but we're happy to store a birthday cake behind the bar.</p></details>
+      <details><summary>What if I arrive late?</summary><p>We seat latecomers at the nearest available space during the support act, never mid-headline. Please text the box office if you're held up.</p></details>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><div class="foot">
+  <div><div class="brand" style="color:var(--cream);margin-bottom:12px"><span class="dot"></span>The Laughing Stock</div><p style="margin:0;max-width:36ch">A 110-seat comedy room above the old market, booking new voices and beloved misfits since 2004.</p></div>
+  <div><h4>Visit</h4><a href="#booking">Chapel Lane, East Side</a><a href="#calendar">Tue–Sun · Doors 19:15</a><a href="#booking">boxoffice@laughingstock.example</a></div>
+  <div><h4>Club</h4><a href="#calendar">Show calendar</a><a href="#comics">Comics</a><a href="#faq">House rules</a><a href="#booking">Group bookings</a></div>
+</div><div class="foot-b"><span>© 2026 The Laughing Stock Comedy Club</span><span>Please laugh responsibly · 18+</span></div></div></footer>
+<script>
+(function(){
+  var DATES=[
+    {d:'16',day:'Fri',shows:[{t:'20:00',n:'Edie Fenn: Small Talk',x:'New hour from the London observationalist, plus opener Sam Reed.',p:'£16'},{t:'22:30',n:'Late Fringe',x:'Four comics testing ten minutes each in front of a patient room.',p:'£12'}]},
+    {d:'17',day:'Sat',shows:[{t:'20:00',n:'Marcus Bell: The Long Way Home',x:'Stories from northern bus stations, weddings and one very stubborn landlord.',p:'£16'},{t:'22:30',n:'Late Fringe',x:'Rotating line-up plus a surprise guest from the touring circuit.',p:'£12'}]},
+    {d:'18',day:'Sun',shows:[{t:'19:30',n:'Priya Nair: Overheard',x:'Character pieces and quick improvisation built from audience suggestions.',p:'£16'}]},
+    {d:'23',day:'Fri',shows:[{t:'20:00',n:'New Material Night',x:'Six acts try out fresh pages. The best joke wins a bottle of house gin.',p:'£10'}]}
+  ];
+  var active=0,qty=2;
+  function render(){
+    document.getElementById('cal').innerHTML=DATES.map(function(x,i){
+      return '<button class="'+(i===active?'on':'')+'" data-dt="'+i+'"><b>'+x.d+' '+x.day+'</b><span>'+x.shows.length+' show'+(x.shows.length>1?'s':'')+'</span></button>';
+    }).join('');
+    document.getElementById('shows').innerHTML=DATES[active].shows.map(function(s){
+      return '<article class="show"><div><div class="top"><span>'+DATES[active].day+' '+DATES[active].d+' Oct · '+s.t+'</span><span>'+s.p+'</span></div><h3>'+s.n+'</h3><p>'+s.x+'</p></div><div class="foot"><span>110 seats · Chapel room</span><a href="#booking" style="color:var(--red);font-weight:700">Book →</a></div></article>';
+    }).join('');
+    document.querySelectorAll('[data-dt]').forEach(function(b){b.addEventListener('click',function(){active=Number(b.getAttribute('data-dt'));render()})});
+    document.querySelectorAll('.show .foot a').forEach(function(a){a.addEventListener('click',function(){
+      var h3=a.closest('.show').querySelector('h3').textContent;
+      var sel=document.getElementById('b-show'),opt=[].find.call(sel.options,function(o){return o.textContent.indexOf(h3)>-1});
+      if(opt)sel.value=opt.value;
+    })});
+  }
+  function updateQty(){document.getElementById('q-val').textContent=qty;document.getElementById('sum-line').textContent=qty+' '+(qty===1?'seat':'seats')+' · £'+(qty*16)+' total'}
+  document.getElementById('q-plus').addEventListener('click',function(){qty=Math.min(6,qty+1);updateQty()});
+  document.getElementById('q-minus').addEventListener('click',function(){qty=Math.max(1,qty-1);updateQty()});
+  document.getElementById('book-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    document.getElementById('book-note').textContent='Seats held for '+document.getElementById('b-name').value.trim()+' — '+qty+' for '+document.getElementById('b-show').value;
+  });
+  render();updateQty();
+})();
+</script>
+</body>
+</html>

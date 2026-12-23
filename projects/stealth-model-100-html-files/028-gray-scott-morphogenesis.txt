@@ -1,5 +1,0 @@
-TITLE: Gray-Scott Morphogenesis
-PROMPT: Let two chemicals diffuse and consume each other across a shallow dish until spots divide, stripes worm outward, and coral grows into the empty ground. Render the reaction-diffusion field like a natural-history etching on warm paper: pale mineral washes for the substrate, deep sepia ink where the pattern crests, and a hairline contour wherever concentration falls steeply. Dragging a finger through the dish should seed fresh growth, and switching feed and kill rates should change the species of pattern entirely.
-DESCRIPTION: A real-time Gray-Scott reaction-diffusion simulation with nine-point Laplacian, four classic parameter regimes, etched contour rendering, and pointer seeding.
-TECHNIQUES: Gray-Scott PDE integration, nine-point Laplacian, ImageData field shading, gradient contour lines, parameter presets, organic growth seeding
-INTERACTION: Drag or click to inject chemical B and grow patterns; sliders adjust feed and kill rates; keys 1-4 choose presets; space pauses; r reseeds; c clears.

@@ -1,5 +1,0 @@
-TITLE: Domino Cascade
-PROMPT: An S-shaped line of wooden dominoes standing on a warm inlaid tabletop under a focused studio lamp, with a side branch ready to split the cascade in two. Each tile should topple as a real hinged rigid body, casting a lengthening shadow as it falls and passing its momentum to the next tile with a crisp, satisfying chain reaction.
-DESCRIPTION: Three-dimensional rigid-tilt domino rendering on an oblique tabletop with per-body tilt physics, tip-to-centre collision impulse transfer, branching chain layout, wood shading and dynamic ground shadows.
-TECHNIQUES: Rigid-body hinge rotation, gravity torque, tip collision impulse propagation, oblique 3D box projection, dynamic shadows
-INTERACTION: Click a tile to start the cascade, drag across the table to push tiles in the direction of motion, scroll to change gravity, press Space to release the first tile, and R to rebuild the layout.

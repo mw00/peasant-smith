@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draft 1928</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#e9f0f5;color:#103152;font-family:"Courier New",Courier,monospace;line-height:1.55;background-image:linear-gradient(rgba(18,58,99,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(18,58,99,.055) 1px,transparent 1px);background-size:28px 28px}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.cap{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+header{background:#0e3154;color:#e9f0f5;border-bottom:4px solid #c56b3c;position:sticky;top:0;z-index:20}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.stamp{border:2px solid #e9f0f5;padding:5px 9px;font-weight:bold;letter-spacing:.1em;font-size:16px;transform:rotate(-2deg)}
+.brand small{display:block;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#9dc2df;font-family:Arial,sans-serif;margin-top:2px}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+nav a{border-bottom:1px solid transparent;padding:3px 0}
+nav a:hover{border-color:#c56b3c;color:#ffd9b9}
+.hero{padding:56px 0 44px;border-bottom:2px solid #103152;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.hero h1{font-family:Arial,Helvetica,sans-serif;font-size:clamp(34px,5.4vw,62px);font-weight:normal;line-height:1.05;margin:12px 0 16px;letter-spacing:-.02em}
+.hero h1 em{color:#c56b3c;font-style:normal}
+.hero p{max-width:48ch;font-size:14px;margin:0 0 22px;color:#2c5072}
+.btn{display:inline-block;border:1px solid #103152;background:none;color:#103152;padding:10px 17px;cursor:pointer;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.btn:hover{background:#103152;color:#e9f0f5}
+.btn.rust{background:#c56b3c;border-color:#c56b3c;color:#fff}
+.dossier{border:1px solid #103152;background:#f4f8fb;padding:16px 18px;box-shadow:6px 6px 0 rgba(16,49,82,.15)}
+.dossier .row{display:flex;justify-content:space-between;border-bottom:1px dotted #9ab5cd;padding:6px 0;font-size:11px}
+.dossier .row:last-child{border:0}
+.dossier b{color:#c56b3c}
+.section{padding:52px 0;border-bottom:2px solid #103152}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.shead h2{font-family:Arial,sans-serif;font-weight:normal;font-size:clamp(24px,3.4vw,34px);margin:5px 0 0}
+.viewer{display:grid;grid-template-columns:1.55fr .75fr;gap:22px;align-items:start}
+.sheet{background:#123a63;border:1px solid #0b2745;padding:14px;position:relative;box-shadow:8px 8px 0 rgba(16,49,82,.18)}
+.sheet svg{width:100%;height:auto;display:block}
+.layer-dim,.layer-pencil,.layer-rev{transition:opacity .2s}
+.off{opacity:0;pointer-events:none}
+.panel{background:#f4f8fb;border:1px solid #103152;padding:18px;font-size:12px}
+.panel h3{font-family:Arial,sans-serif;font-weight:normal;font-size:22px;margin:6px 0 4px}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;margin:14px 0}
+.panel dt{color:#577a99;text-transform:uppercase;font-size:9px;letter-spacing:.14em;font-family:Arial,sans-serif;padding-top:2px}
+.panel dd{margin:0}
+.toggles label{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px dotted #9ab5cd;cursor:pointer}
+.toggles input{accent-color:#c56b3c}
+.index{margin-top:24px;border-top:2px solid #103152}
+.idx-head,.idx-row{display:grid;grid-template-columns:100px 1.3fr 1fr 90px;gap:12px;padding:11px 8px;align-items:baseline;border-bottom:1px solid #a9c1d4;font-size:12px}
+.idx-head{font-family:Arial,sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#577a99;background:#dfe9f1}
+.idx-row{cursor:pointer}
+.idx-row:hover,.idx-row.on{background:#d6e4ef}
+.idx-row.on{border-left:4px solid #c56b3c;padding-left:4px}
+.idx-row .num{color:#c56b3c;font-weight:bold}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid #103152;background:none;color:#103152;padding:6px 11px;cursor:pointer;font-family:Arial,sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.chip.on,.chip:hover{background:#103152;color:#e9f0f5}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.note{border-top:3px solid #c56b3c;background:#f4f8fb;border:1px solid #b8cede;border-top:3px solid #c56b3c;padding:16px;font-size:12px}
+.note b{display:block;font-family:Arial,sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#c56b3c;margin-bottom:7px}
+footer{background:#0e3154;color:#cfe0ed;padding:40px 0 24px;font-family:Arial,sans-serif;font-size:13px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+footer h4{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#f0b18b;margin:0 0 10px}
+footer p{margin:0 0 8px;color:#a9c5db}
+footer a{border-bottom:1px dotted #6a94b6}
+.fbot{border-top:1px solid #29527a;margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#88aac6}
+@media(max-width:900px){.hero,.viewer,.notes,.foot{grid-template-columns:1fr}.section{padding:40px 0}}
+@media(max-width:620px){.idx-head{display:none}.idx-row{grid-template-columns:70px 1fr;gap:4px 10px}.idx-row span:nth-child(3),.idx-row span:nth-child(4){grid-column:2}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><span class="stamp">D-1928</span><span><b>DRAFT 1928</b><small>Municipal architectural drawing archive</small></span></a>
+  <nav><a href="#viewer">Drawing viewer</a><a href="#index">Index</a><a href="#notes">Annotations</a><a href="#archive">Archive</a></nav>
+</div></header>
+<main id="top">
+<section class="wrap hero">
+  <div><div class="cap" style="color:#c56b3c">Cyanotype &amp; ink on linen · 1909–1939</div>
+  <h1>The city <em>as it was drawn</em>, before it was built.</h1>
+  <p>Four hundred and twelve sheets from the office of Alderman &amp; Fitch, surveyors to the borough. Plans, elevations, section cuts and the pencilled disagreements of the people who made them.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn rust" href="#viewer">Open the drawing viewer</a><a class="btn" href="#index">Browse the index</a></div></div>
+  <div class="dossier"><div class="cap" style="color:#c56b3c;margin-bottom:8px">Archive dossier · shelf C</div>
+    <div class="row"><span>Holdings</span><b>412 sheets, 18 rolls</b></div>
+    <div class="row"><span>Dates</span><b>1909 – 1939</b></div>
+    <div class="row"><span>Medium</span><b>Cyanotype, ink, graphite</b></div>
+    <div class="row"><span>Condition</span><b>Fair; folded at quarter marks</b></div>
+    <div class="row"><span>Catalogue</span><b>Draft 1928 / A–F</b></div>
+    <div class="row"><span>Digitised</span><b>Sheets 001–168</b></div>
+  </div>
+</section>
+<section class="section" id="viewer"><div class="wrap">
+  <div class="shead"><div><div class="cap" style="color:#c56b3c">01 / Drawing viewer</div><h2 id="vTitle">Civic Hall — South Elevation</h2></div>
+  <div class="cap">Scale 1 : 96 · Sheet 042 / 1928</div></div>
+  <div class="viewer">
+    <div class="sheet" id="sheet">
+      <svg viewBox="0 0 680 410" aria-label="Architectural cyanotype drawing">
+        <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#8fb6d8" stroke-width=".35" opacity=".45"/></pattern></defs>
+        <rect width="680" height="410" fill="url(#grid)"/>
+        <rect x="14" y="14" width="652" height="382" fill="none" stroke="#dbeaf6" stroke-width="1.5"/>
+        <g id="drawingMain" fill="none" stroke="#e9f4fb" stroke-width="1.5">
+          <line x1="40" y1="318" x2="640" y2="318" stroke-width="2"/>
+          <rect x="92" y="150" width="496" height="168"/>
+          <path d="M92 150h496M92 150l248-86 248 86" stroke-width="2"/>
+          <rect x="272" y="64" width="136" height="46"/>
+          <path d="M272 64l68-30 68 30"/>
+          <line x1="340" y1="34" x2="340" y2="12"/>
+          <path d="M92 198h496M92 246h496"/>
+          <g stroke-width="1">
+            <rect x="122" y="182" width="34" height="76"/><rect x="172" y="182" width="34" height="76"/><rect x="222" y="182" width="34" height="76"/>
+            <rect x="424" y="182" width="34" height="76"/><rect x="474" y="182" width="34" height="76"/><rect x="524" y="182" width="34" height="76"/>
+          </g>
+          <path d="M302 318v-86a38 38 0 0 1 76 0v86" stroke-width="2"/>
+          <path d="M320 318v-86a20 20 0 0 1 40 0v86"/>
+          <path d="M74 150v168M606 150v168" stroke-dasharray="4 4"/>
+        </g>
+        <g class="layer-dim" id="layerDim" fill="none" stroke="#f0b18b" stroke-width="1">
+          <line x1="92" y1="342" x2="588" y2="342"/><line x1="92" y1="334" x2="92" y2="350"/><line x1="588" y1="334" x2="588" y2="350"/>
+          <line x1="70" y1="150" x2="70" y2="318"/><line x1="62" y1="150" x2="78" y2="150"/><line x1="62" y1="318" x2="78" y2="318"/>
+          <text x="308" y="337" fill="#f0b18b" stroke="none" font-family="Courier New" font-size="11">42.60 m</text>
+          <text x="30" y="240" fill="#f0b18b" stroke="none" font-family="Courier New" font-size="11" transform="rotate(-90 30 240)">14.20 m</text>
+        </g>
+        <g class="layer-pencil" id="layerPencil" fill="none" stroke="#d7e9f7" stroke-width="1" opacity=".85">
+          <path d="M270 118c40-12 88-12 140 0" stroke-dasharray="5 3"/>
+          <text x="418" y="112" fill="#d7e9f7" stroke="none" font-family="Georgia" font-size="12" font-style="italic">pediment? — A.F.</text>
+          <text x="132" y="292" fill="#d7e9f7" stroke="none" font-family="Georgia" font-size="11" font-style="italic">stone from Quarry Rd</text>
+        </g>
+        <g class="layer-rev" id="layerRev" fill="none" stroke="#ffc9a3" stroke-width="1.3">
+          <circle cx="340" cy="78" r="17" stroke-dasharray="3 3"/>
+          <line x1="328" y1="66" x2="352" y2="90"/><line x1="352" y1="66" x2="328" y2="90"/>
+          <text x="362" y="82" fill="#ffc9a3" stroke="none" font-family="Courier New" font-size="10">REV. B / 14.6.28</text>
+        </g>
+        <rect x="444" y="350" width="214" height="38" fill="#123a63" stroke="#dbeaf6"/>
+        <text x="454" y="365" fill="#dbeaf6" font-family="Courier New" font-size="9">ALDERMAN &amp; FITCH · BOROUGH SURVEYORS</text>
+        <text x="454" y="379" fill="#f0b18b" font-family="Courier New" font-size="9">DRAWING 042 · CIVIC HALL · JUNE 1928</text>
+      </svg>
+    </div>
+    <aside class="panel">
+      <div class="cap" style="color:#c56b3c" id="pSheet">Sheet 042 · 1928</div>
+      <h3 id="pName">Civic Hall — South Elevation</h3>
+      <p id="pDesc">Ink and graphite on linen-backed cyanotype. Shows the south frontage with the unbuilt west wing and the original pediment proposal struck through in revision B.</p>
+      <dl><dt>Architect</dt><dd id="pArch">Alderman &amp; Fitch</dd><dt>Scale</dt><dd id="pScale">1 : 96, imperial feet</dd><dt>Size</dt><dd id="pSize">74 × 52 cm</dd><dt>Ref.</dt><dd id="pRef">D-1928-042</dd></dl>
+      <div class="cap" style="margin-bottom:4px">Annotation layers</div>
+      <div class="toggles">
+        <label><input type="checkbox" data-layer="layerDim" checked> Dimensions &amp; datums</label>
+        <label><input type="checkbox" data-layer="layerPencil" checked> Pencil notes</label>
+        <label><input type="checkbox" data-layer="layerRev" checked> Revision marks</label>
+      </div>
+    </aside>
+  </div>
+  <div class="index" id="index">
+    <div class="idx-head"><span>Sheet</span><span>Title</span><span>Draughtsman</span><span>Date</span></div>
+    <div id="rows">
+      <div class="idx-row on" data-id="0"><span class="num">042</span><span>Civic Hall — South Elevation</span><span>A. Fitch</span><span>1928</span></div>
+      <div class="idx-row" data-id="1"><span class="num">018</span><span>River Bridge — Pier Section</span><span>M. Lark</span><span>1914</span></div>
+      <div class="idx-row" data-id="2"><span class="num">067</span><span>Market Arcade — Ground Plan</span><span>A. Fitch</span><span>1924</span></div>
+      <div class="idx-row" data-id="3"><span class="num">109</span><span>Baths &amp; Washhouse — Roof Framing</span><span>H. Vale</span><span>1931</span></div>
+      <div class="idx-row" data-id="4"><span class="num">154</span><span>Tram Depot — North Shed</span><span>M. Lark</span><span>1936</span></div>
+    </div>
+    <div class="filters" id="eraFilters" style="margin-top:16px"><button class="chip on" data-era="all">All eras</button><button class="chip" data-era="1910s">1910s</button><button class="chip" data-era="1920s">1920s</button><button class="chip" data-era="1930s">1930s</button></div>
+  </div>
+  <div class="notes" id="notes">
+    <div class="note"><b>On the cyanotype process</b>Most sheets were exposed on sunlit roofs above the survey office. Prussian blue fades in strong light; please request a viewing permitted only under low tungsten lamps.</div>
+    <div class="note"><b>Reading the pencil notes</b>Graphite annotations in the margin belong to the borough committee, not the architects. “Omit” and “too costly” appear with increasing frequency after 1930.</div>
+    <div class="note"><b>Reproduction terms</b>Photographic copies are supplied for research and exhibition at cost. We ask that sheet numbers and the Alderman &amp; Fitch stamp appear in any published caption.</div>
+  </div>
+</div></section>
+</main>
+<footer id="archive"><div class="wrap"><div class="foot">
+  <div><h4>Draft 1928</h4><p>Municipal Drawings Room<br>2 Survey Court, Leeds LS1 4HA</p><p>Reading room Tue–Fri 09:30–16:30<br>Appointments required for rolls</p></div>
+  <div><h4>Archive</h4><p><a href="#viewer">Drawing viewer</a><br><a href="#index">Sheet index</a><br><a href="#notes">Annotation notes</a><br><a href="#top">Back to top</a></p></div>
+  <div><h4>Holding statement</h4><p>The collection remains the property of the borough. Sheets are catalogued by original drawing number; where a number is missing from the sequence, the sheet was withdrawn during the 1951 clear-out.</p></div>
+</div><div class="fbot"><span>Cyanotype · Graphite · Ink on linen</span><span>© Draft 1928 · Catalogue series A–F</span></div></div></footer>
+<script>(()=>{
+  var sheets=[
+    ['042','1928','Civic Hall — South Elevation','Ink and graphite on linen-backed cyanotype. Shows the south frontage with the unbuilt west wing and the original pediment proposal struck through in revision B.','Alderman &amp; Fitch','1 : 96, imperial feet','74 × 52 cm','D-1928-042','1920s'],
+    ['018','1914','River Bridge — Pier Section','Blueprint of the central cut-water and lower masonry courses, with handwritten flood levels from 1892 and 1912 alongside the intended datum.','M. Lark','1 : 48','61 × 44 cm','D-1914-018','1910s'],
+    ['067','1924','Market Arcade — Ground Plan','Full ground plan showing thirty-two stalls, two stair wells and the proposed glazed clerestory. A red ink note questions the cost of the ironwork.','A. Fitch','1 : 72','88 × 60 cm','D-1924-067','1920s'],
+    ['109','1931','Baths &amp; Washhouse — Roof Framing','Timber truss layout and vent positions. The committee reduced the skylight span by four bays; the original outline remains in faint pencil.','H. Vale','1 : 60','70 × 50 cm','D-1931-109','1930s'],
+    ['154','1936','Tram Depot — North Shed','Long elevation of the five-track shed with inspection pits, plus a small detail of the turntable ring drawn in the lower right corner.','M. Lark','1 : 120','92 × 48 cm','D-1936-154','1930s']
+  ];
+  var rows=[].slice.call(document.querySelectorAll('#rows .idx-row')),chips=document.getElementById('eraFilters');
+  function select(i){var s=sheets[i];document.getElementById('vTitle').textContent=s[2].replace('&amp;','&');
+    document.getElementById('pSheet').textContent='Sheet '+s[0]+' · '+s[1];document.getElementById('pName').textContent=s[2].replace('&amp;','&');
+    document.getElementById('pDesc').textContent=s[3];document.getElementById('pArch').textContent=s[4].replace('&amp;','&');
+    document.getElementById('pScale').textContent=s[5];document.getElementById('pSize').textContent=s[6];document.getElementById('pRef').textContent=s[7];
+    rows.forEach(function(r,idx){r.classList.toggle('on',idx===i)});
+  }
+  document.getElementById('rows').addEventListener('click',function(e){var r=e.target.closest('.idx-row');if(r)select(parseInt(r.getAttribute('data-id'),10))});
+  chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(chips.children,function(x){x.classList.toggle('on',x===b)});var era=b.getAttribute('data-era');rows.forEach(function(r){var s=sheets[parseInt(r.getAttribute('data-id'),10)];r.style.display=(era==='all'||s[8]===era)?'grid':'none'})});
+  document.querySelectorAll('.toggles input').forEach(function(cb){cb.addEventListener('change',function(){document.getElementById(cb.getAttribute('data-layer')).classList.toggle('off',!cb.checked)})});
+})();</script>
+</body>
+</html>

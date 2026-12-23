@@ -1,5 +1,0 @@
-TITLE: Penrose Tiling
-PROMPT: Give me an aperiodic pavement that never repeats yet obeys strict local laws, grown by subdividing golden Robinson triangles generation after generation. Draw it as an architect's inlay study: warm limestone and indigo rhombi, hairline joint rules, faint incised matching arcs that explain why five-fold order can fill a plane without periodicity. Let me zoom in through the generations, turn the whole decagon, and reveal or conceal the golden construction arcs underneath.
-DESCRIPTION: A Penrose P2 kite-and-dart tiling produced by recursive golden-ratio deflation of ten Robinson triangles, with same-colour seams, matching arcs, and zoomable generation depth.
-TECHNIQUES: Robinson triangle deflation, golden ratio subdivision, five-fold symmetry, edge adjacency classification, matching-rule arcs, inlaid tile fills
-INTERACTION: Wheel to zoom and deflate deeper; drag to pan or rotate with shift; buttons or keys 1-5 set generation depth; space toggles slow rotation; key a reveals matching arcs.

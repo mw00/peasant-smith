@@ -1,5 +1,0 @@
-TITLE: Glass Greenhouse
-PROMPT: Look through the condensation-blurred glass of a Victorian orangery in the rain. Behind the mist, warm lamps illuminate potted palms and terracotta benches; iron mullions and diagonal glazing bars divide the pane, vines climb along the frames, and raindrops cling, merge and run down in thin bright trails. The viewer should be able to wipe a clearing through the fog with a finger or cursor to peek inside, tap the glass to place a fresh droplet, and cycle from drizzle to downpour.
-DESCRIPTION: A separate offscreen condensation layer is erased with destination-out strokes as the viewer wipes; layered interior silhouettes, glazing-bar geometry, climbing vines and gravity-driven droplets with trails sit above and below that mist.
-TECHNIQUES: offscreen fog compositing, destination-out wiping, droplet gravity and adhesion, procedural vine growth, iron glazing grid
-INTERACTION: Drag to wipe the condensation clear; click to place a large droplet; press S to cycle drizzle, steady rain and downpour.

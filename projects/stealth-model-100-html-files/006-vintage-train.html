@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Orient Meridian</title>
+<style>
+:root{--deep:#102724;--green:#1b3e38;--brass:#c9a566;--cream:#f3ead8;--paper:#e6dac3;--rust:#9b4f36}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--deep);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{background:var(--deep);color:var(--cream);border-bottom:3px double var(--brass);position:sticky;top:0;z-index:10}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:74px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.emblem{width:38px;height:38px;border:1px solid var(--brass);border-radius:50%;display:grid;place-items:center;font-size:11px;letter-spacing:.06em;color:var(--brass)}
+.brand b{display:block;font-size:16px;letter-spacing:.18em;text-transform:uppercase;font-weight:400}
+.brand small{display:block;font:9px/1.3 "Courier New",monospace;letter-spacing:.22em;color:var(--brass)}
+nav{display:flex;gap:20px;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;flex-wrap:wrap}
+nav a:hover{color:var(--brass)}
+nav a.cta{border:1px solid var(--brass);padding:9px 14px;color:var(--brass)}
+.hero{background:linear-gradient(180deg,#102724,#173a34);color:var(--cream);padding:64px 0 54px;border-bottom:4px solid var(--brass)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.kicker{font:10px/1 "Courier New",monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--brass)}
+h1{font-size:clamp(38px,6vw,68px);font-weight:400;line-height:1.06;margin:16px 0 18px;letter-spacing:.01em}
+h1 em{font-style:italic;color:#e7c990}
+.hero p{font-size:16px;color:#d3dfd7;max-width:510px}
+.btn{display:inline-block;background:var(--brass);color:var(--deep);border:1px solid var(--brass);padding:12px 22px;font:11px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;margin-top:22px}
+.btn:hover{background:#e6c78d}
+.ticket{border:1px solid var(--brass);padding:20px;background:#0d201d;font:11px/1.9 "Courier New",monospace;color:#d6e2da}
+.ticket h3{font:11px/1 "Courier New",monospace;letter-spacing:.24em;color:var(--brass);margin:0 0 12px;text-transform:uppercase}
+.ticket .row{display:flex;justify-content:space-between;border-bottom:1px dotted #49635c;padding:5px 0;gap:10px}
+.ticket .row b{color:var(--brass);text-align:right}
+section{padding:66px 0}
+.sk{font:10px/1 "Courier New",monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--rust)}
+h2{font-weight:400;font-size:clamp(28px,4vw,40px);margin:10px 0 10px}
+.lead{color:#4c6058;max-width:640px;margin:0 0 26px}
+.mapbox{background:var(--paper);border:1px solid #c7b596;padding:18px}
+.mapbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px;font:10px/1.4 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;color:#5c6d62}
+.legend span:before{content:"●";color:var(--brass);margin-right:6px}
+.carriages{background:var(--deep);color:var(--cream)}
+.carriages h2{color:var(--cream)}
+.carriages .sk{color:var(--brass)}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}
+.carriage{border:1px solid #45635b;background:#16332e;padding:24px}
+.carriage .no{font:10px/1 "Courier New",monospace;letter-spacing:.24em;color:var(--brass)}
+.carriage h3{font-weight:400;font-size:25px;margin:12px 0 4px}
+.carriage .from{font:11px/1 "Courier New",monospace;letter-spacing:.12em;color:#dfc392;margin-bottom:14px}
+.carriage p{font-size:14px;color:#ccd9d2;flex:1}
+.carriage ul{list-style:none;padding:0;margin:0 0 16px;font:11px/1.9 "Courier New",monospace;color:#aec4bb}
+.carriage button{width:100%;background:transparent;border:1px solid var(--brass);color:var(--brass);padding:10px;font:10px/1 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.carriage button:hover,.carriage button.on{background:var(--brass);color:var(--deep)}
+.tt-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tt-tab{border:1px solid #b7aa8e;background:transparent;padding:8px 16px;font:10px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.tt-tab.on{background:var(--deep);color:var(--cream);border-color:var(--deep)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--rust);padding:12px 10px;border-bottom:2px solid var(--deep)}
+td{padding:12px 10px;border-bottom:1px solid #d6c9b2}
+td b{font-weight:400;font-size:16px}
+.book{background:var(--paper);border-top:1px solid #c7b596}
+.formbox{max-width:740px;margin:0 auto;background:var(--cream);border:1px solid #c7b596;padding:28px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.full{grid-column:1/-1}
+label{display:block;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--deep);margin-bottom:6px}
+input,select{width:100%;padding:11px;background:#fffaf0;border:1px solid #c7b596;font-family:Georgia,serif;font-size:14px;color:var(--deep)}
+.formbox .btn{width:100%}
+#conf{display:none;margin-top:18px;border-left:3px solid var(--rust);padding:12px 14px;background:#f4ebd9;font:12px/1.7 "Courier New",monospace}
+#conf.show{display:block}
+footer{background:#0b1a18;color:#9fb6ad;padding:38px 0 22px;font-size:13px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer h4{font:10px/1 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin:0 0 8px}
+.fbot{margin-top:26px;padding-top:12px;border-top:1px solid #25433c;font:10px/1 "Courier New",monospace;letter-spacing:.14em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr}.cgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.cgrid,.fields,.fgrid{grid-template-columns:1fr}.hrow{justify-content:center;text-align:center}section{padding:46px 0}table{font-size:12px}td,th{padding:9px 5px}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+ <a class="brand" href="#top"><span class="emblem">OM</span><span><b>The Orient Meridian</b><small>RAILWAY · EST. 1929</small></span></a>
+ <nav aria-label="Primary"><a href="#route">Route</a><a href="#carriages">Carriages</a><a href="#timetable">Timetable</a><a class="cta" href="#book">Enquire</a></nav>
+</div></header>
+<main id="top">
+ <div class="hero"><div class="wrap hero-grid">
+  <div><p class="kicker">Vienna · Budapest · Belgrade · Istanbul</p>
+   <h1>Six days,<br><em>one long horizon.</em></h1>
+   <p>A slow passage across central Europe in carriages built for the art of arriving. Fifteen hours of daylight through the Danube valley, linen dining service at table, and a sleeping berth that rocks you gently toward the Bosphorus.</p>
+   <a class="btn" href="#timetable">View Departures</a>
+  </div>
+  <div class="ticket"><h3>Journey No. 04 · The Meridian Express</h3>
+   <div class="row"><span>DEPARTURE</span><b>Vienna, 09:40</b></div>
+   <div class="row"><span>ARRIVAL</span><b>Istanbul, 18:15 +5</b></div>
+   <div class="row"><span>DISTANCE</span><b>1,548 km</b></div>
+   <div class="row"><span>STOPS</span><b>7 stations</b></div>
+   <div class="row"><span>CARRIAGES</span><b>9 (2 dining, 4 sleeping)</b></div>
+   <div class="row"><span>FARES FROM</span><b>€1,240 per berth</b></div>
+   <div style="margin-top:12px;color:#dfc392">"The train is not a means of transport. It is a place to stay while the map turns."</div>
+  </div>
+ </div></div>
+ <section id="route">
+  <div class="wrap"><p class="sk">The Line</p><h2>Route &amp; Stations</h2>
+   <p class="lead">The Meridian follows the old imperial corridor along the Danube before turning south through the Balkan passes. Every stop is timed to let you step onto the platform in daylight.</p>
+   <div class="mapbox">
+    <svg viewBox="0 0 1000 300" aria-hidden="true">
+     <path d="M0 215 Q180 190 260 150 T520 170 T780 105 T1000 70" fill="none" stroke="#c9b89c" stroke-width="10" opacity=".4"/>
+     <path d="M70 165 Q180 120 260 150 T520 170 T780 105 T930 85" fill="none" stroke="#9b4f36" stroke-width="3" stroke-dasharray="8 6"/>
+     <path d="M70 165 Q180 120 260 150 T520 170 T780 105 T930 85" fill="none" stroke="#102724" stroke-width="2.5"/>
+     <g fill="#f3ead8" stroke="#102724" stroke-width="3">
+      <circle cx="70" cy="165" r="8"/><circle cx="200" cy="130" r="6"/><circle cx="330" cy="158" r="8"/><circle cx="470" cy="173" r="6"/><circle cx="610" cy="150" r="8"/><circle cx="770" cy="108" r="6"/><circle cx="930" cy="85" r="9"/>
+     </g>
+     <g font-family="Courier New" font-size="12" fill="#102724" text-anchor="middle">
+      <text x="70" y="198">VIENNA</text><text x="200" y="110">GYŐR</text><text x="330" y="192">BUDAPEST</text><text x="470" y="207">NOVI SAD</text><text x="610" y="184">BELGRADE</text><text x="770" y="140">SOFIA</text><text x="930" y="118">ISTANBUL</text>
+     </g>
+     <g font-family="Courier New" font-size="10" fill="#7c6b52" text-anchor="middle">
+      <text x="70" y="214">KM 0</text><text x="330" y="208">KM 198</text><text x="610" y="200">KM 578</text><text x="930" y="134">KM 1,548</text>
+     </g>
+    </svg>
+    <div class="legend"><span>Main line &amp; station stops</span><span>Scenic Danube section</span><span>Dining car attached throughout</span></div>
+   </div>
+  </div>
+ </section>
+ <section id="carriages" class="carriages">
+  <div class="wrap"><p class="sk">Rolling Stock</p><h2>Three Ways to Travel</h2>
+   <p style="color:#c5d5cd;max-width:620px">Each carriage was built in the 1920s and restored with its original marquetry, brass lamps and deep springs. Meals are taken in the two dining cars regardless of class.</p>
+   <div class="cgrid">
+    <article class="carriage"><div class="no">CLASS III · CARRIAGES 7–9</div><h3>The Sleeper</h3><div class="from">From €1,240 · Two-berth cabin</div><p>A private cabin with folding washbasin, crisp cotton berths and a reading lamp above each pillow. Tea is brought to the door before sunrise.</p><ul><li>Private two-berth compartment</li><li>Five-course dinner included</li><li>Lounge car access</li></ul><button data-cl="The Sleeper">Select Class</button></article>
+    <article class="carriage"><div class="no">CLASS II · CARRIAGES 4–6</div><h3>The Belvedere</h3><div class="from">From €2,180 · Single-berth cabin</div><p>A single cabin with a wide armchair by the window, writing desk and en-suite shower. Ideal for travellers who like their mornings quiet.</p><ul><li>Private en-suite cabin</li><li>Priority dining reservations</li><li>Station porter &amp; luggage service</li></ul><button data-cl="The Belvedere">Select Class</button></article>
+    <article class="carriage"><div class="no">CLASS I · CARRIAGE 2</div><h3>The Grand Salon</h3><div class="from">From €4,600 · Suite for two</div><p>One entire carriage compartment: a sitting room in walnut and green velvet, a separate bedroom, and a private balcony at the rear of the train.</p><ul><li>Saloon, bedroom &amp; private bath</li><li>Dedicated steward</li><li>Private transfer at both termini</li></ul><button data-cl="The Grand Salon">Select Class</button></article>
+   </div>
+  </div>
+ </section>
+ <section id="timetable">
+  <div class="wrap"><p class="sk">Departures</p><h2>Autumn Timetable</h2>
+   <p class="lead">All services run eastbound unless noted. Times are local; dinner is served between the second and third station on every journey.</p>
+   <div class="tt-tabs" role="group" aria-label="Filter direction"><button class="tt-tab on" data-dir="all">All Departures</button><button class="tt-tab" data-dir="east">Eastbound</button><button class="tt-tab" data-dir="west">Westbound</button></div>
+   <div style="overflow-x:auto"><table><thead><tr><th>Service</th><th>Direction</th><th>Departure</th><th>Arrival</th><th>Duration</th><th>Fares</th></tr></thead><tbody>
+    <tr data-dir="east"><td><b>No. 04 · Meridian Express</b><br><small>Vienna → Istanbul</small></td><td>Eastbound</td><td>Tue 09:40</td><td>Sun 18:15</td><td>6 days</td><td>€1,240+</td></tr>
+    <tr data-dir="east"><td><b>No. 08 · Danube Morning</b><br><small>Vienna → Budapest</small></td><td>Eastbound</td><td>Thu 08:15</td><td>Thu 16:50</td><td>1 day</td><td>€310+</td></tr>
+    <tr data-dir="west"><td><b>No. 05 · Bosphorus Return</b><br><small>Istanbul → Vienna</small></td><td>Westbound</td><td>Sat 17:30</td><td>Fri 11:20</td><td>6 days</td><td>€1,240+</td></tr>
+    <tr data-dir="west"><td><b>No. 09 · Belgrade Evening</b><br><small>Belgrade → Vienna</small></td><td>Westbound</td><td>Mon 19:00</td><td>Tue 09:35</td><td>1 night</td><td>€420+</td></tr>
+   </tbody></table></div>
+  </div>
+ </section>
+ <section id="book" class="book">
+  <div class="wrap"><div class="formbox">
+   <p class="sk">Reservations Desk</p><h2>Enquire About a Journey</h2>
+   <form id="bf"><div class="fields">
+    <div><label for="svc">Service</label><select id="svc"><option>No. 04 · Meridian Express</option><option>No. 08 · Danube Morning</option><option>No. 05 · Bosphorus Return</option><option>No. 09 · Belgrade Evening</option></select></div>
+    <div><label for="cl">Class</label><select id="cl"><option>The Sleeper</option><option>The Belvedere</option><option>The Grand Salon</option></select></div>
+    <div><label for="dt">Preferred Month</label><select id="dt"><option>September 2026</option><option>October 2026</option><option>November 2026</option></select></div>
+    <div><label for="ps">Passengers</label><select id="ps"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+    <div class="full"><label for="nm">Name</label><input id="nm" type="text" placeholder="Full name" required></div>
+   </div><button class="btn" type="submit">Send Enquiry</button></form>
+   <div id="conf" role="status"></div>
+  </div></div>
+ </section>
+</main>
+<footer><div class="wrap">
+ <div class="fgrid"><div><h4>The Orient Meridian</h4><p>Südbahnhof, Carriage Office<br>1040 Vienna, Austria</p><p>+43 1 555 0192</p></div>
+ <div><h4>Conditions of Travel</h4><p>Booking opens nine months ahead.</p><p>Dinner jacket requested in dining cars.</p><p>All fares include meals aboard.</p></div>
+ <div><h4>Colophon</h4><p>Set in Georgia &amp; Courier New.</p><p>Route diagram is schematic.</p></div></div>
+ <div class="fbot"><span>© 2026 The Orient Meridian Railway</span><span>Vienna · Istanbul</span></div>
+</div></footer>
+<script>
+(function(){
+  var cl=document.getElementById('cl');
+  document.querySelectorAll('[data-cl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('[data-cl]').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');cl.value=b.getAttribute('data-cl');
+      document.getElementById('book').scrollIntoView({behavior:'smooth'});
+    });
+  });
+  var tabs=document.querySelectorAll('.tt-tab');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.classList.remove('on')});t.classList.add('on');
+    var d=t.getAttribute('data-dir');
+    document.querySelectorAll('#timetable tbody tr').forEach(function(r){r.style.display=(d==='all'||r.getAttribute('data-dir')===d)?'':'none'});
+  })});
+  document.getElementById('bf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var box=document.getElementById('conf');box.classList.add('show');
+    box.innerHTML='Enquiry logged for '+document.getElementById('nm').value.replace(/</g,'&lt;')+'.<br>'+document.getElementById('svc').value+' · '+document.getElementById('cl').value+' · '+document.getElementById('ps').value+' passengers.<br>Our reservations desk will reply with berth availability within two days.';
+  });
+})();
+</script>
+</body>
+</html>

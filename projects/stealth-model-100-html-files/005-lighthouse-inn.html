@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Keeper's House</title>
+<style>
+:root{--navy:#14283a;--deep:#0d1c2a;--chalk:#f4f1e8;--foam:#dce7e5;--rust:#b76142;--sea:#5d8c92}
+*{box-sizing:border-box}
+body{margin:0;background:var(--chalk);color:var(--navy);font-family:Georgia,"Times New Roman",serif;line-height:1.72}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid #c7d2d1;background:var(--chalk);position:sticky;top:0;z-index:10}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
+.brand{font-size:18px;letter-spacing:.04em}
+.brand small{display:block;font:9px/1.3 "Courier New",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--rust)}
+nav{display:flex;gap:20px;font:11px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;flex-wrap:wrap}
+nav a:hover{color:var(--rust)}
+.hero{background:var(--navy);color:var(--chalk);overflow:hidden;position:relative}
+.hero-in{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:24px;padding:78px 0 70px}
+.kicker{font:10px/1 "Courier New",monospace;letter-spacing:.28em;text-transform:uppercase;color:#e2b99e}
+h1{font-size:clamp(40px,6.5vw,68px);font-weight:400;line-height:1.06;margin:18px 0 20px}
+h1 em{font-style:italic;color:#b7d4d6}
+.hero p{font-size:16px;color:#d6e0e1;max-width:500px}
+.btn{display:inline-block;background:#e2b99e;color:var(--deep);border:1px solid #e2b99e;padding:12px 22px;font:11px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;margin-top:22px}
+.btn:hover{background:#f3d3bc}
+.beacon{width:100%;max-width:340px;margin:0 auto;display:block}
+.longform{padding:64px 0;border-bottom:1px solid #c7d2d1}
+.lgrid{display:grid;grid-template-columns:.34fr .66fr;gap:40px}
+.side{font:10px/1.8 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--rust)}
+.side b{display:block;color:var(--navy);font-size:12px;margin-bottom:10px}
+.longform h2{font-weight:400;font-size:clamp(27px,3.8vw,38px);line-height:1.2;margin:0 0 18px}
+.longform h2+p,.longform p{font-size:16px;color:#32495a;margin:0 0 16px}
+.drop:first-letter{float:left;font-size:54px;line-height:.85;padding:6px 10px 0 0;color:var(--rust)}
+section{padding:64px 0}
+.sk{font:10px/1 "Courier New",monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--rust)}
+h2.sec{font-weight:400;font-size:clamp(27px,4vw,40px);margin:10px 0 10px}
+.lead{color:#4a6272;max-width:620px;margin:0 0 26px}
+.days{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.day{background:transparent;border:1px solid #a7bbb9;color:var(--navy);padding:8px 16px;font:11px/1 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.day.on{background:var(--navy);color:var(--chalk);border-color:var(--navy)}
+.tidewrap{background:var(--foam);border:1px solid #c0d0ce;padding:20px}
+.tidegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tide{border-left:2px solid var(--sea);padding-left:12px}
+.tide span{display:block;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--sea)}
+.tide b{font-family:Georgia,serif;font-size:26px;font-weight:400}
+.tide small{display:block;color:#4a6272;font-size:12px}
+.tidenote{margin-top:16px;padding-top:12px;border-top:1px solid #b8cac7;font-size:13px;color:#3f5765}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.room{background:var(--navy);color:var(--chalk);padding:24px;display:flex;flex-direction:column}
+.room .num{font:10px/1 "Courier New",monospace;letter-spacing:.22em;color:#e2b99e}
+.room h3{font-weight:400;font-size:24px;margin:12px 0 6px}
+.room .price{font:11px/1 "Courier New",monospace;letter-spacing:.14em;color:#b7d4d6;margin-bottom:14px}
+.room p{font-size:14px;color:#d2dedf;flex:1}
+.room ul{list-style:none;padding:0;margin:0 0 16px;font:11px/1.9 "Courier New",monospace;color:#adc4c6}
+.room button{background:transparent;border:1px solid #b7d4d6;color:#e2b99e;padding:10px;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.room button:hover,.room button.on{background:#e2b99e;color:var(--deep);border-color:#e2b99e}
+.journal{background:var(--foam);border-top:1px solid #c0d0ce}
+.jgrid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:22px}
+.post{border-top:2px solid var(--rust);padding-top:18px}
+.post time{font:10px/1 "Courier New",monospace;letter-spacing:.2em;color:var(--rust)}
+.post h3{font-weight:400;font-size:24px;margin:10px 0 8px}
+.post p{font-size:15px;color:#36505f;margin:0}
+#status{margin-top:18px;padding:12px 16px;border-left:3px solid var(--rust);background:#f4f1e8;font:12px/1.6 "Courier New",monospace;display:none}
+#status.show{display:block}
+footer{background:var(--deep);color:#a8bfc3;padding:40px 0 22px;font-size:13px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer h4{font:10px/1 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;color:#f4f1e8;margin:0 0 8px}
+.fbot{margin-top:26px;padding-top:12px;border-top:1px solid #264154;font:10px/1 "Courier New",monospace;letter-spacing:.14em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:860px){.hero-in,.lgrid{grid-template-columns:1fr}.rooms{grid-template-columns:1fr 1fr}.tidegrid{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.rooms,.jgrid,.fgrid{grid-template-columns:1fr}.hero-in{padding:46px 0}.hrow{justify-content:center;text-align:center}section,.longform{padding:46px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+ <a class="brand" href="#top">The Keeper's House<small>POINT LANTERN · MAINE · EST. 1874</small></a>
+ <nav aria-label="Primary"><a href="#story">The Point</a><a href="#tides">Tide Table</a><a href="#rooms">Rooms</a><a href="#journal">Journal</a></nav>
+</div></header>
+<main id="top">
+ <div class="hero"><div class="wrap hero-in">
+  <div><p class="kicker">A Lighthouse Inn on the Eastern Point</p>
+   <h1>Where the light<br><em>keeps watch.</em></h1>
+   <p>The former assistant keeper's dwelling at Point Lantern has been an inn since 1986. Eleven rooms, a stone kitchen, and a gravel path that ends at the water thirty paces from the front door.</p>
+   <a class="btn" href="#rooms">See the Rooms</a>
+  </div>
+  <svg class="beacon" viewBox="0 0 340 360" aria-hidden="true">
+   <defs><linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4e1b8" stop-opacity=".65"/><stop offset="1" stop-color="#f4e1b8" stop-opacity="0"/></linearGradient></defs>
+   <rect width="340" height="360" fill="#14283a"/>
+   <path d="M170 120 L340 60 L340 170 Z" fill="url(#beam)"/><path d="M170 120 L0 70 L0 165 Z" fill="url(#beam)" opacity=".4"/>
+   <path d="M0 300 Q90 286 170 300 T340 296 L340 360 L0 360Z" fill="#1e3d52"/>
+   <path d="M0 322 Q110 312 190 326 T340 320" fill="none" stroke="#5d8c92" stroke-width="2"/>
+   <rect x="122" y="220" width="96" height="86" fill="#e8e2d3"/>
+   <path d="M114 222 L170 188 L226 222Z" fill="#b76142"/>
+   <rect x="148" y="246" width="20" height="28" fill="#14283a"/><rect x="182" y="246" width="20" height="28" fill="#14283a"/>
+   <rect x="152" y="152" width="36" height="40" fill="#f4e1b8"/>
+   <path d="M146 152 L194 152 L188 140 L152 140Z" fill="#b76142"/>
+   <path d="M154 140 L170 112 L186 140Z" fill="#14283a"/>
+   <line x1="170" y1="112" x2="170" y2="98" stroke="#e8e2d3" stroke-width="2"/>
+  </svg>
+ </div></div>
+ <div class="longform"><div class="wrap lgrid">
+  <div class="side"><b>Chapter I</b>41° 18' N<br>70° 02' W<br>Lantern lit at dusk<br>Every night, without fail</div>
+  <div><p class="drop">The keeper's house sits a little lower than the tower, sheltered from the nor'easters by a rise of granite and beach grass. In 1874 its occupants kept a log of every vessel that passed the point; today the logbook lies open on the parlour table and guests are welcome to add the ships they imagine.</p>
+   <p>Mornings here begin with the sound of the bell buoy and coffee in the stone kitchen. There is no television in the common room, no menu printed in more than one page, and no schedule beyond the tide. Most guests spend the afternoon walking the shore or reading by the windows in the lantern room.</p></div>
+ </div></div>
+ <section id="tides">
+  <div class="wrap"><p class="sk">Harbour &amp; Shore</p><h2 class="sec">Tide Table</h2>
+   <p class="lead">Readings for Point Lantern harbour, adjusted to local mean time. The cove below the house is safe for wading two hours either side of low water.</p>
+   <div class="days" role="group" aria-label="Choose tide day"><button class="day on" data-d="0">Friday 08 May</button><button class="day" data-d="1">Saturday 09 May</button><button class="day" data-d="2">Sunday 10 May</button></div>
+   <div class="tidewrap"><div class="tidegrid" id="tidegrid"></div><div class="tidenote" id="tidenote"></div></div>
+  </div>
+ </section>
+ <section id="rooms" style="background:#f0ece1;border-top:1px solid #c7d2d1;border-bottom:1px solid #c7d2d1">
+  <div class="wrap"><p class="sk">Eleven Rooms</p><h2 class="sec">Stay at the House</h2>
+   <p class="lead">All rooms have sea or meadow views, private baths, and wool blankets woven in Maine. Rates include breakfast and afternoon tea.</p>
+   <div class="rooms">
+    <article class="room"><div class="num">ROOM 01–04</div><h3>The Meadow Rooms</h3><div class="price">$195 / night</div><p>Quiet rooms facing the inland grass, with wide pine floors and a deep window seat for reading.</p><ul><li>Queen bed</li><li>Walk-in shower</li><li>Morning tray available</li></ul><button data-r="Meadow Room">Reserve Room</button></article>
+    <article class="room"><div class="num">ROOM 05–08</div><h3>The Sea Rooms</h3><div class="price">$265 / night</div><p>South-facing rooms with an unbroken view of the sound and the passing light on the point.</p><ul><li>King bed</li><li>Private balcony (rooms 06–08)</li><li>Wood-burning stove</li></ul><button data-r="Sea Room">Reserve Room</button></article>
+    <article class="room"><div class="num">ROOM 11</div><h3>The Lantern Suite</h3><div class="price">$390 / night</div><p>At the top of the house, wrapped in windows on three sides, with a small desk once used by the keeper.</p><ul><li>Sitting room &amp; panorama</li><li>Soaking tub</li><li>Private stair access</li></ul><button data-r="Lantern Suite">Reserve Suite</button></article>
+   </div>
+   <div id="status" role="status"></div>
+  </div>
+ </section>
+ <section id="journal" class="journal">
+  <div class="wrap"><p class="sk">From the Guest Book</p><h2 class="sec">Journal</h2>
+   <div class="jgrid">
+    <article class="post"><time>03 MAY · ENTRY NO. 241</time><h3>A fog that swallowed the bell buoy</h3><p>By four o'clock the point had disappeared entirely. We sat in the parlour with the lamps on and watched the beam sweep back through the white wall outside the glass. At six the fog lifted as quickly as it came, and a fishing boat appeared where we had expected nothing.</p></article>
+    <article class="post"><time>28 APRIL · ENTRY NO. 239</time><h3>Notes on the shore path</h3><p>The beach grass is coming back along the eastern stretch. At low tide you can walk past the old boathouse to the rock shelf where the keepers once landed supplies. Wear boots; the granite is slick even in fair weather.</p></article>
+   </div>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap">
+ <div class="fgrid"><div><h4>The Keeper's House</h4><p>Point Lantern Road<br>Box 41, Stonington, ME 04681</p><p>+1 207 555 0187</p></div>
+ <div><h4>House Hours</h4><p>Breakfast 07:30–10:00<br>Tea at 16:00 in the parlour<br>Check-in from 15:00<br>Lantern room open at dusk</p></div>
+ <div><h4>Colophon</h4><p>Set in Georgia &amp; Courier New.</p><p>Tide readings are illustrative.</p><p>Closed November through March.</p></div></div>
+ <div class="fbot"><span>© 2026 The Keeper's House</span><span>Light kept since 1874</span></div>
+</div></footer>
+<script>
+(function(){
+  var tides=[
+    [{t:'HIGH WATER',v:'04:12',s:'8.4 ft · Moon rise 05:02'},{t:'LOW WATER',v:'10:26',s:'1.1 ft · Shore path open'},{t:'HIGH WATER',v:'16:48',s:'8.1 ft · Gentle southerly'},{t:'LOW WATER',v:'22:55',s:'1.4 ft · Wading safe'}],
+    [{t:'HIGH WATER',v:'04:58',s:'8.7 ft · Spring tide'},{t:'LOW WATER',v:'11:14',s:'0.8 ft · Rock shelf exposed'},{t:'HIGH WATER',v:'17:33',s:'8.5 ft · Wind SW 12 kt'},{t:'LOW WATER',v:'23:40',s:'1.0 ft · Clear sky'}],
+    [{t:'HIGH WATER',v:'05:44',s:'8.2 ft · Light haze'},{t:'LOW WATER',v:'12:02',s:'1.3 ft · Sandbars visible'},{t:'HIGH WATER',v:'18:19',s:'7.9 ft · Cool breeze'},{t:'LOW WATER',v:'00:26',s:'1.6 ft · Fog near point'}]
+  ];
+  var notes=['Friday: calm water through the morning; the cove is at its best around 10:30.','Saturday: spring low exposes the old landing rocks — sturdy shoes recommended.','Sunday: a light sea haze is expected; the lantern beam should be visible after dusk.'];
+  function show(d){
+    document.getElementById('tidegrid').innerHTML=tides[d].map(function(x){return '<div class="tide"><span>'+x.t+'</span><b>'+x.v+'</b><small>'+x.s+'</small></div>'}).join('');
+    document.getElementById('tidenote').textContent=notes[d];
+  }
+  var days=document.querySelectorAll('.day');
+  days.forEach(function(b){b.addEventListener('click',function(){days.forEach(function(x){x.classList.remove('on')});b.classList.add('on');show(Number(b.getAttribute('data-d')))})});
+  show(0);
+  var st=document.getElementById('status');
+  document.querySelectorAll('[data-r]').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('[data-r]').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');st.classList.add('show');
+      st.textContent=b.getAttribute('data-r')+' noted. Write to stay@keepershouse.example with your dates and we will confirm by hand.';
+    });
+  });
+})();
+</script>
+</body>
+</html>

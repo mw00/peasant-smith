@@ -1,5 +1,0 @@
-TITLE: Circular Chord Organ
-PROMPT: Arrange the twelve pitch classes around a brass organ dial and let the player trace chords directly on the rim. Connect lit notes with fine inlaid polygon lines so the harmony becomes a visible rosette, and sweep a slow playhead around the circle to sound each chosen pitch with warm drawbar overtones. Give it the gravity of an astronomical astrolabe — walnut ground, engraved rings, amber lamps, Roman-scale numerals — and let a first touch wake the pipes.
-DESCRIPTION: A radial twelve-note harmonic sequencer with Web Audio additive organ voices, chord polygon visualisation, rotating playhead, and dial-style engraving.
-TECHNIQUES: Additive drawbar organ synthesis, radial sequencer, chord polygon geometry, engraved dial rings, lamp glow, gesture-gated audio
-INTERACTION: Click or drag around the ring to toggle notes, wheel or buttons change tempo, keys 1-4 load chord presets, space toggles play, c clears the dial.

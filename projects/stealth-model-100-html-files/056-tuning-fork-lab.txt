@@ -1,5 +1,0 @@
-TITLE: Tuning Fork Lab
-PROMPT: Set a brass-and-linen acoustic bench with a row of struck tuning forks, an analog-looking oscilloscope trace, a frequency slider and a waveform switch. Add an interval trainer that plays two tones and asks the listener to name the musical step, tracking a streak. Sound should wake only on a click and decay like a real struck fork.
-DESCRIPTION: Web Audio oscillator envelopes, harmonic-free reference tones, live oscilloscope trace, randomized interval pairs and ear-training scoring.
-TECHNIQUES: Web Audio synthesis, amplitude envelopes, oscilloscope canvas, equal-temperament ratios, interval ear training
-INTERACTION: Click a fork or Strike to sound a tone, drag the frequency slider and choose a waveform, then use Play Mystery Interval and answer with the interval buttons.

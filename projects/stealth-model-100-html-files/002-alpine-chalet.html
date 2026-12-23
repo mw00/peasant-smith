@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chalet Neve</title>
+<style>
+:root{--snow:#f6f4ef;--ink:#1c2a24;--pine:#264437;--moss:#5a7363;--slate:#6c7f8c;--ice:#dbe6ea;--rust:#a95d3c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--snow);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+header{border-bottom:1px solid #d5d8d2;background:rgba(246,244,239,.94);position:sticky;top:0;z-index:10}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:72px;flex-wrap:wrap}
+.logo{font-family:Georgia,serif;font-size:22px;letter-spacing:.02em}
+.logo small{display:block;font:10px/1.2 "Courier New",monospace;letter-spacing:.24em;text-transform:uppercase;color:var(--moss)}
+nav{display:flex;gap:22px;font-size:12px;letter-spacing:.13em;text-transform:uppercase;flex-wrap:wrap}
+nav a{padding:6px 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--rust)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;border-bottom:1px solid #d5d8d2}
+.hero-txt{padding:74px 48px 66px;display:flex;flex-direction:column;justify-content:center}
+.issue{font:11px/1 "Courier New",monospace;letter-spacing:.26em;text-transform:uppercase;color:var(--rust)}
+.hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(42px,6vw,74px);line-height:1.02;margin:20px 0 22px;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--pine)}
+.hero p{font-size:16px;max-width:450px;color:#44534b}
+.cta-row{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{background:var(--pine);color:var(--snow);border:1px solid var(--pine);padding:12px 22px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:#193027}
+.btn.sec{background:transparent;color:var(--pine)}
+.btn.sec:hover{background:var(--ice)}
+.hero-art{background:linear-gradient(180deg,#cbdbe3 0%,#e5edf0 52%,#f6f4ef 100%);border-left:1px solid #d5d8d2;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-art svg{width:100%;height:100%;min-height:340px;display:block}
+.art-cap{position:absolute;bottom:18px;left:20px;font:10px/1.4 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;color:#3e5550;background:rgba(246,244,239,.86);padding:8px 10px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #d5d8d2;background:#edeae2}
+.strip div{padding:18px 20px;border-right:1px solid #d5d8d2}
+.strip div:last-child{border:0}
+.strip b{display:block;font-family:Georgia,serif;font-size:22px;font-weight:400}
+.strip span{font:10px/1.3 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--moss)}
+section{padding:68px 0}
+.s-kicker{font:11px/1 "Courier New",monospace;letter-spacing:.24em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 12px}
+.lead{font-size:15px;color:#4e5e55;max-width:640px;margin:0 0 28px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{background:transparent;border:1px solid #b8c3bc;color:var(--pine);padding:8px 16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.tab.on,.tab:hover{background:var(--pine);color:#fff;border-color:var(--pine)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--moss);padding:12px 14px;border-bottom:1px solid var(--pine)}
+td{padding:14px;border-bottom:1px solid #dfe2dc}
+.status{font:10px/1 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;display:inline-block}
+.s-open{background:#e2eee6;color:#27543c}
+.s-caution{background:#f5e8d8;color:#945225}
+.s-closed{background:#e8e8e6;color:#666}
+.cabins{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cabin{border:1px solid #ccd3cc;background:#fff;display:flex;flex-direction:column}
+.cabin-visual{height:148px;background:#e4eceb;position:relative;overflow:hidden}
+.cabin-visual svg{width:100%;height:100%;display:block}
+.cabin-body{padding:20px;flex:1;display:flex;flex-direction:column}
+.cabin h3{font-family:Georgia,serif;font-weight:400;font-size:23px;margin:0 0 4px}
+.cabin .meta{font:10px/1.4 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:12px}
+.cabin p{font-size:14px;color:#4d5b53;flex:1}
+.price{font-family:Georgia,serif;font-size:24px;border-top:1px solid #e2e5df;padding-top:12px;margin-bottom:12px}
+.price small{font:10px "Courier New",monospace;letter-spacing:.1em;color:var(--moss)}
+.cabin button{width:100%;background:transparent;border:1px solid var(--pine);color:var(--pine);padding:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.cabin button:hover,.cabin button.chosen{background:var(--pine);color:#fff}
+.journal{background:var(--pine);color:#eef2ec}
+.journal .s-kicker{color:#c9d9c4}
+.journal h2{color:#fff}
+.jgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:26px}
+.entry{border-top:1px solid #6f8b7a;padding-top:16px}
+.entry time{font:10px/1 "Courier New",monospace;letter-spacing:.2em;color:#b6cbbc}
+.entry h3{font-family:Georgia,serif;font-weight:400;font-size:21px;margin:10px 0 8px}
+.entry p{font-size:14px;color:#c9d9cf;margin:0}
+#note{margin-top:20px;border:1px solid #8aa493;padding:14px 16px;font:12px/1.6 "Courier New",monospace;display:none}
+#note.show{display:block}
+footer{background:#14221c;color:#9eb2a4;padding:40px 0 24px;font-size:13px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+footer h4{font:10px/1 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;color:#e6eee6;margin:0 0 10px}
+.fbot{margin-top:28px;padding-top:14px;border-top:1px solid #33493c;font:10px/1 "Courier New",monospace;letter-spacing:.14em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero-art{border-left:0;border-top:1px solid #d5d8d2}.strip{grid-template-columns:1fr 1fr}.cabins,.jgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.strip,.cabins,.jgrid,.fgrid{grid-template-columns:1fr}.hero-txt{padding:46px 24px}section{padding:48px 0}.hrow{justify-content:center;text-align:center}table{font-size:12px}td,th{padding:10px 6px}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+ <a class="logo" href="#top">Chalet Neve<small>Val d'Anniviers · 1,840 m</small></a>
+ <nav aria-label="Primary"><a href="#trails">Trail Conditions</a><a href="#cabins">Cabins</a><a href="#journal">Journal</a><a href="#cabins">Stay</a></nav>
+</div></header>
+<main id="top">
+ <div class="hero">
+  <div class="hero-txt">
+   <p class="issue">Winter Edition · Issue No. 14</p>
+   <h1>A quiet altitude,<br><em>above the noise.</em></h1>
+   <p>Chalet Neve is a timber-and-stone lodge on the southern slope above Saint-Luc. Nine rooms, one long table, and a wood stove that has been lit every morning since 1978.</p>
+   <div class="cta-row"><a class="btn" href="#cabins">Check Cabin Availability</a><a class="btn sec" href="#trails">Today's Trails</a></div>
+  </div>
+  <div class="hero-art">
+   <svg viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="600" height="480" fill="#dce7ec"/>
+    <circle cx="455" cy="96" r="38" fill="#f6f4ef" opacity=".9"/>
+    <path d="M0 330 L110 195 L185 268 L290 120 L390 245 L465 170 L600 320 L600 480 L0 480Z" fill="#9db4bd"/>
+    <path d="M0 375 L95 260 L170 320 L265 205 L360 310 L470 225 L600 360 L600 480 L0 480Z" fill="#6f8f96"/>
+    <path d="M265 205 L235 245 L258 238 L278 252 L295 232Z" fill="#f6f4ef"/>
+    <path d="M110 195 L86 230 L108 224 L132 237Z" fill="#f6f4ef"/>
+    <path d="M470 225 L448 255 L468 248 L490 260Z" fill="#f6f4ef"/>
+    <path d="M0 410 Q160 350 320 395 T600 385 L600 480 L0 480Z" fill="#f6f4ef"/>
+    <g fill="#264437"><path d="M70 430 l26-70 26 70z"/><path d="M112 438 l20-54 20 54z"/><path d="M470 432 l30-82 30 82z"/><path d="M518 440 l22-60 22 60z"/></g>
+    <rect x="245" y="368" width="92" height="52" fill="#3b3a32"/>
+    <path d="M232 370 L291 330 L350 370Z" fill="#222d27"/>
+    <rect x="268" y="388" width="16" height="16" fill="#e5ba7a"/><rect x="300" y="388" width="16" height="16" fill="#e5ba7a"/>
+    <rect x="245" y="420" width="92" height="6" fill="#efeae0"/>
+   </svg>
+   <div class="art-cap">South slope, above Saint-Luc · 07:40</div>
+  </div>
+ </div>
+ <div class="strip">
+  <div><b>1,840 m</b><span>Elevation</span></div>
+  <div><b>−8 °C</b><span>Village Morning</span></div>
+  <div><b>64 cm</b><span>Fresh Snow, 48 h</span></div>
+  <div><b>9 Rooms</b><span>Open All Winter</span></div>
+ </div>
+ <section id="trails">
+  <div class="wrap">
+   <p class="s-kicker">Mountain Report</p><h2>Trail &amp; Lift Conditions</h2>
+   <p class="lead">Updated each morning by our mountain host, Martine, after her first ascent. Conditions above 2,200 m can change quickly; please ask at the boot room before setting out.</p>
+   <div class="tabs" role="group" aria-label="Filter trails">
+    <button class="tab on" data-f="all">All Routes</button><button class="tab" data-f="Open">Open</button><button class="tab" data-f="Caution">Caution</button><button class="tab" data-f="Closed">Closed</button>
+   </div>
+   <div style="overflow-x:auto"><table id="trailtable">
+    <thead><tr><th>Route</th><th>Elevation</th><th>Distance</th><th>Snow</th><th>Status</th></tr></thead>
+    <tbody>
+     <tr data-s="Open"><td><b>Chemin des Edelweiss</b><br><small style="color:#6c7f8c">Gentle forest loop from the chalet door</small></td><td>1,840–1,960 m</td><td>4.2 km</td><td>Packed, 18 cm</td><td><span class="status s-open">Open</span></td></tr>
+     <tr data-s="Open"><td><b>Grand Col de la Neve</b><br><small style="color:#6c7f8c">Ridge walk to the 1954 refuge</small></td><td>1,960–2,480 m</td><td>9.8 km</td><td>Powder, 64 cm</td><td><span class="status s-open">Open</span></td></tr>
+     <tr data-s="Caution"><td><b>Vallon des Pierres</b><br><small style="color:#6c7f8c">North-facing couloir, avalanche terrain</small></td><td>2,100–2,610 m</td><td>6.5 km</td><td>Wind slab</td><td><span class="status s-caution">Caution</span></td></tr>
+     <tr data-s="Closed"><td><b>Tignousa High Traverse</b><br><small style="color:#6c7f8c">Exposed rock band above the reservoir</small></td><td>2,320–2,740 m</td><td>11.1 km</td><td>Ice</td><td><span class="status s-closed">Closed</span></td></tr>
+     <tr data-s="Open"><td><b>Village Snowshoe Path</b><br><small style="color:#6c7f8c">Lamplit return via the lower chapel</small></td><td>1,780–1,840 m</td><td>2.6 km</td><td>Packed, 12 cm</td><td><span class="status s-open">Open</span></td></tr>
+    </tbody>
+   </table></div>
+  </div>
+ </section>
+ <section id="cabins" style="background:#edeae2;border-top:1px solid #d5d8d2;border-bottom:1px solid #d5d8d2">
+  <div class="wrap">
+   <p class="s-kicker">Accommodation</p><h2>Rooms &amp; Cabins</h2>
+   <p class="lead">Rates include breakfast at the long table, boot-room drying, and the evening soup service. Select a cabin to note your interest.</p>
+   <div class="cabins">
+    <article class="cabin"><div class="cabin-visual"><svg viewBox="0 0 320 150" aria-hidden="true"><rect width="320" height="150" fill="#d8e4e6"/><path d="M0 120 L90 60 L160 110 L240 45 L320 110 L320 150 L0 150Z" fill="#9ab0b5"/><rect x="105" y="88" width="110" height="48" fill="#5a4536"/><path d="M92 90 L160 50 L228 90Z" fill="#2f3b34"/><rect x="128" y="102" width="22" height="22" fill="#f2cc8c"/><rect x="172" y="102" width="22" height="22" fill="#f2cc8c"/></svg></div><div class="cabin-body"><h3>The Fir Room</h3><div class="meta">2 guests · 24 m² · Valley view</div><p>Old larch panelling, a wool-covered bench by the window and a deep tub lined in local soapstone.</p><div class="price">CHF 210 <small>/ night</small></div><button data-c="The Fir Room">Select Room</button></div></article>
+    <article class="cabin"><div class="cabin-visual"><svg viewBox="0 0 320 150" aria-hidden="true"><rect width="320" height="150" fill="#cfdee3"/><path d="M0 130 L70 75 L150 115 L220 55 L320 120 L320 150Z" fill="#8ba5ac"/><rect x="90" y="82" width="140" height="54" fill="#6b5542"/><path d="M78 84 L160 36 L242 84Z" fill="#2c3b32"/><rect x="110" y="98" width="26" height="24" fill="#f2cc8c"/><rect x="150" y="98" width="26" height="24" fill="#f2cc8c"/><rect x="190" y="98" width="20" height="24" fill="#f2cc8c"/></svg></div><div class="cabin-body"><h3>The Ridge Suite</h3><div class="meta">2–3 guests · 38 m² · Balcony</div><p>Corner suite under the eaves with a private balcony facing the Grand Col and a wood-burning stove.</p><div class="price">CHF 320 <small>/ night</small></div><button data-c="The Ridge Suite">Select Suite</button></div></article>
+    <article class="cabin"><div class="cabin-visual"><svg viewBox="0 0 320 150" aria-hidden="true"><rect width="320" height="150" fill="#e0e9e8"/><path d="M0 125 L110 62 L200 110 L320 52 L320 150 L0 150Z" fill="#a2b7b4"/><rect x="112" y="84" width="96" height="52" fill="#4b4237"/><path d="M100 86 L160 48 L220 86Z" fill="#2b3630"/><rect x="142" y="100" width="36" height="22" fill="#f2cc8c"/></svg></div><div class="cabin-body"><h3>The Annex Cabin</h3><div class="meta">4 guests · 52 m² · Standalone</div><p>A separate timber hut fifty paces from the main house, with its own kitchenette and sled storage.</p><div class="price">CHF 440 <small>/ night</small></div><button data-c="The Annex Cabin">Select Cabin</button></div></article>
+   </div>
+   <div id="note" role="status"></div>
+  </div>
+ </section>
+ <section id="journal" class="journal">
+  <div class="wrap">
+   <p class="s-kicker">From the House Journal</p><h2>Notes from the Slope</h2>
+   <div class="jgrid">
+    <article class="entry"><time>14 JANUARY · 06:50</time><h3>The first light on the Col</h3><p>There is a particular blue that arrives before the sun clears the ridge. We set the coffee on by hand at six; by seven the windows have fogged and the boots are lined up by the door.</p></article>
+    <article class="entry"><time>09 JANUARY · 19:20</time><h3>Soup, bread, and a borrowed book</h3><p>Tonight's table held eight guests from four countries and one very determined spaniel. The library shelf by the stove lost a copy of Ramuz; we hope it finds its way home.</p></article>
+    <article class="entry"><time>02 JANUARY · 11:05</time><h3>Repairing the old sled</h3><p>The wooden toboggan in the boot room turned forty this winter. Its runners were planed down and re-waxed with pine tar — good for another forty of downhill errands.</p></article>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <div><h4>Chalet Neve</h4><p>Route de la Combe 12<br>3961 Saint-Luc, Val d'Anniviers<br>Switzerland</p></div>
+   <div><h4>House Hours</h4><p>Breakfast 07:30–10:00<br>Afternoon tea from 15:00<br>Soup service 18:30<br>Boot room open 06:00–22:00</p></div>
+   <div><h4>Colophon</h4><p>Set in Georgia &amp; Helvetica Neue.</p><p>Photographic notes from the valley.</p><p>Winter season: December–April.</p></div>
+  </div>
+  <div class="fbot"><span>© 2026 Chalet Neve · Family-run since 1978</span><span>Altitude 1,840 m · +41 27 555 01 48</span></div>
+ </div>
+</footer>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab');
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.classList.remove('on')});
+      t.classList.add('on');
+      var f=t.getAttribute('data-f');
+      document.querySelectorAll('#trailtable tbody tr').forEach(function(r){
+        r.style.display=(f==='all'||r.getAttribute('data-s')===f)?'':'none';
+      });
+    });
+  });
+  var note=document.getElementById('note');
+  document.querySelectorAll('[data-c]').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('[data-c]').forEach(function(x){x.classList.remove('chosen')});
+      b.classList.add('chosen');
+      note.classList.add('show');
+      note.textContent='Noted: '+b.getAttribute('data-c')+'. Our house will hold this preference while you write to reservations@chaletneve.example with your dates.';
+    });
+  });
+})();
+</script>
+</body>
+</html>

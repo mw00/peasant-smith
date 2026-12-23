@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STATIC/CLUB</title>
+<style>
+:root{--concrete:#e6e4de;--paper:#f4f2ec;--ink:#111111;--orange:#ff4d1c;--acid:#d6e726;--mid:#7c7a74;--line:#c5c2b9;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--concrete);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.45}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(14px,3.5vw,42px)}
+.mono{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.ticker{background:var(--ink);color:var(--acid);overflow:hidden;border-bottom:2px solid var(--orange)}
+.ticker .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:8px 0}
+header{border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:30;background:var(--concrete)}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:66px;flex-wrap:wrap}
+.logo{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(24px,4vw,34px);letter-spacing:-.03em;line-height:1}
+.logo span{color:var(--orange)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{font-family:"Courier New",monospace;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--orange)}
+.cart-btn{background:var(--ink);color:var(--paper);border:2px solid var(--ink);padding:9px 14px;font-family:"Courier New",monospace;font-size:11px;font-weight:700;text-transform:uppercase;cursor:pointer}
+.cart-btn:hover{background:var(--orange);border-color:var(--orange)}
+.hero{background:var(--ink);color:var(--paper);padding:clamp(36px,5vw,68px) 0 0;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-8%;top:0;width:46%;height:100%;background:repeating-linear-gradient(135deg,var(--orange) 0 14px,transparent 14px 28px);opacity:.12}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,52px);align-items:end;position:relative}
+.kicker{display:inline-block;background:var(--orange);color:var(--ink);padding:5px 10px;font-family:"Courier New",monospace;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px}
+h1{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(56px,11vw,146px);line-height:.85;letter-spacing:-.03em;text-transform:uppercase;margin:0 0 18px}
+h1 em{font-style:normal;color:var(--acid)}
+.hero p{max-width:46ch;color:#c8c6bf;font-size:15px;margin:0 0 24px}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+.btn{background:var(--acid);color:var(--ink);border:2px solid var(--acid);padding:12px 18px;font-family:"Courier New",monospace;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:var(--orange);border-color:var(--orange)}
+.btn.out{background:transparent;color:var(--paper);border-color:#74716a}
+.btn.out:hover{color:var(--ink)}
+.countdown{border-top:2px solid #4a4842;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.cd{padding:14px 10px;border-right:1px solid #4a4842}
+.cd:last-child{border-right:none}
+.cd b{display:block;font-family:Impact,"Arial Black",sans-serif;font-size:clamp(26px,4vw,46px);line-height:1;color:var(--acid)}
+.cd span{font-family:"Courier New",monospace;font-size:9px;letter-spacing:.14em;color:#9d9a92;text-transform:uppercase}
+.hero-visual{background:var(--paper);border:2px solid var(--orange);padding:16px;position:relative;min-height:280px;display:grid;place-items:center}
+.hero-visual svg{width:min(100%,320px)}
+.stamp{position:absolute;top:14px;right:14px;background:var(--orange);color:var(--ink);padding:6px 9px;font-family:"Courier New",monospace;font-size:10px;font-weight:700;transform:rotate(4deg)}
+section{padding:clamp(44px,6vw,82px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:26px;flex-wrap:wrap}
+.sec-head h2{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(30px,4.6vw,58px);line-height:.95;text-transform:uppercase;margin:6px 0 0;letter-spacing:-.01em}
+.sec-head .mono{color:var(--orange);font-weight:700}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.prod{border:2px solid var(--ink);background:var(--paper);display:flex;flex-direction:column}
+.art{background:#dedbd3;border-bottom:2px solid var(--ink);aspect-ratio:1/1.1;display:grid;place-items:center;position:relative;overflow:hidden}
+.art svg{width:78%;height:78%}
+.art .tag{position:absolute;top:8px;left:8px;background:var(--ink);color:var(--acid);padding:3px 7px;font-family:"Courier New",monospace;font-size:9px;font-weight:700;text-transform:uppercase}
+.pbody{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}
+.pbody .mono{color:var(--mid)}
+.pbody h3{font-family:Impact,"Arial Black",sans-serif;font-size:20px;text-transform:uppercase;letter-spacing:.01em;margin:6px 0 4px;font-weight:400}
+.pbody .desc{font-size:12px;color:#4f4d47;margin:0 0 10px;min-height:48px}
+.price{font-family:"Courier New",monospace;font-size:14px;font-weight:700;margin-bottom:10px}
+.sizes{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.size{border:1px solid var(--ink);background:transparent;padding:5px 8px;font-family:"Courier New",monospace;font-size:10px;font-weight:700;cursor:pointer}
+.size.sel{background:var(--ink);color:var(--paper)}
+.size.out{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.add{background:var(--ink);color:var(--paper);border:2px solid var(--ink);padding:10px;font-family:"Courier New",monospace;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;margin-top:auto}
+.add:hover{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.looks{background:var(--ink);color:var(--paper)}
+.looks .sec-head{border-color:#55524c}
+.look-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.look{border:1px solid #55524c;background:#1b1b1b;overflow:hidden}
+.look-art{background:#292825;aspect-ratio:4/3;display:grid;place-items:center}
+.look-art svg{width:86%;height:86%}
+.look-cap{padding:12px 14px;font-family:"Courier New",monospace;font-size:11px;color:#c9c6bd;line-height:1.6}
+.look-cap b{color:var(--acid);display:block;margin-bottom:3px}
+.manifesto{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);border-top:2px solid var(--ink)}
+.manifesto h3{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(26px,3.6vw,42px);text-transform:uppercase;line-height:1;margin:0 0 14px}
+.manifesto p{font-size:14px;color:#45433e;margin:0 0 14px}
+.spec-row{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0;font-family:"Courier New",monospace;font-size:11px;text-transform:uppercase}
+.spec-row b{font-weight:700;color:var(--orange)}
+.drawer{position:fixed;top:0;right:-380px;width:min(380px,100%);height:100%;background:var(--paper);border-left:3px solid var(--ink);z-index:60;transition:right .25s;display:flex;flex-direction:column}
+.drawer.open{right:0}
+.drawer-head{background:var(--ink);color:var(--paper);padding:16px;display:flex;justify-content:space-between;align-items:center}
+.drawer-head b{font-family:Impact,"Arial Black",sans-serif;font-size:22px;letter-spacing:.02em;font-weight:400}
+.drawer-head button{background:var(--orange);border:none;color:var(--ink);width:30px;height:30px;cursor:pointer;font-weight:700}
+.drawer-body{padding:16px;flex:1;overflow:auto}
+.cart-item{border-bottom:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;gap:10px;font-family:"Courier New",monospace;font-size:11px}
+.cart-item button{border:none;background:transparent;color:var(--orange);cursor:pointer;font-weight:700;text-transform:uppercase;font-size:10px}
+.drawer-foot{padding:16px;border-top:2px solid var(--ink);background:var(--concrete)}
+.drawer-foot .mono{display:flex;justify-content:space-between;margin-bottom:12px;font-weight:700}
+.checkout{width:100%;background:var(--orange);border:2px solid var(--ink);padding:12px;font-family:"Courier New",monospace;font-size:11px;font-weight:700;text-transform:uppercase;cursor:pointer}
+.checkout:hover{background:var(--acid)}
+footer{background:var(--ink);color:#b8b5ad;border-top:6px solid var(--orange);padding:44px 0 24px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px;padding-bottom:26px;border-bottom:1px solid #45433e}
+footer h4{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--acid);margin:0 0 12px;font-weight:700}
+footer p,footer li{font-size:12px;margin:0 0 7px}
+footer ul{list-style:none;padding:0;margin:0}
+.foot-b{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:16px;font-family:"Courier New",monospace;font-size:10px;text-transform:uppercase;color:#8e8b84}
+@media(max-width:1000px){.products{grid-template-columns:repeat(2,1fr)}.hero-grid{grid-template-columns:1fr}.hero-visual{order:-1;min-height:220px}}
+@media(max-width:640px){.looks .look-grid{grid-template-columns:1fr}.manifesto{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}.products{gap:10px}.pbody{padding:10px}.art .tag{font-size:8px}.cd b{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="ticker"><div class="wrap"><span class="mono">DROP 07 / SIGNAL LOST · LIVE NOW</span><span class="mono">FREE SHIPPING OVER € 180 · NO RESTOCKS</span><span class="mono">WAREHOUSE: ROTTERDAM</span></div></div>
+<header><div class="wrap hrow">
+  <a class="logo" href="#top">STATIC<span>/</span>CLUB</a>
+  <nav><a href="#drop">The drop</a><a href="#looks">Look cards</a><a href="#manifesto">Manifesto</a><a href="#info">Info</a></nav>
+  <button class="cart-btn" type="button" id="cart-open">Cart [<span id="cart-n">0</span>]</button>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <span class="kicker">Limited edition · 400 units total</span>
+      <h1>Signal <em>Lost</em></h1>
+      <p>Eight pieces cut from deadstock workwear cloth and overdyed in small batches. Printed with the static pattern from an abandoned broadcast tower in the Dutch polders. Once the window closes, the screens are cleaned.</p>
+      <div class="cta-row"><a class="btn" href="#drop">Shop the drop</a><a class="btn out" href="#looks">View look cards</a></div>
+      <div class="countdown" id="countdown">
+        <div class="cd"><b id="cd-d">02</b><span>Days</span></div>
+        <div class="cd"><b id="cd-h">07</b><span>Hours</span></div>
+        <div class="cd"><b id="cd-m">42</b><span>Minutes</span></div>
+        <div class="cd"><b id="cd-s">18</b><span>Seconds</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <span class="stamp">NO REISSUE</span>
+      <svg viewBox="0 0 300 320" role="img" aria-label="STATIC/CLUB graphic hoodie illustration">
+        <path d="M78 62 L112 42 L150 64 L188 42 L222 62 L274 96 L252 168 L222 156 L222 282 L78 282 L78 156 L48 168 L26 96 Z" fill="#1b1b1b" stroke="#111" stroke-width="3"/>
+        <path d="M112 42 Q150 88 188 42" fill="none" stroke="#ff4d1c" stroke-width="4"/>
+        <path d="M118 152 L182 152 M118 166 L182 166 M118 180 L182 180" stroke="#d6e726" stroke-width="3"/>
+        <rect x="114" y="206" width="72" height="34" fill="#ff4d1c"/>
+        <text x="150" y="229" text-anchor="middle" fill="#111" font-family="Impact,Arial Black,sans-serif" font-size="18">STATIC</text>
+        <line x1="126" y1="256" x2="174" y2="256" stroke="#e6e4de" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+</div></section>
+
+<section id="drop"><div class="wrap">
+  <div class="sec-head"><div><span class="mono">01 / Available pieces</span><h2>Four pieces, one window</h2></div><span class="mono">Select size → add to cart</span></div>
+  <div class="products" id="products">
+    <article class="prod" data-id="hoodie" data-name="Static Hoodie" data-price="145"><div class="art"><span class="tag">120 made</span><svg viewBox="0 0 200 220"><path d="M52 42 L78 28 L100 44 L122 28 L148 42 L184 66 L168 120 L146 110 L146 196 L54 196 L54 110 L32 120 L16 66 Z" fill="#1b1b1b" stroke="#111" stroke-width="2"/><path d="M78 28 Q100 64 122 28" fill="none" stroke="#ff4d1c" stroke-width="3"/><rect x="72" y="126" width="56" height="38" fill="#ff4d1c"/><text x="100" y="150" text-anchor="middle" fill="#111" font-family="Impact,Arial Black,sans-serif" font-size="16">STATIC</text></svg></div>
+      <div class="pbody"><span class="mono">SC-07-01 / 480g fleece</span><h3>Static Hoodie</h3><p class="desc">Boxy heavyweight hoodie, reverse-weave cotton, screen-printed static bars across the chest.</p><div class="price">€ 145</div><div class="sizes"><button class="size sel" type="button">S</button><button class="size" type="button">M</button><button class="size" type="button">L</button><button class="size out" type="button">XL</button></div><button class="add" type="button">Add to cart +</button></div>
+    </article>
+    <article class="prod" data-id="tee" data-name="Signal Tee" data-price="58"><div class="art"><span class="tag">160 made</span><svg viewBox="0 0 200 220"><path d="M62 36 L84 24 L100 40 L116 24 L138 36 L176 56 L158 100 L142 92 L142 190 L58 190 L58 92 L42 100 L24 56 Z" fill="#e6e4de" stroke="#111" stroke-width="2"/><rect x="70" y="105" width="60" height="44" fill="#111"/><path d="M76 116 L124 116 M76 124 L124 124 M76 132 L124 132 M76 140 L124 140" stroke="#ff4d1c" stroke-width="2"/></svg></div>
+      <div class="pbody"><span class="mono">SC-07-02 / 240g jersey</span><h3>Signal Tee</h3><p class="desc">Washed bone-white jersey with a distorted frequency chart printed front and back.</p><div class="price">€ 58</div><div class="sizes"><button class="size sel" type="button">S</button><button class="size" type="button">M</button><button class="size" type="button">L</button><button class="size" type="button">XL</button></div><button class="add" type="button">Add to cart +</button></div>
+    </article>
+    <article class="prod" data-id="cargo" data-name="Deadstock Cargo" data-price="185"><div class="art"><span class="tag">70 made</span><svg viewBox="0 0 200 220"><path d="M62 22 L138 22 L146 92 L134 198 L108 198 L100 112 L92 198 L66 198 L54 92 Z" fill="#4b4a42" stroke="#111" stroke-width="2"/><rect x="56" y="106" width="30" height="34" fill="#3b3a33" stroke="#111"/><rect x="114" y="106" width="30" height="34" fill="#3b3a33" stroke="#111"/><rect x="62" y="22" width="76" height="12" fill="#d6e726"/></svg></div>
+      <div class="pbody"><span class="mono">SC-07-03 / ripstop</span><h3>Deadstock Cargo</h3><p class="desc">Relaxed two-pocket cargo in olive ripstop with an acid-yellow woven waist tab.</p><div class="price">€ 185</div><div class="sizes"><button class="size out" type="button">S</button><button class="size sel" type="button">M</button><button class="size" type="button">L</button><button class="size" type="button">XL</button></div><button class="add" type="button">Add to cart +</button></div>
+    </article>
+    <article class="prod" data-id="cap" data-name="Frequency Cap" data-price="42"><div class="art"><span class="tag">50 made</span><svg viewBox="0 0 200 220"><path d="M46 128 Q50 60 100 60 Q150 60 154 128 Z" fill="#111" stroke="#111" stroke-width="2"/><path d="M46 128 Q100 112 178 140 Q150 158 46 144 Z" fill="#ff4d1c" stroke="#111" stroke-width="2"/><text x="100" y="108" text-anchor="middle" fill="#d6e726" font-family="Impact,Arial Black,sans-serif" font-size="18">07</text></svg></div>
+      <div class="pbody"><span class="mono">SC-07-04 / twill</span><h3>Frequency Cap</h3><p class="desc">Six-panel black cotton twill cap with an orange brim and embroidered drop number.</p><div class="price">€ 42</div><div class="sizes"><button class="size sel" type="button">OS</button></div><button class="add" type="button">Add to cart +</button></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="looks" id="looks"><div class="wrap">
+  <div class="sec-head"><div><span class="mono">02 / Styling reference</span><h2>Worn together</h2></div><span class="mono">Shot on the Maasvlakte, October</span></div>
+  <div class="look-grid">
+    <div class="look"><div class="look-art"><svg viewBox="0 0 260 180"><rect width="260" height="180" fill="#33322e"/><path d="M0 128 L260 128 L260 180 L0 180 Z" fill="#23221f"/><circle cx="200" cy="44" r="18" fill="#ff4d1c"/><path d="M90 34 L110 24 L130 40 L150 24 L170 34 L196 54 L180 98 L162 90 L162 160 L98 160 L98 90 L80 98 L64 54 Z" fill="#111" stroke="#d6e726" stroke-width="2"/><rect x="106" y="92" width="48" height="22" fill="#ff4d1c"/></svg></div><div class="look-cap"><b>LOOK A / NIGHT SHIFT</b>Static Hoodie + Deadstock Cargo + Frequency Cap. Layered for a cold walk along the container cranes.</div></div>
+    <div class="look"><div class="look-art"><svg viewBox="0 0 260 180"><rect width="260" height="180" fill="#d8d5cd"/><path d="M0 118 L260 118 L260 180 L0 180 Z" fill="#b6b3a9"/><path d="M94 30 L114 20 L130 36 L146 20 L166 30 L194 50 L176 92 L160 84 L160 160 L100 160 L100 84 L84 92 L66 50 Z" fill="#f4f2ec" stroke="#111" stroke-width="2"/><rect x="108" y="86" width="44" height="26" fill="#111"/><path d="M108 92 L152 92 M108 99 L152 99" stroke="#ff4d1c" stroke-width="2"/></svg></div><div class="look-cap"><b>LOOK B / DAYLIGHT</b>Signal Tee worn loose over the cargo, with the hoodie tied at the waist.</div></div>
+    <div class="look"><div class="look-art"><svg viewBox="0 0 260 180"><rect width="260" height="180" fill="#1c1c1a"/><g stroke="#d6e726" stroke-width="1" opacity=".45"><line x1="0" y1="30" x2="260" y2="30"/><line x1="0" y1="60" x2="260" y2="60"/><line x1="0" y1="90" x2="260" y2="90"/><line x1="0" y1="120" x2="260" y2="120"/></g><path d="M92 36 L110 26 L130 42 L150 26 L168 36 L192 54 L178 96 L160 88 L160 156 L100 156 L100 88 L82 96 L68 54 Z" fill="#1b1b1b" stroke="#ff4d1c" stroke-width="2"/><text x="130" y="118" text-anchor="middle" fill="#d6e726" font-family="Impact,Arial Black,sans-serif" font-size="20">STATIC</text></svg></div><div class="look-cap"><b>LOOK C / FULL KIT</b>All four pieces together. The complete drop, numbered 001–050 only.</div></div>
+  </div>
+</div></section>
+
+<section id="manifesto"><div class="wrap manifesto">
+  <div><span class="mono" style="color:var(--orange)">03 / Why we made this</span><h3>We print until the screens wear out.</h3>
+    <p>STATIC/CLUB began as a late-night screen-printing room above a bicycle repair shop in Rotterdam. Every drop takes one cloth, one graphic, and one fixed number of garments. There are no seasonal previews, no waitlists, and no second runs.</p>
+    <p>The pattern on Drop 07 comes from a strip of analogue tape left near a transmitter outside Den Helder. We enlarged the interference until it became a stripe, then printed it in orange and acid yellow on whatever the dye vat gave us that week.</p>
+  </div>
+  <div>
+    <div class="spec-row"><span>Release</span><b>Drop 07 / Signal Lost</b></div>
+    <div class="spec-row"><span>Total units</span><b>400 numbered pieces</b></div>
+    <div class="spec-row"><span>Window closes</span><b id="close-note">In 2 days</b></div>
+    <div class="spec-row"><span>Production</span><b>Rotterdam, NL</b></div>
+    <div class="spec-row"><span>Cloth</span><b>Deadstock European mills</b></div>
+    <div class="spec-row"><span>Shipping</span><b>48h EU / 6 days worldwide</b></div>
+    <div class="spec-row"><span>Returns</span><b>14 days, unworn with tags</b></div>
+    <div class="spec-row"><span>Restocks</span><b>None. Ever.</b></div>
+  </div>
+</div></section>
+</main>
+
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="drawer-head"><b>YOUR CART</b><button type="button" id="cart-close">×</button></div>
+  <div class="drawer-body" id="cart-items"><p class="mono" style="color:#666">Nothing in the bag yet. Pick a size from the drop.</p></div>
+  <div class="drawer-foot"><div class="mono"><span>SUBTOTAL</span><span id="cart-total">€ 0</span></div><button class="checkout" type="button" id="checkout">Reserve bag →</button><p class="mono" id="checkout-msg" style="margin:10px 0 0;font-size:10px;color:#555"></p></div>
+</aside>
+
+<footer id="info"><div class="wrap">
+  <div class="foot-grid">
+    <div><h4>STATIC/CLUB</h4><p>Small-run garments printed in Rotterdam from deadstock cloth. Four drops a year, no restocks, no archive sales.</p><p>Keileweg 22, 3029 BS Rotterdam, Netherlands</p></div>
+    <div><h4>Drop</h4><ul><li><a href="#drop">Shop Drop 07</a></li><li><a href="#looks">Look cards</a></li><li><a href="#manifesto">Production ledger</a></li><li>Sizing chart · chest / length in cm</li></ul></div>
+    <div><h4>Contact</h4><ul><li>Studio · Tue–Fri, 12:00–18:00</li><li>Orders dispatched within 48 hours</li><li>Questions: studio@staticclub.example</li><li>All pieces ship in unbleached paper</li></ul></div>
+  </div>
+  <div class="foot-b"><span>© STATIC/CLUB · Rotterdam</span><span>Drop 07 · 400 pieces · No reissue</span></div>
+</div></footer>
+<script>
+(function(){
+  var end=Date.now()+((2*24+7)*3600+42*60+18)*1000;
+  function pad(n){return n<10?'0'+n:''+n}
+  function tick(){
+    var left=Math.max(0,end-Date.now()), s=Math.floor(left/1000);
+    document.getElementById('cd-d').textContent=pad(Math.floor(s/86400));
+    document.getElementById('cd-h').textContent=pad(Math.floor(s%86400/3600));
+    document.getElementById('cd-m').textContent=pad(Math.floor(s%3600/60));
+    document.getElementById('cd-s').textContent=pad(s%60);
+    document.getElementById('close-note').textContent='In '+Math.floor(s/86400)+' days, '+Math.floor(s%86400/3600)+' hours';
+  }
+  tick();setInterval(tick,1000);
+  var products=document.getElementById('products'), cart=[];
+  products.addEventListener('click',function(e){
+    var p=e.target.closest('.prod');if(!p)return;
+    var s=e.target.closest('.size');
+    if(s){
+      if(s.classList.contains('out'))return;
+      p.querySelectorAll('.size').forEach(function(x){x.classList.remove('sel')});
+      s.classList.add('sel');return;
+    }
+    if(e.target.closest('.add')){
+      var size=p.querySelector('.size.sel');
+      if(!size){alert('Choose a size first.');return;}
+      cart.push({id:p.dataset.id,name:p.dataset.name,price:+p.dataset.price,size:size.textContent});
+      renderCart();p.querySelector('.add').textContent='Added ✓';
+      setTimeout(function(){p.querySelector('.add').textContent='Add to cart +'},900);
+    }
+  });
+  function renderCart(){
+    document.getElementById('cart-n').textContent=cart.length;
+    var box=document.getElementById('cart-items'), total=0;
+    if(!cart.length){box.innerHTML='<p class="mono" style="color:#666">Nothing in the bag yet. Pick a size from the drop.</p>';}
+    else{
+      box.innerHTML='';
+      cart.forEach(function(it,i){
+        total+=it.price;
+        var d=document.createElement('div');d.className='cart-item';
+        d.innerHTML='<span><b>'+it.name+'</b><br>SIZE '+it.size+' · € '+it.price+'</span><button type="button" data-i="'+i+'">Remove</button>';
+        box.appendChild(d);
+      });
+    }
+    document.getElementById('cart-total').textContent='€ '+total;
+    document.getElementById('checkout-msg').textContent='';
+  }
+  document.getElementById('cart-items').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-i]');if(!b)return;
+    cart.splice(+b.dataset.i,1);renderCart();
+  });
+  var drawer=document.getElementById('drawer');
+  document.getElementById('cart-open').addEventListener('click',function(){drawer.classList.add('open')});
+  document.getElementById('cart-close').addEventListener('click',function(){drawer.classList.remove('open')});
+  document.getElementById('checkout').addEventListener('click',function(){
+    if(!cart.length){document.getElementById('checkout-msg').textContent='Your bag is empty.';return;}
+    document.getElementById('checkout-msg').textContent='Bag reserved for 15 minutes: '+cart.length+' piece(s). Continue in the studio checkout.';
+  });
+})();
+</script>
+</body>
+</html>

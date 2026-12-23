@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endgame Society</title>
+<style>
+:root{--paper:#f5f1e6;--card:#fffdf7;--ink:#2b211b;--muted:#71665c;--line:#d8cebb;--walnut:#4a3528;--ox:#7e2e2c;--brass:#ad8549}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{background:var(--walnut);color:var(--paper);border-bottom:3px solid var(--brass)}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--paper)}
+.brand svg{width:36px;height:36px}
+.brand b{font-size:1.35rem;font-weight:400;letter-spacing:.06em}
+.brand small{display:block;font-family:ui-monospace,monospace;font-size:.6rem;letter-spacing:.14em;color:#cbbba8;text-transform:uppercase}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:#d8cab8;text-decoration:none;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-family:ui-monospace,monospace;border-bottom:2px solid transparent;padding-bottom:3px}
+nav a:hover,nav a.on{color:#fff;border-color:var(--brass)}
+.hero{padding:38px 0 30px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:end}
+.kicker{color:var(--ox)}
+h1{font-size:clamp(2.3rem,5.5vw,3.8rem);font-weight:400;line-height:1.03;margin:8px 0 12px}
+.lead{color:var(--muted);max-width:52ch;margin:0}
+.clubstats{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end}
+.clubstats div{border-top:2px solid var(--brass);padding-top:8px}
+.clubstats b{display:block;font-family:ui-monospace,monospace;font-size:1.2rem;font-weight:400}
+.clubstats span{color:var(--muted)}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:9px;margin-bottom:18px}
+h2{font-weight:400;font-size:1.6rem;margin:0}
+.sec-head span{color:var(--muted)}
+.studybar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 13px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.68rem;letter-spacing:.07em;text-transform:uppercase}
+.chip.on{background:var(--ox);color:var(--paper);border-color:var(--ox)}
+.study{display:grid;grid-template-columns:minmax(0,480px) 1fr;gap:26px;align-items:start}
+.board-wrap{background:var(--card);border:1px solid var(--line);padding:10px;box-shadow:6px 6px 0 #e6decc}
+.board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1/1;border:2px solid var(--walnut)}
+.sq{display:flex;align-items:center;justify-content:center;font-size:clamp(1.3rem,4vw,2.5rem);line-height:1;cursor:pointer;user-select:none}
+.sq.light{background:#f0e6d2}.sq.dark{background:#b69b76}
+.sq.sel{outline:3px solid var(--ox);outline-offset:-3px}
+.sq.legal:after{content:"";width:24%;height:24%;border-radius:50%;background:rgba(126,46,44,.55)}
+.sq.last{box-shadow:inset 0 0 0 3px rgba(173,133,73,.8)}
+.piece.w{color:#fbf8f0;text-shadow:0 1px 2px #2b211b,1px 0 2px #2b211b,-1px 0 2px #2b211b}
+.piece.b{color:#231a14}
+.coords{display:flex;justify-content:space-between;margin-top:8px;color:var(--muted)}
+.panel{background:var(--card);border:1px solid var(--line);padding:20px}
+.panel h3{font-weight:400;font-size:1.25rem;margin:0 0 6px}
+.panel p{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.panel .target{background:#ebe3d1;border-left:3px solid var(--ox);padding:9px 12px;font-size:.85rem;margin-bottom:14px}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.coach{min-height:3em;border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:.9rem}
+.moves{border-top:1px solid var(--line);margin-top:14px;padding-top:10px;font-family:ui-monospace,monospace;font-size:.75rem;color:var(--muted)}
+.moves div{padding:4px 0;border-bottom:1px dashed var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th{text-align:left;font-weight:400;color:var(--muted);border-bottom:1px solid var(--ink);padding:8px 6px}
+td{padding:10px 6px;border-bottom:1px solid var(--line)}
+footer{background:var(--walnut);color:#d8cab8;padding:30px 0;font-size:.82rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.foot b{font-weight:400;color:#fff;font-size:1.15rem}.foot a{color:#d8cab8;text-decoration:none;display:block;margin:5px 0}.foot p{margin:8px 0}
+@media(max-width:900px){.study,.two,.foot{grid-template-columns:1fr}.hero-grid{grid-template-columns:1fr}.clubstats{justify-content:flex-start}}
+@media(max-width:480px){.wrap{padding:0 15px}.mast{padding:12px 0}nav{gap:12px}.hero{padding:26px 0}.sq{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <a class="brand" href="#top"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M13 32h16l-2-6H15l-2 6ZM16 26c-2-5 0-9 3-11l-2-5 4 2 5-2-1 5c4 3 5 7 3 11H16Z" stroke="#ad8549" stroke-width="1.5" fill="#4a3528"/><circle cx="23" cy="14" r="1" fill="#f5f1e6"/></svg><span><b>Endgame Society</b><small>Chess rooms &amp; study evenings · Founded 1962</small></span></a>
+  <nav><a href="#board" class="on">Study Board</a><a href="#club">The Club</a><a href="#calendar">Calendar</a><a href="#join">Join</a></nav>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap hero-grid"><div>
+  <div class="mono kicker">Study No. 07 · White to move</div>
+  <h1>The quiet part of the game.</h1>
+  <p class="lead">When only a few pieces remain, every square becomes a question. Set up a position on the board, work out the move, and compare your line with the society's study note.</p>
+</div><div class="clubstats"><div><b>1962</b><span class="mono">Founded</span></div><div><b>3</b><span class="mono">Study positions</span></div><div><b>Tue</b><span class="mono">Club night</span></div></div></div></div>
+<section class="wrap" id="board"><div class="sec-head"><h2>Playable study board</h2><span class="mono">CLICK A WHITE PIECE, THEN A DESTINATION</span></div>
+  <div class="studybar" id="presets"></div>
+  <div class="study"><div class="board-wrap"><div class="board" id="chessBoard"></div><div class="coords mono"><span>a · b · c · d · e · f · g · h</span><span id="turnLabel">WHITE TO MOVE</span></div></div>
+  <div class="panel"><span class="mono" style="color:var(--ox)" id="studyNum">STUDY 01</span><h3 id="studyTitle">The Back-Rank Corridor</h3><p id="studyPrompt">White has a rook on the open file and the black king is boxed in by its own pawns. Find the finishing move.</p>
+    <div class="target"><b>Coach's note:</b> <span id="studyHint">Look to the far end of the a-file.</span></div>
+    <div class="controls"><button class="chip" id="resetBtn">↺ Reset position</button><button class="chip" id="hintBtn">Show first move</button></div>
+    <div class="coach" id="coach">Select a white piece to begin. Legal piece moves are marked with a small dot.</div>
+    <div class="moves" id="moves"></div>
+  </div></div>
+</section>
+<section class="wrap" id="club"><div class="two">
+  <div><div class="sec-head"><h2>The club rooms</h2><span class="mono">ABOVE THE OLD POST OFFICE</span></div>
+    <p style="font-size:.94rem;color:#555046">The Endgame Society meets on Tuesday evenings in a long first-floor room with twelve boards, two stoves and a shelf of endgame monographs that nobody is allowed to borrow home. We study positions rather than play blitz: set up a diagram, argue about candidate moves for twenty minutes, then play the line out on the board.</p>
+    <p style="font-size:.9rem;color:var(--muted)">Beginners sit beside stronger players without ceremony. Tea is brewed at half past seven and the room closes at eleven.</p>
+  </div>
+  <div id="calendar"><div class="sec-head"><h2>December calendar</h2><span class="mono">2026</span></div>
+    <table><thead><tr><th>Date</th><th>Meeting</th><th>Time</th></tr></thead><tbody>
+      <tr><td class="mono">01 DEC</td><td>Rook &amp; pawn endings</td><td class="mono">19:30</td></tr>
+      <tr><td class="mono">08 DEC</td><td>Study night · three positions</td><td class="mono">19:30</td></tr>
+      <tr><td class="mono">15 DEC</td><td>Clock simultaneous display</td><td class="mono">19:00</td></tr>
+      <tr><td class="mono">22 DEC</td><td>Mince pies &amp; miniature games</td><td class="mono">19:30</td></tr>
+      <tr><td class="mono">29 DEC</td><td>No meeting · winter recess</td><td class="mono">—</td></tr>
+    </tbody></table>
+  </div>
+</div></section>
+<section class="wrap" id="join"><div class="sec-head"><h2>Membership</h2><span class="mono">NO RATING REQUIRED</span></div>
+  <div class="two"><div class="panel"><h3>What a season includes</h3><p>Twenty-two Tuesday evenings, access to the lending shelf, entry to the annual club championship and first refusal on seats at the spring weekend away.</p><div class="mono" style="color:var(--ox)">£36 PER YEAR · £2 GUEST NIGHT</div></div><div class="panel"><h3>Find the door</h3><p>The society meets at 4 Post Office Lane, upstairs, through the green courtyard gate. Ring the bell marked “Endgame” if the outer door is shut.</p><div class="mono" style="color:var(--ox)">SECRETARY: MR. A. WHITTLE</div></div></div>
+</section>
+</main>
+<footer><div class="wrap foot"><div><b>Endgame Society</b><p>4 Post Office Lane, upstairs, Durham.<br>Tuesdays 19:30–23:00 · Guests always welcome.</p></div><div><b class="mono">Inside</b><a href="#board">Study board</a><a href="#club">Club rooms</a><a href="#calendar">Calendar</a></div><div><b class="mono">Colophon</b><p>Set in walnut and oxblood with wooden-square diagrams. Study positions are illustrative teaching exercises, not composed problems.</p></div></div></footer>
+<script>(function(){
+var presets=[
+ {name:"01 · Back-Rank Corridor",title:"The Back-Rank Corridor",prompt:"White has a rook on the open a-file and the black king is tucked into the corner behind its own pawns. Find the finishing move.",hint:"The rook can reach the far end of the board in one move.",target:"Ra1→a8",note:"The final move is Ra1–a8: the rook sweeps the eighth rank, and the black king on h8 has no square because g7 and h7 are occupied by its own pawns.",board:[".......k","......pp","........","........","........","........",".....PPP","R.....K."]},
+ {name:"02 · The Queen's Step",title:"The Queen's Step",prompt:"The black king has sheltered behind three pawns, but the eighth rank has a single unguarded entry. Find the finishing move.",hint:"The queen travels down the d-file to the last rank.",target:"Qd1→d8",note:"Qd1–d8 ends the game at once: the queen covers f8, g8 and h8 along the rank while the black pawns seal every flight square.",board:["......k.","........","........","........","........","........",".....ppp","...Q...K"]},
+ {name:"03 · The Knight's Plate",title:"The Knight's Plate",prompt:"A black queen stands where a knight can reach it, and the black king waits nearby. Find the move that wins material cleanly.",hint:"Knights jump over the intervening pawn.",target:"Ne4→d6",note:"Ne4–d6 takes the queen outright; the knight lands on d6 protected by nothing, but black cannot recapture with the king from g8.",board:["......k.","........","...q....","........","....N...","..P.....","........","......K."]}
+];
+var cur=0,board=[],sel=null,legal=[],moves=[],last=null,solved=false;
+function load(i){cur=i;var p=presets[i];board=p.board.map(function(r){return r.split("")});sel=null;legal=[];moves=[];last=null;solved=false;
+ document.getElementById("studyNum").textContent="STUDY 0"+(i+1);document.getElementById("studyTitle").textContent=p.title;document.getElementById("studyPrompt").textContent=p.prompt;document.getElementById("studyHint").textContent=p.hint;
+ document.getElementById("coach").textContent="Select a white piece to begin. Legal piece moves are marked with a small dot.";
+ document.getElementById("presets").innerHTML=presets.map(function(x,j){return '<button class="chip '+(j===i?"on":"")+'" data-i="'+j+'">'+x.name+'</button>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("#presets .chip"),function(b){b.onclick=function(){load(+b.getAttribute("data-i"))}});
+ render();
+}
+function path(dir,r,c,dr,dc,max){var out=[],i=1;while(true){var nr=r+dr*i,nc=c+dc*i;if(nr<0||nr>7||nc<0||nc>7||i>max)break;var t=board[nr][nc];if(t!=="."&&(t===t.toUpperCase()))break;out.push([nr,nc]);if(t!==".")break;i++}return out}
+function movesFor(r,c){var p=board[r][c],out=[],dr,dc;if(p===".")return out;var white=p===p.toUpperCase();
+ if(p.toLowerCase()==="p"){var d=white?-1:1,start=white?6:1;if(board[r+d]&&board[r+d][c]===".")out.push([r+d,c]);if(r===start&&board[r+2*d][c]===".")out.push([r+2*d,c]);[-1,1].forEach(function(x){if(c+x>=0&&c+x<8&&board[r+d][c+x]!=="."&&(board[r+d][c+x]===board[r+d][c+x].toUpperCase())!==white)out.push([r+d,c+x])})}
+ else if(p.toLowerCase()==="n"){[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(function(v){var nr=r+v[0],nc=c+v[1];if(nr>=0&&nr<8&&nc>=0&&nc<8&&(board[nr][nc]==="."||(board[nr][nc]===board[nr][nc].toUpperCase())!==white))out.push([nr,nc])})}
+ else if(p.toLowerCase()==="k"){for(var a=-1;a<=1;a++)for(var b=-1;b<=1;b++){if(!a&&!b)continue;var nr=r+a,nc=c+b;if(nr>=0&&nr<8&&nc>=0&&nc<8&&(board[nr][nc]==="."||(board[nr][nc]===board[nr][nc].toUpperCase())!==white))out.push([nr,nc])}}
+ else{var dirs=[];if(p.toLowerCase()==="r"||p.toLowerCase()==="q")dirs=dirs.concat([[-1,0],[1,0],[0,-1],[0,1]]);if(p.toLowerCase()==="b"||p.toLowerCase()==="q")dirs=dirs.concat([[-1,-1],[-1,1],[1,-1],[1,1]]);dirs.forEach(function(d){path(d[0],r,c,d[0],d[1],7).forEach(function(x){var t=board[x[0]][x[1]];if(t==="."||(t===t.toUpperCase())!==white)out.push(x)})})}
+ return out;
+}
+function sqName(r,c){return "abcdefgh"[c]+(8-r)}
+function render(){
+ document.getElementById("chessBoard").innerHTML="";
+ for(var r=0;r<8;r++)for(var c=0;c<8;c++){
+  var p=board[r][c],el=document.createElement("div");
+  el.className="sq "+(r+c)%2===0?"":"";
+  el.className="sq "+((r+c)%2===0?"light":"dark")+(sel&&sel[0]===r&&sel[1]===c?" sel":"")+(last&&last[0]===r&&last[1]===c?" last":"");
+  if(legal.some(function(x){return x[0]===r&&x[1]===c}))el.className+=" legal";
+  el.setAttribute("data-r",r);el.setAttribute("data-c",c);
+  var glyph={"K":"♔","Q":"♕","R":"♖","B":"♗","N":"♘","P":"♙","k":"♚","q":"♛","r":"♜","b":"♝","n":"♞","p":"♟"}[p]||"";
+  if(glyph){var s=document.createElement("span");s.className="piece "+(p===p.toUpperCase()?"w":"b");s.textContent=glyph;el.appendChild(s)}
+  document.getElementById("chessBoard").appendChild(el);
+ }
+ Array.prototype.forEach.call(document.querySelectorAll(".sq"),function(el){el.onclick=function(){
+  var r=+el.getAttribute("data-r"),c=+el.getAttribute("data-c"),p=board[r][c];
+  if(sel&&legal.some(function(x){return x[0]===r&&x[1]===c})){
+   var from=sqName(sel[0],sel[1]),to=sqName(r,c),piece=board[sel[0]][sel[1]],cap=board[r][c]!==".";
+   board[r][c]=piece;board[sel[0]][sel[1]]=".";last=[r,c];sel=null;legal=[];
+   var notation=(piece==="P"&&cap?from[0]+"x":"")+piece.toUpperCase()+(cap?"×":"")+to;
+   moves.unshift(notation+(piece==="P"&&cap?" (pawn takes)":""));
+   if(piece+from+"→"+to===presets[cur].target){solved=true;document.getElementById("coach").textContent="✓ "+presets[cur].note}
+   else{document.getElementById("coach").textContent="Legal move played, but not the study line. Reset the position and look again at "+presets[cur].hint.toLowerCase()}
+   document.getElementById("moves").innerHTML=moves.map(function(m){return "<div>"+m+"</div>"}).join("");
+   render();return;
+  }
+  if(p!=="."&&p===p.toUpperCase()&&!solved){sel=[r,c];legal=movesFor(r,c);document.getElementById("coach").textContent=board[r][c]==="K"?"King selected — choose a neighbouring square.":"Piece on "+sqName(r,c)+" selected — choose one of the marked squares.";render()}
+  else{sel=null;legal=[];render()}
+ }});
+}
+document.getElementById("resetBtn").onclick=function(){load(cur)};
+document.getElementById("hintBtn").onclick=function(){document.getElementById("coach").textContent="First move of the study: "+presets[cur].target+" — set it up on the board."};
+document.querySelectorAll("nav a").forEach(function(a){a.onclick=function(){document.querySelectorAll("nav a").forEach(function(x){x.classList.remove("on")});a.classList.add("on")}});
+load(0);
+})();</script>
+</body>
+</html>

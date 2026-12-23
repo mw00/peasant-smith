@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shutter &amp; Grain</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f4f1e8;color:#222220;font-family:"Times New Roman",Times,serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.sans{font-family:Helvetica,Arial,sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+header{background:#222220;color:#f4f1e8;border-bottom:3px solid #b08a49;position:sticky;top:0;z-index:20}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.brand b{font-size:22px;font-weight:normal;letter-spacing:.02em;display:block}
+.brand small{font-size:9px;color:#b7ad99;letter-spacing:.18em;text-transform:uppercase;font-family:Helvetica,Arial,sans-serif}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-family:Helvetica,Arial,sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+nav a{border-bottom:1px solid transparent;padding:3px 0}
+nav a:hover{border-color:#b08a49;color:#d9ba7e}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;padding:60px 0 52px;border-bottom:1px solid #cfc7b6;align-items:center}
+.hero h1{font-size:clamp(36px,5.6vw,64px);font-weight:normal;line-height:1.03;margin:12px 0 18px;letter-spacing:-.02em}
+.hero h1 em{color:#5e6b4f;font-style:italic}
+.hero p{font-size:16.5px;color:#55534c;max-width:46ch;margin:0 0 24px}
+.btn{display:inline-block;border:1px solid #222220;background:none;padding:10px 18px;cursor:pointer;color:#222220;font-family:Helvetica,Arial,sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.btn:hover{background:#222220;color:#f4f1e8}
+.btn.brass{background:#b08a49;border-color:#b08a49;color:#1c1a17}
+.btn.brass:hover{background:#99743a}
+.plate{background:#e7e2d5;border:1px solid #c8c0ad;padding:22px;position:relative;box-shadow:8px 8px 0 #dad3c2}
+.plate .sans{color:#7d7567;position:absolute;top:12px;left:18px}
+.plate svg{display:block;width:100%;height:auto;margin-top:16px}
+.plate .cap{margin-top:10px;font-size:12px;font-style:italic;color:#6d675b;text-align:center}
+.section{padding:56px 0;border-bottom:1px solid #cfc7b6}
+.shead{margin-bottom:24px}
+.shead h2{font-weight:normal;font-size:clamp(25px,3.5vw,38px);margin:6px 0 0}
+.tl{display:flex;gap:8px;flex-wrap:wrap;border-bottom:2px solid #222220;padding-bottom:14px;margin-bottom:24px}
+.tl button{border:1px solid #bcb3a0;background:none;padding:9px 16px;cursor:pointer;font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.12em;color:#55534c}
+.tl button.on,.tl button:hover{background:#222220;color:#f4f1e8;border-color:#222220}
+.specimen{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:start}
+.spec-art{background:#e7e2d5;border:1px solid #c8c0ad;min-height:270px;display:grid;place-items:center;padding:18px}
+.spec-art svg{width:100%;max-width:300px;height:auto}
+.spec-info h3{font-size:32px;font-weight:normal;margin:4px 0 6px}
+.spec-info .curator{font-style:italic;color:#5e6b4f;font-size:15px;margin:0 0 18px}
+table.spec{width:100%;border-collapse:collapse;font-family:Helvetica,Arial,sans-serif;font-size:12px}
+table.spec td{padding:8px 0;border-bottom:1px solid #d5cdbc}
+table.spec td:first-child{letter-spacing:.14em;text-transform:uppercase;font-size:9px;color:#7d7567;width:34%}
+.scale{margin-top:18px;background:#222220;color:#f4f1e8;padding:12px 15px;font-family:Helvetica,Arial,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.exhibitions{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.exh{border-top:3px solid #5e6b4f;padding-top:14px}
+.exh .sans{color:#b08a49}
+.exh h3{font-size:22px;font-weight:normal;margin:7px 0}
+.exh p{font-size:14px;color:#55534c}
+.exh .room{font-family:Helvetica,Arial,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#7d7567}
+.entry{background:#e7e2d5;border:1px solid #c8c0ad;padding:22px;margin-top:26px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.entry p{margin:4px 0 0;font-size:14px;color:#55534c}
+#entryMsg{display:none;margin-top:12px;padding:10px 14px;background:#e1e8dc;border-left:3px solid #5e6b4f;font-size:13px;color:#34442c}
+footer{background:#222220;color:#e7e2d5;padding:40px 0 24px;font-family:Helvetica,Arial,sans-serif;font-size:12px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+footer h4{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#d9ba7e;margin:0 0 10px}
+footer p{color:#b7ad99;margin:0 0 8px;font-family:"Times New Roman",serif;font-size:13.5px}
+footer a{border-bottom:1px dotted #8c8272}
+.fbot{border-top:1px solid #3d3b35;margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#8c8272}
+@media(max-width:880px){.hero,.specimen,.exhibitions,.foot{grid-template-columns:1fr}.section{padding:42px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#b08a49" stroke-width="1.5"/><g fill="#f4f1e8"><path d="M16 4l4 9-4 3-4-3z"/><path d="M28 16l-9 4-3-4 3-4z"/><path d="M16 28l-4-9 4-3 4 3z"/><path d="M4 16l9-4 3 4-3 4z"/></g><circle cx="16" cy="16" r="3" fill="#222220"/></svg><span><b>Shutter &amp; Grain</b><small>Museum of Photographic Apparatus</small></span></a>
+  <nav><a href="#timeline">Collection timeline</a><a href="#exhibitions">Exhibitions</a><a href="#visit">Visit</a></nav>
+</div></header>
+<main id="top">
+<section class="wrap hero">
+  <div><div class="sans" style="color:#5e6b4f">Permanent collection · Gallery I–IV</div>
+  <h1>A history told in <em>light-tight boxes.</em></h1>
+  <p>From brass wet-plate cameras to pocket rangefinders, our collection traces how people learned to hold a moment still. Two hundred and eighty apparatus, all catalogued and many still capable of making a picture.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn brass" href="#timeline">Walk the timeline</a><a class="btn" href="#exhibitions">Current exhibitions</a></div></div>
+  <div class="plate"><div class="sans">Plate 01 · Field camera, c. 1898</div>
+    <svg viewBox="0 0 380 220" aria-hidden="true"><g fill="none" stroke="#3a3831" stroke-width="1.7"><rect x="34" y="96" width="126" height="86" fill="#8b6b45"/><rect x="46" y="108" width="102" height="62" fill="#a88a60"/><path d="M160 86l84-34 84 34v112l-84 34-84-34z" fill="#4a3c2c"/><path d="M160 86l84 34 84-34M244 120v112" /><path d="M244 52v-20M226 32h36"/><rect x="292" y="128" width="60" height="40" fill="#d8cfb9"/><path d="M200 198l-24 22M288 198l24 22"/><circle cx="244" cy="136" r="18" fill="#222220" stroke="#b08a49"/><circle cx="244" cy="136" r="9" fill="#3f4a45"/></g></svg>
+    <div class="cap">Mahogany field camera with folded bellows and brass barrel lens</div>
+  </div>
+</section>
+<section class="section" id="timeline"><div class="wrap">
+  <div class="shead"><div class="sans" style="color:#5e6b4f">01 / The collection</div><h2>Five stops along the timeline</h2></div>
+  <div class="tl" id="tl"><button class="on" data-y="0">1888</button><button data-y="1">1925</button><button data-y="2">1948</button><button data-y="3">1959</button><button data-y="4">1977</button></div>
+  <div class="specimen">
+    <div class="spec-art" id="specArt" aria-label="Camera illustration"></div>
+    <div class="spec-info"><div class="sans" id="sEra" style="color:#b08a49">Specimen 001 · 1888</div><h3 id="sName">The Detective Box</h3><p class="curator" id="sNote">“A wooden box small enough to tuck under a coat, and heavy enough to make a satchel feel honest.”</p>
+      <table class="spec"><tbody><tr><td>Format</td><td id="tFormat">Roll film, 120</td></tr><tr><td>Shutter</td><td id="tShutter">Single rotary, 1/25 s</td></tr><tr><td>Lens</td><td id="tLens">Meniscus, f/11 fixed</td></tr><tr><td>Body</td><td id="tBody">Walnut, leatherette, brass fittings</td></tr><tr><td>Maker</td><td id="tMaker">Holt &amp; Sons, London</td></tr><tr><td>On display</td><td id="tDisplay">Gallery I, case 3</td></tr></tbody></table>
+      <div class="scale"><span id="sFoot">Accession 1984.112 · Gift of the Holt family</span><span id="sCount">01 / 05</span></div>
+    </div>
+  </div>
+</div></section>
+<section class="section" id="exhibitions"><div class="wrap">
+  <div class="shead"><div class="sans" style="color:#5e6b4f">02 / Currently on view</div><h2>Exhibition notes</h2></div>
+  <div class="exhibitions">
+    <article class="exh"><div class="sans">Until 14 March</div><h3>The Quiet Tripod</h3><p>Studio portraits made between 1900 and 1930, displayed alongside the heavy wooden cameras and glass plates that produced them. Includes a working darkroom lantern.</p><div class="room">Gallery I · 22 works</div></article>
+    <article class="exh"><div class="sans">Until 2 May</div><h3>Pocket &amp; Purse</h3><p>Small cameras that travelled in coat pockets and handbags, with the snapshots their owners kept in biscuit tins. Admission free on Thursday afternoons.</p><div class="room">Gallery II · 41 works</div></article>
+    <article class="exh"><div class="sans">From 20 February</div><h3>Repairing the Shutter</h3><p>Our conservators open four cameras a week in view of the public, demonstrating spring tension, bellows stitching and the delicate art of cleaning an old lens.</p><div class="room">Conservation bench · Wed–Fri</div></article>
+  </div>
+  <div class="entry"><div><div class="sans" style="color:#5e6b4f">Plan your visit</div><p>Timed entry every half hour, or walk in on weekday mornings. The reading room holds 1,400 bound volumes and 60,000 negatives.</p></div><button class="btn brass" id="entryBtn">Reserve a timed entry</button></div>
+  <div id="entryMsg" role="status"></div>
+</div></section>
+</main>
+<footer id="visit"><div class="wrap"><div class="foot">
+  <div><h4>Shutter &amp; Grain</h4><p>19 Lens Street, Bloomsbury<br>London WC1B 3PA</p><p>Tue–Sun 10:00–17:30 · Closed Mondays</p></div>
+  <div><h4>Collections</h4><p><a href="#timeline">Apparatus timeline</a><br><a href="#exhibitions">Exhibitions</a><br><a href="#top">Return to top</a></p></div>
+  <div><h4>Conservation &amp; loans</h4><p>We accept apparatus on long loan and advise on safe storage of glass plates and cellulose film. Please write to the registrar before bringing an object through the door.</p></div>
+</div><div class="fbot"><span>Collected, conserved, photographed</span><span>© Shutter &amp; Grain · Accession ledger 2026</span></div></div></footer>
+<script>(()=>{
+  var specs=[
+    {era:'Specimen 001 · 1888',name:'The Detective Box',note:'“A wooden box small enough to tuck under a coat, and heavy enough to make a satchel feel honest.”',format:'Roll film, 120',shutter:'Single rotary, 1/25 s',lens:'Meniscus, f/11 fixed',body:'Walnut, leatherette, brass fittings',maker:'Holt & Sons, London',display:'Gallery I, case 3',foot:'Accession 1984.112 · Gift of the Holt family',
+      svg:'<svg viewBox="0 0 300 190" aria-hidden="true"><rect x="75" y="42" width="150" height="120" rx="4" fill="#7a5638" stroke="#3a2a1b" stroke-width="2"/><rect x="90" y="58" width="120" height="88" fill="#4b3827" stroke="#b08a49"/><circle cx="150" cy="102" r="28" fill="#222220" stroke="#b08a49" stroke-width="3"/><circle cx="150" cy="102" r="13" fill="#3b4a44"/><rect x="132" y="24" width="36" height="18" fill="#b08a49"/><rect x="104" y="34" width="14" height="8" fill="#b08a49"/><path d="M82 148h136" stroke="#b08a49" stroke-width="2"/></svg>'},
+    {era:'Specimen 047 · 1925',name:'Folding Bellows Camera',note:'“The accordion pleats folds flat against an oak panel; a whole landscape fits into a briefcase.”',format:'Plate, 9 × 12 cm',shutter:'Compur leaf, 1–1/100 s',lens:'Anastigmat, f/4.5, 135 mm',body:'Teak, red leather bellows',maker:'Voge & Co., Dresden',display:'Gallery I, case 7',foot:'Accession 1991.047 · Bequest of E. Rowe',
+      svg:'<svg viewBox="0 0 300 190" aria-hidden="true"><rect x="36" y="56" width="86" height="96" fill="#8a623e" stroke="#3a2a1b" stroke-width="2"/><path d="M122 62l74-18v122l-74-18z" fill="#8b352c" stroke="#3a2a1b" stroke-width="2"/><path d="M138 58v108M156 54v116M174 50v124" stroke="#c98b78"/><rect x="196" y="44" width="66" height="120" fill="#5b422b" stroke="#3a2a1b" stroke-width="2"/><circle cx="229" cy="104" r="24" fill="#222220" stroke="#b08a49" stroke-width="3"/><circle cx="229" cy="104" r="10" fill="#3b4a44"/></svg>'},
+    {era:'Specimen 109 · 1948',name:'The Twin-Lens Reflex',note:'“You look down into a waist-level square of ground glass, and the world arrives upside down until you learn to trust it.”',format:'Roll film, 120 · 6 × 6 cm',shutter:'Synchro-Compur, 1–1/500 s',lens:'Taking f/3.5, viewing f/2.8',body:'Die-cast alloy, black leatherette',maker:'Heinrich Optical Works',display:'Gallery II, case 2',foot:'Accession 2003.109 · Purchased with bequest',
+      svg:'<svg viewBox="0 0 300 190" aria-hidden="true"><rect x="92" y="24" width="116" height="144" rx="5" fill="#3b3936" stroke="#1c1b19" stroke-width="2"/><rect x="104" y="32" width="92" height="36" fill="#222220" stroke="#b08a49"/><circle cx="150" cy="50" r="14" fill="#39423e" stroke="#b08a49"/><circle cx="150" cy="116" r="34" fill="#222220" stroke="#b08a49" stroke-width="3"/><circle cx="150" cy="116" r="16" fill="#3b4a44"/><rect x="104" y="156" width="92" height="8" fill="#b08a49"/></svg>'},
+    {era:'Specimen 176 · 1959',name:'The Rangefinder',note:'“Two small windows in the top plate, a bright yellow patch in the middle, and a shutter so quiet it feels like a polite cough.”',format:'35 mm cassette',shutter:'Focal-plane, 1–1/1000 s',lens:'50 mm f/2, detachable',body:'Brushed chrome over brass',maker:'Kessel & Sohn, Wetzlar',display:'Gallery III, case 1',foot:'Accession 2011.176 · Gift of M. Finch',
+      svg:'<svg viewBox="0 0 300 190" aria-hidden="true"><rect x="50" y="66" width="200" height="78" rx="8" fill="#484745" stroke="#1c1b19" stroke-width="2"/><rect x="50" y="56" width="200" height="20" rx="4" fill="#c9c4b8" stroke="#1c1b19"/><circle cx="150" cy="106" r="32" fill="#222220" stroke="#c9c4b8" stroke-width="3"/><circle cx="150" cy="106" r="16" fill="#3b4a44"/><rect x="70" y="61" width="16" height="10" fill="#3b4a44"/><rect x="130" y="61" width="12" height="10" fill="#b08a49"/><rect x="214" y="61" width="16" height="10" fill="#3b4a44"/><circle cx="228" cy="80" r="7" fill="#b08a49"/></svg>'},
+    {era:'Specimen 231 · 1977',name:'The Compact SLR',note:'“A mirror, a pentaprism, and a hint of plasticky warmth — the camera that brought the single-lens reflex to the coat pocket.”',format:'35 mm cassette',shutter:'Electronically timed, 1–1/1000 s',lens:'40 mm f/2.8',body:'ABS shell, stainless top plate',maker:'Sora Optical, Kyoto',display:'Gallery IV, case 4',foot:'Accession 2019.231 · Gift of the Sora archive',
+      svg:'<svg viewBox="0 0 300 190" aria-hidden="true"><rect x="60" y="66" width="180" height="88" rx="8" fill="#353431" stroke="#1c1b19" stroke-width="2"/><path d="M124 66l14-28h24l14 28z" fill="#c9c4b8" stroke="#1c1b19"/><circle cx="150" cy="112" r="33" fill="#222220" stroke="#c9c4b8" stroke-width="3"/><circle cx="150" cy="112" r="15" fill="#3b4a44"/><rect x="72" y="76" width="24" height="12" fill="#b08a49"/><rect x="204" y="76" width="24" height="12" fill="#1c1b19"/></svg>'}
+  ];
+  var tl=document.getElementById('tl');
+  function show(i){var s=specs[i];['sEra','sName','sNote','tFormat','tShutter','tLens','tBody','tMaker','tDisplay','sFoot'].forEach(function(id,k){document.getElementById(id).textContent=[s.era,s.name,s.note,s.format,s.shutter,s.lens,s.body,s.maker,s.display,s.foot][k]});
+    document.getElementById('specArt').innerHTML=s.svg;document.getElementById('sCount').textContent='0'+(i+1)+' / 05';
+    [].forEach.call(tl.children,function(b,idx){b.classList.toggle('on',idx===i)})}
+  tl.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(parseInt(b.getAttribute('data-y'),10))});
+  show(0);
+  document.getElementById('entryBtn').addEventListener('click',function(){var m=document.getElementById('entryMsg');m.style.display='block';m.textContent='Timed entry reserved for the next available half-hour slot. Present this note at the front desk; your ticket covers all four galleries and the print viewing table.'});
+})();</script>
+</body>
+</html>

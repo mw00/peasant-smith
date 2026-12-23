@@ -1,0 +1,5 @@
+TITLE: Dar Sable
+PROMPT: Design a website for Dar Sable, a Moroccan riad in the Marrakech medina: terracotta, sand, zellige blue and cedar brown, an arched courtyard illustration beside the hero, a labelled architectural plan of the rooms around the fountain, a suite gallery with CSS tile patterns, notes on the house, and a booking form. The mood should be cool shade, tiled water and slow hospitality.
+DESCRIPTION: Terracotta hero with a scalloped arch framing a courtyard SVG of fountain, orange tree and zellige borders, a five-stripe geometric divider, a schematic ground-floor plan with legend, and suite cards whose header art is built from layered CSS tile patterns. Indigo reverse sections provide cool contrast to the warm sand.
+TECHNIQUES: Moorish arch frame, CSS zellige and star tile patterns, labelled architectural plan SVG, indigo and terracotta palette, geometric stripe divider
+INTERACTION: Suite buttons set the selected room in the booking form and scroll to it, and the reservation form computes the Moroccan dirham total with a confirmation note.

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMEN 2026</title>
+<style>
+:root{--night:#0b1020;--deep:#121a30;--bone:#f3eee3;--coral:#ff6a4a;--gold:#e8bd6b;--line:#2a3452;--muted:#9ba4bd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--bone);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1220px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:30;background:rgba(11,16,32,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:66px;flex-wrap:wrap}
+.brand{font:700 20px/1 "Arial Narrow","Helvetica Neue",sans-serif;letter-spacing:.22em;display:flex;align-items:center;gap:10px}
+.brand i{width:14px;height:14px;background:var(--coral);border-radius:50%;display:block;box-shadow:0 0 0 4px rgba(255,106,74,.2)}
+.navlinks{display:flex;gap:22px;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);flex-wrap:wrap}
+.navlinks a:hover{color:var(--coral)}
+.btn{border:1px solid var(--coral);background:var(--coral);color:#140d0b;padding:10px 18px;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+.btn:hover{background:var(--bone);border-color:var(--bone)}
+.hero{position:relative;padding:70px 0 54px;border-bottom:1px solid var(--line);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:center;position:relative}
+.kicker{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--coral);margin-bottom:18px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.03em;line-height:1.08;margin:0}
+h1{font-size:clamp(46px,7vw,88px)}
+h1 em{font-style:italic;color:var(--gold)}
+.hero p.lead{font-size:17px;color:#c5cada;max-width:46ch;margin:20px 0 28px}
+.hero-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.poster{border:1px solid #3b4668;background:linear-gradient(160deg,#1c2748,#0e1428 70%);padding:22px;aspect-ratio:.78;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+.poster:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;border:1px solid rgba(232,189,107,.35);top:-70px;right:-70px}
+.poster:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#ff6a4a 0 45%,rgba(255,106,74,.12) 46% 70%,transparent 72%);top:22%;left:14%}
+.poster .top{display:flex;justify-content:space-between;font:700 10px ui-monospace,monospace;letter-spacing:.16em;color:var(--gold);position:relative;z-index:2}
+.poster .big{font:700 clamp(38px,5vw,64px)/.9 "Arial Narrow",Impact,sans-serif;letter-spacing:-.03em;position:relative;z-index:2;text-transform:uppercase}
+.poster .foot{font:600 10px ui-monospace,monospace;letter-spacing:.14em;color:#c5cada;position:relative;z-index:2;border-top:1px solid var(--line);padding-top:10px}
+section{padding:66px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+h2{font-size:clamp(28px,3.6vw,44px)}
+.sec-head p{color:var(--muted);max-width:42ch;margin:0;font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{border:1px solid var(--line);background:var(--deep);padding:8px 15px;font:700 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.filters button.on{background:var(--bone);border-color:var(--bone);color:var(--night)}
+.film-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.film{background:var(--deep);border:1px solid var(--line);cursor:pointer;transition:transform .2s,border-color .2s}
+.film:hover{transform:translateY(-3px);border-color:var(--coral)}
+.f-art{aspect-ratio:1.45;position:relative;display:grid;place-items:center;overflow:hidden;padding:18px}
+.fa1{background:linear-gradient(140deg,#3b1f2b,#151b33)}.fa2{background:linear-gradient(140deg,#1d3a3a,#102030)}
+.fa3{background:linear-gradient(140deg,#40311c,#1c1c30)}.fa4{background:linear-gradient(140deg,#2b2345,#11172c)}
+.fa5{background:linear-gradient(140deg,#413025,#1a1d2c)}.fa6{background:linear-gradient(140deg,#1b3347,#12182c)}
+.f-art .orb{width:110px;height:110px;border-radius:50%;border:1px solid rgba(232,189,107,.5);display:grid;place-items:center;font:400 42px Georgia,serif;color:var(--gold)}
+.f-art .stripe{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.035) 22px 23px)}
+.f-meta{padding:15px 17px}
+.f-meta .k{font:700 10px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+.f-meta h3{font-size:22px;margin:6px 0 4px}.f-meta p{font-size:12px;color:var(--muted);margin:0}
+.sched-head{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.sched-head button{border:1px solid var(--line);background:var(--deep);padding:10px 18px;font:700 12px ui-monospace,monospace;letter-spacing:.08em;color:var(--muted)}
+.sched-head button.on{background:var(--coral);border-color:var(--coral);color:#140d0b}
+.slot{display:grid;grid-template-columns:85px 1.3fr 1fr 120px;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);background:var(--deep);margin-bottom:8px}
+.slot .tm{font:700 14px ui-monospace,monospace;color:var(--gold)}
+.slot b{font-size:15px;font-weight:600;display:block}
+.slot small{font-size:11px;color:var(--muted)}
+.slot .venue{font:600 11px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.slot .tag{font:700 10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);text-align:right}
+.tickets{background:var(--deep)}
+.pass-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pass{border:1px solid var(--line);background:var(--night);padding:24px;display:flex;flex-direction:column}
+.pass.hi{border-color:var(--coral)}
+.pass h3{font-size:26px;margin:8px 0}
+.pass .cost{font:400 38px/1 Georgia,serif;color:var(--gold);margin:10px 0}
+.pass ul{list-style:none;padding:0;margin:12px 0 20px;font-size:13px;color:#c0c6d8;flex:1}
+.pass li{padding:5px 0}.pass li:before{content:"· ";color:var(--coral)}
+.stepper{display:flex;align-items:center;gap:12px;border:1px solid var(--line);padding:6px 10px;margin-bottom:12px}
+.stepper button{background:none;border:0;font-size:18px;padding:2px 8px;color:var(--gold)}
+.stepper span{margin-left:auto;font:700 13px ui-monospace,monospace}
+.pass .btn{width:100%;margin-top:auto}
+.total{margin-top:22px;border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font:600 13px ui-monospace,monospace}
+.total b{color:var(--gold);font-size:20px}
+.venues{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.venue-card{border-left:2px solid var(--coral);padding-left:16px}
+.venue-card h3{font-size:21px;margin:6px 0}.venue-card p{font-size:13px;color:var(--muted);margin:0}
+footer{background:#070b16;padding:38px 0;font-size:12px;color:var(--muted)}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:26px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.foot h4{color:var(--bone);font:700 10px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px}
+.foot a{display:block;margin:6px 0}.foot-b{padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:960px){.hero-grid,.pass-grid,.venues{grid-template-columns:1fr}.film-grid{grid-template-columns:1fr 1fr}.foot{grid-template-columns:1fr}}
+@media(max-width:600px){.wrap{padding:0 18px}.nav{min-height:auto;padding:12px 0}.navlinks{order:3;width:100%;gap:14px}.hero{padding:40px 0 32px}.film-grid{grid-template-columns:1fr}.slot{grid-template-columns:70px 1fr;gap:6px}.slot .venue,.slot .tag{grid-column:2;text-align:left}.section{padding:48px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#top" class="brand"><i></i>LUMEN 2026</a>
+  <nav class="navlinks" aria-label="Primary"><a href="#lineup">Lineup</a><a href="#schedule">Schedule</a><a href="#venues">Venues</a><a href="#tickets">Tickets</a></nav>
+  <a href="#tickets" class="btn">Get passes</a>
+</div></header>
+
+<main id="top">
+  <section class="hero"><div class="wrap hero-grid">
+    <div><div class="kicker">8–11 October 2026 · Portsmouth Harbour</div><h1>Four nights of <em>films that stay.</em></h1><p class="lead">LUMEN is a compact international film festival for restored classics, first features and restless short work. Twenty-eight screenings across four harbourside venues, with directors in the room and conversations that run late.</p><div class="hero-actions"><a class="btn" href="#tickets">Reserve a pass</a><a href="#lineup" style="font:700 11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--gold);padding-bottom:3px">Explore the lineup ↓</a></div></div>
+    <div class="poster"><div class="top"><span>LUMEN / 09</span><span>OCT 08—11</span></div><div class="big">LIGHT<br>IN THE<br>OLD QUAY</div><div class="foot">28 FILMS · 4 VENUES · 1 HARBOUR</div></div>
+  </div></section>
+
+  <section id="lineup"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">01 / Official selection</div><h2>The lineup</h2></div><p>Feature premieres, restorations and short programmes. Select a film to read its schedule entry.</p></div>
+    <div class="filters" role="group" aria-label="Filter films"><button class="on" data-g="all">All films</button><button data-g="feature">Features</button><button data-g="restored">Restored</button><button data-g="shorts">Shorts</button></div>
+    <div class="film-grid" id="film-grid"></div>
+  </div></section>
+
+  <section id="schedule" style="background:var(--deep)"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">02 / Programme</div><h2>Day by day</h2></div><p>All screenings include a short introduction; Q&amp;As follow selected features.</p></div>
+    <div class="sched-head" id="days"></div>
+    <div id="slots"></div>
+  </div></section>
+
+  <section id="venues"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">03 / Around the harbour</div><h2>Four rooms, one walk.</h2></div><p>Every venue is within eight minutes on foot of the ferry terminal.</p></div>
+    <div class="venues">
+      <div class="venue-card"><div class="kicker">01 · Main house</div><h3>The Docks Cinema</h3><p>420 seats, 35mm and 4K projection, restored 1938 auditorium with a balcony overlooking the water.</p></div>
+      <div class="venue-card"><div class="kicker">02 · Studio</div><h3>Quay 3 Screening Room</h3><p>96 seats and a generous Q&amp;A stage, home to first features and director conversations.</p></div>
+      <div class="venue-card"><div class="kicker">03 · Shorts &amp; talks</div><h3>The Boathouse</h3><p>Intimate 60-seat space for short programmes, archive talks and the Saturday morning coffee screening.</p></div>
+    </div>
+  </div></section>
+
+  <section id="tickets" class="tickets"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">04 / Admission</div><h2>Choose your pass</h2></div><p>Seats are allocated at booking; passes include priority entry to all Q&amp;A sessions.</p></div>
+    <div class="pass-grid">
+      <div class="pass"><div class="kicker">Single evening</div><h3>Day Pass</h3><div class="cost">£18</div><ul><li>Any three screenings on one day</li><li>Programme booklet</li><li>Entry to evening harbour bar</li></ul><div class="stepper"><button data-minus="day">−</button><span id="n-day">0</span><button data-plus="day">+</button></div><button class="btn" style="background:transparent;color:var(--bone);border-color:var(--line)" data-add="Day Pass">Add Day Passes</button></div>
+      <div class="pass hi"><div class="kicker">Most popular</div><h3>Full Festival</h3><div class="cost">£62</div><ul><li>All 28 screenings, four days</li><li>Priority Q&amp;A seating</li><li>Booklet + poster print</li><li>Opening night reception</li></ul><div class="stepper"><button data-minus="full">−</button><span id="n-full">0</span><button data-plus="full">+</button></div><button class="btn" data-add="Full Festival">Add Full Passes</button></div>
+      <div class="pass"><div class="kicker">Students &amp; under 26</div><h3>Concession</h3><div class="cost">£34</div><ul><li>Four screenings of your choice</li><li>Valid ID required at collection</li><li>Workshop access</li></ul><div class="stepper"><button data-minus="conc">−</button><span id="n-conc">0</span><button data-plus="conc">+</button></div><button class="btn" style="background:transparent;color:var(--bone);border-color:var(--line)" data-add="Concession">Add Concessions</button></div>
+    </div>
+    <div class="total"><span id="cart-line">No passes selected yet</span><span>Total <b id="cart-total">£0</b></span></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><div class="foot">
+  <div><div class="brand" style="margin-bottom:12px"><i></i>LUMEN 2026</div><p style="margin:0;max-width:36ch">A harbour film festival for restored cinema, new voices and conversations worth staying up for.</p></div>
+  <div><h4>Festival</h4><a href="#lineup">Lineup</a><a href="#schedule">Schedule</a><a href="#venues">Venues</a><a href="#tickets">Tickets</a></div>
+  <div><h4>Box office</h4><a href="#tickets">The Docks Cinema, Quay 1</a><a href="#tickets">Tue–Sat · 10:00–20:00</a><a href="#tickets">boxoffice@lumen.example</a></div>
+</div><div class="foot-b"><span>© 2026 LUMEN Film Society</span><span>All screenings subtitled · Step-free access at every venue</span></div></div></footer>
+<script>
+(function(){
+  var FILMS=[
+    {t:'The Salt Road',g:'feature',d:'Dir. Anja Solberg · Norway · 2026',y:'Opening night feature · 118 min',s:'A ferry captain crosses a winter sound to return a letter that was never posted.'},
+    {t:'Blue Hour in Lisbon',g:'restored',d:'Dir. Mateus Cruz · Portugal · 1974',y:'4K restoration · 94 min',s:'A newly restored portrait of a night-shift tram driver and the city that never quite sleeps.'},
+    {t:'Papers for the Wind',g:'feature',d:'Dir. Hana Okafor · UK · 2026',y:'International premiere · 102 min',s:'Two sisters clear out their grandfather’s print shop and uncover a decades-old dispute.'},
+    {t:'Small Waves',g:'shorts',d:'Six directors · Various · 2026',y:'Short programme 01 · 76 min',s:'Six coastal stories joined by a shared shoreline and a remarkably patient camera.'},
+    {t:'The Glass Orchard',g:'restored',d:'Dir. Elio Varga · Hungary · 1968',y:'35mm print · 81 min',s:'A quiet, strange fable about a botanist who inherits a greenhouse full of unlabelled specimens.'},
+    {t:'After the Last Train',g:'feature',d:'Dir. Linnea Berg · Sweden · 2025',y:'UK premiere · 109 min',s:'A station clerk spends one long autumn night deciding whether to leave her hometown.'}
+  ];
+  var DAYS=['Thu 8 Oct','Fri 9 Oct','Sat 10 Oct','Sun 11 Oct'];
+  var SLOTS={
+    0:[{t:'18:30',n:'The Salt Road',v:'The Docks Cinema',k:'Opening + Q&A'},{t:'21:00',n:'Small Waves',v:'The Boathouse',k:'Shorts'}],
+    1:[{t:'11:00',n:'Blue Hour in Lisbon',v:'The Docks Cinema',k:'Restored'},{t:'14:15',n:'Papers for the Wind',v:'Quay 3',k:'Premiere + Q&A'},{t:'19:30',n:'The Glass Orchard',v:'The Docks Cinema',k:'35mm'}],
+    2:[{t:'10:30',n:'Coffee & Shorts',v:'The Boathouse',k:'Morning'},{t:'13:00',n:'After the Last Train',v:'Quay 3',k:'Premiere'},{t:'17:45',n:'The Salt Road',v:'The Docks Cinema',k:'Encore'},{t:'20:30',n:'Directors in Conversation',v:'Quay 3',k:'Talk'}],
+    3:[{t:'12:00',n:'Blue Hour in Lisbon',v:'The Docks Cinema',k:'Encore'},{t:'15:30',n:'Small Waves',v:'The Boathouse',k:'Shorts'},{t:'18:00',n:'Awards & Closing',v:'The Docks Cinema',k:'Closing'}]
+  };
+  var cart={day:0,full:0,conc:0},prices={day:18,full:62,conc:34},day=0,filter='all';
+  function renderFilms(){
+    document.getElementById('film-grid').innerHTML=FILMS.filter(function(f){return filter==='all'||f.g===filter}).map(function(f,i){
+      var glyph=['S','L','P','W','G','T'][FILMS.indexOf(f)];
+      return '<article class="film" data-f="'+FILMS.indexOf(f)+'"><div class="f-art fa'+(FILMS.indexOf(f)+1)+'"><span class="stripe"></span><div class="orb">'+glyph+'</div></div><div class="f-meta"><span class="k">'+f.y+'</span><h3>'+f.t+'</h3><p>'+f.d+'</p></div></article>';
+    }).join('');
+    document.querySelectorAll('[data-f]').forEach(function(c){c.addEventListener('click',function(){
+      var f=FILMS[Number(c.getAttribute('data-f'))];
+      document.getElementById('days').scrollIntoView({behavior:'smooth'});
+      document.querySelectorAll('.sched-head button')[f.g==='shorts'?2:0].click();
+    })});
+  }
+  function renderDays(){
+    document.getElementById('days').innerHTML=DAYS.map(function(d,i){
+      return '<button class="'+(i===day?'on':'')+'" data-day="'+i+'">'+d.toUpperCase()+'</button>';
+    }).join('');
+    document.getElementById('slots').innerHTML=SLOTS[day].map(function(s){
+      return '<div class="slot"><span class="tm">'+s.t+'</span><div><b>'+s.n+'</b><small>LUMEN 2026 · Official selection</small></div><span class="venue">'+s.v+'</span><span class="tag">'+s.k+'</span></div>';
+    }).join('');
+    document.querySelectorAll('[data-day]').forEach(function(b){b.addEventListener('click',function(){day=Number(b.getAttribute('data-day'));renderDays()})});
+  }
+  function renderCart(){
+    var total=(cart.day*prices.day+cart.full*prices.full+cart.conc*prices.conc);
+    document.getElementById('n-day').textContent=cart.day;
+    document.getElementById('n-full').textContent=cart.full;
+    document.getElementById('n-conc').textContent=cart.conc;
+    document.getElementById('cart-total').textContent='£'+total;
+    document.getElementById('cart-line').textContent=total?'Day '+cart.day+' · Full '+cart.full+' · Concession '+cart.conc:'No passes selected yet';
+  }
+  document.querySelectorAll('[data-g]').forEach(function(b){b.addEventListener('click',function(){
+    filter=b.getAttribute('data-g');document.querySelectorAll('[data-g]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');renderFilms();
+  })});
+  ['day','full','conc'].forEach(function(k){
+    document.querySelector('[data-plus="'+k+'"]').addEventListener('click',function(){cart[k]=Math.min(10,cart[k]+1);renderCart()});
+    document.querySelector('[data-minus="'+k+'"]').addEventListener('click',function(){cart[k]=Math.max(0,cart[k]-1);renderCart()});
+  });
+  document.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){
+    var k=b.getAttribute('data-add')==='Day Pass'?'day':b.getAttribute('data-add')==='Full Festival'?'full':'conc';
+    cart[k]++;renderCart();
+    var el=document.getElementById('cart-line');el.textContent='Added 1 '+b.getAttribute('data-add')+' · '+el.textContent;
+  })});
+  renderFilms();renderDays();renderCart();
+})();
+</script>
+</body>
+</html>

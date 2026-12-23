@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARGIN</title>
+<style>
+:root{--bone:#f6f3ea;--paper:#fffdf7;--ink:#1f1d1a;--verm:#c0442d;--muted:#777166;--line:#dcd5c7;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bone);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.68}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.cap{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.24em;text-transform:uppercase}
+header{border-bottom:1px solid var(--ink);position:sticky;top:0;background:rgba(246,243,234,.96);z-index:20}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:70px;flex-wrap:wrap}
+.wordmark{font-size:27px;letter-spacing:.36em;text-transform:uppercase;font-weight:400}
+.wordmark span{color:var(--verm)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:5px 0;border-bottom:1px solid transparent}
+nav a:hover{color:var(--verm);border-color:var(--verm)}
+.hero{padding:clamp(44px,6vw,84px) 0;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(28px,5vw,70px);align-items:center}
+.cover{background:var(--verm);aspect-ratio:3/4;padding:clamp(22px,3vw,38px);color:var(--paper);display:flex;flex-direction:column;justify-content:space-between;box-shadow:14px 14px 0 #e4ddd0;position:relative;overflow:hidden}
+.cover:before{content:"";position:absolute;left:-40px;bottom:-80px;width:300px;height:300px;border:1px solid rgba(255,253,247,.35);border-radius:50%}
+.cover:after{content:"";position:absolute;left:10px;bottom:-30px;width:220px;height:220px;border:1px solid rgba(255,253,247,.25);border-radius:50%}
+.cover-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;position:relative}
+.cover h1{font-size:clamp(54px,8vw,104px);font-weight:400;letter-spacing:.28em;line-height:1;margin:0 0 20px;text-transform:uppercase;position:relative}
+.cover h2{font-size:clamp(26px,3.4vw,42px);font-style:italic;font-weight:400;line-height:1.12;margin:0;position:relative}
+.cover .cover-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid rgba(255,253,247,.45);padding-top:12px;position:relative}
+.hero-intro .cap{color:var(--verm)}
+.hero-intro h3{font-size:clamp(28px,3.6vw,44px);font-weight:400;line-height:1.16;margin:10px 0 16px}
+.hero-intro p{font-size:16px;color:#4e4941;margin:0 0 20px}
+.toc{border-top:1px solid var(--ink);margin-top:22px}
+.toc div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.toc div span:first-child{color:var(--verm);font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.14em}
+section{padding:clamp(48px,6vw,84px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;border-bottom:1px solid var(--ink);padding-bottom:14px;margin-bottom:28px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(28px,3.8vw,44px);font-weight:400;margin:8px 0 0}
+.sec-head .cap{color:var(--verm)}
+.reader{display:grid;grid-template-columns:.42fr 1fr;gap:clamp(24px,4vw,56px)}
+.essay-tabs{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--ink)}
+.etab{background:none;border:none;border-bottom:1px solid var(--line);text-align:left;padding:16px 8px;cursor:pointer}
+.etab span{display:block;font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--verm);margin-bottom:5px}
+.etab b{font-weight:400;font-size:17px;line-height:1.3;display:block}
+.etab.active{background:var(--paper);box-shadow:inset 3px 0 0 var(--verm)}
+.essay{background:var(--paper);border:1px solid var(--line);padding:clamp(22px,4vw,46px)}
+.essay .cap{color:var(--verm)}
+.essay h3{font-size:clamp(28px,3.6vw,42px);font-weight:400;line-height:1.14;margin:10px 0 8px}
+.essay .byline{font-style:italic;color:var(--muted);margin:0 0 24px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.essay p{font-size:16px;margin:0 0 18px;max-width:62ch}
+.essay p:first-of-type:first-letter{float:left;font-size:64px;line-height:.8;padding:10px 12px 0 0;color:var(--verm)}
+.pull{border-left:2px solid var(--verm);padding-left:20px;font-style:italic;font-size:22px;line-height:1.4;margin:24px 0;color:#403a34}
+.contributors{background:#ebe5d8;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.people{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px)}
+.person{border-top:1px solid var(--verm);padding-top:14px}
+.person .mono{font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--verm)}
+.person h3{font-size:19px;font-weight:400;margin:8px 0 6px}
+.person p{font-size:12.5px;color:#5e584e;margin:0}
+.sub-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,64px);align-items:start}
+.sub-grid h3{font-size:26px;font-weight:400;margin:0 0 10px}
+.sub-grid p{font-size:15px;color:#544e45;margin:0 0 14px}
+.tiers{display:grid;gap:10px;margin-top:18px}
+.tier{border:1px solid var(--line);background:var(--paper);padding:14px 16px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.tier.sel{border-color:var(--verm);box-shadow:inset 3px 0 0 var(--verm)}
+.tier b{font-weight:400;font-size:16px}
+.tier small{display:block;font-size:12px;color:var(--muted)}
+.tier span{font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:.12em;color:var(--verm)}
+.form{border:1px solid var(--line);background:var(--paper);padding:clamp(20px,3vw,30px);display:grid;gap:14px}
+.form label{display:block;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.form input,.form select{width:100%;padding:11px 12px;border:1px solid var(--line);background:var(--bone);font-size:14px}
+.btn{background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:12px 20px;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:var(--verm);border-color:var(--verm)}
+#sub-msg{font-size:13px;color:var(--verm);min-height:1.2em}
+footer{border-top:1px solid var(--ink);padding:42px 0 22px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+footer h4{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--verm);font-weight:400;margin:0 0 11px}
+footer p,footer li{font-size:12px;color:#5e584e;margin:0 0 7px}
+footer ul{list-style:none;padding:0;margin:0}
+.foot-b{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:900px){.hero-grid,.reader,.sub-grid{grid-template-columns:1fr}.people{grid-template-columns:repeat(2,1fr)}.cover{max-width:420px;box-shadow:8px 8px 0 #e4ddd0}}
+@media(max-width:560px){.people{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}nav{gap:14px}.wordmark{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+  <a class="wordmark" href="#top">MARG<span>I</span>N</a>
+  <nav><a href="#cover">Issue 14</a><a href="#essays">Essays</a><a href="#masthead">Masthead</a><a href="#subscribe">Subscribe</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero" id="cover"><div class="wrap hero-grid">
+  <div class="cover">
+    <div class="cover-top cap"><span>Issue 14 · Winter</span><span>Quarterly of essays &amp; letters</span></div>
+    <div><h1>Margin</h1><h2>The Art of Leaving</h2></div>
+    <div class="cover-foot cap"><span>Stories of departure, threshold &amp; return</span><span>£ 14 / € 16</span></div>
+  </div>
+  <div class="hero-intro">
+    <span class="cap">From the editor's desk</span>
+    <h3>A journal about the edges of things — the rooms we are leaving, the sentences we cross out, the places we carry with us.</h3>
+    <p>Issue 14 is assembled around the quiet drama of departure. It contains six essays, two translations, a sequence of letters written between two friends over nine winters, and a portfolio of drawings made on ferry decks.</p>
+    <p>Printed on uncoated bone paper in an edition of 1,800 copies, stitched by hand in Nottingham. Every issue includes a loose letterpress insert.</p>
+    <div class="toc">
+      <div><span>01</span><strong>On Leaving a House Properly</strong><span>p. 12</span></div>
+      <div><span>02</span><strong>The Ferry Timetable as a Form of Memory</strong><span>p. 34</span></div>
+      <div><span>03</span><strong>Nine Winters of Letters</strong><span>p. 58</span></div>
+      <div><span>04</span><strong>Notes Toward an Unfinished Dictionary</strong><span>p. 82</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="essays"><div class="wrap">
+  <div class="sec-head"><div><span class="cap">01 / Selected excerpts</span><h2>Read from the issue</h2></div><span class="cap">Choose an essay</span></div>
+  <div class="reader">
+    <div class="essay-tabs" id="etabs">
+      <button class="etab active" type="button" data-i="0"><span>ESSAY 01 · p. 12</span><b>On Leaving a House Properly</b></button>
+      <button class="etab" type="button" data-i="1"><span>ESSAY 02 · p. 34</span><b>The Ferry Timetable as Memory</b></button>
+      <button class="etab" type="button" data-i="2"><span>ESSAY 03 · p. 58</span><b>Nine Winters of Letters</b></button>
+    </div>
+    <article class="essay" id="essay">
+      <span class="cap" id="e-kicker">ESSAY 01 · p. 12</span>
+      <h3 id="e-title">On Leaving a House Properly</h3>
+      <p class="byline" id="e-by">By Clara Henshaw · Illustrated by N. Bell</p>
+      <div id="e-body"></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="contributors" id="masthead"><div class="wrap">
+  <div class="sec-head"><div><span class="cap">02 / The masthead</span><h2>Who made Issue 14</h2></div><span class="cap">Nottingham · Est. 2019</span></div>
+  <div class="people">
+    <div class="person"><span class="mono">EDITOR</span><h3>Ruth Anstey</h3><p>Founder of Margin. Formerly an archivist in Leeds; writes on domestic space, inherited objects and the prose of inventories.</p></div>
+    <div class="person"><span class="mono">ESSAYIST</span><h3>Clara Henshaw</h3><p>Contributor to six issues. Her essay “On Leaving a House Properly” began as a list of things she could not bring herself to pack.</p></div>
+    <div class="person"><span class="mono">TRANSLATOR</span><h3>Tomasz Wilecki</h3><p>Translates from Polish and German. His version of “Nine Winters of Letters” is printed facing the original handwritten sheets.</p></div>
+    <div class="person"><span class="mono">ART EDITOR</span><h3>Nell Bell</h3><p>Draws in pencil and wash on ferry decks and station platforms. This issue collects twenty-two of her small studies.</p></div>
+  </div>
+</div></section>
+
+<section id="subscribe"><div class="wrap">
+  <div class="sec-head"><div><span class="cap">03 / Keep receiving it</span><h2>Subscribe to Margin</h2></div><span class="cap">Four issues a year · No advertisements</span></div>
+  <div class="sub-grid">
+    <div>
+      <h3>A quarterly printed to be kept.</h3>
+      <p>Subscribers receive each issue in the week of publication, along with the annual letterpress insert and access to the complete digital archive of back issues.</p>
+      <div class="tiers" id="tiers">
+        <div class="tier sel" data-name="Print + digital · £ 48 / year" data-price="48"><span><b>Print &amp; digital</b><small>Four printed issues plus the full archive</small></span><span>£ 48 / yr</span></div>
+        <div class="tier" data-name="Print only · £ 38 / year" data-price="38"><span><b>Print only</b><small>Four issues by post, UK and Europe</small></span><span>£ 38 / yr</span></div>
+        <div class="tier" data-name="Digital archive · £ 18 / year" data-price="18"><span><b>Digital archive</b><small>Every issue since 2019, readable offline</small></span><span>£ 18 / yr</span></div>
+      </div>
+    </div>
+    <form class="form" id="sub-form" novalidate>
+      <div><label for="s-name">Full name</label><input id="s-name" type="text" placeholder="Your name"></div>
+      <div><label for="s-mail">Email address</label><input id="s-mail" type="email" placeholder="name@example.com"></div>
+      <div><label for="s-start">Start with</label><select id="s-start"><option>Issue 14 — The Art of Leaving</option><option>Issue 15 — Winter Solstice (pre-order)</option><option>Back-issue set, 2019–2025</option></select></div>
+      <button class="btn" type="submit">Begin subscription</button>
+      <div id="sub-msg" role="status"></div>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><h4>MARGIN</h4><p>A quarterly journal of essays, letters and drawings about the edges of ordinary life. Printed and stitched in Nottingham in editions of 1,800.</p><p>Studio · 12 Alder Gate, Nottingham NG1 · Editorial correspondence by post</p></div>
+    <div><h4>Issue 14</h4><ul><li><a href="#cover">Cover &amp; contents</a></li><li><a href="#essays">Essay excerpts</a></li><li><a href="#masthead">Masthead</a></li><li><a href="#subscribe">Subscriptions</a></li></ul></div>
+    <div><h4>Colophon</h4><ul><li>Set in a nineteenth-century book face</li><li>Printed on 100g uncoated bone paper</li><li>Hand-stitched, 96 pages</li><li>No advertisements, ever</li></ul></div>
+  </div>
+  <div class="foot-b"><span>© Margin Quarterly · Nottingham</span><span>Issue 14 · Winter · £ 14</span></div>
+</div></footer>
+<script>
+(function(){
+  var essays=[
+    {kicker:'ESSAY 01 · p. 12',title:'On Leaving a House Properly',by:'By Clara Henshaw · Illustrated by N. Bell',
+     html:'<p>There is a particular kind of silence in a house after the furniture has gone. It is not the silence of emptiness but of Echo, who has been dismissed from every room and does not yet know where to stand. I have left four houses in my life, and only in the last one did I understand that leaving well is a craft rather than an errand.</p>'+
+     '<p>My grandmother began with the keys. She laid them on the kitchen table in the order she had used them: front, back, cellar, the small brass one for the drawer that held the sewing things. Each key was wiped with a cloth and wrapped in a square of tissue before it was placed in an envelope marked with the month and the year. She was not sentimental about the house. She was precise about its handover.</p>'+
+     '<blockquote class="pull">“A room remembers the order in which you cared for it.”</blockquote>'+
+     '<p>What follows is a list I now keep on the inside cover of my notebook: mend what can be mended, give away what still has work to do, and never leave a cupboard with something broken rattling at the back of it. The last departure is never from the walls. It is from the small duties we performed in them without noticing.</p>'},
+    {kicker:'ESSAY 02 · p. 34',title:'The Ferry Timetable as a Form of Memory',by:'By Idris Maren · Translated from the Welsh',
+     html:'<p>In the harbour waiting room the timetable is still printed on a single sheet of stiff card, though the sailings have changed four times since it was framed. Someone has pencilled a small star beside the 07:40 crossing every winter for twenty years. No one now remembers who began the custom, only that the star is renewed each October.</p>'+
+     '<p>A timetable is a strange kind of biography. Its columns record our departures with a candour no diary would allow: the early boats taken by people with work to reach, the midday crossings for those visiting a parent, the late one on Fridays for those who are in no particular hurry to return.</p>'+
+     '<blockquote class="pull">“We measure a life not in years but in the boats we just managed to catch.”</blockquote>'+
+     '<p>When the service was reduced in 2018, three sheets of the old card disappeared from the wall. A fortnight later they reappeared folded inside a copy of the local almanac, left on the counter with a note that read simply: <em>in case anyone needs to know when it used to be.</em></p>'},
+    {kicker:'ESSAY 03 · p. 58',title:'Nine Winters of Letters',by:'Translated by Tomasz Wilecki · From the correspondence of A. K. and M. D.',
+     html:'<p><em>December 2017.</em> The radiator in the study makes a sound like a spoon stirring a large pot, which I have decided to think of as company. Your letter arrived on the morning the first snow failed to become snow and turned instead to a cold rain that stayed all day. I keep rereading the paragraph about the pear tree, mostly because you did not say whether it survived.</p>'+
+     '<p><em>January 2018.</em> The pear tree survived. It fruited poorly but it is alive, and that seems to me to be the whole of the report. I have begun to notice how little of what we promise each other in letters actually happens, and how much of what we quietly do happens twice over because someone once asked after it.</p>'+
+     '<blockquote class="pull">“Write to me when the light changes; that is enough of a subject.”</blockquote>'+
+     '<p><em>February 2025.</em> This is the ninth winter we have kept this up. I find the envelopes in a shoebox, ordered not by date but by the weather you described in them. On the back of the one from 2019 you wrote: <em>a clear day, the kind that makes a person reckless with plans.</em> I have kept it closest to the top.</p>'}
+  ];
+  var current=0;
+  function show(i){
+    current=i;var e=essays[i];
+    document.getElementById('e-kicker').textContent=e.kicker;
+    document.getElementById('e-title').textContent=e.title;
+    document.getElementById('e-by').textContent=e.by;
+    document.getElementById('e-body').innerHTML=e.html;
+  }
+  document.getElementById('etabs').addEventListener('click',function(ev){
+    var b=ev.target.closest('.etab');if(!b)return;
+    document.querySelectorAll('.etab').forEach(function(x){x.classList.remove('active')});
+    b.classList.add('active');show(+b.dataset.i);
+  });
+  show(0);
+  var tier=document.querySelector('.tier.sel');
+  document.getElementById('tiers').addEventListener('click',function(e){
+    var b=e.target.closest('.tier');if(!b)return;
+    document.querySelectorAll('.tier').forEach(function(x){x.classList.remove('sel')});
+    b.classList.add('sel');tier=b;document.getElementById('sub-msg').textContent='';
+  });
+  document.getElementById('sub-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('s-name').value.trim(), m=document.getElementById('s-mail').value.trim();
+    document.getElementById('sub-msg').textContent=(!n||m.indexOf('@')<1)
+      ?'Please provide your name and a valid email address.'
+      :'Thank you, '+n+'. Your '+tier.dataset.name+' subscription starting with '+document.getElementById('s-start').value+' has been noted. We will write to '+m+' with dispatch details.';
+  });
+})();
+</script>
+</body>
+</html>

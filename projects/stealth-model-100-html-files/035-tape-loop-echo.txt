@@ -1,5 +1,0 @@
-TITLE: Tape Loop Echo
-PROMPT: Build a small reel-to-reel tape echo that sounds slightly wrong in the most beautiful way. Two turning reels feed a visible ribbon across the heads, while the waveform in the glass window sways with wow and flutter and each delayed repeat fades into the previous one. Design the faceplate like a 1970s studio utility box — warm enamel, oxide-red accents, brushed aluminium knobs, a bouncing needle meter — and let me turn the delay time, feedback and wobble by dragging the controls.
-DESCRIPTION: A Web Audio tape delay with wow-and-flutter modulation, feedback filtering, a generated looping motif, animated reels and tape path, and a wobbling oscilloscope window.
-TECHNIQUES: Web Audio DelayNode feedback loop, LFO wow/flutter modulation, analog faceplate rendering, rotating reel geometry, analyser waveform with visual wobble, VU meter
-INTERACTION: Click transport to unlock audio and start the loop, drag knobs for time/feedback/wobble, keys 1-3 choose echo presets, space toggles transport, r clears feedback.

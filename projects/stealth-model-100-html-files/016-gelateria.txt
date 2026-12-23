@@ -1,0 +1,5 @@
+TITLE: Gelo Vero
+PROMPT: Design a playful pastel Italian gelateria website for Gelo Vero in Bologna: cream, pistachio, strawberry, lemon and mint, a six-flavour conic colour wheel, six counter cards with ingredient notes, a cone and cup builder with live stacked-scoop preview, and a short family story. Joyful and handmade, never cartoonish.
+DESCRIPTION: Rounded 18px to 22px cards, pastel colour blocks with thin ink outlines, a CSS conic-gradient flavour wheel with a cream center medallion, illustrated scoop and wafer-cone stack built in CSS, and a warm ochre builder section with tactile toggle buttons.
+TECHNIQUES: CSS conic-gradient flavour wheel, pastel palette, rounded card system, CSS stacked-scoop and cone preview, tactile pill toggles
+INTERACTION: Choosing a cone or cup and tapping up to three flavours updates the visual stack, flavour summary and euro total, with a counter-order confirmation button.

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villa Sorella</title>
+<style>
+:root{--stone:#f3efe7;--card:#fbf9f4;--ink:#24231f;--muted:#6e6a60;--line:#d8d1c3;--bronze:#9c7a4e;--olive:#5c6650}
+*{box-sizing:border-box}
+body{margin:0;background:var(--stone);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+.wrap{max-width:1160px;margin:0 auto;padding:0 26px}
+header{border-bottom:1px solid var(--line);background:rgba(251,249,244,.94)}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--ink)}
+.brand svg{width:38px;height:38px}
+.brand b{font-family:Georgia,serif;font-size:1.35rem;font-weight:400;letter-spacing:.2em}
+.brand small{display:block;font-family:ui-monospace,monospace;font-size:.59rem;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+nav{display:flex;gap:24px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--ink);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-family:ui-monospace,monospace;border-bottom:1px solid transparent;padding-bottom:3px}
+nav a:hover,nav a.on{border-color:var(--bronze);color:var(--bronze)}
+.hero{padding:44px 0 38px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:40px;align-items:center}
+.kicker{color:var(--bronze)}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.02em;margin:10px 0 8px}
+.sub{font-family:Georgia,serif;font-style:italic;font-size:1.15rem;color:var(--muted);margin:0 0 18px}
+.lead{font-size:.94rem;color:#55564f;max-width:46ch;margin:0 0 24px}
+.price{font-family:Georgia,serif;font-size:1.7rem;letter-spacing:.02em;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.price small{font-family:ui-monospace,monospace;font-size:.64rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.btn{display:inline-block;background:var(--ink);color:var(--stone);text-decoration:none;border:1px solid var(--ink);padding:12px 24px;font-family:ui-monospace,monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;margin-top:20px}
+.btn:hover{background:var(--bronze);border-color:var(--bronze)}
+.visual{background:var(--card);border:1px solid var(--line);padding:14px;box-shadow:10px 10px 0 #e8e2d5}
+.visual svg{width:100%;height:auto;display:block}
+.visual-cap{display:flex;justify-content:space-between;font-family:Georgia,serif;font-style:italic;font-size:.84rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
+.fact{padding:18px 12px;border-right:1px solid var(--line);text-align:center}
+.fact:last-child{border-right:none}
+.fact b{display:block;font-family:Georgia,serif;font-size:1.5rem;font-weight:400}
+.fact span{color:var(--muted)}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+h2{font-family:Georgia,serif;font-weight:400;font-size:1.8rem;margin:0}
+.sec-head .mono{color:var(--muted)}
+.gallery{display:grid;grid-template-columns:1.6fr .7fr;gap:20px;align-items:start}
+.mainview{background:var(--card);border:1px solid var(--line);padding:14px}
+.mainview svg{width:100%;height:auto;display:block}
+.mainview .cap{font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
+.thumbs{display:grid;gap:10px}
+.thumb{background:var(--card);border:1px solid var(--line);padding:7px;cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center}
+.thumb:hover,.thumb.on{border-color:var(--bronze)}
+.thumb svg{width:74px;height:52px;flex:none;border:1px solid var(--line)}
+.thumb b{font-family:Georgia,serif;font-weight:400;font-size:.92rem;display:block}
+.thumb small{color:var(--muted);font-size:.72rem}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:32px}
+.plan{background:var(--card);border:1px solid var(--line);padding:16px}
+.plan svg{width:100%;height:auto;display:block}
+.roomhint{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;display:flex;justify-content:space-between;gap:14px;align-items:baseline;font-size:.86rem}
+.roomhint b{font-family:Georgia,serif;font-weight:400;font-size:1.05rem}
+.roomhint span{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{text-align:left;font-weight:400;color:var(--muted);border-bottom:1px solid var(--ink);padding:8px 6px}
+td{padding:10px 6px;border-bottom:1px solid var(--line)}
+.form{background:var(--card);border:1px solid var(--line);padding:24px}
+.form h3{font-family:Georgia,serif;font-weight:400;font-size:1.3rem;margin:0 0 6px}
+.form p{font-size:.86rem;color:var(--muted);margin:0 0 16px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-family:ui-monospace,monospace;font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+input,textarea,select{width:100%;background:var(--stone);border:1px solid var(--line);padding:9px 11px;font-family:Georgia,serif;font-size:.9rem;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.confirm{margin-top:14px;padding:12px 14px;background:#e8eee6;border-left:3px solid var(--olive);font-size:.86rem;display:none}
+footer{background:var(--ink);color:#cbc6ba;padding:32px 0;font-size:.82rem}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:26px}
+.foot b{font-family:Georgia,serif;color:#fff;font-weight:400;font-size:1.2rem;letter-spacing:.14em}
+.foot a{color:#cbc6ba;text-decoration:none;display:block;margin:5px 0}.foot p{margin:8px 0}
+@media(max-width:900px){.hero-grid,.gallery,.two,.foot{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr)}.thumbs{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.wrap{padding:0 16px}.mast{padding:12px 0}nav{gap:12px}.fields,.thumbs{grid-template-columns:1fr}.hero{padding:28px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <a class="brand" href="#top"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="3" y="3" width="34" height="34" stroke="#9c7a4e" stroke-width="1"/><path d="M8 29V15l12-7 12 7v14" stroke="#24231f" stroke-width="1.2"/><path d="M16 29V20h8v9M8 22h24" stroke="#9c7a4e" stroke-width="1"/><text x="20" y="19" text-anchor="middle" font-size="6" font-family="Georgia,serif" fill="#24231f">VS</text></svg><span><b>VILLA SORELLA</b><small>Sorella Immobiliare · Lake Como</small></span></a>
+  <nav><a href="#residence" class="on">Residence</a><a href="#gallery">Gallery</a><a href="#floorplan">Floor Plan</a><a href="#enquire">Enquire</a></nav>
+</div></header>
+<main id="top">
+<div class="hero" id="residence"><div class="wrap hero-grid"><div>
+  <div class="mono kicker">Private offering · Ref. LC-1908-S</div>
+  <h1>Villa Sorella</h1>
+  <p class="sub">A limestone house above the eastern shore, Bellagio</p>
+  <p class="lead">Built in 1908 for a Milanese silk merchant and quietly restored in 2019, Sorella keeps its original shutters, vaulted cellar and a terrace that catches the last light across the lake. Six bedrooms, cypress garden, and a stone stair that descends to the water.</p>
+  <div class="price"><span>€3,850,000</span><small>Freehold · Furnished</small></div>
+  <a class="btn" href="#enquire">Arrange a private viewing</a>
+</div><div class="visual">
+  <div class="mono" style="color:var(--muted);margin-bottom:8px">SOUTH ELEVATION · GARDEN TERRACE</div>
+  <svg viewBox="0 0 440 290" aria-label="Architectural elevation of Villa Sorella">
+    <rect width="440" height="290" fill="#e8e4d9"/>
+    <path d="M0 198 Q110 190 220 198 T440 194 V290 H0Z" fill="#cdd7d4"/>
+    <path d="M0 215 Q90 210 180 217 T440 212" fill="none" stroke="#a9bab6" stroke-width="1"/>
+    <path d="M0 232 Q140 227 270 234 T440 229" fill="none" stroke="#a9bab6" stroke-width="1"/>
+    <path d="M40 250v-85h360v85" fill="#f5f0e6" stroke="#8c8577" stroke-width="1"/>
+    <path d="M28 165L220 120l192 45" fill="#b37a55" stroke="#7c5138" stroke-width="1.5"/>
+    <path d="M120 141v-18h20v-12h16v30M304 141v-18h20v-12h16v30" fill="#dcd4c5" stroke="#8c8577"/>
+    <rect x="70" y="178" width="34" height="52" fill="#dfd8c9" stroke="#8c8577"/>
+    <rect x="336" y="178" width="34" height="52" fill="#dfd8c9" stroke="#8c8577"/>
+    <rect x="130" y="178" width="42" height="72" fill="#7a8e94" stroke="#6d6559" stroke-width="2"/>
+    <rect x="199" y="178" width="42" height="72" fill="#7a8e94" stroke="#6d6559" stroke-width="2"/>
+    <rect x="268" y="178" width="42" height="72" fill="#7a8e94" stroke="#6d6559" stroke-width="2"/>
+    <path d="M151 178v72M220 178v72M289 178v72M130 214h42M199 214h42M268 214h42" stroke="#e8e2d5" stroke-width="1.2"/>
+    <path d="M182 198h76v52h-76z" fill="#e0d8c6" stroke="#6d6559" stroke-width="1.5"/>
+    <path d="M190 206h60v36h-60z" fill="#8fa2a6"/>
+    <path d="M110 250h220" stroke="#8c8577" stroke-width="3"/>
+    <path d="M36 250l-8-70M404 250l8-70" stroke="#5c6650" stroke-width="7" stroke-linecap="round"/>
+    <path d="M28 180c-12-8-10-30 0-42 10 12 12 34 0 42ZM412 180c-12-8-10-30 0-42 10 12 12 34 0 42Z" fill="#5c6650"/>
+    <text x="14" y="278" font-size="9" font-family="monospace" fill="#6e6a60">CYPRESS COURT · 1908 · RESTORED 2019</text>
+  </svg>
+  <div class="visual-cap"><span>View from the olive terrace at dusk</span><span>Bellagio · 45°59′N</span></div>
+</div></div>
+<div class="wrap"><div class="facts"><div class="fact"><b>6</b><span class="mono">Bedrooms</span></div><div class="fact"><b>5</b><span class="mono">Bathrooms</span></div><div class="fact"><b>480 m²</b><span class="mono">Interior</span></div><div class="fact"><b>0.9 ha</b><span class="mono">Gardens</span></div><div class="fact"><b>1908</b><span class="mono">Built</span></div></div></div>
+</div>
+<section class="wrap" id="gallery"><div class="sec-head"><h2>The house in four views</h2><span class="mono">SELECT A VIEW TO ENLARGE</span></div>
+  <div class="gallery"><div class="mainview" id="mainview"></div><div class="thumbs" id="thumbs"></div></div>
+</section>
+<section class="wrap" id="floorplan"><div class="sec-head"><h2>Ground floor plan</h2><span class="mono">CLICK A ROOM FOR DIMENSIONS</span></div>
+  <div class="two"><div class="plan">
+    <svg viewBox="0 0 480 300" aria-label="Ground floor plan">
+      <rect width="480" height="300" fill="#fbf9f4"/>
+      <g id="rooms"></g>
+      <text x="14" y="290" font-size="9" font-family="monospace" fill="#6e6a60">GROUND FLOOR · NORTH AT TOP · SCALE 1:150</text>
+    </svg>
+    <div class="roomhint"><div><b id="roomName">Salone di Sorella</b><span id="roomDesc">Vaulted ceiling, lake-facing windows, original terracotta floor.</span></div><span class="mono" id="roomDim">8.4 × 6.2 M</span></div>
+  </div>
+  <div><div class="sec-head" style="margin-bottom:12px"><h2 style="font-size:1.35rem">Particulars</h2><span class="mono">FULL SURVEY ON REQUEST</span></div>
+    <table><thead><tr><th>Feature</th><th>Detail</th></tr></thead><tbody>
+      <tr><td>Roofs &amp; masonry</td><td>Lime-washed stone, hand-laid pantiles, restored 2019</td></tr>
+      <tr><td>Heating</td><td>Underfloor stone, geothermal pump, nine fireplaces</td></tr>
+      <tr><td>Kitchen</td><td>Bespoke walnut and Carrara marble, secondary scullery</td></tr>
+      <tr><td>Grounds</td><td>Cypress avenue, olive grove, heated 14 m pool</td></tr>
+      <tr><td>Water access</td><td>Private stone landing and boathouse on the shore</td></tr>
+      <tr><td>Outbuildings</td><td>Two-bedroom guest dependance and wine cellar</td></tr>
+      <tr><td>Municipal</td><td>Bellagio, Province of Como · Energy class C</td></tr>
+    </tbody></table>
+  </div></div>
+</section>
+<section class="wrap" id="enquire"><div class="two">
+  <div><div class="sec-head" style="margin-bottom:14px"><h2>A note on the house</h2><span class="mono">FROM THE SELLING AGENT</span></div>
+    <p style="font-family:Georgia,serif;font-size:1.05rem;color:#4d4d45;max-width:56ch">“Sorella is not a grand hotel pretending to be a home. It is a family house with good bones, a kitchen that has fed four generations, and a terrace where the lake turns the colour of pewter before dinner. We are looking for someone who will keep the shutters painted green.”</p>
+    <p class="mono" style="color:var(--bronze)">— Chiara Bellini, Sorella Immobiliare</p>
+  </div>
+  <div class="form"><span class="mono" style="color:var(--bronze)">Private appointment</span><h3>Enquire about Villa Sorella</h3><p>Viewings are held Tuesday to Saturday, by appointment. We reply to every serious enquiry within one working day.</p>
+    <form id="enq"><div class="fields"><div><label for="eName">Full name</label><input id="eName" required placeholder="Your name"></div><div><label for="eMail">Email</label><input id="eMail" type="email" required placeholder="you@example.com"></div></div>
+    <div class="fields" style="margin-top:12px"><div><label for="eDate">Preferred date</label><input id="eDate" type="date" value="2027-04-14"></div><div><label for="eType">Viewing type</label><select id="eType"><option>In person</option><option>Video walkthrough</option></select></div></div>
+    <div style="margin-top:12px"><label for="eMsg">Message</label><textarea id="eMsg" placeholder="Tell us a little about your plans for the house…"></textarea></div>
+    <button class="btn" type="submit" style="width:100%;margin-top:14px">Send enquiry</button>
+    <div class="confirm" id="confirm"></div></form>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><div><b>VILLA SORELLA</b><p>Sorella Immobiliare · Via Garibaldi 14, 22021 Bellagio CO, Italy<br>Open Tue–Sat 09:30–18:00 · Private viewings by arrangement.</p></div><div><b class="mono">The listing</b><a href="#residence">Overview</a><a href="#gallery">Gallery</a><a href="#floorplan">Floor plan</a><a href="#enquire">Enquire</a></div><div><b class="mono">Colophon</b><p>Particulars are illustrative and drawn for this showcase. Distances, areas and plans should be verified by survey before purchase.</p></div></div></footer>
+<script>(function(){
+var views=[
+ {title:"South terrace at dusk",sub:"The olive terrace looks straight down the lake toward San Giorgio.",svg:'<rect width="440" height="230" fill="#e6ded0"/><path d="M0 110H440V230H0Z" fill="#c7d3d1"/><path d="M0 138Q110 130 220 140T440 134" fill="none" stroke="#a5b7b4"/><path d="M0 164Q140 156 280 166T440 160" fill="none" stroke="#a5b7b4"/><path d="M0 186h440v44H0Z" fill="#ded5c4"/><path d="M30 186V120h380v66" fill="#f5f0e6" stroke="#8c8577"/><path d="M20 120L220 80l200 40" fill="#b37a55" stroke="#7c5138"/><rect x="160" y="140" width="40" height="46" fill="#8fa2a6" stroke="#6d6559" stroke-width="2"/><rect x="240" y="140" width="40" height="46" fill="#8fa2a6" stroke="#6d6559" stroke-width="2"/><circle cx="220" cy="60" r="16" fill="#e0b878" opacity=".8"/><path d="M60 186v-50M380 186v-50" stroke="#5c6650" stroke-width="6"/>'},
+ {title:"The salon",sub:"Vaulted ceiling, lime plaster, and a marble fireplace from 1908.",svg:'<rect width="440" height="230" fill="#efe8dc"/><path d="M0 0h440v58L220 96 0 58Z" fill="#e2d9c8"/><path d="M40 58h360v172H40Z" fill="#f7f2e8" stroke="#a89f8f"/><path d="M120 92h200v90H120Z" fill="#b8c8c8" stroke="#8c8577" stroke-width="3"/><path d="M220 92v90M120 137h200" stroke="#f7f2e8" stroke-width="3"/><rect x="70" y="150" width="44" height="80" fill="#d7c8b0" stroke="#a89f8f"/><rect x="326" y="150" width="44" height="80" fill="#d7c8b0" stroke="#a89f8f"/><path d="M160 230v-48h120v48" fill="#9c7a4e"/><circle cx="220" cy="188" r="8" fill="#e7c88d"/>'},
+ {title:"Cypress garden &amp; pool",sub:"A 14-metre heated pool set below the olive grove.",svg:'<rect width="440" height="230" fill="#e9e4d7"/><path d="M0 60h440v170H0Z" fill="#d9dccb"/><rect x="80" y="112" width="280" height="74" rx="2" fill="#8db3b8" stroke="#9c7a4e" stroke-width="6"/><path d="M100 130h240M100 150h240" stroke="#c9e0e1" stroke-width="1.5" opacity=".7"/><path d="M40 40v130M400 40v130" stroke="#5c6650" stroke-width="11" stroke-linecap="round"/><path d="M40 40c-16-14-12-38 0-46 12 8 16 32 0 46ZM400 40c-16-14-12-38 0-46 12 8 16 32 0 46Z" fill="#5c6650"/><path d="M0 196h440v34H0Z" fill="#c9c0ad"/>'},
+ {title:"The boathouse",sub:"Private stone landing with room for two wooden boats.",svg:'<rect width="440" height="230" fill="#cad6d4"/><path d="M0 0h440v70H0Z" fill="#e5ded0"/><path d="M110 70l110-42 110 42v80H110Z" fill="#f2ece0" stroke="#8c8577"/><path d="M100 70L220 22l120 48" fill="#b37a55" stroke="#7c5138"/><rect x="190" y="98" width="60" height="52" fill="#6f8387" stroke="#6d6559" stroke-width="2"/><path d="M0 150h440v80H0Z" fill="#b6c8c6"/><path d="M60 172q40 16 80 0M280 190q50 14 100 0" fill="none" stroke="#93abaa" stroke-width="2"/><path d="M140 158l150 0-14 18h-122z" fill="#8c6a48"/>'}
+];
+var rooms=[
+ {name:"Salone di Sorella",desc:"Vaulted ceiling, lake-facing windows, original terracotta floor.",dim:"8.4 × 6.2 M",x:20,y:20,w:200,h:130,fill:"#e8dfcd"},
+ {name:"Sala da Pranzo",desc:"Dining room with stone fireplace and access to the olive terrace.",dim:"6.1 × 5.4 M",x:220,y:20,w:150,h:130,fill:"#e2e6dc"},
+ {name:"Cucina &amp; Dispensa",desc:"Walnut kitchen, Carrara worktops and adjoining scullery.",dim:"5.8 × 4.2 M",x:370,y:20,w:90,h:130,fill:"#e9e1d3"},
+ {name:"Loggia",desc:"Covered portico facing the cypress court and south lawn.",dim:"11.0 × 2.8 M",x:20,y:150,w:200,h:60,fill:"#dde5e3"},
+ {name:"Studio &amp; Library",desc:"Panelled study with built-in shelves and garden doors.",dim:"5.2 × 4.0 M",x:220,y:150,w:120,h:60,fill:"#e6dfcf"},
+ {name:"Cantina",desc:"Vaulted wine cellar and former laundry, reached by stone steps.",dim:"4.2 × 3.8 M",x:340,y:150,w:120,h:60,fill:"#ded8ca"}
+];
+var curView=0,curRoom=0;
+function renderViews(){
+ document.getElementById("mainview").innerHTML='<svg viewBox="0 0 440 230" aria-label="'+views[curView].title+'">'+views[curView].svg+'</svg><div class="cap"><b>'+views[curView].title+'</b> — '+views[curView].sub+'</div>';
+ document.getElementById("thumbs").innerHTML=views.map(function(v,i){return '<button class="thumb '+(i===curView?"on":"")+'" data-i="'+i+'"><svg viewBox="0 0 440 230">'+v.svg+'</svg><span><b>'+v.title+'</b><small>'+v.sub.slice(0,44)+'…</small></span></button>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".thumb"),function(b){b.onclick=function(){curView=+b.getAttribute("data-i");renderViews()}});
+}
+function renderRooms(){
+ document.getElementById("rooms").innerHTML=rooms.map(function(r,i){
+  return '<g data-i="'+i+'" style="cursor:pointer"><rect x="'+r.x+'" y="'+r.y+'" width="'+r.w+'" height="'+r.h+'" fill="'+r.fill+'" stroke="'+(i===curRoom?"#9c7a4e":"#8c8577")+'" stroke-width="'+(i===curRoom?"3":"1.5")+'"/><text x="'+(r.x+r.w/2)+'" y="'+(r.y+r.h/2)+'" text-anchor="middle" font-size="10" font-family="monospace" fill="#24231f">'+r.name.split(" ")[0].toUpperCase()+'</text></g>'
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("#rooms g"),function(g){g.onclick=function(){curRoom=+g.getAttribute("data-i");var r=rooms[curRoom];document.getElementById("roomName").innerHTML=r.name;document.getElementById("roomDesc").textContent=r.desc;document.getElementById("roomDim").textContent=r.dim;renderRooms()}});
+}
+document.getElementById("enq").onsubmit=function(e){e.preventDefault();var n=document.getElementById("eName").value.trim();var box=document.getElementById("confirm");box.style.display="block";box.innerHTML="Thank you, <b>"+n.replace(/</g,"&lt;")+"</b>. Your enquiry for Villa Sorella has been noted; Chiara Bellini will write to you within one working day.";this.reset()};
+document.querySelectorAll("nav a").forEach(function(a){a.onclick=function(){document.querySelectorAll("nav a").forEach(function(x){x.classList.remove("on")});a.classList.add("on")}});
+renderViews();renderRooms();
+})();</script>
+</body>
+</html>

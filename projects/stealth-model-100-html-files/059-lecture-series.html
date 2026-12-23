@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Curious Hour</title>
+<style>
+:root{--ivory:#f4f1e8;--paper:#fbfaf6;--ink:#24211e;--ox:#7a2430;--muted:#6b665e;--line:#dcd6c8;--gold:#b98c4a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.7 Georgia,"Times New Roman",serif}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);background:var(--ivory);position:sticky;top:0;z-index:20}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap}
+.brand{font:400 21px Georgia,serif;display:flex;align-items:center;gap:10px}
+.brand .clock{width:24px;height:24px;border:1.5px solid var(--ox);border-radius:50%;position:relative}
+.brand .clock:before,.brand .clock:after{content:"";position:absolute;background:var(--ox);left:11px;top:5px;width:1.5px;height:7px;transform-origin:bottom}
+.brand .clock:after{transform:rotate(110deg);top:4px;height:9px}
+.navlinks{display:flex;gap:22px;font:600 11px -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);flex-wrap:wrap}
+.navlinks a:hover{color:var(--ox)}
+.btn{border:1px solid var(--ox);background:var(--ox);color:#fff;padding:10px 18px;font:600 11px -apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.hero{padding:64px 0 52px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.kicker{font:700 10px -apple-system,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ox);margin-bottom:14px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.12;margin:0}
+h1{font-size:clamp(38px,5.2vw,64px)}h1 em{font-style:italic;color:var(--ox)}
+.lead{font-size:17px;color:#504b44;max-width:48ch;margin:18px 0 26px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.next-card{border:1px solid var(--line);border-top:3px solid var(--ox);background:var(--paper);padding:24px}
+.next-card .when{font:700 10px -apple-system,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ox)}
+.next-card h2{font-size:27px;margin:10px 0 6px}
+.next-card p{font-size:14px;color:var(--muted);margin:0 0 18px}
+.next-meta{border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+h2{font-size:clamp(28px,3.5vw,42px)}
+.sec-head p{color:var(--muted);max-width:40ch;font-size:14px;margin:0}
+.speakers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.speaker{border:1px solid var(--line);background:var(--paper);padding:20px}
+.mono{height:130px;display:grid;place-items:center;margin-bottom:14px;font:400 54px/1 Georgia,serif;color:var(--paper);position:relative;overflow:hidden}
+.m1{background:#7a2430}.m2{background:#3a5148}.m3{background:#8d6b42}.m4{background:#2f425c}
+.mono:after{content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.28)}
+.speaker .date{font:700 10px -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ox)}
+.speaker h3{font-size:23px;margin:8px 0 4px}.speaker .role{font-size:12px;color:var(--muted);margin:0 0 10px;font-style:italic}
+.speaker p{font-size:13px;color:#4f4b44;margin:0}
+.rsvp{background:#ebe6d9}
+.rsvp-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
+.rsvp p{color:var(--muted);font-size:14px;max-width:36ch}
+.facts{list-style:none;padding:0;margin:22px 0 0;font-size:13px}
+.facts li{padding:9px 0;border-top:1px solid var(--line)}.facts li b{color:var(--ox)}
+.form{background:var(--paper);border:1px solid var(--line);padding:24px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font:700 10px -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ox);margin-bottom:6px}
+input,select{width:100%;border:1px solid var(--line);background:#fff;padding:10px;outline:none;margin-bottom:14px}
+input:focus,select:focus{border-color:var(--ox)}
+#rsvp-status{margin-top:14px;padding:12px;border-left:3px solid var(--ox);background:#f4ece2;font-size:13px;display:none}
+.archive-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.search{border:1px solid var(--line);background:var(--paper);padding:9px 12px;min-width:210px;outline:none}
+.subjects{display:flex;gap:6px;flex-wrap:wrap}
+.subjects button{border:1px solid var(--line);background:var(--paper);padding:8px 13px;font:600 11px -apple-system,sans-serif;color:var(--muted)}
+.subjects button.on{background:var(--ox);border-color:var(--ox);color:#fff}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:100px 1fr 130px;gap:14px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary .dt{font:700 11px ui-monospace,monospace;color:var(--ox)}
+summary h3{font-size:20px}.summary-sub{font-size:11px;color:var(--muted);text-align:right}
+details p{font-size:14px;color:var(--muted);margin:12px 0 2px;max-width:74ch;padding-left:114px}
+.tag{font:700 9px -apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+footer{background:var(--ink);color:#bbb5a9;padding:38px 0;font-size:12px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;padding-bottom:24px;border-bottom:1px solid #3d3934}
+.foot h4{color:var(--ivory);font:700 10px -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+.foot a{display:block;margin:6px 0}.foot-b{padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:920px){.hero-grid,.rsvp-grid{grid-template-columns:1fr}.speakers{grid-template-columns:1fr 1fr}.foot{grid-template-columns:1fr}}
+@media(max-width:600px){.wrap{padding:0 18px}.nav{min-height:auto;padding:12px 0}.navlinks{order:3;width:100%;gap:12px}.hero{padding:40px 0 30px}.speakers,.row{grid-template-columns:1fr}summary{grid-template-columns:1fr;gap:4px}.summary-sub{text-align:left}details p{padding-left:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#top" class="brand"><span class="clock"></span>The Curious Hour</a>
+  <nav class="navlinks" aria-label="Primary"><a href="#speakers">Speakers</a><a href="#rsvp">RSVP</a><a href="#archive">Past talks</a><a href="#about">About</a></nav>
+  <a href="#rsvp" class="btn">Reserve a seat</a>
+</div></header>
+
+<main id="top">
+  <section class="hero"><div class="wrap hero-grid">
+    <div><div class="kicker">Monthly evening lectures · Front Hall, 19:00</div><h1>One hour, <em>one big question,</em> no slides that could have been an email.</h1><p class="lead">The Curious Hour is a monthly lecture series for people who like finding out how things work. An hour of careful thinking from a working specialist, followed by tea and as much argument as you like.</p><div class="hero-actions"><a class="btn" href="#rsvp">RSVP for the next talk</a><a href="#archive" style="font:600 11px -apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--ox);padding-bottom:3px">Browse past talks ↓</a></div></div>
+    <div class="next-card"><div class="when">Next lecture · Thursday 15 October</div><h2>How do cities remember their rain?</h2><p>Dr. Elspeth Rowe, hydrologist and urban historian, on culverts, flood marks and the invisible drainage networks beneath familiar streets.</p><div class="next-meta"><span>19:00–20:15 · Front Hall</span><span>Free · Booking required</span></div></div>
+  </div></section>
+
+  <section id="speakers"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">01 / Autumn 2026 season</div><h2>Upcoming speakers</h2></div><p>Four evenings, four very different disciplines. Each talk is sixty minutes with a twenty-minute discussion.</p></div>
+    <div class="speakers">
+      <article class="speaker"><div class="mono m1">ER</div><div class="date">15 Oct · Water &amp; cities</div><h3>Dr. Elspeth Rowe</h3><p class="role">Hydrologist, Northbridge University</p><p>How do cities remember their rain? A walk through the buried culverts and stone flood marks that shape a streetscape.</p></article>
+      <article class="speaker"><div class="mono m2">JK</div><div class="date">12 Nov · Sound &amp; space</div><h3>Jonas Kettle</h3><p class="role">Acoustic architect</p><p>Why some rooms make you whisper: the geometry of concert halls, chapel ceilings and stairwells.</p></article>
+      <article class="speaker"><div class="mono m3">AM</div><div class="date">10 Dec · Materials</div><h3>Amina Mbeki</h3><p class="role">Conservator of works on paper</p><p>What a five-hundred-year-old sheet of rag paper can tell us about the hands that made it.</p></article>
+    </div>
+  </div></section>
+
+  <section id="rsvp" class="rsvp"><div class="wrap rsvp-grid">
+    <div><div class="kicker">02 / Attend</div><h2 style="margin-bottom:16px">Save a chair.</h2><p>Talks are free, but the Front Hall holds ninety people and we would rather not turn anyone away at the door. Doors open at 18:30; tea is poured from 18:45.</p>
+      <ul class="facts"><li><b>Where:</b> Front Hall, Old Institute, Market Square</li><li><b>When:</b> Second Thursday monthly, 19:00</li><li><b>Cost:</b> Free · Donations support the archive</li><li><b>Access:</b> Step-free entry · Induction loop fitted</li></ul>
+    </div>
+    <form class="form" id="rsvp-form">
+      <div class="row"><div><label>Full name</label><input required id="r-name" placeholder="Your name"></div><div><label>Email</label><input required type="email" id="r-email" placeholder="you@example.com"></div></div>
+      <div class="row"><div><label>Lecture</label><select id="r-talk"><option>15 Oct · How do cities remember their rain?</option><option>12 Nov · Why some rooms make you whisper</option><option>10 Dec · What old paper remembers</option></select></div><div><label>Seats</label><select id="r-seats"><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
+      <label>Anything we should know? (optional)</label><input id="r-note" placeholder="Access needs, questions for the speaker…">
+      <button class="btn" type="submit">Confirm RSVP</button>
+      <div id="rsvp-status" role="status"></div>
+    </form>
+  </div></section>
+
+  <section id="archive"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">03 / Back catalogue</div><h2>Past talks</h2></div><p>Notes, reading lists and selected transcripts from previous evenings. Filter by subject.</p></div>
+    <div class="archive-tools"><input class="search" id="a-search" type="search" placeholder="Search titles, speakers, subjects…"><div class="subjects" id="subjects"></div></div>
+    <div id="archive-list"></div>
+  </div></section>
+
+  <section id="about"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">04 / The series</div><h2>Why an hour?</h2></div></div>
+    <p style="max-width:64ch;color:#4c473f;margin:0">The Curious Hour began in 2019 when a librarian, a joiner and a retired meteorologist decided the town needed a regular evening where somebody explained one thing properly. We choose speakers who still do the work themselves, ask them to avoid jargon where they can, and leave the last twenty minutes for the room. No panel, no podium, no ticket price — just a good question and an audience that likes the sound of its own curiosity.</p>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><div class="foot">
+  <div><div class="brand" style="color:var(--ivory);margin-bottom:12px"><span class="clock"></span>The Curious Hour</div><p style="margin:0;max-width:36ch">A monthly evening lecture series at the Old Institute, devoted to careful explanations and good questions.</p></div>
+  <div><h4>Programme</h4><a href="#speakers">Upcoming speakers</a><a href="#rsvp">RSVP</a><a href="#archive">Past talks</a></div>
+  <div><h4>Contact</h4><a href="#about">Old Institute, Market Square</a><a href="#about">curious@oldinstitute.example</a><a href="#about">Suggest a speaker</a></div>
+</div><div class="foot-b"><span>© 2026 The Curious Hour · Run by volunteers</span><span>Free to attend · Tea included</span></div></div></footer>
+<script>
+(function(){
+  var PAST=[
+    {dt:'11 Sep 2026',t:'Who owns a footpath?',s:'Barrister Helen Osei',sub:'Law',d:'A walk through rights of way, ancient maps and the quiet legal arguments hidden under a field gate.',read:'Reading list: Commons Registration Act; “Paths and People”, 2018.'},
+    {dt:'14 Aug 2026',t:'The chemistry of sourdough',s:'Baker & chemist Tomas Vidal',sub:'Science',d:'How wild yeast and lactic acid bacteria negotiate a truce in a jar of flour and water.',read:'Notes: hydration, temperature and why a cold proof changes the flavour.'},
+    {dt:'10 Jul 2026',t:'Reading a medieval tally stick',s:'Archivist Ruth Fenwick',sub:'History',d:'Before paper ledgers, accounts were notched into hazel wood. A practical introduction to a thousand-year-old accounting tool.',read:'Transcript available in the reading room; 14 pages.'},
+    {dt:'12 Jun 2026',t:'Why maps lie about distance',s:'Cartographer Neil Park',sub:'Design',d:'Projection, scale and the small dishonesties that make a map useful for the job it was drawn to do.',read:'Reading list: “How to Lie with Maps”; Ordnance Survey 1890 sheet comparison.'},
+    {dt:'08 May 2026',t:'How birds learn the road home',s:'Dr. Sonia Bell',sub:'Science',d:'Magnetism, star compasses and the remarkable memory of a small migrating songbird.',read:'Transcript and audio recording on request.'},
+    {dt:'10 Apr 2026',t:'The grammar of shop signs',s:'Type designer Ines Kova',sub:'Design',d:'A tour of hand-painted lettering from corner shops and bakeries, and what it reveals about a high street.',read:'Slides and photographs archived with the local history library.'}
+  ];
+  var sub='All',query='';
+  function render(){
+    var subs=['All','Law','Science','History','Design'];
+    document.getElementById('subjects').innerHTML=subs.map(function(s){
+      return '<button class="'+(s===sub?'on':'')+'" data-sub="'+s+'">'+s.toUpperCase()+'</button>';
+    }).join('');
+    document.querySelectorAll('[data-sub]').forEach(function(b){b.addEventListener('click',function(){sub=b.getAttribute('data-sub');render()})});
+    var list=PAST.filter(function(x){return (sub==='All'||x.sub===sub)&&(!query||(x.t+' '+x.s+' '+x.sub+' '+x.d).toLowerCase().indexOf(query)>-1)});
+    document.getElementById('archive-list').innerHTML=list.map(function(x){
+      return '<details><summary><span class="dt">'+x.dt+'</span><h3>'+x.t+' <span class="tag">· '+x.sub+'</span></h3><span class="summary-sub">'+x.s+'</span></summary><p>'+x.d+'<br><br><i>'+x.read+'</i></p></details>';
+    }).join('')||'<p style="color:var(--muted)">No past talks match that search.</p>';
+  }
+  document.getElementById('a-search').addEventListener('input',function(e){query=e.target.value.trim().toLowerCase();render()});
+  document.getElementById('rsvp-form').addEventListener('submit',function(e){
+    e.preventDefault();var st=document.getElementById('rsvp-status');
+    st.style.display='block';
+    st.textContent='Thank you, '+document.getElementById('r-name').value.trim()+'. '+document.getElementById('r-seats').value+' seat(s) reserved for '+document.getElementById('r-talk').value+'. Tea will be ready at 18:45.';
+  });
+  render();
+})();
+</script>
+</body>
+</html>

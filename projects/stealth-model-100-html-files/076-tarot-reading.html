@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Velvet Arcana</title>
+<style>
+:root{--bg:#2a111b;--deep:#1d0b13;--panel:#371825;--gold:#d4ab65;--cream:#f2e7d5;--muted:#bda49b;--line:#5c3443}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);background:var(--deep)}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--cream)}
+.brand svg{width:38px;height:38px}
+.brand b{font-size:1.25rem;font-weight:400;letter-spacing:.14em}
+.brand small{display:block;font-family:ui-monospace,monospace;font-size:.59rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-family:ui-monospace,monospace;border-bottom:2px solid transparent;padding-bottom:3px}
+nav a:hover,nav a.on{color:var(--gold);border-color:var(--gold)}
+.hero{padding:42px 0 34px;border-bottom:1px solid var(--line);background:radial-gradient(circle at 80% 20%,#4b2030 0%,#2a111b 58%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+.kicker{color:var(--gold)}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:400;line-height:1.02;margin:8px 0 12px;font-style:italic}
+.lead{color:#d6c1ba;max-width:50ch;margin:0 0 22px}
+.readform{background:var(--panel);border:1px solid var(--gold);padding:20px}
+.readform h2{font-size:1.1rem;font-weight:400;margin:0 0 4px}
+.readform p{font-size:.82rem;color:var(--muted);margin:0 0 14px}
+label{display:block;font-family:ui-monospace,monospace;font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+input,select{width:100%;background:var(--deep);border:1px solid var(--line);color:var(--cream);padding:9px 11px;font-family:Georgia,serif;font-size:.92rem}
+.btn{background:var(--gold);border:1px solid var(--gold);color:var(--deep);padding:11px 20px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-top:14px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:none;color:var(--cream);border-color:var(--line);margin-left:8px}
+.hero-ornament{text-align:center;border:1px solid var(--line);padding:18px;background:rgba(29,11,19,.45)}
+.hero-ornament svg{width:min(260px,100%);height:auto;display:block;margin:0 auto}
+.hero-ornament p{font-style:italic;font-size:.9rem;color:var(--muted);margin:10px 0 0}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--gold);padding-bottom:9px;margin-bottom:20px}
+h2.sec{font-weight:400;font-size:1.65rem;margin:0;font-style:italic}
+.sec-head span{color:var(--muted)}
+.spread{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+.card{width:148px;height:232px;perspective:800px;cursor:pointer;flex:none}
+.card-inner{position:relative;width:100%;height:100%;transition:transform .5s}
+.card.revealed .card-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--gold);border-radius:6px;padding:9px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.back{background:repeating-linear-gradient(45deg,#3b1828 0 8px,#431d2f 8px 16px)}
+.front{background:#f2e7d5;color:#3b1a27;transform:rotateY(180deg);text-align:center}
+.back svg{width:100%;height:auto;flex:1}
+.card-pos{font-family:ui-monospace,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-align:center;margin-top:8px}
+.front .num{font-family:ui-monospace,monospace;font-size:.68rem;letter-spacing:.14em;color:#8c5c3f}
+.front .sym{font-size:2.1rem;line-height:1;color:#a97d3c}
+.front .nm{font-size:.98rem;font-style:italic;line-height:1.15}
+.front .orient{font-family:ui-monospace,monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:#8c5c3f}
+.reading{background:var(--panel);border:1px solid var(--line);padding:22px}
+.reading h3{font-weight:400;font-size:1.25rem;margin:0 0 8px}
+.reading p{font-size:.9rem;color:#d6c1ba;margin:0 0 10px}
+.arcana{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.acard{background:var(--panel);border:1px solid var(--line);padding:16px;border-top:2px solid var(--gold)}
+.acard .mono{color:var(--gold)}
+.acard h3{font-weight:400;font-size:1.15rem;margin:6px 0 4px;font-style:italic}
+.acard p{font-size:.83rem;color:#cbb4ac;margin:0}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+.hours{border-top:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;gap:10px;font-size:.88rem}
+footer{background:var(--deep);color:var(--muted);padding:28px 0;font-size:.8rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.foot b{color:var(--cream);font-weight:400;letter-spacing:.12em}.foot a{color:var(--muted);text-decoration:none;display:block;margin:5px 0}.foot p{margin:8px 0}
+@media(max-width:900px){.hero-grid,.two,.foot{grid-template-columns:1fr}.arcana{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.wrap{padding:0 15px}.mast{padding:12px 0}nav{gap:12px}.arcana{grid-template-columns:1fr}.card{width:126px;height:198px}.hero{padding:26px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <a class="brand" href="#top"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke="#d4ab65" stroke-width="1"/><path d="M24 8a12 12 0 1 0 0 24 9 9 0 1 1 0-24Z" fill="#d4ab65"/><circle cx="29" cy="13" r="1.5" fill="#d4ab65"/><circle cx="31" cy="20" r="1" fill="#d4ab65"/></svg><span><b>THE VELVET ARCANA</b><small>Reading parlour · Old Town</small></span></a>
+  <nav><a href="#reading" class="on">The Reading</a><a href="#arcana">The Cards</a><a href="#parlour">The Parlour</a><a href="#hours">Hours</a></nav>
+</div></header>
+<main id="top">
+<div class="hero" id="reading"><div class="wrap hero-grid"><div>
+  <div class="mono kicker">Seventy-eight cards · One quiet question</div>
+  <h1>Ask what is stirring.</h1>
+  <p class="lead">No theatre, no foretelling of the inevitable — just a spread laid with care and old meanings to sit with. Hold one question in mind, choose a spread, and turn the cards when you are ready.</p>
+  <form class="readform" id="readForm"><h2>Begin a reading</h2><p>Your question stays on this page; the cards are drawn afresh each time.</p>
+    <label for="question">Your question</label><input id="question" placeholder="What should I make room for this winter?" maxlength="110">
+    <div style="margin-top:12px"><label for="spread">Spread</label><select id="spread"><option value="1">One card · A single counsel</option><option value="3" selected>Three cards · Past, present, next</option><option value="5">Five cards · The small cross</option></select></div>
+    <button class="btn" type="submit">Draw the cards</button>
+  </form>
+</div><div class="hero-ornament">
+  <svg viewBox="0 0 240 240" aria-label="Ornate arcana emblem"><circle cx="120" cy="120" r="106" fill="none" stroke="#d4ab65" stroke-width="1"/><circle cx="120" cy="120" r="94" fill="none" stroke="#d4ab65" stroke-width=".6" stroke-dasharray="3 5"/><path d="M120 36l10 74 74 10-74 10-10 74-10-74-74-10 74-10 10-74Z" fill="none" stroke="#d4ab65" stroke-width="1"/><circle cx="120" cy="120" r="34" fill="#1d0b13" stroke="#d4ab65" stroke-width="1"/><path d="M131 96a26 26 0 1 0 0 48 20 20 0 1 1 0-48Z" fill="#d4ab65"/><circle cx="140" cy="104" r="2" fill="#d4ab65"/><text x="120" y="218" text-anchor="middle" font-size="9" font-family="monospace" fill="#d4ab65" letter-spacing="3">SOL · LUNA · STELLA</text></svg>
+  <p>“The cards do not decide for you. They give the question a shape you can hold.”</p>
+</div></div></div>
+<section class="wrap"><div class="sec-head"><h2 class="sec">The spread</h2><span class="mono" id="spreadMeta">THREE CARDS · CLICK EACH TO TURN</span></div>
+  <div class="spread" id="spreadArea"></div>
+  <div class="reading" id="readingText"><h3>Awaiting the draw</h3><p>Write a question above and draw your cards. Turn each card to read its place in the spread; the combined interpretation gathers as they open.</p></div>
+</section>
+<section class="wrap" id="arcana"><div class="sec-head"><h2 class="sec">From the Major Arcana</h2><span class="mono">A SHORT GLOSSARY OF OLD MEANINGS</span></div>
+  <div class="arcana"><div class="acard"><div class="mono">0 · The Fool</div><h3>Beginnings</h3><p>A step taken before the map is finished. Upright: trust and open hands. Reversed: haste without looking down.</p></div><div class="acard"><div class="mono">II · The High Priestess</div><h3>Quiet knowing</h3><p>The answer already half-glimpsed. Upright: listen, keep counsel. Reversed: a truth talked away too soon.</p></div><div class="acard"><div class="mono">IX · The Hermit</div><h3>Solitude</h3><p>A lantern carried into a narrow passage. Upright: time apart. Reversed: isolation mistaken for wisdom.</p></div><div class="acard"><div class="mono">XVII · The Star</div><h3>Renewal</h3><p>Cool water poured after a long heat. Upright: patience repaid. Reversed: discouragement at the last stretch.</p></div><div class="acard"><div class="mono">XVIII · The Moon</div><h3>Uncertainty</h3><p>Light that lengthens shadows. Upright: ask what is unseen. Reversed: a confusion finally naming itself.</p></div><div class="acard"><div class="mono">XIX · The Sun</div><h3>Clarity</h3><p>Plain warmth, nothing hidden. Upright: honest joy. Reversed: brightness dimmed by modesty or delay.</p></div></div>
+</section>
+<section class="wrap" id="parlour"><div class="two">
+  <div><div class="sec-head" style="margin-bottom:14px"><h2 class="sec">The parlour</h2><span class="mono">EST. 1978</span></div>
+    <p style="font-size:.94rem;color:#d6c1ba">Three rooms above a bookbinder on Candlewick Lane, hung with dark velvet and lit by shaded lamps. Readings are held at a round oak table with a cup of something warm. We keep the cards in a linen cloth between sessions and never rush a silence.</p>
+    <p style="font-size:.9rem;color:var(--muted)">Private readings by appointment; walk-ins on Fridays when the lamp in the front window is lit.</p>
+  </div>
+  <div id="hours"><div class="sec-head" style="margin-bottom:10px"><h2 class="sec">Hours &amp; address</h2><span class="mono">OLD TOWN</span></div>
+    <div class="hours"><span>Tuesday – Thursday</span><span class="mono">14:00 – 19:00</span></div>
+    <div class="hours"><span>Friday</span><span class="mono">13:00 – 21:00</span></div>
+    <div class="hours"><span>Saturday</span><span class="mono">11:00 – 18:00</span></div>
+    <div class="hours"><span>Sunday &amp; Monday</span><span class="mono">Closed</span></div>
+    <p class="mono" style="color:var(--gold);margin-top:14px">12 CANDLEWICK LANE, UPSTAIRS · £22 PER READING</p>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><div><b>THE VELVET ARCANA</b><p>A fictional reading parlour for slow questions and careful attention. Readings here are for reflection and storytelling, not prediction or advice.</p></div><div><b class="mono">Inside</b><a href="#reading">Draw a spread</a><a href="#arcana">Card glossary</a><a href="#hours">Hours</a></div><div><b class="mono">Colophon</b><p>Set in velvet burgundy and antique gold with hand-drawn arcana emblems. Every spread is shuffled anew on this page.</p></div></div></footer>
+<script>(function(){
+var deck=[
+ {n:"The Fool",r:"0",s:"✦",up:"A fresh step with open hands; begin before you feel entirely ready.",rev:"Hesitation or a leap taken without looking at the ground."},
+ {n:"The Magician",r:"I",s:"∞",up:"The tools are already on the table; put them to work.",rev:"Scattered effort, or talent left unused."},
+ {n:"The High Priestess",r:"II",s:"☾",up:"Quiet knowing. Listen to what you already suspect.",rev:"An inner voice drowned out by other people's certainty."},
+ {n:"The Empress",r:"III",s:"❀",up:"Nourishment, making, and the patience of growing things.",rev:"Giving until your own cup is empty."},
+ {n:"The Emperor",r:"IV",s:"♜",up:"Steady boundaries and a structure that can hold.",rev:"Rigidity where a softer hand would serve better."},
+ {n:"The Hierophant",r:"V",s:"⚷",up:"Learn from what has lasted; ask someone who has walked it.",rev:"A rule kept long after its reason has gone."},
+ {n:"The Lovers",r:"VI",s:"♡",up:"A choice made with the whole heart, not just the head.",rev:"Two directions pulling equally; name what you value."},
+ {n:"The Chariot",r:"VII",s:"♞",up:"Direction and resolve; hold the reins firmly but kindly.",rev:"Force used where patience was needed."},
+ {n:"Strength",r:"VIII",s:"♌",up:"Gentle courage, the kind that outlasts a loud one.",rev:"Doubt that mistakes softness for weakness."},
+ {n:"The Hermit",r:"IX",s:"✧",up:"A lantern and a quiet path; step back to see clearly.",rev:"Solitude that has turned into hiding."},
+ {n:"Wheel of Fortune",r:"X",s:"☸",up:"A turn of circumstance; meet what changes with grace.",rev:"Resistance to a season that is already moving."},
+ {n:"Justice",r:"XI",s:"⚖",up:"A fair accounting; weigh the facts without flinching.",rev:"An old ledger that needs an honest correction."},
+ {n:"The Hanged Man",r:"XII",s:"⌛",up:"A deliberate pause; change the angle before moving.",rev:"Waiting that has become its own habit."},
+ {n:"Death",r:"XIII",s:"❦",up:"An ending that clears the ground for something true.",rev:"Clinging to a chapter already closed."},
+ {n:"Temperance",r:"XIV",s:"♒",up:"Measured mixing, middle paths, unhurried balance.",rev:"Extremes pulling the day apart at the seams."},
+ {n:"The Devil",r:"XV",s:"⛓",up:"Notice the habit that has learned to look like comfort.",rev:"A cord loosened; the door was never locked."},
+ {n:"The Tower",r:"XVI",s:"⚡",up:"A sudden clearing of what was built on sand.",rev:"A collapse postponed, still asking to be faced."},
+ {n:"The Star",r:"XVII",s:"★",up:"Cool water after heat; hope that asks only for patience.",rev:"Weariness at the very end of the night."},
+ {n:"The Moon",r:"XVIII",s:"☽",up:"Uncertainty and imagination; ask what is in the shadow.",rev:"A confusion finally ready to name itself."},
+ {n:"The Sun",r:"XIX",s:"☀",up:"Plain warmth and honest gladness; let it be seen.",rev:"Joy dimmed by modesty or delay."},
+ {n:"Judgement",r:"XX",s:"♺",up:"A summons to rise and answer what calls you.",rev:"Old regret standing in the way of the next step."},
+ {n:"The World",r:"XXI",s:"◎",up:"A circle completed; carry what you learned forward.",rev:"One last loose thread before the closing."}
+];
+var labels={1:["The counsel"],3:["What has passed","What is here","What comes next"],5:["The heart of it","What opposes","What lies beneath","What has passed","What opens"]};
+var spread=[],drawn=0,n=3,question="";
+var backSvg='<svg viewBox="0 0 130 180" aria-hidden="true"><rect x="6" y="6" width="118" height="168" fill="none" stroke="#d4ab65" stroke-width=".8"/><circle cx="65" cy="90" r="36" fill="none" stroke="#d4ab65" stroke-width=".8"/><path d="M65 42l6 42 42 6-42 6-6 42-6-42-42-6 42-6 6-42Z" fill="none" stroke="#d4ab65" stroke-width=".9"/><circle cx="65" cy="90" r="7" fill="#d4ab65"/><circle cx="65" cy="24" r="2" fill="#d4ab65"/><circle cx="65" cy="156" r="2" fill="#d4ab65"/></svg>';
+function render(){
+ document.getElementById("spreadMeta").textContent=(n===1?"ONE":n===3?"THREE":"FIVE")+" CARDS · "+(drawn===n?"TURN EVERY CARD TO READ":"CLICK EACH CARD TO TURN")+" · "+(drawn+" / "+n+" OPEN");
+ document.getElementById("spreadArea").innerHTML=spread.map(function(x,i){
+  var c=x.card,pos=labels[n][i];
+  var front='<div class="face front"><div class="num">'+c.r+'</div><div class="sym">'+c.s+'</div><div class="nm">'+c.n+'</div><div class="orient">'+(x.rev?"Reversed":"Upright")+'</div></div>';
+  return '<div><div class="card '+(x.open?"revealed":"")+'" data-i="'+i+'" role="button" tabindex="0" aria-label="Turn card '+(i+1)+'"><div class="card-inner"><div class="face back">'+backSvg+'</div>'+front+'</div></div><div class="card-pos">'+(i+1)+' · '+pos+'</div></div>'
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".card"),function(el){el.onclick=function(){var i=+el.getAttribute("data-i");if(!spread[i].open){spread[i].open=true;drawn++;render()}};el.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}}});
+ var box=document.getElementById("readingText"),opened=spread.filter(function(x){return x.open});
+ if(!opened.length){box.innerHTML='<h3>Awaiting the draw</h3><p>'+(question?"Your question: <i>“"+question+"”</i><br>Turn a card to begin the reading.":"Write a question above and draw your cards. Turn each card to read its place in the spread; the combined interpretation gathers as they open.")+'</p>';return}
+ var summary=opened.map(function(x,i){var pos=labels[n][spread.indexOf(x)],txt=x.rev?x.card.rev:x.card.up;return '<p><b>'+(spread.indexOf(x)+1)+' · '+pos+' — '+x.card.n+(x.rev?" (reversed)":" (upright)")+':</b> '+txt+'</p>'}).join("");
+ var closing=drawn===n?'<p style="border-top:1px solid var(--line);padding-top:10px;color:var(--gold)">Taken together, the spread suggests a movement from what is already known toward what is still unformed. Hold the question loosely; the meaning often settles days later.</p>':'<p class="mono" style="color:var(--muted)">'+(n-drawn)+' card'+(n-drawn===1?"":"s")+' still face down.</p>';
+ box.innerHTML='<h3>'+(question?'On “'+question.replace(/</g,"&lt;")+'”':'Your reading')+'</h3>'+summary+closing;
+}
+function draw(){
+ var pool=deck.slice(),out=[];
+ for(var i=0;i<n;i++){var j=Math.floor(Math.random()*pool.length);out.push({card:pool.splice(j,1)[0],rev:Math.random()<0.28,open:false})}
+ spread=out;drawn=0;render();
+}
+document.getElementById("readForm").onsubmit=function(e){e.preventDefault();n=+document.getElementById("spread").value;question=document.getElementById("question").value.trim();draw()};
+document.querySelectorAll("nav a").forEach(function(a){a.onclick=function(){document.querySelectorAll("nav a").forEach(function(x){x.classList.remove("on")});a.classList.add("on")}});
+draw();render();
+})();</script>
+</body>
+</html>

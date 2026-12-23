@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keys &amp; Ribbons</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f3ead9;color:#2b221c;font-family:Georgia,"Times New Roman",serif;line-height:1.55;background-image:radial-gradient(rgba(90,65,40,.06) 1px,transparent 1px);background-size:6px 6px}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.mono{font-family:"Courier New",Courier,monospace;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.topbar{background:#2b221c;color:#e7d8be;padding:7px 0;border-bottom:3px double #9a7445}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:#f3ead9;border-bottom:2px solid #2b221c;position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:13px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.seal{width:44px;height:44px;border:2px solid #7a2f28;color:#7a2f28;display:grid;place-items:center;font-weight:bold;font-size:15px;letter-spacing:-.04em;transform:rotate(-4deg);box-shadow:inset 0 0 0 3px #f3ead9,inset 0 0 0 4px #7a2f28}
+.brand h1{margin:0;font-size:23px;letter-spacing:.02em}
+.brand small{display:block;font-size:10px;color:#785d44;letter-spacing:.18em;text-transform:uppercase;font-family:"Courier New",monospace}
+nav.links{display:flex;gap:20px;flex-wrap:wrap;font-family:"Courier New",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+nav.links a{padding-bottom:2px;border-bottom:1px solid transparent}
+nav.links a:hover{border-color:#7a2f28;color:#7a2f28}
+nav.links a:last-child{color:#7a2f28}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:64px 0 58px;border-bottom:1px solid #c9b89a}
+.kicker{color:#7a2f28;font-weight:bold;margin-bottom:14px}
+.hero h2{font-size:clamp(34px,5.2vw,62px);line-height:1.03;margin:0 0 18px;font-weight:normal;letter-spacing:-.025em}
+.hero h2 em{color:#7a2f28;font-style:italic}
+.hero p{max-width:47ch;font-size:17px;color:#4c3d31;margin:0 0 26px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;border:1.5px solid #2b221c;padding:11px 20px;font-family:"Courier New",monospace;text-transform:uppercase;letter-spacing:.09em;font-size:12px;cursor:pointer;background:transparent;color:#2b221c;transition:background .2s,color .2s,transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:#7a2f28;border-color:#7a2f28;color:#f7efe0}
+.btn.primary:hover{background:#5f211c}
+.hero-note{margin-top:22px;font-size:12px;color:#785d44;font-family:"Courier New",monospace}
+.machine-stage{background:#e7d8be;border:1px solid #b9a380;padding:26px 24px 20px;box-shadow:10px 10px 0 #d8c5a5;position:relative}
+.machine-stage:before{content:"PLATE I · MODEL 5B";position:absolute;top:10px;right:12px;font:10px "Courier New",monospace;letter-spacing:.12em;color:#8a6f52}
+.paper{background:#fcf7eb;border:1px solid #c2b192;width:76%;margin:0 auto -12px;padding:16px 18px 24px;box-shadow:0 4px 8px rgba(43,34,28,.12);transform:rotate(-1deg);font-family:"Courier New",monospace;font-size:10px;color:#5b4b3d;line-height:1.8}
+.paper b{display:block;font-family:Georgia,serif;font-size:14px;color:#2b221c;margin-bottom:6px;letter-spacing:.04em}
+.body-case{background:linear-gradient(180deg,#3b322c,#241d19);border-radius:8px 8px 4px 4px;padding:16px 18px 22px;box-shadow:inset 0 2px 0 #6b5b4d,0 8px 14px rgba(43,34,28,.25);position:relative}
+.platen{height:16px;background:#181311;border-radius:10px;border:2px solid #595048;margin-bottom:14px}
+.platen span{display:block;width:70px;height:20px;background:#6b5a4a;border-radius:3px;margin:-4px 0 0 -8px}
+.keys{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:12px}
+.key{aspect-ratio:1;border-radius:50%;background:#f6eedc;border:2px solid #8b7b68;box-shadow:0 3px 0 #171210;display:grid;place-items:center;font:9px "Courier New",monospace;color:#2b221c}
+.key:nth-child(5n){background:#d7c4a3}
+.spacebar{height:10px;background:#e9dcc4;border-radius:5px;margin-top:8px;box-shadow:0 2px 0 #171210}
+.ribbon{position:absolute;top:36px;left:14px;right:14px;height:6px;background:repeating-linear-gradient(90deg,#7a2f28 0 14px,#2b221c 14px 18px);opacity:.8}
+.section{padding:60px 0;border-bottom:1px solid #c9b89a}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.section-head h2{font-size:clamp(26px,3.6vw,38px);font-weight:normal;margin:4px 0 0}
+.section-head p{margin:0;max-width:38ch;color:#6b5847;font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{border:1px solid #9b8468;background:transparent;padding:7px 13px;cursor:pointer;font:11px "Courier New",monospace;text-transform:uppercase;letter-spacing:.08em;color:#4c3d31}
+.filter.active,.filter:hover{background:#2b221c;color:#f3ead9;border-color:#2b221c}
+.catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:20px}
+.card{background:#fbf6ea;border:1px solid #c6b394;padding:18px;display:flex;flex-direction:column;gap:10px;position:relative}
+.card:after{content:attr(data-era);position:absolute;top:12px;right:12px;font:10px "Courier New",monospace;background:#e7d8be;padding:3px 7px;color:#6b4d33}
+.silhouette{height:106px;background:#eee2cb;border:1px dashed #b7a182;display:grid;place-items:center}
+.card h3{margin:2px 0 0;font-size:20px;font-weight:normal}
+.card .meta{font:11px "Courier New",monospace;color:#7a2f28;letter-spacing:.06em}
+.card p{font-size:13.5px;color:#5b4b3d;margin:0;flex:1}
+.price-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #d9c7ab;padding-top:10px;margin-top:4px}
+.price{font-size:19px;color:#2b221c}
+.card button{background:none;border:1px solid #7a2f28;color:#7a2f28;padding:6px 11px;cursor:pointer;font:10px "Courier New",monospace;letter-spacing:.08em;text-transform:uppercase}
+.card button:hover{background:#7a2f28;color:#f7efe0}
+.story{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.story-quote{background:#2b221c;color:#f2e6d0;padding:28px 26px;border-left:5px solid #a67c45}
+.story-quote blockquote{margin:0 0 14px;font-size:20px;line-height:1.45;font-style:italic}
+.story-quote cite{font:11px "Courier New",monospace;letter-spacing:.08em;color:#c6ab84;font-style:normal}
+.steps{counter-reset:step;display:grid;gap:16px}
+.step{display:grid;grid-template-columns:40px 1fr;gap:14px;border-bottom:1px solid #d7c5a8;padding-bottom:16px}
+.step:before{counter-increment:step;content:"0" counter(step);font:bold 13px "Courier New",monospace;color:#7a2f28;border:1px solid #7a2f28;width:34px;height:34px;display:grid;place-items:center}
+.step h3{margin:0 0 4px;font-size:18px;font-weight:normal}
+.step p{margin:0;font-size:14px;color:#5b4b3d}
+.booking{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px}
+.workshop-list{list-style:none;padding:0;margin:18px 0 0}
+.workshop-list li{border-top:1px solid #cdb99c;padding:10px 0;font-size:14px;display:flex;justify-content:space-between;gap:10px}
+.workshop-list b{font-weight:normal;color:#7a2f28;font-family:"Courier New",monospace;font-size:11px}
+form{background:#fbf6ea;border:1px solid #c6b394;padding:24px;box-shadow:6px 6px 0 #e0cfb2}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font:10px "Courier New",monospace;text-transform:uppercase;letter-spacing:.1em;color:#6b5847;margin-bottom:5px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid #b7a182;background:#fffdf6;color:#2b221c;border-radius:0}
+textarea{min-height:76px;resize:vertical}
+.field{margin-bottom:14px}
+form .btn{margin-top:4px}
+#confirm{display:none;margin-top:14px;padding:12px 14px;background:#e6efe2;border:1px solid #7d9a70;color:#2f4a2b;font-size:13px}
+#confirm.show{display:block}
+footer{background:#2b221c;color:#e3d3b8;padding:38px 0 26px;font-size:13px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer h4{font:11px "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;color:#c6a273;margin:0 0 10px}
+footer p{margin:0 0 8px;color:#c9b89a}
+footer a{border-bottom:1px dotted #9a7445}
+.foot-bottom{border-top:1px solid #4a3c31;margin-top:26px;padding-top:14px;font:10px "Courier New",monospace;letter-spacing:.1em;color:#a08b70;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:780px){
+.hero,.story,.booking,.foot-grid{grid-template-columns:1fr}
+.hero{padding:38px 0}
+.section{padding:42px 0}
+.grid2{grid-template-columns:1fr}
+.machine-stage{max-width:440px}
+}
+@media(max-width:400px){.wrap{padding:0 15px}.keys{gap:3px}.nav{padding:10px 0}nav.links{gap:12px;font-size:11px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span class="mono">Est. 1974 · Bath, England</span><span class="mono">Machines sold with a 12-month tune-up guarantee</span></div></div>
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><span class="seal">K&amp;R</span><span><h1>Keys &amp; Ribbons</h1><small>Typewriters &amp; Restoration</small></span></a>
+  <nav class="links"><a href="#catalog">Catalog</a><a href="#story">Restoration</a><a href="#service">Service</a><a href="#visit">Visit</a></nav>
+</div></header>
+<main id="top">
+<section class="wrap hero">
+  <div>
+    <div class="kicker mono">A working workshop, not a museum</div>
+    <h2>Every key has <em>a memory.</em></h2>
+    <p>We rescue, regulate and re-ribbon mechanical writing machines from the 1920s to the 1970s. Each one leaves our bench clean, aligned, and ready for a lifetime of letters.</p>
+    <div class="cta-row"><a class="btn primary" href="#catalog">Browse the catalog</a><a class="btn" href="#service">Book a service</a></div>
+    <div class="hero-note">Currently on the bench: 4 machines · next collection dispatch, Thursday</div>
+  </div>
+  <div class="machine-stage" aria-label="Illustration of a vintage typewriter with a sheet of paper">
+    <div class="paper"><b>14 Ledger Lane, Bath</b>Dear Missutorial,<br>The ribbon is fresh, the platen soft,<br>and the carriage returns with a sigh.<br>Yours in ink, — A. Pell</div>
+    <div class="body-case">
+      <div class="ribbon"></div>
+      <div class="platen"><span></span></div>
+      <div class="keys">
+        <div class="key">Q</div><div class="key">W</div><div class="key">E</div><div class="key">R</div><div class="key">T</div><div class="key">Y</div><div class="key">U</div><div class="key">I</div><div class="key">O</div><div class="key">P</div>
+        <div class="key">A</div><div class="key">S</div><div class="key">D</div><div class="key">F</div><div class="key">G</div><div class="key">H</div><div class="key">J</div><div class="key">K</div><div class="key">L</div><div class="key">;</div>
+        <div class="key">Z</div><div class="key">X</div><div class="key">C</div><div class="key">V</div><div class="key">B</div><div class="key">N</div><div class="key">M</div><div class="key">,</div><div class="key">.</div><div class="key">?</div>
+      </div>
+      <div class="spacebar"></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="catalog"><div class="wrap">
+  <div class="section-head"><div><div class="mono" style="color:#7a2f28">01 / Current stock</div><h2>Machines awaiting a desk</h2></div>
+  <div class="filters" id="filters"><button class="filter active" data-era="all">All eras</button><button class="filter" data-era="20s">1920s–30s</button><button class="filter" data-era="50s">1940s–50s</button><button class="filter" data-era="60s">1960s+</button></div></div>
+  <div class="catalog" id="catalogGrid">
+    <article class="card" data-era="20s" data-machine="Underwood No. 5 · 1926"><div class="silhouette"><svg width="150" height="70" viewBox="0 0 150 70" aria-hidden="true"><rect x="18" y="18" width="114" height="42" rx="6" fill="#3b322c"/><rect x="34" y="8" width="82" height="16" rx="2" fill="#fcf7eb" stroke="#8b7b68"/><circle cx="40" cy="46" r="3" fill="#f6eedc"/><circle cx="54" cy="46" r="3" fill="#f6eedc"/><circle cx="68" cy="46" r="3" fill="#f6eedc"/><circle cx="82" cy="46" r="3" fill="#f6eedc"/><circle cx="96" cy="46" r="3" fill="#f6eedc"/><circle cx="110" cy="46" r="3" fill="#f6eedc"/></svg></div><h3>Underwood No. 5</h3><div class="meta">1926 · New York · Black japan</div><p>Heavy-framed standard with a glass-topped ribbon cover and a wonderfully stubborn carriage lever. Fully stripped and re-nickeled.</p><div class="price-row"><span class="price">£485</span><button data-reserve="Underwood No. 5 · 1926">Reserve</button></div></article>
+    <article class="card" data-era="50s" data-machine="Olivetti Lettera 22 · 1954"><div class="silhouette"><svg width="150" height="70" viewBox="0 0 150 70" aria-hidden="true"><rect x="14" y="22" width="122" height="36" rx="8" fill="#4b6b5d"/><rect x="30" y="10" width="90" height="16" rx="2" fill="#fcf7eb" stroke="#8b7b68"/><g fill="#f6eedc"><circle cx="38" cy="46" r="3"/><circle cx="52" cy="46" r="3"/><circle cx="66" cy="46" r="3"/><circle cx="80" cy="46" r="3"/><circle cx="94" cy="46" r="3"/><circle cx="108" cy="46" r="3"/></g></svg></div><h3>Olivetti Lettera 22</h3><div class="meta">1954 · Ivrea · Sea green</div><p>Portable icon with a feather-light touch and the characteristic bell that rings a full note early. New cotton ribbon fitted.</p><div class="price-row"><span class="price">£320</span><button data-reserve="Olivetti Lettera 22 · 1954">Reserve</button></div></article>
+    <article class="card" data-era="50s" data-machine="Remington Quiet-Riter · 1951"><div class="silhouette"><svg width="150" height="70" viewBox="0 0 150 70" aria-hidden="true"><rect x="20" y="20" width="110" height="40" rx="6" fill="#5b4a3d"/><rect x="34" y="9" width="82" height="15" rx="2" fill="#fcf7eb" stroke="#8b7b68"/><rect x="30" y="41" width="90" height="12" rx="3" fill="#d7c4a3"/></svg></div><h3>Remington Quiet-Riter</h3><div class="meta">1951 · Ilion · Sage &amp; chrome</div><p>Designed for hotel desks and quiet corners. Sound-damping felt renewed, tabulator stops calibrated to a hair.</p><div class="price-row"><span class="price">£275</span><button data-reserve="Remington Quiet-Riter · 1951">Reserve</button></div></article>
+    <article class="card" data-era="60s" data-machine="Hermes 3000 · 1968"><div class="silhouette"><svg width="150" height="70" viewBox="0 0 150 70" aria-hidden="true"><rect x="16" y="21" width="118" height="38" rx="9" fill="#b54336"/><rect x="30" y="9" width="90" height="16" rx="2" fill="#fcf7eb" stroke="#8b7b68"/><g fill="#f6eedc"><circle cx="40" cy="46" r="3"/><circle cx="55" cy="46" r="3"/><circle cx="70" cy="46" r="3"/><circle cx="85" cy="46" r="3"/><circle cx="100" cy="46" r="3"/></g></svg></div><h3>Hermes 3000</h3><div class="meta">1968 · Yverdon · Vermilion</div><p>The Swiss portable beloved by novelists. Crisp, even keystroke and a half-space key that still behaves itself.</p><div class="price-row"><span class="price">£360</span><button data-reserve="Hermes 3000 · 1968">Reserve</button></div></article>
+  </div>
+</div></section>
+<section class="section" id="story"><div class="wrap story">
+  <div class="story-quote"><div class="mono" style="color:#c6a273;margin-bottom:14px">From the bench notebook</div><blockquote>“A typewriter does not need to be shiny. It needs to tell the truth when you press a key.”</blockquote><cite>— Arthur Pell, head restorer, since 1979</cite></div>
+  <div><div class="mono" style="color:#7a2f28">02 / Restoration story</div><h2 style="font-size:clamp(26px,3.6vw,38px);font-weight:normal;margin:4px 0 20px">Forty years of patient dismantling</h2>
+  <div class="steps">
+    <div class="step"><div><h3>Listen before opening</h3><p>Every machine arrives for a typing test first. We note the drift of the carriage, the voice of the bell, and which keys hesitate before a single screw is turned.</p></div></div>
+    <div class="step"><div><h3>Soak, brush, and re-cut</h3><p>Frames go into a gentle solvent bath; typebars are cleaned one by one in an ultrasonic tray. Hardened rubber platens are re-ground rather than replaced.</p></div></div>
+    <div class="step"><div><h3>Alignment and ink</h3><p>We set the line spacing, adjust the drawband, fit a fresh silk or cotton ribbon, and type two full sheets before signing the dated card inside the case.</p></div></div>
+  </div></div>
+</div></section>
+<section class="section" id="service"><div class="wrap booking">
+  <div><div class="mono" style="color:#7a2f28">03 / The service bench</div><h2 style="font-size:clamp(26px,3.6vw,38px);font-weight:normal;margin:4px 0 14px">Bring us your stiff keys</h2>
+  <p style="color:#5b4b3d;font-size:15px">Full overhaul £135 · cleaning and ribbon £48 · platen re-grinding £55. Most machines leave the bench within ten working days; we send a photograph of the test sheet before collection.</p>
+  <ul class="workshop-list"><li><span>Walk-in ribbon change</span><b>Tue–Fri · 10–16</b></li><li><span>Full overhaul intake</span><b>Monday mornings</b></li><li><span>Typebar alignment clinic</span><b>First Saturday</b></li><li><span>Ribbon &amp; paper post</span><b>Dispatched daily</b></li></ul>
+  </div>
+  <form id="bookingForm" novalidate>
+    <div class="mono" style="color:#7a2f28;margin-bottom:14px">Service booking slip</div>
+    <div class="grid2"><div class="field"><label for="who">Your name</label><input id="who" name="who" placeholder="e.g. Miriam Hale" required></div><div class="field"><label for="email">Email for test sheet</label><input id="email" name="email" type="email" placeholder="name@example.com" required></div></div>
+    <div class="grid2"><div class="field"><label for="machine">Machine</label><select id="machine" name="machine"><option value="">Choose a machine</option><option>Underwood No. 5 · 1926</option><option>Olivetti Lettera 22 · 1954</option><option>Remington Quiet-Riter · 1951</option><option>Hermes 3000 · 1968</option><option>My own machine</option></select></div><div class="field"><label for="service">Service required</label><select id="service" name="service"><option>Full overhaul — £135</option><option>Clean, tune &amp; ribbon — £48</option><option>Platen re-grinding — £55</option><option>Collection only inspection — £18</option></select></div></div>
+    <div class="grid2"><div class="field"><label for="date">Preferred intake date</label><input id="date" name="date" type="date"></div><div class="field"><label for="ribbon">Ribbon preference</label><select id="ribbon" name="ribbon"><option>Black cotton</option><option>Black silk</option><option>Blue-black cotton</option><option>Red &amp; black bi-colour</option></select></div></div>
+    <div class="field"><label for="notes">Notes for the bench</label><textarea id="notes" name="notes" placeholder="Tell us about sticking keys, a loose carriage, or the maiden name on the case."></textarea></div>
+    <button class="btn primary" type="submit">Send booking slip</button>
+    <div id="confirm" role="status"></div>
+  </form>
+</div></section>
+</main>
+<footer id="visit"><div class="wrap">
+  <div class="foot-grid">
+    <div><h4>Keys &amp; Ribbons</h4><p>14 Ledger Lane, behind the old corn exchange<br>Bath BA1 2QT, England</p><p class="mono" style="color:#c6a273">Tue–Fri 10:00–17:30 · Sat 10:00–14:00</p></div>
+    <div><h4>The workshop</h4><p><a href="#catalog">Current stock</a><br><a href="#story">Restoration notes</a><br><a href="#service">Book the bench</a><br><a href="#top">Back to top</a></p></div>
+    <div><h4>By post</h4><p>Ribbons, platens, type cleaner and carbon paper packed by hand. Write for a stock list, or call the shop on Tuesday afternoons.</p><p class="mono" style="color:#c6a273">Enquiries: bench@keysandribbons.invalid</p></div>
+  </div>
+  <div class="foot-bottom"><span>Set in Georgia &amp; Courier New · Printed in spirit on cream stock</span><span>© Keys &amp; Ribbons · Workshop no. 041</span></div>
+</div></footer>
+<script>(()=>{
+  var filters=document.getElementById('filters'),cards=[].slice.call(document.querySelectorAll('#catalogGrid .card'));
+  filters.addEventListener('click',function(e){var b=e.target.closest('.filter');if(!b)return;
+    [].forEach.call(filters.children,function(x){x.classList.toggle('active',x===b)});
+    var era=b.getAttribute('data-era');
+    cards.forEach(function(c){c.style.display=(era==='all'||c.getAttribute('data-era')===era)?'flex':'none'});
+  });
+  var machine=document.getElementById('machine'),form=document.getElementById('bookingForm'),confirm=document.getElementById('confirm');
+  document.querySelectorAll('[data-reserve]').forEach(function(btn){btn.addEventListener('click',function(){
+    var name=btn.getAttribute('data-reserve');
+    for(var i=0;i<machine.options.length;i++){if(machine.options[i].text===name){machine.selectedIndex=i;break}}
+    document.getElementById('service').value='Collection only inspection — £18';
+    document.getElementById('service').scrollIntoView({behavior:'smooth',block:'center'});
+    machine.focus();
+  })});
+  form.addEventListener('submit',function(e){e.preventDefault();
+    var who=document.getElementById('who').value.trim(),email=document.getElementById('email').value.trim(),sel=machine.value;
+    if(!who||!email||email.indexOf('@')<0||!sel){confirm.className='show';confirm.style.background='#f6e0dc';confirm.style.borderColor='#a6574c';confirm.style.color='#6f241d';confirm.textContent='Please complete your name, a valid email address, and choose a machine before sending.';return}
+    confirm.style.background='#e6efe2';confirm.style.borderColor='#7d9a70';confirm.style.color='#2f4a2b';
+    confirm.textContent='Thank you, '+who+'. Your slip for '+sel+' is on the bench diary. We will send a test-sheet photograph within ten working days.';
+    confirm.className='show';
+  });
+})();</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Measurements</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f3f0e8;color:#263238;font-family:"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.cap{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+header{background:#f3f0e8;border-bottom:2px solid #263238;position:sticky;top:0;z-index:20}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-size:20px;font-weight:600;letter-spacing:.01em;display:block}
+.brand small{display:block;color:#6d7b7f}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+nav a{border-bottom:1px solid transparent;padding:3px 0}
+nav a:hover{border-color:#d46a4c;color:#d46a4c}
+.pocket{border:1px solid #6d9b84;background:none;color:#3d6b57;padding:6px 10px;cursor:pointer;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.pocket:hover{background:#6d9b84;color:#fff}
+.hero{padding:54px 0 44px;border-bottom:2px solid #263238;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(34px,5.2vw,58px);font-weight:600;line-height:1.06;margin:12px 0 16px;letter-spacing:-.025em}
+.hero h1 em{color:#d46a4c;font-style:normal}
+.hero p{font-size:15.5px;color:#526165;max-width:46ch;margin:0 0 22px}
+.btn{display:inline-block;border:1.5px solid #263238;padding:10px 17px;background:none;cursor:pointer;color:#263238;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.btn:hover{background:#263238;color:#f3f0e8}
+.ruler{background:#263238;color:#f3f0e8;padding:22px}
+.ruler .big{font-family:"Courier New",monospace;font-size:32px;color:#f2b19d;margin:6px 0}
+.ruler p{color:#b9c6c8;font-size:13px;margin:0}
+.ticks{display:flex;justify-content:space-between;border-bottom:1px solid #5a6b70;margin-top:18px;padding-bottom:8px;font-family:"Courier New",monospace;font-size:10px;color:#9bb0b3}
+.section{padding:52px 0;border-bottom:1px solid #c9c6bc}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.shead h2{font-size:clamp(24px,3.4vw,34px);font-weight:600;margin:5px 0 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid #a8b0ae;background:none;color:#526165;padding:7px 12px;cursor:pointer;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.chip.on,.chip:hover{background:#263238;color:#f3f0e8;border-color:#263238}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fffdf7;border:1px solid #d7d3c8;padding:16px;display:flex;flex-direction:column;cursor:pointer}
+.card.kept{border-color:#6d9b84;box-shadow:inset 0 0 0 1px #6d9b84}
+.art{height:130px;background:#ecebe3;display:grid;place-items:center;margin-bottom:10px}
+.card .cap{color:#d46a4c}
+.card h3{font-size:19px;font-weight:600;margin:4px 0 2px}
+.card .dim{font-family:"Courier New",monospace;font-size:13px;color:#3d6b57}
+.card p{font-size:12.5px;color:#526165;margin:8px 0 12px;flex:1}
+.extra{display:none;border-top:1px dashed #c9c6bc;padding-top:9px;font-size:12.5px;color:#526165}
+.card.open .extra{display:block}
+.kfoot{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.keep{border:1px solid #d46a4c;background:none;color:#d46a4c;padding:5px 9px;cursor:pointer;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.keep.on{background:#6d9b84;border-color:#6d9b84;color:#fff}
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.m{border-top:3px solid #6d9b84;padding-top:14px;font-size:13.5px;color:#526165}
+.m h3{font-size:19px;color:#263238;margin:5px 0}
+footer{background:#263238;color:#c4cfd1;padding:40px 0 24px;font-size:13px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+footer h4{color:#f2b19d;margin:0 0 10px}
+footer p{color:#9fb0b3;margin:0 0 8px}
+footer a{border-bottom:1px dotted #677c80}
+.fbot{border-top:1px solid #405256;margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:"Courier New",monospace;font-size:10px;text-transform:uppercase}
+@media(max-width:880px){.hero,.cards,.method,.foot{grid-template-columns:1fr}.section{padding:40px 0}}
+@media(max-width:540px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:400px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><rect x="2" y="10" width="30" height="10" fill="none" stroke="#d46a4c" stroke-width="1.5"/><g stroke="#263238" stroke-width="1.2"><path d="M7 10v6M11 10v4M15 10v6M19 10v4M23 10v6M27 10v4"/></g><path d="M2 24h30" stroke="#6d9b84" stroke-width="2"/></svg><span><b>Pocket Measurements</b><small class="cap">An atlas of everyday dimensions</small></span></a>
+  <nav><a href="#cards">Cards</a><a href="#method">The method</a><a href="#index">Index</a><button class="pocket" id="pocketBtn">Pocket (0)</button></nav>
+</div></header>
+<main id="top">
+<section class="wrap hero">
+  <div><div class="cap" style="color:#d46a4c">Field edition · 10 reference objects</div>
+  <h1>Things you already know <em>the size of.</em></h1>
+  <p>Nobody carries a ruler everywhere, but almost everyone carries a coin, a card or a hand span. This pocket atlas gathers ten ordinary objects into dependable measuring sticks you can keep in your head.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#cards">Browse the cards</a><a class="btn" id="startPocket" style="cursor:pointer">Pocket a few</a></div></div>
+  <div class="ruler"><div class="cap" style="color:#f2b19d">Reference scale · millimetres</div><div class="big">0 — 100 mm</div><p>Ten small objects, drawn to a common scale bar. Open any card for a note on how to use it away from a desk.</p><div class="ticks"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span><span>100</span></div></div>
+</section>
+<section class="section" id="cards"><div class="wrap">
+  <div class="shead"><div><div class="cap" style="color:#d46a4c">01 / The cards</div><h2>Ten dependable objects</h2></div>
+  <div class="chips" id="chips"><button class="chip on" data-c="all">All</button><button class="chip" data-c="Everyday">Everyday</button><button class="chip" data-c="Kitchen">Kitchen</button><button class="chip" data-c="Paper">Paper</button><button class="chip" data-c="Body">Body</button></div></div>
+  <div class="cards" id="cardsGrid">
+    <article class="card" data-c="Everyday" data-n="Paperclip"><div class="art"><svg width="130" height="80" viewBox="0 0 130 80" aria-hidden="true"><path d="M42 56V24a10 10 0 0 1 20 0v34a15 15 0 0 1-30 0V22" fill="none" stroke="#263238" stroke-width="2.5"/><path d="M30 68h70" stroke="#d46a4c" stroke-width="1"/><path d="M30 64v8M100 64v8" stroke="#d46a4c" stroke-width="1"/></svg></div><div class="cap">Everyday · 01</div><h3>Paperclip</h3><div class="dim">28 mm long</div><p>A standard gem clip is just under three centimetres: useful for judging buttons, screws and small gaps.</p><div class="extra">Two clips end to end make roughly 56 mm; five clips approximate one inch (25.4 mm) each with a little overlap.</div><div class="kfoot"><span class="cap" style="color:#6d7b7f">Tap for note</span><button class="keep">Pocket this</button></div></article>
+    <article class="card" data-c="Kitchen" data-n="Teaspoon"><div class="art"><svg width="130" height="80" viewBox="0 0 130 80" aria-hidden="true"><path d="M22 34c0-12 12-18 22-12 8 5 8 17 0 22-10 6-22 0-22-10z" fill="#9bb0b3" stroke="#263238" stroke-width="1.5"/><path d="M46 34l62-4" stroke="#263238" stroke-width="3"/></svg></div><div class="cap">Kitchen · 02</div><h3>Teaspoon</h3><div class="dim">5 ml · bowl ~12 mm deep</div><p>A modest heap holds about 5 millilitres; a level teaspoon of sugar weighs close to 4 grams.</p><div class="extra">Three level teaspoons make a tablespoon (15 ml). A dessert spoon sits neatly between the two at about 10 ml.</div><div class="kfoot"><span class="cap" style="color:#6d7b7f">Tap for note</span><button class="keep">Pocket this</button></div></article>
+    <article class="card" data-c="Paper" data-n="Postcard"><div class="art"><svg width="130" height="80" viewBox="0 0 130 80" aria-hidden="true"><rect x="20" y="14" width="90" height="56" fill="#fffdf7" stroke="#263238" stroke-width="1.5"/><path d="M65 14v56" stroke="#c9c6bc" stroke-dasharray="3 3"/></svg></div><div class="cap">Paper · 03</div><h3>Postcard</h3><div class="dim">148 × 105 mm</div><p>Standard A6: slightly wider than a hand, and a convenient check for envelopes, bookshelves and picture frames.</p><div class="extra">Two postcards side by side are 210 mm across — the short edge of an A4 sheet, which is exactly two A5 or four A6 pages.</div><div class="kfoot"><span class="cap" style="color:#6d7b7f">Tap for note</span><button class="keep">Pocket this</button></div></article>
+    <article class="card" data-c="Everyday" data-n="Coin"><div class="art"><svg width="130" height="80" viewBox="0 0 130 80" aria-hidden="true"><circle cx="65" cy="40" r="28" fill="#d8b98a" stroke="#263238" stroke-width="1.5"/><circle cx="65" cy="40" r="22" fill="none" stroke="#a68d65"/><text x="65" y="45" text-anchor="middle" font-family="Georgia" font-size="16" fill="#263238">1</text></svg></div><div class="cap">Everyday · 04</div><h3>Pound coin</h3><div class="dim">23.4 mm across</div><p>Roughly the width of a thumbnail and close enough to an inch that three coins plus a hair will span 70 mm.</p><div class="extra">Twelve coins in a neat row measure about 281 mm; useful for estimating a shelf gap or the width of a phone.</div><div class="kfoot"><span class="cap" style="color:#6d7b7f">Tap for note</span><button class="keep">Pocket this</button></div></article>
+    <article class="card" data-c="Everyday" data-n="Matchstick"><div class="art"><svg width="130" height="80" viewBox="0 0 130 80" aria-hidden="true"><rect x="22" y="36" width="84" height="7" fill="#e2d5b8" stroke="#263238" stroke-width="1"/><ellipse cx="106" cy="39.5" rx="9" ry="6" fill="#d46a4c"/></svg></div><div class="cap">Everyday · 05</div><h3>Matchstick</h3><div class="dim">44 mm long</div><p>A tidy little four-centimetre stick, nearly the width of a standard pencil eraser plus a thumb joint.</p><div class="extra">Lay ten in a row for 440 mm, or hold one beside a fingernail to check the size of a small screw or keyhole.</div><div class="kfoot"><span class="cap" style="color:#6d7b7f">Tap for note</span><button class="keep">Pocket this</button></div></article>
+    <article class="card" data-c="Paper" data-n="A4 sheet"><div class="art"><svg width="130" height="80" viewBox="0 0 130 80" aria-hidden="true"><rect x="38" y="8" width="54" height="64" fill="#fffdf7" stroke="#263238" stroke-width="1.5"/><path d="M46 22h38M46 30h38M46 38h30" stroke="#c9c6bc"/></svg></div><div class="cap">Paper · 06</div><h3>A4 sheet</h3><div class="dim">210 × 297 mm</div><p>The household standard for letters and printing; fold it once lengthwise for A5, twice for A6.</p><div class="extra">A4 is one square metre divided by sixteen. A single sheet of 80 gsm paper weighs exactly 5 grams.</div><div class="kfoot"><span class="cap" style="color:#6d7b7f">Tap for note</span><button class="keep">Pocket this</button></div></article>
+    <article class="card" data-c="Everyday" data-n="Marble"><div class="art"><svg width="130" height="80" viewBox="0 0 130 80" aria-hidden="true"><circle cx="65" cy="40" r="16" fill="#9ec4c9" stroke="#263238" stroke-width="1.5"/><path d="M56 34c6-8 14-8 20-2" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/></svg></div><div class="cap">Everyday · 07</div><h3>Glass marble</h3><div class="dim">16 mm diameter</div><p>The classic playing marble is about sixteen millimetres across, close to a shirt button or a large pea.</p><div class="extra">Six marbles in a line make almost exactly one decimetre (100 mm) — a handy pocket ten-centimetre rule.</div><div class="kfoot"><span class="cap" style="color:#6d7b7f">Tap for note</span><button class="keep">Pocket this</button></div></article>
+    <article class="card" data-c="Kitchen" data-n="House brick"><div class="art"><svg width="130" height="80" viewBox="0 0 130 80" aria-hidden="true"><rect x="18" y="26" width="94" height="32" fill="#c67c5e" stroke="#263238" stroke-width="1.5"/><path d="M18 36h94" stroke="#a86046"/></svg></div><div class="cap">Kitchen &amp; garden · 08</div><h3>House brick</h3><div class="dim">215 × 102.5 mm</div><p>With a 10 mm mortar joint, three brick lengths equal one metre. Builders have measured walls this way for centuries.</p><div class="extra">Four brick courses including mortar stand roughly 300 mm high — a good check when estimating a garden fence or raised bed.</div><div class="kfoot"><span class="cap" style="color:#6d7b7f">Tap for note</span><button class="keep">Pocket this</button></div></article>
+    <article class="card" data-c="Body" data-n="Hand span"><div class="art"><svg width="130" height="80" viewBox="0 0 130 80" aria-hidden="true"><path d="M24 62V32c0-4 6-4 6 0v18V20c0-4 6-4 6 0v28V14c0-4 6-4 6 0v34V20c0-4 6-4 6 0v30V28c0-4 6-4 6 0v34H24z" fill="#e5c8ab" stroke="#263238" stroke-width="1.3"/><path d="M20 70h88" stroke="#d46a4c" stroke-width="1"/></svg></div><div class="cap">Body · 09</div><h3>Hand span</h3><div class="dim">~190 mm, thumb to little finger</div><p>Spread an adult hand wide: thumb tip to little finger tip is close to nineteen centimetres, surprisingly steady from person to person.</p><div class="extra">An outstretched arm from shoulder to fingertips is roughly one metre for most adults; a foot is about 25–28 cm.</div><div class="kfoot"><span class="cap" style="color:#6d7b7f">Tap for note</span><button class="keep">Pocket this</button></div></article>
+    <article class="card" data-c="Paper" data-n="Postage stamp"><div class="art"><svg width="130" height="80" viewBox="0 0 130 80" aria-hidden="true"><rect x="44" y="20" width="42" height="40" fill="#fffdf7" stroke="#263238" stroke-width="1.4" stroke-dasharray="3 2"/><rect x="50" y="26" width="30" height="28" fill="#6d9b84" opacity=".6"/></svg></div><div class="cap">Paper · 10</div><h3>Postage stamp</h3><div class="dim">~24 × 21 mm</div><p>Small enough to hide in a palm, close to the diameter of a pound coin and a reliable check for tiny printed details.</p><div class="extra">A row of four stamps is about one decimetre long; modern self-adhesive stamps vary by a millimetre or two between issues.</div><div class="kfoot"><span class="cap" style="color:#6d7b7f">Tap for note</span><button class="keep">Pocket this</button></div></article>
+  </div>
+</div></section>
+<section class="section" id="method"><div class="wrap">
+  <div class="shead"><div><div class="cap" style="color:#d46a4c">02 / The method</div><h2>Why approximate is enough</h2></div></div>
+  <div class="method">
+    <div class="m"><div class="cap" style="color:#d46a4c">Calibration</div><h3>Measure yours once</h3><p>Objects vary by maker and by year. Lay your own coin, card or clip against a tape measure once and remember that personal figure rather than the nominal one.</p></div>
+    <div class="m"><div class="cap" style="color:#d46a4c">Tolerance</div><h3>Allow a small wiggle</h3><p>These references are accurate to about two or three per cent. That is plenty for deciding whether a shelf fits, a parcel is within limits, or a table will clear a doorway.</p></div>
+    <div class="m"><div class="cap" style="color:#d46a4c">Rule of thumb</div><h3>Build a chain</h3><p>One measurement leads to another: a postcard is half an A4 short edge, two postcards are a hand span, three brick lengths make a metre. Chains are easier to recall than isolated numbers.</p></div>
+  </div>
+</div></section>
+</main>
+<footer id="index"><div class="wrap"><div class="foot">
+  <div><h4>Pocket Measurements</h4><p>Drafting Room, 18 Compass Yard<br>Bristol BS1 6QH</p><p>Field edition · printed cards available at the counter</p></div>
+  <div><h4>Atlas</h4><p><a href="#cards">All ten cards</a><br><a href="#method">The method</a><br><a href="#top">Back to the ruler</a></p></div>
+  <div><h4>Colophon</h4><p>Dimensions follow common British and ISO sizes. Hand measurements are averages for adults; children's spans are smaller, so calibrate your own before trusting a wall.</p></div>
+</div><div class="fbot"><span>Ten objects · One pocket</span><span>© Pocket Measurements · Field edition 2026</span></div></div></footer>
+<div id="pocketMsg" style="display:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#263238;color:#f3f0e8;padding:11px 16px;font-family:'Courier New',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;z-index:40;box-shadow:0 6px 18px rgba(0,0,0,.2)"></div>
+<script>(()=>{
+  var chips=document.getElementById('chips'),cards=[].slice.call(document.querySelectorAll('#cardsGrid .card')),kept=[],btn=document.getElementById('pocketBtn'),msg=document.getElementById('pocketMsg'),timer;
+  function toast(t){msg.style.display='block';msg.textContent=t;clearTimeout(timer);timer=setTimeout(function(){msg.style.display='none'},2600)}
+  chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(chips.children,function(x){x.classList.toggle('on',x===b)});var c=b.getAttribute('data-c');cards.forEach(function(k){k.style.display=(c==='all'||k.getAttribute('data-c')===c)?'flex':'none'})});
+  cards.forEach(function(card){card.addEventListener('click',function(e){if(e.target.closest('.keep'))return;card.classList.toggle('open')});
+    card.querySelector('.keep').addEventListener('click',function(e){e.stopPropagation();var n=card.getAttribute('data-n'),i=kept.indexOf(n),k=card.querySelector('.keep');
+      if(i>=0){kept.splice(i,1);k.classList.remove('on');k.textContent='Pocket this';card.classList.remove('kept')}else{kept.push(n);k.classList.add('on');k.textContent='Pocketed ✓';card.classList.add('kept')}
+      btn.textContent='Pocket ('+kept.length+')';
+    })});
+  btn.addEventListener('click',function(){toast(kept.length?'In your pocket: '+kept.join(', '):'Your pocket is empty — tap “Pocket this” on a card.');document.getElementById('cards').scrollIntoView({behavior:'smooth'})});
+  document.getElementById('startPocket').addEventListener('click',function(){document.getElementById('cards').scrollIntoView({behavior:'smooth'});toast('Tap a card to read its note, or pocket it for later.')});
+})();</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+TITLE: The Recipe Box
+PROMPT: Create a vintage index-card recipe organizer website for The Recipe Box: manila cardboard, ruled cream cards, a red margin line, punch holes and blue cursive handwriting, searchable and tabbed by Baking, Suppers, Preserves and Drinks, with a full card detail view of ingredients, method and editable margin notes, plus kitchen lore. It should feel like opening a real oak recipe drawer.
+DESCRIPTION: Cardboard-toned header and dividers, ruled index cards with red vertical margin and circular punch hole, offset paper shadows, Georgia headings against Courier New type, cursive handwritten annotations, and a full-width open card with two-column ingredients and method.
+TECHNIQUES: Ruled index-card CSS, red margin line and punch hole, cursive handwritten notes, manila and cream paper palette, category divider tabs
+INTERACTION: Search and category tabs filter the card index live, clicking a card opens its full recipe, and the margin note textarea lets visitors pencil in and display their own reminder.

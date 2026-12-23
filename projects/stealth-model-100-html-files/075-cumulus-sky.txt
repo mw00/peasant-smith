@@ -1,5 +1,0 @@
-TITLE: Cumulus Sky
-PROMPT: Give the viewer an open daylight sky with towering cumulus clouds that billow from flat, cool blue-grey bases into warm sunlit cauliflower tops. Each cloud should be composed of many overlapping shaded lobes whose highlight direction responds live to the sun, with thin cirrus strokes above, distant hazy hills below and a few small birds. Make the sun follow the pointer, clicks grow new clouds, dragging sets the wind, and scrolling moves the hour toward golden evening.
-DESCRIPTION: A luminous sky study with multi-lobe cumulus shading, pointer-driven solar lighting, cirrus wisps, distant hills, birds and wind control.
-TECHNIQUES: Canvas 2D, layered radial-gradient cloud puffs, directional highlight computation, atmospheric horizon haze, bezier bird silhouettes
-INTERACTION: Move the pointer to reposition the sun and shift cloud lighting, click to spawn a cloud, drag horizontally to set wind speed, scroll or use Up/Down to move through the day, W/S adjusts wind.

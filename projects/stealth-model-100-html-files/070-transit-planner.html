@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>METRO / 24</title>
+<style>
+:root{--paper:#f7f7f3;--card:#ffffff;--ink:#1b1f22;--muted:#6b7276;--line:#d5d8d8;--red:#d23b32;--blue:#2f6ab5;--green:#2b8a58;--amber:#dda02c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Arial Narrow","Helvetica Neue",Arial,sans-serif;line-height:1.45}
+.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.69rem;letter-spacing:.08em;text-transform:uppercase}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{background:var(--ink);color:#fff;border-bottom:5px solid var(--red)}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.roundel{width:38px;height:38px;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-weight:700;font-size:.85rem;letter-spacing:-.04em}
+.brand b{font-size:1.35rem;letter-spacing:.1em;font-weight:700}
+.brand small{display:block;font-family:ui-monospace,monospace;font-size:.6rem;color:#aeb7ba;letter-spacing:.14em;text-transform:uppercase}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:#cdd4d6;text-decoration:none;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-family:ui-monospace,monospace;border-bottom:2px solid transparent;padding-bottom:3px}
+nav a:hover,nav a.on{color:#fff;border-color:var(--red)}
+.status{background:#e9eceb;border-bottom:1px solid var(--line);padding:8px 0}
+.status .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;font-family:ui-monospace,monospace;font-size:.67rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.status b{color:var(--ink)}
+.hero{padding:30px 0 26px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(2.1rem,5.5vw,3.4rem);line-height:1.02;letter-spacing:-.02em;margin:6px 0 8px;text-transform:uppercase}
+.lead{color:var(--muted);max-width:58ch;margin:0}
+.linepills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.lp{color:#fff;padding:4px 11px;font-family:ui-monospace,monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}
+section{padding:30px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:16px}
+h2{font-size:1.35rem;letter-spacing:.08em;text-transform:uppercase;margin:0}
+.sec-head span{color:var(--muted)}
+.mapbox{background:var(--card);border:1px solid var(--line);padding:14px}
+.mapbox svg{width:100%;height:auto;display:block}
+.st{stroke:#fff;stroke-width:2.5;fill:#fff;cursor:pointer}
+.st:hover{stroke-width:4}
+.st.inter{fill:var(--ink);stroke:#fff;stroke-width:3}
+.st.sel{stroke:var(--red);stroke-width:5}
+.maplabel{font-family:ui-monospace,monospace;font-size:9px;fill:#1b1f22;letter-spacing:.04em;pointer-events:none}
+.legend{display:flex;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px;margin-top:6px;font-family:ui-monospace,monospace;font-size:.67rem;text-transform:uppercase}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:18px;height:4px;display:inline-block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px}
+.panel h3{font-size:1.05rem;text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px}
+.panel p{font-size:.87rem;color:var(--muted);margin:0 0 12px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-family:ui-monospace,monospace;font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+select,input[type=text]{width:100%;background:var(--paper);border:1px solid var(--line);padding:8px 10px;font-family:"Arial Narrow",Arial,sans-serif;font-size:.92rem;color:var(--ink)}
+.btn{background:var(--ink);color:#fff;border:1px solid var(--ink);padding:10px 18px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-top:12px}
+.btn:hover{background:var(--red);border-color:var(--red)}
+.route{border-top:2px solid var(--ink);margin-top:16px;padding-top:12px}
+.leg{display:flex;align-items:center;gap:10px;border-left:4px solid var(--line);padding:8px 12px;margin:8px 0;background:var(--paper);font-size:.86rem}
+.leg b{font-family:ui-monospace,monospace;font-size:.68rem}
+.station-row{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 0;font-size:.88rem;cursor:pointer}
+.station-row:hover{background:#f0f2f1}
+.badge{width:20px;height:20px;border-radius:50%;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:.62rem;flex:none}
+.alert{border-left:4px solid var(--amber);background:#fbf4e5;padding:10px 14px;margin-bottom:10px;font-size:.85rem}
+.alert b{font-family:ui-monospace,monospace;font-size:.68rem;text-transform:uppercase;margin-right:8px}
+table{width:100%;border-collapse:collapse;font-size:.84rem}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:7px 6px}
+td{border-bottom:1px solid var(--line);padding:8px 6px}
+footer{background:var(--ink);color:#b9c3c5;padding:28px 0;font-size:.82rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.foot b{color:#fff}.foot a{color:#b9c3c5;text-decoration:none;display:block;margin:5px 0}.foot p{margin:8px 0}
+@media(max-width:860px){.two,.foot{grid-template-columns:1fr}}
+@media(max-width:480px){.wrap{padding:0 14px}.mast{padding:11px 0}nav{gap:12px}.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <a class="brand" href="#top"><span class="roundel">M/24</span><span><b>METRO / 24</b><small>City Transit Authority · Network map</small></span></a>
+  <nav><a href="#map" class="on">Line Map</a><a href="#planner">Trip Planner</a><a href="#stations">Stations</a><a href="#alerts">Service</a></nav>
+</div></header>
+<div class="status"><div class="wrap"><span><b>All four lines running</b> · Normal weekday service</span><span>Last trains 00:42 · First trains 05:10</span><span>Zone 1–3 · Single fare $2.80</span></div></div>
+<main id="top">
+<div class="hero"><div class="wrap"><div class="mono" style="color:var(--red)">Network diagram · Revision 9 · 2026</div><h1>Four lines. One city. All day.</h1><p class="lead">Tap any station on the diagram for its connections and hours, or plan a trip between two stops to see the quickest line and where to change.</p>
+  <div class="linepills"><span class="lp" style="background:var(--red)">A · Westgate–Harbour</span><span class="lp" style="background:var(--blue)">B · North Gate–South Quay</span><span class="lp" style="background:var(--green)">C · Botanic–Northfield</span><span class="lp" style="background:var(--amber)">D · Cattle Market–Airport</span></div>
+</div></div>
+<section class="wrap" id="map"><div class="sec-head"><h2>Interactive line map</h2><span class="mono">CLICK A STATION DOT OR LABEL</span></div>
+  <div class="mapbox"><svg viewBox="0 0 720 360" aria-label="Schematic metro map">
+    <rect width="720" height="360" fill="#ffffff"/>
+    <path d="M60 120H660" stroke="#d23b32" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M330 30V330" stroke="#2f6ab5" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M90 310L180 260L250 220L330 190L430 140L560 90L660 60" stroke="#2b8a58" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M60 260H660" stroke="#dda02c" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <g id="mapStations"></g>
+    <text x="16" y="24" font-size="10" font-family="monospace" fill="#6b7276">SCHEMATIC · NOT TO SCALE</text>
+  </svg>
+  <div class="legend"><span><i style="background:var(--red)"></i>A · Red</span><span><i style="background:var(--blue)"></i>B · Blue</span><span><i style="background:var(--green)"></i>C · Green</span><span><i style="background:var(--amber)"></i>D · Amber</span><span><i style="background:var(--ink);height:12px;width:12px;border-radius:50%"></i>Interchange</span></div>
+  </div>
+  <div class="two" style="margin-top:18px"><div class="panel" id="detail"><span class="mono" style="color:var(--red)">Station detail</span><h3>Central Exchange</h3><p>Select any station on the map to see its lines, district and service hours.</p></div>
+  <div class="panel"><span class="mono" style="color:var(--red)">Fare &amp; access</span><h3>Travelling with us</h3><p>All stations have step-free access except Old Mill (south entrance). Bicycles travel free outside peak hours; folded prams are welcome at any time.</p><table><thead><tr><th>Zone</th><th>Single</th><th>Day cap</th></tr></thead><tbody><tr><td>Zone 1</td><td>$2.80</td><td>$8.40</td></tr><tr><td>Zone 1–2</td><td>$3.60</td><td>$10.80</td></tr><tr><td>Zone 1–3</td><td>$4.40</td><td>$13.20</td></tr></tbody></table></div></div>
+</section>
+<section class="wrap" id="planner"><div class="sec-head"><h2>Trip planner</h2><span class="mono">FASTEST ROUTE VIA INTERCHANGES</span></div>
+  <div class="two"><div class="panel"><h3>Plan your journey</h3><p>Choose a starting station and destination; we will work out the line, number of stops and any transfer.</p>
+    <form id="tripForm"><div class="fields"><div><label for="from">From</label><select id="from"></select></div><div><label for="to">To</label><select id="to"></select></div></div><button class="btn" type="submit">Plan trip →</button></form>
+    <div class="route" id="route"><span class="mono" style="color:var(--muted)">Choose two stations and press Plan trip.</span></div>
+  </div>
+  <div class="panel" id="stations"><h3>Station lookup</h3><p>Filter the directory by name or district; click a result to highlight it on the map.</p>
+    <input type="text" id="lookup" placeholder="Search stations or districts…" aria-label="Station lookup" style="margin-bottom:10px"><div id="stationList"></div>
+  </div></div>
+</section>
+<section class="wrap" id="alerts"><div class="sec-head"><h2>Service bulletin</h2><span class="mono">UPDATED 06:15 TODAY</span></div>
+  <div class="alert"><b>Planned · Green line</b> Botanic Gardens to Canal Walk served by replacement buses on Sunday 03:00–05:00 for track maintenance.</div>
+  <div class="alert"><b>Notice · All lines</b>Platform edge tactile strips are being renewed at Civic Square; allow two extra minutes when changing there.</div>
+  <div class="alert"><b>Reminder</b> Last trains depart termini at 00:42; night buses N1–N4 meet every interchange on the half hour.</div>
+</section>
+</main>
+<footer><div class="wrap foot"><div><b>METRO / 24</b><p>Transit House, 12 Civic Square.<br>Customer hall open daily 07:00–20:00; lost property on the lower level.</p></div><div><b class="mono">Network</b><a href="#map">Schematic map</a><a href="#planner">Trip planner</a><a href="#alerts">Service bulletin</a></div><div><b class="mono">Colophon</b><p>Drawn in four line colours with 45° corners and interchange rings. Illustrative network and fares.</p></div></div></footer>
+<script>(function(){
+var lines={A:{name:"A · Red",color:"#d23b32",stops:["Westgate","Market Hall","Foundry","Central Exchange","Museum Row","East Park","Harbour End"]},B:{name:"B · Blue",color:"#2f6ab5",stops:["North Gate","University","Central Exchange","Civic Square","Old Mill","South Quay"]},C:{name:"C · Green",color:"#2b8a58",stops:["Botanic Gardens","Canal Walk","Library","Civic Square","Observatory","Hillcrest","Northfield"]},D:{name:"D · Amber",color:"#dda02c",stops:["Cattle Market","Southgate","Theatre","Old Mill","Docks","Ferry Pier","Airport Link"]}};
+var pos={"Westgate":[60,120],"Market Hall":[150,120],"Foundry":[240,120],"Central Exchange":[330,120],"Museum Row":[430,120],"East Park":[530,120],"Harbour End":[660,120],
+"North Gate":[330,30],"University":[330,70],"Civic Square":[330,190],"Old Mill":[330,260],"South Quay":[330,330],
+"Botanic Gardens":[90,310],"Canal Walk":[180,260],"Library":[250,220],"Observatory":[430,140],"Hillcrest":[560,90],"Northfield":[660,60],
+"Cattle Market":[60,260],"Southgate":[150,260],"Theatre":[240,260],"Docks":[430,260],"Ferry Pier":[530,260],"Airport Link":[660,260]};
+var district={"Westgate":"West Ward","Market Hall":"Old Town","Foundry":"Old Town","Central Exchange":"Civic Core","Museum Row":"Cultural Quarter","East Park":"East Ward","Harbour End":"Docks","North Gate":"North Hill","University":"North Hill","Civic Square":"Civic Core","Old Mill":"South Bank","South Quay":"South Bank","Botanic Gardens":"South Bank","Canal Walk":"Canal District","Library":"Civic Core","Observatory":"North Hill","Hillcrest":"North Hill","Northfield":"North Hill","Cattle Market":"West Ward","Southgate":"South Bank","Theatre":"Cultural Quarter","Docks":"Docks","Ferry Pier":"Docks","Airport Link":"Outer East"};
+var allStops=Object.keys(pos).sort(),selected="Central Exchange";
+function linesAt(s){return Object.keys(lines).filter(function(k){return lines[k].stops.indexOf(s)>=0})}
+function renderMap(){
+ var svg="";
+ allStops.forEach(function(s){
+  var p=pos[s],inter=linesAt(s).length>1,r=inter?8:5.5,cls="st"+(inter?" inter":"")+(s===selected?" sel":"");
+  svg+='<circle class="'+cls+'" cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" data-s="'+s+'"/>';
+  var dx=(p[0]>600?-8:8),anchor=(p[0]>600?"end":"start"),dy=(p[1]<60?-10:(p[1]>300?18:4));
+  svg+='<text class="maplabel" x="'+(p[0]+dx)+'" y="'+(p[1]+dy)+'" text-anchor="'+anchor+'" data-s="'+s+'">'+s+'</text>';
+ });
+ document.getElementById("mapStations").innerHTML=svg;
+ Array.prototype.forEach.call(document.querySelectorAll("#mapStations [data-s]"),function(el){el.onclick=function(){selected=el.getAttribute("data-s");showDetail(selected);renderMap();renderStationList()}});
+}
+function showDetail(s){
+ var ls=linesAt(s);
+ document.getElementById("detail").innerHTML='<span class="mono" style="color:var(--red)">Station detail · '+district[s]+'</span><h3>'+s+'</h3><p>'+(ls.length>1?"Interchange station":"Local station")+' · Step-free access · First train 05:10, last train 00:42.</p>'+ls.map(function(k){return '<div class="leg" style="border-color:'+lines[k].color+'"><b style="color:'+lines[k].color+'">'+lines[k].name+'</b><span>'+lines[k].stops.length+' stops · every 6–8 min</span></div>'}).join("");
+}
+function options(){return allStops.map(function(s){return '<option value="'+s+'">'+s+'</option>'}).join("")}
+document.getElementById("from").innerHTML=options();document.getElementById("to").innerHTML=options();
+document.getElementById("from").value="Westgate";document.getElementById("to").value="Airport Link";
+function plan(a,b){
+ if(a===b){document.getElementById("route").innerHTML='<div class="leg">You are already at <b>'+a+'</b>.</div>';return}
+ var best=null;
+ linesAt(a).forEach(function(l1){linesAt(b).forEach(function(l2){
+  var i1=lines[l1].stops.indexOf(a),i2=lines[l2].stops.indexOf(b);
+  if(l1===l2){var hops=Math.abs(i2-i1),mins=hops*2+2;if(!best||mins<best.mins)best={mins:mins,legs:[[l1,a,b,hops]]}}
+  else{
+   var shared=lines[l1].stops.filter(function(x){return lines[l2].stops.indexOf(x)>=0});
+   shared.forEach(function(x){
+    var h1=Math.abs(lines[l1].stops.indexOf(x)-i1),h2=Math.abs(lines[l2].stops.indexOf(b)-lines[l2].stops.indexOf(x)),mins=h1*2+h2*2+5;
+    if(!best||mins<best.mins)best={mins:mins,legs:[[l1,a,x,h1],[l2,x,b,h2]]};
+   });
+  }
+ })});
+ if(!best){document.getElementById("route").innerHTML='<div class="leg">No route found; check the interchange map.</div>';return}
+ document.getElementById("route").innerHTML='<div class="mono" style="color:var(--muted)">ESTIMATED '+best.mins+' MIN · '+(best.legs.length>1?"1 CHANGE":"DIRECT")+'</div>'+best.legs.map(function(g){
+  return '<div class="leg" style="border-color:'+lines[g[0]].color+'"><b style="color:'+lines[g[0]].color+'">'+lines[g[0]].name+'</b><span>'+g[1]+' → '+g[2]+' · '+g[3]+' stop'+(g[3]===1?"":"s")+'</span></div>'
+ }).join("");
+}
+document.getElementById("tripForm").onsubmit=function(e){e.preventDefault();plan(document.getElementById("from").value,document.getElementById("to").value)};
+function renderStationList(){
+ var term=document.getElementById("lookup").value.trim().toLowerCase();
+ var list=allStops.filter(function(s){return !term||(s+" "+district[s]).toLowerCase().indexOf(term)>=0});
+ document.getElementById("stationList").innerHTML=list.slice(0,16).map(function(s){return '<div class="station-row" data-s="'+s+'"><span>'+linesAt(s).map(function(k){return '<span class="badge" style="background:'+lines[k].color+'">'+k+'</span>'}).join(" ")+'</span><span>'+s+'</span><span class="mono" style="margin-left:auto;color:var(--muted)">'+district[s]+'</span></div>'}).join("")||'<p style="font-size:.85rem;color:var(--muted)">No stations found.</p>';
+ Array.prototype.forEach.call(document.querySelectorAll(".station-row"),function(el){el.onclick=function(){selected=el.getAttribute("data-s");showDetail(selected);renderMap()}});
+}
+document.getElementById("lookup").oninput=renderStationList;
+document.querySelectorAll("nav a").forEach(function(a){a.onclick=function(){document.querySelectorAll("nav a").forEach(function(x){x.classList.remove("on")});a.classList.add("on")}});
+renderMap();showDetail(selected);renderStationList();plan("Westgate","Airport Link");
+})();</script>
+</body>
+</html>

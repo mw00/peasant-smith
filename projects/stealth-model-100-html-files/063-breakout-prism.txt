@@ -1,5 +1,0 @@
-TITLE: Breakout Prism
-PROMPT: Make a brick breaker that feels like light passing through cut glass in a dim gallery. Each brick should be a faceted translucent prism with a bevel gleam and a hairline fracture when struck twice, shattering into angular shards on the final hit. The paddle drifts slowly on its own so the player must actively correct it, and its tilt determines the rebound angle; a chromatic trail follows the ball. Use slate-blue gloom, warm brass highlights and muted rose, teal and ochre glass rather than neon.
-DESCRIPTION: A physics-driven brick breaker with faceted glass bricks, refracted light shafts, prismatic shard particles, ball trails, drifting paddle behavior, angle-sensitive rebounds, combos and escalating rounds.
-TECHNIQUES: Canvas 2D, circle-to-rectangle swept collision, angle-mapped paddle reflection, faceted polygon shading, particle shards, additive caustic beams
-INTERACTION: Mouse or touch drag steers the paddle, click or Space launches, Arrow keys or A/D also steer, P pauses, R restarts.

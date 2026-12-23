@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First to Orbit</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f3ecdd;color:#14293a;font-family:"Trebuchet MS",Arial,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.mono{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.08em}
+.cap{font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+header{background:#14293a;color:#f3ecdd;border-bottom:4px solid #c44632;position:sticky;top:0;z-index:20}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.brand b{font-size:19px;letter-spacing:.1em;text-transform:uppercase;display:block}
+.brand small{display:block;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#9ab0bd}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+nav a{border-bottom:1px solid transparent;padding:3px 0}
+nav a:hover{border-color:#c44632;color:#f2a695}
+.hero{padding:58px 0 48px;border-bottom:2px solid #14293a;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;background:radial-gradient(circle at 85% 25%,rgba(196,70,50,.12),transparent 45%)}
+.hero h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,68px);font-weight:normal;line-height:1.02;margin:12px 0 18px;letter-spacing:-.02em}
+.hero h1 em{color:#c44632;font-style:italic}
+.hero p{color:#435766;font-size:16px;max-width:46ch;margin:0 0 24px}
+.btn{display:inline-block;border:1.5px solid #14293a;padding:10px 18px;background:none;cursor:pointer;color:#14293a;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.btn:hover{background:#14293a;color:#f3ecdd}
+.btn.red{background:#c44632;border-color:#c44632;color:#fff5e8}
+.alt-meter{background:#14293a;color:#f3ecdd;padding:22px;border:1px solid #8e9ba4;position:relative}
+.alt-meter .cap{color:#f2a695}
+.alt-meter .big{font-family:Georgia,serif;font-size:44px;margin:8px 0 2px;color:#fff}
+.scale-rail{margin-top:18px;border-left:2px solid #6d8290;padding-left:14px}
+.tick{display:flex;justify-content:space-between;gap:10px;font-family:"Courier New",monospace;font-size:10px;color:#9ab0bd;padding:6px 0;border-bottom:1px dotted #385265;position:relative}
+.tick:before{content:"";position:absolute;left:-20px;top:11px;width:10px;height:1px;background:#9ab0bd}
+.tick.active{color:#f2a695;font-weight:bold}
+.tick.active:before{background:#c44632;height:3px}
+.section{padding:54px 0;border-bottom:2px solid #14293a}
+.shead{margin-bottom:24px}
+.shead h2{font-family:Georgia,serif;font-weight:normal;font-size:clamp(25px,3.5vw,37px);margin:5px 0 0}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px}
+.tab{border:1px solid #14293a;background:none;padding:9px 15px;cursor:pointer;font-family:"Courier New",monospace;font-size:12px;color:#14293a}
+.tab.on,.tab:hover{background:#c44632;border-color:#c44632;color:#fff}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.art{background:#dde4e6;border:1px solid #a7b4b9;min-height:250px;display:grid;place-items:center;padding:18px}
+.art svg{width:100%;max-width:380px;height:auto}
+.mile .cap{color:#c44632}
+.mile h3{font-family:Georgia,serif;font-size:30px;font-weight:normal;margin:6px 0 8px}
+.mile p{color:#435766;font-size:14.5px}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.spec div{background:#14293a;color:#f3ecdd;padding:11px}
+.spec b{font-family:Georgia,serif;font-size:20px;font-weight:normal;display:block;color:#f2a695}
+.spec span{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#9ab0bd}
+.caption{border-left:3px solid #c44632;padding-left:14px;font-family:Georgia,serif;font-style:italic;font-size:14px;color:#435766}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+.card{border-top:3px solid #14293a;padding-top:12px}
+.card .yr{font-family:"Courier New",monospace;color:#c44632;font-size:12px}
+.card h3{font-family:Georgia,serif;font-weight:normal;font-size:19px;margin:5px 0}
+.card p{font-size:12.5px;color:#435766}
+.archive{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.arch{background:#e6dfd0;border:1px solid #c7bda9;padding:16px;font-size:13px;color:#435766}
+.arch b{display:block;font-family:Georgia,serif;color:#14293a;font-size:16px;font-weight:normal;margin-bottom:5px}
+.arch .mono{color:#c44632;font-size:10px}
+footer{background:#14293a;color:#c3d0d8;padding:40px 0 24px;font-size:13px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+footer h4{color:#f2a695;margin:0 0 10px}
+footer p{color:#9ab0bd;margin:0 0 8px}
+footer a{border-bottom:1px dotted #5c7686}
+.fbot{border-top:1px solid #2d4759;margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:880px){.hero,.feature,.foot{grid-template-columns:1fr}.cards,.archive{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.cards,.archive{grid-template-columns:1fr}.spec{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><path d="M2 20L32 6 22 24l-6-8z" fill="#c44632"/><path d="M16 16L2 20" stroke="#f3ecdd" stroke-width="1.5"/></svg><span><b>First to Orbit</b><small>Flight archive · 1903–1969</small></span></a>
+  <nav><a href="#timeline">Timeline</a><a href="#scale">Altitude scale</a><a href="#milestones">Milestones</a><a href="#captions">Archive captions</a></nav>
+</div></header>
+<main id="top">
+<section class="wrap hero">
+  <div><div class="cap" style="color:#c44632">An exhibition in altitude</div>
+  <h1>Sixty-six years from <em>the sand</em> to the Moon.</h1>
+  <p>Every flight in this archive is measured by how far it lifted us from the ground. Choose a year, watch the altitude needle climb, and read the notes left by the people who made the attempt.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn red" href="#timeline">Walk the timeline</a><a class="btn" href="#scale">Read the altitude scale</a></div></div>
+  <div class="alt-meter"><div class="cap">Selected altitude</div><div class="big" id="altBig">3 m</div><div class="mono" id="altSub" style="color:#9ab0bd">1903 · First powered flight</div>
+    <div class="scale-rail" id="rail">
+      <div class="tick" data-t="0"><span>0 m · Ground</span><span>Sea level</span></div>
+      <div class="tick" data-t="1"><span>3 m · Kitty Hawk</span><span>1903</span></div>
+      <div class="tick" data-t="2"><span>3,000 m · First crossing</span><span>1927</span></div>
+      <div class="tick" data-t="3"><span>18,000 m · Edge of air</span><span>1947</span></div>
+      <div class="tick" data-t="4"><span>100 km · Kármán line</span><span>1961</span></div>
+      <div class="tick" data-t="5"><span>384,400 km · Lunar orbit</span><span>1969</span></div>
+    </div></div>
+</section>
+<section class="section" id="timeline"><div class="wrap">
+  <div class="shead"><div class="cap" style="color:#c44632">01 / Timeline</div><h2>Select a milestone</h2></div>
+  <div class="tabs" id="tabs"><button class="tab on" data-y="0">1903</button><button class="tab" data-y="1">1927</button><button class="tab" data-y="2">1947</button><button class="tab" data-y="3">1961</button><button class="tab" data-y="4">1969</button></div>
+  <div class="feature"><div class="art" id="art" aria-label="Aviation illustration"></div>
+    <div class="mile"><div class="cap" id="mYear">1903 · Kitty Hawk, North Carolina</div><h3 id="mName">Twelve Seconds Over Sand</h3>
+    <p id="mText">A spruce-and-muslin biplane lifted off a flat stretch of dune and stayed airborne for twelve seconds. There was no runway, no crowd and no certainty that the thing would ever fly again.</p>
+    <div class="spec"><div><b id="mAlt">3 m</b><span>Peak altitude</span></div><div><b id="mDur">12 s</b><span>Duration</span></div><div><b id="mDist">37 m</b><span>Distance</span></div></div>
+    <div class="caption" id="mCap">Archive caption: “The machine rose after a short run against the wind, the propeller turning with a sound like a sheet shaken in a doorway.” — observer's notebook, 17 December 1903</div>
+    </div></div>
+</div></section>
+<section class="section" id="scale"><div class="wrap">
+  <div class="shead"><div class="cap" style="color:#c44632">02 / Reading the scale</div><h2>Where air ends and space begins</h2></div>
+  <div class="archive">
+    <div class="arch"><span class="mono">0 – 12 km</span><b>The weather layer</b>Clouds, wind and nearly all human flight. Pressure falls to a quarter of its sea-level value by 12 km; a paper aircraft would not recognise the air up here.</div>
+    <div class="arch"><span class="mono">12 – 100 km</span><b>Stratosphere &amp; beyond</b>The air grows too thin for wings to bite. At 100 km, the Kármán line, a vehicle must travel fast enough that its speed, not its wings, keeps it aloft.</div>
+    <div class="arch"><span class="mono">100 km +</span><b>Orbit and onward</b>Low orbit circles the Earth once every ninety minutes at roughly 400 km. The Moon is a thousand times farther still — a journey measured not in hours of wing but in days of fall.</div>
+  </div>
+</div></section>
+<section class="section" id="milestones"><div class="wrap">
+  <div class="shead"><div class="cap" style="color:#c44632">03 / Milestone cards</div><h2>The whole sequence at a glance</h2></div>
+  <div class="cards">
+    <div class="card"><div class="yr">1903 · 3 m</div><h3>First powered lift</h3><p>Wings, a small petrol motor and a wooden propeller on a North Carolina beach.</p></div>
+    <div class="card"><div class="yr">1927 · 3,000 m</div><h3>Non-stop Atlantic</h3><p>Thirty-three and a half hours alone between New York and Paris, navigating by stars and compass.</p></div>
+    <div class="card"><div class="yr">1947 · 18,000 m</div><h3>Beyond the sound barrier</h3><p>A rocket-powered orange aircraft climbed into the thin stratosphere and made the sky crack.</p></div>
+    <div class="card"><div class="yr">1961 · 327 km</div><h3>One complete circuit</h3><p>A single orbit in a spherical capsule, lasting one hundred and eight minutes from launch to landing.</p></div>
+    <div class="card"><div class="yr">1965 · 350 km</div><h3>First spacewalk</h3><p>Twelve minutes outside the hatch, tethered only by a line and a shared breath of nerve.</p></div>
+    <div class="card"><div class="yr">1969 · 384,400 km</div><h3>Lunar orbit</h3><p>Three travellers looped the Moon ten times while two of them prepared to descend to the dust.</p></div>
+    <div class="card"><div class="yr">1971 · 50 m</div><h3>Wheels on another world</h3><p>A four-wheeled rover crossed the Sea of Tranquility, leaving tracks that will last an age.</p></div>
+    <div class="card"><div class="yr">1981 · 320 km</div><h3>A reusable wing</h3><p>A delta-winged orbiter returned from orbit and landed like an unpowered glider on a dry lake.</p></div>
+  </div>
+</div></section>
+<section class="section" id="captions"><div class="wrap">
+  <div class="shead"><div class="cap" style="color:#c44632">04 / From the archive</div><h2>Notes on the photographs</h2></div>
+  <div class="archive">
+    <div class="arch"><span class="mono">Plate 014 · Glass negative</span><b>The wind sock</b>A hand-lettered card pinned to a fencepost reads “wind N.E. 22 mph”. The photographer stood knee-deep in beach grass to keep the tripod steady.</div>
+    <div class="arch"><span class="mono">Plate 088 · Contact print</span><b>Pre-dawn hangar</b>Ground crew warm their hands around a drum in front of a silver fuselage; the nose cone is still covered in canvas.</div>
+    <div class="arch"><span class="mono">Plate 203 · Colour transparency</span><b>Blue marble, cropped</b>The original frame shows a curve of cloud and a thin brown line of coast. We reproduce it here without enlargement so the grain stays honest.</div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="foot">
+  <div><h4>First to Orbit</h4><p>Flight Records Room<br>7 Hangar Row, Farnborough GU14 6XZ</p><p>Tue–Sat 10:00–17:00 · Free admission</p></div>
+  <div><h4>In this exhibit</h4><p><a href="#timeline">Interactive timeline</a><br><a href="#scale">Altitude scale</a><br><a href="#milestones">Milestone cards</a><br><a href="#top">Back to ground</a></p></div>
+  <div><h4>About the holdings</h4><p>Altitudes are rounded from the original flight records. Where instruments disagreed, the lower value is printed and the discrepancy noted in the bound catalogue.</p></div>
+</div><div class="fbot"><span>0 m to 384,400 km · Measured from the sand</span><span>© First to Orbit · Archive ledger 2026</span></div></div></footer>
+<script>(()=>{
+  var data=[
+    {yr:'1903 · Kitty Hawk, North Carolina',name:'Twelve Seconds Over Sand',text:'A spruce-and-muslin biplane lifted off a flat stretch of dune and stayed airborne for twelve seconds. There was no runway, no crowd and no certainty that the thing would ever fly again.',alt:'3 m',dur:'12 s',dist:'37 m',cap:'Archive caption: “The machine rose after a short run against the wind, the propeller turning with a sound like a sheet shaken in a doorway.” — observer’s notebook, 17 December 1903',altBig:'3 m',altSub:'1903 · First powered flight',tick:1,
+      svg:'<svg viewBox="0 0 360 190" aria-hidden="true"><path d="M0 160h360" stroke="#14293a" stroke-width="2"/><path d="M60 118l240-18" stroke="#14293a" stroke-width="3"/><rect x="150" y="86" width="60" height="22" fill="#c44632"/><path d="M40 96l200-10M60 122l210-8" stroke="#14293a" stroke-width="2"/><g stroke="#14293a" stroke-width="1.2"><path d="M80 96v24M110 94v26M140 92v28M170 90v30M200 88v32M230 86v34"/></g><circle cx="212" cy="112" r="16" fill="none" stroke="#14293a" stroke-width="2"/><path d="M212 96v32M196 112h32"/></svg>'},
+    {yr:'1927 · New York to Paris',name:'Thirty-Three Hours Alone',text:'A single-engined monoplane crossed the Atlantic without stopping, guided by a compass, dead reckoning and sheer stubbornness. When the wheels touched a Normandy field, a crowd lifted the pilot from the cockpit.',alt:'3,000 m',dur:'33 h 30 m',dist:'5,800 km',cap:'Archive caption: “There were no landmarks for hours; only the needle trembling over the chart and the smell of oil and cold coffee.” — flight log, page 19',altBig:'3,000 m',altSub:'1927 · First non-stop Atlantic crossing',tick:2,
+      svg:'<svg viewBox="0 0 360 190" aria-hidden="true"><path d="M0 162c60-14 120-14 180 0s120 14 180 0" fill="none" stroke="#7a9cb0" stroke-width="2"/><path d="M28 88l230-14 70 16-70 10-230-6z" fill="#c44632" stroke="#14293a" stroke-width="1.5"/><path d="M60 76l190-12" stroke="#14293a" stroke-width="2"/><path d="M120 62v58M190 58v60" stroke="#14293a" stroke-width="1.2"/><rect x="156" y="72" width="34" height="18" fill="#14293a"/><circle cx="262" cy="90" r="12" fill="none" stroke="#14293a" stroke-width="2"/><path d="M262 78v24M250 90h24"/></svg>'},
+    {yr:'1947 · Mojave Desert',name:'The Sound Barrier Broken',text:'A bright orange rocket plane dropped from a bomber’s belly, lit its four chambers and accelerated past the speed at which air can no longer politely move aside. For the first time, a piloted craft outran its own noise.',alt:'18,000 m',dur:'14 min',dist:'1,120 km/h',cap:'Archive caption: “The buffeting stopped all at once. It became very quiet, and the horizon seemed to hold its breath.” — pilot’s debrief, 14 October 1947',altBig:'18 km',altSub:'1947 · Fastest piloted climb to date',tick:3,
+      svg:'<svg viewBox="0 0 360 190" aria-hidden="true"><path d="M0 170h360" stroke="#14293a" stroke-width="2"/><path d="M50 100l210-24 46 6-28 28-228 8z" fill="#c44632" stroke="#14293a" stroke-width="1.5"/><path d="M58 116l-28 24 34-8M126 104l-20 46 24-44" stroke="#14293a" stroke-width="2" fill="#c44632"/><rect x="232" y="76" width="26" height="16" fill="#14293a"/><g stroke="#e0a24a" stroke-width="3"><path d="M46 110l-34 10M46 118l-30 18"/></g></svg>'},
+    {yr:'1961 · Baikonur to Earth',name:'One Hundred and Eight Minutes',text:'A spherical capsule carried one man completely around the planet, strapped to a rocket that had never before flown with a person aboard. The whole circuit took less time than a feature film.',alt:'327 km',dur:'108 min',dist:'40,000 km',cap:'Archive caption: “The horizon turned blue, then violet, then black. I could see the whole curve of the Earth in one glance and no edge anywhere.” — post-flight transcript',altBig:'327 km',altSub:'1961 · First orbital flight',tick:4,
+      svg:'<svg viewBox="0 0 360 190" aria-hidden="true"><circle cx="180" cy="120" r="68" fill="#9ab0bd" stroke="#14293a" stroke-width="1.5"/><path d="M30 120c44-66 256-66 300 0" fill="none" stroke="#c44632" stroke-width="2" stroke-dasharray="6 4"/><circle cx="268" cy="72" r="11" fill="#c44632" stroke="#14293a"/><path d="M268 61v-16M268 83l10 18" stroke="#14293a" stroke-width="2"/><circle cx="180" cy="120" r="40" fill="none" stroke="#e6dfd0" stroke-width="1"/></svg>'},
+    {yr:'1969 · Lunar orbit',name:'Around the Far Side',text:'Three travellers arrived at the Moon, fired a single engine to slow into orbit, and circled the grey ball ten times while the Earth disappeared behind it. Two of them would descend the next day.',alt:'384,400 km',dur:'10 orbits',dist:'3 days 4 h',cap:'Archive caption: “There is no atmosphere to soften the light here. Shadows are like ink and the stars came out in the middle of the afternoon.” — voice transcript, orbit 4',altBig:'384,400 km',altSub:'1969 · First crewed lunar orbit',tick:5,
+      svg:'<svg viewBox="0 0 360 190" aria-hidden="true"><circle cx="235" cy="96" r="62" fill="#c7c2b6" stroke="#14293a" stroke-width="1.5"/><circle cx="212" cy="74" r="11" fill="#a8a396"/><circle cx="262" cy="112" r="16" fill="#a8a396"/><circle cx="244" cy="62" r="7" fill="#a8a396"/><ellipse cx="235" cy="96" rx="102" ry="34" fill="none" stroke="#c44632" stroke-width="1.8" transform="rotate(-18 235 96)"/><circle cx="145" cy="126" r="8" fill="#14293a"/><circle cx="62" cy="44" r="14" fill="#7a9cb0"/></svg>'}
+  ];
+  var tabs=document.getElementById('tabs');
+  function show(i){var d=data[i];['mYear','mName','mText','mAlt','mDur','mDist','mCap','altBig','altSub'].forEach(function(id,k){document.getElementById(id).textContent=[d.yr,d.name,d.text,d.alt,d.dur,d.dist,d.cap,d.altBig,d.altSub][k]});
+    document.getElementById('art').innerHTML=d.svg;[].forEach.call(tabs.children,function(b,idx){b.classList.toggle('on',idx===i)});
+    [].forEach.call(document.querySelectorAll('#rail .tick'),function(t,idx){t.classList.toggle('active',idx===d.tick)});}
+  tabs.addEventListener('click',function(e){var b=e.target.closest('.tab');if(b)show(parseInt(b.getAttribute('data-y'),10))});
+  show(0);
+})();</script>
+</body>
+</html>

@@ -1,5 +1,0 @@
-TITLE: Offline Cartographer
-PROMPT: Survey an imaginary coastline entirely offline and draw it as a hand-inked topographic sheet: hundreds of marching-squares contour lines with a slight pen wobble, heavier index contours labeled with elevations, slope hachures, a compass rose and a scale bar on warm drafting paper. The map should pan under a drag, zoom on the wheel, and yield a brand new landscape at the press of a button.
-DESCRIPTION: fBm value-noise elevation field, marching-squares isoline extraction, hand-drawn line jitter, slope hachures, cartographic ornaments
-TECHNIQUES: value noise, marching squares, contour labeling, hachure shading, compass rose, pan and zoom
-INTERACTION: Drag to pan the survey, scroll or use the zoom buttons to change scale, Reset View to recenter, and New Survey to generate a fresh terrain.

@@ -1,5 +1,0 @@
-TITLE: FM Patch Cables
-PROMPT: Build a small modular synthesizer faceplate where sound is literally rewired by hand. Draw brushed dark metal, silkscreened jack labels, brass sockets, knurled knobs and heavy braided cables that sag under their own weight between ports; plugging the modulator into the carrier's frequency input should audibly change the tone through an inharmonic FM spectrum. Include a tiny phosphor scope and warm indicator lamps, and make the very first gesture bring the instrument to life.
-DESCRIPTION: A draggable patch-cable FM modular synthesizer with Web Audio routing determined by cable connections, animated sagging cables, a live oscilloscope, and tactile knobs.
-TECHNIQUES: Web Audio FM synthesis, dynamic node graph rewiring, catenary cable rendering, analyser oscilloscope, knurled knob drawing, analog faceplate silkscreen
-INTERACTION: Drag from a jack to another to connect or remove cables, drag knobs vertically to tune ratio/index/decay, click power to begin audio, keys 1-3 load patch presets and space triggers a note.

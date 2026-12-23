@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northstar</title>
+<style>
+:root{--bg:#f3f5f9;--panel:#ffffff;--ink:#18253d;--sub:#66748c;--line:#e3e8f0;--teal:#0d9488;--teal-bg:#e7f6f3;--amber:#d98a2b;--red:#d95757;--blue:#3a6df0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.app{display:grid;grid-template-columns:228px 1fr;min-height:100vh}
+.side{background:#13203a;color:#c3cee3;padding:22px 16px;display:flex;flex-direction:column;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:17px;letter-spacing:-.02em;padding:0 8px}
+.brand svg{flex:none}
+.side-label{font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#6e82a8;padding:0 10px;margin-bottom:8px}
+.side-nav{display:flex;flex-direction:column;gap:3px}
+.side-nav button{display:flex;align-items:center;gap:10px;border:0;background:none;color:#b9c6de;padding:9px 11px;border-radius:8px;text-align:left;font:500 13px inherit;cursor:pointer}
+.side-nav button:hover{background:#1d2d4d;color:#fff}
+.side-nav button.on{background:#274074;color:#fff;font-weight:600}
+.side-nav button .ic{width:16px;text-align:center;opacity:.85}
+.side-foot{margin-top:auto;border-top:1px solid #253759;padding-top:16px;font-size:11px;color:#8092b4;padding:16px 10px 0}
+.side-foot b{color:#fff;display:block;font-size:12px;margin-bottom:4px}
+.main{min-width:0;display:flex;flex-direction:column}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.crumb{font-size:12px;color:var(--sub)}.crumb b{color:var(--ink);font-size:16px;display:block}
+.top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.range{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px;gap:2px}
+.range button{border:0;background:none;padding:6px 12px;border-radius:6px;font:600 12px inherit;color:var(--sub);cursor:pointer}
+.range button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(24,37,61,.12)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 13px;font:600 12px inherit;color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.avatar{width:32px;height:32px;border-radius:50%;background:#e4eaf7;color:var(--ink);display:grid;place-items:center;font:700 11px inherit}
+.content{padding:26px 28px 40px;max-width:1380px;width:100%}
+.sec-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 14px;flex-wrap:wrap}
+.sec-title h2{font-size:15px;margin:0;font-weight:700}
+.sec-title span{font-size:12px;color:var(--sub)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.kpi-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kpi-label{font-size:12px;color:var(--sub);font-weight:600}
+.kpi-val{font:700 30px/1.15 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.03em;margin:8px 0 4px}
+.delta{font:600 11px ui-monospace,Menlo,monospace;padding:3px 7px;border-radius:99px}
+.delta.up{background:var(--teal-bg);color:var(--teal)}.delta.down{background:#fdeeee;color:var(--red)}
+.spark{width:100%;height:38px;display:block;margin-top:8px}
+.kpi-note{font-size:11px;color:var(--sub);margin-top:6px}
+.charts{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:16px}
+.chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.chart-head h3{margin:0;font-size:15px}.chart-head p{margin:2px 0 0;font-size:12px;color:var(--sub)}
+.legend{display:flex;gap:14px;font-size:11px;color:var(--sub);align-items:center}
+.legend i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:5px}
+.chart-svg{width:100%;height:auto;display:block}
+.axis{font:10px ui-monospace,Menlo,monospace;fill:#8794aa}
+.chart-foot{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:11px;color:var(--sub);flex-wrap:wrap;gap:8px}
+.channel{margin-bottom:16px}
+.channel-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px}
+.channel-bar{height:7px;background:#eef1f7;border-radius:99px;overflow:hidden}
+.channel-bar i{display:block;height:100%;border-radius:99px}
+.goal-box{border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+.goal-box h4{margin:0 0 8px;font-size:12px}
+.goal-row{display:flex;justify-content:space-between;font-size:11px;color:var(--sub);padding:4px 0}
+.goal-row b{color:var(--ink)}
+.table-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;font:12px inherit;min-width:210px;color:var(--ink)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;color:var(--sub);font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap}
+th:hover{color:var(--blue)}
+td{padding:11px 12px;border-bottom:1px solid #eff2f7;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:#f8fafd}
+.tag{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;border-radius:5px;background:#eef2fa;color:#48608d}
+.tag.ok{background:var(--teal-bg);color:var(--teal)}
+.bar-cell{display:flex;align-items:center;gap:8px}
+.bar-cell i{height:6px;border-radius:3px;background:var(--teal);display:block;min-width:4px}
+.status{font-size:11px;color:var(--sub);display:flex;align-items:center;gap:6px}
+.status:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.panel-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:-4px 0 14px}
+.panel-tabs button{border:0;background:none;padding:8px 12px;font:600 12px inherit;color:var(--sub);cursor:pointer;border-bottom:2px solid transparent}
+.panel-tabs button.on{color:var(--blue);border-bottom-color:var(--blue)}
+.empty{text-align:center;color:var(--sub);padding:24px;font-size:12px}
+footer{padding:18px 28px;border-top:1px solid var(--line);font-size:11px;color:var(--sub);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff}
+@media(max-width:1040px){.kpis{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}.side{padding:12px 16px;gap:12px;min-width:0;overflow:hidden}.side-nav{flex-direction:row;overflow-x:auto;gap:6px;min-width:0;max-width:100%}.side-nav button{white-space:nowrap;flex:none}.side-label,.side-foot{display:none}.content{padding:18px 16px 30px}.top{padding:12px 16px}.kpis{grid-template-columns:1fr 1fr;gap:10px}.kpi-val{font-size:24px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2z" fill="#2dd4bf"/></svg>Northstar</div>
+    <div>
+      <div class="side-label">Workspace</div>
+      <nav class="side-nav" aria-label="Dashboard sections">
+        <button class="on" data-view="Overview"><span class="ic">◈</span> Overview</button>
+        <button data-view="Acquisition"><span class="ic">↗</span> Acquisition</button>
+        <button data-view="Retention"><span class="ic">◎</span> Retention</button>
+        <button data-view="Revenue"><span class="ic">$</span> Revenue</button>
+        <button data-view="Reports"><span class="ic">▤</span> Saved reports</button>
+        <button data-view="Settings"><span class="ic">⚙</span> Settings</button>
+      </nav>
+    </div>
+    <div>
+      <div class="side-label">Properties</div>
+      <nav class="side-nav">
+        <button class="on" data-prop="all"><span class="ic">●</span> All properties</button>
+        <button data-prop="web"><span class="ic">▣</span> Northstar Web</button>
+        <button data-prop="ios"><span class="ic">▤</span> Northstar Mobile</button>
+      </nav>
+    </div>
+    <div class="side-foot"><b>Northstar Analytics</b>Tracking 4 properties · 38 events<br>Last sync: just now</div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <div class="crumb">Workspace / <b id="view-title">Overview</b></div>
+      <div class="top-right">
+        <div class="range" role="group" aria-label="Date range">
+          <button data-range="7">7 days</button><button class="on" data-range="30">30 days</button><button data-range="90">90 days</button>
+        </div>
+        <button class="btn" id="export-btn">↓ Export CSV</button>
+        <span class="avatar" title="Signed in as Alex Finch">AF</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="sec-title"><div><h2>At a glance</h2><span id="range-note">Sep 01 – Sep 30, 2026 · compared to the previous 30 days</span></div><span class="status">Live data</span></div>
+      <section class="kpis" aria-label="Key performance indicators">
+        <div class="card"><div class="kpi-top"><span class="kpi-label">Active visitors</span><span class="delta up" data-d="v">+12.4%</span></div><div class="kpi-val" id="kpi-v">48,290</div><div class="kpi-note">Unique people across all properties</div><svg class="spark" viewBox="0 0 220 38" preserveAspectRatio="none"><polyline fill="none" stroke="#0d9488" stroke-width="2" points="0,30 22,26 44,29 66,20 88,23 110,15 132,18 154,11 176,13 198,7 220,4"/></svg></div>
+        <div class="card"><div class="kpi-top"><span class="kpi-label">Activation rate</span><span class="delta up" data-d="a">+3.1%</span></div><div class="kpi-val" id="kpi-a">64.8%</div><div class="kpi-note">Completed the first guided checklist</div><svg class="spark" viewBox="0 0 220 38" preserveAspectRatio="none"><polyline fill="none" stroke="#3a6df0" stroke-width="2" points="0,28 22,25 44,27 66,21 88,22 110,17 132,16 154,14 176,12 198,9 220,8"/></svg></div>
+        <div class="card"><div class="kpi-top"><span class="kpi-label">Avg. session</span><span class="delta down" data-d="s">−1.8%</span></div><div class="kpi-val" id="kpi-s">4m 12s</div><div class="kpi-note">Time on site per engaged visit</div><svg class="spark" viewBox="0 0 220 38" preserveAspectRatio="none"><polyline fill="none" stroke="#d98a2b" stroke-width="2" points="0,12 22,14 44,11 66,16 88,13 110,19 132,17 154,22 176,20 198,24 220,23"/></svg></div>
+        <div class="card"><div class="kpi-top"><span class="kpi-label">Net revenue</span><span class="delta up" data-d="r">+18.6%</span></div><div class="kpi-val" id="kpi-r">$126,430</div><div class="kpi-note">Attributed to tracked campaigns</div><svg class="spark" viewBox="0 0 220 38" preserveAspectRatio="none"><polyline fill="none" stroke="#0d9488" stroke-width="2" points="0,33 22,30 44,28 66,29 88,22 110,20 132,17 154,14 176,11 198,8 220,3"/></svg></div>
+      </section>
+
+      <section class="charts">
+        <div class="card">
+          <div class="chart-head"><div><h3>Sessions over time</h3><p>Organic, direct and referral traffic combined</p></div><div class="legend"><span><i style="background:#0d9488"></i>This period</span><span><i style="background:#cbd5e6"></i>Previous</span></div></div>
+          <div class="panel-tabs"><button class="on" data-chart="sessions">Sessions</button><button data-chart="signups">Signups</button><button data-chart="revenue">Revenue</button></div>
+          <svg class="chart-svg" id="main-chart" viewBox="0 0 640 250" role="img" aria-label="Sessions chart"></svg>
+          <div class="chart-foot"><span id="chart-caption">Peak: 2,410 sessions on Sep 16</span><span>Hover points for daily details · UTC</span></div>
+        </div>
+        <div class="card">
+          <div class="chart-head"><div><h3>Acquisition mix</h3><p>Where new visitors arrived from</p></div></div>
+          <div class="channel"><div class="channel-top"><span>Organic search</span><b>42%</b></div><div class="channel-bar"><i style="width:42%;background:#0d9488"></i></div></div>
+          <div class="channel"><div class="channel-top"><span>Direct</span><b>27%</b></div><div class="channel-bar"><i style="width:27%;background:#3a6df0"></i></div></div>
+          <div class="channel"><div class="channel-top"><span>Referral partners</span><b>18%</b></div><div class="channel-bar"><i style="width:18%;background:#d98a2b"></i></div></div>
+          <div class="channel"><div class="channel-top"><span>Email &amp; newsletter</span><b>9%</b></div><div class="channel-bar"><i style="width:9%;background:#8b5cf6"></i></div></div>
+          <div class="channel"><div class="channel-top"><span>Social</span><b>4%</b></div><div class="channel-bar"><i style="width:4%;background:#a2adc2"></i></div></div>
+          <div class="goal-box"><h4>Monthly goals</h4><div class="goal-row"><span>Active visitors</span><b>48,290 / 55,000</b></div><div class="goal-row"><span>Activated accounts</span><b>312 / 300 ✓</b></div><div class="goal-row"><span>Trial-to-paid</span><b>21.4% / 25%</b></div></div>
+        </div>
+      </section>
+
+      <div class="sec-title"><h2>Recent activity</h2><span>Click a column heading to sort · <span id="row-count">8</span> events</span></div>
+      <section class="card" style="padding:6px 12px 10px">
+        <div class="table-tools" style="padding:10px 0"><input class="search" id="table-search" type="search" placeholder="Search campaigns or sources…"><button class="btn" id="clear-filter">Clear filter</button></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th data-sort="name">Campaign / Event ↓</th><th data-sort="source">Source</th><th data-sort="users">Users</th><th data-sort="conv">Conversions</th><th data-sort="rate">Rate</th><th>Status</th></tr></thead>
+          <tbody id="activity-body"></tbody>
+        </table></div>
+        <div class="empty" id="empty-msg" hidden>No matching rows. Try a different search term.</div>
+      </section>
+    </main>
+    <footer><span>Northstar Analytics · Data refreshed every 15 minutes</span><span>Privacy: cookieless session measurement enabled</span></footer>
+  </div>
+</div>
+<script>
+(function(){
+  var DATA={
+    '7':{note:'Sep 24 – Sep 30, 2026 · compared to the previous 7 days',v:'12,140',a:'66.2%',s:'4m 28s',r:'$31,820',d:{v:'+9.2%',a:'+2.4%',s:'+0.6%',r:'+14.1%'},peak:'Peak: 412 sessions on Sep 27'},
+    '30':{note:'Sep 01 – Sep 30, 2026 · compared to the previous 30 days',v:'48,290',a:'64.8%',s:'4m 12s',r:'$126,430',d:{v:'+12.4%',a:'+3.1%',s:'−1.8%',r:'+18.6%'},peak:'Peak: 2,410 sessions on Sep 16'},
+    '90':{note:'Jul 03 – Sep 30, 2026 · compared to the previous 90 days',v:'139,870',a:'61.3%',s:'4m 05s',r:'$354,900',d:{v:'+21.7%',a:'+5.6%',s:'+2.2%',r:'+27.3%'},peak:'Peak: 2,910 sessions on Aug 22'}
+  };
+  var ROWS=[
+    {name:'Autumn Release Announcement',source:'Email',users:8420,conv:612,rate:'7.3%',status:'Active'},
+    {name:'Design Systems Handbook',source:'Organic search',users:6910,conv:438,rate:'6.3%',status:'Active'},
+    {name:'Partner Spotlight: Fieldwork',source:'Referral',users:5240,conv:311,rate:'5.9%',status:'Active'},
+    {name:'Pricing Comparison Page',source:'Direct',users:4870,conv:392,rate:'8.0%',status:'Active'},
+    {name:'Onboarding Checklist v3',source:'Product',users:4120,conv:705,rate:'17.1%',status:'Active'},
+    {name:'Workshop Series Signups',source:'Social',users:2890,conv:154,rate:'5.3%',status:'Paused'},
+    {name:'Customer Story: Northbound',source:'Referral',users:2310,conv:128,rate:'5.5%',status:'Active'},
+    {name:'September Newsletter',source:'Email',users:1980,conv:141,rate:'7.1%',status:'Completed'}
+  ];
+  var range='30',chartMode='sessions',sortKey='users',sortDir=-1,query='';
+  function renderChart(){
+    var svg=document.getElementById('main-chart');
+    var seeds={sessions:[42,48,45,60,55,68,72,64,78,84,76,92,88,96,80,74,86,94,90,100,82,76,88,95],
+      signups:[20,26,24,31,29,38,42,35,45,48,41,55,52,60,49,44,53,58,62,66,54,50,59,64],
+      revenue:[30,34,32,41,38,47,52,45,56,61,55,68,64,72,60,58,69,74,78,83,70,66,77,84]};
+    var mult=range==='7'?1.15:range==='90'?0.92:1;
+    var vals=seeds[chartMode].map(function(v,i){return Math.round(v*mult*(0.94+((i*7)%11)/60))});
+    var prev=vals.map(function(v,i){return Math.round(v*(0.76+((i*3)%9)/70))});
+    var W=640,H=250,left=40,right=12,top=16,bottom=32,pw=W-left-right,ph=H-top-bottom;
+    var max=Math.max.apply(null,vals.concat(prev))*1.12;
+    var x=function(i){return left+i*pw/(vals.length-1)};
+    var y=function(v){return top+ph-(v/max)*ph};
+    var s='';
+    for(var g=0;g<=4;g++){var gy=top+ph-g*ph/4;s+='<line x1="'+left+'" y1="'+gy+'" x2="'+(W-right)+'" y2="'+gy+'" stroke="#e9edf4" stroke-width="1"/>';
+      s+='<text class="axis" x="4" y="'+(gy+3)+'">'+Math.round(max*g/4/10)*10+'</text>';}
+    var labels=range==='7'?['Mon','Tue','Wed','Thu','Fri','Sat','Sun']:['W1','W2','W3','W4','W5','W6','W7','W8'];
+    labels.forEach(function(l,i){s+='<text class="axis" x="'+(left+i*pw/6)+'" y="'+(H-8)+'" text-anchor="middle">'+l+'</text>'});
+    function poly(arr){return arr.map(function(v,i){return x(i)+','+y(v)}).join(' ')}
+    s+='<polyline fill="none" stroke="#cbd5e6" stroke-width="2" stroke-dasharray="5 4" points="'+poly(prev)+'"/>';
+    s+='<polygon fill="rgba(13,148,136,.10)" points="'+left+','+(top+ph)+' '+poly(vals)+' '+(left+pw)+','+(top+ph)+'"/>';
+    s+='<polyline fill="none" stroke="#0d9488" stroke-width="2.6" stroke-linejoin="round" points="'+poly(vals)+'"/>';
+    vals.forEach(function(v,i){s+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="2.8" fill="#fff" stroke="#0d9488" stroke-width="2"><title>'+labels[i%labels.length]+': '+v+'</title></circle>'});
+    svg.innerHTML=s;
+    document.getElementById('chart-caption').textContent='Peak: '+Math.max.apply(null,vals).toLocaleString()+' '+(chartMode==='revenue'?'units of revenue':chartMode)+' · '+DATA[range].peak;
+  }
+  function renderTable(){
+    var rows=ROWS.filter(function(r){return !query||(r.name+' '+r.source).toLowerCase().indexOf(query)>-1});
+    rows.sort(function(a,b){var av=a[sortKey],bv=b[sortKey];if(typeof av==='number')return (av-bv)*sortDir;return String(av).localeCompare(String(bv))*sortDir});
+    var body=document.getElementById('activity-body');
+    body.innerHTML=rows.map(function(r){
+      var w=Math.max(8,Math.round(r.users/8420*110));
+      return '<tr><td><b>'+r.name+'</b></td><td><span class="tag">'+r.source+'</span></td><td><div class="bar-cell"><i style="width:'+w+'px"></i>'+r.users.toLocaleString()+'</div></td><td>'+r.conv.toLocaleString()+'</td><td>'+r.rate+'</td><td><span class="status">'+r.status+'</span></td></tr>';
+    }).join('');
+    document.getElementById('row-count').textContent=rows.length;
+    document.getElementById('empty-msg').hidden=rows.length>0;
+  }
+  function setRange(r){
+    range=r;var d=DATA[r];
+    Object.keys(d.d).forEach(function(k){
+      document.getElementById('kpi-'+k).textContent=d[k];
+      var el=document.querySelector('[data-d="'+k+'"]');el.textContent=d.d[k];
+      el.className='delta '+(d.d[k].charAt(0)==='+'?'up':'down');
+    });
+    document.getElementById('range-note').textContent=d.note;
+    document.querySelectorAll('[data-range]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-range')===r)});
+    renderChart();
+  }
+  document.querySelectorAll('[data-range]').forEach(function(b){b.addEventListener('click',function(){setRange(b.getAttribute('data-range'))})});
+  document.querySelectorAll('[data-chart]').forEach(function(b){b.addEventListener('click',function(){
+    chartMode=b.getAttribute('data-chart');document.querySelectorAll('[data-chart]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');renderChart();
+  })});
+  document.querySelectorAll('[data-sort]').forEach(function(th){th.addEventListener('click',function(){
+    var k=th.getAttribute('data-sort');sortDir=sortKey===k?-sortDir:(k==='users'||k==='conv'?-1:1);sortKey=k;
+    document.querySelectorAll('[data-sort]').forEach(function(x){x.textContent=x.textContent.replace(/ [↓↑]/,'')});
+    th.textContent+=(sortDir<0?' ↓':' ↑');renderTable();
+  })});
+  document.querySelectorAll('.side-nav [data-view]').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.side-nav [data-view]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    document.getElementById('view-title').textContent=b.getAttribute('data-view');
+  })});
+  document.querySelectorAll('.side-nav [data-prop]').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.side-nav [data-prop]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+  })});
+  document.getElementById('table-search').addEventListener('input',function(e){query=e.target.value.trim().toLowerCase();renderTable()});
+  document.getElementById('clear-filter').addEventListener('click',function(){query='';document.getElementById('table-search').value='';renderTable()});
+  document.getElementById('export-btn').addEventListener('click',function(){
+    var lines=['Campaign,Source,Users,Conversions,Rate'].concat(ROWS.map(function(r){return [r.name,r.source,r.users,r.conv,r.rate].join(',')}));
+    var blob=new Blob([lines.join('\n')],{type:'text/csv'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='northstar-activity-'+range+'d.csv';a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+  });
+  renderChart();renderTable();
+})();
+</script>
+</body>
+</html>

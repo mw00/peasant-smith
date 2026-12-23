@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Cuir</title>
+<style>
+:root{--ecru:#f5efe3;--paper:#fcf9f2;--ink:#2a211b;--tan:#a8643b;--ox:#6f2c26;--espresso:#3b2820;--gold:#b98d51;--line:#d9cbb7;--muted:#76675a;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ecru);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.62}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+.small{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+header{border-bottom:1px solid var(--ink);position:sticky;top:0;background:rgba(245,239,227,.96);z-index:20}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:12px}
+.mark .mon{width:36px;height:36px;border:1px solid var(--tan);display:grid;place-items:center;font-size:18px;font-style:italic;color:var(--tan)}
+.mark b{font-size:19px;font-weight:400;letter-spacing:.24em;text-transform:uppercase}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:5px 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--tan);color:var(--tan)}
+.hero{padding:clamp(48px,6vw,88px) 0;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 75% 45%,#efe2ce 0%,var(--ecru) 60%)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,64px);align-items:center}
+.eyebrow{color:var(--tan)}
+h1{font-size:clamp(44px,6.4vw,78px);font-weight:400;line-height:1.03;margin:0 0 16px;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--tan)}
+.dek{font-size:16px;max-width:45ch;color:#53473d;margin:0 0 26px}
+.btn{display:inline-block;border:1px solid var(--ink);background:var(--ink);color:var(--ecru);padding:12px 22px;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:var(--tan);border-color:var(--tan)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{color:var(--ecru)}
+.hero-art{background:var(--paper);border:1px solid var(--line);padding:24px;position:relative}
+.hero-art .tag{position:absolute;top:14px;right:16px;color:var(--tan)}
+.hero-art svg{width:min(100%,340px);display:block;margin:0 auto}
+.hero-art .cap{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted)}
+section{padding:clamp(48px,6vw,86px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;border-bottom:1px solid var(--ink);padding-bottom:14px;margin-bottom:30px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(28px,3.8vw,46px);font-weight:400;margin:8px 0 0;line-height:1.1}
+.sec-head .small{color:var(--tan)}
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:start}
+.stage{background:#efe4d2;border:1px solid var(--line);padding:clamp(18px,3vw,30px);position:sticky;top:94px}
+.stage svg{width:min(100%,360px);display:block;margin:0 auto}
+.stage-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #cab79f;margin-top:14px;padding-top:12px;color:var(--tan)}
+.opt{margin-bottom:24px}
+.opt h3{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:400}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--paper);padding:9px 13px;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.sw{border:1px solid var(--line);background:var(--paper);padding:10px 12px;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:12px}
+.sw i{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
+.sw.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.field input{width:100%;padding:11px 13px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:14px}
+.ledger{border:1px solid var(--line);background:var(--paper);padding:20px}
+.ledger div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.ledger .tot{border-bottom:none;border-top:1px solid var(--ink);margin-top:8px;padding-top:14px;font-size:17px}
+.ledger .tot b{font-weight:400;color:var(--tan);font-size:24px}
+#order-msg{font-size:13px;color:var(--tan);min-height:1.2em;margin:12px 0 0}
+.craft{background:#3a2820;color:var(--ecru)}
+.craft .sec-head{border-color:#6a5142}
+.craft .sec-head .small{color:#d7a879}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,32px)}
+.step{border-top:1px solid #8a6a54;padding-top:16px}
+.step span{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.2em;color:#d7a879}
+.step h3{font-size:21px;font-weight:400;margin:10px 0 8px}
+.step p{font-size:13px;color:#cfc0b0;margin:0}
+.hides{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px)}
+.hide{border:1px solid var(--line);background:var(--paper);padding:20px}
+.hide .small{color:var(--tan)}
+.hide h3{font-size:22px;font-weight:400;margin:10px 0 8px}
+.hide p{font-size:13px;color:#5d5046;margin:0}
+footer{background:#241913;color:#bca99a;padding:48px 0 24px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;padding-bottom:28px;border-bottom:1px solid #4b372c}
+footer h4{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#d7a879;font-weight:400;margin:0 0 12px}
+footer p,footer li{font-size:12px;margin:0 0 7px}
+footer ul{list-style:none;padding:0;margin:0}
+.foot-b{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#8e7b6d}
+@media(max-width:900px){.hero-grid,.builder{grid-template-columns:1fr}.stage{position:static}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.steps,.hides{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}nav{gap:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+  <a class="mark" href="#top"><span class="mon">A</span><b>Atelier Cuir</b></a>
+  <nav><a href="#builder">Bespoke bag</a><a href="#craft">Our craft</a><a href="#hides">The leathers</a><a href="#salon">Salon</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow small">Firenze · Dal 1976 · Made to order</div>
+      <h1>A bag made <em>around your life</em></h1>
+      <p class="dek">Choose a silhouette, a vegetable-tanned hide, a stitching thread and an initials stamp. Every Atelier Cuir piece is cut, saddle-stitched and edge-painted by one maker in our Santa Croce workshop.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#builder">Begin your commission</a><a class="btn line" href="#craft">See the process</a></div>
+      <div style="display:flex;gap:28px;flex-wrap:wrap;margin-top:32px;border-top:1px solid var(--line);padding-top:18px">
+        <div><span class="small" style="color:var(--tan);display:block">Lead time</span><strong style="font-weight:400;font-size:17px">5–6 weeks</strong></div>
+        <div><span class="small" style="color:var(--tan);display:block">Stitch</span><strong style="font-weight:400;font-size:17px">Hand saddle, 7 spi</strong></div>
+        <div><span class="small" style="color:var(--tan);display:block">Leather</span><strong style="font-weight:400;font-size:17px">Tuscan vegetable tan</strong></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <span class="small tag">BORSA 28 · COGNAC</span>
+      <svg viewBox="0 0 340 300" role="img" aria-label="Structured leather handbag illustration">
+        <path d="M118 92 Q118 30 170 30 Q222 30 222 92" fill="none" stroke="#6d3f22" stroke-width="11"/>
+        <path d="M52 96 L288 96 L272 266 L68 266 Z" fill="#a8643b" stroke="#593319" stroke-width="2"/>
+        <path d="M52 96 L288 96 L282 122 L58 122 Z" fill="#8a4f2c" stroke="#593319" stroke-width="1.5"/>
+        <rect x="148" y="114" width="44" height="24" rx="3" fill="#b98d51" stroke="#6e512a"/>
+        <circle cx="170" cy="126" r="4" fill="#593319"/>
+        <path d="M76 136 L84 254 M264 136 L256 254" stroke="#d6a77f" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <path d="M68 258 L272 258" stroke="#593319" stroke-width="3"/>
+        <text x="170" y="204" text-anchor="middle" fill="#6b3c20" font-family="Georgia,serif" font-size="17" letter-spacing="4" font-style="italic">A.C.</text>
+      </svg>
+      <div class="cap small"><span>Hand-cut from one hide</span><span>€ 1,180</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="builder"><div class="wrap">
+  <div class="sec-head"><div><span class="small">01 / Your commission</span><h2>Bag builder</h2></div><span class="small">Every choice is made by hand</span></div>
+  <div class="builder">
+    <div class="stage">
+      <svg id="bag-svg" viewBox="0 0 340 300" role="img" aria-label="Live bespoke bag preview">
+        <path id="bag-handle" d="M118 96 Q118 32 170 32 Q222 32 222 96" fill="none" stroke="#6d3f22" stroke-width="11"/>
+        <path id="bag-body" d="M52 96 L288 96 L272 266 L68 266 Z" fill="#a8643b" stroke="#593319" stroke-width="2"/>
+        <path id="bag-flap" d="M52 96 L288 96 L282 122 L58 122 Z" fill="#8a4f2c" stroke="#593319" stroke-width="1.5"/>
+        <rect x="148" y="114" width="44" height="24" rx="3" fill="#b98d51" stroke="#6e512a"/>
+        <circle cx="170" cy="126" r="4" fill="#593319"/>
+        <path id="bag-stitch" d="M76 136 L84 254 M264 136 L256 254" stroke="#d6a77f" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <path d="M68 258 L272 258" stroke="#593319" stroke-width="3"/>
+        <text id="bag-mono" x="170" y="204" text-anchor="middle" fill="#6b3c20" font-family="Georgia,serif" font-size="20" letter-spacing="4" font-style="italic"></text>
+      </svg>
+      <div class="stage-foot small"><span id="stage-label">Borsa 28 · Cognac · Natural thread</span><span id="stage-code">B28-CG-N</span></div>
+    </div>
+    <div>
+      <div class="opt"><h3>1. Silhouette</h3><div class="chips" id="silhouettes">
+        <button class="chip sel" type="button" data-shape="borsa" data-code="B28" data-name="Borsa 28" data-price="1180"><b>Borsa 28</b> · structured tote</button>
+        <button class="chip" type="button" data-shape="valigetta" data-code="VAL" data-name="Valigetta" data-price="1340"><b>Valigetta</b> · briefcase</button>
+        <button class="chip" type="button" data-shape="sacca" data-code="SAC" data-name="Sacca" data-price="960"><b>Sacca</b> · soft shoulder bag</button>
+      </div></div>
+      <div class="opt"><h3>2. Vegetable-tanned leather</h3><div class="swatches" id="leathers">
+        <button class="sw sel" type="button" data-fill="#a8643b" data-flap="#8a4f2c" data-stroke="#593319" data-mono="#6b3c20" data-code="CG" data-name="Cognac" data-add="0"><i style="background:#a8643b"></i>Cognac</button>
+        <button class="sw" type="button" data-fill="#6f2c26" data-flap="#56211d" data-stroke="#3a1411" data-mono="#e5c4b8" data-code="OX" data-name="Oxblood" data-add="80"><i style="background:#6f2c26"></i>Oxblood</button>
+        <button class="sw" type="button" data-fill="#3b2820" data-flap="#2c1d17" data-stroke="#1c120e" data-mono="#d5bfa8" data-code="ES" data-name="Espresso" data-add="60"><i style="background:#3b2820"></i>Espresso</button>
+        <button class="sw" type="button" data-fill="#262320" data-flap="#1a1816" data-stroke="#0e0d0c" data-mono="#d9ccb8" data-code="NE" data-name="Nero" data-add="60"><i style="background:#262320"></i>Nero</button>
+      </div></div>
+      <div class="opt"><h3>3. Saddle-stitch thread</h3><div class="swatches" id="threads">
+        <button class="sw sel" type="button" data-col="#d6a77f" data-code="N" data-name="Natural linen" data-add="0"><i style="background:#d6a77f"></i>Natural</button>
+        <button class="sw" type="button" data-col="#e8e2d4" data-code="C" data-name="Chalk" data-add="20"><i style="background:#e8e2d4"></i>Chalk</button>
+        <button class="sw" type="button" data-col="#8d3028" data-code="R" data-name="Oxblood red" data-add="20"><i style="background:#8d3028"></i>Oxblood</button>
+      </div></div>
+      <div class="opt field"><h3>4. Blind-stamped monogram (up to 6 letters)</h3><input id="mono" type="text" maxlength="6" placeholder="e.g. E.M.R."></div>
+      <div class="ledger">
+        <div><span>Silhouette · <span id="l-shape">Borsa 28</span></span><span id="p-shape">€ 1,180</span></div>
+        <div><span>Leather · <span id="l-leather">Cognac</span></span><span id="p-leather">€ 0</span></div>
+        <div><span>Thread · <span id="l-thread">Natural linen</span></span><span id="p-thread">€ 0</span></div>
+        <div><span>Hand-stamped monogram</span><span id="p-mono">€ 0</span></div>
+        <div class="tot"><span>Commission total</span><b id="p-total">€ 1,180</b></div>
+      </div>
+      <button class="btn" type="button" id="commission-btn" style="margin-top:16px">Request this commission</button>
+      <p class="small" id="order-msg" role="status"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="craft" id="craft"><div class="wrap">
+  <div class="sec-head"><div><span class="small">02 / Four hands, one maker</span><h2>How a bag is born</h2></div><span class="small">Santa Croce, Firenze</span></div>
+  <div class="steps">
+    <div class="step"><span>I / SELECT</span><h3>Choosing the hide</h3><p>Each hide is inspected in daylight for natural grain and healed marks. We cut around flaws so the finished panels read as one continuous piece.</p></div>
+    <div class="step"><span>II / CUT</span><h3>Hand skiving</h3><p>Edges are thinned with a French skiving knife so seams lie flat and the bag holds its shape without synthetic stiffeners or linings.</p></div>
+    <div class="step"><span>III / STITCH</span><h3>Two needles, one line</h3><p>At seven stitches per inch, waxed linen is passed through each hole from opposite sides. If a thread breaks, the whole seam is unpicked and redone.</p></div>
+    <div class="step"><span>IV / FINISH</span><h3>Five coats of edge paint</h3><p>Raw edges are burnished, sanded and painted five times with a water-based finish, then rested overnight between coats. Finally the monogram is struck by hand.</p></div>
+  </div>
+</div></section>
+
+<section id="hides"><div class="wrap">
+  <div class="sec-head"><div><span class="small">03 / Provenance</span><h2>Where the leather comes from</h2></div><span class="small">Tanned with chestnut &amp; mimosa bark</span></div>
+  <div class="hides">
+    <article class="hide"><span class="small">Tuscany · 18 months</span><h3>Concia al Vegetale</h3><p>Full-grain calfskin pit-tanned in Santa Croce sull'Arno with chestnut, quebracho and mimosa extracts. It darkens gently with sunlight and handling.</p></article>
+    <article class="hide"><span class="small">Hardware · Florence</span><h3>Solid Brass</h3><p>Clasps, feet and rings are cast by a third-generation foundry and left unlacquered. They develop a soft patina alongside the leather.</p></article>
+    <article class="hide"><span class="small">Care · Included</span><h3>A lifetime of repair</h3><p>Every bag returns to our bench for free stitch repair, edge refreshing and strap adjustment. We keep a record of each commission by its stamped code.</p></article>
+  </div>
+</div></section>
+</main>
+
+<footer id="salon"><div class="wrap">
+  <div class="foot-grid">
+    <div><h4>Atelier Cuir</h4><p>Hand-made leather goods in Florence since 1976. Each bag is cut, sewn and stamped by a single maker, then registered in our workshop ledger.</p><p>Via dei Bardi 19r, 50125 Firenze · Tue–Sat, 10:00–18:30</p></div>
+    <div><h4>Explore</h4><ul><li><a href="#builder">Bespoke bag builder</a></li><li><a href="#craft">The four stages</a></li><li><a href="#hides">Leather provenance</a></li><li>Repair &amp; care book</li></ul></div>
+    <div><h4>Commission terms</h4><ul><li>50% deposit on confirmation</li><li>Delivery in 5–6 weeks</li><li>Complimentary lifetime repairs</li><li>Private fittings by appointment</li></ul></div>
+  </div>
+  <div class="foot-b"><span>© Atelier Cuir · Firenze</span><span>Cut and saddle-stitched by hand</span></div>
+</div></footer>
+<script>
+(function(){
+  var S={shape:null,leather:null,thread:null}, base=1180, shapeAdd=0, leatherAdd=0, threadAdd=0, monoAdd=0;
+  function pick(g,key){var c=g.querySelector('.sel');if(c){S[key]=c;}}
+  pick(document.getElementById('silhouettes'),'shape');
+  pick(document.getElementById('leathers'),'leather');
+  pick(document.getElementById('threads'),'thread');
+  var body=document.getElementById('bag-body'), flap=document.getElementById('bag-flap');
+  var handle=document.getElementById('bag-handle'), stitch=document.getElementById('bag-stitch');
+  var mono=document.getElementById('bag-mono');
+  function money(n){return '€ '+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+  function upd(){
+    var sh=S.shape.dataset, le=S.leather.dataset, th=S.thread.dataset, initials=document.getElementById('mono').value.trim().toUpperCase();
+    base=+sh.price; leatherAdd=+le.add; threadAdd=+th.add; monoAdd=initials?45:0;
+    body.setAttribute('fill',le.fill);body.setAttribute('stroke',le.stroke);
+    flap.setAttribute('fill',le.flap);
+    handle.setAttribute('stroke',le.stroke);
+    stitch.setAttribute('stroke',th.col);
+    mono.setAttribute('fill',le.mono);mono.textContent=initials;
+    if(sh.shape==='valigetta'){
+      body.setAttribute('d','M42 106 L298 106 L292 258 L48 258 Z');
+      flap.setAttribute('d','M42 106 L298 106 L298 136 L42 136 Z');
+      handle.setAttribute('d','M126 106 Q126 44 170 44 Q214 44 214 106');
+    } else if(sh.shape==='sacca'){
+      body.setAttribute('d','M70 108 L270 108 L294 250 Q170 274 46 250 Z');
+      flap.setAttribute('d','M70 108 L270 108 L276 132 L64 132 Z');
+      handle.setAttribute('d','M116 110 Q116 36 170 36 Q224 36 224 110');
+    } else {
+      body.setAttribute('d','M52 96 L288 96 L272 266 L68 266 Z');
+      flap.setAttribute('d','M52 96 L288 96 L282 122 L58 122 Z');
+      handle.setAttribute('d','M118 96 Q118 32 170 32 Q222 32 222 96');
+    }
+    var total=base+leatherAdd+threadAdd+monoAdd;
+    var code=sh.code+'-'+le.code+'-'+th.code+(initials?' · '+initials:'');
+    document.getElementById('stage-label').textContent=sh.name+' · '+le.name+' · '+th.name+(initials?' · '+initials:'');
+    document.getElementById('stage-code').textContent=code;
+    document.getElementById('l-shape').textContent=sh.name;document.getElementById('p-shape').textContent=money(base);
+    document.getElementById('l-leather').textContent=le.name;document.getElementById('p-leather').textContent=money(leatherAdd);
+    document.getElementById('l-thread').textContent=th.name;document.getElementById('p-thread').textContent=money(threadAdd);
+    document.getElementById('p-mono').textContent=money(monoAdd);
+    document.getElementById('p-total').textContent=money(total);
+    document.getElementById('order-msg').textContent='';
+  }
+  [['silhouettes','shape'],['leathers','leather'],['threads','thread']].forEach(function(pair){
+    var g=document.getElementById(pair[0]);
+    g.addEventListener('click',function(e){
+      var c=e.target.closest(pair[0]==='silhouettes'?'.chip':'.sw');if(!c)return;
+      g.querySelectorAll('.chip,.sw').forEach(function(x){x.classList.remove('sel')});
+      c.classList.add('sel');S[pair[1]]=c;upd();
+    });
+  });
+  document.getElementById('mono').addEventListener('input',upd);
+  document.getElementById('commission-btn').addEventListener('click',function(){
+    document.getElementById('order-msg').textContent='Commission '+document.getElementById('stage-code').textContent+' recorded at '+document.getElementById('p-total').textContent+'. Our workshop will write with a hide photograph and a delivery date.';
+  });
+  upd();
+})();
+</script>
+</body>
+</html>

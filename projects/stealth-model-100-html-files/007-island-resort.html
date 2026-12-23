@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atoll 07</title>
+<style>
+:root{--sea:#0f9aa0;--deep:#0b5f67;--lagoon:#d8f2ee;--sand:#f7f1e4;--coral:#e4795c;--ink:#17383b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:rgba(247,241,228,.94);border-bottom:1px solid #d7e2dc;backdrop-filter:blur(6px)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:600;letter-spacing:-.03em}
+.brand em{font-style:normal;color:var(--coral)}
+.brand small{display:block;font:9px/1.3 "Courier New",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--deep)}
+nav{display:flex;gap:20px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;flex-wrap:wrap}
+nav a:hover{color:var(--sea)}
+.hero{background:var(--sea);color:#fff;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px}
+.hero-txt{padding:68px 0 62px}
+.kicker{font:10px/1 "Courier New",monospace;letter-spacing:.26em;text-transform:uppercase;color:#d6f5ee}
+h1{font-size:clamp(42px,7vw,76px);font-weight:300;line-height:.98;letter-spacing:-.04em;margin:16px 0 20px}
+h1 em{font-style:normal;color:#ffe1b0}
+.hero p{font-size:16px;max-width:460px;color:#e0f7f3}
+.btn{display:inline-block;background:var(--coral);color:#fff;border:1px solid var(--coral);padding:12px 22px;border-radius:40px;font:11px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;margin-top:24px}
+.btn:hover{background:#f08c6f}
+.btn.ghost{background:transparent;border-color:#fff;color:#fff;margin-left:8px}
+.btn.ghost:hover{background:#fff;color:var(--deep)}
+.hero-art{padding:32px 0}
+.hero-art svg{width:100%;height:auto;display:block;max-height:440px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);background:var(--lagoon);border-bottom:1px solid #b8ded8}
+.strip div{padding:16px 20px;border-right:1px solid #b8ded8}
+.strip div:last-child{border:0}
+.strip b{display:block;font-size:22px;font-weight:400;color:var(--deep)}
+.strip span{font:9px/1.4 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;color:#39787c}
+section{padding:66px 0}
+.sk{font:10px/1 "Courier New",monospace;letter-spacing:.26em;text-transform:uppercase;color:var(--coral)}
+h2{font-size:clamp(28px,4vw,42px);font-weight:300;letter-spacing:-.03em;margin:10px 0 10px}
+.lead{color:#48696a;max-width:620px;margin:0 0 26px}
+.villas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.villa{background:#fff;border:1px solid #dbe6e0;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.villav{height:150px;position:relative;overflow:hidden}
+.villav svg{width:100%;height:100%;display:block}
+.villav .tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.9);color:var(--deep);font:9px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;border-radius:20px}
+.vbody{padding:20px;flex:1;display:flex;flex-direction:column}
+.vbody h3{font-weight:400;font-size:23px;margin:0 0 4px}
+.vbody .rate{font:11px/1 "Courier New",monospace;letter-spacing:.12em;color:var(--sea);margin-bottom:12px}
+.vbody p{font-size:14px;color:#517072;flex:1;margin:0 0 14px}
+.vbody button{background:var(--lagoon);border:1px solid #a9d8d1;border-radius:30px;color:var(--deep);padding:10px;font:10px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.vbody button:hover,.vbody button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.itinerary{background:var(--lagoon);border-top:1px solid #b8ded8;border-bottom:1px solid #b8ded8}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tab{border:1px solid #9bcfc8;background:transparent;border-radius:30px;color:var(--deep);padding:9px 18px;font:10px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.tab.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.itin{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.item{background:#fff;border-radius:14px;padding:20px;border-top:3px solid var(--coral)}
+.item time{font:10px/1 "Courier New",monospace;letter-spacing:.16em;color:var(--sea)}
+.item h3{font-weight:400;font-size:20px;margin:10px 0 6px}
+.item p{font-size:14px;color:#4c6c6d;margin:0}
+.rates{max-width:760px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:10px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--coral);padding:12px 10px;border-bottom:1px solid var(--deep)}
+td{padding:14px 10px;border-bottom:1px solid #dbe6e0}
+#vmsg{margin-top:20px;background:#fff;border-left:3px solid var(--coral);padding:14px 16px;font:12px/1.7 "Courier New",monospace;display:none}
+#vmsg.show{display:block}
+footer{background:var(--deep);color:#caeeee;padding:40px 0 22px;font-size:13px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer h4{font:10px/1 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;color:#ffe1b0;margin:0 0 8px}
+.fbot{margin-top:26px;padding-top:12px;border-top:1px solid #287b80;font:10px/1 "Courier New",monospace;letter-spacing:.14em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr}.hero-txt{padding:46px 0 10px}.villas,.itin{grid-template-columns:1fr 1fr}.strip{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.villas,.itin,.fgrid{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}section{padding:46px 0}.btn.ghost{margin-left:0;margin-top:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+ <a class="brand" href="#top">ATOLL<em>07</em><small>PRIVATE ISLAND · INDIAN OCEAN</small></a>
+ <nav aria-label="Primary"><a href="#villas">Villas</a><a href="#itinerary">Itinerary</a><a href="#rates">Day Rates</a><a href="#villas">Stay</a></nav>
+</div></header>
+<main id="top">
+ <div class="hero"><div class="wrap hero-grid">
+  <div class="hero-txt"><p class="kicker">4° 12' S · 55° 38' E · Twelve Guests Maximum</p>
+   <h1>One island.<br><em>Seven days.</em></h1>
+   <p>A palm-shaded atoll with three villas, a reef you can walk to at low tide, and a kitchen that cooks what the boats bring in that morning. No roads, no schedules, no neighbours.</p>
+   <a class="btn" href="#villas">Choose a Villa</a><a class="btn ghost" href="#itinerary">A Day Here</a>
+  </div>
+  <div class="hero-art"><svg viewBox="0 0 500 440" aria-hidden="true">
+   <rect width="500" height="440" fill="#0e8d95"/>
+   <path d="M0 0 Q120 80 60 220 T0 440" fill="none" stroke="#2fb2b4" stroke-width="28" opacity=".4"/>
+   <ellipse cx="250" cy="220" rx="205" ry="170" fill="#4cc9c3"/>
+   <ellipse cx="250" cy="220" rx="172" ry="140" fill="#a9eae0"/>
+   <ellipse cx="250" cy="220" rx="130" ry="104" fill="#d8f2ee"/>
+   <path d="M120 220 Q160 110 320 130 Q390 145 380 230 Q360 310 210 310 Q125 290 120 220Z" fill="#f4e6c8"/>
+   <path d="M130 220 Q170 125 315 140 Q375 155 368 228 Q348 298 212 298 Q138 278 130 220Z" fill="#efe0bc"/>
+   <g fill="#3c8a68"><circle cx="180" cy="180" r="11"/><circle cx="245" cy="155" r="10"/><circle cx="315" cy="180" r="12"/><circle cx="175" cy="255" r="10"/><circle cx="305" cy="260" r="11"/><circle cx="240" cy="275" r="9"/></g>
+   <g fill="#e4795c"><rect x="205" y="200" width="40" height="26" rx="3"/><rect x="285" y="215" width="36" height="24" rx="3"/><rect x="220" y="240" width="30" height="20" rx="3"/></g>
+   <path d="M60 60 l14 22 M420 90 l12 20 M440 350 l-16 18 M70 360 l14 -16" stroke="#bdf0ea" stroke-width="2" opacity=".7"/>
+  </svg></div>
+ </div></div>
+ <div class="strip"><div><b>3</b><span>Beachfront Villas</span></div><div><b>12</b><span>Guests Maximum</span></div><div><b>28 °C</b><span>Sea Temperature</span></div><div><b>45 min</b><span>Seaplane from Mahé</span></div></div>
+ <section id="villas">
+  <div class="wrap"><p class="sk">Accommodation</p><h2>The Villas</h2>
+   <p class="lead">Each villa stands on its own stretch of sand, open on the sea side, shaded by palms and cooled by the trade wind. Click one to hold your preference.</p>
+   <div class="villas">
+    <article class="villa"><div class="villav"><svg viewBox="0 0 320 150" aria-hidden="true"><rect width="320" height="150" fill="#ccefe9"/><path d="M0 105 Q160 85 320 105 L320 150 L0 150Z" fill="#f2e4c5"/><rect x="92" y="64" width="136" height="52" fill="#fbf5e8"/><path d="M76 66 L160 28 L244 66Z" fill="#c98b5e"/><rect x="120" y="80" width="80" height="36" fill="#9dd9d3"/></svg><span class="tag">Sleeps 2</span></div><div class="vbody"><h3>Villa Corail</h3><div class="rate">€820 / day · all meals</div><p>At the northern tip, with a private deck above the reef and an outdoor bath screened by hibiscus.</p><button data-v="Villa Corail">Select Villa</button></div></article>
+    <article class="villa"><div class="villav"><svg viewBox="0 0 320 150" aria-hidden="true"><rect width="320" height="150" fill="#b9e8e4"/><path d="M0 110 Q160 96 320 110 L320 150 L0 150Z" fill="#f2e4c5"/><rect x="70" y="60" width="180" height="56" fill="#fbf5e8"/><path d="M56 62 L160 24 L264 62Z" fill="#b6764d"/><rect x="100" y="78" width="50" height="38" fill="#9dd9d3"/><rect x="170" y="78" width="50" height="38" fill="#9dd9d3"/></svg><span class="tag">Sleeps 4</span></div><div class="vbody"><h3>Villa Palme</h3><div class="rate">€1,180 / day · all meals</div><p>Two bedrooms under one long palm-thatch roof, with a shaded dining veranda and a shallow plunge pool.</p><button data-v="Villa Palme">Select Villa</button></div></article>
+    <article class="villa"><div class="villav"><svg viewBox="0 0 320 150" aria-hidden="true"><rect width="320" height="150" fill="#a5e0dc"/><path d="M0 108 Q160 88 320 108 L320 150 L0 150Z" fill="#f2e4c5"/><rect x="100" y="56" width="120" height="60" fill="#fbf5e8"/><path d="M84 58 L160 18 L236 58Z" fill="#d49a6c"/><circle cx="160" cy="88" r="16" fill="#9dd9d3"/><path d="M30 150 Q50 80 70 150" fill="#4b956f"/></svg><span class="tag">Sleeps 2</span></div><div class="vbody"><h3>Villa Lagune</h3><div class="rate">€940 / day · all meals</div><p>Set back in the palm grove with a sheltered lagoon view, an outdoor rain shower and a writing desk.</p><button data-v="Villa Lagune">Select Villa</button></div></article>
+   </div>
+   <div id="vmsg" role="status"></div>
+  </div>
+ </section>
+ <section id="itinerary" class="itinerary">
+  <div class="wrap"><p class="sk">The Rhythm</p><h2>A Day on Atoll 07</h2>
+   <p class="lead">Nothing is compulsory. These are the hours the island keeps when no one asks it to.</p>
+   <div class="tabs" role="group" aria-label="Choose day"><button class="tab on" data-day="1">Morning</button><button class="tab" data-day="2">Afternoon</button><button class="tab" data-day="3">Evening</button></div>
+   <div class="itin" id="itin"></div>
+  </div>
+ </section>
+ <section id="rates">
+  <div class="wrap rates"><p class="sk">Transparent Pricing</p><h2>Day Rates</h2>
+   <p class="lead">Rates are per villa per day, including all meals, non-motorised watersports, laundry and the seaplane transfer. Minimum stay three nights.</p>
+   <table><thead><tr><th>Villa</th><th>Low Season</th><th>High Season</th><th>Extra Guest</th></tr></thead><tbody>
+    <tr><td><b>Villa Corail</b> · 2 guests</td><td>€820 / day</td><td>€1,060 / day</td><td>—</td></tr>
+    <tr><td><b>Villa Palme</b> · 4 guests</td><td>€1,180 / day</td><td>€1,490 / day</td><td>€190 / day</td></tr>
+    <tr><td><b>Villa Lagune</b> · 2 guests</td><td>€940 / day</td><td>€1,210 / day</td><td>—</td></tr>
+    <tr><td><b>Full Island Buyout</b> · 12 guests</td><td>€3,400 / day</td><td>€4,200 / day</td><td>Private chef included</td></tr>
+   </tbody></table>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap">
+ <div class="fgrid"><div><h4>Atoll 07</h4><p>Sainte Anne Marine Group<br>Box 07, Victoria, Mahé<br>Seychelles</p></div>
+ <div><h4>Getting Here</h4><p>Seaplane departs Mahé at 10:30 and 14:00 daily, weather permitting. Luggage limit 20 kg per guest.</p></div>
+ <div><h4>Colophon</h4><p>Set in Helvetica Neue &amp; Courier New.</p><p>Aerial map drawn schematically.</p></div></div>
+ <div class="fbot"><span>© 2026 Atoll 07 · Private Island Retreat</span><span>4° 12' S · 55° 38' E</span></div>
+</div></footer>
+<script>
+(function(){
+  var days={
+   '1':[{t:'06:30',h:'Sunrise swimmers',p:'The lagoon is glass-flat before the breeze arrives. Coffee and tropical fruit are set out on the deck.'},{t:'09:00',h:'Reef walk',p:'Walk the exposed coral shelf with our resident guide and see parrotfish in the shallow channels.'},{t:'11:30',h:'Slow hours',p:'Hammocks, a book from the villa shelf, or a paddleboard drifted out beyond the palms.'}],
+   '2':[{t:'13:00',h:'Long lunch',p:'Grilled reef fish, coconut curry and breadfruit served under the veranda with cold tamarind juice.'},{t:'15:30',h:'Sailing or nothing',p:'The catamaran is rigged for a circuit of the inner lagoon; the sailing dinghy is always available.'},{t:'17:00',h:'Sunset bath',p:'The tide turns and the sandbar emerges — the best hour for a swim before dark.'}],
+   '3':[{t:'18:45',h:'Aperitif on the point',p:'Gin, lime and sea grape cordial as the light drops behind the outer reef.'},{t:'19:30',h:'Dinner by lantern',p:'A four-course menu built around the day\'s catch, with Seychellois spices and garden herbs.'},{t:'21:30',h:'Stars and silence',p:'No floodlights on the beach. A blanket is left on each deck for those who wish to stay out.'}]
+  };
+  function show(d){document.getElementById('itin').innerHTML=days[d].map(function(x){return '<article class="item"><time>'+x.t+'</time><h3>'+x.h+'</h3><p>'+x.p+'</p></article>'}).join('')}
+  var tabs=document.querySelectorAll('.tab');
+  tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.remove('on')});t.classList.add('on');show(t.getAttribute('data-day'))})});
+  show('1');
+  document.querySelectorAll('[data-v]').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('[data-v]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    var m=document.getElementById('vmsg');m.classList.add('show');m.textContent=b.getAttribute('data-v')+' held as your preference. Our island office will confirm transfer times and dietary notes by reply.';
+  })});
+})();
+</script>
+</body>
+</html>

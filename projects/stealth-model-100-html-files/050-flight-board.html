@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gate 14</title>
+<style>
+:root{--bg:#0c141d;--board:#111c28;--cell:#162332;--line:#26384a;--ink:#f0f0e8;--amber:#f2b544;--dim:#8a9bad;--green:#6fd39c;--red:#ef7b73;--blue:#7cb1e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+header{background:#091017;border-bottom:1px solid var(--line);padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px}
+.brand h1{font-size:22px;margin:0;letter-spacing:.16em;text-transform:uppercase}
+.brand span{font-size:10px;color:var(--amber);letter-spacing:.16em}
+.clock{font-size:26px;font-weight:700;letter-spacing:.08em;color:var(--amber)}
+.clock small{display:block;font-size:9px;color:var(--dim);letter-spacing:.16em;text-align:right}
+.wrap{max-width:1280px;margin:0 auto;padding:24px}
+.bar{background:var(--board);border:1px solid var(--line);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.tabs{display:flex;gap:4px}
+.tabs button{border:1px solid var(--line);background:#0d1620;padding:9px 18px;letter-spacing:.12em;font-weight:700;font-size:12px;cursor:pointer;color:var(--dim)}
+.tabs button.on{background:var(--amber);border-color:var(--amber);color:#111820}
+.search{background:#0c141d;border:1px solid var(--line);padding:9px 12px;font-size:12px;min-width:200px;outline:none}
+.search:focus{border-color:var(--amber)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{border:1px solid var(--line);background:var(--board);color:var(--dim);padding:6px 12px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.filters button.on{color:var(--amber);border-color:var(--amber)}
+.board{border:1px solid var(--line);background:var(--board);overflow-x:auto}
+.bhead,.brow{display:grid;grid-template-columns:110px 1.7fr 1fr 90px 80px 110px 130px;gap:10px;min-width:820px;align-items:center;padding:0 14px}
+.bhead{background:#0d1620;border-bottom:2px solid var(--amber);color:var(--dim);font-size:10px;letter-spacing:.14em;padding-top:11px;padding-bottom:11px}
+.brow{border-bottom:1px solid #1c2b3a;padding-top:12px;padding-bottom:12px;font-size:13px;cursor:pointer}
+.brow:hover{background:#182738}
+.brow:last-child{border-bottom:0}
+.flight{color:var(--amber);font-weight:700;letter-spacing:.08em}
+.dest b{display:block;letter-spacing:.02em}.dest small{color:var(--dim);font-size:10px}
+.st{font-size:10px;letter-spacing:.1em;padding:4px 8px;border:1px solid;text-align:center;display:inline-block;min-width:102px}
+.st.OnTime{border-color:#3c7a5a;color:var(--green);background:#13261d}
+.st.Boarding{border-color:var(--amber);color:var(--amber);background:#2a2214}
+.st.Delayed{border-color:#9c6241;color:#f0a672;background:#2a1d15}
+.st.Cancelled{border-color:#8a3d3d;color:var(--red);background:#281618}
+.st.Arrived{border-color:#45688d;color:var(--blue);background:#152333}
+.gate{font-weight:700;font-size:15px}
+.detail{display:none;background:#0e1822;border-bottom:1px solid var(--line);padding:14px 18px;min-width:820px}
+.detail.open{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;font-size:11px}
+.detail div span{color:var(--dim);display:block;letter-spacing:.1em;font-size:9px;margin-bottom:4px}
+.lower{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:18px}
+.panel{border:1px solid var(--line);background:var(--board);padding:18px}
+.ph{color:var(--amber);font-size:10px;letter-spacing:.16em;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between}
+.svc{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1c2b3a;font-size:12px}
+.svc:last-child{border:0}.svc span{color:var(--dim)}
+.gate-art{border:1px solid var(--line);background:#0d1620;padding:14px;margin-bottom:14px}
+.gate-art svg{width:100%;height:auto;display:block}
+footer{border-top:1px solid var(--line);padding:20px 24px;font-size:11px;color:var(--dim);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#091017}
+@media(max-width:900px){.lower{grid-template-columns:1fr}}
+@media(max-width:600px){.wrap{padding:14px 12px}header{padding:12px}.clock{font-size:20px}.clock small{text-align:left}.bar{padding:12px}.search{width:100%;min-width:0}}
+</style>
+</head>
+<body>
+<header><div class="brand"><h1>GATE 14</h1><span>TERMINAL B · DEPARTURES &amp; ARRIVALS</span></div><div class="clock"><span id="clock">--:--:--</span><small id="date">LOCAL TIME · UTC+1</small></div></header>
+
+<main class="wrap">
+  <div class="bar"><div class="tabs" role="group" aria-label="Board direction"><button class="on" data-dir="Departures">DEPARTURES</button><button data-dir="Arrivals">ARRIVALS</button></div><input class="search" id="search" type="search" placeholder="Search flight, city or airline…"></div>
+  <div class="filters" id="filters" role="group" aria-label="Filter by status"></div>
+  <section class="board" aria-label="Flight information board">
+    <div class="bhead"><span>FLIGHT</span><span>DESTINATION / ORIGIN</span><span>OPERATOR</span><span>TIME</span><span>GATE</span><span>STATUS</span><span>TERMINAL</span></div>
+    <div id="rows"></div>
+  </section>
+
+  <div class="lower">
+    <section class="panel"><div class="ph"><span>CONCOURSE B · SERVICE DIRECTORY</span><span>LEVEL 2</span></div>
+      <div class="svc"><b>Baggage wrap &amp; storage</b><span>Near Gate 14 · 05:00–23:00</span></div>
+      <div class="svc"><b>Passport &amp; document check</b><span>Center concourse · All hours</span></div>
+      <div class="svc"><b>Quiet room &amp; prayer space</b><span>Above Gates 12–16 · Free</span></div>
+      <div class="svc"><b>Coffee kiosk &amp; bakery</b><span>Gate 14 forecourt · 04:30–22:00</span></div>
+      <div class="svc"><b>Accessibility assistance desk</b><span>Main hall, Desk C · Request 2h ahead</span></div>
+      <div class="svc"><b>Bicycle parking &amp; lockers</b><span>East entrance · 24 hours</span></div>
+    </section>
+    <section class="panel"><div class="ph"><span>STAND MAP · CONCOURSE B</span><span>NOT TO SCALE</span></div>
+      <div class="gate-art"><svg viewBox="0 0 420 150" role="img" aria-label="Concourse B stand map"><rect x="10" y="58" width="400" height="34" fill="#182838" stroke="#35506a"/><line x1="10" y1="75" x2="410" y2="75" stroke="#f2b544" stroke-dasharray="6 6"/><g fill="#0d1620" stroke="#46627c"><rect x="26" y="20" width="48" height="28"/><rect x="96" y="20" width="48" height="28"/><rect x="166" y="20" width="48" height="28"/><rect x="236" y="20" width="48" height="28"/><rect x="306" y="20" width="48" height="28"/></g><g font-size="10" fill="#8a9bad" text-anchor="middle"><text x="50" y="38">B10</text><text x="120" y="38">B12</text><text x="190" y="38">B13</text><text x="260" y="38">B14</text><text x="330" y="38">B16</text></g><rect x="236" y="20" width="48" height="28" fill="#2b2415" stroke="#f2b544"/><text x="260" y="38" font-size="10" fill="#f2b544" text-anchor="middle" font-weight="bold">B14</text><text x="210" y="122" font-size="10" fill="#8a9bad" text-anchor="middle">CENTRAL WALKWAY · 4 MIN TO MAIN HALL</text></svg></div>
+      <div class="svc"><b>Boarding begins</b><span>35 minutes before scheduled departure</span></div>
+      <div class="svc"><b>Gate closes</b><span>15 minutes before scheduled departure</span></div>
+    </section>
+  </div>
+</main>
+
+<footer><span>Gate 14 Information Systems · Northfield International Airport</span><span>Display updates automatically · Confirm details at the gate</span></footer>
+<script>
+(function(){
+  var FLIGHTS=[
+    {n:'NW 418',city:'Copenhagen',code:'CPH',air:'Nordline Air',t:'19:55',g:'B14',s:'Boarding',term:'T2',bag:'Belt 4',note:'Zone 1–2 now boarding'},
+    {n:'AL 206',city:'Amsterdam',code:'AMS',air:'Alder Wings',t:'20:10',g:'B12',s:'On Time',term:'T2',bag:'Belt 2',note:'Aircraft turned · ready'},
+    {n:'KR 771',city:'Reykjavík',code:'KEF',air:'Kestrel Air',t:'20:35',g:'B16',s:'Delayed',term:'T2',bag:'Belt 6',note:'New time 21:05 · weather holds'},
+    {n:'NW 092',city:'Oslo',code:'OSL',air:'Nordline Air',t:'20:50',g:'B13',s:'On Time',term:'T2',bag:'Belt 1',note:'Check-in open until 20:15'},
+    {n:'ML 334',city:'Lisbon',code:'LIS',air:'Meridian Link',t:'21:15',g:'B14',s:'On Time',term:'T2',bag:'Belt 4',note:'Gate subject to change'},
+    {n:'KV 530',city:'Vienna',code:'VIE',air:'Kova Express',t:'21:40',g:'B10',s:'Cancelled',term:'T2',bag:'—',note:'Rebooked on AL 208 · see Desk C'},
+    {n:'AL 208',city:'Vienna',code:'VIE',air:'Alder Wings',t:'22:05',g:'B12',s:'On Time',term:'T2',bag:'Belt 2',note:'Additional capacity released'},
+    {n:'NW 644',city:'Helsinki',code:'HEL',air:'Nordline Air',t:'22:30',g:'B16',s:'On Time',term:'T2',bag:'Belt 6',note:'Overnight service'},
+    {n:'KR 102',city:'Edinburgh',code:'EDI',air:'Kestrel Air',t:'19:40',g:'B11',s:'Arrived',term:'T2',bag:'Belt 3',note:'Landed 19:32 · baggage delivering'},
+    {n:'ML 187',city:'Porto',code:'OPO',air:'Meridian Link',t:'19:20',g:'B13',s:'Arrived',term:'T2',bag:'Belt 5',note:'Landed 19:14'},
+    {n:'AL 091',city:'Dublin',code:'DUB',air:'Alder Wings',t:'20:05',g:'B10',s:'Delayed',term:'T2',bag:'Belt 1',note:'Estimated 20:35 · late inbound'},
+    {n:'KV 412',city:'Zürich',code:'ZRH',air:'Kova Express',t:'20:25',g:'B14',s:'On Time',term:'T2',bag:'Belt 4',note:'Inbound from Berlin'}
+  ];
+  var dir='Departures',status='All',query='',openRow=null;
+  var STATUSES=['All','Boarding','On Time','Delayed','Cancelled','Arrived'];
+  function renderFilters(){
+    document.getElementById('filters').innerHTML=STATUSES.map(function(s){
+      return '<button class="'+(s===status?'on':'')+'" data-s="'+s+'">'+s.toUpperCase()+'</button>';
+    }).join('');
+    document.querySelectorAll('[data-s]').forEach(function(b){b.addEventListener('click',function(){status=b.getAttribute('data-s');renderFilters();renderRows()})});
+  }
+  function renderRows(){
+    var list=FLIGHTS.filter(function(f){
+      var deps=['NW 418','AL 206','KR 771','NW 092','ML 334','KV 530','AL 208','NW 644'];
+      var isDep=deps.indexOf(f.n)>-1;
+      var okDir=(dir==='Departures')===isDep;
+      var okS=status==='All'||f.s===status;
+      var okQ=!query||(f.n+' '+f.city+' '+f.code+' '+f.air).toLowerCase().indexOf(query)>-1;
+      return okDir&&okS&&okQ;
+    });
+    document.getElementById('rows').innerHTML=list.length?list.map(function(f){
+      return '<div class="brow" data-n="'+f.n+'"><span class="flight">'+f.n+'</span><span class="dest"><b>'+f.city+'</b><small>'+f.code+'</small></span><span style="color:var(--dim)">'+f.air+'</span><span>'+f.t+'</span><span class="gate">'+f.g+'</span><span><span class="st '+f.s+'">'+f.s.toUpperCase()+'</span></span><span style="color:var(--dim)">'+f.term+'</span></div>'+
+      '<div class="detail '+(openRow===f.n?'open':'')+'" data-d="'+f.n+'"><div><span>FLIGHT</span>'+f.n+' · '+f.air+'</div><div><span>ROUTE</span>'+(dir==='Departures'?'NORTHFIELD → '+f.code:f.code+' → NORTHFIELD')+'</div><div><span>BAGGAGE</span>'+f.bag+'</div><div><span>ADVISORY</span>'+f.note+'</div></div>';
+    }).join(''):'<div class="brow" style="cursor:default;color:var(--dim)">NO FLIGHTS MATCH THE CURRENT FILTER</div>';
+    document.querySelectorAll('.brow[data-n]').forEach(function(r){r.addEventListener('click',function(){
+      var n=r.getAttribute('data-n');openRow=openRow===n?null:n;renderRows();
+    })});
+  }
+  document.querySelectorAll('[data-dir]').forEach(function(b){b.addEventListener('click',function(){
+    dir=b.getAttribute('data-dir');openRow=null;document.querySelectorAll('[data-dir]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');renderRows();
+  })});
+  document.getElementById('search').addEventListener('input',function(e){query=e.target.value.trim().toLowerCase();renderRows()});
+  function tick(){var d=new Date();document.getElementById('clock').textContent=[d.getHours(),d.getMinutes(),d.getSeconds()].map(function(x){return String(x).padStart(2,'0')}).join(':');
+    document.getElementById('date').textContent=d.toDateString().toUpperCase()+' · LOCAL TIME';}
+  tick();setInterval(tick,1000);renderFilters();renderRows();
+})();
+</script>
+</body>
+</html>

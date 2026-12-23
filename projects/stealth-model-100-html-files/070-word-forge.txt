@@ -1,5 +1,0 @@
-TITLE: Word Forge
-PROMPT: Stage an anagram puzzle inside a dark iron workshop where each letter is a stamped metal type block resting on a warm anvil and every valid word raises the forge's heat. Embed a generous word list directly in the page so the puzzle needs no network, and cycle through letter sets chosen to yield many satisfying finds. Strike blocks with a pointer or type on the keyboard, show forged words in an engraved ledger, and scatter brief ember sparks on each successful word.
-DESCRIPTION: An offline anagram word game with an embedded curated dictionary, stamped-metal letter tiles, heat gauge, forged-word ledger, hint system and ember particles.
-TECHNIQUES: Canvas 2D, embedded dictionary filtering by letter multiset, beveled metal tile shading, radial forge glow, ember particle field, responsive ledger
-INTERACTION: Type letters or tap the metal blocks to build a word, press Enter or tap the anvil to submit, Backspace or CLEAR undoes, HINT reveals a starting letter, and NEW LETTERS cycles the anagram pool.

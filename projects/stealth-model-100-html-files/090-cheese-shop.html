@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rind &amp; Rye</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f6f0e1;color:#2d2a24;font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.cap{font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+header{background:#f6f0e1;border-bottom:3px solid #6d2732;position:sticky;top:0;z-index:20}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.brand b{font-size:25px;font-weight:normal;letter-spacing:.01em;display:block}
+.brand small{display:block;color:#7a6e5c}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+nav a{border-bottom:1px solid transparent;padding:3px 0}
+nav a:hover{border-color:#6d2732;color:#6d2732}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;padding:58px 0 50px;border-bottom:1px solid #d8cbb4;align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,62px);font-weight:normal;line-height:1.04;margin:12px 0 18px;letter-spacing:-.02em}
+.hero h1 em{color:#6d2732;font-style:italic}
+.hero p{font-size:16px;color:#5d5548;max-width:46ch;margin:0 0 24px}
+.btn{display:inline-block;border:1px solid #2d2a24;padding:10px 18px;background:none;cursor:pointer;color:#2d2a24;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.btn:hover{background:#2d2a24;color:#f6f0e1}
+.btn.wine{background:#6d2732;border-color:#6d2732;color:#fbf5e8}
+.btn.wine:hover{background:#521b24}
+.board-art{background:#3c4640;color:#f6f0e1;padding:22px;position:relative;box-shadow:8px 8px 0 #ded2bb}
+.board-art .cap{color:#c9b482;position:absolute;top:13px;left:18px}
+.board-art svg{width:100%;height:auto;display:block;margin-top:18px}
+.board-art .sub{font-style:italic;font-size:12px;color:#cfd6cc;text-align:center;margin-top:8px}
+.section{padding:54px 0;border-bottom:1px solid #d8cbb4}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.shead h2{font-weight:normal;font-size:clamp(25px,3.4vw,36px);margin:5px 0 0}
+.cheeses{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ch{border:1px solid #d5c7ad;background:#fcf8ee;padding:15px;cursor:pointer;position:relative;transition:border-color .15s,background .15s}
+.ch:hover{border-color:#6d2732}
+.ch.sel{border:2px solid #6d2732;background:#f7ece9}
+.ch .tick{position:absolute;top:10px;right:10px;width:21px;height:21px;border:1px solid #b8a88e;display:grid;place-items:center;font-family:"Trebuchet MS",sans-serif;font-size:12px;color:#6d2732}
+.ch.sel .tick{background:#6d2732;color:#fff}
+.ch .wedge{height:66px;display:grid;place-items:center}
+.ch h3{font-size:19px;font-weight:normal;margin:4px 0 2px}
+.ch .meta{font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9a6a2e}
+.ch p{font-size:12.5px;color:#5d5548;margin:8px 0 10px}
+.ch .cost{font-size:17px}
+.builder{background:#2d2a24;color:#f6f0e1;padding:22px;margin-top:22px;display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start}
+.builder h3{font-weight:normal;font-size:24px;margin:6px 0 10px}
+.builder .cap{color:#c9b482}
+#chosen{list-style:none;padding:0;margin:0 0 12px;font-size:13.5px}
+#chosen li{padding:6px 0;border-bottom:1px dotted #59544a;display:flex;justify-content:space-between}
+.pair-opts{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 14px}
+.pair-opts button{border:1px solid #7d7568;background:none;color:#f6f0e1;padding:6px 10px;cursor:pointer;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.pair-opts button.on{background:#c28b3c;border-color:#c28b3c;color:#2d2a24}
+.summary{background:#f6f0e1;color:#2d2a24;padding:18px}
+.summary .big{font-size:30px;margin:6px 0}
+.summary label{display:block;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6a6052;margin:10px 0 4px}
+.summary input{width:100%;padding:8px;border:1px solid #c9baa1;background:#fffdf7;color:#2d2a24}
+#boardMsg{display:none;margin-top:10px;font-size:12.5px;color:#3a5c3b;background:#e2ecdd;padding:9px}
+.origins{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.origin{border-top:3px solid #c28b3c;padding-top:14px}
+.origin .cap{color:#6d2732}
+.origin h3{font-size:21px;font-weight:normal;margin:6px 0}
+.origin p{font-size:13.5px;color:#5d5548}
+.pairguide{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.paircard{background:#fcf8ee;border:1px solid #d5c7ad;padding:16px}
+.paircard h3{font-weight:normal;font-size:20px;margin:4px 0 6px}
+.paircard p{font-size:13px;color:#5d5548;margin:0}
+.shop{background:#3c4640;color:#f6f0e1;padding:24px;display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;margin-top:26px}
+.shop h3{font-weight:normal;font-size:24px;margin:6px 0}
+.shop p{font-size:13.5px;color:#d2dacf}
+form label{display:block;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#c9b482;margin-bottom:4px}
+form input,form select{width:100%;padding:9px;border:1px solid #6e7a70;background:#f9f6ec;color:#2d2a24;margin-bottom:10px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#shopMsg{display:none;margin-top:10px;padding:10px;background:#e2ecdd;color:#2d4730;font-size:13px}
+footer{background:#6d2732;color:#f5e9d8;padding:40px 0 24px;font-size:13px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+footer h4{color:#e8c17d;margin:0 0 10px}
+footer p{color:#e3ccd0;margin:0 0 8px}
+footer a{border-bottom:1px dotted #b8868e}
+.fbot{border-top:1px solid #8a3f4a;margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#d5aeb5}
+@media(max-width:880px){.hero,.cheeses,.builder,.origins,.pairguide,.shop,.foot{grid-template-columns:1fr}.section{padding:40px 0}}
+@media(max-width:420px){.f2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><svg width="36" height="30" viewBox="0 0 36 30" aria-hidden="true"><path d="M4 24L30 5v19z" fill="#c28b3c" stroke="#6d2732" stroke-width="1.5"/><circle cx="14" cy="18" r="2" fill="#f6f0e1"/><circle cx="22" cy="19" r="1.6" fill="#f6f0e1"/><circle cx="20" cy="13" r="1.3" fill="#f6f0e1"/></svg><span><b>Rind &amp; Rye</b><small class="cap">Cheesemongers · Cut to order</small></span></a>
+  <nav><a href="#builder">Cheese board</a><a href="#origins">Origins</a><a href="#pairings">Pairings</a><a href="#shop">Shop &amp; collection</a></nav>
+</div></header>
+<main id="top">
+<section class="wrap hero">
+  <div><div class="cap" style="color:#6d2732">Counter no. 4 · Until it is gone</div>
+  <h1>Cut to order, <em>wrapped in waxed paper.</em></h1>
+  <p>We buy small wheels from thirty independent dairies and affineurs, taste every one at the right age, and cut exactly what you need — never a pre-packed wedge from a distant warehouse.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn wine" href="#builder">Build a cheese board</a><a class="btn" href="#origins">Meet the makers</a></div>
+  <p class="cap" style="color:#7a6e5c;margin-top:22px">Tuesday delivery · counter open Wednesday to Saturday</p></div>
+  <div class="board-art"><div class="cap">Tonight's board · three cheeses, one quince</div>
+    <svg viewBox="0 0 360 210" aria-hidden="true"><rect x="14" y="20" width="332" height="174" rx="14" fill="#6b4d31" stroke="#8c6a45" stroke-width="3"/><path d="M44 62l78-22 46 38-78 26z" fill="#e8c66c" stroke="#b98f3e" stroke-width="2"/><path d="M140 78l78-22 46 38-78 26z" fill="#f2e7cc" stroke="#c7b996" stroke-width="2"/><path d="M82 136l78-22 46 38-78 26z" fill="#d7b088" stroke="#a67c55" stroke-width="2"/><g fill="#6d2732"><circle cx="256" cy="140" r="16"/><circle cx="282" cy="150" r="10"/><circle cx="60" cy="152" r="8"/></g><g fill="#5b6f4a"><circle cx="236" cy="158" r="7"/><circle cx="300" cy="114" r="6"/><circle cx="312" cy="128" r="5"/></g><path d="M180 30c8 6 16 6 24 0M188 26v10" stroke="#e8c17d" stroke-width="1.5" fill="none"/></svg>
+    <div class="sub">Bix, Ashlynn &amp; Old Quarry, with membrillo and walnut bread</div>
+  </div>
+</section>
+<section class="section" id="builder"><div class="wrap">
+  <div class="shead"><div><div class="cap" style="color:#6d2732">01 / Build a board</div><h2>Choose three cheeses</h2></div><p style="max-width:36ch;font-size:14px;color:#5d5548">Tap any three to assemble a 600 g board, then pick an accompaniment. We cut to order on the morning of collection.</p></div>
+  <div class="cheeses" id="cheeses">
+    <div class="ch sel" data-cheese="Bix · £11" data-price="11"><div class="tick">✓</div><div class="wedge"><svg width="86" height="52" viewBox="0 0 86 52" aria-hidden="true"><path d="M8 44L62 6l16 34z" fill="#e8c66c" stroke="#a67f32"/><circle cx="40" cy="30" r="2" fill="#fff3d2"/><circle cx="52" cy="35" r="1.6" fill="#fff3d2"/></svg></div><h3>Bix</h3><div class="meta">Cow · Somerset · Washed rind</div><p>Soft, savoury and brothy, with a sticky orange rind and a finish that lingers like a good stock.</p><div class="cost">£11 / 200 g</div></div>
+    <div class="ch sel" data-cheese="Ashlynn · £12" data-price="12"><div class="tick">✓</div><div class="wedge"><svg width="86" height="52" viewBox="0 0 86 52" aria-hidden="true"><path d="M8 44L62 6l16 34z" fill="#f1e9d6" stroke="#bdb098"/><path d="M8 44l54-38" stroke="#6b6b5f" stroke-width="3"/></svg></div><h3>Ashlynn</h3><div class="meta">Goat · Kent · Ash-coated</div><p>A young, chalky log with a delicate lemon lift and a vein of vegetable ash through the centre.</p><div class="cost">£12 / 200 g</div></div>
+    <div class="ch" data-cheese="Old Quarry · £13" data-price="13"><div class="tick">✓</div><div class="wedge"><svg width="86" height="52" viewBox="0 0 86 52" aria-hidden="true"><path d="M8 44L62 6l16 34z" fill="#d7b088" stroke="#9a6f49"/><g fill="#f7e6c8"><circle cx="36" cy="32" r="2"/><circle cx="50" cy="36" r="1.5"/><circle cx="56" cy="26" r="1.4"/></g></svg></div><h3>Old Quarry</h3><div class="meta">Cow · Yorkshire · Aged 24 months</div><p>Crystalline, nutty and appropriately stubborn, with a long caramel finish and a crumbly paste.</p><div class="cost">£13 / 200 g</div></div>
+    <div class="ch" data-cheese="Moorland Blue · £12" data-price="12"><div class="tick">✓</div><div class="wedge"><svg width="86" height="52" viewBox="0 0 86 52" aria-hidden="true"><path d="M8 44L62 6l16 34z" fill="#efe9d8" stroke="#b3a990"/><path d="M24 34l18-12M38 36l20-14M48 28l14-10" stroke="#5d7a8c" stroke-width="2"/></svg></div><h3>Moorland Blue</h3><div class="meta">Sheep · Cumbria · Blue-veined</div><p>Gentle blue with a dense, buttery body and a peppery finish that arrives late rather than loudly.</p><div class="cost">£12 / 200 g</div></div>
+    <div class="ch" data-cheese="Hollow Hill · £10" data-price="10"><div class="tick">✓</div><div class="wedge"><svg width="86" height="52" viewBox="0 0 86 52" aria-hidden="true"><path d="M8 44L62 6l16 34z" fill="#f3e4be" stroke="#b59b62"/><path d="M14 40l48-32" stroke="#d8cba8" stroke-width="2"/></svg></div><h3>Hollow Hill</h3><div class="meta">Cow · Devon · Clothbound</div><p>Firm, golden and faintly hay-sweet, wrapped in muslin and rubbed with butter every week.</p><div class="cost">£10 / 200 g</div></div>
+    <div class="ch" data-cheese="Blackened Rind · £14" data-price="14"><div class="tick">✓</div><div class="wedge"><svg width="86" height="52" viewBox="0 0 86 52" aria-hidden="true"><path d="M8 44L62 6l16 34z" fill="#efe1c0" stroke="#3c342c"/><path d="M8 44l54-38" stroke="#3c342c" stroke-width="4"/></svg></div><h3>Blackened Rind</h3><div class="meta">Buffalo · Sussex · Charcoal ash</div><p>Soft, almost molten inside a dark ash crust, with a tang that wakes up the whole board.</p><div class="cost">£14 / 200 g</div></div>
+  </div>
+  <div class="builder"><div><div class="cap" style="color:#c9b482">Your board so far</div><h3 id="boardTitle">2 of 3 cheeses chosen</h3>
+    <ul id="chosen"></ul>
+    <div class="cap" style="color:#c9b482">Add an accompaniment</div>
+    <div class="pair-opts" id="pairOpts"><button class="on" data-pair="Quince paste · £3">Quince paste · £3</button><button data-pair="Heather honey · £4">Heather honey · £4</button><button data-pair="Salted walnuts · £4">Salted walnuts · £4</button><button data-pair="None · £0">None</button></div>
+  </div>
+  <div class="summary"><div class="cap" style="color:#6d2732">Board estimate</div><div class="big" id="boardTotal">£26</div><p style="font-size:12.5px;color:#5d5548">Includes waxed paper wrap and a hand-written tasting card. Oatcakes and bread can be added at the counter.</p>
+    <label for="bName">Name for the wrapper</label><input id="bName" placeholder="Your name">
+    <button class="btn wine" id="reserveBoard" style="width:100%;margin-top:6px">Reserve this board</button>
+    <div id="boardMsg" role="status"></div>
+  </div></div>
+</div></section>
+<section class="section" id="origins"><div class="wrap">
+  <div class="shead"><div><div class="cap" style="color:#6d2732">02 / Origin notes</div><h2>Where the milk comes from</h2></div></div>
+  <div class="origins">
+    <article class="origin"><div class="cap">Somerset Levels</div><h3>The Tarrow Dairy</h3><p>Forty-two Friesians graze water meadows that flood every winter. Their autumn milk gives Bix its hazelnut depth; every wheel is turned by hand on wooden boards.</p></article>
+    <article class="origin"><div class="cap">North Kent Downs</div><h3>Little-Marsh Goats</h3><p>A herd of thirty Saanens walked twice daily along the chalk track. Their milk is fresh at five in the morning and made into Ashlynn before noon.</p></article>
+    <article class="origin"><div class="cap">Yorkshire Dales</div><h3>Quarry Fold</h3><p>Two brothers and a single copper vat age their cheddar in a stone cellar cut into the hillside. Old Quarry spends its first winter in cloth, its second in silence.</p></article>
+  </div>
+</div></section>
+<section class="section" id="shop"><div class="wrap">
+  <div class="shead"><div><div class="cap" style="color:#6d2732">03 / Pairing guide</div><h2>What to put beside it</h2></div></div>
+  <div class="pairguide">
+    <div class="paircard"><div class="cap" style="color:#6d2732">With washed rinds</div><h3>Medium dry cider</h3><p>Sharp orchard apples cut through the sticky richness of Bix. Pour it cold, not icy, in a small tumbler.</p></div>
+    <div class="paircard"><div class="cap" style="color:#6d2732">With fresh goat</div><h3>Flinty white</h3><p>A lean, mineral white from a cool hillside makes Ashlynn taste brighter and cleaner with every mouthful.</p></div>
+    <div class="paircard"><div class="cap" style="color:#6d2732">With aged hard cheese</div><h3>Dark fruit &amp; stout</h3><p>Old Quarry likes something roasted and slightly bitter, or a spoon of damson conserve on the side.</p></div>
+    <div class="paircard"><div class="cap" style="color:#6d2732">With blue</div><h3>Something sweet</h3><p>Heather honey or a slice of pear preserves the gentle side of Moorland Blue and tames the pepper.</p></div>
+  </div>
+  <div class="shop"><div><div class="cap" style="color:#c9b482">04 / The shop counter</div><h3>Order by Wednesday, collect Friday</h3><p>We cut every order on the morning it is collected so the edges stay moist and the rind stays crisp. Bring this note to the counter or leave your name for a paper parcel.</p><p style="font-size:12.5px;color:#c9b482">Wednesday – Saturday 09:30 – 17:30<br>17 Market Square, Lewes BN7 2NB</p></div>
+  <form id="shopForm" novalidate><div class="f2"><div><label for="sName">Your name</label><input id="sName" placeholder="Full name"></div><div><label for="sEmail">Email</label><input id="sEmail" type="email" placeholder="you@example.com"></div></div>
+    <label for="sDate">Collection day</label><select id="sDate"><option>Friday 16 January</option><option>Saturday 17 January</option><option>Friday 23 January</option></select>
+    <label for="sNote">Counter note</label><select id="sNote"><option>Cut into wedges</option><option>Keep whole</option><option>Add oatcakes (£3)</option><option>Add brown soda bread (£4)</option></select>
+    <button class="btn wine" type="submit" style="background:#c28b3c;border-color:#c28b3c;color:#2d2a24;width:100%">Send counter order</button>
+    <div id="shopMsg" role="status"></div>
+  </form></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="foot">
+  <div><h4>Rind &amp; Rye</h4><p>17 Market Square, Lewes<br>East Sussex BN7 2NB</p><p>Wed–Sat 09:30–17:30 · Closed Sun &amp; Mon</p></div>
+  <div><h4>Counter</h4><p><a href="#builder">Build a board</a><br><a href="#origins">Origin notes</a><br><a href="#pairings">Pairing guide</a><br><a href="#top">Back to top</a></p></div>
+  <div><h4>Wrapped with care</h4><p>All cheeses are pasteurised unless marked otherwise. We keep a separate board for raw-milk wheels; ask at the counter if you would like to taste before choosing.</p></div>
+</div><div class="fbot"><span>Cut to order · Waxed paper &amp; string</span><span>© Rind &amp; Rye · Counter ledger 2026</span></div></div></footer>
+<script>(()=>{
+  var cards=[].slice.call(document.querySelectorAll('.ch')),chosen=[],pair=3;
+  function render(){cards.forEach(function(c){c.classList.toggle('sel',chosen.indexOf(c)>=0)});
+    document.getElementById('chosen').innerHTML=chosen.length?chosen.map(function(c){return '<li><span>'+c.getAttribute('data-cheese').split(' · ')[0]+'</span><span>£'+c.getAttribute('data-price')+'</span></li>'}).join('')+ (chosen.length<3?'<li style="color:#c9b482">Choose '+(3-chosen.length)+' more cheese'+(3-chosen.length>1?'s':'')+'</li>':'') :'<li style="color:#c9b482">No cheeses selected yet</li>';
+    var sum=chosen.reduce(function(s,c){return s+parseInt(c.getAttribute('data-price'),10)},0)+pair;
+    document.getElementById('boardTotal').textContent='£'+sum;document.getElementById('boardTitle').textContent=chosen.length+' of 3 cheeses chosen';
+  }
+  cards.forEach(function(c){c.addEventListener('click',function(){var i=chosen.indexOf(c);if(i>=0){chosen.splice(i,1)}else{if(chosen.length>=3){chosen.shift()}chosen.push(c)}render()})});
+  var po=document.getElementById('pairOpts');
+  po.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(po.children,function(x){x.classList.toggle('on',x===b)});pair=parseInt(b.getAttribute('data-pair').split('£')[1],10);render()});
+  render();
+  var bm=document.getElementById('boardMsg');
+  document.getElementById('reserveBoard').addEventListener('click',function(){bm.style.display='block';
+    if(chosen.length<3){bm.textContent='Pick three cheeses to complete the board — right now you have '+chosen.length+'.';return}
+    bm.textContent='Board reserved: '+chosen.map(function(c){return c.getAttribute('data-cheese').split(' · ')[0]}).join(', ')+', £'+document.getElementById('boardTotal').textContent+'. We will write the tasting card by hand.';
+  });
+  var sf=document.getElementById('shopForm'),sm=document.getElementById('shopMsg');
+  sf.addEventListener('submit',function(e){e.preventDefault();sm.style.display='block';
+    if(!document.getElementById('sName').value.trim()||document.getElementById('sEmail').value.indexOf('@')<0){sm.textContent='Please add your name and a valid email for the counter note.';return}
+    sm.textContent='Thank you, '+document.getElementById('sName').value.trim()+'. Your order for '+document.getElementById('sDate').value+' is chalked on the slate ('+document.getElementById('sNote').value+').';
+  });
+})();</script>
+</body>
+</html>

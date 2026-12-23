@@ -1,5 +1,0 @@
-TITLE: Strange Attractor Cloud
-PROMPT: Trace the path of a point that can never quite repeat itself, folding through three dimensions into the twin-lobed wings of a Lorenz attractor or the turbulent loop of a Thomas cycle. Let the orbit deposit a luminous dust in space, with the fresh ribbon of motion brighter than the old, and let me orbit the whole cloud with my hand as if holding a glass sculpture. Give it the restraint of an observatory plate — soot ground, chalk registration ticks, copper and bone filaments — rather than a glowing neon screensaver.
-DESCRIPTION: Runge-Kutta integration of Lorenz and Thomas differential systems, projected in 3D with orbit-drag rotation, depth-shaded ribbons, and an accumulating point cloud.
-TECHNIQUES: RK4 numerical integration, Lorenz and Thomas systems, 3D perspective projection, depth-sorted ribbon strokes, accumulating particle cloud, observatory registration
-INTERACTION: Drag to orbit the 3D view, wheel to zoom, buttons or keys l/t to switch systems, space to pause integration, c to clear the accumulated cloud, up/down to alter the Lorenz parameter.

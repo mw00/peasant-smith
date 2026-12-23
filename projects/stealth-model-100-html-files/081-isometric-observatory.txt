@@ -1,5 +1,0 @@
-TITLE: Isometric Observatory
-PROMPT: Build an isometric architectural cutaway of a small stone observatory on a gridded plinth, with a faceted copper dome whose slit rotates slowly and a sun that travels a full arc from dawn to night. Cast geometrically accurate shadows from every column, entablature and dome facet using the solar vector, tint the sky and paving with the hour, and let a few stars appear once the sun drops. Give it the restrained authority of an eighteenth-century architectural plate: warm limestone, cool slate shadow, hairline ink edges, and a plain clock readout in the corner.
-DESCRIPTION: An isometric solar study where the entire building is lit by one moving light source; shadow polygons are computed by projecting each solid's vertices onto the ground plane, and the dome is shaded facet by facet from surface normals.
-TECHNIQUES: isometric projection, convex-hull shadow projection, Lambertian facet shading, sky-color interpolation, architectural drafting
-INTERACTION: Drag horizontally to scrub the sun through the day; click to pause or resume; left and right arrow keys step the hour manually.

@@ -1,5 +1,0 @@
-TITLE: Lantern in Fog
-PROMPT: A night-watch scene: a single brass lantern hangs in a narrow stone alley filled with drifting fog, its warm cone of light made visible by the mist itself, interrupted by archways and pillars that carve soft dark shafts through the glow. Keep the surrounding architecture near-silhouette and let the light scattering, wet cobbles and a few illuminated dust motes carry the mood.
-DESCRIPTION: A volumetric fog pass ray-sampling layered value noise around a draggable hanging lantern, attenuating light by distance, cone profile and line-of-sight occlusion against alley structures, composited over silhouetted architecture and wet reflections.
-TECHNIQUES: Volumetric single-scattering integration, fBm fog density, directional cone falloff, ray-segment occlusion, wet cobblestone reflection
-INTERACTION: Drag the lantern to swing and reposition it, click for a flare, scroll to thicken or thin the fog, and press Space to reverse the wind direction.

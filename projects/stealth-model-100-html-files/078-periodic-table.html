@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elementa</title>
+<style>
+:root{--paper:#f4f5f1;--card:#ffffff;--ink:#1d2426;--muted:#667275;--line:#d4d9d5;--accent:#205e6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif;line-height:1.5}
+.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{background:var(--ink);color:var(--paper);border-bottom:4px solid var(--accent)}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--paper)}
+.brand svg{width:36px;height:36px}
+.brand b{font-size:1.35rem;letter-spacing:.14em;font-weight:600}
+.brand small{display:block;font-family:ui-monospace,monospace;font-size:.59rem;color:#9fb0b3;letter-spacing:.14em;text-transform:uppercase}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:#b9c7c9;text-decoration:none;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-family:ui-monospace,monospace;border-bottom:2px solid transparent;padding-bottom:3px}
+nav a:hover,nav a.on{color:#fff;border-color:#5eb1bf}
+.hero{padding:36px 0 26px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:end}
+.kicker{color:var(--accent)}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.3rem,5.5vw,3.6rem);line-height:1.04;margin:8px 0 10px}
+.lead{color:var(--muted);max-width:54ch;margin:0}
+.searchbar{display:flex;gap:8px;flex-wrap:wrap}
+.searchbar input{flex:1;min-width:180px;background:var(--card);border:1px solid var(--line);padding:10px 13px;font-family:inherit;font-size:.92rem;color:var(--ink)}
+.searchbar button{background:var(--ink);border:1px solid var(--ink);color:#fff;padding:10px 15px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+section{padding:30px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:16px}
+h2{font-size:1.3rem;letter-spacing:.06em;text-transform:uppercase;margin:0;font-weight:600}
+.sec-head span{color:var(--muted)}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.lg{border:1px solid var(--line);background:var(--card);padding:5px 9px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.62rem;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.lg i{width:9px;height:9px;display:inline-block}
+.lg.on{border-color:var(--ink);font-weight:700}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);background:var(--card);padding:12px}
+.grid{display:grid;grid-template-columns:repeat(18,minmax(46px,1fr));grid-template-rows:repeat(5,54px);gap:4px;min-width:900px}
+.el{border:1px solid var(--line);padding:4px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;background:var(--card);transition:transform .1s;min-width:0}
+.el:hover{transform:translateY(-2px)}
+.el .num{font-family:ui-monospace,monospace;font-size:.58rem;color:rgba(0,0,0,.6)}
+.el .sym{font-size:1.2rem;font-weight:600;line-height:1}
+.el .nm{font-size:.54rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.el.sel{outline:2px solid var(--ink);outline-offset:1px;z-index:2}
+.el.dim{opacity:.18}
+.gap{background:repeating-linear-gradient(45deg,#f0f2ee 0 5px,#e6eae5 5px 10px);border:1px dashed var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.detail{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);padding:22px}
+.detail .big{display:flex;align-items:flex-end;gap:18px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
+.detail .big .n{font-family:Georgia,serif;font-size:4rem;line-height:.85;font-weight:400}
+.detail .big .s{font-size:2.6rem;font-weight:600;line-height:1}
+.detail h3{font-family:Georgia,serif;font-weight:400;font-size:1.5rem;margin:0 0 4px}
+.detail .cat{font-family:ui-monospace,monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.spec{background:var(--paper);padding:9px 11px}
+.spec span{display:block;color:var(--muted)}
+.spec b{font-family:ui-monospace,monospace;font-weight:400;font-size:.9rem}
+.note{font-size:.9rem;color:#465154;margin:0}
+.factbox{background:#e6eceb;border-left:4px solid var(--accent);padding:18px;margin-top:14px}
+.factbox h3{font-family:Georgia,serif;font-size:1.15rem;font-weight:400;margin:0 0 6px}
+.factbox p{font-size:.86rem;color:#465154;margin:0}
+footer{background:var(--ink);color:#b9c7c9;padding:30px 0;font-size:.82rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.foot b{color:#fff;letter-spacing:.14em}.foot a{color:#b9c7c9;text-decoration:none;display:block;margin:5px 0}.foot p{margin:8px 0}
+@media(max-width:880px){.hero-grid,.two,.foot{grid-template-columns:1fr}}
+@media(max-width:480px){.wrap{padding:0 15px}.mast{padding:12px 0}nav{gap:12px}.hero{padding:24px 0}.detail .big .n{font-size:3rem}.detail .big .s{font-size:2rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <a class="brand" href="#top"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="4" width="32" height="32" stroke="#5eb1bf" stroke-width="1.4"/><path d="M26 4v10h10" stroke="#5eb1bf" stroke-width="1"/><circle cx="20" cy="21" r="8" stroke="#f4f5f1" stroke-width="1"/><circle cx="20" cy="21" r="2" fill="#5eb1bf"/><ellipse cx="20" cy="21" rx="14" ry="5" stroke="#5eb1bf" stroke-width=".8" transform="rotate(-28 20 21)"/></svg><span><b>ELEMENTA</b><small>A pocket periodic table · First 54 elements</small></span></a>
+  <nav><a href="#table" class="on">Periodic Table</a><a href="#detail">Element Card</a><a href="#notes">Reading the Grid</a><a href="#almanac">Notes</a></nav>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap hero-grid"><div>
+  <div class="mono kicker">H — Xe · Periodic table · Edition 2026</div>
+  <h1>The alphabet of matter.</h1>
+  <p class="lead">Fifty-four elements arranged by atomic number and recurring property. Search by name or symbol, filter by family, and open any tile for its mass, electron shells and a note from the laboratory ledger.</p>
+</div><div class="searchbar"><input id="search" placeholder="Search hydrogen, Fe, 26…" aria-label="Search elements"><button id="clear">Reset</button></div></div></div>
+<section class="wrap" id="table"><div class="sec-head"><h2>The grid</h2><span class="mono" id="count">54 ELEMENTS · 7 FAMILIES</span></div>
+  <div class="legend" id="legend"></div>
+  <div class="tablewrap"><div class="grid" id="grid"></div></div>
+</section>
+<section class="wrap" id="detail"><div class="two">
+  <div class="detail" id="card"></div>
+  <div id="notes"><div class="sec-head"><h2 style="font-size:1.1rem">Reading the grid</h2><span class="mono">GROUPS &amp; PERIODS</span></div>
+    <p style="font-size:.9rem;color:var(--muted)">Columns are called <b>groups</b>: elements in the same column tend to form similar compounds because their outer electron shells are alike. Rows are <b>periods</b>; each new row begins when a new electron shell starts to fill.</p>
+    <div class="factbox" id="almanac"><h3>A note from the demonstrator</h3><p>The table shown here covers the first five periods, from hydrogen to xenon. The heavier synthetic elements are omitted so that every tile on this sheet carries a real, readable note rather than a placeholder.</p></div>
+    <div class="factbox"><h3>Colour families</h3><p>Each family has a quiet tint: alkali and alkaline-earth metals on the left, transition metals across the middle, metalloids along the staircase, and nonmetals, halogens and noble gases to the right.</p></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><div><b>ELEMENTA</b><p>Prepared in the teaching laboratory of 11 Glasshouse Road, Cambridge.<br>Demonstrations every Thursday afternoon during term.</p></div><div><b class="mono">Explore</b><a href="#table">The grid</a><a href="#detail">Element card</a><a href="#notes">Reading the grid</a></div><div><b class="mono">Colophon</b><p>Atomic masses rounded to two decimals; shell counts and notes are simplified for a general reader. Tile colours identify broad families only.</p></div></div></footer>
+<script>(function(){
+var FAM={"alkali":["Alkali metal","#e8d4c3"],"earth":["Alkaline earth","#ecdfb8"],"transition":["Transition metal","#cfd9df"],"post":["Post-transition","#d9d5e6"],"metalloid":["Metalloid","#cde3d3"],"nonmetal":["Nonmetal","#dbe9d4"],"halogen":["Halogen","#f0dfd9"],"noble":["Noble gas","#d7d5ee"]};
+var E=[
+ [1,"H","Hydrogen",1.008,"nonmetal",1,1,"The lightest element and the fuel of stars; it makes up roughly three quarters of ordinary matter."],
+ [2,"He","Helium",4.003,"noble",18,1,"Discovered in the sun's spectrum before it was found on earth; used to lift balloons and cool magnets."],
+ [3,"Li","Lithium",6.94,"alkali",1,2,"The lightest metal; its salts tint a flame a bright carmine red."],
+ [4,"Be","Beryllium",9.012,"earth",2,2,"Light, stiff and transparent to X-rays; its compounds are handled with great care."],
+ [5,"B","Boron",10.81,"metalloid",13,2,"A hard metalloid that gives borosilicate glass its resistance to sudden heat."],
+ [6,"C","Carbon",12.011,"nonmetal",14,2,"Forms more compounds than any other element and anchors every known form of life."],
+ [7,"N","Nitrogen",14.007,"nonmetal",15,2,"Makes up four fifths of the air we breathe, though most organisms must have it fixed first."],
+ [8,"O","Oxygen",15.999,"nonmetal",16,2,"The element that makes fire possible and lets us draw energy from food."],
+ [9,"F","Fluorine",18.998,"halogen",17,2,"The most reactive element; in tiny amounts it protects teeth and gives certain polymers their slipperiness."],
+ [10,"Ne","Neon",20.180,"noble",18,2,"Glows a familiar red-orange in a discharge tube and refuses to form ordinary compounds."],
+ [11,"Na","Sodium",22.990,"alkali",1,3,"A soft metal that reacts sharply with water; as table salt it is essential to life."],
+ [12,"Mg","Magnesium",24.305,"earth",2,3,"Burns with a dazzling white flame and sits at the centre of every chlorophyll molecule."],
+ [13,"Al","Aluminium",26.982,"post",13,3,"Light, corrosion-resistant and endlessly recyclable; once more precious than silver."],
+ [14,"Si","Silicon",28.085,"metalloid",14,3,"The basis of sand, glass and the wafers behind modern electronics."],
+ [15,"P","Phosphorus",30.974,"nonmetal",15,3,"Found in bones, DNA and match heads; its name means 'light-bearer'."],
+ [16,"S","Sulfur",32.06,"nonmetal",16,3,"Yellow crystals with a distinct smell, used in vulcanising rubber and making sulfuric acid."],
+ [17,"Cl","Chlorine",35.45,"halogen",17,3,"A green-yellow gas used to purify water; in salt it is quiet and indispensable."],
+ [18,"Ar","Argon",39.948,"noble",18,3,"The most abundant noble gas in air, used as a blanket over hot welds and in lamps."],
+ [19,"K","Potassium",39.098,"alkali",1,4,"A soft silvery metal; its ions carry nerve signals and help plants hold water."],
+ [20,"Ca","Calcium",40.078,"earth",2,4,"Builds bones, shells and limestone cliffs; limewater turns milky in its presence."],
+ [21,"Sc","Scandium",44.956,"transition",3,4,"A rare light metal added to aluminium for strong bicycle frames and aircraft parts."],
+ [22,"Ti","Titanium",47.867,"transition",4,4,"As strong as steel at half the weight, and remarkably at home inside the human body."],
+ [23,"V","Vanadium",50.942,"transition",5,4,"Named for a Norse goddess; small additions make steel tough and springy."],
+ [24,"Cr","Chromium",51.996,"transition",6,4,"Gives stainless steel its shine and ruby its red colour."],
+ [25,"Mn","Manganese",54.938,"transition",7,4,"Essential in steelmaking, where it removes sulfur and adds hardness."],
+ [26,"Fe","Iron",55.845,"transition",8,4,"The spine of civil engineering and the core of our planet; it carries oxygen in blood."],
+ [27,"Co","Cobalt",58.933,"transition",9,4,"A magnetic metal whose compounds give pottery and glass a deep blue."],
+ [28,"Ni","Nickel",58.693,"transition",10,4,"Resists corrosion stubbornly and gives coins and alloys their pale lustre."],
+ [29,"Cu","Copper",63.546,"transition",11,4,"Carries electricity through most of the world's wiring and warms our roofs."],
+ [30,"Zn","Zinc",65.38,"transition",12,4,"Protects iron from rust by sacrificing itself first, a trick called galvanising."],
+ [31,"Ga","Gallium",69.723,"post",13,4,"Melts in the palm of your hand at 29.8 °C and is used in blue light emitters."],
+ [32,"Ge","Germanium",72.630,"metalloid",14,4,"A semiconductor that powered the earliest transistors and still serves fibre optics."],
+ [33,"As","Arsenic",74.922,"metalloid",15,4,"A notorious poison that also appears in tiny doses in certain semiconductors."],
+ [34,"Se","Selenium",78.971,"nonmetal",16,4,"Its electrical resistance changes in light, a property once used in photocopiers."],
+ [35,"Br","Bromine",79.904,"halogen",17,4,"One of only two elements liquid at room temperature, with dense red-brown fumes."],
+ [36,"Kr","Krypton",83.798,"noble",18,4,"A heavy inert gas once used to define the metre by the wavelength of its light."],
+ [37,"Rb","Rubidium",85.468,"alkali",1,5,"A soft reactive metal used in atomic clocks and cold-atom experiments."],
+ [38,"Sr","Strontium",87.62,"earth",2,5,"Tints fireworks a vivid crimson and bonds readily with oxygen."],
+ [39,"Y","Yttrium",88.906,"transition",3,5,"Named after the Swedish village of Ytterby; used in phosphors and superconductors."],
+ [40,"Zr","Zirconium",91.224,"transition",4,5,"Almost transparent to neutrons, so it clads fuel rods inside nuclear reactors."],
+ [41,"Nb","Niobium",92.906,"transition",5,5,"Added to steel for pipelines and to superconducting magnets for particle accelerators."],
+ [42,"Mo","Molybdenum",95.95,"transition",6,5,"Keeps its strength at furnace temperatures and helps enzymes fix nitrogen."],
+ [43,"Tc","Technetium",98,"transition",7,5,"The first element made artificially; short-lived isotopes aid medical imaging."],
+ [44,"Ru","Ruthenium",101.07,"transition",8,5,"A hard platinum-group metal used in electrical contacts and catalyst coatings."],
+ [45,"Rh","Rhodium",102.91,"transition",9,5,"Silvery and reflective, prized in catalytic converters and fine jewellery plating."],
+ [46,"Pd","Palladium",106.42,"transition",10,5,"Absorbs many times its volume in hydrogen and cleans exhaust gases."],
+ [47,"Ag","Silver",107.87,"transition",11,5,"The best conductor of electricity of any element, and a mirror for polished surfaces."],
+ [48,"Cd","Cadmium",112.41,"transition",12,5,"A soft blue-white metal once common in pigments and rechargeable cells; now tightly controlled."],
+ [49,"In","Indium",114.82,"post",13,5,"So soft it can be scratched with a fingernail; its tin oxide coating makes touchscreens conduct."],
+ [50,"Sn","Tin",118.71,"post",14,5,"Alloyed with copper to make bronze, it launched an entire age of tools and vessels."],
+ [51,"Sb","Antimony",121.76,"metalloid",15,5,"Expands slightly as it freezes, a useful quirk in cast type and flame retardants."],
+ [52,"Te","Tellurium",127.60,"metalloid",16,5,"Rare, brittle and silvery; used in solar cells and to improve machinable steel."],
+ [53,"I","Iodine",126.90,"halogen",17,5,"Sublimes into violet vapour and is needed by the thyroid gland in trace amounts."],
+ [54,"Xe","Xenon",131.29,"noble",18,5,"A heavy inert gas used in bright lamps, camera flashes and ion thrusters."]
+];
+var sel=6,filter="All",q="";
+function shell(n){var orb=[[1,2],[2,2],[2,6],[3,2],[3,6],[4,2],[3,10],[4,6],[5,2],[4,10],[5,6]],c={1:0,2:0,3:0,4:0,5:0},rem=n;orb.forEach(function(o){var t=Math.min(rem,o[1]);c[o[0]]+=t;rem-=t});return [1,2,3,4,5].filter(function(k){return c[k]>0}).map(function(k){return c[k]}).join(", ")}
+function renderLegend(){
+ document.getElementById("legend").innerHTML='<button class="lg '+(filter==="All"?"on":"")+'" data-f="All">All families</button>'+Object.keys(FAM).map(function(k){return '<button class="lg '+(filter===k?"on":"")+'" data-f="'+k+'"><i style="background:'+FAM[k][1]+'"></i>'+FAM[k][0]+'</button>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".lg"),function(b){b.onclick=function(){filter=b.getAttribute("data-f");renderLegend();renderGrid()}});
+}
+function renderGrid(){
+ var html="",shown=0;
+ for(var r=1;r<=5;r++)for(var g=1;g<=18;g++){
+  var e=E.filter(function(x){return x[5]===g&&x[6]===r})[0];
+  if(!e){html+='<div class="gap"></div>';continue}
+  var match=(filter==="All"||e[4]===filter)&&(!q||(e[1]+" "+e[2]+" "+e[0]).toLowerCase().indexOf(q.toLowerCase())>=0);
+  if(match)shown++;
+  html+='<div class="el '+(e[0]===sel?"sel":"")+" "+(match?"":"dim")+'" data-n="'+e[0]+'" style="background:'+FAM[e[4]][1]+';grid-column:'+g+';grid-row:'+r+'"><span class="num">'+e[0]+'</span><span class="sym">'+e[1]+'</span><span class="nm">'+e[2]+'</span></div>';
+ }
+ document.getElementById("grid").innerHTML=html;
+ document.getElementById("count").textContent=shown+" OF 54 ELEMENTS · 8 FAMILIES";
+ Array.prototype.forEach.call(document.querySelectorAll(".el"),function(el){el.onclick=function(){sel=+el.getAttribute("data-n");renderGrid();renderCard()}});
+}
+function renderCard(){
+ var e=E.filter(function(x){return x[0]===sel})[0];
+ document.getElementById("card").innerHTML='<span class="mono" style="color:var(--accent)">ELEMENT CARD · NO. '+e[0]+'</span><div class="big"><span class="n">'+e[0]+'</span><span class="s">'+e[1]+'</span></div><h3>'+e[2]+'</h3><div class="cat" style="margin-bottom:12px">'+FAM[e[4]][0]+' · PERIOD '+e[6]+' · GROUP '+e[5]+'</div><div class="specs"><div class="spec"><span class="mono">Atomic mass</span><b>'+e[3]+' u</b></div><div class="spec"><span class="mono">Electron shells</span><b>'+shell(e[0])+'</b></div></div><p class="note">'+e[7]+'</p>';
+}
+document.getElementById("search").oninput=function(){q=this.value.trim();renderGrid()};
+document.getElementById("clear").onclick=function(){q="";filter="All";document.getElementById("search").value="";renderLegend();renderGrid()};
+document.querySelectorAll("nav a").forEach(function(a){a.onclick=function(){document.querySelectorAll("nav a").forEach(function(x){x.classList.remove("on")});a.classList.add("on")}});
+renderLegend();renderGrid();renderCard();
+})();</script>
+</body>
+</html>

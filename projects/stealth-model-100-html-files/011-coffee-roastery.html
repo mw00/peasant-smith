@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Oak</title>
+<style>
+:root{--kraft:#efe5d4;--paper:#faf6ee;--ink:#26221d;--copper:#a75c37;--dark:#332b23;--line:#d4c5ae}
+*{box-sizing:border-box}
+body{margin:0;background:var(--kraft);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+header{background:var(--dark);color:var(--paper);border-bottom:4px solid var(--copper);position:sticky;top:0;z-index:10}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:70px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-size:18px;letter-spacing:.06em}
+.brand svg{width:32px;height:32px;flex:none}
+.brand small{display:block;font:9px/1.2 "Courier New",monospace;letter-spacing:.22em;text-transform:uppercase;color:#dfae8c}
+nav{display:flex;gap:20px;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;flex-wrap:wrap}
+nav a:hover{color:#dfae8c}
+.hero{background:var(--paper);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:64px 0}
+.kicker{font:10px/1 "Courier New",monospace;letter-spacing:.26em;text-transform:uppercase;color:var(--copper)}
+h1{font-size:clamp(40px,6.5vw,70px);font-weight:400;line-height:1.02;margin:16px 0 18px;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--copper)}
+.hero p{font-size:16px;color:#534940;max-width:500px}
+.btn{display:inline-block;background:var(--copper);color:#fff;border:1px solid var(--copper);padding:12px 22px;font:11px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;margin-top:22px}
+.btn:hover{background:#8b4829}
+.hero-art{border:1px solid var(--line);background:var(--kraft);padding:20px}
+.hero-art svg{width:100%;height:auto;display:block}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.strip div{padding:16px 20px;border-right:1px solid var(--line);font:10px/1.4 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;color:#6d6052}
+.strip div:last-child{border:0}
+.strip b{display:block;font-family:Georgia,serif;font-size:22px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:400}
+section{padding:64px 0}
+.sk{font:10px/1 "Courier New",monospace;letter-spacing:.26em;text-transform:uppercase;color:var(--copper)}
+h2{font-size:clamp(28px,4vw,42px);font-weight:400;margin:10px 0 10px}
+.lead{color:#5c5146;max-width:640px;margin:0 0 26px}
+.beans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bean{background:var(--paper);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column}
+.bean .stamp{display:inline-block;border:1px solid var(--copper);color:var(--copper);font:9px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;padding:5px 8px;align-self:flex-start}
+.bean h3{font-size:24px;font-weight:400;margin:14px 0 2px}
+.bean .orig{font:10px/1 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;color:#7a6c5c;margin-bottom:12px}
+.bean p{font-size:14px;color:#5c5146;flex:1;margin:0 0 16px}
+.prof{border-top:1px solid var(--line);padding-top:12px;margin-bottom:14px}
+.prow{display:grid;grid-template-columns:66px 1fr;gap:8px;align-items:center;font:9px/1 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;color:#7a6c5c;margin-bottom:6px}
+.bar{height:5px;background:#e7dccb}
+.bar i{display:block;height:100%;background:var(--copper)}
+.bean .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.bean .foot b{font-weight:400;font-size:19px}
+.bean .foot button{background:transparent;border:1px solid var(--ink);padding:8px 12px;font:10px/1 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.bean .foot button:hover{background:var(--ink);color:var(--paper)}
+.roast{background:var(--dark);color:#efe5d4}
+.roast h2{color:#fff8ec}
+.roast .sk{color:#e0a37f}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:24px}
+.rstep{border-top:1px solid #6d5e4e;padding-top:16px}
+.rstep b{display:block;font:11px/1 "Courier New",monospace;letter-spacing:.2em;color:#e0a37f;margin-bottom:8px}
+.rstep h3{font-weight:400;font-size:21px;margin:0 0 8px}
+.rstep p{font-size:14px;color:#cbbba8;margin:0}
+.sub{background:#e6dac6;border-top:1px solid var(--line)}
+.formbox{max-width:760px;margin:0 auto;background:var(--paper);border:1px solid var(--line);padding:28px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;color:#6c5e4e;margin-bottom:6px}
+select,input{width:100%;padding:11px;border:1px solid var(--line);background:#fffdf8;font:14px Georgia,serif;color:var(--ink)}
+#estimate{background:var(--kraft);border-left:3px solid var(--copper);padding:14px 16px;margin-top:18px;font:12px/1.8 "Courier New",monospace}
+button.sub-btn{width:100%;background:var(--copper);color:#fff;border:1px solid var(--copper);padding:12px;font:11px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;margin-top:16px}
+button.sub-btn:hover{background:#8b4829}
+#sm{font:12px/1.6 "Courier New",monospace;color:var(--copper);margin:12px 0 0;min-height:16px}
+footer{background:#221d18;color:#b5a696;padding:38px 0 22px;font-size:13px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer h4{font:10px/1 "Courier New",monospace;letter-spacing:.22em;text-transform:uppercase;color:#e0a37f;margin:0 0 8px}
+.fbot{margin-top:26px;padding-top:12px;border-top:1px solid #41372d;font:10px/1 "Courier New",monospace;letter-spacing:.14em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr}.beans,.rgrid{grid-template-columns:1fr 1fr}.strip{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.beans,.rgrid,.fields,.fgrid{grid-template-columns:1fr}.hrow{justify-content:center;text-align:center}section{padding:46px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+ <a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#dfae8c" stroke-width="1.5"/><path d="M20 30 V10 M20 14 l-6-4 M20 18 l6-4 M20 23 l-7-4" stroke="#dfae8c" stroke-width="1.5" fill="none"/></svg><span>Ember &amp; Oak<small>SMALL-BATCH ROASTERS · PORTLAND</small></span></a>
+ <nav aria-label="Primary"><a href="#beans">Beans</a><a href="#roast">Our Roasting</a><a href="#subscribe">Subscription</a><a href="#subscribe">Join</a></nav>
+</div></header>
+<main id="top">
+ <div class="hero"><div class="wrap hero-grid">
+  <div><p class="kicker">Roasted Tuesdays &amp; Fridays · Since 2014</p>
+   <h1>Coffee with<br><em>a clear accent.</em></h1>
+   <p>We buy small lots from growers we know by name and roast them lightly in a cast-iron drum to keep the origin legible. Whole bean, ground to order, shipped within a day of roasting.</p>
+   <a class="btn" href="#beans">Shop the Roasts</a>
+  </div>
+  <div class="hero-art"><svg viewBox="0 0 420 280" aria-hidden="true">
+   <rect width="420" height="280" fill="#efe5d4"/>
+   <path d="M40 240 h340" stroke="#c8b79d" stroke-width="2"/>
+   <rect x="122" y="92" width="176" height="148" fill="#332b23"/>
+   <path d="M122 92 L210 52 L298 92Z" fill="#a75c37"/>
+   <rect x="146" y="122" width="128" height="86" fill="#faf6ee"/>
+   <text x="210" y="152" text-anchor="middle" font-family="Georgia" font-size="19" fill="#26221d">EMBER</text>
+   <text x="210" y="174" text-anchor="middle" font-family="Georgia" font-size="19" fill="#26221d">&amp; OAK</text>
+   <line x1="164" y1="186" x2="256" y2="186" stroke="#a75c37" stroke-width="1"/>
+   <text x="210" y="200" text-anchor="middle" font-family="Courier New" font-size="8" fill="#a75c37" letter-spacing="2">ROASTED IN PORTLAND</text>
+   <circle cx="348" cy="222" r="18" fill="#7d5236"/><path d="M348 222 q-4-12 3-16" stroke="#efe5d4" stroke-width="2" fill="none"/>
+   <circle cx="74" cy="222" r="14" fill="#7d5236"/><path d="M74 222 q-3-9 2-12" stroke="#efe5d4" stroke-width="2" fill="none"/>
+  </svg></div>
+ </div></div>
+ <div class="strip"><div><b>12 oz</b>Standard Bag</div><div><b>Roast +1</b>Shipped Next Day</div><div><b>4 Origins</b>Currently on the Bench</div><div><b>Direct Trade</b>Every Lot</div></div>
+ <section id="beans">
+  <div class="wrap"><p class="sk">Current Release</p><h2>The Bean Shelf</h2>
+   <p class="lead">Tasting notes are written at the cupping table, not borrowed from the importer. Click "Add to Bag" to carry a coffee into the subscription below.</p>
+   <div class="beans">
+    <article class="bean"><span class="stamp">Washed · Light</span><h3>Kirinyaga AA</h3><div class="orig">Kirinyaga, Kenya · 1,750 m</div><p>Blackcurrant, grapefruit zest and a crisp finish that lingers like tea. Grown by the Karumba cooperative on red volcanic soil.</p>
+     <div class="prof"><div class="prow"><span>ACIDITY</span><div class="bar"><i style="width:88%"></i></div></div><div class="prow"><span>BODY</span><div class="bar"><i style="width:58%"></i></div></div><div class="prow"><span>SWEETNESS</span><div class="bar"><i style="width:74%"></i></div></div></div>
+     <div class="foot"><b>$19.00</b><button data-b="Kirinyaga AA" data-p="19">Add to Bag</button></div></article>
+    <article class="bean"><span class="stamp">Natural · Medium</span><h3>Finca La Esperanza</h3><div class="orig">Antigua, Guatemala · 1,550 m</div><p>Ripe fig, toasted almond and cocoa nib. A comforting everyday cup that holds its own with a splash of milk.</p>
+     <div class="prof"><div class="prow"><span>ACIDITY</span><div class="bar"><i style="width:55%"></i></div></div><div class="prow"><span>BODY</span><div class="bar"><i style="width:82%"></i></div></div><div class="prow"><span>SWEETNESS</span><div class="bar"><i style="width:86%"></i></div></div></div>
+     <div class="foot"><b>$17.50</b><button data-b="Finca La Esperanza" data-p="17.5">Add to Bag</button></div></article>
+    <article class="bean"><span class="stamp">Honey · Light-Med</span><h3>Santa Rosa Tres Ríos</h3><div class="orig">Cartago, Costa Rica · 1,420 m</div><p>Orange blossom, brown sugar and honeyed pear. Processed in the drying beds of a family mill that has operated since 1972.</p>
+     <div class="prof"><div class="prow"><span>ACIDITY</span><div class="bar"><i style="width:70%"></i></div></div><div class="prow"><span>BODY</span><div class="bar"><i style="width:64%"></i></div></div><div class="prow"><span>SWEETNESS</span><div class="bar"><i style="width:92%"></i></div></div></div>
+     <div class="foot"><b>$18.50</b><button data-b="Santa Rosa Tres Ríos" data-p="18.5">Add to Bag</button></div></article>
+   </div>
+  </div>
+ </section>
+ <section id="roast" class="roast">
+  <div class="wrap"><p class="sk">Method</p><h2>How We Roast</h2>
+   <div class="rgrid">
+    <div class="rstep"><b>01 / SAMPLE</b><h3>Cup before buying</h3><p>Every green lot is roasted on a one-pound sample drum and cupped blind alongside our existing offerings before we commit to a sack.</p></div>
+    <div class="rstep"><b>02 / DEVELOP</b><h3>Short, even heat</h3><p>Batches run nine to eleven minutes with a gentle turning point. We stop just after first crack to keep fruit notes bright and sweetness intact.</p></div>
+    <div class="rstep"><b>03 / REST</b><h3>Twenty-four hours</h3><p>Bags are sealed with a one-way valve the following morning, after degassing, and dated by hand with the roast day and the roaster's initials.</p></div>
+   </div>
+  </div>
+ </section>
+ <section id="subscribe" class="sub">
+  <div class="wrap"><div class="formbox">
+   <p class="sk">The Standing Order</p><h2>Build a Subscription</h2>
+   <p style="color:#5c5146;font-size:14px;margin:0 0 22px">Choose your coffee, grind and rhythm. Skip, pause or change any delivery with a reply to your dispatch note.</p>
+   <div class="fields">
+    <div><label for="coffee">Coffee</label><select id="coffee"><option value="19">Kirinyaga AA — $19.00</option><option value="17.5">Finca La Esperanza — $17.50</option><option value="18.5">Santa Rosa Tres Ríos — $18.50</option></select></div>
+    <div><label for="grind">Grind</label><select id="grind"><option>Whole Bean</option><option>Espresso</option><option>Filter / Drip</option><option>French Press</option></select></div>
+    <div><label for="freq">Delivery Rhythm</label><select id="freq"><option value="1">Every Week</option><option value="2" selected>Every 2 Weeks</option><option value="4">Every 4 Weeks</option></select></div>
+    <div><label for="bags">Bags per Delivery</label><select id="bags"><option value="1">1 × 12 oz</option><option value="2">2 × 12 oz</option><option value="3">3 × 12 oz</option></select></div>
+    <div><label for="name">Name</label><input id="name" type="text" placeholder="Your name" required></div>
+    <div><label for="email">Email</label><input id="email" type="email" placeholder="name@example.com" required></div>
+   </div>
+   <div id="estimate"></div>
+   <button class="sub-btn" type="button" id="start">Start Subscription</button>
+   <p id="sm" role="status"></p>
+  </div></div>
+ </section>
+</main>
+<footer><div class="wrap">
+ <div class="fgrid"><div><h4>Ember &amp; Oak</h4><p>418 SE Alder Street<br>Portland, OR 97214</p><p>Tasting bar open Thu–Sun, 08:00–15:00</p></div>
+ <div><h4>Dispatch</h4><p>Roasting Tuesday &amp; Friday.<br>Orders ship the following morning.<br>Free shipping on three bags or more.</p></div>
+ <div><h4>Colophon</h4><p>Set in Georgia &amp; Courier New.</p><p>Bag illustration drawn in SVG.</p></div></div>
+ <div class="fbot"><span>© 2026 Ember &amp; Oak Roasters</span><p style="margin:0">Roasted with attention</p></div>
+</div></footer>
+<script>
+(function(){
+  var coffee=document.getElementById('coffee'),freq=document.getElementById('freq'),bags=document.getElementById('bags'),grind=document.getElementById('grind');
+  function est(){var per=Number(coffee.value)*Number(bags.value);document.getElementById('estimate').innerHTML='ESTIMATE<br>'+coffee.options[coffee.selectedIndex].text.split(' — ')[0]+' · '+grind.value+'<br>'+bags.value+' × 12 oz bag'+(bags.value>1?'s':'')+' · '+freq.options[freq.selectedIndex].text.toLowerCase()+'<br><b>$'+per.toFixed(2)+' per delivery · free shipping</b>';}
+  [coffee,freq,bags,grind].forEach(function(el){el.addEventListener('change',est)});
+  document.querySelectorAll('[data-b]').forEach(function(b){b.addEventListener('click',function(){
+    coffee.value=b.getAttribute('data-p');est();
+    document.getElementById('subscribe').scrollIntoView({behavior:'smooth'});
+    document.getElementById('sm').textContent=b.getAttribute('data-b')+' moved into your subscription estimate.';
+  })});
+  document.getElementById('start').addEventListener('click',function(){
+    var n=document.getElementById('name').value.trim();
+    if(!n){document.getElementById('name').focus();return}
+    document.getElementById('sm').textContent='Standing order set for '+n+'. Your first roast is scheduled for the next Tuesday.';
+  });
+  est();
+})();
+</script>
+</body>
+</html>

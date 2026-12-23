@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURELIA GT</title>
+<style>
+:root{--bg:#14191c;--panel:#1d2529;--panel2:#263035;--line:#39464c;--ink:#f2f0ea;--muted:#9aa7ac;--copper:#c8844a;--silver:#d3dadc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.5}
+.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.69rem;letter-spacing:.1em;text-transform:uppercase}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);background:#0f1417}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--ink)}
+.brand svg{width:46px;height:28px}
+.brand b{font-size:1.25rem;letter-spacing:.28em;font-weight:600}
+.brand b em{font-style:normal;color:var(--copper);margin-left:6px}
+.brand small{display:block;font-family:ui-monospace,monospace;font-size:.59rem;color:var(--muted);letter-spacing:.15em;text-transform:uppercase}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-family:ui-monospace,monospace;border-bottom:2px solid transparent;padding-bottom:3px}
+nav a:hover,nav a.on{color:var(--ink);border-color:var(--copper)}
+.hero{padding:40px 0 34px;border-bottom:1px solid var(--line)}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:20px}
+.kicker{color:var(--copper)}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:.98;letter-spacing:.08em;font-weight:300;margin:8px 0 6px;text-transform:uppercase}
+.lead{color:var(--muted);max-width:52ch;margin:0}
+.stage{background:linear-gradient(180deg,#232d32 0%,#151b1e 100%);border:1px solid var(--line);padding:16px}
+.stage-head{display:flex;justify-content:space-between;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px}
+.stage svg{width:100%;height:auto;display:block}
+.stage-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+.config{display:grid;grid-template-columns:1.55fr .75fr;gap:22px;margin-top:22px}
+.opts{background:var(--panel);border:1px solid var(--line);padding:20px}
+.opt-group{margin-bottom:20px}
+.opt-group:last-child{margin-bottom:0}
+.opt-group h2{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-family:ui-monospace,monospace;color:var(--muted);margin:0 0 10px;border-bottom:1px solid var(--line);padding-bottom:7px;display:flex;justify-content:space-between}
+.opt-group h2 b{color:var(--ink);font-weight:400}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.sw{border:2px solid transparent;background:none;padding:3px;cursor:pointer;text-align:center;min-width:74px}
+.sw.on{border-color:var(--copper)}
+.sw i{display:block;width:56px;height:34px;margin:0 auto 5px;border:1px solid rgba(255,255,255,.25)}
+.sw span{font-family:ui-monospace,monospace;font-size:.61rem;letter-spacing:.05em;color:var(--muted);display:block;text-transform:uppercase}
+.sw.on span{color:var(--ink)}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+.choice{border:1px solid var(--line);background:var(--panel2);color:var(--muted);padding:9px 13px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;text-align:left}
+.choice.on{border-color:var(--copper);color:var(--ink)}
+.choice small{display:block;color:var(--muted);font-size:.6rem;margin-top:2px}
+.summary{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--copper);padding:20px;align-self:start}
+.summary h2{font-size:1.2rem;letter-spacing:.12em;text-transform:uppercase;font-weight:400;margin:0 0 4px}
+.summary p{font-size:.82rem;color:var(--muted);margin:0 0 16px}
+.sumline{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:9px 0;font-size:.84rem}
+.sumline .mono{color:var(--muted)}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:12px;margin-top:6px}
+.total b{font-family:Georgia,serif;font-size:1.75rem;font-weight:400;letter-spacing:.02em}
+.btn{width:100%;background:var(--copper);border:1px solid var(--copper);color:#14191c;padding:12px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-top:16px}
+.btn:hover{filter:brightness(1.08)}
+.reserve-box{display:none;background:#202a26;border:1px solid #4b6b58;padding:14px;margin-top:12px;font-size:.84rem;color:#d9e8dc}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:9px;margin-bottom:18px}
+h2.sec{font-size:1.35rem;letter-spacing:.14em;text-transform:uppercase;font-weight:400;margin:0}
+.sec-head span{color:var(--muted)}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:30px}
+table{width:100%;border-collapse:collapse;font-size:.87rem}
+th{text-align:left;color:var(--muted);font-weight:400;border-bottom:1px solid var(--ink);padding:8px 6px}
+td{padding:10px 6px;border-bottom:1px solid var(--line)}
+td.mono{color:var(--silver)}
+.details{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.detail{background:var(--panel);border:1px solid var(--line);padding:16px}
+.detail span{color:var(--copper)}
+.detail h3{font-size:.95rem;font-weight:400;letter-spacing:.04em;text-transform:uppercase;margin:8px 0 6px}
+.detail p{font-size:.82rem;color:var(--muted);margin:0}
+footer{background:#0f1417;padding:30px 0;color:var(--muted);font-size:.82rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.foot b{color:var(--ink);letter-spacing:.18em}.foot a{color:var(--muted);text-decoration:none;display:block;margin:5px 0}.foot p{margin:8px 0}
+@media(max-width:900px){.config,.two,.foot{grid-template-columns:1fr}.details{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.wrap{padding:0 15px}.mast{padding:12px 0}nav{gap:12px}.details{grid-template-columns:1fr}.hero{padding:26px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <a class="brand" href="#top"><svg viewBox="0 0 54 30" fill="none" aria-hidden="true"><path d="M2 22h50l-6-9H14L8 22Z" stroke="#c8844a" stroke-width="1.4"/><path d="M20 13l5-7h12l5 7" stroke="#f2f0ea" stroke-width="1.2"/><circle cx="14" cy="23" r="4" stroke="#f2f0ea" stroke-width="1.2"/><circle cx="42" cy="23" r="4" stroke="#f2f0ea" stroke-width="1.2"/></svg><span><b>AURELIA <em>GT</em></b><small>Grand tourer atelier · Modena</small></span></a>
+  <nav><a href="#configure" class="on">Configure</a><a href="#specs">Specifications</a><a href="#craft">Craft</a><a href="#reserve">Reserve</a></nav>
+</div></header>
+<main id="top">
+<div class="hero" id="configure"><div class="wrap">
+  <div class="hero-top"><div><div class="mono kicker">Series II · Coachbuilt grand tourer · 2027 allocation</div><h1>Aurelia GT</h1><p class="lead">Two seats, a long bonnet and 640 kilometres of range. Configure the paint, wheels and cabin; every choice is built to order in our Modena workshop.</p></div><div class="mono" style="text-align:right;color:var(--muted)">CHASSIS NO. 027 / 120<br>DELIVERY Q3 2027</div></div>
+  <div class="stage"><div class="stage-head mono"><span>EXTERIOR · THREE-QUARTER PROFILE</span><span id="stageCode">CODE: GN-01</span></div>
+    <svg viewBox="0 0 760 250" aria-label="Side profile of the Aurelia GT">
+      <defs><linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity=".22"/><stop offset="55%" stop-color="#ffffff" stop-opacity="0"/><stop offset="100%" stop-color="#000000" stop-opacity=".28"/></linearGradient></defs>
+      <path d="M0 218h760" stroke="#3b484d" stroke-width="1"/>
+      <path id="body" d="M58 184 C64 156 96 146 148 142 L252 132 C290 96 348 80 424 82 C492 84 548 108 608 128 L680 140 C708 146 722 160 722 184 L706 196 H72 Z" fill="#2b3a3d" stroke="#0e1214" stroke-width="2"/>
+      <path d="M58 184 C64 156 96 146 148 142 L252 132 C290 96 348 80 424 82 C492 84 548 108 608 128 L680 140 C708 146 722 160 722 184 L706 196 H72 Z" fill="url(#sheen)"/>
+      <path d="M274 132 C306 104 354 92 418 94 C470 96 516 112 554 132 Z" fill="#101c22" stroke="#7f8d91" stroke-width="1.4"/>
+      <path d="M416 94 L424 132" stroke="#7f8d91" stroke-width="1.4"/>
+      <path d="M92 158h44M676 156h34" stroke="#d9c28d" stroke-width="5" stroke-linecap="round"/>
+      <path d="M252 132l-2 46M554 132l4 52" stroke="#0e1214" stroke-width="1" opacity=".5"/>
+      <g id="wheels"></g>
+      <text x="20" y="238" font-size="9" font-family="monospace" fill="#9aa7ac">AURELIA GT · 4.0L TWIN-TURBO · HAND-FINISHED ALUMINIUM BODY</text>
+    </svg>
+    <div class="stage-foot mono"><span id="stagePaint">GRAPHITE NOIR · GLOSS</span><span id="stageTrim">TAN SADDLE LEATHER</span><span id="stageWheels">20″ FORGED TWIN-SPOKE</span></div>
+  </div>
+  <div class="config"><div class="opts">
+    <div class="opt-group"><h2>01 · Exterior finish <b id="paintName">Graphite Noir</b></h2><div class="swatches" id="paints"></div></div>
+    <div class="opt-group"><h2>02 · Forged wheels <b id="wheelName">Twin-Spoke</b></h2><div class="choices" id="wheelChoices"></div></div>
+    <div class="opt-group"><h2>03 · Cabin leather <b id="trimName">Tan Saddle</b></h2><div class="choices" id="trimChoices"></div></div>
+  </div>
+  <aside class="summary" id="reserve"><h2>Your specification</h2><p>Built to order · fully transferable deposit</p>
+    <div id="sumLines"></div>
+    <div class="total"><span class="mono">Total</span><b id="grand">€0</b></div>
+    <div class="mono" style="color:var(--muted);margin-top:6px" id="finance">Illustrative lease from €0 / month</div>
+    <button class="btn" id="resBtn">Reserve this specification</button>
+    <div class="reserve-box" id="resBox">Your specification has been held for 14 days. An atelier advisor will confirm your allocation and arrange a fitting for the cabin.</div>
+  </aside></div>
+</div></div>
+<section class="wrap" id="specs"><div class="two">
+  <div><div class="sec-head"><h2 class="sec">Technical specification</h2><span class="mono">SERIES II · HOMOLOGATED DATA</span></div>
+    <table><thead><tr><th>Item</th><th>Figure</th></tr></thead><tbody>
+      <tr><td>Engine</td><td class="mono">3,982 cc twin-turbo V8, dry sump</td></tr>
+      <tr><td>Output</td><td class="mono">612 hp at 7,400 rpm · 740 Nm</td></tr>
+      <tr><td>Transmission</td><td class="mono">8-speed dual-clutch, rear axle</td></tr>
+      <tr><td>0–100 km/h</td><td class="mono">3.4 seconds</td></tr>
+      <tr><td>Top speed</td><td class="mono">312 km/h</td></tr>
+      <tr><td>Range (combined)</td><td class="mono">640 km · 78 L tank</td></tr>
+      <tr><td>Dry weight</td><td class="mono">1,485 kg · 48:52 balance</td></tr>
+      <tr><td>Dimensions</td><td class="mono">4,620 × 1,960 × 1,280 mm</td></tr>
+      <tr><td>Brakes</td><td class="mono">410 mm carbon-ceramic, six-piston</td></tr>
+      <tr><td>Warranty</td><td class="mono">5 years / unlimited distance</td></tr>
+    </tbody></table>
+  </div>
+  <div id="craft"><div class="sec-head"><h2 class="sec">Built slowly</h2><span class="mono">MODENA WORKSHOP</span></div>
+    <p style="color:var(--muted);font-size:.9rem">Each Aurelia GT spends eleven weeks in the coachworks. The aluminium panels are hand-formed over wooden bucks, then finished in seven coats of lacquer with a two-day cure between the base and the clear.</p>
+    <div class="details" style="margin-top:18px"><div class="detail"><span class="mono">01</span><h3>Hand-stitched cabin</h3><p>Every hide is cut from a single Italian tannery lot and stitched with waxed linen thread.</p></div><div class="detail"><span class="mono">02</span><h3>Analog dialogue</h3><p>Turned aluminium dials for the essentials; the screen stays dark until asked for.</p></div><div class="detail"><span class="mono">03</span><h3>Road calibration</h3><p>Final damper setup is tuned on the Passo delle Radici with the owner present.</p></div></div>
+  </div>
+</div></section>
+<section class="wrap"><div class="sec-head"><h2 class="sec">Five details worth knowing</h2><span class="mono">FROM THE ATELIER NOTEBOOK</span></div>
+  <div class="details"><div class="detail"><span class="mono">I</span><h3>The bonnet line</h3><p>A single crease runs from the grille to the windscreen, unchanged since 1963.</p></div><div class="detail"><span class="mono">II</span><h3>Valve covers</h3><p>Cast in magnesium and finished by hand in the colour of your choosing.</p></div><div class="detail"><span class="mono">III</span><h3>Luggage</h3><p>Two fitted leather cases sit behind the seats under a hinged tonneau.</p></div><div class="detail"><span class="mono">IV</span><h3>Exhaust</h3><p>Titanium, with a bypass valve that opens above 4,200 rpm.</p></div><div class="detail"><span class="mono">V</span><h3>Keys</h3><p>One machined aluminium key, one leather fob, no card to misplace.</p></div><div class="detail"><span class="mono">VI</span><h3>Service</h3><p>Annual collection and return anywhere within the continent.</p></div></div>
+</section>
+</main>
+<footer><div class="wrap foot"><div><b>AURELIA GT</b><p>Via dell'Officina 12, 41122 Modena, Italy.<br>Atelier visits Monday–Friday by appointment; factory tours on Thursdays.</p></div><div><b class="mono">Configure</b><a href="#configure">Exterior &amp; cabin</a><a href="#specs">Specifications</a><a href="#reserve">Reserve</a></div><div><b class="mono">Colophon</b><p>Prices and allocations shown are illustrative for this design study. Figures measured on a closed course with a full tank.</p></div></div></footer>
+<script>(function(){
+var paints=[{n:"Graphite Noir",hex:"#2b3a3d",code:"GN-01",price:0,finish:"GLOSS"},{n:"Riviera Silver",hex:"#b7c0c2",code:"RS-04",price:3800,finish:"METALLIC"},{n:"Verde Corsa",hex:"#264c3c",code:"VC-07",price:6400,finish:"DEEP GLOSS"},{n:"Rosso Cortina",hex:"#96352c",code:"RC-09",price:6400,finish:"DEEP GLOSS"}];
+var wheels=[{n:"Twin-Spoke",desc:"20″ forged",price:0,spokes:2},{n:"Mesh 15",desc:"20″ forged",price:4200,spokes:15},{n:"Turbine Disc",desc:"21″ forged",price:6800,spokes:6}];
+var trims=[{n:"Tan Saddle",desc:"Full hide",price:0},{n:"Charcoal Nubuck",desc:"Full hide",price:2400},{n:"Ivory Bridge",desc:"Full hide",price:3100}];
+var pi=0,wi=0,ti=0,base=248000;
+function wheelSvg(cx,cy,r,spokes){
+ var s='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#101416" stroke="#8c989c" stroke-width="2"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(r-6)+'" fill="#20282b" stroke="#5b686d" stroke-width="1"/>';
+ if(spokes===15){for(var i=0;i<15;i++){var a=i*24*Math.PI/180;s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+Math.cos(a)*(r-8))+'" y2="'+(cy+Math.sin(a)*(r-8))+'" stroke="#b9c2c4" stroke-width="1.4"/>'}}
+ else if(spokes===2){s+='<path d="M'+(cx-r+8)+' '+cy+'H'+(cx+r-8)+'M'+cx+' '+(cy-r+8)+'V'+(cy+r-8)+'" stroke="#c4cdce" stroke-width="6"/>'}
+ else{for(var j=0;j<6;j++){var b=j*60*Math.PI/180;s+='<path d="M'+cx+' '+cy+'L'+(cx+Math.cos(b)*(r-8))+' '+(cy+Math.sin(b)*(r-8))+'" stroke="#b9c2c4" stroke-width="4"/>'}}
+ return s+'<circle cx="'+cx+'" cy="'+cy+'" r="6" fill="#c8844a"/>';
+}
+function money(n){return "€"+n.toLocaleString("en-US")}
+function render(){
+ var p=paints[pi],w=wheels[wi],t=trims[ti];
+ document.getElementById("body").setAttribute("fill",p.hex);
+ document.getElementById("wheels").innerHTML=wheelSvg(165,192,38,w.spokes)+wheelSvg(598,192,38,w.spokes);
+ document.getElementById("stageCode").textContent="CODE: "+p.code;
+ document.getElementById("stagePaint").textContent=p.n.toUpperCase()+" · "+p.finish;
+ document.getElementById("stageWheels").textContent=w.desc.toUpperCase()+" "+w.n.toUpperCase();
+ document.getElementById("stageTrim").textContent=t.n.toUpperCase()+" LEATHER";
+ document.getElementById("paintName").textContent=p.n;
+ document.getElementById("wheelName").textContent=w.n;
+ document.getElementById("trimName").textContent=t.n;
+ document.getElementById("paints").innerHTML=paints.map(function(x,i){return '<button class="sw '+(i===pi?"on":"")+'" data-i="'+i+'"><i style="background:'+x.hex+'"></i><span>'+x.n+'</span></button>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".sw"),function(b){b.onclick=function(){pi=+b.getAttribute("data-i");render()}});
+ document.getElementById("wheelChoices").innerHTML=wheels.map(function(x,i){return '<button class="choice '+(i===wi?"on":"")+'" data-i="'+i+'">'+x.n+'<small>'+x.desc+' · '+(x.price?"+"+money(x.price):"Included")+'</small></button>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("#wheelChoices .choice"),function(b){b.onclick=function(){wi=+b.getAttribute("data-i");render()}});
+ document.getElementById("trimChoices").innerHTML=trims.map(function(x,i){return '<button class="choice '+(i===ti?"on":"")+'" data-i="'+i+'">'+x.n+'<small>'+x.desc+' · '+(x.price?"+"+money(x.price):"Included")+'</small></button>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("#trimChoices .choice"),function(b){b.onclick=function(){ti=+b.getAttribute("data-i");render()}});
+ var total=base+p.price+w.price+t.price;
+ document.getElementById("sumLines").innerHTML='<div class="sumline"><span>Aurelia GT base</span><span class="mono">'+money(base)+'</span></div><div class="sumline"><span>'+p.n+'</span><span class="mono">'+(p.price?money(p.price):"Included")+'</span></div><div class="sumline"><span>'+w.n+' wheels</span><span class="mono">'+(w.price?money(w.price):"Included")+'</span></div><div class="sumline"><span>'+t.n+' cabin</span><span class="mono">'+(t.price?money(t.price):"Included")+'</span></div><div class="sumline"><span>Destination &amp; commissioning</span><span class="mono">Included</span></div>';
+ document.getElementById("grand").textContent=money(total);
+ document.getElementById("finance").textContent="Illustrative lease from "+money(Math.round(total/60))+" / month";
+}
+document.getElementById("resBtn").onclick=function(){document.getElementById("resBox").style.display="block";this.textContent="Specification reserved ✓"};
+document.querySelectorAll("nav a").forEach(function(a){a.onclick=function(){document.querySelectorAll("nav a").forEach(function(x){x.classList.remove("on")});a.classList.add("on")}});
+render();
+})();</script>
+</body>
+</html>

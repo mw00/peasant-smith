@@ -1,5 +1,0 @@
-TITLE: Knot Shadow Projections
-PROMPT: Draw a torus knot in three dimensions as a topology plate where every crossing tells the truth about which strand passes overhead. Break the under-strand with a clean paper gap, give the tube a shaded edge and a thin highlight, and cast a pale duplicate shadow onto the sheet below so the projection reads as a sculptural object. Let me turn the knot in space with a drag and choose different (p,q) winding numbers, watching the crossing diagram rearrange itself.
-DESCRIPTION: A 3D torus knot projected with automated 2D crossing detection, under-strand gap breaks, tube shading, crossing registers, and an offset cast shadow.
-TECHNIQUES: Torus knot parametrization, 3D rotation and perspective, segment-segment crossing detection, over-under gap rendering, tube shading, cast shadow
-INTERACTION: Drag to rotate the knot, wheel to zoom, buttons or keys 1-4 choose (p,q) windings, x toggles X-ray dashed hidden strands, s toggles cast shadow, space toggles auto-turn.

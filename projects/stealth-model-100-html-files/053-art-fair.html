@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRAME / 09</title>
+<style>
+:root{--bg:#f7f7f5;--ink:#141414;--sub:#66645f;--line:#dcdad4;--red:#e2462b;--panel:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1260px;margin:0 auto;padding:0 26px}
+header{border-bottom:2px solid var(--ink);position:sticky;top:0;background:rgba(247,247,245,.97);z-index:30}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:62px;flex-wrap:wrap}
+.brand{font:900 19px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em}
+.brand i{color:var(--red);font-style:normal}
+.navlinks{display:flex;gap:20px;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;flex-wrap:wrap}
+.navlinks a:hover{color:var(--red)}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;padding:9px 15px;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+.btn:hover{background:var(--red);border-color:var(--red)}
+.hero{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.kicker{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+h1,h2,h3{font:700 1px/1 "Helvetica Neue",Arial,sans-serif;margin:0}
+h1{font-size:clamp(44px,7vw,92px);letter-spacing:-.06em;line-height:.92;text-transform:uppercase}
+h1 span{color:var(--red)}
+.hero p{max-width:48ch;color:var(--sub);font-size:15px;margin:18px 0 0}
+.hero-meta{display:flex;gap:26px;border-top:1px solid var(--ink);margin-top:32px;padding-top:14px;flex-wrap:wrap;font:700 11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+.hero-meta div b{display:block;font-size:20px;letter-spacing:-.02em;margin-top:4px}
+section{padding:60px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+h2{font-size:clamp(26px,3.4vw,42px);letter-spacing:-.04em;text-transform:uppercase}
+.sec-head p{color:var(--sub);max-width:38ch;margin:0;font-size:13px}
+.ex-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.search{border:1px solid var(--line);background:#fff;padding:9px 12px;min-width:220px;outline:none}
+.search:focus{border-color:var(--red)}
+.ex-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.ex{background:var(--panel);padding:16px;min-height:132px;cursor:pointer;position:relative}
+.ex:hover{background:#fff5f2}
+.ex.sel{box-shadow:inset 0 0 0 2px var(--red)}
+.ex .booth{font:700 10px ui-monospace,Menlo,monospace;color:var(--red);letter-spacing:.1em}
+.ex b{display:block;font:700 15px/1.25 "Helvetica Neue",Arial,sans-serif;margin:10px 0 4px;letter-spacing:-.02em}
+.ex span{font-size:11px;color:var(--sub)}
+.floor-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:22px;align-items:start}
+.floor{border:1px solid var(--line);background:#fff;padding:16px}
+.floor svg{width:100%;height:auto;display:block}
+.floor-detail{border-top:2px solid var(--red);padding-top:14px}
+.floor-detail h3{font-size:24px;letter-spacing:-.03em;margin:8px 0}
+.floor-detail p{font-size:13px;color:var(--sub)}
+.zones{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.zones button{border:1px solid var(--line);background:#fff;padding:6px 10px;font:700 10px ui-monospace,monospace;letter-spacing:.1em}
+.zones button.on{background:var(--red);border-color:var(--red);color:#fff}
+.prog{border-top:1px solid var(--line)}
+.prog-row{display:grid;grid-template-columns:115px 1fr 160px;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.prog-row time{font:700 12px ui-monospace,monospace;color:var(--red)}
+.prog-row b{font-size:15px}.prog-row span{font:600 10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);text-align:right}
+.tix{background:var(--ink);color:var(--bg)}
+.tix .kicker{color:var(--red)}
+.tix-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tier{border:1px solid #3a3a38;padding:20px}
+.tier.hi{border-color:var(--red)}
+.tier h3{font-size:20px;letter-spacing:-.02em;margin:6px 0}
+.tier .p{font:700 34px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em;color:var(--red);margin:10px 0}
+.tier p{font-size:12px;color:#a9a7a0;margin:0 0 16px}
+.tier .btn{background:transparent;color:var(--bg);border-color:#6e6c66;width:100%}
+.tier.hi .btn{background:var(--red);border-color:var(--red);color:#fff}
+#ticket-note{color:var(--red);font:700 11px ui-monospace,monospace;letter-spacing:.1em;margin-top:16px}
+footer{padding:36px 0;font-size:12px;color:var(--sub)}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.foot h4{font:700 10px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:0 0 10px}
+.foot a{display:block;margin:6px 0}.foot-b{padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:960px){.ex-grid{grid-template-columns:repeat(2,1fr)}.floor-layout,.tix-grid{grid-template-columns:1fr}.foot{grid-template-columns:1fr}}
+@media(max-width:600px){.wrap{padding:0 18px}.nav{min-height:auto;padding:12px 0}.navlinks{order:3;width:100%;gap:12px}.hero{padding:36px 0 28px}.prog-row{grid-template-columns:80px 1fr;gap:4px}.prog-row span{grid-column:2;text-align:left}.ex-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#top" class="brand">FRAME <i>/</i> 09</a>
+  <nav class="navlinks" aria-label="Primary"><a href="#exhibitors">Exhibitors</a><a href="#floor">Floor plan</a><a href="#program">Program</a><a href="#tickets">Tickets</a></nav>
+  <a href="#tickets" class="btn">Buy tickets</a>
+</div></header>
+
+<main id="top">
+  <section class="hero"><div class="wrap">
+    <div class="hero-top"><div><div class="kicker">13–16 November 2026 · Hall C, North Quay</div><h1>NINE YEARS<br>OF <span>NOW.</span></h1></div><p>FRAME / 09 is a compact fair for independent galleries, artist-run spaces and small editions. Sixty exhibitors across two halls, a talks programme about how work actually reaches an audience, and no velvet ropes.</p></div>
+    <div class="hero-meta"><div>Dates<b>13–16 Nov</b></div><div>Exhibitors<b>60 spaces</b></div><div>Halls<b>A &amp; B · Hall C</b></div><div>Admission<b>from £12</b></div></div>
+  </div></section>
+
+  <section id="exhibitors"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">01 / Directory</div><h2>Exhibitor list</h2></div><p>Search by gallery, city or medium. Click a booth to locate it on the floor plan.</p></div>
+    <div class="ex-tools"><input class="search" id="ex-search" type="search" placeholder="Search galleries, cities, media…"><span id="ex-count" style="font:700 11px ui-monospace,monospace;color:var(--sub);align-self:center">12 EXHIBITORS</span></div>
+    <div class="ex-grid" id="ex-grid"></div>
+  </div></section>
+
+  <section id="floor" style="background:#fff"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">02 / Navigation</div><h2>Floor plan</h2></div><p>Hall C · Ground level · Entry from the North Quay concourse.</p></div>
+    <div class="floor-layout">
+      <div class="floor"><svg id="floor-svg" viewBox="0 0 620 360" role="img" aria-label="Fair floor plan"></svg></div>
+      <div><div class="floor-detail"><div class="kicker">Selected booth</div><h3 id="f-name">A01 · Alder Projects</h3><p id="f-desc">Painting and works on paper · Oslo. Click any booth in the plan or directory to see its details here.</p><div class="zones" id="zones"></div></div>
+        <div style="margin-top:20px;font-size:12px;color:var(--sub);border-top:1px solid var(--line);padding-top:14px"><b style="color:var(--ink)">Access notes</b><br>Step-free throughout · Lift to cloakroom and café · Free lockers beside Entry 2 · Prams welcome before 14:00.</div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="program"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">03 / Talks &amp; events</div><h2>Program schedule</h2></div><p>All talks are free with a day ticket, seated on a first-come basis in the Atrium.</p></div>
+    <div class="prog">
+      <div class="prog-row"><time>FRI 13 · 14:00</time><b>Opening remarks: what a small booth can hold</b><span>Atrium</span></div>
+      <div class="prog-row"><time>FRI 13 · 16:30</time><b>Editions without an edition: printing in small runs</b><span>Studio 2</span></div>
+      <div class="prog-row"><time>SAT 14 · 11:00</time><b>How artist-run spaces survive their fifth year</b><span>Atrium</span></div>
+      <div class="prog-row"><time>SAT 14 · 15:00</time><b>Shipping, crating and the quiet cost of a fair</b><span>Studio 2</span></div>
+      <div class="prog-row"><time>SUN 15 · 13:00</time><b>Collectors' conversation: buying slowly</b><span>Atrium</span></div>
+      <div class="prog-row"><time>MON 16 · 12:00</time><b>Closing walk-through with the curators</b><span>Hall B</span></div>
+    </div>
+  </div></section>
+
+  <section id="tickets" class="tix"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">04 / Admission</div><h2>Tickets</h2></div><p>All tickets include re-entry across the day and the full talks programme.</p></div>
+    <div class="tix-grid">
+      <div class="tier"><h3>Single Day</h3><div class="p">£12</div><p>Any one day · 11:00–19:00<br>Concession £8</p><button class="btn" data-tk="Single Day · £12">Select</button></div>
+      <div class="tier hi"><h3>Four-Day Pass</h3><div class="p">£34</div><p>Entry on all four days<br>Plus catalogue PDF &amp; private view</p><button class="btn" data-tk="Four-Day Pass · £34">Select</button></div>
+      <div class="tier"><h3>Private View</h3><div class="p">£22</div><p>Thursday 12 Nov, 18:00–21:00<br>Includes first-day entry</p><button class="btn" data-tk="Private View · £22">Select</button></div>
+    </div>
+    <div id="ticket-note" role="status"></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><div class="foot">
+  <div><div class="brand" style="margin-bottom:10px">FRAME <i>/</i> 09</div><p style="margin:0;max-width:36ch">An independent art fair for galleries, artist-run spaces and small editions, held each November on the North Quay.</p></div>
+  <div><h4>Visit</h4><a href="#floor">Hall C, North Quay</a><a href="#program">11:00–19:00 daily</a><a href="#tickets">info@frame09.example</a></div>
+  <div><h4>Fair</h4><a href="#exhibitors">Exhibitors</a><a href="#floor">Floor plan</a><a href="#program">Program</a><a href="#tickets">Tickets</a></div>
+</div><div class="foot-b"><span>© 2026 FRAME / 09 · Ninth edition</span><span>60 exhibitors · 2 halls · 1 city</span></div></div></footer>
+<script>
+(function(){
+  var EX=[
+    {id:'A01',n:'Alder Projects',city:'Oslo',med:'Painting',x:'Quiet abstract painting and recent works on linen by four Scandinavian artists.'},
+    {id:'A02',n:'Boavista Editions',city:'Porto',med:'Print',x:'Small-run screenprints and artist books produced with a two-press workshop.'},
+    {id:'A03',n:'Cinder & Salt',city:'Glasgow',med:'Ceramics',x:'Stoneware vessels and hand-built sculptural forms fired in a wood kiln.'},
+    {id:'A04',n:'Dunstan Room',city:'London',med:'Photography',x:'Contemporary documentary photography with a focus on working coastlines.'},
+    {id:'A05',n:'Elena Varga Gallery',city:'Berlin',med:'Painting',x:'Figurative painting that borrows from theatre flats and old signwriting.'},
+    {id:'A06',n:'Fold House',city:'Copenhagen',med:'Paper',x:'Folded paper objects, typographic studies and limited folded editions.'},
+    {id:'B01',n:'Grain Collective',city:'Bristol',med:'Print',x:'An artist-run risograph studio showing new collaborative portfolios.'},
+    {id:'B02',n:'Harbour Bench',city:'Bergen',med:'Textiles',x:'Woven wall pieces using undyed wool and salvaged marine rope.'},
+    {id:'B03',n:'Ink & Ivy',city:'Dublin',med:'Drawing',x:'Pen-and-ink drawings and small notebooks from a six-artist cooperative.'},
+    {id:'B04',n:'Juno K Press',city:'Amsterdam',med:'Print',x:'Letterpress broadsides and experimental typographic multiples.'},
+    {id:'B05',n:'Kova Cabinet',city:'Lisbon',med:'Objects',x:'Small cast-bronze and timber objects made in editions of twelve.'},
+    {id:'B06',n:'Loom & Ladder',city:'Edinburgh',med:'Textiles',x:'Hand-dyed tapestries and flat-woven studies of architectural interiors.'}
+  ];
+  var sel='A01',zone='All',query='';
+  function place(i){
+    var local=i%6,hall=i<6?0:1,col=local%2,row=Math.floor(local/2);
+    return {x:(hall?332:30)+col*134,y:76+row*54};
+  }
+  function renderFloor(){
+    var zcol={All:'#dcdad4','Hall A':'#f5d9d1','Hall B':'#dbe5e0'};
+    var s='<rect x="16" y="20" width="588" height="320" fill="#f7f7f5" stroke="#141414" stroke-width="1.5"/>';
+    s+='<rect x="16" y="20" width="588" height="28" fill="#141414"/><text x="28" y="39" fill="#fff" font-size="11" font-family="monospace" letter-spacing="2">NORTH QUAY ENTRY · HALL C</text>';
+    s+='<rect x="20" y="54" width="286" height="180" fill="'+zcol['Hall A']+'" opacity=".6"/><text x="28" y="70" font-size="10" fill="#666" font-family="monospace">HALL A</text>';
+    s+='<rect x="318" y="54" width="282" height="180" fill="'+zcol['Hall B']+'" opacity=".6"/><text x="326" y="70" font-size="10" fill="#666" font-family="monospace">HALL B</text>';
+    s+='<rect x="20" y="244" width="580" height="92" fill="#eeeeea"/><text x="28" y="262" font-size="10" fill="#666" font-family="monospace">ATRIUM · TALKS · CAFÉ · CLOAKROOM</text>';
+    EX.forEach(function(e,i){
+      var p=place(i),isSel=e.id===sel,vis=(zone==='All'||(i<6?'Hall A':'Hall B')===zone);
+      s+='<g data-b="'+e.id+'" style="cursor:pointer" opacity="'+(vis?1:.22)+'"><rect x="'+p.x+'" y="'+p.y+'" width="118" height="48" fill="'+(isSel?'#e2462b':'#fff')+'" stroke="'+(isSel?'#e2462b':'#141414')+'" stroke-width="'+(isSel?2:1)+'"/><text x="'+(p.x+8)+'" y="'+(p.y+15)+'" font-size="10" font-family="monospace" font-weight="bold" fill="'+(isSel?'#fff':'#e2462b')+'">'+e.id+'</text><text x="'+(p.x+8)+'" y="'+(p.y+30)+'" font-size="9" font-family="sans-serif" fill="'+(isSel?'#fff':'#141414')+'">'+e.n.slice(0,18)+'</text><text x="'+(p.x+8)+'" y="'+(p.y+43)+'" font-size="8" font-family="sans-serif" fill="'+(isSel?'#ffd9d1':'#666')+'">'+e.city+'</text></g>';
+    });
+    document.getElementById('floor-svg').innerHTML=s;
+    document.querySelectorAll('[data-b]').forEach(function(g){g.addEventListener('click',function(){select(g.getAttribute('data-b'))})});
+  }
+  function select(id){
+    var e=EX.find(function(x){return x.id===id});if(!e)return;sel=id;
+    document.getElementById('f-name').textContent=e.id+' · '+e.n;
+    document.getElementById('f-desc').textContent=e.med+' · '+e.city+'. '+e.x;
+    renderFloor();renderEx();
+  }
+  function renderEx(){
+    var list=EX.filter(function(e){
+      var okZ=zone==='All'||(EX.indexOf(e)<6?'Hall A':'Hall B')===zone;
+      var okQ=!query||(e.id+' '+e.n+' '+e.city+' '+e.med).toLowerCase().indexOf(query)>-1;
+      return okZ&&okQ;
+    });
+    document.getElementById('ex-count').textContent=list.length+' EXHIBITORS';
+    document.getElementById('ex-grid').innerHTML=list.map(function(e){
+      return '<article class="ex '+(e.id===sel?'sel':'')+'" data-e="'+e.id+'"><span class="booth">'+e.id+' · '+(EX.indexOf(e)<6?'HALL A':'HALL B')+'</span><b>'+e.n+'</b><span>'+e.city+' · '+e.med+'</span></article>';
+    }).join('')||'<p style="color:var(--sub)">No exhibitors match your search.</p>';
+    document.querySelectorAll('[data-e]').forEach(function(c){c.addEventListener('click',function(){select(c.getAttribute('data-e'))})});
+  }
+  document.getElementById('ex-search').addEventListener('input',function(e){query=e.target.value.trim().toLowerCase();renderEx()});
+  document.getElementById('zones').innerHTML=['All','Hall A','Hall B'].map(function(z){
+    return '<button class="'+(z===zone?'on':'')+'" data-z="'+z+'">'+z.toUpperCase()+'</button>';
+  }).join('');
+  document.querySelectorAll('[data-z]').forEach(function(b){b.addEventListener('click',function(){
+    zone=b.getAttribute('data-z');document.querySelectorAll('[data-z]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');renderEx();renderFloor();
+  })});
+  document.querySelectorAll('[data-tk]').forEach(function(b){b.addEventListener('click',function(){
+    document.getElementById('ticket-note').textContent='SELECTED: '+b.getAttribute('data-tk')+' · Continue at the North Quay box office';
+  })});
+  renderEx();renderFloor();
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,0 @@
-TITLE: Suspension Bridge
-PROMPT: A steel suspension bridge crossing a dusk fjord, its deck and catenary cable drawn as a living lattice of springs that dips, rebounds and sways under rolling carts. Towers should stand in warm rust silhouette against layered mountains, lamps should glow along the roadway, and a small deflection gauge should make the structural response readable as the load passes.
-DESCRIPTION: A coupled mass-spring suspension model with deck bending springs, catenary cable segments and vertical hangers integrated in substeps, rendered with dusk canyon scenery, water shimmer, deck trusswork and a deflection meter.
-TECHNIQUES: Coupled mass-spring system, substep semi-implicit integration, catenary cable relaxation, moving point loads, truss and landscape rendering
-INTERACTION: Click the deck to drop a rolling load, drag the deck to pluck it, scroll to adjust structural stiffness, press Space for wind, and R to rebuild.

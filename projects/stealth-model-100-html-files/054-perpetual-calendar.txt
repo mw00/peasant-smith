@@ -1,5 +1,0 @@
-TITLE: Perpetual Calendar
-PROMPT: Print a calm perpetual almanac for any month, with hairline day cells, a small phase of the moon tucked into every square and an enlarged lunar disk in the margin. Mark the solstices and equinoxes, ring today in rust red, and let the reader step through months and select any day to read its lunar age and illumination.
-DESCRIPTION: Date arithmetic, synodic moon phase computation, canvas-rendered terminator ellipses, seasonal markers and responsive calendar grid.
-TECHNIQUES: calendar date arithmetic, lunar phase geometry, canvas terminator rendering, almanac typography, keyboard navigation
-INTERACTION: Use Prev/Next buttons or Left/Right arrows to move months, Today to return, and click any day to inspect its moon phase and day-of-year.

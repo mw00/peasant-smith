@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Roxy Reel</title>
+<style>
+:root{--bg:#191817;--paper:#f2e8d4;--red:#c33b2e;--ochre:#d9a34a;--line:#373330;--dim:#a9a092}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--paper);font:15px/1.6 Georgia,"Times New Roman",serif}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;background:rgba(25,24,23,.96)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:66px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;font:400 21px Georgia,serif;font-style:italic}
+.reel{width:26px;height:26px;border:2px solid var(--red);border-radius:50%;display:grid;place-items:center;font:700 9px ui-monospace,monospace;color:var(--red);font-style:normal}
+.navlinks{display:flex;gap:22px;font:700 11px -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);flex-wrap:wrap}
+.navlinks a:hover{color:var(--ochre)}
+.btn{border:1px solid var(--red);background:var(--red);color:#fff;padding:10px 17px;font:700 11px -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.btn:hover{background:var(--ochre);border-color:var(--ochre);color:#191817}
+.filmstrip{height:14px;background:repeating-linear-gradient(90deg,var(--paper) 0 14px,var(--bg) 14px 20px,var(--bg) 20px 28px,var(--paper) 28px 42px);opacity:.22}
+.hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.kicker{font:700 10px -apple-system,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(38px,5.2vw,64px)}h1 em{font-style:italic;color:var(--ochre)}
+.lead{font-size:16px;color:#cfc5b4;max-width:46ch;margin:18px 0 24px}
+.ticket-box{border:1px solid var(--line);background:#22201e;padding:22px}
+.ticket-box .line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.ticket-box .line:last-of-type{border:0}
+.ticket-box .line b{color:var(--ochre)}
+section{padding:62px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+h2{font-size:clamp(28px,3.5vw,42px)}
+.sec-head p{color:var(--dim);max-width:40ch;font-size:14px;margin:0}
+.films{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.film{background:#22201e;border:1px solid var(--line)}
+.poster-art{aspect-ratio:.74;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:18px}
+.pa1{background:linear-gradient(165deg,#7c2b24,#1d1716)}.pa2{background:linear-gradient(165deg,#2e4b4a,#161c1c)}.pa3{background:linear-gradient(165deg,#b2894a,#2b2116)}
+.poster-art .disc{position:absolute;width:170px;height:170px;border-radius:50%;border:1px solid rgba(242,232,212,.35);top:18%;left:50%;transform:translateX(-50%)}
+.poster-art .disc:after{content:"";position:absolute;inset:24px;border-radius:50%;background:rgba(217,163,74,.22)}
+.poster-art .big{font:italic 400 34px/1 Georgia,serif;position:relative;z-index:2;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.poster-art .tiny{font:700 9px -apple-system,sans-serif;letter-spacing:.2em;text-transform:uppercase;position:relative;z-index:2;color:#f4dfb9}
+.film-body{padding:16px}
+.film-body h3{font-size:21px}.film-body .meta{font:700 10px -apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ochre);margin:6px 0}
+.film-body p{font-size:12px;color:var(--dim);margin:0 0 14px}
+.showtimes{border-top:1px solid var(--line);padding-top:12px;display:flex;gap:6px;flex-wrap:wrap}
+.showtimes button{border:1px solid var(--line);background:#191817;padding:6px 9px;font:700 11px ui-monospace,monospace;color:var(--paper)}
+.showtimes button.on{background:var(--red);border-color:var(--red)}
+.seat-widget{margin-top:12px;font-size:12px;color:var(--dim);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.seat-widget button{background:none;border:1px solid var(--line);width:26px;height:24px;color:var(--ochre)}
+.date-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.date-tabs button{border:1px solid var(--line);background:#22201e;padding:9px 15px;font:700 11px -apple-system,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.date-tabs button.on{background:var(--paper);border-color:var(--paper);color:var(--bg)}
+.member-grid,.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mem,.menu-item{border:1px solid var(--line);background:#22201e;padding:20px}
+.mem h3{font-size:24px}.mem .price{font:400 36px/1 Georgia,serif;color:var(--ochre);margin:10px 0}
+.mem p,.menu-item p{font-size:13px;color:var(--dim);margin:0}
+.mem ul{list-style:none;padding:0;margin:12px 0 18px;font-size:13px}
+.mem li{padding:4px 0}.mem li:before{content:"★ ";color:var(--red);font-size:10px}
+.menu-item .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.menu-item h3{font-size:19px}.menu-item b{color:var(--ochre);font:600 14px ui-monospace,monospace}
+#order-note{margin-top:16px;border-left:2px solid var(--red);padding-left:14px;font-size:13px;color:var(--ochre);min-height:20px}
+footer{background:#11100f;padding:38px 0;font-size:12px;color:var(--dim)}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.foot h4{color:var(--paper);font:700 10px -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+.foot a{display:block;margin:6px 0}.foot-b{padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:940px){.hero-grid,.films,.member-grid,.menu-grid{grid-template-columns:1fr 1fr}.foot{grid-template-columns:1fr}}
+@media(max-width:600px){.wrap{padding:0 18px}.nav{min-height:auto;padding:12px 0}.navlinks{order:3;width:100%;gap:12px}.hero-grid,.films,.member-grid,.menu-grid{grid-template-columns:1fr}.hero{padding:36px 0 28px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#top" class="brand"><span class="reel">R</span>The Roxy Reel</a>
+  <nav class="navlinks" aria-label="Primary"><a href="#now-showing">Now showing</a><a href="#membership">Membership</a><a href="#concessions">Concessions</a><a href="#visit">Visit</a></nav>
+  <a href="#now-showing" class="btn">Showtimes</a>
+</div></header>
+<div class="filmstrip"></div>
+
+<main id="top">
+  <section class="hero"><div class="wrap hero-grid">
+    <div><div class="kicker">Independent cinema · Two screens · Since 1978</div><h1>Film that deserves <em>a dark room</em> and a full house.</h1><p class="lead">The Roxy Reel programmes repertory classics, new independent releases and Saturday morning serials on 35mm and digital projection, with a bar that pours a proper pint between reels.</p><a class="btn" href="#now-showing">See what's on</a></div>
+    <div class="ticket-box"><div class="kicker">This week at the Roxy</div><div class="line"><span>Screen 1 · 148 seats</span><b>Screen 2 · 62 seats</b></div><div class="line"><span>Adult ticket</span><b>£9.50</b></div><div class="line"><span>Member / Concession</span><b>£6.50</b></div><div class="line"><span>Matinee before 17:00</span><b>£7.00</b></div><div class="line"><span>35mm print evenings</span><b>Thu &amp; Sun</b></div><div style="margin-top:14px;font-size:12px;color:var(--dim)">Box office opens 30 minutes before the first showing. Cash and card both welcome.</div></div>
+  </div></section>
+
+  <section id="now-showing"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">01 / On the screens</div><h2>Now showing</h2></div><p>Choose a date, then a showtime to reserve seats; adjust the seat count for an instant total.</p></div>
+    <div class="date-tabs" id="date-tabs"></div>
+    <div class="films" id="films"></div>
+    <div id="order-note" role="status"></div>
+  </div></section>
+
+  <section id="membership" style="background:#201e1c"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">02 / Join the club</div><h2>Roxy Membership</h2></div><p>Members see every film for less and get first refusal on 35mm screenings and guest Q&amp;As.</p></div>
+    <div class="member-grid">
+      <div class="mem"><h3>Friend</h3><div class="price">£32<span style="font-size:14px;color:var(--dim)">/year</span></div><p>For the regular once-a-month visitor.</p><ul><li>£2 off every ticket</li><li>Monthly printed programme</li><li>Advance booking by 48 hours</li></ul><button class="btn" data-mem="Friend">Join as Friend</button></div>
+      <div class="mem"><h3>Patron</h3><div class="price">£68<span style="font-size:14px;color:var(--dim)">/year</span></div><p>For people who want to keep the projectors running.</p><ul><li>Free standard ticket each month</li><li>Two guest passes per year</li><li>Invitation to print-screen previews</li></ul><button class="btn" data-mem="Patron">Join as Patron</button></div>
+      <div class="mem"><h3>Silver Screen</h3><div class="price">£120<span style="font-size:14px;color:var(--dim)">/year</span></div><p>Our founding circle, named for the balcony seats.</p><ul><li>Two free tickets every month</li><li>Name in the foyer ledger</li><li>Annual directors' supper</li></ul><button class="btn" data-mem="Silver Screen">Join Silver Screen</button></div>
+    </div>
+  </div></section>
+
+  <section id="concessions"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">03 / The counter</div><h2>Concessions</h2></div><p>Popcorn made in the old copper kettle, locally brewed soft drinks and pies from the bakery next door.</p></div>
+    <div class="menu-grid">
+      <div class="menu-item"><div class="top"><h3>Kettle popcorn</h3><b>£4.50</b></div><p>Sweet or sea salt, made fresh before each show. Large tub £6.00.</p></div>
+      <div class="menu-item"><div class="top"><h3>House pie &amp; mash</h3><b>£8.50</b></div><p>Steak &amp; ale or mushroom &amp; leek, served in the foyer from 17:30.</p></div>
+      <div class="menu-item"><div class="top"><h3>Cinema sweets</h3><b>£3.20</b></div><p>Fruit jellies, chocolate raisins and the famous wine gums.</p></div>
+      <div class="menu-item"><div class="top"><h3>Draught &amp; bottled</h3><b>£5.20</b></div><p>Two local ales on tap, plus ginger beer and tonic water.</p></div>
+      <div class="menu-item"><div class="top"><h3>Filter coffee</h3><b>£3.00</b></div><p>Freshly ground, served black or with oat milk in the interval.</p></div>
+      <div class="menu-item"><div class="top"><h3>Roxy tote</h3><b>£12.00</b></div><p>Heavy cotton canvas with the 1978 reel mark, at the counter.</p></div>
+    </div>
+  </div></section>
+</main>
+
+<footer id="visit"><div class="wrap"><div class="foot">
+  <div><div class="brand" style="color:var(--paper);margin-bottom:12px"><span class="reel">R</span>The Roxy Reel</div><p style="margin:0;max-width:36ch">A two-screen independent cinema on Market Street, showing 35mm prints and new independent work since 1978.</p></div>
+  <div><h4>Visit</h4><a href="#visit">46 Market Street</a><a href="#visit">Box office 13:00–22:30</a><a href="#visit">Step-free access via Rear Lane</a></div>
+  <div><h4>Cinema</h4><a href="#now-showing">Now showing</a><a href="#membership">Membership</a><a href="#concessions">Concessions</a><a href="#visit">hello@roxyreel.example</a></div>
+</div><div class="foot-b"><span>© 2026 The Roxy Reel cinema co-operative</span><span>Two screens · 210 seats · One copper kettle</span></div></div></footer>
+<script>
+(function(){
+  var DATES=['Today · Thu','Fri 9 Oct','Sat 10 Oct','Sun 11 Oct'];
+  var FILMS=[
+    {t:'The Third Shelf',meta:'1971 · 35mm print · 96 min',d:'A quiet mystery set in a municipal archive, restored from the original negative.',times:['17:30','20:15'],art:'pa1',big:'The Third Shelf',tiny:'35MM RESTORATION · THU'},
+    {t:'Marrow & Moon',meta:'2026 · New release · 104 min',d:'Two sisters return to their father’s boatyard in a coastal drama shot on location.',times:['18:00','21:00'],art:'pa2',big:'Marrow & Moon',tiny:'UK PREMIERE · SCREEN 1'},
+    {t:'The Clockmaker’s Apprentice',meta:'1958 · Repertory · 88 min',d:'A gentle black-and-white fable about rain, time and a workshop above a bakery.',times:['14:30','19:15'],art:'pa3',big:'The Clockmaker',tiny:'MATINEE + EVENING · SCREEN 2'}
+  ];
+  var day=0,quantity={},chosen={};
+  function render(){
+    document.getElementById('date-tabs').innerHTML=DATES.map(function(d,i){
+      return '<button class="'+(i===day?'on':'')+'" data-day="'+i+'">'+d.toUpperCase()+'</button>';
+    }).join('');
+    document.getElementById('films').innerHTML=FILMS.map(function(f,i){
+      var key=day+'-'+i,seats=quantity[key]||2,sel=chosen[key]||f.times[0];
+      return '<article class="film"><div class="poster-art '+f.art+'"><div class="disc"></div><span class="tiny">'+f.tiny+'</span><span class="big">'+f.big+'</span><span class="tiny">THE ROXY REEL · 46 MARKET ST</span></div><div class="film-body"><h3>'+f.t+'</h3><div class="meta">'+f.meta+'</div><p>'+f.d+'</p><div class="showtimes">'+f.times.map(function(t){
+        return '<button class="'+(t===sel?'on':'')+'" data-time="'+t+'" data-i="'+i+'">'+t+'</button>';
+      }).join('')+'</div><div class="seat-widget"><span>Seats: <b data-seats="'+i+'">'+seats+'</b> · £'+(seats*9.5).toFixed(2)+'</span><span><button data-minus="'+i+'">−</button> <button data-plus="'+i+'">+</button></span></div><button class="btn" style="width:100%;margin-top:12px" data-order="'+i+'">Reserve seats</button></div></article>';
+    }).join('');
+    document.querySelectorAll('[data-day]').forEach(function(b){b.addEventListener('click',function(){day=Number(b.getAttribute('data-day'));render()})});
+    document.querySelectorAll('[data-time]').forEach(function(b){b.addEventListener('click',function(){chosen[day+'-'+b.getAttribute('data-i')]=b.getAttribute('data-time');render()})});
+    document.querySelectorAll('[data-plus]').forEach(function(b){b.addEventListener('click',function(){var k=day+'-'+b.getAttribute('data-plus'),v=quantity[k]||2;quantity[k]=Math.min(6,v+1);render()})});
+    document.querySelectorAll('[data-minus]').forEach(function(b){b.addEventListener('click',function(){var k=day+'-'+b.getAttribute('data-minus'),v=quantity[k]||2;quantity[k]=Math.max(1,v-1);render()})});
+    document.querySelectorAll('[data-order]').forEach(function(b){b.addEventListener('click',function(){
+      var i=Number(b.getAttribute('data-order')),k=day+'-'+i,seats=quantity[k]||2,t=chosen[k]||FILMS[i].times[0];
+      document.getElementById('order-note').textContent='Reserved: '+FILMS[i].t+' · '+DATES[day]+' at '+t+' · '+seats+' seats · £'+(seats*9.5).toFixed(2)+' (pay at collection)';
+    })});
+  }
+  document.querySelectorAll('[data-mem]').forEach(function(b){b.addEventListener('click',function(){
+    document.getElementById('order-note').textContent=b.getAttribute('data-mem')+' membership selected — join at the foyer desk or by email';
+  })});
+  render();
+})();
+</script>
+</body>
+</html>

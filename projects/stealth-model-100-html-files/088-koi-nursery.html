@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Still Water</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#eaf0e8;color:#1e3932;font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.cap{font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+header{background:#eaf0e8;border-bottom:1px solid #b9cbbd;position:sticky;top:0;z-index:20}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.brand b{font-size:25px;font-weight:normal;letter-spacing:.04em;display:block}
+.brand small{display:block;font-size:9px;color:#5b7b73}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+nav a{padding:3px 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:#d86a3d;color:#b9512a}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:36px;padding:60px 0 52px;border-bottom:1px solid #b9cbbd;align-items:center}
+.hero h1{font-size:clamp(36px,5.5vw,62px);font-weight:normal;line-height:1.06;margin:12px 0 18px;letter-spacing:-.02em}
+.hero h1 em{color:#d86a3d;font-style:italic}
+.hero p{font-size:16px;color:#4c6760;max-width:44ch;margin:0 0 24px}
+.btn{display:inline-block;border:1px solid #1e3932;background:none;padding:10px 18px;cursor:pointer;color:#1e3932;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.btn:hover{background:#1e3932;color:#eaf0e8}
+.btn.orange{background:#d86a3d;border-color:#d86a3d;color:#fff8f0}
+.btn.orange:hover{background:#b9512a}
+.pond{background:#cfe0dc;border:1px solid #9fb9b3;padding:16px;position:relative;box-shadow:8px 8px 0 #dbe5d9}
+.pond svg{width:100%;height:auto;display:block;background:#b7d2d0}
+.pond .cap{position:absolute;top:24px;left:26px;color:#3b625b;background:rgba(234,240,232,.8);padding:4px 8px}
+.pond .foot{font-style:italic;font-size:12px;color:#4c6760;margin-top:8px;text-align:center}
+.section{padding:54px 0;border-bottom:1px solid #b9cbbd}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+.shead h2{font-weight:normal;font-size:clamp(25px,3.4vw,36px);margin:5px 0 0}
+.galleries{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pondcard{background:#f6f8f3;border:1px solid #c3d3c6;padding:12px}
+.pondcard svg{width:100%;height:130px;display:block;background:#bfd7d4;margin-bottom:10px}
+.pondcard h3{font-weight:normal;font-size:19px;margin:0 0 4px}
+.pondcard p{font-size:13px;color:#4c6760;margin:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid #9fb9b3;background:none;color:#3b625b;padding:6px 11px;cursor:pointer;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.chip.on,.chip:hover{background:#1e3932;color:#eaf0e8;border-color:#1e3932}
+.stock{border-top:1px solid #b9cbbd}
+.stockrow{display:grid;grid-template-columns:120px 1.3fr 1fr 90px auto;gap:12px;align-items:center;padding:12px 8px;border-bottom:1px solid #d0ded2;font-size:14px}
+.stockrow:nth-child(even){background:#f1f5ee}
+.stockrow b{font-weight:normal;font-size:16px}
+.stockrow .var{font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#b9512a}
+.stockrow button{border:1px solid #d86a3d;color:#b9512a;background:none;padding:6px 10px;cursor:pointer;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.stockrow button:hover{background:#d86a3d;color:#fff}
+.care{display:grid;grid-template-columns:.7fr 1.3fr;gap:30px}
+.care-panel{background:#f6f8f3;border:1px solid #c3d3c6;padding:22px;min-height:220px}
+.care-panel h3{font-weight:normal;font-size:23px;margin:4px 0 10px}
+.care-panel p{font-size:14px;color:#4c6760}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.metrics div{background:#1e3932;color:#eaf0e8;padding:10px;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.metrics b{display:block;font-family:Georgia,serif;font-size:18px;letter-spacing:0;text-transform:none;margin-top:3px;color:#f0c07e;font-weight:normal}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:24px}
+.vcard{border-top:2px solid #d86a3d;padding-top:14px;font-size:14px;color:#4c6760}
+.vcard h3{color:#1e3932;font-weight:normal;font-size:20px;margin:0 0 8px}
+#msg{display:none;margin-top:16px;padding:12px 14px;background:#e0ede4;border-left:3px solid #45707a;font-size:13.5px;color:#22443a}
+footer{background:#1e3932;color:#dce7dd;padding:40px 0 24px;font-size:13px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+footer h4{color:#f0c07e;margin:0 0 10px}
+footer p{color:#b8cbc0;margin:0 0 8px}
+footer a{border-bottom:1px dotted #6f9484}
+.fbot{border-top:1px solid #35584c;margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#94ae9e}
+@media(max-width:880px){.hero,.galleries,.care,.visit,.foot{grid-template-columns:1fr}.stockrow{grid-template-columns:90px 1fr auto}.stockrow .origin,.stockrow .size{display:none}}
+@media(max-width:420px){.wrap{padding:0 14px}.metrics{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><ellipse cx="19" cy="17" rx="17" ry="11" fill="none" stroke="#45707a" stroke-width="1"/><ellipse cx="19" cy="17" rx="11" ry="7" fill="none" stroke="#45707a" stroke-width="1"/><path d="M10 17c5-6 13-6 18 0-5 6-13 6-18 0z" fill="#d86a3d"/><circle cx="13" cy="17" r="1.4" fill="#fff"/></svg><span><b>Still Water</b><small class="cap">Koi nursery &amp; pond garden · Norfolk</small></span></a>
+  <nav><a href="#ponds">Pond gallery</a><a href="#stock">Koi stock</a><a href="#care">Care guide</a><a href="#visit">Visit</a></nav>
+</div></header>
+<main id="top">
+<section class="wrap hero">
+  <div><div class="cap" style="color:#b9512a">Raised in spring water · family nursery since 1986</div>
+  <h1>Patience, in two <em>colours</em> of orange.</h1>
+  <p>We keep ninety parent koi in shaded clay-lined ponds and raise every fry slowly, outdoors, through four Norfolk seasons. No hurried colour, no artificial light — just clean water, space and time.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn orange" href="#stock">Meet this year's stock</a><a class="btn" href="#visit">Plan a pond visit</a></div>
+  <p class="cap" style="color:#5b7b73;margin-top:22px">Viewing by appointment · Bring a chair, stay an hour</p></div>
+  <div class="pond"><div class="cap">The lily basin · 09:00, May</div>
+    <svg viewBox="0 0 420 230" aria-hidden="true"><rect width="420" height="230" fill="#b7d2d0"/><g fill="none" stroke="#e7f2ee" stroke-width="1" opacity=".75"><ellipse cx="210" cy="118" rx="160" ry="66"/><ellipse cx="210" cy="118" rx="110" ry="44"/><ellipse cx="210" cy="118" rx="60" ry="23"/></g>
+    <g fill="#5f8570" opacity=".9"><ellipse cx="76" cy="52" rx="26" ry="10"/><ellipse cx="340" cy="182" rx="30" ry="11"/><ellipse cx="366" cy="54" rx="22" ry="8"/></g>
+    <path d="M120 130c26-19 66-19 94 0-28 19-68 19-94 0z" fill="#f5f0e3"/><circle cx="140" cy="128" r="6" fill="#d86a3d"/><circle cx="162" cy="122" r="5" fill="#1e3932"/><path d="M214 120c20-14 50-14 70 0-20 14-50 14-70 0z" fill="#d86a3d"/><circle cx="226" cy="118" r="4" fill="#fff8f0"/><circle cx="248" cy="113" r="4" fill="#1e3932"/><path d="M170 175c14-10 36-10 50 0-14 10-36 10-50 0z" fill="#f0c07e"/><circle cx="180" cy="173" r="3" fill="#d86a3d"/></svg>
+    <div class="foot">Kohaku, Sanke and a small Ogon cruising the shallows</div>
+  </div>
+</section>
+<section class="section" id="ponds"><div class="wrap">
+  <div class="shead"><div><div class="cap" style="color:#b9512a">01 / The grounds</div><h2>Three ponds, three temperatures</h2></div><p style="max-width:36ch;font-size:14px;color:#4c6760">Each pond has its own depth, planting and current, so visitors can see how koi settle at different ages.</p></div>
+  <div class="galleries">
+    <article class="pondcard"><svg viewBox="0 0 240 130" aria-hidden="true"><rect width="240" height="130" fill="#c4dbd7"/><path d="M50 66c24-16 62-16 86 0-24 16-62 16-86 0z" fill="#f5f0e3"/><circle cx="70" cy="64" r="5" fill="#d86a3d"/><circle cx="96" cy="60" r="4" fill="#1e3932"/><ellipse cx="190" cy="34" rx="24" ry="9" fill="#5f8570"/></svg><h3>The Quiet Pond</h3><p>Deepest water on the nursery, 1.6 m at the centre. Home to our oldest females, which come up only when the weather turns warm.</p></article>
+    <article class="pondcard"><svg viewBox="0 0 240 130" aria-hidden="true"><rect width="240" height="130" fill="#a9c9c5"/><path d="M100 74c22-15 56-15 78 0-22 15-56 15-78 0z" fill="#d86a3d"/><circle cx="120" cy="72" r="4" fill="#fff8f0"/><circle cx="146" cy="68" r="4" fill="#1e3932"/><ellipse cx="48" cy="92" rx="28" ry="10" fill="#5f8570"/><ellipse cx="196" cy="40" rx="22" ry="8" fill="#5f8570"/></svg><h3>The Lily Basin</h3><p>Shallow, sunny and planted with hardy water lilies. The two-year-olds gather here in the afternoon, shadowed by broad floating leaves.</p></article>
+    <article class="pondcard"><svg viewBox="0 0 240 130" aria-hidden="true"><rect width="240" height="130" fill="#d2e2dc"/><path d="M76 58c14-9 34-9 48 0-14 9-34 9-48 0z" fill="#f0c07e"/><path d="M142 84c12-8 30-8 42 0-12 8-30 8-42 0z" fill="#f5f0e3"/><circle cx="152" cy="82" r="3" fill="#d86a3d"/></svg><h3>The Shallow Nursery</h3><p>Where fry spend their first summer under fine mesh, growing at their own pace before anyone dares to sort them.</p></article>
+  </div>
+</div></section>
+<section class="section" id="stock"><div class="wrap">
+  <div class="shead"><div><div class="cap" style="color:#b9512a">02 / Available koi</div><h2>Autumn stock list</h2></div>
+  <div class="chips" id="chips"><button class="chip on" data-v="all">All varieties</button><button class="chip" data-v="Kohaku">Kohaku</button><button class="chip" data-v="Sanke">Sanke</button><button class="chip" data-v="Showa">Showa</button><button class="chip" data-v="Ogon">Ogon</button></div></div>
+  <div class="stock" id="stockList">
+    <div class="stockrow" data-v="Kohaku"><b>White Snow · Kohaku</b><span class="var">Kohaku</span><span class="origin">Nisai, 2024 hatch</span><span class="size">42 cm · £165</span><button data-koi="White Snow · Kohaku">Enquire</button></div>
+    <div class="stockrow" data-v="Sanke"><b>Red Maple · Sanke</b><span class="var">Sanke</span><span class="origin">Sansai, 2023 hatch</span><span class="size">56 cm · £290</span><button data-koi="Red Maple · Sanke">Enquire</button></div>
+    <div class="stockrow" data-v="Showa"><b>Night Lantern · Showa</b><span class="var">Showa</span><span class="origin">Nisai, 2024 hatch</span><span class="size">45 cm · £220</span><button data-koi="Night Lantern · Showa">Enquire</button></div>
+    <div class="stockrow" data-v="Ogon"><b>Marsh Gold · Ogon</b><span class="var">Ogon</span><span class="origin">Tosai, 2025 hatch</span><span class="size">26 cm · £95</span><button data-koi="Marsh Gold · Ogon">Enquire</button></div>
+    <div class="stockrow" data-v="Kohaku"><b>Quarry Stripe · Kohaku</b><span class="var">Kohaku</span><span class="origin">Sansai, 2023 hatch</span><span class="size">61 cm · £340</span><button data-koi="Quarry Stripe · Kohaku">Enquire</button></div>
+    <div class="stockrow" data-v="Showa"><b>Rain Cloud · Showa</b><span class="var">Showa</span><span class="origin">Tosai, 2025 hatch</span><span class="size">28 cm · £110</span><button data-koi="Rain Cloud · Showa">Enquire</button></div>
+  </div>
+</div></section>
+<section class="section" id="care"><div class="wrap">
+  <div class="shead"><div><div class="cap" style="color:#b9512a">03 / Care guide</div><h2>Keeping the water honest</h2></div>
+  <div class="chips" id="careTabs"><button class="chip on" data-c="water">Water</button><button class="chip" data-c="feed">Feeding</button><button class="chip" data-c="winter">Winter</button></div></div>
+  <div class="care">
+    <div class="care-panel" id="carePanel" aria-live="polite"><div class="cap" style="color:#b9512a">Care note 01 / 03</div><h3>Water before everything</h3><p>Koi are messy, generous eaters and the pond is a small world. Test weekly in summer, never chase a number with a bottle of chemicals: make partial water changes of ten per cent, clean the bottom gently, and let the plants do their quiet work.</p><div class="metrics"><div>pH<b>7.0 – 7.6</b></div><div>Temp<b>14 – 24 °C</b></div><div>Ammonia<b>0 mg/L</b></div></div></div>
+    <div style="background:#f6f8f3;border:1px solid #c3d3c6;padding:22px"><div class="cap" style="color:#b9512a">A note from the nursery</div><h3 style="font-weight:normal;font-size:24px;margin:6px 0 10px">Buy with the pond, not the photograph</h3><p style="font-size:14px;color:#4c6760">A koi that looks magnificent in a bright show tank may vanish in a dark, deep garden pond. We ask about your depth, filtration and local winter temperatures before we send anything home. Every fish leaves with a written acclimation sheet and a thirty-day health note.</p>
+      <ul style="font-size:13.5px;color:#4c6760;line-height:2"><li>Quarantine new arrivals for two weeks</li><li>Float the bag for twenty minutes to match temperature</li><li>Introduce pond water gradually over half an hour</li><li>Feed lightly for the first three days</li></ul>
+      <div class="visit"><div class="vcard"><h3>Viewing hours</h3><p>Wednesday – Sunday, 10:00 – 16:00<br>By appointment, April to October</p></div><div class="vcard"><h3>Finding us</h3><p>Hollow Beck Lane, Wroxham<br>Norfolk NR12 8TR</p></div></div>
+      <button class="btn orange" id="visitBtn" style="margin-top:18px">Book a pond viewing</button>
+    </div>
+  </div><div id="msg" role="status"></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="foot">
+  <div><h4>Still Water</h4><p>Hollow Beck Lane, Wroxham<br>Norfolk NR12 8TR</p><p>Viewing by appointment · April–October</p></div>
+  <div><h4>The nursery</h4><p><a href="#ponds">Pond gallery</a><br><a href="#stock">Autumn stock</a><br><a href="#care">Care guide</a><br><a href="#top">Back to top</a></p></div>
+  <div><h4>Shipping</h4><p>We pack in oxygenated bags inside insulated boxes and dispatch on weekday mornings only, never when the forecast drops below 6 °C or rises above 26 °C.</p></div>
+</div><div class="fbot"><span>Clay-lined ponds · Spring water · Four seasons</span><span>© Still Water · Nursery ledger 2026</span></div></div></footer>
+<script>(()=>{
+  var chips=document.getElementById('chips'),rows=[].slice.call(document.querySelectorAll('#stockList .stockrow'));
+  chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(chips.children,function(x){x.classList.toggle('on',x===b)});var v=b.getAttribute('data-v');rows.forEach(function(r){r.style.display=(v==='all'||r.getAttribute('data-v')===v)?'grid':'none'})});
+  var care=[
+    ['Care note 01 / 03','Water before everything','Koi are messy, generous eaters and the pond is a small world. Test weekly in summer, never chase a number with a bottle of chemicals: make partial water changes of ten per cent, clean the bottom gently, and let the plants do their quiet work.','7.0 – 7.6','14 – 24 °C','0 mg/L'],
+    ['Care note 02 / 03','Feed little, watch closely','Feed only what is eaten in three minutes, once or twice a day in warm weather. Wheatgerm blends are kinder to digestion in spring and autumn; rich protein foods belong to high summer alone.','2× daily','3 minutes','No leftovers'],
+    ['Care note 03 / 03','Let winter be quiet','Below 10 °C a koi&rsquo;s metabolism slows to a near stop. Stop feeding entirely, keep a small hole clear in the ice for gas exchange, and resist the urge to net or move fish in cold weather.','No feeding','Ice vent','Handle never']
+  ],tabs=document.getElementById('careTabs'),panel=document.getElementById('carePanel');
+  tabs.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(tabs.children,function(x){x.classList.toggle('on',x===b)});var c=care[['water','feed','winter'].indexOf(b.getAttribute('data-c'))];
+    panel.innerHTML='<div class="cap" style="color:#b9512a">'+c[0]+'</div><h3>'+c[1]+'</h3><p>'+c[2]+'</p><div class="metrics"><div>pH / routine<b>'+c[3]+'</b></div><div>Temp / time<b>'+c[4]+'</b></div><div>Target<b>'+c[5]+'</b></div></div>';});
+  var msg=document.getElementById('msg');
+  document.querySelectorAll('[data-koi]').forEach(function(b){b.addEventListener('click',function(){msg.style.display='block';msg.textContent='Enquiry noted for “'+b.getAttribute('data-koi')+'”. We will send a short video of this fish swimming in its own pond, plus our current water parameters.'})});
+  document.getElementById('visitBtn').addEventListener('click',function(){msg.style.display='block';msg.textContent='Pond viewing requested. We will confirm a morning or afternoon slot and put the kettle on in the potting shed.'});
+})();</script>
+</body>
+</html>

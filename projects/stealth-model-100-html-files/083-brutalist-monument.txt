@@ -1,5 +1,0 @@
-TITLE: Brutalist Monument
-PROMPT: Compose a monumental arrangement of offset cast-concrete slabs, a deep cantilever, a narrow recessed stair and a single oxide-red wall, standing on a faintly gridded plane under hard daylight. Every block must throw a crisp, razor-edged shadow onto the ground, and board-formed seams should mark the vertical faces. Allow the viewer to orbit the whole structure by dragging, zoom with the wheel, and swing the solar azimuth with a key so the shadows sweep across the plaza like a sundial.
-DESCRIPTION: A hand-built 3D box scene projected through a yaw-and-pitch camera with painter's-order face sorting, flat Lambertian concrete tones, ground-plane shadow hulls and horizontal formwork lines.
-TECHNIQUES: 3D projection, painter's algorithm, planar shadow hulls, flat shading, board-form texture lines, orbit camera
-INTERACTION: Drag to orbit yaw and pitch; wheel to zoom; hold Shift while dragging or press S to swing the sun; R resets the view.

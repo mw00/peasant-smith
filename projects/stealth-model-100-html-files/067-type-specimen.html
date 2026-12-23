@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grotesk 12</title>
+<style>
+:root{--paper:#fbfbf8;--ink:#111210;--muted:#6b6d68;--line:#d8d9d3;--red:#e13b23}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.45}
+.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+.wrap{max-width:1160px;margin:0 auto;padding:0 26px}
+header{border-bottom:1px solid var(--ink)}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+.mark{width:40px;height:40px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;letter-spacing:-.05em}
+.brand b{font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.brand small{display:block;font-size:.62rem;color:var(--muted);font-family:ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-family:ui-monospace,monospace;border-bottom:2px solid transparent;padding-bottom:3px}
+nav a:hover,nav a.on{border-color:var(--red)}
+.hero{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:end}
+.tag{color:var(--red);font-weight:700}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.02;letter-spacing:-.04em;margin:8px 0 10px;font-weight:700}
+.lead{color:var(--muted);max-width:50ch;margin:0}
+.bigglyph{font-size:clamp(8rem,22vw,15rem);line-height:.78;letter-spacing:-.08em;font-weight:700;text-align:right;color:var(--ink)}
+.bigglyph span{color:var(--red)}
+.controls{display:grid;grid-template-columns:1fr 1fr auto;gap:18px;align-items:end;background:#f1f1ec;border:1px solid var(--line);padding:18px;margin-top:24px}
+.ctl label{display:flex;justify-content:space-between;font-family:ui-monospace,monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ctl label b{color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--red);cursor:pointer}
+.presets{display:flex;gap:5px;flex-wrap:wrap}
+.preset{border:1px solid var(--line);background:var(--paper);padding:7px 10px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.66rem;text-transform:uppercase}
+.preset:hover{border-color:var(--ink)}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:9px;margin-bottom:18px}
+h2{font-size:1.35rem;letter-spacing:-.02em;font-weight:700;margin:0;text-transform:uppercase}
+.sec-head span{color:var(--muted)}
+.specimen{border:1px solid var(--line);padding:22px;background:var(--paper);overflow-wrap:anywhere}
+#live{font-size:44px;line-height:1.12;letter-spacing:-.02em;margin:0 0 14px;transition:font-weight .12s}
+.edit{width:100%;border:none;border-top:1px solid var(--line);padding:10px 0 0;background:none;font-family:inherit;font-size:.92rem;color:var(--muted);outline:none}
+.waterfall div{border-bottom:1px solid var(--line);padding:11px 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.waterfall .mono{display:block;color:var(--red);margin-bottom:2px}
+.glyphs{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.glyph{background:var(--paper);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:1.25rem;cursor:pointer;transition:background .12s}
+.glyph:hover{background:var(--red);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.two>div{min-width:0}
+.specimen,.waterfall{min-width:0;max-width:100%}
+.note{border-top:3px solid var(--ink);padding-top:12px}
+.note h3{font-size:.95rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px}
+.note p{font-size:.88rem;color:var(--muted);margin:0 0 10px}
+.note .sample{font-size:2rem;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+footer{background:var(--ink);color:#c9cbc6;padding:28px 0;font-size:.8rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.foot b{color:#fff;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem}
+.foot a{color:#c9cbc6;text-decoration:none;display:block;margin:5px 0}.foot p{margin:8px 0}
+@media(max-width:840px){.hero-grid,.two,.foot{grid-template-columns:1fr}.bigglyph{text-align:left}.controls{grid-template-columns:1fr 1fr}.presets{grid-column:1/-1}}
+@media(max-width:480px){.wrap{padding:0 16px}.mast{padding:12px 0}nav{gap:12px}.controls{grid-template-columns:1fr}.bigglyph{font-size:8rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <a class="brand" href="#top"><span class="mark">12</span><span><b>Grotesk 12</b><small>Neue Schriftgiesserei · Specimen No. 12</small></span></a>
+  <nav><a href="#specimen" class="on">Specimen</a><a href="#waterfall">Waterfall</a><a href="#glyphs">Glyphs</a><a href="#notes">Usage</a></nav>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap hero-grid"><div>
+  <div class="mono tag">Typeface release · Twelve weights · Latin Extended</div>
+  <h1>A grotesk with its sleeves rolled up.</h1>
+  <p class="lead">Drawn for timetables, street signs and the small print on the back of a matchbox. Open apertures, straight-sided bowls, and figures that line up in a column when the numbers matter.</p>
+</div><div class="bigglyph">A<span>a</span></div></div>
+<div class="wrap"><div class="controls">
+  <div class="ctl"><label for="weight">Weight <b id="wVal">700</b></label><input id="weight" type="range" min="100" max="900" step="100" value="700"></div>
+  <div class="ctl"><label for="size">Size <b id="sVal">44 px</b></label><input id="size" type="range" min="18" max="96" step="2" value="44"></div>
+  <div class="ctl"><label>Presets</label><div class="presets"><button class="preset" data-w="400" data-s="22">Body</button><button class="preset" data-w="700" data-s="44">Headline</button><button class="preset" data-w="900" data-s="72">Poster</button></div></div>
+</div></div></div>
+<section class="wrap" id="specimen"><div class="sec-head"><h2>Live specimen</h2><span class="mono" id="specMeta">700 WEIGHT · 44 PX · TRACKING -0.02EM</span></div>
+  <div class="specimen"><p id="live">The quick brown fox jumps over the lazy dog. 0123456789</p><input class="edit" id="liveInput" value="The quick brown fox jumps over the lazy dog. 0123456789" maxlength="140" aria-label="Edit specimen text"></div>
+</section>
+<section class="wrap" id="waterfall"><div class="two">
+  <div><div class="sec-head"><h2>Waterfall</h2><span class="mono">SET AT CURRENT WEIGHT</span></div><div class="waterfall" id="waterfallList"></div></div>
+  <div><div class="sec-head"><h2>Weight ladder</h2><span class="mono">100 — 900</span></div><div id="ladder"></div></div>
+</div></section>
+<section class="wrap" id="glyphs"><div class="sec-head"><h2>Glyph inventory</h2><span class="mono">CLICK ANY GLYPH TO APPEND IT TO THE SPECIMEN</span></div>
+  <div class="glyphs" id="glyphGrid"></div>
+</section>
+<section class="wrap" id="notes"><div class="sec-head"><h2>Usage notes</h2><span class="mono">FROM THE FOUNDRY BOOKLET</span></div>
+  <div class="two">
+    <div class="note"><h3>01 · Sizing &amp; leading</h3><p>Set body copy at 15–17 px with generous leading; the x-height is tall, so tight lines feel crowded. Display settings below 28 px benefit from -0.02em tracking, never tighter.</p><div class="sample">Hamburgefontsiv</div></div>
+    <div class="note"><h3>02 · Tabular figures</h3><p>All lining numerals share one advance width. Use them in invoices, scoreboards and timetables where columns must hold their nerve across rows.</p><div class="sample" style="font-variant-numeric:tabular-nums">08:42 · 1,204 · 31.12</div></div>
+    <div class="note"><h3>03 · Pairing</h3><p>Grotesk 12 sits comfortably beside an old-style book serif. Let the serif carry the long paragraph and give the grotesk the labels, headings and marginalia.</p><div class="sample" style="font-family:Georgia,serif;font-weight:400">A steady companion</div></div>
+    <div class="note"><h3>04 · Weight discipline</h3><p>Two weights usually tell the whole story: 400 for reading and 700 for hierarchy. Reserve 900 for a single word on a poster, or it stops meaning anything.</p><div class="sample" style="font-weight:900">STOP</div></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap foot"><div><b>Grotesk 12</b><p>Drawn at the Neue Schriftgiesserei, Stampengasse 9, Basel.<br>Foundry open Tuesdays, 10:00–16:00; proofs by appointment.</p></div><div><b class="mono">Booklet</b><a href="#specimen">Set a specimen</a><a href="#waterfall">Size waterfall</a><a href="#glyphs">Glyph chart</a></div><div><b class="mono">Colophon</b><p>Twelve upright weights, twelve italics, Latin Extended. Specimen rendered with system letterforms as a visual study.</p></div></div></footer>
+<script>(function(){
+var w=700,s=44,text="The quick brown fox jumps over the lazy dog. 0123456789";
+var live=document.getElementById("live"),wi=document.getElementById("weight"),si=document.getElementById("size"),inp=document.getElementById("liveInput");
+function apply(){
+ live.style.fontWeight=w;live.style.fontSize=s+"px";live.textContent=text;
+ document.getElementById("wVal").textContent=w;document.getElementById("sVal").textContent=s+" px";
+ document.getElementById("specMeta").textContent=w+" WEIGHT · "+s+" PX · TRACKING -0.02EM";
+ var sizes=[12,16,22,32,48,72],wf="";
+ sizes.forEach(function(z){wf+='<div><span class="mono">'+z+' PX</span><div style="font-size:'+Math.min(z,64)+'px;font-weight:'+w+';line-height:1.05;letter-spacing:-.02em">Handgloves &amp; quartz, 1934</div></div>'});
+ document.getElementById("waterfallList").innerHTML=wf;
+ var weights=[100,200,300,400,500,600,700,800,900],ld="";
+ weights.forEach(function(x){ld+='<div style="display:flex;align-items:baseline;gap:14px;border-bottom:1px solid #d8d9d3;padding:7px 0"><span class="mono" style="color:#e13b23;width:38px">'+x+'</span><span style="font-weight:'+x+';font-size:1.15rem">Aa Bb Cc 1897</span></div>'});
+ document.getElementById("ladder").innerHTML=ld;
+}
+wi.oninput=function(){w=+wi.value;apply()};si.oninput=function(){s=+si.value;apply()};
+inp.oninput=function(){text=inp.value||"Type something…";apply()};
+Array.prototype.forEach.call(document.querySelectorAll(".preset"),function(b){b.onclick=function(){w=+b.getAttribute("data-w");s=+b.getAttribute("data-s");wi.value=w;si.value=s;apply()}});
+var chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789&@#%?!.,;:()[]$/€£".split("");
+document.getElementById("glyphGrid").innerHTML=chars.map(function(c,i){return '<div class="glyph" data-g="'+i+'" title="Append '+c+'">'+c+"</div>"}).join("");
+Array.prototype.forEach.call(document.querySelectorAll(".glyph"),function(g){g.onclick=function(){var c=chars[+g.getAttribute("data-g")];text=(text+c).slice(0,140);inp.value=text;apply()}});
+document.querySelectorAll("nav a").forEach(function(a){a.onclick=function(){document.querySelectorAll("nav a").forEach(function(x){x.classList.remove("on")});a.classList.add("on")}});
+apply();
+})();</script>
+</body>
+</html>

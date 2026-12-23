@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbital Ops</title>
+<style>
+:root{--bg:#0c1116;--panel:#121a22;--panel2:#16202a;--line:#253440;--ink:#dce6e0;--dim:#788d92;--lime:#a9e34b;--cyan:#55c9c2;--amber:#f0a742;--red:#e56b60}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:inherit;text-decoration:none}
+header{border-bottom:1px solid var(--line);background:#0e151c;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.14em;font-size:14px;text-transform:uppercase}
+.brand .sig{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(169,227,75,.18)}
+.h-meta{display:flex;gap:20px;font-size:11px;color:var(--dim);align-items:center;flex-wrap:wrap}
+.h-meta b{color:var(--lime);font-weight:600}
+.wrap{max-width:1440px;margin:0 auto;padding:20px 22px 34px}
+.banner{display:flex;justify-content:space-between;align-items:center;gap:16px;border:1px solid #2d442b;background:#131f16;padding:12px 16px;margin-bottom:18px;flex-wrap:wrap}
+.banner .st{color:var(--lime);font-weight:700;letter-spacing:.08em}
+.banner .msg{color:#b4c5b0;font-size:12px}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.ph{padding:9px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);background:#101820}
+.ph b{color:var(--ink);font-weight:700}
+.ph .ok{color:var(--lime)}
+.orbit-wrap{padding:14px;background:radial-gradient(circle at 50% 50%,#13212a,#0e151c 72%)}
+.orbit-wrap svg{width:100%;height:auto;display:block}
+.sat-bar{display:flex;gap:6px;padding:0 14px 14px;flex-wrap:wrap}
+.sat-btn{background:#0e151c;border:1px solid var(--line);color:var(--dim);padding:6px 10px;font:11px inherit;cursor:pointer}
+.sat-btn.on{border-color:var(--lime);color:var(--lime);background:#172217}
+.tele{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.tcell{background:#101820;padding:12px 14px}
+.tcell span{font-size:10px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;display:block}
+.tcell b{font-size:18px;font-weight:600;color:var(--lime);display:block;margin-top:4px}
+.tcell b.c{color:var(--cyan)}.tcell b.a{color:var(--amber)}
+.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.sys{padding:13px 14px;background:var(--panel);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sys div b{display:block;font-size:12px;letter-spacing:.04em}
+.sys div span{font-size:10px;color:var(--dim)}
+.switch{width:38px;height:20px;border-radius:99px;background:#2b3942;border:1px solid #3c4d58;position:relative;cursor:pointer;flex:none;padding:0;transition:.18s}
+.switch:after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#8fa0a4;transition:.18s}
+.switch.on{background:#29401d;border-color:var(--lime)}
+.switch.on:after{left:20px;background:var(--lime)}
+.sub-block{margin-top:16px}
+.event-log{padding:6px 14px 12px;max-height:330px;overflow:auto}
+.ev{display:grid;grid-template-columns:64px 64px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid #1e2a34;font-size:11px;align-items:baseline}
+.ev time{color:var(--dim)}.ev .sev{font-size:9px;letter-spacing:.08em;padding:2px 5px;border:1px solid;display:inline-block;text-align:center}
+.sev.info{color:var(--cyan);border-color:#275457}.sev.warn{color:var(--amber);border-color:#5c4426}.sev.ok{color:var(--lime);border-color:#3c5529}.sev.crit{color:var(--red);border-color:#5c302c}
+.ev .txt{color:#bccbc6}
+.stack{display:flex;flex-direction:column;gap:16px}
+.signal-box{padding:12px 14px;border-top:1px solid var(--line)}
+.sig-row{display:flex;justify-content:space-between;padding:5px 0;font-size:11px;border-bottom:1px solid #1c2730}
+.sig-row:last-child{border:0}.sig-row span{color:var(--dim)}.sig-row b{color:var(--cyan)}
+.crew{padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:11px;border-top:1px solid var(--line);color:var(--dim)}
+.crew b{color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:16px 22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--dim);background:#0e151c}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+@media(max-width:600px){.wrap{padding:14px 12px 26px}header{padding:10px 12px}.h-meta{gap:10px}.tele{grid-template-columns:1fr 1fr}.status-grid{grid-template-columns:1fr}.ev{grid-template-columns:52px 52px 1fr;gap:5px;font-size:10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="sig"></span> Orbital Ops <span style="color:var(--dim);font-weight:400;font-size:11px">/ MISSION CONTROL</span></div>
+  <div class="h-meta"><span>MISSION CLOCK <b id="clock">T+ 14:22:08</b></span><span>DSN LINK <b>NOMINAL</b></span><span>CONSTELLATION <b>06 / 06</b></span></div>
+</header>
+
+<main class="wrap">
+  <div class="banner"><div><span class="st">● ALL FLIGHT SYSTEMS GREEN</span> <span class="msg">— Apogee pass completed for KESTREL-3; downlink window open until 15:40 UTC.</span></div><button class="sat-btn" id="ack-btn">ACKNOWLEDGE NOTICE</button></div>
+
+  <div class="grid">
+    <section class="panel">
+      <div class="ph"><b>ORBITAL TRACKING · LOW EARTH CONSTELLATION</b><span class="ok">● TELEMETRY LIVE</span></div>
+      <div class="orbit-wrap">
+        <svg id="orbit-svg" viewBox="0 0 620 330" role="img" aria-label="Orbital tracking display"></svg>
+      </div>
+      <div class="sat-bar" id="sat-bar"></div>
+      <div class="tele">
+        <div class="tcell"><span>Altitude</span><b id="t-alt">548.2 km</b></div>
+        <div class="tcell"><span>Ground speed</span><b class="c" id="t-vel">7.59 km/s</b></div>
+        <div class="tcell"><span>Link margin</span><b class="a" id="t-link">+11.4 dB</b></div>
+        <div class="tcell"><span>Battery state</span><b id="t-bat">92%</b></div>
+        <div class="tcell"><span>Solar array</span><b class="c" id="t-sun">Charging</b></div>
+        <div class="tcell"><span>Next pass</span><b class="a" id="t-pass">15:38 UTC</b></div>
+      </div>
+    </section>
+
+    <div class="stack">
+      <section class="panel">
+        <div class="ph"><b>SUBSYSTEM CONTROL</b><span id="sys-count">6 / 6 ENABLED</span></div>
+        <div class="status-grid" id="sys-grid"></div>
+        <div class="crew"><span>Duty officer: M. Okafor</span><span>Flight director: L. Vance</span></div>
+      </section>
+
+      <section class="panel">
+        <div class="ph"><b>GROUND STATION SIGNAL</b><span>S-BAND</span></div>
+        <div class="signal-box">
+          <div class="sig-row"><span>Madrid Deep Space · DSS-14</span><b>LOCKED</b></div>
+          <div class="sig-row"><span>Canberra · DSS-43</span><b>ACQUIRING</b></div>
+          <div class="sig-row"><span>Goldstone · DSS-24</span><b>STANDBY</b></div>
+          <div class="sig-row"><span>Packet integrity</span><b>99.98%</b></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="panel sub-block">
+    <div class="ph"><b>EVENT LOG · CHRONOLOGICAL</b><span id="ev-count">8 RECORDS</span></div>
+    <div class="event-log" id="event-log"></div>
+  </section>
+</main>
+
+<footer><span>Orbital Ops · Ground Segment Control · Station 04, Mojave</span><span>All telemetry shown is simulated for operational training</span></footer>
+<script>
+(function(){
+  var SATS=[
+    {name:'KESTREL-1',alt:'551.4 km',vel:'7.59 km/s',link:'+12.1 dB',bat:'88%',sun:'Charging',pass:'14:51 UTC',angle:0.3},
+    {name:'KESTREL-2',alt:'549.8 km',vel:'7.60 km/s',link:'+10.7 dB',bat:'95%',sun:'Sunlit',pass:'15:06 UTC',angle:1.4},
+    {name:'KESTREL-3',alt:'548.2 km',vel:'7.59 km/s',link:'+11.4 dB',bat:'92%',sun:'Charging',pass:'15:38 UTC',angle:2.5},
+    {name:'MERLIN-4',alt:'562.0 km',vel:'7.57 km/s',link:'+9.8 dB',bat:'74%',sun:'Eclipse',pass:'16:02 UTC',angle:3.7},
+    {name:'MERLIN-5',alt:'560.3 km',vel:'7.58 km/s',link:'+13.2 dB',bat:'99%',sun:'Sunlit',pass:'16:19 UTC',angle:4.8},
+    {name:'HOVER-6',alt:'534.6 km',vel:'7.62 km/s',link:'+11.9 dB',bat:'81%',sun:'Charging',pass:'16:44 UTC',angle:5.7}
+  ];
+  var SYS=[
+    {name:'Attitude control',sub:'Reaction wheels · 4/4',on:true},
+    {name:'Thermal loop',sub:'Radiator panel A',on:true},
+    {name:'Payload camera',sub:'Multispectral imager',on:true},
+    {name:'S-band downlink',sub:'High-gain antenna',on:true},
+    {name:'Star tracker',sub:'Primary + backup',on:true},
+    {name:'Deorbit thruster',sub:'Armed · safing interlock',on:true}
+  ];
+  var EVENTS=[
+    {t:'14:21:52',s:'ok',k:'OK',m:'KESTREL-3 apogee maneuver confirmed · Δv 0.42 m/s'},
+    {t:'14:19:04',s:'info',k:'INFO',m:'Ground station Madrid acquired S-band carrier'},
+    {t:'14:16:40',s:'info',k:'INFO',m:'Payload camera completed calibration frame set 118'},
+    {t:'14:11:27',s:'warn',k:'WARN',m:'MERLIN-4 entered eclipse · battery discharge nominal'},
+    {t:'14:07:15',s:'ok',k:'OK',m:'Telemetry packet sequence 88412 verified'},
+    {t:'13:58:33',s:'info',k:'INFO',m:'Orbit determination solution updated (residual 1.2 m)'},
+    {t:'13:49:09',s:'crit',k:'CRIT',m:'Transient bit error on backup channel · auto-recovered'},
+    {t:'13:42:51',s:'ok',k:'OK',m:'Star tracker B re-locked after sensor blanking'}
+  ];
+  var active=2,seconds=14*3600+22*60+8;
+  function renderOrbit(){
+    var svg=document.getElementById('orbit-svg'),cx=310,cy=165,s='';
+    var rings=[{rx:250,ry:112,rot:-14},{rx:196,ry:84,rot:-14},{rx:140,ry:58,rot:-14}];
+    rings.forEach(function(r,i){s+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+r.rx+'" ry="'+r.ry+'" transform="rotate('+r.rot+' '+cx+' '+cy+')" fill="none" stroke="'+(i===1?'#2f4a44':'#223440')+'" stroke-width="1" '+(i===0?'stroke-dasharray="4 6"':'')+'/>'});
+    s+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="68" ry="68" fill="#142b32" stroke="#3a6d70" stroke-width="1.2"/>';
+    s+='<path d="M 260 132 Q 300 108 340 130 Q 372 154 344 186 Q 304 214 268 186 Q 242 162 260 132 Z" fill="#1c3f45" opacity=".8"/>';
+    s+='<path d="M 278 140 Q 308 126 332 144 Q 348 162 326 180 Q 298 194 278 176 Q 266 158 278 140 Z" fill="#24535a" opacity=".7"/>';
+    s+='<line x1="'+(cx-275)+'" y1="'+cy+'" x2="'+(cx+275)+'" y2="'+cy+'" stroke="#1c2a33" stroke-dasharray="2 6"/>';
+    s+='<line x1="'+cx+'" y1="20" x2="'+cx+'" y2="310" stroke="#1c2a33" stroke-dasharray="2 6"/>';
+    SATS.forEach(function(d,i){
+      var a=d.angle+seconds*0.0009,rx=rings[i%2].rx,ry=rings[i%2].ry,rad=a*Math.PI/180+0.2;
+      var x=cx+Math.cos(rad)*rx*Math.cos(-0.244)-Math.sin(rad)*ry*Math.sin(-0.244);
+      var y=cy+Math.cos(rad)*rx*Math.sin(-0.244)+Math.sin(rad)*ry*Math.cos(-0.244);
+      var on=i===active;
+      s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(on?8:5)+'" fill="none" stroke="'+(on?'#a9e34b':'#55c9c2')+'" opacity="'+(on?'.45':'.25')+'"/>';
+      s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(on?4:2.8)+'" fill="'+(on?'#a9e34b':'#55c9c2')+'"/>';
+      s+='<text x="'+(x+10).toFixed(1)+'" y="'+(y-7).toFixed(1)+'" fill="'+(on?'#a9e34b':'#79969c')+'" font-size="9">'+d.name+'</text>';
+    });
+    s+='<text x="14" y="20" fill="#788d92" font-size="9">N 90° · INCLINATION 51.6°</text><text x="14" y="312" fill="#788d92" font-size="9">EARTH · GEOCENTRIC FRAME</text>';
+    svg.innerHTML=s;
+  }
+  function renderSat(){
+    var d=SATS[active];
+    document.getElementById('t-alt').textContent=d.alt;
+    document.getElementById('t-vel').textContent=d.vel;
+    document.getElementById('t-link').textContent=d.link;
+    document.getElementById('t-bat').textContent=d.bat;
+    document.getElementById('t-sun').textContent=d.sun;
+    document.getElementById('t-pass').textContent=d.pass;
+    document.getElementById('sat-bar').innerHTML=SATS.map(function(x,i){
+      return '<button class="sat-btn '+(i===active?'on':'')+'" data-s="'+i+'">'+x.name+'</button>';
+    }).join('');
+    document.querySelectorAll('[data-s]').forEach(function(b){b.addEventListener('click',function(){
+      active=Number(b.getAttribute('data-s'));renderSat();renderOrbit();
+      addEvent('info','Operator focus switched to '+SATS[active].name);
+    })});
+  }
+  function renderSys(){
+    document.getElementById('sys-grid').innerHTML=SYS.map(function(x,i){
+      return '<div class="sys"><div><b>'+x.name+'</b><span>'+x.sub+' · '+(x.on?'ENABLED':'SAFE')+'</span></div><button class="switch '+(x.on?'on':'')+'" data-sys="'+i+'" aria-label="Toggle '+x.name+'" aria-pressed="'+x.on+'"></button></div>';
+    }).join('');
+    var n=SYS.filter(function(x){return x.on}).length;
+    document.getElementById('sys-count').textContent=n+' / '+SYS.length+' ENABLED';
+    document.querySelectorAll('[data-sys]').forEach(function(b){b.addEventListener('click',function(){
+      var i=Number(b.getAttribute('data-sys'));SYS[i].on=!SYS[i].on;
+      addEvent(SYS[i].on?'ok':'warn',SYS[i].name+(SYS[i].on?' enabled by ground command':' placed in safe mode'));
+      renderSys();
+    })});
+  }
+  function addEvent(k,m){
+    var h=String(Math.floor(seconds/3600)%24).padStart(2,'0'),mi=String(Math.floor(seconds%3600/60)).padStart(2,'0'),ss=String(seconds%60).padStart(2,'0');
+    EVENTS.unshift({t:h+':'+mi+':'+ss,s:k,k:k.toUpperCase(),m:m});
+    if(EVENTS.length>18)EVENTS.pop();renderLog();
+  }
+  function renderLog(){
+    document.getElementById('event-log').innerHTML=EVENTS.map(function(e){
+      return '<div class="ev"><time>'+e.t+'</time><span class="sev '+e.s+'">'+e.k+'</span><span class="txt">'+e.m+'</span></div>';
+    }).join('');
+    document.getElementById('ev-count').textContent=EVENTS.length+' RECORDS';
+  }
+  document.getElementById('ack-btn').addEventListener('click',function(){
+    addEvent('ok','Apogee notice acknowledged by duty officer');
+    this.textContent='NOTICE ACKNOWLEDGED';
+  });
+  renderSat();renderSys();renderLog();renderOrbit();
+  setInterval(function(){seconds++;var h=String(Math.floor(seconds/3600)).padStart(2,'0'),m=String(Math.floor(seconds%3600/60)).padStart(2,'0'),s=String(seconds%60).padStart(2,'0');
+    document.getElementById('clock').textContent='T+ '+h+':'+m+':'+s;renderOrbit();},1000);
+})();
+</script>
+</body>
+</html>

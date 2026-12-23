@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive of Obsolete Things</title>
+<style>
+:root{--paper:#ebe5d6;--card:#f5f1e6;--ink:#2c261f;--faded:#736a5b;--line:#cfc5b0;--teal:#1c6b6b;--rust:#a45336}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 Georgia,"Times New Roman",serif}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header{border-bottom:3px double var(--ink);background:var(--paper);position:sticky;top:0;z-index:20}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap}
+.brand{font:400 18px Georgia,serif;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.brand .stamp{border:1px solid var(--rust);color:var(--rust);font:700 9px ui-monospace,monospace;letter-spacing:.12em;padding:3px 5px;transform:rotate(-4deg)}
+.navlinks{display:flex;gap:20px;font:700 11px -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--faded);flex-wrap:wrap}
+.navlinks a:hover{color:var(--teal)}
+.hero{padding:58px 0 44px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:38px;align-items:center}
+.kicker{font:700 10px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--rust);margin-bottom:14px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.12;margin:0}
+h1{font-size:clamp(36px,5vw,62px)}h1 em{font-style:italic;color:var(--teal)}
+.lead{font-size:16px;color:#544c40;max-width:48ch;margin:18px 0 24px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:10px 18px;font:700 11px -apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.btn:hover{background:var(--teal);border-color:var(--teal)}
+.catalog-card{background:var(--card);border:1px solid var(--line);padding:20px;box-shadow:4px 4px 0 #d8cfba;position:relative}
+.catalog-card .cat-top{display:flex;justify-content:space-between;font:700 10px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--faded);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:16px}
+.catalog-card svg{width:100%;max-height:190px;display:block;margin:0 auto}
+.catalog-card .cat-bot{border-top:1px solid var(--line);margin-top:16px;padding-top:10px;font-size:12px;color:var(--faded);display:flex;justify-content:space-between}
+section{padding:62px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+h2{font-size:clamp(28px,3.5vw,42px)}
+.sec-head p{color:var(--faded);max-width:42ch;font-size:14px;margin:0}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:26px}
+.era{padding:16px 14px;background:var(--card);text-align:left;border:0}
+.era b{display:block;font:400 22px Georgia,serif}
+.era span{font:700 9px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--faded)}
+.era.on{background:var(--teal);color:#f5f1e6}.era.on span{color:#c8dcd9}
+.exhibits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ex{border:1px solid var(--line);background:var(--card);padding:16px;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.ex:hover{transform:translateY(-2px);box-shadow:3px 3px 0 #d8cfba}
+.ex-art{height:150px;display:grid;place-items:center;border:1px solid var(--line);background:#efe9da;margin-bottom:14px}
+.ex-art svg{width:80%;max-height:125px}
+.ex .acc{font:700 9px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--rust)}
+.ex h3{font-size:21px;margin:6px 0 4px}.ex p{font-size:12px;color:var(--faded);margin:0}
+.tour{background:#dfd7c4}
+.tour-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:26px;align-items:start}
+.rooms{display:flex;flex-direction:column;gap:8px}
+.room-btn{border:1px solid var(--line);background:var(--card);padding:14px 16px;text-align:left;display:flex;justify-content:space-between;align-items:center}
+.room-btn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.room-btn b{font-size:16px;font-weight:400}.room-btn span{font:700 10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.room-view{border:1px solid var(--line);background:var(--card);padding:20px;min-height:300px}
+.room-view svg{width:100%;height:auto;display:block;border:1px solid var(--line);background:#e8e0cf;margin-bottom:14px}
+.room-view h3{font-size:24px;margin-bottom:8px}.room-view p{font-size:13px;color:var(--faded);margin:0}
+.visit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vbox{border-top:2px solid var(--rust);padding-top:14px}
+.vbox h3{font-size:20px;margin-bottom:8px}.vbox p{font-size:13px;color:var(--faded);margin:0}
+footer{background:var(--ink);color:#c4bcae;padding:38px 0;font-size:12px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;padding-bottom:24px;border-bottom:1px solid #4a4338}
+.foot h4{color:var(--paper);font:700 10px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+.foot a{display:block;margin:6px 0}.foot-b{padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:rgba(35,30,23,.65);display:none;place-items:center;padding:18px;z-index:60}
+.modal.open{display:grid}
+.mbox{background:var(--card);border:1px solid var(--ink);max-width:560px;width:100%;padding:26px;max-height:88vh;overflow:auto;box-shadow:8px 8px 0 rgba(0,0,0,.25)}
+.mbox .close{float:right;background:none;border:1px solid var(--line);padding:6px 10px}
+.mbox h3{font-size:30px;margin:10px 0}
+.mbox dl{display:grid;grid-template-columns:1fr 2fr;gap:8px 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:16px 0;font-size:12px}
+.mbox dt{font:700 9px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--rust)}
+.mbox dd{margin:0}.mbox p{color:var(--faded);font-size:14px}
+@media(max-width:960px){.hero-grid,.tour-grid{grid-template-columns:1fr}.exhibits{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:repeat(3,1fr)}.visit-grid{grid-template-columns:1fr}.foot{grid-template-columns:1fr}}
+@media(max-width:600px){.wrap{padding:0 18px}.nav{min-height:auto;padding:12px 0}.navlinks{order:3;width:100%;gap:12px}.hero{padding:36px 0 28px}.exhibits,.timeline{grid-template-columns:1fr}.mbox dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#top" class="brand"><span class="stamp">EST. 1998</span>Archive of Obsolete Things</a>
+  <nav class="navlinks" aria-label="Primary"><a href="#collection">Collection</a><a href="#timeline">Timeline</a><a href="#tour">Virtual tour</a><a href="#visit">Visit</a></nav>
+</div></header>
+
+<main id="top">
+  <section class="hero"><div class="wrap hero-grid">
+    <div><div class="kicker">Museum of everyday interfaces · Gallery 1–4</div><h1>The things we <em>unplugged</em> and forgot to miss.</h1><p class="lead">A museum dedicated to the switches, dials, disks and screens that once mediated ordinary life. Four rooms of saved objects, working mechanisms and the strange grace of machines built to be touched.</p><a class="btn" href="#tour">Begin the virtual tour</a></div>
+    <div class="catalog-card"><div class="cat-top"><span>Catalogue card · № 0412</span><span>1981–1996</span></div>
+      <svg viewBox="0 0 260 170" role="img" aria-label="Drawing of a 3.5 inch floppy disk"><rect x="55" y="20" width="150" height="130" rx="4" fill="#3b4956" stroke="#2c261f" stroke-width="2"/><rect x="120" y="20" width="66" height="38" fill="#d7d1c1" stroke="#2c261f" stroke-width="1.5"/><rect x="168" y="30" width="10" height="18" fill="#3b4956"/><rect x="78" y="88" width="104" height="52" fill="#efe9da" stroke="#2c261f" stroke-width="1.5"/><line x1="90" y1="102" x2="168" y2="102" stroke="#1c6b6b" stroke-width="2"/><line x1="90" y1="112" x2="152" y2="112" stroke="#8c8374" stroke-width="1.5"/><line x1="90" y1="122" x2="160" y2="122" stroke="#8c8374" stroke-width="1.5"/></svg>
+      <div class="cat-bot"><span>3½" magnetic diskette</span><span>1.44 MB · Box 14</span></div>
+    </div>
+  </div></section>
+
+  <section id="collection"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">01 / Permanent collection</div><h2>Exhibit cards</h2></div><p>Filter by decade or open any card for its accession record and curator's note.</p></div>
+    <div class="timeline" id="timeline"></div>
+    <div class="exhibits" id="exhibits"></div>
+  </div></section>
+
+  <section id="tour" class="tour"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">02 / Walk the rooms</div><h2>Virtual tour</h2></div><p>Four galleries arranged from mechanical to magnetic to luminous.</p></div>
+    <div class="tour-grid">
+      <div class="rooms" id="rooms"></div>
+      <div class="room-view" id="room-view"></div>
+    </div>
+  </section>
+
+  <section id="visit"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">03 / Plan a visit</div><h2>At the museum</h2></div><p>We keep several objects powered up for demonstration on weekend afternoons.</p></div>
+    <div class="visit-grid">
+      <div class="vbox"><h3>Hours &amp; admission</h3><p>Wed–Sun · 11:00–17:00<br>Thursday until 20:00<br>Adults £10 · Concessions £7 · Under 16 free</p></div>
+      <div class="vbox"><h3>Location</h3><p>Old Telephone Exchange<br>22 Chestnut Row, Northbridge<br>Bus 6 &amp; 19 · Step-free entrance on Yard Lane</p></div>
+      <div class="vbox"><h3>Conservation</h3><p>We accept donations of pre-2005 everyday objects with their manuals and packaging. Please email before bringing an item.</p></div>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><div class="foot">
+  <div><div class="brand" style="color:var(--paper);margin-bottom:12px"><span class="stamp">EST. 1998</span>Archive of Obsolete Things</div><p style="margin:0;max-width:36ch">An independent museum preserving the interfaces, switches and small rituals of everyday technology.</p></div>
+  <div><h4>Exhibitions</h4><a href="#collection">Collection</a><a href="#timeline">Era timeline</a><a href="#tour">Virtual tour</a></div>
+  <div><h4>Contact</h4><a href="#visit">22 Chestnut Row, Northbridge</a><a href="#visit">curator@obsolete.example</a><a href="#visit">Donations &amp; volunteer days</a></div>
+</div><div class="foot-b"><span>© 2026 Archive of Obsolete Things · Registered museum trust</span><span>Please touch the interactive exhibits; please do not touch the rest</span></div></div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox"><button class="close" id="m-close">Close ×</button><div class="kicker" id="m-acc"></div><h3 id="m-title"></h3><div id="m-art"></div><p id="m-desc"></p><dl><dt>Date</dt><dd id="m-date"></dd><dt>Origin</dt><dd id="m-origin"></dd><dt>Medium</dt><dd id="m-medium"></dd><dt>Gallery</dt><dd id="m-room"></dd></dl><p id="m-note" style="font-style:italic;border-left:2px solid var(--teal);padding-left:12px"></p></div></div>
+<script>
+(function(){
+  var EX=[
+    {t:'Rotary Dial Telephone',era:'1950s',date:'1954',origin:'Northbridge Telephone Works',medium:'Bakelite, brass, coiled cord',room:'Room 1 · Mechanical',desc:'A desk telephone whose number was entered by winding a finger wheel and waiting for the wheel to return at its own unhurried pace.',note:'Curator’s note: the delay was not a flaw; it was a pause built into the design.',art:'phone'},
+    {t:'Cassette Tape Deck',era:'1970s',date:'1977',origin:'Kestrel Audio, Osaka',medium:'Brushed aluminium, ferrite heads',room:'Room 1 · Mechanical',desc:'A portable recorder with VU needles, chrome switches and a satisfyingly heavy mechanical click when the door shut.',note:'Curator’s note: listeners learned to judge a recording by the wobble of two red needles.',art:'cassette'},
+    {t:'3½" Diskette',era:'1980s',date:'1986',origin:'Sony & Matsushita',medium:'Magnetic film in rigid plastic',room:'Room 2 · Magnetic',desc:'A slip of plastic that held a whole thesis, a small business ledger or a school project, and could be rendered unreadable by a refrigerator magnet.',note:'Curator’s note: the write-protect notch was a tiny act of trust.',art:'disk'},
+    {t:'CRT Monitor',era:'1980s',date:'1988',origin:'Alder Display Systems',medium:'Glass cathode-ray tube, moulded bezel',room:'Room 3 · Luminous',desc:'A deep, heavy glass screen with a soft phosphor glow, a degauss button and a faint horizontal whine when switched on.',note:'Curator’s note: desks were built deeper to make room for the glow.',art:'crt'},
+    {t:'Dial-Up Modem',era:'1990s',date:'1996',origin:'Meridian Communications',medium:'ABS plastic, acoustic coupler',room:'Room 2 · Magnetic',desc:'A box that turned a household telephone line into a noisy handshake of tones, announcing its connection before a page could begin to load.',note:'Curator’s note: the sound of a connection was once a companion, not an error.',art:'modem'},
+    {t:'Pocket Pager',era:'1990s',date:'1998',origin:'Kestrel Mobile Systems',medium:'Polymer casing, LCD, belt clip',room:'Room 3 · Luminous',desc:'A small clip-on screen that received a single number and sent you looking for the nearest payphone.',note:'Curator’s note: being reachable was once a separate device you chose to carry.',art:'pager'}
+  ];
+  var ROOMS=[
+    {n:'Room 1 · Mechanical',d:'Switches, springs and fingers. Telephones, typewriters and tape decks that asked for a physical gesture before anything happened.',art:'room1'},
+    {n:'Room 2 · Magnetic',d:'Disks, reels and cartridges. Objects that stored fragile information you could hold in one hand and accidentally erase.',art:'room2'},
+    {n:'Room 3 · Luminous',d:'Screens, dials and indicator lamps. The gentle glow of cathode glass and seven-segment numbers before flat panels arrived.',art:'room3'},
+    {n:'Room 4 · The Repair Bench',d:'A working conservation table where volunteers demonstrate soldering, belt replacement and the patient art of keeping old objects alive.',art:'room4'}
+  ];
+  function art(kind){
+    var k=kind||'disk',s='<svg viewBox="0 0 200 120" role="img" aria-label="Exhibit diagram">';
+    if(k==='phone')s+='<rect x="48" y="24" width="104" height="34" rx="8" fill="#3b342d"/><circle cx="100" cy="41" r="14" fill="#e6decb" stroke="#2c261f"/><circle cx="100" cy="41" r="4" fill="#2c261f"/><path d="M60 58 Q40 80 62 98 M140 58 Q160 80 138 98" stroke="#2c261f" stroke-width="6" fill="none"/>';
+    else if(k==='cassette')s+='<rect x="30" y="26" width="140" height="72" rx="5" fill="#3b4956" stroke="#2c261f"/><rect x="44" y="38" width="112" height="42" fill="#efe9da"/><circle cx="76" cy="59" r="12" fill="#d7d1c1" stroke="#2c261f"/><circle cx="124" cy="59" r="12" fill="#d7d1c1" stroke="#2c261f"/><rect x="88" y="52" width="24" height="14" fill="#8c8374"/>';
+    else if(k==='crt')s+='<rect x="38" y="14" width="124" height="86" rx="8" fill="#cfc6b2" stroke="#2c261f" stroke-width="2"/><rect x="50" y="24" width="100" height="60" rx="6" fill="#1c3333"/><text x="62" y="58" font="12px monospace" fill="#a9e34b">C:&gt; _</text><circle cx="148" cy="92" r="3" fill="#a45336"/>';
+    else if(k==='modem')s+='<rect x="34" y="34" width="132" height="56" rx="4" fill="#d4cdb9" stroke="#2c261f" stroke-width="2"/><g fill="#2c261f"><rect x="46" y="46" width="10" height="6"/><rect x="62" y="46" width="10" height="6"/><rect x="78" y="46" width="10" height="6"/><rect x="94" y="46" width="10" height="6"/><rect x="110" y="46" width="10" height="6"/></g><circle cx="144" cy="50" r="4" fill="#1c6b6b"/><circle cx="144" cy="64" r="4" fill="#a45336"/>';
+    else if(k==='pager')s+='<rect x="70" y="20" width="60" height="84" rx="6" fill="#3b4956" stroke="#2c261f" stroke-width="2"/><rect x="80" y="32" width="40" height="24" fill="#c8d9b8"/><text x="85" y="48" font="10px monospace" fill="#2c261f">014</text><circle cx="100" cy="80" r="6" fill="#a45336"/>';
+    else if(k==='room1')s+='<rect x="20" y="78" width="160" height="10" fill="#b7ab93"/><rect x="42" y="40" width="44" height="38" fill="#3b342d"/><circle cx="64" cy="59" r="10" fill="#e6decb"/><rect x="112" y="48" width="52" height="30" fill="#3b4956"/><rect x="120" y="54" width="36" height="18" fill="#efe9da"/>';
+    else if(k==='room2')s+='<rect x="20" y="78" width="160" height="10" fill="#b7ab93"/><rect x="45" y="42" width="44" height="36" fill="#3b4956"/><rect x="56" y="42" width="22" height="12" fill="#d7d1c1"/><rect x="110" y="32" width="52" height="46" fill="#cfc6b2" stroke="#2c261f"/><circle cx="136" cy="55" r="14" fill="#efe9da" stroke="#2c261f"/>';
+    else if(k==='room3')s+='<rect x="20" y="78" width="160" height="10" fill="#b7ab93"/><rect x="40" y="26" width="60" height="52" fill="#cfc6b2" stroke="#2c261f"/><rect x="48" y="34" width="44" height="32" fill="#1c3333"/><text x="52" y="54" font="9px monospace" fill="#a9e34b">1988</text><rect x="116" y="38" width="42" height="40" fill="#3b4956"/><circle cx="137" cy="58" r="9" fill="#e8bd6b"/>';
+    else s+='<rect x="20" y="78" width="160" height="10" fill="#b7ab93"/><rect x="36" y="40" width="128" height="38" fill="#d9cfba" stroke="#2c261f"/><path d="M56 58 H144 M56 66 H120" stroke="#1c6b6b" stroke-width="2"/><circle cx="148" cy="34" r="5" fill="#a45336"/>';
+    return s+'</svg>';
+  }
+  var era='All',room=0,modal=document.getElementById('modal');
+  function renderTimeline(){
+    var eras=['All','1950s','1970s','1980s','1990s'];
+    document.getElementById('timeline').innerHTML=eras.map(function(e){
+      return '<button class="era '+(e===era?'on':'')+'" data-e="'+e+'"><b>'+e+'</b><span>'+(e==='All'?'6 objects':EX.filter(function(x){return x.era===e}).length+' objects')+'</span></button>';
+    }).join('');
+    document.querySelectorAll('[data-e]').forEach(function(b){b.addEventListener('click',function(){era=b.getAttribute('data-e');renderTimeline();renderExhibits()})});
+  }
+  function renderExhibits(){
+    document.getElementById('exhibits').innerHTML=EX.filter(function(x){return era==='All'||x.era===era}).map(function(x){
+      return '<article class="ex" data-x="'+EX.indexOf(x)+'"><div class="ex-art">'+art(x.art)+'</div><span class="acc">'+x.era+' · '+x.date+'</span><h3>'+x.t+'</h3><p>'+x.room+'</p></article>';
+    }).join('');
+    document.querySelectorAll('[data-x]').forEach(function(c){c.addEventListener('click',function(){
+      var x=EX[Number(c.getAttribute('data-x'))];
+      document.getElementById('m-acc').textContent='Accession record · '+x.era;
+      document.getElementById('m-title').textContent=x.t;
+      document.getElementById('m-art').innerHTML='<div class="ex-art" style="height:150px">'+art(x.art)+'</div>';
+      document.getElementById('m-desc').textContent=x.desc;
+      document.getElementById('m-date').textContent=x.date;
+      document.getElementById('m-origin').textContent=x.origin;
+      document.getElementById('m-medium').textContent=x.medium;
+      document.getElementById('m-room').textContent=x.room;
+      document.getElementById('m-note').textContent=x.note;
+      modal.classList.add('open');
+    })});
+  }
+  function renderRooms(){
+    document.getElementById('rooms').innerHTML=ROOMS.map(function(r,i){
+      return '<button class="room-btn '+(i===room?'on':'')+'" data-r="'+i+'"><b>'+r.n+'</b><span>Enter →</span></button>';
+    }).join('');
+    var r=ROOMS[room];
+    document.getElementById('room-view').innerHTML=art(r.art)+'<h3>'+r.n+'</h3><p>'+r.d+'</p>';
+    document.querySelectorAll('[data-r]').forEach(function(b){b.addEventListener('click',function(){room=Number(b.getAttribute('data-r'));renderRooms()})});
+  }
+  document.getElementById('m-close').addEventListener('click',function(){modal.classList.remove('open')});
+  modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open')});
+  renderTimeline();renderExhibits();renderRooms();
+})();
+</script>
+</body>
+</html>

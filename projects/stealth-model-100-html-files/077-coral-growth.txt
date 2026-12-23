@@ -1,5 +1,0 @@
-TITLE: Coral Growth
-PROMPT: Grow a branching coral colony on a dim seabed lit by drifting caustic shafts, using a stochastic grammar whose tapered limbs sprout polyps and pale tips as they extend. Let the whole colony breathe gently with a lateral current, and give each planted colony its own muted palette of terracotta, dusty rose or warm ochre. Clicking should plant a fresh colony anywhere on the floor, dragging should bend the current, and scrolling should change how intricately the branches divide.
-DESCRIPTION: A stochastic L-system coral garden with animated growth, current-driven sway, polyp dots, caustic light shafts, sand ripples and drifting plankton.
-TECHNIQUES: Canvas 2D, recursive stochastic branching grammar, tapered organic strokes, time-based angular sway, caustic light gradients, plankton particles
-INTERACTION: Click or tap to plant a new coral colony, drag horizontally to steer the current, scroll or use Up/Down to adjust branching depth, and press R to regrow the garden.

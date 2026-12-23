@@ -1,5 +1,0 @@
-TITLE: Impossible Stairwell
-PROMPT: Construct an isometric Escher-inspired stairwell whose four flights climb endlessly around a central courtyard while returning to the same landing. Draw every tread as a distinct shaded stone block with ink outlines, risers, parapets, corner landings and small lantern posts, and add tiny silhouetted walkers who ascend forever without arriving. Keep the visual seam hidden by the corner masonry, but let the viewer press a key to expose the geometric trick with dashed red annotations.
-DESCRIPTION: Four flights of stepped isometric blocks are arranged around a diamond plan with accumulating vertical offsets absorbed at the corner landings; silhouetted walkers traverse a continuous parametric perimeter path.
-TECHNIQUES: isometric block geometry, stepped ribbon construction, painter ordering, architectural ink linework, continuous walker path
-INTERACTION: Drag to rotate the stairwell; click to add another walker; wheel to zoom; press X to reveal the discontinuity marks.

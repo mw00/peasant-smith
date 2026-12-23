@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MERIDIAN DESK</title>
+<style>
+:root{--bg:#0a0d11;--panel:#11161d;--panel2:#151c25;--line:#222c38;--ink:#e2e8f0;--dim:#7b899b;--green:#31d68b;--red:#f06262;--amber:#e7a846;--blue:#5b9bff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.topbar{height:44px;background:#0d1218;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.16em;font-size:13px}
+.brand span{color:var(--amber)}
+.badge{font-size:10px;letter-spacing:.1em;padding:3px 7px;border:1px solid #2f4652;color:var(--green);border-radius:2px}
+.top-stats{display:flex;gap:18px;align-items:center;flex-wrap:wrap;color:var(--dim);font-size:11px}
+.top-stats b{color:var(--ink);font-weight:600}
+.tabs{display:flex;gap:2px}
+.tabs button{background:none;border:1px solid transparent;color:var(--dim);padding:5px 11px;cursor:pointer;font-size:11px;letter-spacing:.08em}
+.tabs button.on{color:var(--amber);border-color:#4a3a22;background:#1b1711}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr) 268px;grid-template-rows:auto 1fr;gap:1px;background:var(--line)}
+.panel{background:var(--panel);min-width:0}
+.watch{grid-row:1/3;display:flex;flex-direction:column}
+.phead{padding:9px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:var(--dim);font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:#0e131a}
+.phead b{color:var(--ink)}
+.wrow{display:grid;grid-template-columns:1fr auto;gap:4px;padding:9px 12px;border-bottom:1px solid #1c242f;cursor:pointer}
+.wrow:hover{background:#17202b}.wrow.on{background:#1b2533;box-shadow:inset 2px 0 0 var(--amber)}
+.wrow .sym{font-weight:700;letter-spacing:.06em}.wrow .nm{color:var(--dim);font-size:10px;display:block;letter-spacing:0}
+.wrow .px{text-align:right}.wrow .ch{font-size:10px;display:block}
+.up{color:var(--green)}.dn{color:var(--red)}
+.center{display:flex;flex-direction:column}
+.instrument{display:flex;align-items:center;gap:16px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:#0f141b}
+.instrument h1{font-size:17px;margin:0;letter-spacing:.08em}
+.instrument .last{font-size:20px;font-weight:700}
+.instrument .delta{font-size:11px}
+.inst-meta{margin-left:auto;display:flex;gap:16px;color:var(--dim);font-size:10px;flex-wrap:wrap}
+.inst-meta b{color:var(--ink);display:block;font-size:11px}
+.chart-wrap{padding:10px 12px 6px;background:#0c1117}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.tf{display:flex;gap:2px;padding:0 12px 10px;background:#0c1117}
+.tf button{background:#141b24;border:1px solid var(--line);color:var(--dim);padding:4px 9px;font-size:10px;cursor:pointer}
+.tf button.on{border-color:var(--amber);color:var(--amber)}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.book{padding:10px 12px}
+.book-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bk-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;position:relative;padding:3px 4px;font-size:11px;align-items:center}
+.bk-row .depth{position:absolute;top:1px;bottom:1px;right:0;opacity:.13;pointer-events:none}
+.bk-row.ask .depth{background:var(--red)}.bk-row.bid .depth{background:var(--green)}
+.bk-row span:nth-child(2){text-align:right;color:var(--dim)}.bk-row span:nth-child(3){text-align:right}
+.spread{text-align:center;color:var(--dim);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px;margin:6px 0;font-size:10px;letter-spacing:.08em}
+.spread b{color:var(--amber)}
+.tape{padding:10px 12px}
+.tape-row{display:grid;grid-template-columns:1fr 1fr 70px;gap:6px;padding:4px 2px;border-bottom:1px solid #1b232e;font-size:11px}
+.tape-row span:nth-child(3){text-align:right;color:var(--dim)}
+.right{display:flex;flex-direction:column}
+.ticket{padding:12px}
+.side-toggle{display:flex;gap:0;margin-bottom:12px}
+.side-toggle button{flex:1;padding:8px;border:1px solid var(--line);background:#0e141c;color:var(--dim);cursor:pointer;font-weight:700;letter-spacing:.1em}
+.side-toggle button.buy.on{background:#123329;border-color:var(--green);color:var(--green)}
+.side-toggle button.sell.on{background:#35191b;border-color:var(--red);color:var(--red)}
+.field{margin-bottom:10px}
+.field label{display:flex;justify-content:space-between;color:var(--dim);font-size:10px;letter-spacing:.08em;margin-bottom:4px}
+.field input,.field select{width:100%;background:#0b0f15;border:1px solid var(--line);padding:8px 9px;color:var(--ink);outline:none;border-radius:2px}
+.field input:focus,.field select:focus{border-color:var(--amber)}
+.est{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;margin-top:12px;color:var(--dim)}
+.est b{color:var(--ink)}
+.submit{width:100%;padding:10px;border:0;background:var(--green);color:#07140e;font-weight:700;letter-spacing:.1em;cursor:pointer;margin-top:12px;border-radius:2px}
+.submit.sell{background:var(--red);color:#1c0708}
+.submit:hover{filter:brightness(1.08)}
+.positions{border-top:1px solid var(--line);padding:12px;margin-top:auto;background:#0e131a}
+.positions .phead{padding:0 0 8px;background:none;border:0}
+.pos-row{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid #1d2632;font-size:11px}
+.pos-row b{letter-spacing:.04em}
+.statusbar{background:#0d1218;border-top:1px solid var(--line);padding:7px 16px;display:flex;justify-content:space-between;gap:12px;color:var(--dim);font-size:10px;flex-wrap:wrap}
+.statusbar b{color:var(--green)}
+.toast{position:fixed;bottom:40px;right:20px;background:#13221b;border:1px solid var(--green);color:var(--green);padding:10px 14px;font-size:11px;opacity:0;transition:.2s;pointer-events:none;z-index:50}
+.toast.show{opacity:1}
+@media(max-width:1150px){.layout{grid-template-columns:185px minmax(0,1fr)}.right{grid-column:1/3;border-top:1px solid var(--line);flex-direction:row;flex-wrap:wrap}.ticket{flex:1;min-width:260px}.positions{flex:1;min-width:240px;margin-top:0;border-top:0;border-left:1px solid var(--line)}}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.watch{grid-row:auto;border-bottom:1px solid var(--line)}.wrow{display:inline-block;width:50%;vertical-align:top;border-right:1px solid #1c242f}.lower{grid-template-columns:1fr}.right{grid-column:1}.positions{border-left:0;border-top:1px solid var(--line)}.topbar{padding:8px 12px;height:auto}.instrument{gap:10px}.inst-meta{margin-left:0}.book-cols{gap:6px}.top-stats{gap:10px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span>◆</span> MERIDIAN DESK <span class="badge">LIVE · SIMULATED FEED</span></div>
+  <div class="top-stats"><span>SESSION <b>08:42:19</b></span><span>LATENCY <b>14ms</b></span><span>BUYING POWER <b>$84,210.50</b></span></div>
+  <nav class="tabs" aria-label="Desk views"><button class="on" data-tab="Trade">TRADE</button><button data-tab="Blotter">BLOTTER</button><button data-tab="Analysis">ANALYSIS</button></nav>
+</header>
+
+<div class="layout">
+  <aside class="panel watch">
+    <div class="phead"><b>WATCHLIST</b><span>07 SYMBOLS</span></div>
+    <div id="watchlist"></div>
+    <div class="phead" style="margin-top:auto"><b>MARKET PULSE</b></div>
+    <div style="padding:10px 12px;color:var(--dim);font-size:10px;line-height:1.8">
+      <div>ADVANCING <span class="up" style="float:right">412</span></div>
+      <div>DECLINING <span class="dn" style="float:right">208</span></div>
+      <div>UNCHANGED <span style="float:right;color:var(--ink)">44</span></div>
+      <div style="margin-top:8px;border-top:1px solid var(--line);padding-top:8px">VOLUME <span style="float:right;color:var(--ink)">1.84B</span></div>
+    </div>
+  </aside>
+
+  <main class="panel center">
+    <div class="instrument">
+      <div><h1 id="i-sym">NVDA</h1><div style="color:var(--dim);font-size:10px" id="i-name">North Valley Data Corp.</div></div>
+      <div class="last" id="i-last">142.86</div><div class="delta up" id="i-change">+2.34 (+1.66%)</div>
+      <div class="inst-meta"><div>OPEN<b id="i-open">140.72</b></div><div>DAY HIGH<b id="i-high">143.90</b></div><div>DAY LOW<b id="i-low">140.18</b></div><div>VOL<b id="i-vol">28.4M</b></div></div>
+    </div>
+    <div class="chart-wrap"><svg id="price-chart" viewBox="0 0 760 270" role="img" aria-label="Candlestick price chart"></svg></div>
+    <div class="tf" role="group" aria-label="Chart timeframe"><button data-tf="1D" class="on">1D</button><button data-tf="1W">1W</button><button data-tf="1M">1M</button><button data-tf="3M">3M</button><button data-tf="1Y">1Y</button></div>
+    <div class="lower">
+      <section class="book"><div class="phead" style="margin:-10px -12px 10px"><b>ORDER BOOK · LEVEL 2</b><span>DEPTH 10</span></div><div class="book-cols"><div id="asks"></div><div id="bids"></div></div><div class="spread">SPREAD <b id="spread-val">0.02</b> · MID <b id="mid-val">142.86</b></div></section>
+      <section class="tape"><div class="phead" style="margin:-10px -12px 10px"><b>TIME &amp; SALES</b><span>LAST PRINTS</span></div><div id="tape"></div></section>
+    </div>
+  </main>
+
+  <aside class="panel right">
+    <div class="ticket">
+      <div class="phead" style="margin:-12px -12px 12px"><b>ORDER TICKET</b><span id="ticket-sym">NVDA</span></div>
+      <div class="side-toggle"><button class="buy on" data-side="BUY">BUY</button><button class="sell" data-side="SELL">SELL</button></div>
+      <div class="field"><label>ORDER TYPE <span>LIMIT</span></label><select id="otype"><option>Limit</option><option>Market</option><option>Stop Limit</option></select></div>
+      <div class="field"><label>LIMIT PRICE <span>USD</span></label><input id="price-in" type="number" step="0.01" value="142.86"></div>
+      <div class="field"><label>QUANTITY <span>SHARES</span></label><input id="qty-in" type="number" min="1" value="25"></div>
+      <div class="field"><label>TIF <span>DURATION</span></label><select id="tif"><option>DAY</option><option>GTC</option><option>IOC</option></select></div>
+      <div class="est"><span>ESTIMATED NOTIONAL</span><b id="notional">$3,571.50</b></div>
+      <div class="est" style="border:0;padding-top:4px;margin-top:2px"><span>COMMISSION</span><b>$1.25</b></div>
+      <button class="submit" id="place-order">PLACE BUY ORDER</button>
+    </div>
+    <div class="positions">
+      <div class="phead"><b>OPEN POSITIONS</b><span id="pos-sym">NVDA</span></div>
+      <div class="pos-row"><span>NVDA · 120 sh</span><span class="up">+1,284.00</span></div>
+      <div class="pos-row"><span>ALDR · 45 sh</span><span class="dn">−312.40</span></div>
+      <div class="pos-row"><span>KITE · 200 sh</span><span class="up">+640.00</span></div>
+      <div style="margin-top:10px;color:var(--dim);font-size:10px">DAY P&amp;L <b class="up" style="float:right">+1,611.60</b></div>
+    </div>
+  </aside>
+</div>
+<footer class="statusbar"><span>MERIDIAN DESK · <b>CONNECTED</b> · Order routing simulated locally for demonstration</span><span>Quotes delayed 15 min · Desk 04 · New York</span></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+  var INSTRUMENTS=[
+    {sym:'NVDA',name:'North Valley Data Corp.',px:142.86,ch:1.66,open:140.72,hi:143.90,lo:140.18,vol:'28.4M'},
+    {sym:'ALDR',name:'Alder Holdings Ltd.',px:88.40,ch:-0.74,open:89.10,hi:89.45,lo:88.05,vol:'9.1M'},
+    {sym:'KITE',name:'Paperkite Systems',px:64.12,ch:2.91,open:62.30,hi:64.60,lo:62.10,vol:'14.7M'},
+    {sym:'MRDN',name:'Meridian Energy Co.',px:211.05,ch:0.48,open:210.02,hi:212.40,lo:209.55,vol:'6.3M'},
+    {sym:'SOLA',name:'Solace Materials',px:37.94,ch:-1.22,open:38.45,hi:38.60,lo:37.70,vol:'11.8M'},
+    {sym:'HLIO',name:'Helio Transport Group',px:119.60,ch:1.04,open:118.30,hi:120.15,lo:118.10,vol:'5.2M'},
+    {sym:'VESR',name:'Vesper Foods Inc.',px:53.28,ch:0.15,open:53.20,hi:53.75,lo:52.90,vol:'3.9M'}
+  ];
+  var active=0,side='BUY',tf='1D',orderSeq=1042,toastTimer;
+  function fmt(n){return Number(n).toFixed(2)}
+  function say(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2800)}
+  function renderWatch(){
+    document.getElementById('watchlist').innerHTML=INSTRUMENTS.map(function(d,i){
+      var diff=d.px-d.open,cls=d.ch>=0?'up':'dn',sign=d.ch>=0?'+':'';
+      return '<div class="wrow '+(i===active?'on':'')+'" data-i="'+i+'"><div><span class="sym">'+d.sym+'</span><span class="nm">'+d.name+'</span></div><div class="px">'+fmt(d.px)+'<span class="ch '+cls+'">'+sign+d.ch.toFixed(2)+'%</span></div></div>';
+    }).join('');
+    document.querySelectorAll('.wrow').forEach(function(r){r.addEventListener('click',function(){active=Number(r.getAttribute('data-i'));renderAll()})});
+  }
+  function renderInstrument(){
+    var d=INSTRUMENTS[active],diff=d.px-d.open,cls=d.ch>=0?'up':'dn';
+    document.getElementById('i-sym').textContent=d.sym;document.getElementById('i-name').textContent=d.name;
+    document.getElementById('i-last').textContent=fmt(d.px);document.getElementById('i-last').className='last '+cls;
+    document.getElementById('i-change').textContent=(d.ch>=0?'+':'')+diff.toFixed(2)+' ('+(d.ch>=0?'+':'')+d.ch.toFixed(2)+'%)';
+    document.getElementById('i-change').className='delta '+cls;
+    document.getElementById('i-open').textContent=fmt(d.open);document.getElementById('i-high').textContent=fmt(d.hi);
+    document.getElementById('i-low').textContent=fmt(d.lo);document.getElementById('i-vol').textContent=d.vol;
+    document.getElementById('ticket-sym').textContent=d.sym;document.getElementById('pos-sym').textContent=d.sym;
+    document.getElementById('price-in').value=fmt(d.px);updateNotional();renderBook();renderTape();renderChart();
+  }
+  function renderBook(){
+    var d=INSTRUMENTS[active],step=d.px>100?0.02:0.01,asks='',bids='';
+    for(var i=10;i>=1;i--){var p=d.px+i*step,q=(120+i*37)%480+40;asks+='<div class="bk-row ask"><span style="color:var(--red)">'+fmt(p)+'</span><span>'+q+'</span><span>'+(q*3+i)%19+'</span><i class="depth" style="width:'+(q/5.2)+'%"></i></div>'}
+    for(var j=1;j<=10;j++){var pb=d.px-j*step,qb=(210+j*53)%520+60;bids+='<div class="bk-row bid"><span style="color:var(--green)">'+fmt(pb)+'</span><span>'+qb+'</span><span>'+(qb*2+j)%23+'</span><i class="depth" style="width:'+(qb/5.6)+'%"></i></div>'}
+    document.getElementById('asks').innerHTML=asks;document.getElementById('bids').innerHTML=bids;
+    document.getElementById('spread-val').textContent=fmt(step*2);document.getElementById('mid-val').textContent=fmt(d.px);
+  }
+  function renderTape(){
+    var d=INSTRUMENTS[active],now=14*3600+32*60,rows='';
+    for(var k=0;k<10;k++){var p=d.px+((k*13)%9-4)*0.02,up=k%3!==0,q=(k*29+17)%90+10;
+      var sec=now-k*7,hh=String(Math.floor(sec/3600)).padStart(2,'0'),mm=String(Math.floor(sec%3600/60)).padStart(2,'0'),ss=String(sec%60).padStart(2,'0');
+      rows+='<div class="tape-row"><span class="'+(up?'up':'dn')+'">'+fmt(p)+'</span><span>'+q+'</span><span>'+hh+':'+mm+':'+ss+'</span></div>'}
+    document.getElementById('tape').innerHTML=rows;
+  }
+  function renderChart(){
+    var d=INSTRUMENTS[active],seed=(d.sym.charCodeAt(0)+d.sym.charCodeAt(1)+tf.length*7);
+    var W=760,H=270,L=46,R=58,T=14,B=26,pw=W-L-R,ph=H-T-B,n=36,candles=[];
+    var v=d.px,centre=d.px;
+    for(var i=0;i<n;i++){
+      var wave=Math.sin(i/4.2+seed)*0.35+Math.cos(i/7.5+seed/3)*0.22;
+      var open=v,close=open+(wave+(((seed+i*17)%11)-5)/60)*(d.px*0.006);
+      var hi=Math.max(open,close)+(((i*7+seed)%9)+2)*d.px*0.0012;
+      var lo=Math.min(open,close)-(((i*5+seed)%8)+2)*d.px*0.0012;
+      candles.push({o:open,c:close,h:hi,l:lo});v=close;
+    }
+    centre=(candles[n-1].c+candles[0].o)/2;
+    var hiAll=Math.max.apply(null,candles.map(function(c){return c.h})),loAll=Math.min.apply(null,candles.map(function(c){return c.l}));
+    var pad=(hiAll-loAll)*0.12;hiAll+=pad;loAll-=pad;
+    var x=function(i){return L+i*pw/n+pw/n/2},y=function(p){return T+ph-(p-loAll)/(hiAll-loAll)*ph};
+    var s='';
+    for(var g=0;g<=5;g++){var gy=T+g*ph/5,val=hiAll-g*(hiAll-loAll)/5;
+      s+='<line x1="'+L+'" y1="'+gy+'" x2="'+(W-R)+'" y2="'+gy+'" stroke="#1b2430" stroke-width="1"/>';
+      s+='<text x="'+(W-R+6)+'" y="'+(gy+3)+'" fill="'+(Math.abs(val-d.px)<(hiAll-loAll)/12?'#e7a846':'#667589')+'" font-size="9">'+fmt(val)+'</text>';}
+    candles.forEach(function(c,i){
+      var cx=x(i),col=c.c>=c.o?'#31d68b':'#f06262',w=Math.max(3,pw/n*0.58);
+      s+='<line x1="'+cx+'" y1="'+y(c.h)+'" x2="'+cx+'" y2="'+y(c.l)+'" stroke="'+col+'" stroke-width="1"/>';
+      s+='<rect x="'+(cx-w/2)+'" y="'+y(Math.max(c.o,c.c))+'" width="'+w+'" height="'+Math.max(1.5,Math.abs(y(c.o)-y(c.c)))+'" fill="'+col+'"/>';
+    });
+    s+='<line x1="'+L+'" y1="'+y(d.px)+'" x2="'+(W-R)+'" y2="'+y(d.px)+'" stroke="#e7a846" stroke-dasharray="4 4" stroke-width="1" opacity=".7"/>';
+    s+='<rect x="'+(W-R+2)+'" y="'+(y(d.px)-8)+'" width="52" height="16" fill="#e7a846"/><text x="'+(W-R+6)+'" y="'+(y(d.px)+3)+'" fill="#0a0d11" font-size="9" font-weight="bold">'+fmt(d.px)+'</text>';
+    ['09:30','11:00','12:30','14:00','15:30'].forEach(function(l,i){s+='<text x="'+(L+i*pw/4)+'" y="'+(H-7)+'" fill="#667589" font-size="9" text-anchor="middle">'+l+'</text>'});
+    document.getElementById('price-chart').innerHTML=s;
+  }
+  function updateNotional(){
+    var p=parseFloat(document.getElementById('price-in').value)||0,q=parseFloat(document.getElementById('qty-in').value)||0;
+    document.getElementById('notional').textContent='$'+(p*q).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+  function renderAll(){renderWatch();renderInstrument()}
+  document.querySelectorAll('.wrow').forEach(function(r){r.addEventListener('click',function(){})});
+  document.querySelectorAll('[data-tf]').forEach(function(b){b.addEventListener('click',function(){
+    tf=b.getAttribute('data-tf');document.querySelectorAll('[data-tf]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');renderChart();
+  })});
+  document.querySelectorAll('[data-side]').forEach(function(b){b.addEventListener('click',function(){
+    side=b.getAttribute('data-side');document.querySelectorAll('[data-side]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    var btn=document.getElementById('place-order');btn.textContent='PLACE '+side+' ORDER';btn.className='submit '+(side==='SELL'?'sell':'');
+  })});
+  document.querySelectorAll('.tabs [data-tab]').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.tabs [data-tab]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    say('Desk view: '+b.getAttribute('data-tab'));
+  })});
+  document.getElementById('price-in').addEventListener('input',updateNotional);
+  document.getElementById('qty-in').addEventListener('input',updateNotional);
+  document.getElementById('place-order').addEventListener('click',function(){
+    var q=parseInt(document.getElementById('qty-in').value,10)||0,p=parseFloat(document.getElementById('price-in').value)||0;
+    if(q<1){say('Enter a quantity of at least 1 share');return}
+    say('Order #'+(++orderSeq)+' '+side+' '+q+' '+INSTRUMENTS[active].sym+' @ '+fmt(p)+' · ROUTED');
+  });
+  renderAll();
+})();
+</script>
+</body>
+</html>

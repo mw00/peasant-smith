@@ -1,5 +1,0 @@
-TITLE: Spectral Rain
-PROMPT: Turn a rainstorm into a piano roll where each drop striking the glass plucks a string tuned to a pentatonic scale. Let thin silver streaks fall through a ledger of pitch rows, flash a cell on impact, and send concentric ripples across a dark puddle below. Use physical-modeled string tones rather than plain beeps, so every drop has a wooden attack and a long, slightly detuned decay. Moving your hand across the pane should gather the rain; switching from drizzle to storm should transform the music.
-DESCRIPTION: A physical-modeling raindrop piano roll using Karplus-Strong plucked string buffers, falling rain streaks, impact ripples, and a reflected puddle.
-TECHNIQUES: Karplus-Strong waveguide string synthesis, pentatonic piano roll, raindrop particle streaks, impact ripple propagation, puddle reflection
-INTERACTION: Move or drag the pointer to concentrate rainfall, wheel to adjust density, buttons or keys 1-3 select drizzle/shower/storm, space pauses.

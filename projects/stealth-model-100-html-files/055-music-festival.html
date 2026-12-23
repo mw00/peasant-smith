@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOLSTICE SOUND</title>
+<style>
+:root{--cream:#f6ecd8;--sand:#efe0c0;--ink:#1c3232;--orange:#dd5b2e;--teal:#12484a;--muted:#6b6a5c;--line:#d9c9a8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header{border-bottom:2px solid var(--ink);background:var(--cream);position:sticky;top:0;z-index:30}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{font:900 17px/1 "Arial Narrow",Impact,sans-serif;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.brand i{width:16px;height:16px;border-radius:50%;background:var(--orange);display:block}
+.navlinks{display:flex;gap:20px;font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;flex-wrap:wrap}
+.navlinks a:hover{color:var(--orange)}
+.btn{border:1.5px solid var(--ink);background:var(--ink);color:var(--cream);padding:10px 18px;font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
+.btn:hover{background:var(--orange);border-color:var(--orange)}
+.poster-hero{background:var(--teal);color:var(--cream);position:relative;overflow:hidden;padding:0;min-height:470px;display:grid;place-items:center;text-align:center}
+.rays{position:absolute;width:900px;height:900px;left:50%;top:50%;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(221,91,46,.34) 0deg 9deg,transparent 9deg 20deg);pointer-events:none}
+.sun{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,#f2b354 0 52%,#dd5b2e 53% 72%,transparent 73%);left:50%;top:44%;transform:translate(-50%,-50%);pointer-events:none}
+.hero-inner{position:relative;z-index:2;padding:60px 20px;max-width:900px}
+.hero-kick{font:800 11px ui-monospace,monospace;letter-spacing:.24em;text-transform:uppercase;color:#f5cf8f;margin-bottom:18px}
+h1,h2,h3{font-family:"Arial Narrow",Impact,"Helvetica Neue",sans-serif;font-weight:900;letter-spacing:-.02em;line-height:.94;margin:0;text-transform:uppercase}
+h1{font-size:clamp(56px,10vw,126px)}
+.hero-inner p{font-size:16px;max-width:48ch;margin:22px auto 26px;color:#f2e5cc}
+.hero-inner .btn{background:var(--cream);color:var(--teal);border-color:var(--cream)}
+.hero-foot{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font:800 11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#f5cf8f;border-top:1px solid rgba(246,236,216,.3);padding-top:16px;margin-top:28px}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.kicker{font:800 10px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
+h2{font-size:clamp(30px,4vw,50px)}
+.sec-head p{color:var(--muted);max-width:40ch;font-size:14px;margin:0}
+.days{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:30px}
+.days button{border:2px solid var(--ink);background:transparent;padding:10px 20px;font:800 12px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+.days button.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.lineup{display:grid;grid-template-columns:1fr;gap:2px;background:var(--line);border:1px solid var(--line)}
+.act{display:grid;grid-template-columns:90px 1.4fr 1fr 130px;gap:16px;align-items:center;padding:20px 22px;background:var(--cream)}
+.act.head{background:var(--sand)}
+.act.head span{font:800 10px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.act .slot{font:800 12px ui-monospace,monospace;color:var(--orange)}
+.act .name{font:900 clamp(22px,3vw,38px)/1 "Arial Narrow",Impact,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.act.headline .name{color:var(--orange)}
+.act .note{font-size:12px;color:var(--muted)}
+.act .stage{font:800 10px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);padding:5px 9px;text-align:center}
+.stage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stage-card{border:1px solid var(--line);background:#fbf5e7;padding:20px;min-height:220px;display:flex;flex-direction:column}
+.stage-card .num{font:900 36px/1 "Arial Narrow",Impact,sans-serif;color:var(--orange)}
+.stage-card h3{font-size:22px;margin:10px 0}
+.stage-card p{font-size:13px;color:var(--muted);margin:0}
+.stage-card .sched{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;font:700 11px ui-monospace,monospace;color:var(--teal)}
+.tickets{background:var(--sand)}
+.tix-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tier{background:var(--cream);border:2px solid var(--ink);padding:22px;display:flex;flex-direction:column}
+.tier.hi{background:var(--teal);color:var(--cream);border-color:var(--teal)}
+.tier h3{font-size:26px}.tier .price{font:900 42px/1 "Arial Narrow",Impact,sans-serif;color:var(--orange);margin:12px 0}
+.tier.hi .price{color:#f5cf8f}
+.tier ul{list-style:none;padding:0;margin:10px 0 20px;font-size:13px;flex:1}
+.tier li{padding:5px 0}.tier li:before{content:"✳ ";color:var(--orange)}
+.stepper{display:flex;align-items:center;gap:10px;border:1px solid currentColor;padding:4px 8px;margin-bottom:12px}
+.stepper button{background:none;border:0;font-size:18px;padding:2px 8px}
+.stepper span{margin-left:auto;font:800 13px ui-monospace,monospace}
+.tier .btn{width:100%}
+.tier.hi .btn{background:var(--cream);color:var(--teal);border-color:var(--cream)}
+.cart{margin-top:20px;font:800 13px ui-monospace,monospace;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.cart b{color:var(--orange);font-size:20px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+footer{background:var(--ink);color:#c9d3c6;padding:38px 0;font-size:12px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;padding-bottom:24px;border-bottom:1px solid #3a5654}
+.foot h4{color:var(--cream);font:800 10px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+.foot a{display:block;margin:6px 0}.foot-b{padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.act{grid-template-columns:70px 1fr 110px}.act .note{grid-column:2/4}.stage-grid,.tix-grid{grid-template-columns:1fr}.foot{grid-template-columns:1fr}}
+@media(max-width:600px){.wrap{padding:0 16px}.nav{min-height:auto;padding:10px 0}.navlinks{order:3;width:100%;gap:12px}.poster-hero{min-height:380px}.act{grid-template-columns:1fr;gap:6px;padding:16px}.act.head{display:none}.act .stage{justify-self:start}.act .note{grid-column:1}.info-grid{grid-template-columns:1fr}section{padding:48px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#top" class="brand"><i></i>SOLSTICE SOUND</a>
+  <nav class="navlinks" aria-label="Primary"><a href="#lineup">Lineup</a><a href="#stages">Stages</a><a href="#tickets">Tickets</a><a href="#visit">Site info</a></nav>
+  <a href="#tickets" class="btn">Get tickets</a>
+</div></header>
+
+<main id="top">
+  <section class="poster-hero"><div class="rays"></div><div class="sun"></div><div class="hero-inner">
+    <div class="hero-kick">19–21 June 2026 · Salt Meadow, Eastmoor</div>
+    <h1>SOLSTICE<br>SOUND</h1>
+    <p>Three long days of live music, open-air stages and warm food on the edge of the marsh. Three stages, forty acts, one sunset you will talk about until next June.</p>
+    <a href="#tickets" class="btn">Weekend passes from £95</a>
+    <div class="hero-foot"><span>3 DAYS</span><span>3 STAGES</span><span>40 ACTS</span><span>ALL AGES</span></div>
+  </div></section>
+
+  <section id="lineup"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">01 / The bill</div><h2>Lineup by day</h2></div><p>Set times are confirmed two weeks before the gates open. Headliners close the Sun Stage each night.</p></div>
+    <div class="days" id="days" role="group" aria-label="Festival day"></div>
+    <div class="lineup" id="lineup-bill"></div>
+  </div></section>
+
+  <section id="stages" style="background:#fbf5e7"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">02 / Grounds</div><h2>Three stages</h2></div><p>Everything is a five-minute walk from the main gate. Water refill points beside each stage.</p></div>
+    <div class="stage-grid">
+      <div class="stage-card"><div class="num">01</div><h3>The Sun Stage</h3><p>The big open-air field stage facing the marsh, with a wide wooden deck and room to dance until dusk.</p><div class="sched">HEADLINERS · 18:00–22:30</div></div>
+      <div class="stage-card"><div class="num">02</div><h3>Reed Tent</h3><p>A canvas big-top for indie, soul and brass-led bands, with a covered bar and seating at the back.</p><div class="sched">ALTERNATIVE · 14:00–21:00</div></div>
+      <div class="stage-card"><div class="num">03</div><h3>The Orchard</h3><p>Small, shaded and close to the ground — new acts, acoustic sets and late-night electronic sessions.</p><div class="sched">DISCOVERIES · 12:30–23:00</div></div>
+    </div>
+  </div></section>
+
+  <section id="tickets" class="tickets"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">03 / Admission</div><h2>Passes &amp; tickets</h2></div><p>Weekend passes include camping or bring your own tent; day tickets are timed at the gate.</p></div>
+    <div class="tix-grid">
+      <div class="tier"><h3>Friday Day</h3><div class="price">£52</div><ul><li>All three stages on Friday</li><li>Re-entry until 23:00</li><li>Under 12 free with an adult</li></ul><div class="stepper"><button data-m="fri">−</button><span id="n-fri">0</span><button data-p="fri">+</button></div><button class="btn" data-add="Friday Day">Add to order</button></div>
+      <div class="tier hi"><h3>Weekend Pass</h3><div class="price">£95</div><ul><li>Friday, Saturday &amp; Sunday</li><li>Campground entry included</li><li>Free shuttle from Eastmoor station</li><li>Commemorative enamel pin</li></ul><div class="stepper"><button data-m="wk">−</button><span id="n-wk">0</span><button data-p="wk">+</button></div><button class="btn" data-add="Weekend Pass">Add to order</button></div>
+      <div class="tier"><h3>Saturday/Sunday</h3><div class="price">£58</div><ul><li>Choice of Saturday or Sunday</li><li>All stages &amp; food village</li><li>Accessible viewing platforms</li></ul><div class="stepper"><button data-m="sat">−</button><span id="n-sat">0</span><button data-p="sat">+</button></div><button class="btn" data-add="Sat/Sun Day">Add to order</button></div>
+    </div>
+    <div class="cart"><span id="cart-line">No tickets selected</span><span>Total <b id="cart-total">£0</b></span></div>
+  </div></section>
+
+  <section id="visit"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">04 / Know before you go</div><h2>Site &amp; travel</h2></div><p>Salt Meadow is a working grazing field, so please mind the ditches and wear sturdy shoes.</p></div>
+    <div class="info-grid">
+      <div style="border-top:2px solid var(--orange);padding-top:14px"><h3 style="font-size:20px;margin-bottom:8px">Gates &amp; hours</h3><p style="font-size:13px;color:var(--muted);margin:0">Friday 14:00–23:30 · Saturday 12:00–23:30 · Sunday 12:00–22:30. Box office closes 30 minutes before the last headliner.</p></div>
+      <div style="border-top:2px solid var(--orange);padding-top:14px"><h3 style="font-size:20px;margin-bottom:8px">Getting there</h3><p style="font-size:13px;color:var(--muted);margin:0">Free shuttle every 15 minutes from Eastmoor station (Platform 2). Cycle parking by the main gate. Limited accessible parking; pre-book a space.</p></div>
+      <div style="border-top:2px solid var(--orange);padding-top:14px"><h3 style="font-size:20px;margin-bottom:8px">Food &amp; care</h3><p style="font-size:13px;color:var(--muted);margin:0">Twelve independent food stalls, free water points, first-aid tent beside the Reed Tent and a quiet rest area for anyone who needs a break.</p></div>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><div class="foot">
+  <div><div class="brand" style="margin-bottom:12px"><i></i>SOLSTICE SOUND</div><p style="margin:0;max-width:36ch">A three-day open-air music gathering on the Salt Meadow, run by a small local crew since 2014.</p></div>
+  <div><h4>Festival</h4><a href="#lineup">Lineup</a><a href="#stages">Stages</a><a href="#tickets">Tickets</a><a href="#visit">Site info</a></div>
+  <div><h4>Contact</h4><a href="#visit">Salt Meadow, Eastmoor</a><a href="#visit">hello@solsticesound.example</a><a href="#visit">Accessibility &amp; camping queries</a></div>
+</div><div class="foot-b"><span>© 2026 Solstice Sound Festival CIC</span><span>Leave no trace · Respect the meadow</span></div></div></footer>
+<script>
+(function(){
+  var DAYS=['Friday 19','Saturday 20','Sunday 21'];
+  var BILL=[
+    [{t:'15:30',n:'The Harbour Choir',s:'The Orchard',h:false,x:'Local voices opening the weekend'},{t:'17:00',n:'Marrow & Salt',s:'Reed Tent',h:false,x:'Coastal folk with brass'},{t:'19:30',n:'Velvet Radio',s:'Sun Stage',h:true,x:'Friday headliner · indie soul'}],
+    [{t:'13:00',n:'Paper Boats',s:'The Orchard',h:false,x:'Dream-pop trio from Bristol'},{t:'15:00',n:'Imani & The Tide',s:'Reed Tent',h:false,x:'Saxophone-led grooves'},{t:'17:30',n:'Northbound Club',s:'Reed Tent',h:false,x:'Guitar band, second album'},{t:'20:00',n:'Amber Lanterns',s:'Sun Stage',h:true,x:'Saturday headliner · full band set'}],
+    [{t:'13:30',n:'Small Hours',s:'The Orchard',h:false,x:'Acoustic songs in the shade'},{t:'15:30',n:'Cinder Fields',s:'Reed Tent',h:false,x:'Alt-country with string section'},{t:'17:30',n:'Sunroom',s:'Reed Tent',h:false,x:'Warm synth and rhythm'},{t:'19:30',n:'The Meridian Club',s:'Sun Stage',h:true,x:'Sunday headliner · closing set'}]
+  ];
+  var cart={fri:0,wk:0,sat:0},price={fri:52,wk:95,sat:58},day=0;
+  function renderDays(){
+    document.getElementById('days').innerHTML=DAYS.map(function(d,i){
+      return '<button class="'+(i===day?'on':'')+'" data-d="'+i+'">'+d.toUpperCase()+'</button>';
+    }).join('');
+    document.getElementById('lineup-bill').innerHTML='<div class="act head"><span>Time</span><span>Artist</span><span>Stage</span><span>Note</span></div>'+
+      BILL[day].map(function(a){
+        return '<div class="act '+(a.h?'headline':'')+'"><span class="slot">'+a.t+'</span><span class="name">'+a.n+'</span><span class="note">'+a.x+'</span><span class="stage">'+a.s+'</span></div>';
+      }).join('');
+    document.querySelectorAll('[data-d]').forEach(function(b){b.addEventListener('click',function(){day=Number(b.getAttribute('data-d'));renderDays()})});
+  }
+  function renderCart(){
+    var total=cart.fri*price.fri+cart.wk*price.wk+cart.sat*price.sat;
+    ['fri','wk','sat'].forEach(function(k){document.getElementById('n-'+k).textContent=cart[k]});
+    document.getElementById('cart-total').textContent='£'+total;
+    document.getElementById('cart-line').textContent=total?'Friday '+cart.fri+' · Weekend '+cart.wk+' · Sat/Sun '+cart.sat:'No tickets selected';
+  }
+  ['fri','wk','sat'].forEach(function(k){
+    document.querySelector('[data-p="'+k+'"]').addEventListener('click',function(){cart[k]=Math.min(10,cart[k]+1);renderCart()});
+    document.querySelector('[data-m="'+k+'"]').addEventListener('click',function(){cart[k]=Math.max(0,cart[k]-1);renderCart()});
+  });
+  document.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){
+    var k=b.getAttribute('data-add')==='Friday Day'?'fri':b.getAttribute('data-add')==='Weekend Pass'?'wk':'sat';cart[k]++;renderCart();
+  })});
+  renderDays();renderCart();
+})();
+</script>
+</body>
+</html>

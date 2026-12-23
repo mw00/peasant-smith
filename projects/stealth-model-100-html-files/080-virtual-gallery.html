@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room 404</title>
+<style>
+:root{--white:#f6f5f1;--card:#ffffff;--concrete:#e5e3dc;--ink:#1b1b1a;--muted:#6f6e69;--line:#d5d3cb;--red:#d6452f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.55}
+.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--ink);background:var(--white)}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand svg{width:36px;height:36px}
+.brand b{font-size:1.3rem;letter-spacing:.14em;font-weight:700}
+.brand small{display:block;font-family:ui-monospace,monospace;font-size:.59rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--ink);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-family:ui-monospace,monospace;border-bottom:2px solid transparent;padding-bottom:3px}
+nav a:hover,nav a.on{border-color:var(--red);color:var(--red)}
+.hero{padding:48px 0 38px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:end}
+.kicker{color:var(--red)}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.6rem,6.5vw,4.8rem);line-height:.98;letter-spacing:-.03em;margin:10px 0 14px}
+.lead{color:var(--muted);max-width:50ch;font-size:1rem;margin:0 0 22px}
+.btn{background:var(--ink);color:#fff;border:1px solid var(--ink);padding:11px 20px;text-decoration:none;font-family:ui-monospace,monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;display:inline-block}
+.btn:hover{background:var(--red);border-color:var(--red)}
+.hero-num{border-left:4px solid var(--red);padding-left:18px}
+.hero-num b{display:block;font-family:Georgia,serif;font-size:3.4rem;font-weight:400;line-height:1}
+.hero-num p{font-size:.86rem;color:var(--muted);margin:8px 0 0}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:9px;margin-bottom:18px}
+h2{font-family:Georgia,serif;font-weight:400;font-size:1.7rem;margin:0}
+.sec-head span{color:var(--muted)}
+.floor{display:grid;grid-template-columns:1fr .8fr;gap:26px;align-items:start}
+.plan{background:var(--concrete);border:1px solid var(--line);padding:14px}
+.plan svg{width:100%;height:auto;display:block}
+.roombtn{display:block;width:100%;border:1px solid var(--line);background:var(--card);padding:10px 14px;margin-bottom:8px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.roombtn:hover,.roombtn.on{border-color:var(--red)}
+.roombtn b{font-family:Georgia,serif;font-weight:400;font-size:1.05rem}
+.roombtn span{color:var(--muted)}
+.exhibit{background:var(--card);border:1px solid var(--line);padding:18px;margin-top:18px}
+.exhead{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+.exhead h3{font-family:Georgia,serif;font-weight:400;font-size:1.4rem;margin:0}
+.navbtns{display:flex;gap:6px}
+.navbtns button{border:1px solid var(--line);background:var(--white);padding:5px 10px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.66rem}
+.navbtns button:hover{border-color:var(--ink)}
+.artgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.art{cursor:pointer}
+.frame{background:var(--white);border:10px solid #eae8e1;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.frame svg{width:100%;height:auto;display:block}
+.art.sel .frame{outline:2px solid var(--red);outline-offset:2px}
+.artcap{font-size:.8rem;color:var(--muted);margin-top:8px}
+.artcap b{display:block;color:var(--ink);font-weight:600}
+.walltext{margin-top:18px;border-top:2px solid var(--ink);padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.walltext h4{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-family:ui-monospace,monospace;color:var(--red);margin:0 0 5px}
+.walltext p{font-size:.88rem;color:#4a4944;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.info{border-top:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;gap:12px;font-size:.88rem}
+.info b{font-weight:600}
+.guest{background:var(--card);border:1px solid var(--line);padding:20px}
+label{display:block;font-family:ui-monospace,monospace;font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+input,textarea{width:100%;background:var(--white);border:1px solid var(--line);padding:9px 11px;font-family:Georgia,serif;font-size:.9rem;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.guest button{margin-top:12px}
+.entry{border-top:1px solid var(--line);padding:10px 0;font-size:.84rem}
+.entry b{display:block}
+.entry span{color:var(--muted);font-size:.76rem}
+footer{background:var(--ink);color:#c4c2ba;padding:30px 0;font-size:.82rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.foot b{color:#fff;letter-spacing:.14em}.foot a{color:#c4c2ba;text-decoration:none;display:block;margin:5px 0}.foot p{margin:8px 0}
+@media(max-width:900px){.hero-grid,.floor,.two,.walltext,.foot{grid-template-columns:1fr}.artgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.wrap{padding:0 15px}.mast{padding:12px 0}nav{gap:12px}.artgrid{grid-template-columns:1fr}.hero{padding:30px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <a class="brand" href="#top"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="4" width="32" height="32" stroke="#1b1b1a" stroke-width="1.5"/><path d="M13 13h14v18" stroke="#d6452f" stroke-width="1.5"/><path d="M13 13v18h14" stroke="#1b1b1a" stroke-width="1"/><text x="20" y="24" text-anchor="middle" font-size="9" font-family="monospace" fill="#1b1b1a">404</text></svg><span><b>ROOM 404</b><small>Exhibition rooms · Open by wandering</small></span></a>
+  <nav><a href="#floor" class="on">Floor Plan</a><a href="#rooms">Rooms</a><a href="#guide">Visitor Guide</a><a href="#guestbook">Guestbook</a></nav>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap hero-grid"><div>
+  <div class="mono kicker">Autumn exhibition · 12 Sept — 19 Dec 2026</div>
+  <h1>An exhibition with no address.</h1>
+  <p class="lead">Four rooms of quiet objects, drawings and unfinished narratives. Choose a room on the plan, step inside, and click any work to read the wall label beside it.</p>
+  <a class="btn" href="#rooms">Enter the gallery ↓</a>
+</div><div class="hero-num"><b>04</b><span class="mono">ROOMS · 12 WORKS · NO FIXED ROUTE</span><p>Free admission, no ticket, no timetable. Follow the red line on the floor plan or make your own way.</p></div></div></div>
+<section class="wrap" id="floor"><div class="sec-head"><h2>Floor plan</h2><span class="mono" id="planLabel">CURRENTLY: THE ATRIUM</span></div>
+  <div class="floor"><div class="plan"><svg viewBox="0 0 480 280" aria-label="Interactive gallery floor plan">
+    <rect width="480" height="280" fill="#e5e3dc"/>
+    <g id="planRooms"></g>
+    <path d="M0 140h480" stroke="#1b1b1a" stroke-width="1" stroke-dasharray="2 6" opacity=".3"/>
+    <text x="12" y="268" font-size="9" font-family="monospace" fill="#6f6e69">LEVEL 1 · RED LINE INDICATES THE SUGGESTED ROUTE</text>
+  </svg></div>
+  <div id="roomList"></div></div>
+</section>
+<section class="wrap" id="rooms"><div class="exhibit">
+  <div class="exhead"><div><span class="mono" style="color:var(--red)" id="roomKicker">ROOM 01 · GROUND LEVEL</span><h3 id="roomTitle">The Atrium</h3></div><div class="navbtns"><button id="prevRoom">← Prev</button><button id="nextRoom">Next →</button></div></div>
+  <div class="artgrid" id="artgrid"></div>
+  <div class="walltext"><div><h4>Wall text</h4><p id="roomText"></p></div><div><h4>Selected work</h4><p id="artLabel"></p></div></div>
+</div></section>
+<section class="wrap" id="guide"><div class="sec-head"><h2>Visitor guide</h2><span class="mono">PLEASE TOUCH NOTHING EXCEPT THE DOORS</span></div>
+  <div class="two"><div><div class="info"><span>Opening hours</span><b>Wed–Sun, 11:00–18:00</b></div><div class="info"><span>Admission</span><b>Free, no booking</b></div><div class="info"><span>Accessibility</span><b>Step-free throughout; lift to the Annex</b></div><div class="info"><span>Photography</span><b>Welcome without flash</b></div><div class="info"><span>Last entry</span><b>17:15</b></div></div>
+  <div><p style="font-size:.92rem;color:#4a4944;margin-top:0">The four rooms are small on purpose. Each holds three works and one sentence, and the sentence is never the whole explanation. A stool sits in the middle of every room; sit longer than you think you should.</p><p style="font-size:.9rem;color:var(--muted)">The entrance is through the archway beside the defunct post box. There is no sign, only a red square painted on the door frame.</p><div class="mono" style="color:var(--red)">ARCHWAY 4 · COURTYARD OF THE OLD SCALE WORKS</div></div></div>
+</section>
+<section class="wrap" id="guestbook"><div class="sec-head"><h2>Guestbook</h2><span class="mono" id="entryCount">3 NOTES LEFT ON THE TABLE</span></div>
+  <div class="two"><div class="guest"><h3 style="font-family:Georgia,serif;font-weight:400;font-size:1.2rem;margin:0 0 4px">Leave a note</h3><p style="font-size:.84rem;color:var(--muted);margin:0 0 14px">Visitors have written on the back of old exhibition cards since the rooms opened.</p>
+    <form id="guestForm"><div style="margin-bottom:10px"><label for="gName">Name</label><input id="gName" placeholder="First name or initials" maxlength="30"></div><div style="margin-bottom:10px"><label for="gText">Your note</label><textarea id="gText" placeholder="Which room stayed with you?" maxlength="180"></textarea></div><button class="btn" type="submit">Pin to the table</button></form>
+  </div><div id="entries"></div></div>
+</section>
+</main>
+<footer><div class="wrap foot"><div><b>ROOM 404</b><p>Archway 4, Courtyard of the Old Scale Works.<br>Wed–Sun 11:00–18:00 · Free admission, all ages.</p></div><div><b class="mono">Visit</b><a href="#floor">Floor plan</a><a href="#rooms">Exhibition rooms</a><a href="#guide">Visitor guide</a></div><div><b class="mono">Colophon</b><p>A fictional exhibition space built from wall labels, floor plans and twelve invented works. Please do not look for the street number.</p></div></div></footer>
+<script>(function(){
+var rooms=[
+ {name:"The Atrium",kicker:"ROOM 01 · GROUND LEVEL",x:20,y:20,w:200,h:130,text:"The first room asks what a threshold is for. Three works made from doorways, paper and the light that slips under a closed one.",works:[
+  {t:"Threshold Study No. 2",a:"M. Halvorsen",y:"2024",m:"Ink and gesso on board, 90 × 70 cm",svg:'<rect width="200" height="150" fill="#eae7df"/><rect x="52" y="16" width="96" height="118" fill="#dcd8cd" stroke="#1b1b1a" stroke-width="2"/><rect x="62" y="26" width="76" height="108" fill="#f6f5f1"/><path d="M62 134h76" stroke="#d6452f" stroke-width="4"/><path d="M138 26l14 108" stroke="#1b1b1a" stroke-width="1"/><circle cx="112" cy="82" r="3" fill="#d6452f"/>'},
+  {t:"Under the Door",a:"I. Osei",y:"2025",m:"Graphite on cotton paper, 60 × 45 cm",svg:'<rect width="200" height="150" fill="#f2f0e9"/><rect x="0" y="98" width="200" height="52" fill="#dfdcd2"/><path d="M0 98h200" stroke="#1b1b1a" stroke-width="3"/><path d="M20 118l160 24M40 112l140 32" stroke="#d6452f" stroke-width="1.5" opacity=".7"/><circle cx="150" cy="30" r="14" fill="none" stroke="#1b1b1a" stroke-width="1"/>'},
+  {t:"Room for a Coat",a:"E. Vance",y:"2023",m:"Found timber, hooks, linen, variable",svg:'<rect width="200" height="150" fill="#e6e3da"/><path d="M20 30h160M20 30v90M180 30v90" stroke="#1b1b1a" stroke-width="2"/><circle cx="70" cy="30" r="3" fill="#d6452f"/><circle cx="130" cy="30" r="3" fill="#d6452f"/><path d="M70 30v42l-10 22h20l-10-22M130 30v36l-14 26h28l-14-26" fill="#1b1b1a" opacity=".8"/>'}
+ ]},
+ {name:"North Room",kicker:"ROOM 02 · NORTH LIGHT",x:220,y:20,w:240,h:130,text:"Painted works made in the hour before noon, when the north windows give a flat light that flatters nothing.",works:[
+  {t:"Pale Inventory",a:"S. Lind",y:"2025",m:"Oil on linen, 120 × 90 cm",svg:'<rect width="200" height="150" fill="#f4f1e8"/><rect x="22" y="18" width="70" height="52" fill="#d9d1be"/><rect x="104" y="18" width="74" height="52" fill="#e8e2d4"/><rect x="22" y="82" width="156" height="50" fill="#cfd3cc"/><path d="M22 82h156" stroke="#d6452f" stroke-width="2"/>'},
+  {t:"Six Shades of Waiting",a:"J. Moreau",y:"2024",m:"Acrylic on paper, six panels",svg:'<rect width="200" height="150" fill="#f6f5f1"/><rect x="16" y="24" width="24" height="102" fill="#e5dfd2"/><rect x="46" y="24" width="24" height="102" fill="#dcd4c3"/><rect x="76" y="24" width="24" height="102" fill="#d0c6b2"/><rect x="106" y="24" width="24" height="102" fill="#c2b6a0"/><rect x="136" y="24" width="24" height="102" fill="#b3a58d"/><rect x="166" y="24" width="18" height="102" fill="#d6452f"/>'},
+  {t:"Window, Unnamed",a:"A. Kowal",y:"2026",m:"Watercolour and pencil, 48 × 36 cm",svg:'<rect width="200" height="150" fill="#eceae3"/><rect x="42" y="20" width="116" height="110" fill="#dce4e4" stroke="#1b1b1a" stroke-width="1.5"/><path d="M100 20v110M42 75h116" stroke="#1b1b1a" stroke-width="1.5"/><path d="M42 105q35-18 58 0t58-4" fill="none" stroke="#8ba3a4" stroke-width="2"/>'}
+ ]},
+ {name:"Long Gallery",kicker:"ROOM 03 · EAST WALL",x:20,y:150,w:300,h:110,text:"A sequence of small texts and diagrams about routes that were never built, arranged at walking pace along the east wall.",works:[
+  {t:"Unbuilt Line (B)",a:"T. Raghavan",y:"2025",m:"Screenprint on newsprint, 70 × 50 cm",svg:'<rect width="200" height="150" fill="#f2f0e8"/><path d="M16 120L60 66l44 30 48-62 32 22" fill="none" stroke="#1b1b1a" stroke-width="2"/><path d="M16 120L60 66l44 30 48-62 32 22" fill="none" stroke="#d6452f" stroke-width="1" stroke-dasharray="4 5"/><circle cx="60" cy="66" r="4" fill="#d6452f"/><circle cx="152" cy="34" r="4" fill="#1b1b1a"/>'},
+  {t:"Notes Toward a Map",a:"H. Bell",y:"2023",m:"Ink on tracing paper, 42 × 30 cm",svg:'<rect width="200" height="150" fill="#eae8e0"/><path d="M20 30h160M20 60h160M20 90h160M20 120h160" stroke="#cfccc2"/><path d="M40 20v110M90 20v110M140 20v110" stroke="#cfccc2"/><circle cx="90" cy="60" r="22" fill="none" stroke="#d6452f" stroke-width="1.5"/><path d="M30 110l130-70" stroke="#1b1b1a" stroke-width="1"/>'},
+  {t:"Distance Measured in Letters",a:"C. Duarte",y:"2026",m:"Letterpress card, edition of 40",svg:'<rect width="200" height="150" fill="#f6f5f1"/><rect x="26" y="20" width="148" height="110" fill="none" stroke="#1b1b1a" stroke-width="1"/><text x="100" y="68" text-anchor="middle" font-size="34" font-family="Georgia,serif" fill="#1b1b1a">404</text><path d="M50 96h100" stroke="#d6452f" stroke-width="2"/><text x="100" y="116" text-anchor="middle" font-size="8" font-family="monospace" fill="#6f6e69">NOT FOUND · STILL HERE</text>'}
+ ]},
+ {name:"The Annex",kicker:"ROOM 04 · LOWER LEVEL",x:320,y:150,w:140,h:110,text:"The last room is deliberately almost empty: one plinth, one small work, and a window facing the courtyard.",works:[
+  {t:"Held Breath",a:"N. Ferreira",y:"2026",m:"Cast plaster and thread, 22 × 14 × 12 cm",svg:'<rect width="200" height="150" fill="#e8e6df"/><rect x="76" y="86" width="48" height="48" fill="#d6d3ca" stroke="#1b1b1a" stroke-width="1"/><path d="M100 86c-18-20-12-46 0-60 12 14 18 40 0 60Z" fill="#f6f5f1" stroke="#1b1b1a" stroke-width="1.5"/><path d="M100 26v-10" stroke="#d6452f" stroke-width="1.5"/>'},
+  {t:"Courtyard, 17:40",a:"P. Ito",y:"2025",m:"Colour photograph, 30 × 24 cm",svg:'<rect width="200" height="150" fill="#d8d4c8"/><rect x="24" y="16" width="60" height="118" fill="#c2beb1"/><rect x="116" y="16" width="60" height="118" fill="#c8c4b7"/><path d="M84 16h32v118H84Z" fill="#e9cf9e"/><path d="M0 134h200" stroke="#1b1b1a" stroke-width="2"/>'},
+  {t:"Last Label",a:"Anonymous",y:"2026",m:"Pencil on the wall",svg:'<rect width="200" height="150" fill="#f6f5f1"/><text x="100" y="70" text-anchor="middle" font-size="12" font-family="Georgia,serif" font-style="italic" fill="#1b1b1a">You were here.</text><path d="M60 92h80" stroke="#d6452f" stroke-width="1.5"/><text x="100" y="114" text-anchor="middle" font-size="7" font-family="monospace" fill="#6f6e69">PLEASE ADD A NOTE DOWNSTAIRS</text>'}
+ ]}
+];
+var cur=0,art=0,notes=[["M. R.","The North Room at noon — the six shades stayed with me all the way home."],["J. K.","Came for the Atrium, stayed an hour in the Long Gallery. Unexpectedly moving."],["A. S.","The plinth in the Annex is the quietest thing I have seen this year."]];
+function renderPlan(){
+ document.getElementById("planRooms").innerHTML=rooms.map(function(r,i){
+  return '<g data-i="'+i+'" style="cursor:pointer"><rect x="'+r.x+'" y="'+r.y+'" width="'+r.w+'" height="'+r.h+'" fill="'+(i===cur?"#ffffff":"#f0eee8")+'" stroke="'+(i===cur?"#d6452f":"#1b1b1a")+'" stroke-width="'+(i===cur?"3":"1.5")+'"/><text x="'+(r.x+12)+'" y="'+(r.y+24)+'" font-size="10" font-family="monospace" fill="'+(i===cur?"#d6452f":"#1b1b1a")+'">0'+(i+1)+'</text><text x="'+(r.x+12)+'" y="'+(r.y+r.h-14)+'" font-size="11" font-family="Georgia,serif" fill="#1b1b1a">'+r.name+'</text></g>'
+ }).join("");
+ document.getElementById("roomList").innerHTML=rooms.map(function(r,i){return '<button class="roombtn '+(i===cur?"on":"")+'" data-i="'+i+'"><b>0'+(i+1)+' · '+r.name+'</b><span class="mono">3 WORKS</span></button>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("#planRooms g, .roombtn"),function(el){el.onclick=function(){cur=+el.getAttribute("data-i");art=0;renderAll()}});
+}
+function renderRoom(){
+ var r=rooms[cur],w=r.works[art];
+ document.getElementById("planLabel").textContent="CURRENTLY: "+r.name.toUpperCase();
+ document.getElementById("roomKicker").textContent=r.kicker;
+ document.getElementById("roomTitle").textContent=r.name;
+ document.getElementById("roomText").textContent=r.text;
+ document.getElementById("artLabel").textContent=w.t+", "+w.a+" ("+w.y+"). "+w.m+" — "+r.name+".";
+ document.getElementById("artgrid").innerHTML=r.works.map(function(w2,i){return '<div class="art '+(i===art?"sel":"")+'" data-i="'+i+'"><div class="frame"><svg viewBox="0 0 200 150" aria-label="'+w2.t+'">'+w2.svg+'</svg></div><div class="artcap"><b>'+w2.t+'</b>'+w2.a+' · '+w2.y+'</div></div>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".art"),function(el){el.onclick=function(){art=+el.getAttribute("data-i");renderRoom()}});
+}
+function renderNotes(){
+ document.getElementById("entryCount").textContent=notes.length+" NOTE"+(notes.length===1?"":"S")+" LEFT ON THE TABLE";
+ document.getElementById("entries").innerHTML=notes.map(function(n){return '<div class="entry"><b>'+n[0]+'</b><span>'+n[1]+'</span></div>'}).join("");
+}
+document.getElementById("prevRoom").onclick=function(){cur=(cur+rooms.length-1)%rooms.length;art=0;renderAll()};
+document.getElementById("nextRoom").onclick=function(){cur=(cur+1)%rooms.length;art=0;renderAll()};
+document.getElementById("guestForm").onsubmit=function(e){e.preventDefault();var nm=document.getElementById("gName").value.trim()||"Anonymous",tx=document.getElementById("gText").value.trim();if(!tx)return;notes.unshift([nm,tx.replace(/</g,"&lt;")]);this.reset();renderNotes()};
+document.querySelectorAll("nav a").forEach(function(a){a.onclick=function(){document.querySelectorAll("nav a").forEach(function(x){x.classList.remove("on")});a.classList.add("on")}});
+function renderAll(){renderPlan();renderRoom();renderNotes()}
+renderAll();
+})();</script>
+</body>
+</html>

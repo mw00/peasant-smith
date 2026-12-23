@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLAZA 88</title>
+<style>
+:root{--cream:#f8f3e8;--ink:#212b33;--teal:#1d8e91;--pink:#e0577a;--gold:#e5a94c;--line:#c9d2cf;--tile:#e3e9e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+header{background:var(--ink);color:var(--cream);border-bottom:5px solid var(--teal);position:sticky;top:0;z-index:10}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:70px;flex-wrap:wrap;padding:10px 0}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:42px;height:42px;background:linear-gradient(135deg,var(--pink) 50%,var(--teal) 50%);display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:-.04em;transform:skew(-6deg)}
+.logo b{display:block;font-size:20px;letter-spacing:.06em}
+.logo small{display:block;font:9px/1.2 "Courier New",monospace;letter-spacing:.22em;color:#9fe0dc}
+nav{display:flex;gap:16px;font:10px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;flex-wrap:wrap}
+nav a:hover{color:#9fe0dc}
+.hero{background:linear-gradient(180deg,#dff1ee,#f8f3e8);border-bottom:3px solid var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;padding:52px 0 46px}
+.kicker{display:inline-block;background:var(--pink);color:#fff;padding:5px 10px;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;margin:0 0 16px}
+h1{font-size:clamp(38px,6.4vw,70px);font-weight:800;letter-spacing:-.05em;line-height:.96;margin:0 0 16px}
+h1 em{font-style:normal;color:var(--teal)}
+.hero p{font-size:15px;max-width:460px;color:#3f5158}
+.btn{display:inline-block;background:var(--pink);color:#fff;border:2px solid var(--ink);padding:11px 20px;font:11px/1 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:4px 4px 0 var(--ink);margin-top:22px}
+.btn:hover{background:var(--teal);transform:translate(1px,1px);box-shadow:3px 3px 0 var(--ink)}
+.hero-art{border:3px solid var(--ink);background:var(--tile);box-shadow:6px 6px 0 var(--ink)}
+.hero-art svg{width:100%;height:auto;display:block}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--ink);background:var(--gold)}
+.strip div{padding:14px 18px;border-right:2px solid var(--ink);font:10px/1.4 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase}
+.strip div:last-child{border:0}
+.strip b{display:block;font-family:"Helvetica Neue",Arial,sans-serif;font-size:19px;letter-spacing:-.02em;text-transform:none}
+section{padding:62px 0}
+.sk{font:10px/1 "Courier New",monospace;letter-spacing:.24em;text-transform:uppercase;color:var(--pink);margin:0 0 10px}
+h2{font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-.04em;margin:0 0 10px}
+.lead{color:#4c5f66;max-width:620px;margin:0 0 24px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;align-items:center}
+input[type=search]{flex:1;min-width:200px;padding:11px 14px;border:2px solid var(--ink);background:#fff;font:13px "Courier New",monospace;color:var(--ink)}
+.fbtn{border:2px solid var(--ink);background:#fff;padding:10px 14px;font:10px/1 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.fbtn.on,.fbtn:hover{background:var(--ink);color:var(--cream)}
+.stores{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.store{border:2px solid var(--ink);background:#fff;padding:0;display:flex;flex-direction:column}
+.store-top{padding:14px 16px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.store-top b{font-size:17px;letter-spacing:-.02em}
+.unit{font:10px/1 "Courier New",monospace;background:var(--teal);color:#fff;padding:5px 7px;letter-spacing:.1em}
+.store-body{padding:14px 16px;flex:1}
+.store-body p{font-size:13px;color:#4c5f66;margin:0 0 10px}
+.store-meta{font:10px/1.6 "Courier New",monospace;letter-spacing:.1em;text-transform:uppercase;color:#7a878b;border-top:1px dashed var(--line);padding-top:10px}
+.badge{display:inline-block;background:var(--gold);color:var(--ink);font:9px/1 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;padding:4px 7px;margin-bottom:8px}
+#count{font:10px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;color:#5c6d72;margin:14px 0 0}
+.events{background:var(--ink);color:var(--cream)}
+.events h2{color:var(--cream)}
+.events .sk{color:#f5b7c7}
+.egrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px}
+.ev{border-top:4px solid var(--teal);padding-top:14px}
+.ev time{font:10px/1 "Courier New",monospace;letter-spacing:.18em;color:#f5b7c7}
+.ev h3{font-size:20px;margin:10px 0 6px}
+.ev p{font-size:13px;color:#c5d3d4;margin:0}
+footer{background:#dfe7e3;border-top:4px solid var(--pink);font-size:13px;padding:38px 0 22px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer h4{font:10px/1 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--pink);margin:0 0 8px}
+.fbot{margin-top:26px;padding-top:12px;border-top:2px solid var(--ink);font:10px/1 "Courier New",monospace;letter-spacing:.14em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr}.stores,.egrid{grid-template-columns:1fr 1fr}.strip{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.stores,.egrid,.fgrid{grid-template-columns:1fr}.hrow{justify-content:flex-start}section{padding:44px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+ <a class="logo" href="#top"><span class="logo-mark">P88</span><span><b>PLAZA 88</b><small>SHOPPING CENTRE · OPENED 1988</small></span></a>
+ <nav aria-label="Primary"><a href="#directory">Directory</a><a href="#events">Events</a><a href="#hours">Hours &amp; Parking</a><a href="#directory">Find a Store</a></nav>
+</div></header>
+<main id="top">
+ <div class="hero"><div class="wrap hero-grid">
+  <div><p class="kicker">1200 West Vale Boulevard · Opening Day 1988</p>
+   <h1>Everything<br><em>under one roof.</em></h1>
+   <p>Three levels of shops, a glass atrium with a fountain that has never been switched off, and the best food court in the county. Free parking for 1,400 cars and a carousel that still runs on Saturdays.</p>
+   <a class="btn" href="#directory">Browse the Directory</a>
+  </div>
+  <div class="hero-art"><svg viewBox="0 0 460 300" aria-hidden="true">
+   <rect width="460" height="300" fill="#cfe4e1"/>
+   <path d="M0 0 L460 0 L460 78 L0 78Z" fill="#b4d8d3"/>
+   <path d="M60 0 L160 78 M230 0 L230 78 M400 0 L300 78" stroke="#8ab9b4" stroke-width="2"/>
+   <rect x="0" y="78" width="460" height="222" fill="#f2eadb"/>
+   <g fill="#e0577a"><rect x="0" y="78" width="118" height="62"/><rect x="342" y="78" width="118" height="62"/></g>
+   <g fill="#1d8e91"><rect x="0" y="140" width="118" height="62"/><rect x="342" y="140" width="118" height="62"/></g>
+   <g fill="#e5a94c"><rect x="0" y="202" width="118" height="98"/><rect x="342" y="202" width="118" height="98"/></g>
+   <path d="M118 160 L210 118 L210 140 L118 182Z" fill="#9fb8b6"/><path d="M342 160 L250 118 L250 140 L342 182Z" fill="#9fb8b6"/>
+   <ellipse cx="230" cy="236" rx="74" ry="26" fill="#7dc1c4"/><ellipse cx="230" cy="230" rx="56" ry="17" fill="#b9e6e5"/>
+   <path d="M230 230 Q230 178 244 150 M230 230 Q230 190 214 162" fill="none" stroke="#eaf8f6" stroke-width="3"/>
+   <g fill="#212b33"><circle cx="176" cy="96" r="5"/><circle cx="286" cy="96" r="5"/><circle cx="176" cy="192" r="5"/><circle cx="286" cy="192" r="5"/></g>
+   <rect x="130" y="84" width="200" height="16" fill="#f8f3e8" stroke="#212b33" stroke-width="2"/>
+  </svg></div>
+ </div>
+ <div class="strip"><div><b>MON–SAT 10–21</b>Mall Hours</div><div><b>SUN 11–18</b>Sunday Hours</div><div><b>62 STORES</b>Three Levels</div><div><b>FREE</b>Parking All Day</div></div>
+ <section id="directory">
+  <div class="wrap"><p class="sk">Store Directory</p><h2>Find What You Came For</h2>
+   <p class="lead">Filter by level or search by name. Unit numbers are posted at every escalator landing and beside the central fountain.</p>
+   <div class="controls">
+    <input type="search" id="q" placeholder="Search stores, e.g. records, shoes, coffee...">
+    <button class="fbtn on" data-l="ALL">All Levels</button><button class="fbtn" data-l="L1">Level 1</button><button class="fbtn" data-l="L2">Level 2</button><button class="fbtn" data-l="L3">Level 3</button>
+   </div>
+   <div class="stores" id="stores"></div>
+   <p id="count" role="status"></p>
+  </div>
+ </section>
+ <section id="events" class="events">
+  <div class="wrap"><p class="sk">At the Plaza</p><h2>Coming Up This Month</h2>
+   <div class="egrid">
+    <article class="ev"><time>SATURDAYS · 11:00–17:00</time><h3>The Atrium Carousel</h3><p>Brass poles, hand-painted horses and two dollars a ride. Located beside the fountain on Level 1.</p></article>
+    <article class="ev"><time>EVERY THURSDAY · 18:30</time><h3>Record Swap in the Concourse</h3><p>Bring three records, take three home. Hosted by Vinyl &amp; Valve, Unit L2-14.</p></article>
+    <article class="ev"><time>15 MAY · 10:00–16:00</time><h3>Spring Craft Market</h3><p>Forty local makers fill the east wing with ceramics, textiles, preserves and small furniture.</p></article>
+   </div>
+  </div>
+ </section>
+ <section id="hours" style="padding-bottom:48px">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+   <div><p class="sk">Hours &amp; Access</p><h2>Plan Your Visit</h2><p style="color:#4c5f66">The mall opens at 10:00 Monday to Saturday and 11:00 on Sunday. All three levels are step-free via the lifts beside the north entrance and the west escalator bank.</p>
+    <p style="font:11px/2 'Courier New',monospace;letter-spacing:.12em;text-transform:uppercase">FOOD COURT — L3 EAST, UNTIL 21:00<br>CINEMA — L3 WEST, LAST SHOW 22:15<br>INFORMATION DESK — L1 FOUNTAIN<br>LOST &amp; FOUND — SECURITY OFFICE, L1</p></div>
+   <div style="border:2px solid var(--ink);background:#fff;padding:20px"><p class="sk" style="color:var(--teal)">Parking &amp; Transit</p><h3 style="font-size:20px;margin:0 0 10px">Getting Here</h3><p style="font-size:14px;color:#4c5f66">Free surface parking surrounds the building; the east lot fills first on Saturdays. Bus routes 14 and 27 stop at Vale Boulevard &amp; Plaza Gate.</p><p style="font-size:14px;color:#4c5f66">Bicycle racks are under the south canopy. Car charging bays are available in Lot B, first come, first served.</p></div>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap">
+ <div class="fgrid"><div><h4>PLAZA 88</h4><p>1200 West Vale Boulevard<br>Vale City, VC 48210</p><p>Information desk: (555) 018-8800</p></div>
+ <div><h4>Directory</h4><p><a href="#directory">Level 1 · Essentials</a><br><a href="#directory">Level 2 · Style &amp; Sound</a><br><a href="#directory">Level 3 · Food &amp; Cinema</a></p></div>
+ <div><h4>Colophon</h4><p>Set in Helvetica Neue &amp; Courier New.</p><p>Established 1988. Atrium fountain dedicated to the town's first mayor.</p></div></div>
+ <div class="fbot"><span>© 1988–2026 Plaza 88 Management</span><span>Shop local · Stay awhile</span></div>
+</div></footer>
+<script>
+(function(){
+  var stores=[
+   {n:'Bell &amp; Beam Coffee',u:'L1-04',l:'L1',c:'Food &amp; Drink',b:'FRESH ROAST',d:'Espresso bar, drip coffee and warm butter croissants baked each morning.'},
+   {n:'Vale Pharmacy',u:'L1-11',l:'L1',c:'Services',b:'',d:'Prescriptions, everyday remedies, film developing and a small stationery counter.'},
+   {n:'Harbor Bookshop',u:'L1-18',l:'L1',c:'Books &amp; Gifts',b:'LOCAL FAVOURITE',d:'Paperbacks, alpine guides, kids\' picture books and a gift wrap desk.'},
+   {n:'Sole &amp; Stitch',u:'L1-22',l:'L1',c:'Apparel',b:'',d:'Walking shoes, leather repair and a boot-fitting bench at the back.'},
+   {n:'Vinyl &amp; Valve',u:'L2-14',l:'L2',c:'Books &amp; Gifts',b:'SINCE 1989',d:'New and used records, turntables, cassettes and Thursday swap nights.'},
+   {n:'Northline Denim',u:'L2-03',l:'L2',c:'Apparel',b:'',d:'Workwear, denim alterations and heavy cotton jackets for every season.'},
+   {n:'Camera Corner',u:'L2-17',l:'L2',c:'Services',b:'',d:'Film cameras, lenses, photo printing and same-day passport portraits.'},
+   {n:'Mira Optical',u:'L2-26',l:'L2',c:'Services',b:'',d:'Frames, contact lens fittings and an on-site optician five days a week.'},
+   {n:'Golden Wok',u:'L3-02',l:'L3',c:'Food &amp; Drink',b:'FOOD COURT',d:'Noodle bowls, dumplings and chili oil made in house since opening day.'},
+   {n:'Pizzeria Romano',u:'L3-08',l:'L3',c:'Food &amp; Drink',b:'FOOD COURT',d:'Thin-crust slices, garlic knots and a family-sized takeaway counter.'},
+   {n:'Palace Cinema 4',u:'L3-20',l:'L3',c:'Entertainment',b:'4 SCREENS',d:'First-run films, Saturday matinees and a concession stand with real butter.'},
+   {n:'Sugar &amp; Spoon',u:'L3-15',l:'L3',c:'Food &amp; Drink',b:'FOOD COURT',d:'Soft serve, milkshakes, cookies and an unreasonable variety of sundaes.'}
+  ];
+  var level='ALL';
+  var box=document.getElementById('stores');
+  function render(){
+    var q=document.getElementById('q').value.toLowerCase().trim();
+    var items=stores.filter(function(s){return (level==='ALL'||s.l===level)&&(!q||(s.n+' '+s.c+' '+s.d+' '+s.u+' '+s.b).toLowerCase().indexOf(q)>-1)});
+    box.innerHTML=items.map(function(s){return '<article class="store"><div class="store-top"><b>'+s.n+'</b><span class="unit">'+s.u+'</span></div><div class="store-body">'+(s.b?'<span class="badge">'+s.b+'</span>':'')+'<p>'+s.d+'</p><div class="store-meta">LEVEL '+s.l+' · '+s.c+'<br>OPEN DAILY DURING MALL HOURS</div></div></article>'}).join('');
+    document.getElementById('count').textContent='Showing '+items.length+' of '+stores.length+' stores · Ask at the L1 information desk for directions.';
+  }
+  document.getElementById('q').addEventListener('input',render);
+  document.querySelectorAll('.fbtn').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.fbtn').forEach(function(x){x.classList.remove('on')});b.classList.add('on');level=b.getAttribute('data-l');render();
+  })});
+  render();
+})();
+</script>
+</body>
+</html>

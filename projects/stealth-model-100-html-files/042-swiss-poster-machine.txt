@@ -1,5 +1,0 @@
-TITLE: Swiss Poster Machine
-PROMPT: Create a poster generator that obeys the discipline of the International Typographic Style: twelve columns, sixteen rows, flush-left sans serif, hairline rules, asymmetric mass, and one shock of signal color. Every click should recompose a complete printed sheet from scratch, as if a tireless compositor were resetting the blocks by hand. Include registration crosses, a barcode of ticks, and a palette switch.
-DESCRIPTION: A DOM grid compositor that places typographic blocks, color fields, SVG circles and hatched bars into a strict 12×16 modular poster with seeded variation.
-TECHNIQUES: modular grid, Swiss typography, seeded generative layout, registration marks, inline SVG geometry
-INTERACTION: Click the poster or press Space to generate a new composition; press P or use the Palette button to cycle colorways.

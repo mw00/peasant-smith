@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunday Supply</title>
+<style>
+:root{--kraft:#f2e9d8;--paper:#faf6ec;--ink:#243326;--forest:#2d4a35;--tomato:#c94a32;--muted:#6b6a5a;--line:#d8ceba;--ochre:#d6a04a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--kraft);color:var(--ink);font:15px/1.6 Georgia,"Times New Roman",serif}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{border-bottom:2px solid var(--forest);background:var(--kraft);position:sticky;top:0;z-index:20}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:66px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:400 22px Georgia,serif}
+.brand .basket{width:26px;height:26px;border:1.5px solid var(--tomato);border-radius:3px 3px 8px 8px;display:grid;place-items:center;font-size:13px;color:var(--tomato)}
+.navlinks{display:flex;gap:22px;font:700 11px -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);flex-wrap:wrap}
+.navlinks a:hover{color:var(--tomato)}
+.btn{border:1.5px solid var(--forest);background:var(--forest);color:#fff;padding:10px 17px;font:700 11px -apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.btn:hover{background:var(--tomato);border-color:var(--tomato)}
+.hero{padding:58px 0 44px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.kicker{font:700 10px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--tomato);margin-bottom:14px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.12;margin:0}
+h1{font-size:clamp(38px,5.2vw,64px)}h1 em{font-style:italic;color:var(--tomato)}
+.lead{font-size:16px;color:#505244;margin:18px 0 26px;max-width:48ch}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.market-note{border:1px solid var(--line);background:var(--paper);padding:22px;box-shadow:5px 5px 0 #e0d5be;transform:rotate(1deg)}
+.market-note .stamp{display:inline-block;border:2px solid var(--tomato);color:var(--tomato);font:700 10px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;transform:rotate(-3deg);margin-bottom:12px}
+.market-note h2{font-size:25px;margin-bottom:8px}
+.market-note p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.market-note .rows{border-top:1px dashed var(--line);padding-top:10px;font-size:12px}
+.market-note .rows div{display:flex;justify-content:space-between;padding:3px 0}
+section{padding:62px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+h2{font-size:clamp(28px,3.5vw,42px)}
+.sec-head p{color:var(--muted);max-width:40ch;font-size:14px;margin:0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.search{border:1px solid var(--line);background:var(--paper);padding:9px 12px;min-width:200px;outline:none}
+.search:focus{border-color:var(--forest)}
+.cats{display:flex;gap:6px;flex-wrap:wrap}
+.cats button{border:1px solid var(--line);background:var(--paper);padding:8px 13px;font:700 11px -apple-system,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cats button.on{background:var(--tomato);border-color:var(--tomato);color:#fff}
+.stalls{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stall{border:1px solid var(--line);background:var(--paper);cursor:pointer;transition:transform .18s}
+.stall:hover{transform:translateY(-2px)}
+.stall-art{height:120px;display:grid;place-items:center;border-bottom:1px solid var(--line);position:relative}
+.sa1{background:#e7dcc1}.sa2{background:#dce4d2}.sa3{background:#e9d6c6}.sa4{background:#e3dcc9}.sa5{background:#d9dfd7}.sa6{background:#e8d9cf}
+.stall-art .pin{position:absolute;top:10px;right:10px;background:var(--forest);color:#fff;font:700 10px ui-monospace,monospace;padding:3px 7px;border-radius:99px}
+.stall-art svg{width:110px;height:80px}
+.stall-body{padding:15px}
+.stall-body .cat{font:700 9px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--tomato)}
+.stall-body h3{font-size:21px;margin:5px 0 4px}.stall-body p{font-size:12px;color:var(--muted);margin:0}
+.map-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:start}
+.map-box{border:1px solid var(--line);background:#f5eedf;padding:14px}
+.map-box svg{width:100%;height:auto;display:block}
+.info-box{border-top:3px solid var(--tomato);padding-top:14px}
+.info-box h3{font-size:24px;margin:8px 0}.info-box p{font-size:13px;color:var(--muted)}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.ib{border:1px solid var(--line);background:var(--paper);padding:16px}
+.ib b{display:block;font:700 10px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--tomato);margin-bottom:8px}
+.ib span{font-size:13px;color:var(--muted)}
+.newsletter{background:var(--forest);color:var(--paper);padding:56px 0}
+.newsletter h2{font-size:clamp(28px,4vw,44px);margin-bottom:10px}
+.newsletter p{color:#c9d6c9;max-width:52ch;margin:0 0 22px;font-size:14px}
+.nl-form{display:flex;gap:10px;flex-wrap:wrap;max-width:520px}
+.nl-form input{flex:1;min-width:200px;border:1px solid #6f8a75;background:#233b2a;color:#fff;padding:11px 13px;outline:none}
+.nl-form .btn{background:var(--ochre);border-color:var(--ochre);color:#231e14}
+#nl-note{margin-top:12px;color:var(--ochre);font-size:13px;min-height:18px}
+footer{background:#1b2a1f;color:#b5c2b6;padding:36px 0;font-size:12px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;padding-bottom:22px;border-bottom:1px solid #354c3a}
+.foot h4{color:var(--paper);font:700 10px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+.foot a{display:block;margin:6px 0}.foot-b{padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:rgba(28,42,30,.65);display:none;place-items:center;padding:18px;z-index:60}
+.modal.open{display:grid}
+.mbox{background:var(--paper);border:2px solid var(--forest);max-width:500px;width:100%;padding:24px;position:relative}
+.mbox .close{position:absolute;top:12px;right:12px;border:1px solid var(--line);background:none;padding:5px 9px}
+.mbox h3{font-size:28px;margin:8px 0}.mbox p{font-size:14px;color:var(--muted)}
+.mbox .meta{font:700 10px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--tomato);border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+@media(max-width:960px){.hero-grid,.map-layout{grid-template-columns:1fr}.stalls{grid-template-columns:1fr 1fr}.info-grid{grid-template-columns:1fr}.foot{grid-template-columns:1fr}}
+@media(max-width:600px){.wrap{padding:0 18px}.nav{min-height:auto;padding:12px 0}.navlinks{order:3;width:100%;gap:12px}.hero{padding:36px 0 28px}.stalls{grid-template-columns:1fr}.market-note{transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#top" class="brand"><span class="basket">✿</span>Sunday Supply</a>
+  <nav class="navlinks" aria-label="Primary"><a href="#stalls">Stalls</a><a href="#map">Market map</a><a href="#info">Market info</a><a href="#newsletter">Letter</a></nav>
+  <a href="#stalls" class="btn">Browse stalls</a>
+</div></header>
+
+<main id="top">
+  <section class="hero"><div class="wrap hero-grid">
+    <div><div class="kicker">Every Sunday · 08:30–14:00 · Mill Yard</div><h1>Good things, <em>made nearby</em> and sold face to face.</h1><p class="lead">Twenty-eight regular stalls in the old mill yard: sourdough still warm from the oven, cut flowers, late-season vegetables, small-batch coffee, hand-thrown bowls and neighbors who remember your name.</p><div class="hero-actions"><a class="btn" href="#stalls">Meet the vendors</a><a href="#map" style="font:700 11px -apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--tomato);padding-bottom:3px">Find a stall ↓</a></div></div>
+    <div class="market-note"><span class="stamp">RAIN OR SHINE</span><h2>This Sunday, 11 October</h2><p>Autumn apples have arrived, the flower tents are full of dahlias, and the coffee cart is back beside the east gate.</p><div class="rows"><div><span>Open</span><b>08:30 – 14:00</b></div><div><span>Location</span><b>Mill Yard, Canal Road</b></div><div><span>Entry</span><b>Free · Dogs welcome</b></div><div><span>Regular stalls</span><b>28 of 32 trading</b></div></div></div>
+  </div></section>
+
+  <section id="stalls"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">01 / Who's trading</div><h2>Stall directory</h2></div><p>Filter by what you're after, or click a card for the vendor's note and pitch number.</p></div>
+    <div class="tools"><input class="search" id="s-search" type="search" placeholder="Search vendors or products…"><div class="cats" id="cats"></div></div>
+    <div class="stalls" id="stall-cards"></div>
+  </div></section>
+
+  <section id="map" style="background:#f7f0e2"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">02 / Find your pitch</div><h2>Market map</h2></div><p>Click a numbered pitch on the plan to see who is trading there.</p></div>
+    <div class="map-layout">
+      <div class="map-box"><svg id="market-map" viewBox="0 0 620 340" role="img" aria-label="Sunday Supply market stall map"></svg></div>
+      <div><div class="info-box"><div class="kicker">Pitch detail</div><h3 id="m-title">Pitch 04 · Hearth &amp; Crumb</h3><p id="m-desc">Sourdough, seeded rye and butter buns baked in a wood-fired oven on Friday night.</p></div>
+        <div style="margin-top:18px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px"><b style="color:var(--ink)">Getting here</b><br>Canal Road tram stop, 4 min walk · Cycle racks by the east gate · Free two-hour car park behind the mill on Lower Wharf.</div>
+      </div>
+    </div>
+    <div class="info-grid" id="info">
+      <div class="ib"><b>Hours &amp; season</b><span>Every Sunday, 08:30–14:00<br>All year, including bank holidays<br>Christmas extra market: 13 Dec</span></div>
+      <div class="ib"><b>Bring a bag</b><span>We charge 20p for a paper bag and keep a box of clean reused containers at the info tent.</span></div>
+      <div class="ib"><b>Trade with us</b><span>Stall fees start at £22. We prioritise makers from within thirty miles. Apply at the info tent.</span></div>
+    </div>
+  </div></section>
+
+  <section class="newsletter" id="newsletter"><div class="wrap">
+    <div class="kicker" style="color:var(--ochre)">The Sunday Letter</div><h2>What's ripe, who's new, and when the carrots run out.</h2><p>One short note each Friday with stall news, seasonal produce and the occasional recipe from our vendors. No spam, ever.</p>
+    <form class="nl-form" id="nl-form"><input required type="email" id="nl-email" placeholder="your@email.com"><button class="btn" type="submit">Subscribe</button></form>
+    <div id="nl-note" role="status"></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><div class="foot">
+  <div><div class="brand" style="color:var(--paper);margin-bottom:12px"><span class="basket">✿</span>Sunday Supply</div><p style="margin:0;max-width:36ch">A weekly neighbourhood market in the old mill yard, bringing growers, bakers and makers together since 2016.</p></div>
+  <div><h4>Market</h4><a href="#stalls">Stall directory</a><a href="#map">Market map</a><a href="#info">Market info</a></div>
+  <div><h4>Contact</h4><a href="#info">Mill Yard, Canal Road</a><a href="#newsletter">hello@sundaysupply.example</a><a href="#info">Stallholder applications</a></div>
+</div><div class="foot-b"><span>© 2026 Sunday Supply Market Cooperative</span><span>28 regular stalls · Every Sunday · Rain or shine</span></div></div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox"><button class="close" id="m-close">Close ×</button><div class="kicker" id="v-cat"></div><h3 id="v-name"></h3><p id="v-desc"></p><div class="meta" id="v-meta"></div></div></div>
+<script>
+(function(){
+  var STALLS=[
+    {id:4,n:'Hearth & Crumb',cat:'Bakery',x:'Sourdough, seeded rye and butter buns baked in a wood-fired oven on Friday night.',from:'Canal Road Bakery',good:'Country loaf · £5.50',art:'bread'},
+    {id:7,n:'Fern & Stem',cat:'Flowers',x:'Seasonal cut flowers and small posies gathered from a half-acre cutting patch north of town.',from:'Moss-side Flower Farm',good:'Dahlia bucket · £12',art:'flower'},
+    {id:9,n:'Orchard Row',cat:'Produce',x:'Heritage apples, quinces, late plums and a rotating crate of whatever the orchard is ready to part with.',from:'Alden Family Orchard',good:'Mixed apple bag · £6',art:'apple'},
+    {id:12,n:'Kettle & Bean',cat:'Coffee',x:'Filter coffee, hot chocolate and a small tray of cardamom buns poured from a converted horse box.',from:'Kettle & Bean Roasters',good:'Flat white · £3.20',art:'cup'},
+    {id:15,n:'Clay & Ash',cat:'Craft',x:'Hand-thrown stoneware mugs, bowls and planters fired in a small wood kiln two miles away.',from:'Mara Ellis Ceramics',good:'Breakfast bowl · £22',art:'bowl'},
+    {id:18,n:'Greenhouse Co-op',cat:'Produce',x:'Salad leaves, herbs, courgettes and tomatoes picked the morning of the market by six growers.',from:'North Allotment Co-op',good:'Salad box · £7',art:'leaf'}
+  ];
+  var cat='All',query='',pitch=4;
+  function svgFor(k){
+    if(k==='bread')return '<svg viewBox="0 0 110 80"><ellipse cx="55" cy="55" rx="40" ry="18" fill="#c79254" stroke="#6e4d2c" stroke-width="2"/><path d="M28 46 Q40 30 55 42 Q70 28 82 46" stroke="#6e4d2c" stroke-width="2" fill="none"/><path d="M38 42 L44 34 M55 42 L61 34 M70 42 L76 34" stroke="#f2e9d8" stroke-width="2"/></svg>';
+    if(k==='flower')return '<svg viewBox="0 0 110 80"><path d="M55 72 V34" stroke="#2d4a35" stroke-width="2.5"/><circle cx="55" cy="28" r="10" fill="#c94a32"/><circle cx="43" cy="36" r="9" fill="#d6a04a"/><circle cx="67" cy="36" r="9" fill="#c94a32"/><circle cx="55" cy="44" r="8" fill="#d97c62"/><path d="M55 58 Q38 54 34 64 Q48 66 55 58Z" fill="#2d4a35"/></svg>';
+    if(k==='apple')return '<svg viewBox="0 0 110 80"><path d="M55 28 C35 20 26 38 34 56 C40 70 50 68 55 64 C60 68 70 70 76 56 C84 38 75 20 55 28Z" fill="#c94a32" stroke="#7a2d20" stroke-width="2"/><path d="M55 28 Q56 16 64 14" stroke="#5a432c" stroke-width="2.5" fill="none"/><path d="M57 22 Q68 14 74 22 Q64 28 57 22Z" fill="#2d4a35"/></svg>';
+    if(k==='cup')return '<svg viewBox="0 0 110 80"><rect x="32" y="26" width="40" height="36" rx="4" fill="#faf6ec" stroke="#2d4a35" stroke-width="2"/><path d="M72 34 Q88 34 88 45 Q88 56 72 56" stroke="#2d4a35" stroke-width="2.5" fill="none"/><path d="M42 20 Q46 14 42 10 M56 20 Q60 14 56 10" stroke="#8c8374" stroke-width="1.5" fill="none"/><rect x="36" y="30" width="32" height="10" fill="#7a4b30"/></svg>';
+    if(k==='bowl')return '<svg viewBox="0 0 110 80"><path d="M24 36 H86 Q82 66 55 68 Q28 66 24 36Z" fill="#a87858" stroke="#5c412e" stroke-width="2"/><ellipse cx="55" cy="36" rx="31" ry="7" fill="#d6b08d" stroke="#5c412e" stroke-width="2"/></svg>';
+    return '<svg viewBox="0 0 110 80"><path d="M55 70 Q28 50 34 28 Q52 26 55 44 Q58 26 76 28 Q82 50 55 70Z" fill="#5c8a5e" stroke="#2d4a35" stroke-width="2"/><path d="M55 70 V40" stroke="#2d4a35" stroke-width="2"/></svg>';
+  }
+  function renderStalls(){
+    var cats=['All','Bakery','Flowers','Produce','Coffee','Craft'];
+    document.getElementById('cats').innerHTML=cats.map(function(c){
+      return '<button class="'+(c===cat?'on':'')+'" data-c="'+c+'">'+c.toUpperCase()+'</button>';
+    }).join('');
+    document.querySelectorAll('[data-c]').forEach(function(b){b.addEventListener('click',function(){cat=b.getAttribute('data-c');renderStalls()})});
+    var list=STALLS.filter(function(s){return (cat==='All'||s.cat===cat)&&(!query||(s.n+' '+s.cat+' '+s.x+' '+s.good).toLowerCase().indexOf(query)>-1)});
+    document.getElementById('stall-cards').innerHTML=list.map(function(s){
+      return '<article class="stall" data-s="'+STALLS.indexOf(s)+'"><div class="stall-art sa'+(STALLS.indexOf(s)+1)+'"><span class="pin">Pitch '+s.id+'</span>'+svgFor(s.art)+'</div><div class="stall-body"><span class="cat">'+s.cat+'</span><h3>'+s.n+'</h3><p>'+s.x+'</p></div></article>';
+    }).join('')||'<p style="color:var(--muted)">No stalls match that search yet — try another word.</p>';
+    document.querySelectorAll('[data-s]').forEach(function(c){c.addEventListener('click',function(){
+      var s=STALLS[Number(c.getAttribute('data-s'))];
+      document.getElementById('v-cat').textContent=s.cat+' · Pitch '+s.id;
+      document.getElementById('v-name').textContent=s.n;
+      document.getElementById('v-desc').textContent=s.x;
+      document.getElementById('v-meta').textContent=s.from+' · '+s.good+' · Trading every Sunday';
+      modal.classList.add('open');
+    })});
+  }
+  function renderMap(){
+    var s='<rect x="10" y="10" width="600" height="320" rx="6" fill="#faf6ec" stroke="#2d4a35" stroke-width="1.5"/>';
+    s+='<rect x="10" y="10" width="600" height="30" fill="#e6dbc4"/><text x="24" y="30" font="10px monospace" fill="#2d4a35">CANAL ROAD · EAST GATE →</text>';
+    s+='<rect x="30" y="58" width="230" height="150" fill="#ece3cd" stroke="#c8bda4"/><text x="40" y="76" font="10px monospace" fill="#6b6a5a">BAKERY &amp; PRODUCE ROW</text>';
+    s+='<rect x="280" y="58" width="310" height="150" fill="#e4eadb" stroke="#c8d2bc"/><text x="290" y="76" font="10px monospace" fill="#6b6a5a">FLOWERS · CRAFT · COFFEE</text>';
+    s+='<rect x="30" y="224" width="560" height="90" fill="#efe8d8" stroke="#c8bda4"/><text x="40" y="244" font="10px monospace" fill="#6b6a5a">INFO TENT · SEATING · REUSED CONTAINERS · WEST GATE</text>';
+    STALLS.forEach(function(st,i){
+      var col=i%3,row=Math.floor(i/3),x=i<3?44+col*72:296+col*94,y=92+row*44;
+      s+='<g data-p="'+st.id+'" style="cursor:pointer"><rect x="'+x+'" y="'+y+'" width="62" height="34" fill="'+(st.id===pitch?'#c94a32':'#f2e9d8')+'" stroke="'+(st.id===pitch?'#c94a32':'#2d4a35')+'" stroke-width="'+(st.id===pitch?2:1)+'"/><text x="'+(x+7)+'" y="'+(y+21)+'" font="10px monospace" font-weight="bold" fill="'+(st.id===pitch?'#fff':'#2d4a35')+'">'+st.id+'</text></g>';
+    });
+    document.getElementById('market-map').innerHTML=s;
+    document.querySelectorAll('[data-p]').forEach(function(g){g.addEventListener('click',function(){
+      var id=Number(g.getAttribute('data-p')),st=STALLS.find(function(x){return x.id===id});
+      pitch=id;document.getElementById('m-title').textContent='Pitch '+st.id+' · '+st.n;
+      document.getElementById('m-desc').textContent=st.x+' — '+st.good+'.';
+      renderMap();
+    })});
+  }
+  document.getElementById('s-search').addEventListener('input',function(e){query=e.target.value.trim().toLowerCase();renderStalls()});
+  document.getElementById('nl-form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('nl-note').textContent='You are on the list — the next Sunday Letter arrives Friday at 09:00.';this.reset()});
+  document.getElementById('m-close').addEventListener('click',function(){modal.classList.remove('open')});
+  modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open')});
+  renderStalls();renderMap();
+})();
+</script>
+</body>
+</html>
