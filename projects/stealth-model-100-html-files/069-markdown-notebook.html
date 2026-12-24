@@ -5,163 +5,236 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Folio</title>
 <style>
-:root{--paper:#f8f6f0;--card:#fffef9;--ink:#2c302c;--muted:#737b73;--line:#dcdacf;--sage:#52705e;--rust:#b25f42}
+:root{--bg:#121417;--chrome:#1a1d22;--panel:#1d2026;--panel2:#171a1f;--line:#303540;--line2:#3d4451;--txt:#e4e7ec;--dim:#8b94a3;--amber:#f0b45c;--mint:#78d6a8;--lilac:#b79cff;--rose:#f0837a;--blue:#79b8f3}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
-.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-header{background:var(--card);border-bottom:1px solid var(--ink)}
-.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
-.brand svg{width:34px;height:32px}
-.brand b{font-size:1.5rem;font-weight:400;letter-spacing:.02em}
-.brand small{display:block;font-family:ui-monospace,monospace;font-size:.6rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
-nav{display:flex;gap:22px;flex-wrap:wrap}
-nav a{text-decoration:none;color:var(--ink);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-family:ui-monospace,monospace;border-bottom:2px solid transparent;padding-bottom:3px}
-nav a:hover,nav a.on{border-color:var(--sage);color:var(--sage)}
-.hero{padding:34px 0 26px;border-bottom:1px solid var(--line)}
-.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:end}
-.kicker{color:var(--rust)}
-h1{font-size:clamp(2.2rem,5.5vw,3.5rem);font-weight:400;line-height:1.05;margin:8px 0 10px;letter-spacing:-.02em}
-.lead{color:var(--muted);max-width:56ch;margin:0}
-.hero-stats{display:flex;gap:20px;flex-wrap:wrap;justify-content:flex-end}
-.hero-stats div{border-left:2px solid var(--sage);padding-left:12px}
-.hero-stats b{display:block;font-family:ui-monospace,monospace;font-size:1.35rem;font-weight:400}
-.hero-stats span{color:var(--muted)}
-section{padding:28px 0;border-bottom:1px solid var(--line)}
-.app{display:grid;grid-template-columns:270px 1fr;gap:18px;align-items:start}
-.side{background:var(--card);border:1px solid var(--line);padding:14px}
-.side-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.side h2{font-size:1.05rem;font-weight:400;margin:0}
-.newbtn{background:var(--sage);border:1px solid var(--sage);color:#fff;padding:6px 10px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.64rem;letter-spacing:.08em;text-transform:uppercase}
-.search{width:100%;background:var(--paper);border:1px solid var(--line);padding:7px 10px;font-family:Georgia,serif;font-size:.85rem;color:var(--ink);margin-bottom:10px}
-.tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
-.tag{background:var(--paper);border:1px solid var(--line);padding:3px 7px;font-family:ui-monospace,monospace;font-size:.62rem;cursor:pointer;color:var(--muted)}
-.tag.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.nlist{max-height:420px;overflow-y:auto}
-.nitem{border-top:1px solid var(--line);padding:9px 4px;cursor:pointer}
-.nitem:hover{background:var(--paper)}
-.nitem.on{border-left:3px solid var(--rust);padding-left:8px}
-.nitem b{display:block;font-size:.94rem;font-weight:400}
-.nitem small{color:var(--muted);font-family:ui-monospace,monospace;font-size:.62rem}
-.editor{background:var(--card);border:1px solid var(--line)}
-.ehead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.ehead input{border:none;background:none;font-family:Georgia,serif;font-size:1.15rem;color:var(--ink);flex:1;min-width:150px;outline:none}
-.split{display:grid;grid-template-columns:1fr 1fr}
-.pane{padding:16px;min-height:360px}
-.pane:first-child{border-right:1px solid var(--line)}
-.pane h3{font-family:ui-monospace,monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
-textarea{width:100%;height:330px;resize:vertical;border:none;background:none;outline:none;font-family:ui-monospace,monospace;font-size:.82rem;line-height:1.65;color:var(--ink)}
-#preview{font-size:.94rem;overflow-wrap:anywhere}
-#preview h1,#preview h2,#preview h3{font-weight:400;line-height:1.2;margin:.8em 0 .3em}
-#preview h1{font-size:1.6em}#preview h2{font-size:1.3em}#preview h3{font-size:1.1em}
-#preview p{margin:.5em 0}
-#preview blockquote{border-left:3px solid var(--sage);margin:.8em 0;padding:2px 12px;color:var(--muted);font-style:italic}
-#preview code{background:#eceae0;padding:1px 4px;font-family:ui-monospace,monospace;font-size:.85em}
-#preview ul{padding-left:20px}
-#preview hr{border:none;border-top:1px solid var(--line);margin:16px 0}
-#preview a{color:var(--sage)}
-.etags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
-.etags input{border:1px solid var(--line);background:var(--paper);padding:4px 8px;font-family:ui-monospace,monospace;font-size:.68rem;width:150px}
-.saved{color:var(--sage);margin-left:auto}
-.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.gcard{background:var(--card);border:1px solid var(--line);padding:16px}
-.gcard h3{font-size:1.05rem;font-weight:400;margin:0 0 6px}
-.gcard p{font-size:.85rem;color:var(--muted);margin:0}
-.gcard code{font-family:ui-monospace,monospace;background:#eceae0;padding:1px 4px;color:var(--ink)}
-footer{background:var(--ink);color:#d4d4cb;padding:28px 0;font-size:.82rem}
-.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
-.foot b{font-weight:400;font-size:1.15rem}.foot a{color:#d4d4cb;text-decoration:none;display:block;margin:5px 0}.foot p{margin:8px 0}
-@media(max-width:900px){.app{grid-template-columns:1fr}.split{grid-template-columns:1fr}.pane:first-child{border-right:none;border-bottom:1px solid var(--line)}.guide,.foot{grid-template-columns:1fr}.hero-stats{justify-content:flex-start}}
-@media(max-width:480px){.wrap{padding:0 15px}.mast{padding:12px 0}nav{gap:12px}.hero{padding:24px 0}.pane{padding:12px}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit}
+a{color:inherit;text-decoration:none}
+.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,"Courier New",monospace}
+.shell{max-width:1440px;margin:0 auto;padding:18px 20px 40px}
+.titlebar{background:var(--chrome);border:1px solid var(--line);border-bottom:0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.dots{display:flex;gap:7px;align-items:center}
+.dots i{width:11px;height:11px;border-radius:50%;display:block;background:#3c424e}
+.dots i:first-child{background:#e06c65}.dots i:nth-child(2){background:#e2b25e}.dots i:nth-child(3){background:#66bd86}
+.appname{font-weight:700;letter-spacing:.14em;font-size:11px;text-transform:uppercase;color:#c8d0dc}
+.winhint{font-size:11px;color:var(--dim);letter-spacing:.06em}
+.viewbar{display:none;gap:6px}
+.viewbar button{border:1px solid var(--line2);background:transparent;color:var(--dim);padding:5px 11px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.viewbar button.on{background:var(--amber);border-color:var(--amber);color:#121417;font-weight:700}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);background:var(--panel);border:1px solid var(--line);min-height:620px;height:calc(100vh - 118px);max-height:780px}
+.rail{background:var(--panel2);border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.rail-head{padding:14px 14px 10px;border-bottom:1px solid var(--line)}
+.rail-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}
+.rail-title b{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#d5dce6}
+.newbtn{background:var(--amber);color:#121417;border:0;padding:5px 10px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.newbtn:hover{background:#ffd08a}
+.search{width:100%;background:#101216;border:1px solid var(--line);color:var(--txt);padding:8px 10px;font-size:12px;outline:none}
+.search:focus{border-color:var(--amber)}
+.tags{display:flex;gap:5px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line)}
+.tag{border:1px solid var(--line2);background:transparent;color:var(--dim);padding:3px 8px;font-size:10px;letter-spacing:.07em;text-transform:uppercase;cursor:pointer}
+.tag:hover{color:var(--txt);border-color:var(--amber)}
+.tag.on{background:#2b2f39;border-color:var(--amber);color:var(--amber)}
+.nlist{overflow-y:auto;flex:1}
+.nitem{padding:12px 14px;border-bottom:1px solid #262b33;cursor:pointer;border-left:3px solid transparent}
+.nitem:hover{background:#1e222a}
+.nitem.on{background:#232832;border-left-color:var(--amber)}
+.nitem b{display:block;font-size:13px;font-weight:600;color:#eef1f6;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nitem .meta{font-size:10px;color:var(--dim);letter-spacing:.05em;display:flex;justify-content:space-between;gap:8px}
+.nitem .meta em{color:var(--mint);font-style:normal}
+.rail-foot{padding:10px 14px;border-top:1px solid var(--line);font-size:10px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;min-height:0}
+.pane{display:flex;flex-direction:column;min-width:0;min-height:0}
+.pane.editor{border-right:1px solid var(--line);background:#191c22}
+.pane.preview{background:#20242b}
+.pane-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 15px;border-bottom:1px solid var(--line);background:var(--chrome);flex:none}
+.pane-head b{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.pane-head .dot{width:6px;height:6px;border-radius:50%;background:var(--mint);display:inline-block;margin-right:7px}
+.pane-head .dot.a{background:var(--amber)}
+.doc-title{width:100%;border:0;border-bottom:1px solid var(--line);background:#1b1e24;color:#f2f4f8;font-size:17px;font-weight:600;padding:11px 16px;outline:none;flex:none}
+.doc-title:focus{border-bottom-color:var(--amber)}
+.code-wrap{position:relative;flex:1;min-height:240px;overflow:hidden}
+.code-wrap pre,.code-wrap textarea{position:absolute;inset:0;margin:0;padding:16px 18px;font:12.5px/1.8 ui-monospace,"SFMono-Regular",Consolas,"Courier New",monospace;white-space:pre-wrap;overflow-wrap:break-word;border:0;letter-spacing:0;tab-size:2}
+.code-wrap pre{pointer-events:none;color:#c9d1dc;overflow:auto}
+.code-wrap textarea{width:100%;height:100%;background:transparent;color:transparent;caret-color:var(--amber);resize:none;outline:none;overflow:auto}
+.tok-h{color:var(--amber);font-weight:700}
+.tok-b{color:var(--lilac);font-weight:700}
+.tok-i{color:var(--blue);font-style:italic}
+.tok-c{color:var(--mint);background:#26332f;padding:0 3px}
+.tok-q{color:var(--rose)}
+.tok-m{color:var(--dim)}
+.tok-r{color:var(--amber);letter-spacing:.2em}
+#preview{padding:18px 22px 26px;overflow-y:auto;flex:1;font-size:14px;color:#d5dce5}
+#preview h1{font-size:25px;line-height:1.2;margin:0 0 12px;color:#f6f8fb;letter-spacing:-.01em}
+#preview h2{font-size:19px;margin:20px 0 8px;color:#f0b45c;border-bottom:1px solid #343b46;padding-bottom:5px}
+#preview h3{font-size:15px;margin:16px 0 6px;color:#b79cff;text-transform:uppercase;letter-spacing:.08em}
+#preview p{margin:0 0 12px}
+#preview strong,#preview li strong{color:#fff;font-weight:700;background:none}
+#preview em{color:#9fc9f5}
+#preview code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#2d333d;color:#78d6a8;padding:2px 5px}
+#preview blockquote{margin:14px 0;padding:8px 14px;border-left:3px solid var(--amber);background:#2a2e37;color:#c9d1dc;font-style:italic}
+#preview ul{padding-left:20px;margin:8px 0 14px}
+#preview li{margin:4px 0}
+#preview li::marker{color:var(--amber)}
+#preview hr{border:0;border-top:1px solid #3a414d;margin:20px 0}
+.status{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 15px;border-top:1px solid var(--line);background:var(--chrome);font-size:10px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.status .sep{color:#454d5b}
+.status .ok{color:var(--mint);margin-left:auto}
+.taginput{background:#101216;border:1px solid var(--line);color:var(--txt);padding:3px 7px;font-size:10px;width:118px;outline:none}
+.taginput:focus{border-color:var(--amber)}
+.lower{max-width:1440px;margin:0 auto;padding:30px 20px 0;display:grid;grid-template-columns:1.2fr .8fr;gap:26px;border-top:1px solid #262b33;margin-top:22px}
+.lower h2{margin:0 0 8px;font-size:20px;letter-spacing:-.01em;color:#e9edf3}
+.lower p{margin:0;color:#8993a2;font-size:13px;max-width:60ch}
+.keys{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.key{border:1px solid var(--line);background:var(--panel);padding:10px 12px;font-size:12px;color:#c5ceda}
+.key code{background:#2b303a;color:var(--amber);padding:2px 5px;font-size:11px;margin-right:6px}
+footer{border-top:1px solid #262b33;color:#6e7887;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:18px 20px}
+@media(max-width:1080px){.app{grid-template-columns:210px 1fr}.workspace{grid-template-columns:1fr 1fr}.lower{grid-template-columns:1fr}}
+@media(max-width:820px){.viewbar{display:flex}.winhint{display:none}.app{grid-template-columns:1fr;height:auto;max-height:none;min-height:0}.rail,.pane.editor,.pane.preview{display:none}.app[data-view="notes"] .rail{display:flex;min-height:460px}.app[data-view="write"] .pane.editor{display:flex}.app[data-view="preview"] .pane.preview{display:flex}.pane.editor{border-right:0}.code-wrap{min-height:420px}.workspace{display:block}}
+@media(max-width:520px){.shell{padding:10px 10px 24px}.titlebar{padding:8px 10px}.appname{font-size:10px}.keys{grid-template-columns:1fr}.doc-title{font-size:15px}}
 </style>
 </head>
 <body>
-<header><div class="wrap mast">
-  <a class="brand" href="#top"><svg viewBox="0 0 38 32" fill="none" aria-hidden="true"><path d="M19 5C13 2 6 2 2 4v23c4-2 11-2 17 1 6-3 13-3 17-1V4c-4-2-11-2-17 1Z" stroke="#2c302c" stroke-width="1.3"/><path d="M19 5v23" stroke="#52705e" stroke-width="1.2"/><path d="M6 10h8M6 15h8M24 10h8M24 15h8" stroke="#b25f42" stroke-width="1"/></svg><span><b>Folio</b><small>Plain-text notebook · Est. 2021</small></span></a>
-  <nav><a href="#notebook" class="on">Notebook</a><a href="#editor">Editor</a><a href="#guide">Syntax</a><a href="#colophon">Colophon</a></nav>
-</div></header>
-<main id="top">
-<div class="hero"><div class="wrap hero-grid"><div>
-  <div class="mono kicker">A small place for unfinished thoughts</div>
-  <h1>Write it down in plain text.</h1>
-  <p class="lead">Notes that open quickly, read cleanly and never ask you to choose a template. Tag what matters, search the whole book, and watch the preview settle as you type.</p>
-</div><div class="hero-stats"><div><b id="stNotes">0</b><span class="mono">Notes</span></div><div><b id="stWords">0</b><span class="mono">Words</span></div><div><b id="stTags">0</b><span class="mono">Tags</span></div></div></div></div>
-<section class="wrap" id="notebook"><div class="app">
-  <aside class="side"><div class="side-top"><h2>Notebook</h2><button class="newbtn" id="newNote">+ New</button></div>
-    <input class="search" id="search" placeholder="Search notes…" aria-label="Search notes">
-    <div class="tags" id="tagBar"></div><div class="nlist" id="noteList"></div>
-  </aside>
-  <div class="editor" id="editor"><div class="ehead"><input id="title" aria-label="Note title"><span class="mono" id="wordCount">0 WORDS</span></div>
-    <div class="split"><div class="pane"><h3>Markdown source</h3><textarea id="src" aria-label="Markdown editor" spellcheck="false"></textarea></div><div class="pane"><h3>Preview</h3><div id="preview"></div></div></div>
-    <div class="etags"><span class="mono" style="color:var(--muted)">Tags</span><div class="tags" id="noteTags" style="margin:0"></div><input id="tagInput" placeholder="add tag…" maxlength="18"><span class="saved mono" id="saved">✓ Saved in this page</span></div>
+<div class="shell">
+  <div class="titlebar">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <span class="appname">Folio / Workspace</span>
+    <span class="winhint mono">LOCAL NOTES · MARKDOWN · NO ACCOUNT</span>
+    <div class="viewbar" id="viewbar"><button type="button" data-v="notes" class="on">Notes</button><button type="button" data-v="write">Write</button><button type="button" data-v="preview">Preview</button></div>
   </div>
-</div></section>
-<section class="wrap" id="guide"><div class="sec-head" style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:9px;margin-bottom:18px"><h2 style="font-weight:400;font-size:1.5rem;margin:0">A short syntax guide</h2><span class="mono">EVERYTHING YOU NEED, NOTHING YOU DON'T</span></div>
-  <div class="guide"><div class="gcard"><h3>Headings &amp; lists</h3><p>Start a line with <code>#</code>, <code>##</code> or <code>###</code> for a heading, and <code>- </code> for a bullet. Blank lines separate paragraphs.</p></div><div class="gcard"><h3>Emphasis &amp; quotes</h3><p>Wrap words in <code>**bold**</code>, <code>*italic*</code> or <code>`code`</code>. Begin a line with <code>&gt; </code> for a marginal quotation.</p></div><div class="gcard"><h3>Rules &amp; tags</h3><p>A line of three dashes <code>---</code> draws a hairline rule. Add comma-separated tags at the foot of the editor to file the note.</p></div></div>
+  <div class="app" id="app" data-view="write">
+    <aside class="rail">
+      <div class="rail-head"><div class="rail-title"><b>Notebook</b><button class="newbtn" id="newNote" type="button">+ New</button></div>
+        <input class="search" id="search" placeholder="Search all notes…" aria-label="Search notes"></div>
+      <div class="tags" id="tagBar"></div>
+      <div class="nlist" id="noteList"></div>
+      <div class="rail-foot" id="railStat">0 notes · 0 words</div>
+    </aside>
+    <div class="workspace">
+      <div class="pane editor">
+        <div class="pane-head"><b><span class="dot a"></span>Markdown source</b><span class="mono" id="lineInfo">LN 1 · COL 1</span></div>
+        <input class="doc-title" id="title" aria-label="Note title" placeholder="Untitled note">
+        <div class="code-wrap"><pre id="hi" aria-hidden="true"></pre><textarea id="src" aria-label="Markdown editor" spellcheck="false"></textarea></div>
+        <div class="status"><span id="wordCount">0 words</span><span class="sep">/</span><span id="charCount">0 chars</span><span class="sep">/</span><span>UTF-8</span><input class="taginput" id="tagInput" placeholder="+ add tag" aria-label="Add tag"><span class="ok" id="saved">● All changes kept here</span></div>
+      </div>
+      <div class="pane preview">
+        <div class="pane-head"><b><span class="dot"></span>Live preview</b><span class="mono">RENDERED</span></div>
+        <div id="preview" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="lower">
+  <div><h2>A quieter way to keep notes</h2>
+    <p>Folio is a plain-text desk: the left rail files everything by title and tag, the middle pane colours the syntax as you type, and the right pane renders the finished page without a save button or a sync prompt. Notes stay in this open document only.</p></div>
+  <div class="keys">
+    <div class="key"><code># </code>Heading</div>
+    <div class="key"><code>** **</code>Bold text</div>
+    <div class="key"><code>- </code>Bullet list</div>
+    <div class="key"><code>&gt; </code>Quotation</div>
+    <div class="key"><code>` `</code>Inline code</div>
+    <div class="key"><code>---</code>Divider rule</div>
+  </div>
 </section>
-</main>
-<footer id="colophon"><div class="wrap foot"><div><b>Folio</b><p>Bound at 14 Chancery Walk, Edinburgh.<br>Open to anyone with a pen and an afternoon.</p></div><div><b class="mono">Inside</b><a href="#notebook">The notebook</a><a href="#editor">Live editor</a><a href="#guide">Syntax guide</a></div><div><b class="mono">Colophon</b><p>Set in an old book serif and typewriter mono on warm laid paper. Notes live only in this open page; there is no outside account.</p></div></div></footer>
-<script>(function(){
-var notes=[
- {title:"On keeping a commonplace book",tags:["writing","notes"],body:"# On keeping a commonplace book\n\nA notebook is not a record of how clever you were. It is a places-to-return-to, a drawer of half-formed sentences and overheard lines.\n\n> Copy out what stops you. The rest will follow.\n\n## What goes in\n\n- One Quotable line each morning\n- A question you cannot answer yet\n- The address of a bookshop worth revisiting\n\n---\n\nLeave the margins wide; that is where the second thought lives."},
- {title:"Winter reading list",tags:["books","winter"],body:"## Winter reading list\n\nShort days call for books with long sentences.\n\n- *The Ocean at the End of the Lane* — a fairy tale for grown-ups\n- **Piranesi** — houses, tides, and a patient narrator\n- *The Secret History* — cold stone and colder ambitions\n- A thick volume of essays for the train\n\nTry to finish one before the solstice."},
- {title:"Notes from the printshop",tags:["work","ideas"],body:"# Notes from the printshop\n\nThe press runs quietest at eight in the morning, before the deliveries arrive. Paper stacked to the left, ink to the right, and a cup of tea on the high shelf where nothing can spill on the proofs.\n\n## Small repairs\n\n- Oil the roller bearings on Friday\n- Reorder cotton rag stock\n- Label the drawer of *broken* sorts\n\n`Measure twice, set once.`"},
- {title:"A recipe for a slow Sunday",tags:["home","food"],body:"## A recipe for a slow Sunday\n\nNo plans before noon. Boil the kettle, open the back window, and put a pot of beans on a low flame.\n\n> Nothing spoils faster than an afternoon already scheduled.\n\n- Bread from the bakery on the corner\n- Butter, flaky salt, a lemon\n- One chapter of something good\n\nFinish with a walk that has no destination."},
- {title:"Things to look up",tags:["ideas"],body:"## Things to look up\n\n- Why old book paper smells faintly of vanilla\n- The name of the wind that comes off the firth in February\n- Where the phrase *at sixes and sevens* began\n- How to sharpen a nib without ruining it"}
-];
-var cur=0,filterTag="All",q="";
-function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
-function md(s){
- var lines=s.split("\n"),out=[],inList=false;
- function inline(t){return esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>").replace(/`(.+?)`/g,"<code>$1</code>")}
- lines.forEach(function(l){
-  var t=l.trim();
-  if(/^### /.test(t)){if(inList){out.push("</ul>");inList=false}out.push("<h3>"+inline(t.slice(4))+"</h3>")}
-  else if(/^## /.test(t)){if(inList){out.push("</ul>");inList=false}out.push("<h2>"+inline(t.slice(3))+"</h2>")}
-  else if(/^# /.test(t)){if(inList){out.push("</ul>");inList=false}out.push("<h1>"+inline(t.slice(2))+"</h1>")}
-  else if(/^---+$/.test(t)){if(inList){out.push("</ul>");inList=false}out.push("<hr>")}
-  else if(/^&gt; |^> /.test(t)){if(inList){out.push("</ul>");inList=false}out.push("<blockquote>"+inline(t.replace(/^(&gt;|>)\s?/,""))+"</blockquote>")}
-  else if(/^- /.test(t)){if(!inList){out.push("<ul>");inList=true}out.push("<li>"+inline(t.slice(2))+"</li>")}
-  else{if(inList){out.push("</ul>");inList=false}out.push(t?"<p>"+inline(t)+"</p>":"")}
- });
- if(inList)out.push("</ul>");
- return out.join("");
-}
-function stats(){
- var words=notes.reduce(function(a,n){return a+n.body.split(/\s+/).filter(Boolean).length},0),tags={};
- notes.forEach(function(n){n.tags.forEach(function(t){tags[t]=1})});
- document.getElementById("stNotes").textContent=notes.length;
- document.getElementById("stWords").textContent=words;
- document.getElementById("stTags").textContent=Object.keys(tags).length;
-}
-function renderTags(){
- var all=["All"];notes.forEach(function(n){n.tags.forEach(function(t){if(all.indexOf(t)<0)all.push(t)})});
- document.getElementById("tagBar").innerHTML=all.map(function(t){return '<button class="tag '+(t===filterTag?"on":"")+'" data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join("");
- Array.prototype.forEach.call(document.querySelectorAll("#tagBar .tag"),function(b){b.onclick=function(){filterTag=b.getAttribute("data-t");renderTags();renderList()}});
-}
-function renderList(){
- var list=notes.map(function(n,i){return {n:n,i:i}}).filter(function(x){return (filterTag==="All"||x.n.tags.indexOf(filterTag)>=0)&&(!q||(x.n.title+" "+x.n.body+" "+x.n.tags.join(" ")).toLowerCase().indexOf(q.toLowerCase())>=0)});
- document.getElementById("noteList").innerHTML=list.length?list.map(function(x){return '<div class="nitem '+(x.i===cur?"on":"")+'" data-i="'+x.i+'"><b>'+esc(x.n.title)+'</b><small>'+x.n.tags.map(esc).join(" · ")+' · '+x.n.body.split(/\s+/).length+' words</small></div>'}).join(""):'<p style="font-size:.85rem;color:var(--muted)">No notes match that search.</p>';
- Array.prototype.forEach.call(document.querySelectorAll(".nitem"),function(el){el.onclick=function(){cur=+el.getAttribute("data-i");renderAll()}});
-}
-function renderNote(){
- var n=notes[cur];
- document.getElementById("title").value=n.title;
- document.getElementById("src").value=n.body;
- document.getElementById("preview").innerHTML=md(n.body);
- document.getElementById("wordCount").textContent=n.body.split(/\s+/).filter(Boolean).length+" WORDS";
- document.getElementById("noteTags").innerHTML=n.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join("");
-}
-function renderAll(){stats();renderTags();renderList();renderNote()}
-function markSaved(){var e=document.getElementById("saved");e.textContent="✓ Saved";setTimeout(function(){e.textContent="✓ Saved in this page"},1200)}
-document.getElementById("title").oninput=function(){notes[cur].title=this.value;renderList();stats();markSaved()};
-document.getElementById("src").oninput=function(){notes[cur].body=this.value;document.getElementById("preview").innerHTML=md(this.value);document.getElementById("wordCount").textContent=this.value.split(/\s+/).filter(Boolean).length+" WORDS";renderList();stats();markSaved()};
-document.getElementById("tagInput").onchange=function(){var t=this.value.trim().replace(/[^a-zA-Z0-9 -]/g,"").toLowerCase();if(t&&notes[cur].tags.indexOf(t)<0){notes[cur].tags.push(t);renderAll();markSaved()}this.value=""};
-document.getElementById("newNote").onclick=function(){notes.unshift({title:"Untitled note",tags:["notes"],body:"# Untitled note\n\nBegin here.\n\n- "});cur=0;filterTag="All";q="";document.getElementById("search").value="";renderAll();document.getElementById("title").focus()};
-document.getElementById("search").oninput=function(){q=this.value;renderList()};
-document.querySelectorAll("nav a").forEach(function(a){a.onclick=function(){document.querySelectorAll("nav a").forEach(function(x){x.classList.remove("on")});a.classList.add("on")}});
-renderAll();
-})();</script>
+<footer><div class="wrap"><span>FOLIO · PLAIN-TEXT NOTEBOOK</span><span>EDIT · TAG · PREVIEW · REPEAT</span></div></footer>
+<script>
+(function(){
+  var notes=[
+    {title:"On keeping a commonplace book",tags:["writing","notes"],body:"# On keeping a commonplace book\n\nA notebook is not a record of how clever you were. It is a place to return to, a drawer of half-formed sentences and overheard lines.\n\n> Copy out what stops you. The rest will follow.\n\n## What goes in\n\n- One **quotable line** each morning\n- A question you cannot answer yet\n- The address of a bookshop worth revisiting\n\n---\n\nLeave the margins wide; that is where the second thought lives."},
+    {title:"Winter reading list",tags:["books","winter"],body:"## Winter reading list\n\nShort days call for books with long sentences.\n\n- *The Ocean at the End of the Lane* — a fairy tale for grown-ups\n- **Piranesi** — houses, tides, and a patient narrator\n- *The Secret History* — cold stone and colder ambitions\n- A thick volume of essays for the train\n\nTry to finish one before the solstice."},
+    {title:"Notes from the printshop",tags:["work","ideas"],body:"# Notes from the printshop\n\nThe press runs quietest at eight in the morning, before the deliveries arrive. Paper stacked to the left, ink to the right, and a cup of tea on the high shelf where nothing can spill on the proofs.\n\n## Small repairs\n\n- Oil the roller bearings on Friday\n- Reorder cotton rag stock\n- Label the drawer of *broken* sorts\n\n`Measure twice, set once.`"},
+    {title:"A recipe for a slow Sunday",tags:["home","food"],body:"## A recipe for a slow Sunday\n\nNo plans before noon. Boil the kettle, open the back window, and put a pot of beans on a low flame.\n\n> Nothing spoils faster than an afternoon already scheduled.\n\n- Bread from the bakery on the corner\n- Butter, flaky salt, a lemon\n- One chapter of something good\n\nFinish with a walk that has no destination."},
+    {title:"Things to look up",tags:["ideas"],body:"## Things to look up\n\n- Why old book paper smells faintly of vanilla\n- The name of the wind that comes off the firth in February\n- Where the phrase *at sixes and sevens* began\n- How to sharpen a nib without ruining it"}
+  ];
+  var cur=0,filterTag="All",q="";
+  var titleEl=document.getElementById("title"),src=document.getElementById("src"),hi=document.getElementById("hi"),preview=document.getElementById("preview");
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+  function inline(t){return esc(t).replace(/\*\*(.+?)\*\*|`([^`]+?)`|\*([^*]+?)\*/g,function(m,b,c,i){
+    if(b!==undefined)return '<span class="tok-m">**</span><span class="tok-b">'+b+'</span><span class="tok-m">**</span>';
+    if(c!==undefined)return '<span class="tok-m">`</span><span class="tok-c">'+c+'</span><span class="tok-m">`</span>';
+    return '<span class="tok-m">*</span><span class="tok-i">'+i+'</span><span class="tok-m">*</span>';
+  })}
+  function highlight(s){
+    return s.split("\n").map(function(line){
+      var t=line.trim();
+      if(/^### /.test(line))return '<span class="tok-m">###</span> <span class="tok-h">'+inline(line.slice(4))+'</span>';
+      if(/^## /.test(line))return '<span class="tok-m">##</span> <span class="tok-h">'+inline(line.slice(3))+'</span>';
+      if(/^# /.test(line))return '<span class="tok-m">#</span> <span class="tok-h">'+inline(line.slice(2))+'</span>';
+      if(/^---+$/.test(t))return '<span class="tok-r">'+esc(line)+'</span>';
+      if(/^> /.test(line))return '<span class="tok-m">&gt;</span> <span class="tok-q">'+inline(line.slice(2))+'</span>';
+      if(/^- /.test(line))return '<span class="tok-m">-</span> '+inline(line.slice(2));
+      return inline(line);
+    }).join("\n")+" ";
+  }
+  function md(s){
+    var lines=s.split("\n"),out=[],inList=false;
+    function h(t){return esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/`([^`]+?)`/g,"<code>$1</code>").replace(/\*(.+?)\*/g,"<em>$1</em>")}
+    lines.forEach(function(l){
+      var t=l.trim();
+      if(/^### /.test(t)){if(inList){out.push("</ul>");inList=false}out.push("<h3>"+h(t.slice(4))+"</h3>")}
+      else if(/^## /.test(t)){if(inList){out.push("</ul>");inList=false}out.push("<h2>"+h(t.slice(3))+"</h2>")}
+      else if(/^# /.test(t)){if(inList){out.push("</ul>");inList=false}out.push("<h1>"+h(t.slice(2))+"</h1>")}
+      else if(/^---+$/.test(t)){if(inList){out.push("</ul>");inList=false}out.push("<hr>")}
+      else if(/^> /.test(t)){if(inList){out.push("</ul>");inList=false}out.push("<blockquote>"+h(t.slice(2))+"</blockquote>")}
+      else if(/^- /.test(t)){if(!inList){out.push("<ul>");inList=true}out.push("<li>"+h(t.slice(2))+"</li>")}
+      else{if(inList){out.push("</ul>");inList=false}out.push(t?"<p>"+h(t)+"</p>":"")}
+    });
+    if(inList)out.push("</ul>");
+    return out.join("");
+  }
+  function words(s){return s.split(/\s+/).filter(Boolean).length}
+  function renderMeta(){
+    var total=notes.reduce(function(a,n){return a+words(n.body)},0),tags={};
+    notes.forEach(function(n){n.tags.forEach(function(t){tags[t]=1})});
+    document.getElementById("railStat").textContent=notes.length+" notes · "+total+" words · "+Object.keys(tags).length+" tags";
+  }
+  function renderTags(){
+    var all=["All"];notes.forEach(function(n){n.tags.forEach(function(t){if(all.indexOf(t)<0)all.push(t)})});
+    document.getElementById("tagBar").innerHTML=all.map(function(t){return '<button type="button" class="tag '+(t===filterTag?"on":"")+'" data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join("");
+    var tb=document.getElementById("tagBar");
+    Array.prototype.forEach.call(tb.querySelectorAll(".tag"),function(b){b.onclick=function(){filterTag=b.getAttribute("data-t");renderTags();renderList()}});
+  }
+  function renderList(){
+    var list=notes.map(function(n,i){return {n:n,i:i}}).filter(function(x){return (filterTag==="All"||x.n.tags.indexOf(filterTag)>=0)&&(!q||(x.n.title+" "+x.n.body+" "+x.n.tags.join(" ")).toLowerCase().indexOf(q.toLowerCase())>=0)});
+    document.getElementById("noteList").innerHTML=list.length?list.map(function(x){return '<div class="nitem '+(x.i===cur?"on":"")+'" data-i="'+x.i+'"><b>'+esc(x.n.title||"Untitled note")+'</b><div class="meta"><span>'+x.n.tags.map(esc).join(" · ")+'</span><em>'+words(x.n.body)+'w</em></div></div>'}).join(""):'<div class="nitem" style="cursor:default"><b>No matching notes</b><div class="meta"><span>Try a different tag or search</span></div></div>';
+    var nl=document.getElementById("noteList");
+    Array.prototype.forEach.call(nl.querySelectorAll(".nitem[data-i]"),function(el){el.onclick=function(){cur=+el.getAttribute("data-i");renderAll()}});
+  }
+  function updatePos(){
+    var pos=src.selectionStart||0,line=src.value.slice(0,pos).split("\n").length,col=pos-src.value.lastIndexOf("\n",pos-1);
+    document.getElementById("lineInfo").textContent="LN "+line+" · COL "+col;
+  }
+  function renderDoc(){
+    var n=notes[cur];
+    if(document.activeElement!==titleEl)titleEl.value=n.title;
+    if(document.activeElement!==src){src.value=n.body;src.setSelectionRange(0,0)}
+    hi.innerHTML=highlight(src.value);
+    preview.innerHTML=md(src.value);
+    document.getElementById("wordCount").textContent=words(src.value)+" words";
+    document.getElementById("charCount").textContent=src.value.length+" chars";
+    updatePos();
+  }
+  function renderAll(){renderMeta();renderTags();renderList();renderDoc()}
+  function syncScroll(){hi.scrollTop=src.scrollTop;hi.scrollLeft=src.scrollLeft}
+  src.addEventListener("input",function(){notes[cur].body=this.value;hi.innerHTML=highlight(this.value);preview.innerHTML=md(this.value);document.getElementById("wordCount").textContent=words(this.value)+" words";document.getElementById("charCount").textContent=this.value.length+" chars";renderList();renderMeta();syncScroll();updatePos();flash()});
+  src.addEventListener("scroll",syncScroll);
+  src.addEventListener("keyup",updatePos);
+  src.addEventListener("click",updatePos);
+  src.addEventListener("mouseup",updatePos);
+  src.addEventListener("select",updatePos);
+  src.addEventListener("focus",updatePos);
+  titleEl.addEventListener("input",function(){notes[cur].title=this.value;renderList();flash()});
+  function flash(){var e=document.getElementById("saved");e.textContent="● Edited just now";e.style.color="#f0b45c";clearTimeout(flash.t);flash.t=setTimeout(function(){e.textContent="● All changes kept here";e.style.color="#78d6a8"},1400)}
+  document.getElementById("tagInput").addEventListener("change",function(){var t=this.value.trim().toLowerCase().replace(/[^a-z0-9 -]/g,"");if(t&&notes[cur].tags.indexOf(t)<0){notes[cur].tags.push(t);renderAll();flash()}this.value=""});
+  document.getElementById("newNote").onclick=function(){notes.unshift({title:"Untitled note",tags:["notes"],body:"# Untitled note\n\nBegin here.\n\n- "});cur=0;filterTag="All";q="";document.getElementById("search").value="";renderAll();titleEl.focus();titleEl.select();if(window.innerWidth<=820)setView("write")};
+  document.getElementById("search").oninput=function(){q=this.value;renderList()};
+  function setView(v){document.getElementById("app").setAttribute("data-view",v);var bs=document.getElementById("viewbar").querySelectorAll("button");for(var i=0;i<bs.length;i++)bs[i].classList.toggle("on",bs[i].getAttribute("data-v")===v)}
+  var vb=document.getElementById("viewbar").querySelectorAll("button");
+  for(var j=0;j<vb.length;j++)vb[j].onclick=function(){setView(this.getAttribute("data-v"))};
+  renderAll();
+})();
+</script>
 </body>
 </html>

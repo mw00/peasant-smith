@@ -5,144 +5,274 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kissa Midori</title>
 <style>
-:root{--washi:#f6f3e9;--moss:#3d5842;--deep:#243329;--ink:#2c3029;--seal:#b44a3a;--line:#d7d5c6}
+:root{--matcha:#17392a;--deep:#0f261c;--leaf:#3c6e4b;--washi:#f1ead9;--paper:#faf5e7;--ink:#1c2c22;--seal:#b03a28;--mute:#4b5a4d;--line:#c9c3ac}
 *{box-sizing:border-box}
-body{margin:0;background:var(--washi);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.75}
+html,body{margin:0;background:var(--washi);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.6;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
-header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(246,243,233,.96);z-index:10}
-.hrow{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:70px;flex-wrap:wrap;padding:8px 0}
-.brand{display:flex;align-items:center;gap:12px}
-.seal{width:34px;height:34px;background:var(--seal);color:#fff;font-size:13px;display:grid;place-items:center;letter-spacing:0;line-height:1;border-radius:2px}
-.brand b{display:block;font-size:18px;letter-spacing:.16em;text-transform:uppercase;font-weight:400}
-.brand small{display:block;font:9px/1.2 "Courier New",monospace;letter-spacing:.22em;color:var(--moss)}
-nav{display:flex;gap:20px;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;flex-wrap:wrap}
-nav a:hover{color:var(--seal)}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;border-bottom:1px solid var(--line)}
-.hero-txt{padding:72px 44px 66px 0}
-.kicker{font:10px/1 "Courier New",monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--seal)}
-h1{font-size:clamp(40px,6.5vw,68px);font-weight:400;line-height:1.08;margin:18px 0 20px}
-h1 em{font-style:italic;color:var(--moss)}
-.hero p{font-size:16px;color:#525b50;max-width:470px}
-.btn{display:inline-block;background:var(--moss);color:var(--washi);border:1px solid var(--moss);padding:12px 24px;font:10px/1 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;margin-top:24px}
-.btn:hover{background:var(--deep)}
-.hero-art{border-left:1px solid var(--line);background:#e9ece1;display:grid;grid-template-columns:auto 1fr;min-height:400px}
-.vjp{writing-mode:vertical-rl;font-size:15px;letter-spacing:.5em;color:var(--moss);padding:22px 14px;border-right:1px solid #d1d6c8;display:flex;align-items:center;justify-content:center}
-.hero-art svg{width:100%;height:100%;min-height:380px;display:block}
-section{padding:64px 0}
-.sk{font:10px/1 "Courier New",monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--seal)}
-h2{font-weight:400;font-size:clamp(28px,4vw,40px);margin:10px 0 10px}
-.lead{color:#525b50;max-width:620px;margin:0 0 26px}
-.tealist{list-style:none;padding:0;margin:0;border-top:1px solid var(--moss)}
-.tea{display:grid;grid-template-columns:1.1fr 1.6fr 90px;gap:18px;padding:18px 6px;border-bottom:1px solid var(--line);align-items:baseline}
-.tea b{font-size:20px;font-weight:400}
-.tea .jp{font:11px/1 "Hiragino Kaku Gothic ProN",YuGothic,sans-serif;letter-spacing:.12em;color:var(--moss);display:block;margin-top:3px}
-.tea p{font-size:14px;color:#525b50;margin:0}
-.tea .pr{text-align:right;font:12px/1 "Courier New",monospace;color:var(--moss)}
-.ethos{background:var(--deep);color:#e6e9dd}
-.ethos h2{color:#fff}
-.ethos .sk{color:#d6a596}
-.ethos p{color:#c6d1c4;font-size:15px;max-width:640px}
-.egrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.steps{list-style:none;padding:0;margin:0}
-.steps li{border-top:1px solid #54705a;padding:14px 0;font-size:14px;color:#c6d1c4}
-.steps b{color:#e3c1a9;font:11px/1 "Courier New",monospace;letter-spacing:.16em;margin-right:10px}
-.ceremony{background:#ecece0;border-top:1px solid var(--line)}
-.formbox{max-width:680px;margin:0 auto;background:var(--washi);border:1px solid var(--line);padding:28px}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-label{display:block;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--moss);margin-bottom:6px}
-input,select{width:100%;padding:11px;border:1px solid #c8c9b8;background:#fffef9;font:14px Georgia,serif;color:var(--ink)}
-.slots{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.slot{border:1px solid var(--moss);background:transparent;color:var(--moss);padding:9px 14px;font:11px/1 "Courier New",monospace;cursor:pointer}
-.slot.on,.slot:hover{background:var(--moss);color:var(--washi)}
-.formbox .btn{width:100%}
-#cmsg{margin-top:16px;border-left:3px solid var(--seal);padding:10px 14px;background:#f0ece0;font:12px/1.7 "Courier New",monospace;display:none}
-#cmsg.show{display:block}
-footer{padding:40px 0 22px;font-size:13px;color:#666c61}
-.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
-footer h4{font:10px/1 "Courier New",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--moss);margin:0 0 8px}
-.fbot{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font:10px/1 "Courier New",monospace;letter-spacing:.14em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-@media(max-width:860px){.hero{grid-template-columns:1fr}.hero-txt{padding:46px 0}.hero-art{border-left:0;border-top:1px solid var(--line)}.egrid{grid-template-columns:1fr}}
-@media(max-width:580px){.fields,.fgrid{grid-template-columns:1fr}.tea{grid-template-columns:1fr;gap:6px}.tea .pr{text-align:left}section{padding:46px 0}.hrow{justify-content:flex-start}}
+button{font:inherit;color:inherit;cursor:pointer}
+.shell{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+.rail{background:var(--matcha);color:#e7efe3;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:34px 26px;border-right:4px solid var(--seal)}
+.railtop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.rail .vtype{writing-mode:vertical-rl;font-size:36px;letter-spacing:.42em;line-height:1.1;color:#f4f0de;margin:0;height:300px}
+.rail .vsub{writing-mode:vertical-rl;font:10px/1.6 "Courier New",monospace;letter-spacing:.24em;color:#c6dec9;text-transform:uppercase;height:180px}
+.hanko{width:52px;height:52px;flex:none}
+.railnav{display:flex;flex-direction:column;gap:14px;font:10px/1 "Courier New",monospace;letter-spacing:.22em;text-transform:uppercase;border-top:1px solid #3f614e;padding-top:20px}
+.railnav a:hover{color:#f4c3ab}
+.railfoot{font:10px/1.8 "Courier New",monospace;letter-spacing:.14em;color:#c6dec9}
+.main{min-width:0}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:700px;border-bottom:1px solid var(--line)}
+.hero-txt{padding:74px 48px 56px;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font:10px/1 "Courier New",monospace;letter-spacing:.26em;color:var(--seal);text-transform:uppercase}
+h1{font-size:clamp(42px,5.4vw,72px);font-weight:400;line-height:1.02;letter-spacing:-.02em;margin:20px 0 20px;color:var(--matcha)}
+.hero-txt p{font-size:15.5px;color:#3c4b40;max-width:40ch;margin:0 0 26px}
+.btn{display:inline-block;align-self:flex-start;background:var(--matcha);color:var(--washi);border:1px solid var(--matcha);padding:12px 22px;font:10px/1 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase}
+.btn:hover{background:var(--seal);border-color:var(--seal)}
+.bowlstage{position:relative;background:#13261c;border-left:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.bowlstage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,14,.18),rgba(8,20,14,0) 35%,rgba(8,20,14,.5));pointer-events:none}
+.bowlstage svg{width:100%;height:100%;min-height:640px;display:block}
+.bowlcap{position:absolute;left:26px;bottom:24px;font:11px/1.7 "Courier New",monospace;letter-spacing:.18em;color:#f4f0de;text-transform:uppercase;background:rgba(11,26,18,.84);border-left:3px solid #d4553e;padding:10px 15px;pointer-events:none;z-index:2}
+.bowlcap b{display:block;font-size:27px;letter-spacing:.06em;color:#f4c3ab;font-family:Georgia,serif;text-transform:none;margin-bottom:3px}
+section{padding:68px 48px;border-bottom:1px solid var(--line)}
+.shead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+h2{font-size:clamp(30px,3.8vw,46px);font-weight:400;color:var(--matcha);line-height:1.08;margin:10px 0 0}
+.shead p{font-size:13.5px;color:#3e4d41;max-width:42ch;margin:0}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--matcha)}
+.tstep{padding:24px 20px 20px 0;border-right:1px solid var(--line);position:relative}
+.tstep:not(:first-child){padding-left:20px}
+.tstep:last-child{border-right:0}
+.tstep .num{display:inline-grid;place-items:center;width:40px;height:40px;background:var(--matcha);color:var(--washi);font:12px/1 "Courier New",monospace;margin-bottom:14px}
+.tstep h3{font-size:18px;font-weight:400;color:var(--matcha);margin:0 0 6px}
+.tstep p{font-size:12.5px;color:#3d4a3f;margin:0}
+.tea{border-top:1px solid var(--matcha)}
+.trow{display:grid;grid-template-columns:1.05fr 1.7fr 78px auto;gap:18px;align-items:center;padding:17px 8px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s}
+.trow:hover,.trow.on{background:#e7e0cc}
+.trow b{font-size:19px;font-weight:400;color:var(--matcha);display:block}
+.trow .jp{display:block;font:11px/1.6 "Hiragino Kaku Gothic ProN",YuGothic,sans-serif;letter-spacing:.18em;color:var(--seal)}
+.trow p{font-size:13px;color:#3d4a3f;margin:0}
+.trow .pr{font:12px/1 "Courier New",monospace;color:var(--matcha);text-align:right}
+.trow .pick{font:9px/1 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--matcha);color:var(--matcha);padding:6px 9px;background:transparent}
+.trow.on .pick{background:var(--matcha);color:var(--washi)}
+.booking{background:var(--matcha);color:#eef2e7;border-bottom:0}
+.booking h2{color:#faf5e7}
+.booking .eyebrow{color:#f4b39e}
+.booking .shead p{color:#d5e3d4}
+.bform{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.slots{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 22px}
+.slot{border:1px solid #89aa92;background:transparent;color:#eef2e7;padding:11px 16px;font:12px/1 "Courier New",monospace;letter-spacing:.12em}
+.slot.on{background:var(--seal);border-color:var(--seal);color:#fff;font-weight:700}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font:10px/1 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;color:#cfe3d0;margin-bottom:6px}
+input,select{width:100%;padding:10px;border:1px solid #52725d;background:#123024;color:#faf5e7;font:13px Georgia,serif}
+.booking .btn{background:var(--washi);color:var(--matcha);border-color:var(--washi);margin-top:16px}
+.booking .btn:hover{background:var(--seal);border-color:var(--seal);color:#fff}
+#cmsg{margin-top:16px;border-left:3px solid var(--seal);padding:12px 15px;background:#123024;font:11.5px/1.7 "Courier New",monospace;color:#f3e6d5;min-height:20px}
+.quote{font-size:22px;line-height:1.4;color:#d7e4d4;font-style:italic;border-left:2px solid var(--seal);padding-left:20px;margin:24px 0 0}
+footer{background:var(--deep);color:#a4bba8;padding:34px 48px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font:10px/1.8 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase}
+footer b{display:block;color:#e9d9bd;margin-bottom:5px;letter-spacing:.22em}
+footer a:hover{color:var(--seal)}
+@keyframes steam{0%{transform:translateY(14px);opacity:.25}50%{opacity:.9}100%{transform:translateY(-18px);opacity:.2}}
+.sw{animation:steam 5s ease-in-out infinite}
+@media(max-width:1050px){.shell{grid-template-columns:1fr}.rail{position:relative;height:auto;flex-direction:row;align-items:center;gap:20px;padding:18px 22px;border-right:0;border-bottom:4px solid var(--seal);flex-wrap:wrap}.rail .vtype{writing-mode:horizontal-tb;height:auto;font-size:22px;letter-spacing:.24em}.rail .vsub{display:none}.railnav{flex-direction:row;border-top:0;border-left:1px solid #3f614e;padding:0 0 0 18px;flex-wrap:wrap}.railfoot{display:none}.hero{grid-template-columns:1fr;min-height:0}.hero-txt{padding:48px 32px}.bowlstage{border-left:0;border-top:1px solid var(--line)}.bowlstage svg{min-height:440px}.timeline{grid-template-columns:1fr 1fr}.tstep{border-bottom:1px solid var(--line)}section{padding:52px 32px}.bform{grid-template-columns:1fr;gap:22px}}
+@media(max-width:600px){
+  .rail{padding:14px 16px;gap:12px}.railnav{gap:10px;font-size:9px}.hanko{width:38px;height:38px}
+  .hero-txt,section,footer{padding-left:16px;padding-right:16px}.hero-txt{padding-top:34px}h1{font-size:40px}
+  .bowlstage svg{min-height:380px}.bowlcap{left:16px;bottom:16px}
+  .timeline{grid-template-columns:1fr}.tstep{border-right:0;padding:16px 0!important}
+  .trow{grid-template-columns:1fr auto;gap:8px;padding:14px 4px}.trow p{grid-column:1 / -1;order:3}.trow .pr{text-align:left}.trow .pick{grid-row:1;grid-column:2}
+  .fields{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap hrow">
- <a class="brand" href="#top"><span class="seal">緑</span><span><b>Kissa Midori</b><small>茶房 · KYOTO · EST. 1998</small></span></a>
- <nav aria-label="Primary"><a href="#menu">Tea Menu</a><a href="#ceremony">Ceremony</a><a href="#house">The Room</a><a href="#ceremony">Reserve</a></nav>
-</div></header>
-<main id="top">
- <div class="hero"><div class="hero-txt">
-  <p class="kicker">Nishijin · Quiet Hours from 10:00</p>
-  <h1>A bowl of tea,<br><em>and nothing else.</em></h1>
-  <p>Kissa Midori is a six-seat tea room behind a lattice screen in Nishijin. We whisk matcha to order, steep single-cultivar sencha, and keep the conversation low enough to hear the kettle settle.</p>
-  <a class="btn" href="#menu">Read the Tea Menu</a>
- </div>
- <div class="hero-art"><div class="vjp">一服の静けさ</div>
-  <svg viewBox="0 0 400 400" aria-hidden="true">
-   <rect width="400" height="400" fill="#e9ece1"/>
-   <rect x="0" y="300" width="400" height="100" fill="#d8ddcb"/>
-   <path d="M0 300 H400" stroke="#b7bfae" stroke-width="2"/>
-   <circle cx="200" cy="170" r="92" fill="#dfe4d7"/>
-   <ellipse cx="200" cy="266" rx="104" ry="22" fill="#c7cebc"/>
-   <path d="M136 208 Q200 286 264 208 Z" fill="#4b5d47" stroke="#2f3e2d" stroke-width="2"/>
-   <ellipse cx="200" cy="208" rx="64" ry="15" fill="#8ba966" stroke="#2f3e2d" stroke-width="2"/>
-   <ellipse cx="200" cy="208" rx="50" ry="10" fill="#a7bf82"/>
-   <path d="M176 204 q14-8 26 0 M198 212 q14-8 24 0" fill="none" stroke="#dbe8c4" stroke-width="3"/>
-   <rect x="182" y="272" width="36" height="8" fill="#6b5945"/>
-   <circle cx="332" cy="88" r="22" fill="#b44a3a" opacity=".85"/>
-   <path d="M120 96 q18-26 40-8" stroke="#8fa089" stroke-width="2" fill="none"/>
-  </svg>
- </div></div>
- <section id="menu">
-  <div class="wrap"><p class="sk">お茶の献立</p><h2>Tea Menu</h2>
-   <p class="lead">Every tea is prepared at the counter in front of you. Prices include a small seasonal sweet — perhaps chestnut, yuzu or black sesame.</p>
-   <ul class="tealist">
-    <li class="tea"><div><b>Matcha · Usucha</b><span class="jp">薄茶 · 宇治</span></div><p>First-harvest Uji tencha, whisked thin with warm water. Grassy, creamy and gently sweet.</p><span class="pr">¥900</span></li>
-    <li class="tea"><div><b>Matcha · Koicha</b><span class="jp">濃茶 · 宇治</span></div><p>Thick ceremonial whisking from a single reserved tin. Deep, rounded, almost savoury.</p><span class="pr">¥1,600</span></li>
-    <li class="tea"><div><b>Sencha · Asahi</b><span class="jp">煎茶 · 朝日</span></div><p>Steamed green leaf from Shizuoka, brewed twice at 70 °C. Clear and lightly marine.</p><span class="pr">¥1,100</span></li>
-    <li class="tea"><div><b>Gyokuro · Ise</b><span class="jp">玉露 · 伊勢</span></div><p>Shade-grown for twenty-one days, steeped cool for a broth-like sweetness.</p><span class="pr">¥1,400</span></li>
-    <li class="tea"><div><b>Hojicha · Roasted</b><span class="jp">焙じ茶</span></div><p>Bancha roasted in small clay drums until nutty and warm. Served in winter in a lidded cup.</p><span class="pr">¥850</span></li>
-    <li class="tea"><div><b>Genmaicha &amp; Sweet</b><span class="jp">玄米茶</span></div><p>Green tea with toasted rice and a square of brown-sugar kinakomochi on the side.</p><span class="pr">¥950</span></li>
-   </ul>
+<div class="shell">
+  <aside class="rail">
+    <div class="railtop">
+      <h1 class="vtype">喫茶 翠</h1>
+      <svg class="hanko" viewBox="0 0 60 60" aria-label="Vermilion seal of Kissa Midori"><rect x="3" y="3" width="54" height="54" rx="3" fill="none" stroke="#c74632" stroke-width="3"/><text x="30" y="40" text-anchor="middle" font-size="26" fill="#c74632" font-family="Hiragino Kaku Gothic ProN,sans-serif">翠</text></svg>
+    </div>
+    <div class="vsub">KISSA MIDORI · NISHIJIN · KYOTO · SIX SEATS</div>
+    <nav class="railnav" aria-label="Primary"><a href="#top">The Room</a><a href="#ceremony">Ceremony</a><a href="#menu">Tea Menu</a><a href="#book">Reserve</a></nav>
+    <div class="railfoot">35°01′N 135°44′E<br>OPEN 10:00–17:30<br>CLOSED WEDNESDAY</div>
+  </aside>
+  <div class="main" id="top">
+    <div class="hero">
+      <div class="hero-txt">
+        <div class="eyebrow">SIX SEATS · ONE BOWL AT A TIME</div>
+        <h2 class="vtype" style="display:none">喫茶 翠</h2>
+        <div style="font-size:clamp(42px,5.4vw,72px);font-weight:400;line-height:1.02;letter-spacing:-.02em;margin:20px 0 20px;color:var(--matcha)">A bowl of tea,<br>and nothing else.</div>
+        <p>Behind a cypress lattice in Nishijin, Kaoru whisks Uji matcha to order and steeps single-cultivar leaf. No photographs, no hurried hour — only the kettle, the bamboo whisk and the light on the moss garden.</p>
+        <a class="btn" href="#book">Reserve a sitting</a>
+      </div>
+      <div class="bowlstage">
+        <svg viewBox="0 0 520 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Atmospheric Nishijin tea room seen through cypress lattice slats, with an iron kettle steaming on a low table and light falling on a moss garden">
+          <defs>
+            <linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16271d"/><stop offset=".62" stop-color="#0e1d15"/><stop offset="1" stop-color="#09130e"/></linearGradient>
+            <radialGradient id="mossLight" cx="56%" cy="38%" r="68%"><stop offset="0" stop-color="#eef4cf"/><stop offset=".35" stop-color="#c3d997"/><stop offset=".7" stop-color="#749558"/><stop offset="1" stop-color="#2e4a31"/></radialGradient>
+            <linearGradient id="cypress" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b4b31"/><stop offset=".5" stop-color="#4a3120"/><stop offset="1" stop-color="#2c1c12"/></linearGradient>
+            <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#495148"/><stop offset=".55" stop-color="#262c26"/><stop offset="1" stop-color="#101511"/></linearGradient>
+            <linearGradient id="tatami" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#969d72"/><stop offset="1" stop-color="#4c5540"/></linearGradient>
+            <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f3c4" stop-opacity=".34"/><stop offset="1" stop-color="#e8f3c4" stop-opacity="0"/></linearGradient>
+          </defs>
+          <rect width="520" height="620" fill="url(#room)"/>
+          <!-- cypress ceiling beam -->
+          <rect x="0" y="0" width="520" height="58" fill="#142218"/>
+          <rect x="0" y="48" width="520" height="22" fill="url(#cypress)" stroke="#1c120b" stroke-width="2"/>
+          <!-- garden window glow -->
+          <rect x="84" y="70" width="352" height="316" fill="url(#mossLight)"/>
+          <!-- moss garden beyond the lattice -->
+          <path d="M84 316 Q152 282 222 308 T436 296 L436 386 L84 386Z" fill="#587946" opacity=".82"/>
+          <path d="M84 344 Q176 312 268 338 T436 326 L436 386 L84 386Z" fill="#335532"/>
+          <ellipse cx="164" cy="324" rx="28" ry="13" fill="#788173" opacity=".85"/>
+          <ellipse cx="316" cy="316" rx="34" ry="15" fill="#6c7669" opacity=".8"/>
+          <ellipse cx="390" cy="338" rx="19" ry="10" fill="#828a7c" opacity=".7"/>
+          <g stroke="#2d4f2d" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".75">
+            <path d="M126 318 Q118 252 130 188"/><path d="M148 326 Q156 266 146 214"/>
+            <path d="M362 322 Q354 254 368 196"/><path d="M392 330 Q402 274 390 224"/>
+          </g>
+          <g fill="#3e6238" opacity=".6">
+            <ellipse cx="128" cy="230" rx="13" ry="3.5" transform="rotate(-22 128 230)"/>
+            <ellipse cx="130" cy="270" rx="12" ry="3" transform="rotate(18 130 270)"/>
+            <ellipse cx="366" cy="244" rx="13" ry="3.5" transform="rotate(20 366 244)"/>
+            <ellipse cx="392" cy="280" rx="12" ry="3" transform="rotate(-18 392 280)"/>
+          </g>
+          <!-- cypress lattice slats over the garden -->
+          <g fill="url(#cypress)" stroke="#21150d" stroke-width="1">
+            <rect x="84" y="70" width="12" height="316"/><rect x="126" y="70" width="11" height="316"/>
+            <rect x="168" y="70" width="11" height="316"/><rect x="210" y="70" width="11" height="316"/>
+            <rect x="252" y="70" width="11" height="316"/><rect x="294" y="70" width="11" height="316"/>
+            <rect x="336" y="70" width="11" height="316"/><rect x="378" y="70" width="11" height="316"/>
+            <rect x="420" y="70" width="16" height="316"/>
+            <rect x="84" y="70" width="352" height="14"/><rect x="84" y="158" width="352" height="9"/>
+            <rect x="84" y="246" width="352" height="9"/><rect x="84" y="336" width="352" height="10"/>
+            <rect x="84" y="372" width="352" height="14"/>
+          </g>
+          <g stroke="#936c49" stroke-opacity=".35" stroke-width="1">
+            <path d="M96 84 V372 M138 84 V372 M180 84 V372 M222 84 V372 M264 84 V372 M306 84 V372 M348 84 V372 M390 84 V372"/>
+          </g>
+          <!-- flanking cypress wall panels -->
+          <rect x="0" y="70" width="84" height="316" fill="#241910"/>
+          <rect x="436" y="70" width="84" height="316" fill="#241910"/>
+          <g stroke="#3d2a1c" stroke-width="2">
+            <path d="M28 70 V386 M56 70 V386 M464 70 V386 M492 70 V386"/>
+          </g>
+          <rect x="68" y="382" width="384" height="16" fill="url(#cypress)" stroke="#1d120b" stroke-width="2"/>
+          <!-- moss light falling into the room -->
+          <polygon points="140,96 336,96 470,468 194,468" fill="url(#ray)"/>
+          <polygon points="300,100 396,100 520,430 420,430" fill="url(#ray)" opacity=".55"/>
+          <!-- tatami floor -->
+          <polygon points="0,470 520,470 520,620 0,620" fill="url(#tatami)"/>
+          <g stroke="#3f4a33" stroke-opacity=".5" stroke-width="1">
+            <path d="M0 470 H520 M0 516 H520 M0 562 H520 M0 608 H520"/>
+            <path d="M0 470 L128 620 M260 470 L388 620 M520 470 L392 620"/>
+          </g>
+          <path d="M0 470 H520" stroke="#2d3626" stroke-width="5"/>
+          <!-- low cypress table -->
+          <rect x="72" y="462" width="18" height="54" fill="#2a1b11"/>
+          <rect x="430" y="462" width="18" height="54" fill="#2a1b11"/>
+          <rect x="40" y="436" width="440" height="28" rx="2" fill="url(#cypress)" stroke="#1b110b" stroke-width="2"/>
+          <path d="M54 441 H466" stroke="#a47a52" stroke-opacity=".55" stroke-width="2"/>
+          <!-- iron tetsubin kettle -->
+          <g>
+            <path d="M176 426 C168 380 196 352 240 352 C284 352 312 380 304 426 Z" fill="url(#iron)" stroke="#0b100c" stroke-width="2.5"/>
+            <ellipse cx="240" cy="354" rx="44" ry="11" fill="#313831" stroke="#0b100c" stroke-width="2"/>
+            <path d="M226 350 Q240 332 254 350 Z" fill="#3b433a" stroke="#0b100c" stroke-width="2"/>
+            <circle cx="240" cy="337" r="5" fill="#5c6659"/>
+            <path d="M206 358 C200 312 280 312 274 358" fill="none" stroke="#1e241e" stroke-width="7"/>
+            <path d="M206 358 C200 312 280 312 274 358" fill="none" stroke="#6c7868" stroke-opacity=".55" stroke-width="1.6"/>
+            <path d="M300 382 C326 376 340 364 350 354 C346 380 330 398 302 404 Z" fill="#252c25" stroke="#0b100c" stroke-width="2"/>
+            <g fill="#6a7567" opacity=".4">
+              <circle cx="200" cy="388" r="1.6"/><circle cx="216" cy="398" r="1.6"/><circle cx="232" cy="386" r="1.6"/>
+              <circle cx="250" cy="402" r="1.6"/><circle cx="268" cy="388" r="1.6"/><circle cx="284" cy="398" r="1.6"/>
+              <circle cx="220" cy="372" r="1.5"/><circle cx="258" cy="370" r="1.5"/><circle cx="278" cy="376" r="1.5"/>
+            </g>
+          </g>
+          <!-- rising steam in the garden light -->
+          <g fill="none" stroke="#f4f0de" stroke-linecap="round">
+            <path class="sw" d="M218 326 C198 288 238 262 222 220 C208 186 236 158 228 122" stroke-width="3.2" stroke-opacity=".78"/>
+            <path class="sw" d="M254 324 C278 286 240 258 260 216 C276 182 250 152 264 116" stroke-width="2.6" stroke-opacity=".68" style="animation-delay:1.3s"/>
+            <path class="sw" d="M286 330 C308 298 280 272 296 238" stroke-width="2" stroke-opacity=".52" style="animation-delay:2.2s"/>
+          </g>
+          <!-- one small bowl waiting on a wooden tray -->
+          <path d="M338 436 L436 436 L428 445 L346 445 Z" fill="#3d291b" stroke="#1c120b" stroke-width="1.5"/>
+          <path d="M354 410 C354 429 367 436 387 436 C407 436 420 429 420 410 Z" fill="#1b2d21" stroke="#0b150f" stroke-width="2"/>
+          <ellipse cx="387" cy="410" rx="33" ry="9" fill="#7ba54a" stroke="#12231a" stroke-width="2"/>
+          <path class="sw" d="M385 396 C376 378 394 362 386 344" stroke="#f4f0de" stroke-width="1.8" stroke-opacity=".62" style="animation-delay:.7s"/>
+          <!-- bamboo whisk resting beside the tray -->
+          <path d="M318 438 L332 426 M326 424 L342 438 M322 430 L338 442" stroke="#c8a970" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <div class="bowlcap"><b>六席 · 茶室</b>SIX SEATS BEHIND THE CYPRESS LATTICE<br>MOSS GARDEN LIGHT · IRON KETTLE · NISHIJIN</div>
+      </div>
+    </div>
+    <section id="ceremony">
+      <div class="shead"><div><div class="eyebrow">茶会の順序 / THE CEREMONY</div><h2>Forty quiet minutes.</h2></div><p>A private sitting at the low table. We begin with koicha, whisk a thin bowl with you, and end with a seasonal sweet.</p></div>
+      <div class="timeline">
+        <div class="tstep"><span class="num">01</span><h3>Enter &amp; settle</h3><p>Leave your phone on the wooden tray. Tea begins when the kettle falls silent.</p></div>
+        <div class="tstep"><span class="num">02</span><h3>Koicha</h3><p>A single reserved tin of thick Uji tea, shared from one bowl between guests.</p></div>
+        <div class="tstep"><span class="num">03</span><h3>Whisk together</h3><p>Measure the powder, rinse the chasen, and whisk a thin usucha in a rapid W.</p></div>
+        <div class="tstep"><span class="num">04</span><h3>Sweet &amp; departure</h3><p>Chestnut or yuzu from the neighbourhood confectioner; the afternoon is yours.</p></div>
+      </div>
+    </section>
+    <section id="menu">
+      <div class="shead"><div><div class="eyebrow">お茶の献立 / TEA MENU</div><h2>What the counter pours.</h2></div><p>Choose a tea to note it in your ceremony booking. Prices include a small seasonal sweet.</p></div>
+      <div class="tea" id="teaList"></div>
+    </section>
+    <section class="booking" id="book">
+      <div class="shead"><div><div class="eyebrow">茶会の予約 / RESERVATION</div><h2>Book a private sitting.</h2></div><p>Up to four guests · ¥3,200 per person · Forty minutes with our host Kaoru.</p></div>
+      <div class="bform">
+        <div>
+          <div class="eyebrow" style="color:#a6c2ac">SITTING TIME</div>
+          <div class="slots" role="group" aria-label="Sitting time"><button class="slot on" data-t="10:30">10:30</button><button class="slot" data-t="13:00">13:00</button><button class="slot" data-t="15:30">15:30</button></div>
+          <div class="quote">“When the light on the moss screen turns from silver to green, it is time for the second bowl.”</div>
+        </div>
+        <form id="cf" onsubmit="return false">
+          <div class="fields">
+            <div><label for="dt">Date</label><input id="dt" type="text" placeholder="Saturday 14 November"></div>
+            <div><label for="gp">Guests</label><select id="gp"><option>1 guest</option><option selected>2 guests</option><option>3 guests</option><option>4 guests</option></select></div>
+            <div><label for="nm">Name</label><input id="nm" type="text" placeholder="Your name"></div>
+            <div><label for="nt">Dietary note</label><input id="nt" type="text" placeholder="Sweet allergy or preference"></div>
+          </div>
+          <button class="btn" id="send" type="button">Request this sitting</button>
+          <div id="cmsg" role="status"></div>
+        </form>
+      </div>
+    </section>
   </div>
- </section>
- <section id="house" class="ethos">
-  <div class="wrap egrid"><div><p class="sk">茶室について</p><h2>The Room</h2>
-   <p>The room was built in 1998 from cypress and plaster, with one low table and six cushions. Light enters through a paper screen facing the moss garden; it changes colour through the afternoon and tells you more about the hour than any clock.</p>
-   <p>We do not take photographs inside, and we ask guests to set their phones on the wooden tray by the door.</p></div>
-   <div><ol class="steps"><li><b>01</b>Choose a tea from the menu, or simply sit and let us choose for the weather.</li>
-    <li><b>02</b>Sweep the bowl with the chasen, measure the powder, and whisk in a rapid W.</li>
-    <li><b>03</b>Turn the bowl slightly before drinking, and finish it in three or four quiet mouthfuls.</li>
-    <li><b>04</b>Rinse the chasen in the basin before leaving. The rest of the afternoon is yours.</li></ol></div></div>
- </section>
- <section id="ceremony" class="ceremony">
-  <div class="wrap"><p class="sk">茶会の予約</p><h2>Book a Tea Ceremony</h2>
-   <p class="lead">A forty-minute private sitting with our host, Kaoru, including koicha, a whisking lesson and a seasonal sweet. Up to four guests per sitting.</p>
-   <div class="formbox"><form id="cf">
-    <div class="fields"><div><label for="dt">Date</label><input id="dt" type="date" value="2026-05-18" required></div>
-     <div><label for="gp">Guests</label><select id="gp"><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4 Guests</option></select></div></div>
-    <div style="margin-top:16px"><label>Sitting Time</label><div class="slots" role="group" aria-label="Sitting time"><button type="button" class="slot on" data-t="10:30">10:30</button><button type="button" class="slot" data-t="13:00">13:00</button><button type="button" class="slot" data-t="15:30">15:30</button></div></div>
-    <div class="fields" style="margin-top:16px"><div><label for="nm">Name</label><input id="nm" type="text" placeholder="Your name" required></div><div><label for="nt">Dietary Note</label><input id="nt" type="text" placeholder="Sweet allergy or preference"></div></div>
-    <button class="btn" type="submit" style="margin-top:20px">Request This Sitting</button>
-   </form><div id="cmsg" role="status"></div></div>
-  </div>
- </section>
-</main>
-<footer><div class="wrap">
- <div class="fgrid"><div><h4>Kissa Midori</h4><p>3-14 Kamichojamachi, Kamigyo-ku<br>Kyoto 602-0873, Japan</p><p>Open 10:00–17:30 · Closed Wednesdays</p></div>
- <div><h4>Notes</h4><p>Last tea ordered at 17:00.</p><p>No photography in the tea room.</p><p>Tea utensils by local potters.</p></div>
- <div><h4>Colophon</h4><p>Set in Georgia, Courier New &amp; Gothic.</p><p>一服の静けさ — a moment of stillness.</p></div></div>
- <div class="fbot"><span>© 2026 Kissa Midori</span><span>茶房 · Nishijin, Kyoto</span></div>
-</div></footer>
+</div>
+<footer>
+  <div><b>KISSA MIDORI</b>3-14 Kamichojamachi, Kamigyo-ku · Kyoto</div>
+  <div><b>HOURS</b>10:00–17:30 · Closed Wednesday · Last tea 17:00</div>
+  <div><b>HOUSE NOTE</b>No photography inside · Utensils by local potters</div>
+  <div><a href="#top">The room</a> · <a href="#menu">Tea menu</a> · <a href="#book">Reserve</a></div>
+</footer>
 <script>
 (function(){
-  var slots=document.querySelectorAll('.slot'),time='10:30';
-  slots.forEach(function(s){s.addEventListener('click',function(){slots.forEach(function(x){x.classList.remove('on')});s.classList.add('on');time=s.getAttribute('data-t')})});
-  document.getElementById('cf').addEventListener('submit',function(e){
-    e.preventDefault();var m=document.getElementById('cmsg');m.classList.add('show');
-    m.textContent='Sitting requested: '+document.getElementById('dt').value+' at '+time+' for '+document.getElementById('gp').value+' · '+document.getElementById('nm').value.trim()+'. Our host will confirm by reply and prepare the seasonal sweet.';
-  });
+  var teas=[
+    ['Matcha · Usucha','薄茶 · 宇治','First-harvest Uji tencha, whisked thin with warm water. Grassy, creamy, gently sweet.','¥900'],
+    ['Matcha · Koicha','濃茶 · 宇治','Thick ceremonial whisking from a single reserved tin. Deep, rounded, almost savoury.','¥1,600'],
+    ['Sencha · Asahi','煎茶 · 朝日','Steamed green leaf from Shizuoka, brewed twice at 70°C. Clear and lightly marine.','¥1,100'],
+    ['Gyokuro · Ise','玉露 · 伊勢','Shade-grown for twenty-one days, steeped cool for a broth-like sweetness.','¥1,400'],
+    ['Hojicha · Roasted','焙じ茶','Bancha roasted in small clay drums until nutty and warm. Served in winter.','¥850'],
+    ['Genmaicha &amp; Sweet','玄米茶','Green tea with toasted rice and a square of brown-sugar kinakomochi.','¥950']
+  ];
+  var tea=0,time='10:30';
+  function draw(){
+    document.getElementById('teaList').innerHTML=teas.map(function(t,i){
+      return '<div class="trow'+(tea===i?' on':'')+'" data-tea="'+i+'"><div><b>'+t[0]+'</b><span class="jp">'+t[1]+'</span></div><p>'+t[2]+'</p><span class="pr">'+t[3]+'</span><span class="pick">'+(tea===i?'Noted':'Note tea')+'</span></div>';
+    }).join('');
+    document.querySelectorAll('[data-tea]').forEach(function(r){r.addEventListener('click',function(){tea=Number(r.getAttribute('data-tea'));draw()})});
+  }
+  document.querySelectorAll('.slot').forEach(function(s){s.addEventListener('click',function(){
+    document.querySelectorAll('.slot').forEach(function(x){x.classList.remove('on')});s.classList.add('on');time=s.getAttribute('data-t');
+  })});
+  function confirm(){
+    var n=document.getElementById('nm').value.trim();
+    if(!n){document.getElementById('nm').focus();return}
+    var d=document.getElementById('dt').value.trim()||'the next open day';
+    document.getElementById('cmsg').textContent='Sitting noted for '+n+' · '+d+' at '+time+' · '+document.getElementById('gp').value+' · tea: '+teas[tea][0].replace('&amp;','&')+'. Kaoru will confirm by reply and prepare the seasonal sweet.';
+  }
+  document.getElementById('send').addEventListener('click',confirm);
+  document.getElementById('cf').addEventListener('submit',function(e){e.preventDefault();confirm()});
+  draw();
 })();
 </script>
 </body>

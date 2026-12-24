@@ -5,129 +5,184 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Last Page</title>
 <style>
+:root{--ox:#48191d;--ox2:#2e1013;--paper:#f2e9d6;--paper2:#fbf4e4;--ink:#1b1917;--gold:#b28a40;--brick:#8f382c;--rule:#cdbfa4}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#f2eee5;color:#1d1c1a;font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-button{font:inherit}
-.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
-.cap{font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
-header{background:#f2eee5;border-bottom:3px double #1d1c1a;position:sticky;top:0;z-index:20}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
-.brand b{font-size:21px;font-weight:normal;display:block}
-.brand small{display:block;color:#7a7368}
-nav{display:flex;gap:18px;flex-wrap:wrap;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
-nav a{border-bottom:1px solid transparent;padding:3px 0}
-nav a:hover{border-color:#8c3d30;color:#8c3d30}
-.hero{padding:66px 0 54px;border-bottom:3px double #1d1c1a;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
-.hero h1{font-size:clamp(40px,6.4vw,72px);font-weight:normal;line-height:1.02;margin:12px 0 18px;letter-spacing:-.025em}
-.hero h1 em{color:#8c3d30;font-style:italic}
-.hero p{font-size:16px;color:#4e4942;max-width:48ch;margin:0 0 24px}
-.btn{display:inline-block;border:1px solid #1d1c1a;padding:10px 18px;background:none;cursor:pointer;color:#1d1c1a;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
-.btn:hover{background:#1d1c1a;color:#f2eee5}
-.btn.brick{background:#8c3d30;border-color:#8c3d30;color:#fff5ec}
-.btn.brick:hover{background:#6e2d23}
-.endpiece{border:1px solid #c5b9a3;padding:24px;background:#ebe4d6;text-align:center}
-.endpiece .ornament{font-size:28px;color:#9c743c;letter-spacing:.4em;margin-bottom:10px}
-.endpiece b{display:block;font-size:22px;font-weight:normal;margin-bottom:6px}
-.endpiece p{font-size:13px;color:#5e574d;margin:0}
-.section{padding:54px 0;border-bottom:1px solid #cdc3b1}
-.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-.shead h2{font-weight:normal;font-size:clamp(25px,3.5vw,36px);margin:5px 0 0}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid #b5aa97;background:none;color:#5e574d;padding:7px 11px;cursor:pointer;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.11em;text-transform:uppercase}
-.chip.on,.chip:hover{background:#1d1c1a;color:#f2eee5;border-color:#1d1c1a}
-.index{display:grid;grid-template-columns:repeat(2,1fr);gap:0 30px;border-top:2px solid #1d1c1a}
-.entry{display:grid;grid-template-columns:46px 1fr;gap:12px;padding:12px 4px;border-bottom:1px solid #d6ccba;align-items:baseline}
-.entry .n{font-family:"Courier New",monospace;font-size:12px;color:#8c3d30}
-.entry b{font-weight:normal;font-size:17px;display:block}
-.entry small{display:block;color:#6c655a;font-size:12.5px;font-style:italic}
-.credits{display:grid;grid-template-columns:1fr 1fr;gap:34px}
-.role{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid #d6ccba;padding:10px 0;font-size:14px}
-.role span:last-child{color:#8c3d30;font-style:italic;text-align:right}
-.colophon{background:#1d1c1a;color:#ece5d7;padding:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;font-size:13px}
-.colophon h3{color:#d6b27c;font-weight:normal;font-size:17px;margin:0 0 6px}
-.colophon p{color:#bdb6a8;margin:0}
-.closing{text-align:center;padding:64px 0;border-bottom:3px double #1d1c1a}
-.closing h2{font-size:clamp(28px,4vw,44px);font-weight:normal;margin:8px 0 14px}
-.closing p{max-width:50ch;margin:0 auto 22px;color:#5e574d;font-size:15px}
-#endMsg{display:none;margin:18px auto 0;max-width:42ch;padding:12px 14px;background:#e7dfd0;border:1px solid #c5b9a3;font-size:13.5px;color:#4e4942}
-footer{background:#e7dfd0;color:#4e4942;padding:34px 0 22px;font-size:12.5px}
+button{font:inherit;cursor:pointer}
+.cap{font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:30;background:var(--ox);color:var(--paper);border-bottom:4px double var(--gold)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.brand b{font-size:18px;letter-spacing:.15em;text-transform:uppercase;display:block}
+.brand small{display:block;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#d9bc93}
+nav{display:flex;gap:15px;flex-wrap:wrap;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-family:"Trebuchet MS",Arial,sans-serif;font-weight:700}
+nav a{padding:3px 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--gold);color:#f6d7a4}
+/* Open book spread hero */
+.table{background:radial-gradient(ellipse 80% 70% at 50% 40%,#453730 0%,#241c19 100%);padding:28px 22px 36px;border-bottom:6px solid var(--ox)}
+.spread{position:relative;max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;background:var(--paper);box-shadow:0 22px 44px rgba(0,0,0,.55),10px 10px 0 #d8cbb1,-10px 10px 0 #e5d9c0}
+.spread:before,.spread:after{content:"";position:absolute;top:8px;bottom:8px;width:16px;z-index:3;pointer-events:none}
+.spread:before{left:0;box-shadow:inset 12px 0 18px -12px rgba(0,0,0,.35)}
+.spread:after{right:0;box-shadow:inset -12px 0 18px -12px rgba(0,0,0,.35)}
+.page{padding:30px 34px 26px;position:relative;min-height:560px;background:linear-gradient(90deg,rgba(120,95,60,.08),transparent 12%),var(--paper)}
+.page.left{border-right:1px solid #c8b899;box-shadow:inset -22px 0 30px -22px rgba(35,22,10,.45)}
+.page.right{background:linear-gradient(270deg,rgba(120,95,60,.08),transparent 12%),var(--paper);box-shadow:inset 22px 0 30px -22px rgba(35,22,10,.45)}
+.folio{position:absolute;bottom:12px;font-family:"Courier New",monospace;font-size:10px;letter-spacing:.12em;color:#8a7d68}
+.page.left .folio{left:34px}.page.right .folio{right:34px}
+.big100{font-size:clamp(140px,20vw,250px);font-weight:900;line-height:.8;letter-spacing:-.08em;color:var(--ox);text-shadow:5px 5px 0 rgba(178,138,64,.45);margin:18px 0 6px}
+.page.left h1{font-size:clamp(24px,2.7vw,36px);font-weight:900;line-height:1.04;letter-spacing:-.025em;text-transform:uppercase;margin:8px 0 12px;border-top:3px double var(--ink);padding-top:14px}
+.page.left p{font-size:14px;color:#4b443b;max-width:40ch;margin:0 0 18px}
+.cta{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
+.btn{display:inline-block;padding:11px 18px;border:2px solid var(--ink);background:none;color:var(--ink);font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.ox{background:var(--ox);border-color:var(--ox);color:var(--paper)}
+.btn.ox:hover{background:var(--brick);border-color:var(--brick)}
+.pagerule{border-top:1px solid var(--rule);border-bottom:3px double var(--ink);padding:6px 0;margin:20px 0 14px;display:flex;justify-content:space-between;font-family:"Courier New",monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#8a7d68}
+.catcols{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.cat{display:grid;grid-template-columns:32px 1fr;gap:6px;padding:5px 0;border-bottom:1px dotted #c9ba9d;font-size:12px;line-height:1.25}
+.cat:hover{background:#ebe0c9}
+.cat .n{font-family:"Courier New",monospace;font-size:10px;color:var(--brick);font-weight:700}
+.cat b{display:block;font-size:12.5px;font-weight:700}
+.finis{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
+.stamp{border:3px double var(--brick);color:var(--brick);padding:6px 14px;font-family:"Courier New",monospace;font-size:14px;font-weight:700;letter-spacing:.2em;transform:rotate(-6deg)}
+.endorn{font-size:20px;letter-spacing:.35em;color:var(--gold)}
+.section{padding:56px 0;border-bottom:1px solid var(--rule)}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.shead .cap{color:var(--brick)}
+.shead h2{font-size:clamp(25px,3.5vw,40px);font-weight:900;letter-spacing:-.025em;text-transform:uppercase;line-height:1;margin:6px 0 0}
+.chips{display:flex;gap:0;flex-wrap:wrap;border:2px solid var(--ink)}
+.chip{border:0;border-right:2px solid var(--ink);background:none;color:var(--ink);padding:9px 13px;font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+.chip:last-child{border-right:0}
+.chip.on,.chip:hover{background:var(--ox);color:var(--paper)}
+.catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:0 26px;border-top:3px double var(--ink)}
+.entry{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:12px 4px;border-bottom:1px solid var(--rule);align-items:baseline}
+.entry.hidden{display:none}
+.entry:hover{background:#ebe0c9}
+.entry .n{font-family:"Courier New",monospace;font-size:12px;font-weight:700;color:var(--brick)}
+.entry b{display:block;font-size:17px;font-weight:700}
+.entry small{display:block;color:#6b6153;font-size:12px;font-style:italic}
+.entry .fam{display:block;font-family:"Trebuchet MS",Arial,sans-serif;font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:2px}
+.credits{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.role{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--rule);padding:10px 0;font-size:14px}
+.role span:last-child{color:var(--brick);font-weight:700;text-align:right}
+.colophon{background:var(--ox);color:var(--paper);padding:24px 26px;border-top:6px double var(--gold)}
+.colophon h3{color:#f0cf9a;font-size:14px;font-family:"Trebuchet MS",Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;margin:0 0 8px}
+.colophon p{color:#e0d1bb;font-size:13px;margin:0}
+.colgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.closing{padding:60px 0;border-bottom:3px double var(--ink);text-align:center}
+.closing .cap{color:var(--brick)}
+.closing h2{font-size:clamp(28px,4vw,48px);font-weight:900;letter-spacing:-.03em;text-transform:uppercase;margin:8px 0 14px}
+.closing p{max-width:56ch;margin:0 auto 22px;color:#4b443b;font-size:15px}
+.doorlinks{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.doorlinks a{border:1px solid var(--ink);padding:9px 14px;font-family:"Courier New",monospace;font-size:11px;letter-spacing:.08em}
+.doorlinks a:hover{background:var(--ox);color:var(--paper);border-color:var(--ox)}
+#endMsg{display:none;margin:16px auto 0;max-width:48ch;padding:12px 16px;background:#eae0ca;border:1px solid var(--gold);font-size:13.5px;color:#4b443b}
+footer{background:#e4d8bf;color:#4b443b;padding:32px 0 22px;font-size:12.5px}
 .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-footer a{border-bottom:1px dotted #8c3d30}
-.up{font-family:"Trebuchet MS",Arial,sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
-@media(max-width:860px){.hero,.credits,.index,.colophon{grid-template-columns:1fr}.section{padding:40px 0}}
+footer a{border-bottom:1px dotted var(--brick)}
+@media(max-width:900px){.spread,.catalog,.credits,.colgrid{grid-template-columns:1fr}.page{min-height:0}.page.left{border-right:0;border-bottom:3px double var(--ink)}.section{padding:40px 0}}
+@media(max-width:560px){.page{padding:22px 20px}.folio{left:20px!important;right:20px!important}.big100{font-size:130px}.catcols{gap:0 10px}.cat{font-size:11px}.table{padding:14px 10px 20px}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-  <a class="brand" href="#top"><b>The Last Page</b><small class="cap">Colophon &amp; index of the collection</small></a>
-  <nav><a href="#index">Index of themes</a><a href="#colophon">Credits</a><a href="#closing">Endpiece</a><a href="#top" class="up">↑ Back to top</a></nav>
-</div></header>
-<main id="top">
-<section class="wrap hero">
-  <div><div class="cap" style="color:#8c3d30">Final sheet · One hundred places &amp; stories</div>
-  <h1>Every door has <em>an index.</em></h1>
-  <p>We began with a typewriter shop and wandered through apothecaries, kilns, record crates, drawing rooms, trenches, glaciers and an island that keeps its own hours. This last page gathers the themes, names the hands that made them, and leaves the light on in the hallway.</p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn brick" href="#index">Browse the index</a><a class="btn" href="#colophon">Read the colophon</a></div></div>
-  <div class="endpiece"><div class="ornament">✦ ❧ ✦</div><b>Here ends the catalogue</b><p>One hundred self-contained sheets, each with its own masthead, weather and way of addressing a visitor. Shelved in order, 001 through 100.</p><p class="cap" style="color:#9c743c;margin-top:10px">Set alphabetically by courtesy, numerically by habit</p></div>
-</section>
-<section class="section" id="index"><div class="wrap">
-  <div class="shead"><div><div class="cap" style="color:#8c3d30">01 / The final chapter</div><h2>Index of themes · 081–100</h2></div>
-  <div class="chips" id="chips"><button class="chip on" data-f="all">All families</button><button class="chip" data-f="shop">Shops &amp; Craft</button><button class="chip" data-f="archive">Archives &amp; Museums</button><button class="chip" data-f="journey">Journeys &amp; Scales</button><button class="chip" data-f="dream">Dreams &amp; Curiosities</button></div></div>
-  <div class="index" id="indexList">
-    <div class="entry" data-f="shop"><span class="n">081</span><div><b>Keys &amp; Ribbons</b><small>Vintage typewriter shop &amp; restoration bench</small></div></div>
-    <div class="entry" data-f="shop"><span class="n">082</span><div><b>Wild &amp; Bitter</b><small>Hedgerow tincture dispensary &amp; ritual guide</small></div></div>
-    <div class="entry" data-f="shop"><span class="n">083</span><div><b>Kiln &amp; Clay</b><small>Stoneware studio, firing journal &amp; workshops</small></div></div>
-    <div class="entry" data-f="shop"><span class="n">084</span><div><b>The Dog-Eared Page</b><small>Independent bookshop, staff picks &amp; readings</small></div></div>
-    <div class="entry" data-f="shop"><span class="n">085</span><div><b>Wax &amp; Wane</b><small>Record crates &amp; listening bar</small></div></div>
-    <div class="entry" data-f="archive"><span class="n">086</span><div><b>Draft 1928</b><small>Municipal cyanotype drawing archive</small></div></div>
-    <div class="entry" data-f="archive"><span class="n">087</span><div><b>Shutter &amp; Grain</b><small>Museum of photographic apparatus</small></div></div>
-    <div class="entry" data-f="shop"><span class="n">088</span><div><b>Still Water</b><small>Norfolk koi nursery &amp; pond garden</small></div></div>
-    <div class="entry" data-f="shop"><span class="n">089</span><div><b>Grand Junction</b><small>Scale railway shop &amp; club layout</small></div></div>
-    <div class="entry" data-f="shop"><span class="n">090</span><div><b>Rind &amp; Rye</b><small>Cheesemonger &amp; board builder</small></div></div>
-    <div class="entry" data-f="journey"><span class="n">091</span><div><b>10,900 m</b><small>Scroll-driven hadal descent &amp; survey log</small></div></div>
-    <div class="entry" data-f="journey"><span class="n">092</span><div><b>First to Orbit</b><small>Altitude timeline of powered flight</small></div></div>
-    <div class="entry" data-f="journey"><span class="n">093</span><div><b>Ice Memory</b><small>A century of glacial retreat in three valleys</small></div></div>
-    <div class="entry" data-f="journey"><span class="n">094</span><div><b>The Long Way Out</b><small>Solar-system distance &amp; light-time atlas</small></div></div>
-    <div class="entry" data-f="journey"><span class="n">095</span><div><b>A Warmer Century</b><small>Interactive climate data broadsheet</small></div></div>
-    <div class="entry" data-f="journey"><span class="n">096</span><div><b>13.8 Billion Years</b><small>Logarithmic history of deep time</small></div></div>
-    <div class="entry" data-f="dream"><span class="n">097</span><div><b>Pocket Measurements</b><small>Atlas of everyday dimensions</small></div></div>
-    <div class="entry" data-f="dream"><span class="n">098</span><div><b>The Island of Sleep</b><small>Fantasy island chart &amp; region notes</small></div></div>
-    <div class="entry" data-f="dream"><span class="n">099</span><div><b>Wunderkammer</b><small>Four-drawer cabinet of curiosities</small></div></div>
-    <div class="entry" data-f="dream"><span class="n">100</span><div><b>The Last Page</b><small>Colophon, theme index &amp; endpiece</small></div></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><b>The Last Page</b><small>Colophon &amp; index · One hundred sheets</small></a>
+    <nav><a href="#index">Index</a><a href="#credits">Credits</a><a href="091-deep-ocean-descent.html">Enter collection</a><a href="#top">↑ Top</a></nav>
   </div>
-  <p style="font-size:13px;color:#6c655a;margin-top:16px">Earlier chapters, 001–080, are shelved in the preceding volumes: hotels, roasteries, herbariums, transit maps, festivals, journals, weather stations and field atlases.</p>
+</header>
+<main id="top">
+<section class="table">
+  <div class="spread">
+    <div class="page left">
+      <div class="cap" style="color:var(--brick)">FINAL SHEET · VOLUME IV · 081–100</div>
+      <div class="big100">100</div>
+      <h1>One hundred doors,<br>and every one open.</h1>
+      <p>We began with a typewriter shop and wandered through apothecaries, kilns, record crates, drawing rooms, trenches, glaciers and an island that keeps its own hours. This is the last leaf of the catalogue: the index, the names of the hands that made it, and the light left on in the hallway.</p>
+      <div class="cta"><a class="btn ox" href="091-deep-ocean-descent.html">Enter the collection →</a><a class="btn" href="001-art-deco-hotel.html">Return to page one →</a></div>
+      <div class="pagerule"><span>THE LAST PAGE</span><span>SET IN SYSTEM FACES · PRINTED IN PLACE</span></div>
+      <p style="font-size:12.5px;color:#6b6153;margin:0">Shelved in order, 001 through 100. Each sheet carries its own masthead, weather and way of addressing a visitor.</p>
+      <span class="folio">198</span>
+    </div>
+    <div class="page right">
+      <div class="pagerule" style="margin:0 0 14px"><span>INDEX OF THEMES · 081–100</span><span>COLUMN EDITION</span></div>
+      <div class="catcols">
+        <div><div class="cat"><span class="n">081</span><div><b>Keys &amp; Ribbons</b>Typewriter shop</div></div><div class="cat"><span class="n">082</span><div><b>Wild &amp; Bitter</b>Apothecary</div></div><div class="cat"><span class="n">083</span><div><b>Kiln &amp; Clay</b>Ceramic studio</div></div><div class="cat"><span class="n">084</span><div><b>The Dog-Eared Page</b>Bookshop</div></div><div class="cat"><span class="n">085</span><div><b>Wax &amp; Wane</b>Record shop</div></div><div class="cat"><span class="n">086</span><div><b>Draft 1928</b>Blueprint archive</div></div><div class="cat"><span class="n">087</span><div><b>Shutter &amp; Grain</b>Camera museum</div></div><div class="cat"><span class="n">088</span><div><b>Still Water</b>Koi nursery</div></div><div class="cat"><span class="n">089</span><div><b>Grand Junction</b>Railway shop</div></div><div class="cat"><span class="n">090</span><div><b>Rind &amp; Rye</b>Cheesemonger</div></div></div>
+        <div><div class="cat"><span class="n">091</span><div><b>10,900 m</b>Hadal descent</div></div><div class="cat"><span class="n">092</span><div><b>First to Orbit</b>Flight archive</div></div><div class="cat"><span class="n">093</span><div><b>Ice Memory</b>Glacial retreat</div></div><div class="cat"><span class="n">094</span><div><b>The Long Way Out</b>Solar system</div></div><div class="cat"><span class="n">095</span><div><b>A Warmer Century</b>Climate broadsheet</div></div><div class="cat"><span class="n">096</span><div><b>13.8 Billion Years</b>Deep time</div></div><div class="cat"><span class="n">097</span><div><b>Pocket Measurements</b>Everyday sizes</div></div><div class="cat"><span class="n">098</span><div><b>The Island of Sleep</b>Fantasy chart</div></div><div class="cat"><span class="n">099</span><div><b>Wunderkammer</b>Curiosities</div></div><div class="cat"><span class="n">100</span><div><b>The Last Page</b>Colophon</div></div></div>
+      </div>
+      <div class="finis"><span class="endorn">✦ ❧ ✦</span><span class="stamp">FINIS</span></div>
+      <span class="folio">199</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="index"><div class="wrap">
+  <div class="shead"><div><span class="cap">01 / Printed catalog</span><h2>Index of themes · 081–100</h2></div>
+    <div class="chips" id="chips"><button class="chip on" data-f="all">All families</button><button class="chip" data-f="shop">Shops &amp; Craft</button><button class="chip" data-f="archive">Archives &amp; Museums</button><button class="chip" data-f="journey">Journeys &amp; Scales</button><button class="chip" data-f="dream">Dreams &amp; Curiosities</button></div>
+  </div>
+  <div class="catalog" id="catalog">
+    <a class="entry" href="081-typewriter-shop.html" data-f="shop"><span class="n">081</span><div><b>Keys &amp; Ribbons</b><small>Vintage typewriter shop &amp; restoration bench</small><span class="fam">Shops &amp; craft</span></div></a>
+    <a class="entry" href="082-botanical-apothecary.html" data-f="shop"><span class="n">082</span><div><b>Wild &amp; Bitter</b><small>Hedgerow tincture dispensary &amp; ritual guide</small><span class="fam">Shops &amp; craft</span></div></a>
+    <a class="entry" href="083-ceramic-studio.html" data-f="shop"><span class="n">083</span><div><b>Kiln &amp; Clay</b><small>Stoneware studio, firing journal &amp; workshops</small><span class="fam">Shops &amp; craft</span></div></a>
+    <a class="entry" href="084-independent-bookstore.html" data-f="shop"><span class="n">084</span><div><b>The Dog-Eared Page</b><small>Independent bookshop, staff picks &amp; readings</small><span class="fam">Shops &amp; craft</span></div></a>
+    <a class="entry" href="085-vinyl-record-shop.html" data-f="shop"><span class="n">085</span><div><b>Wax &amp; Wane</b><small>Record crates &amp; listening bar</small><span class="fam">Shops &amp; craft</span></div></a>
+    <a class="entry" href="086-blueprint-archive.html" data-f="archive"><span class="n">086</span><div><b>Draft 1928</b><small>Municipal cyanotype drawing archive</small><span class="fam">Archives &amp; museums</span></div></a>
+    <a class="entry" href="087-camera-museum.html" data-f="archive"><span class="n">087</span><div><b>Shutter &amp; Grain</b><small>Museum of photographic apparatus</small><span class="fam">Archives &amp; museums</span></div></a>
+    <a class="entry" href="088-koi-nursery.html" data-f="shop"><span class="n">088</span><div><b>Still Water</b><small>Norfolk koi nursery &amp; pond garden</small><span class="fam">Shops &amp; craft</span></div></a>
+    <a class="entry" href="089-model-train-shop.html" data-f="shop"><span class="n">089</span><div><b>Grand Junction</b><small>Scale railway shop &amp; club layout</small><span class="fam">Shops &amp; craft</span></div></a>
+    <a class="entry" href="090-cheese-shop.html" data-f="shop"><span class="n">090</span><div><b>Rind &amp; Rye</b><small>Cheesemonger &amp; board builder</small><span class="fam">Shops &amp; craft</span></div></a>
+    <a class="entry" href="091-deep-ocean-descent.html" data-f="journey"><span class="n">091</span><div><b>10,900 m</b><small>Scroll-driven hadal descent &amp; survey log</small><span class="fam">Journeys &amp; scales</span></div></a>
+    <a class="entry" href="092-history-of-flight.html" data-f="journey"><span class="n">092</span><div><b>First to Orbit</b><small>Altitude timeline of powered flight</small><span class="fam">Journeys &amp; scales</span></div></a>
+    <a class="entry" href="093-glacier-memory.html" data-f="journey"><span class="n">093</span><div><b>Ice Memory</b><small>A century of glacial retreat in three valleys</small><span class="fam">Journeys &amp; scales</span></div></a>
+    <a class="entry" href="094-solar-system-scale.html" data-f="journey"><span class="n">094</span><div><b>The Long Way Out</b><small>Solar-system distance &amp; light-time atlas</small><span class="fam">Journeys &amp; scales</span></div></a>
+    <a class="entry" href="095-climate-infographic.html" data-f="journey"><span class="n">095</span><div><b>A Warmer Century</b><small>Interactive climate data broadsheet</small><span class="fam">Journeys &amp; scales</span></div></a>
+    <a class="entry" href="096-cosmic-timeline.html" data-f="journey"><span class="n">096</span><div><b>13.8 Billion Years</b><small>Logarithmic history of deep time</small><span class="fam">Journeys &amp; scales</span></div></a>
+    <a class="entry" href="097-atlas-small-things.html" data-f="dream"><span class="n">097</span><div><b>Pocket Measurements</b><small>Atlas of everyday dimensions</small><span class="fam">Dreams &amp; curiosities</span></div></a>
+    <a class="entry" href="098-cartography-dreams.html" data-f="dream"><span class="n">098</span><div><b>The Island of Sleep</b><small>Fantasy island chart &amp; region notes</small><span class="fam">Dreams &amp; curiosities</span></div></a>
+    <a class="entry" href="099-cabinet-curiosities.html" data-f="dream"><span class="n">099</span><div><b>Wunderkammer</b><small>Four-drawer cabinet of curiosities</small><span class="fam">Dreams &amp; curiosities</span></div></a>
+    <a class="entry" href="100-colophon-finale.html" data-f="dream"><span class="n">100</span><div><b>The Last Page</b><small>Colophon, theme index &amp; endpiece</small><span class="fam">Dreams &amp; curiosities</span></div></a>
+  </div>
+  <p style="font-size:13px;color:#6b6153;margin-top:16px">Earlier chapters, 001–080, are shelved in the preceding volumes: hotels, roasteries, herbariums, transit maps, festivals, journals, weather stations and field atlases.</p>
 </div></section>
-<section class="section" id="colophon"><div class="wrap">
-  <div class="shead"><div><div class="cap" style="color:#8c3d30">02 / Credits &amp; making</div><h2>Who kept the ledger</h2></div></div>
-  <div class="credits"><div>
-    <div class="role"><span>Editorial direction &amp; catalogue</span><span>Eleanor Vale</span></div>
-    <div class="role"><span>Typography &amp; page composition</span><span>Thomas Quill</span></div>
-    <div class="role"><span>Illustration &amp; diagrammatic plates</span><span>Sana Bekker</span></div>
-    <div class="role"><span>Data verification &amp; footnotes</span><span>Dr. Ivor Marsh</span></div>
-    <div class="role"><span>Interaction &amp; workshop notes</span><span>Beatrice Lark</span></div>
-    <div class="role"><span>Binding, index &amp; colophon</span><span>Arthur Pell</span></div>
-  </div><div>
-    <div class="colophon"><div><h3>Type</h3><p>Set in system serif, sans and monospaced faces chosen per chapter: Georgia for the bookshop and apothecary, Courier for the drawings room, Trebuchet for the field atlases, Palatino for glass bottles and labels.</p></div><div><h3>Paper &amp; ink</h3><p>Palettes drawn from physical materials: sepia ledger, cyanotype blue, slate board, parchment, oxblood, railway green and the near-black of a cellar at 10,900 metres.</p></div><div><h3>Assembly</h3><p>One sheet per place, with navigation, masthead, substantive sections, a working control and a footer bearing an address. All ornament is drawn in place with lines, rules and small diagrams.</p></div></div>
-  </div></div>
+
+<section class="section" id="credits"><div class="wrap">
+  <div class="shead"><div><span class="cap">02 / Credits &amp; making</span><h2>Who kept the ledger</h2></div><span class="cap">FINAL VOLUME · COLOPHON</span></div>
+  <div class="credits">
+    <div>
+      <div class="role"><span>Editorial direction &amp; catalogue</span><span>Eleanor Vale</span></div>
+      <div class="role"><span>Typography &amp; page composition</span><span>Thomas Quill</span></div>
+      <div class="role"><span>Illustration &amp; diagrammatic plates</span><span>Sana Bekker</span></div>
+      <div class="role"><span>Data verification &amp; footnotes</span><span>Dr. Ivor Marsh</span></div>
+      <div class="role"><span>Interaction &amp; workshop notes</span><span>Beatrice Lark</span></div>
+      <div class="role"><span>Binding, index &amp; colophon</span><span>Arthur Pell</span></div>
+    </div>
+    <div class="colophon"><div class="colgrid">
+      <div><h3>Type</h3><p>Set in system serif, sans and monospaced faces chosen per chapter: Georgia for the bookshop and apothecary, Courier for the drawings room, Trebuchet for the field atlases, Palatino for glass bottles and labels.</p></div>
+      <div><h3>Paper &amp; ink</h3><p>Palettes drawn from physical materials: sepia ledger, cyanotype blue, slate board, parchment, oxblood, railway green and the near-black of a cellar at 10,900 metres.</p></div>
+      <div><h3>Assembly</h3><p>One sheet per place, with navigation, masthead, substantive sections, a working control and a footer bearing an address. All ornament is drawn in place with lines, rules and small diagrams.</p></div>
+    </div></div>
+  </div>
 </div></section>
+
 <section class="closing" id="closing"><div class="wrap">
-  <div class="cap" style="color:#8c3d30">03 / Endpiece</div>
+  <div class="cap">03 / Endpiece</div>
   <h2>Thank you for turning the pages.</h2>
   <p>The lamps are out in the workshop, the kettle is cold in the back room, and the island has drifted a little farther west. Every door remains where you left it whenever you wish to open it again.</p>
-  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn brick" href="#top">↑ Return to the first page</a><button class="btn" id="closeBook">Close the book</button></div>
+  <div class="doorlinks"><a href="098-cartography-dreams.html">← 098 · The Island of Sleep</a><a href="099-cabinet-curiosities.html">099 · Wunderkammer</a><a href="091-deep-ocean-descent.html">091 · 10,900 m</a><a href="001-art-deco-hotel.html">001 · The Meridian Royale →</a></div>
+  <div class="cta" style="align-items:center"><a class="btn ox" href="001-art-deco-hotel.html">↑ Return to the first page</a><button class="btn" id="closeBook">Close the book</button></div>
   <div id="endMsg" role="status"></div>
 </div></section>
 </main>
 <footer><div class="wrap foot">
   <div><b>The Last Page</b><p style="margin:4px 0">Colophon of the one hundred themed sheets<br>Final catalogue entry, no. 100</p></div>
-  <div class="up"><a href="#index">Index</a> · <a href="#colophon">Credits</a> · <a href="#top">Back to top ↑</a></div>
+  <div class="cap"><a href="#index">Index</a> · <a href="#credits">Credits</a> · <a href="#top">Back to top ↑</a></div>
 </div></footer>
-<script>(()=>{
-  var chips=document.getElementById('chips'),entries=[].slice.call(document.querySelectorAll('#indexList .entry'));
-  chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(chips.children,function(x){x.classList.toggle('on',x===b)});var f=b.getAttribute('data-f');entries.forEach(function(x){x.style.display=(f==='all'||x.getAttribute('data-f')===f)?'grid':'none'})});
-  document.getElementById('closeBook').addEventListener('click',function(){var m=document.getElementById('endMsg');m.style.display='block';m.textContent='The book is closed and bookmarked at page 100. Click “Return to the first page” whenever you want the hallway light back on.'});
+<script>(function(){
+  var chips=document.getElementById('chips'),entries=document.querySelectorAll('#catalog .entry');
+  chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(chips.children,function(x){x.classList.toggle('on',x===b)});var f=b.getAttribute('data-f');entries.forEach(function(x){x.classList.toggle('hidden',f!=='all'&&x.getAttribute('data-f')!==f)})});
+  document.getElementById('closeBook').addEventListener('click',function(){var m=document.getElementById('endMsg');m.style.display='block';m.textContent='The book is closed and bookmarked at page 100. Choose any door above — or return to the first page — whenever you want the hallway light back on.'});
 })();</script>
 </body>
 </html>

@@ -5,251 +5,245 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atelier Cuir</title>
 <style>
-:root{--ecru:#f5efe3;--paper:#fcf9f2;--ink:#2a211b;--tan:#a8643b;--ox:#6f2c26;--espresso:#3b2820;--gold:#b98d51;--line:#d9cbb7;--muted:#76675a;}
+:root{--bench:#3a2318;--deep:#22140d;--ox:#56231c;--saddle:#93552e;--tan:#b97a45;--brass:#d8a862;--cream:#f1e4cd;--soft:#c9b393;--stitch:#e5c89c;--line:#6b4730}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ecru);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.62}
+html{background:var(--deep)}
+body{margin:0;color:var(--cream);font-family:Georgia,"Times New Roman",serif;line-height:1.55;background-color:var(--bench);
+background-image:
+ radial-gradient(circle at 18% 12%,rgba(255,220,170,.08),transparent 36%),
+ radial-gradient(circle at 84% 62%,rgba(0,0,0,.28),transparent 48%),
+ repeating-linear-gradient(37deg,rgba(255,235,205,.022) 0 1px,transparent 1px 4px),
+ repeating-linear-gradient(-53deg,rgba(0,0,0,.045) 0 2px,transparent 2px 7px),
+ repeating-radial-gradient(circle at 20% 30%,rgba(255,230,190,.03) 0 1px,transparent 1px 5px)}
 a{color:inherit;text-decoration:none}
-button,input{font:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
-.small{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase}
-header{border-bottom:1px solid var(--ink);position:sticky;top:0;background:rgba(245,239,227,.96);z-index:20}
-.hrow{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px;flex-wrap:wrap}
-.mark{display:flex;align-items:center;gap:12px}
-.mark .mon{width:36px;height:36px;border:1px solid var(--tan);display:grid;place-items:center;font-size:18px;font-style:italic;color:var(--tan)}
-.mark b{font-size:19px;font-weight:400;letter-spacing:.24em;text-transform:uppercase}
-nav{display:flex;gap:22px;flex-wrap:wrap}
-nav a{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:5px 0;border-bottom:1px solid transparent}
-nav a:hover{border-color:var(--tan);color:var(--tan)}
-.hero{padding:clamp(48px,6vw,88px) 0;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 75% 45%,#efe2ce 0%,var(--ecru) 60%)}
-.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,64px);align-items:center}
-.eyebrow{color:var(--tan)}
-h1{font-size:clamp(44px,6.4vw,78px);font-weight:400;line-height:1.03;margin:0 0 16px;letter-spacing:-.02em}
-h1 em{font-style:italic;color:var(--tan)}
-.dek{font-size:16px;max-width:45ch;color:#53473d;margin:0 0 26px}
-.btn{display:inline-block;border:1px solid var(--ink);background:var(--ink);color:var(--ecru);padding:12px 22px;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
-.btn:hover{background:var(--tan);border-color:var(--tan)}
-.btn.line{background:transparent;color:var(--ink)}
-.btn.line:hover{color:var(--ecru)}
-.hero-art{background:var(--paper);border:1px solid var(--line);padding:24px;position:relative}
-.hero-art .tag{position:absolute;top:14px;right:16px;color:var(--tan)}
-.hero-art svg{width:min(100%,340px);display:block;margin:0 auto}
-.hero-art .cap{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted)}
-section{padding:clamp(48px,6vw,86px) 0}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;border-bottom:1px solid var(--ink);padding-bottom:14px;margin-bottom:30px;flex-wrap:wrap}
-.sec-head h2{font-size:clamp(28px,3.8vw,46px);font-weight:400;margin:8px 0 0;line-height:1.1}
-.sec-head .small{color:var(--tan)}
-.builder{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:start}
-.stage{background:#efe4d2;border:1px solid var(--line);padding:clamp(18px,3vw,30px);position:sticky;top:94px}
-.stage svg{width:min(100%,360px);display:block;margin:0 auto}
-.stage-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #cab79f;margin-top:14px;padding-top:12px;color:var(--tan)}
-.opt{margin-bottom:24px}
-.opt h3{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:400}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:var(--paper);padding:9px 13px;font-size:13px;cursor:pointer}
-.chip:hover{border-color:var(--ink)}
-.chip.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.swatches{display:flex;gap:10px;flex-wrap:wrap}
-.sw{border:1px solid var(--line);background:var(--paper);padding:10px 12px;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:12px}
-.sw i{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
-.sw.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.field input{width:100%;padding:11px 13px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:14px}
-.ledger{border:1px solid var(--line);background:var(--paper);padding:20px}
-.ledger div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
-.ledger .tot{border-bottom:none;border-top:1px solid var(--ink);margin-top:8px;padding-top:14px;font-size:17px}
-.ledger .tot b{font-weight:400;color:var(--tan);font-size:24px}
-#order-msg{font-size:13px;color:var(--tan);min-height:1.2em;margin:12px 0 0}
-.craft{background:#3a2820;color:var(--ecru)}
-.craft .sec-head{border-color:#6a5142}
-.craft .sec-head .small{color:#d7a879}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,32px)}
-.step{border-top:1px solid #8a6a54;padding-top:16px}
-.step span{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.2em;color:#d7a879}
-.step h3{font-size:21px;font-weight:400;margin:10px 0 8px}
-.step p{font-size:13px;color:#cfc0b0;margin:0}
-.hides{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px)}
-.hide{border:1px solid var(--line);background:var(--paper);padding:20px}
-.hide .small{color:var(--tan)}
-.hide h3{font-size:22px;font-weight:400;margin:10px 0 8px}
-.hide p{font-size:13px;color:#5d5046;margin:0}
-footer{background:#241913;color:#bca99a;padding:48px 0 24px}
-.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;padding-bottom:28px;border-bottom:1px solid #4b372c}
-footer h4{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#d7a879;font-weight:400;margin:0 0 12px}
-footer p,footer li{font-size:12px;margin:0 0 7px}
-footer ul{list-style:none;padding:0;margin:0}
-.foot-b{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#8e7b6d}
-@media(max-width:900px){.hero-grid,.builder{grid-template-columns:1fr}.stage{position:static}.steps{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.steps,.hides{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}nav{gap:14px}}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+/* stitched bench frame */
+.bench{border:3px solid var(--line);margin:14px;position:relative;box-shadow:0 0 0 1px rgba(0,0,0,.55),inset 0 0 90px rgba(0,0,0,.3)}
+.bench:before{content:"";position:absolute;inset:9px;border:2px dashed var(--stitch);opacity:.6;pointer-events:none;z-index:30}
+header{position:relative;z-index:20;border-bottom:1px solid var(--line);background:rgba(34,20,13,.88);backdrop-filter:blur(3px)}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:74px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}
+.brand .seal{width:40px;height:40px;border:1px solid var(--brass);display:grid;place-items:center;font-size:19px;font-style:italic;color:var(--brass);box-shadow:inset 0 0 0 3px var(--deep),inset 0 0 0 4px rgba(216,168,98,.45)}
+.brand b{font-weight:400;font-size:19px;letter-spacing:.26em;text-transform:uppercase}
+.brand small{display:block;font-size:10px;letter-spacing:.18em;color:var(--soft);text-transform:uppercase}
+nav{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+nav a{font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);padding:6px 0;border-bottom:1px solid transparent}
+nav a:hover{color:var(--brass);border-color:var(--brass)}
+.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);border-bottom:1px solid var(--line)}
+.bench-left{position:relative;padding:clamp(20px,3vw,40px) clamp(20px,3.4vw,46px);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.emboss{position:absolute;top:-34px;left:12px;font-size:clamp(150px,22vw,280px);line-height:.82;font-weight:700;letter-spacing:-.06em;color:#5c3824;opacity:.62;
+text-shadow:1px 1px 0 rgba(255,222,175,.16),-2px -2px 2px rgba(0,0,0,.55),0 18px 40px rgba(0,0,0,.28);pointer-events:none;user-select:none}
+.hero-head{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.kicker{color:var(--brass)}
+.hero-head .est{color:var(--soft);border-left:1px solid var(--line);padding-left:12px}
+h1{position:relative;z-index:2;font-size:clamp(38px,5vw,62px);font-weight:400;line-height:1.02;margin:10px 0 10px;letter-spacing:-.025em;max-width:13ch}
+h1 em{color:var(--brass);font-style:italic}
+.dek{position:relative;z-index:2;color:var(--soft);max-width:44ch;font-size:15px;margin:0}
+.bag-stage{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin-top:18px}
+.bag-stage svg{width:min(100%,270px);height:auto;display:block;filter:drop-shadow(0 22px 26px rgba(0,0,0,.45))}
+.stage-note{border-left:1px solid var(--brass);padding-left:14px;color:var(--soft);font-size:12px;max-width:20ch}
+.stage-note strong{display:block;color:var(--brass);font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:5px}
+/* interactive dark spec panel — no white card */
+.spec{background:linear-gradient(170deg,#2d1a11,#1c100a);border-left:1px solid var(--line);padding:clamp(28px,3.4vw,46px);display:flex;flex-direction:column;gap:24px;position:relative}
+.spec:before{content:"";position:absolute;inset:14px;border:1px dashed rgba(216,168,98,.28);pointer-events:none}
+.spec-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.spec-title h2{font-size:30px;font-weight:400;margin:0;letter-spacing:.02em}
+.spec-title span{color:var(--brass);font-size:11px}
+.opt label{display:block;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#e2c9a5;margin-bottom:13px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:rgba(255,225,180,.03);color:var(--soft);padding:12px 15px;min-height:44px;font-size:14px;cursor:pointer;transition:.18s}
+.chip:hover{border-color:var(--brass);color:var(--cream)}
+.chip.on{border-color:var(--brass);background:var(--ox);color:var(--cream);box-shadow:inset 0 0 0 1px rgba(216,168,98,.4)}
+.mono-input{width:100%;background:#170d08;border:1px solid var(--brass);padding:14px 16px;color:var(--brass);letter-spacing:.4em;text-transform:uppercase;font-family:Georgia,serif;font-size:24px;outline:none}
+.mono-input:focus{box-shadow:0 0 0 2px rgba(216,168,98,.25)}
+.ledger{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:14px;font-size:15px}
+.ledger div{display:flex;justify-content:space-between;gap:10px;color:#dfc9a8;align-items:baseline}
+.ledger div.total{border-top:1px dashed var(--line);margin-top:4px;padding-top:16px;color:var(--cream);font-size:24px;align-items:baseline}
+.ledger div.total b{color:var(--brass);font-weight:400}
+.btn{border:1px solid var(--brass);background:var(--brass);color:var(--deep);padding:15px 20px;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;width:100%;transition:.18s}
+.btn:hover{background:transparent;color:var(--brass)}
+.confirm{font-size:12px;color:var(--brass);min-height:18px}
+/* swatch ribbon */
+.ribbon{border-bottom:1px solid var(--line);background:rgba(0,0,0,.18);overflow:hidden}
+.ribbon-in{display:flex;align-items:stretch;gap:0}
+.ribbon-label{flex:0 0 auto;padding:20px 22px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;color:var(--brass)}
+.ribbon-label span:last-child{font-family:Georgia,serif;font-size:15px;text-transform:none;letter-spacing:0;color:var(--cream)}
+.swatches{display:flex;flex:1;min-width:0}
+.swatch{flex:1;min-width:0;border:0;border-right:1px solid rgba(216,168,98,.25);padding:18px 14px;cursor:pointer;text-align:left;background:transparent;color:var(--soft);transition:.2s;position:relative}
+.swatch:hover{background:rgba(255,220,170,.06)}
+.swatch.on{background:rgba(216,168,98,.12);color:var(--cream)}
+.swatch:before{content:"";display:block;height:32px;margin-bottom:10px;background:var(--c);border:1px solid rgba(255,230,190,.25);box-shadow:inset 0 0 12px rgba(0,0,0,.35)}
+.swatch b{display:block;font-size:13px;font-weight:400;letter-spacing:.02em}
+.swatch small{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.1em;color:var(--soft)}
+/* craft strip */
+section{padding:clamp(44px,6vw,82px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:32px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(28px,4vw,44px);font-weight:400;margin:6px 0 0;line-height:1.08}
+.sec-head .mono{color:var(--brass)}
+.craft{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.step{background:var(--deep);padding:26px 22px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+.step .num{font-size:46px;line-height:1;color:var(--saddle);font-style:italic}
+.step h3{font-size:20px;font-weight:400;margin:16px 0 8px}
+.step p{font-size:13px;color:var(--soft);margin:0}
+.stitch-line{height:2px;border-top:2px dashed var(--brass);opacity:.5;margin-top:18px}
+/* provenance */
+.prov{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,60px);align-items:center;border-top:1px solid var(--line);padding-top:clamp(40px,5vw,70px)}
+.prov-art{position:relative;border:1px solid var(--line);padding:26px;background:radial-gradient(ellipse at 40% 30%,#5b3723,#2b1910 75%)}
+.prov-art svg{width:100%;display:block}
+.prov-copy h2{font-size:clamp(28px,3.6vw,44px);font-weight:400;line-height:1.08;margin:8px 0 16px}
+.prov-copy p{color:var(--soft);font-size:15px;margin:0 0 14px;max-width:50ch}
+.tan-list{display:grid;gap:10px;margin-top:22px}
+.tan-list div{display:flex;gap:14px;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:8px;font-size:14px}
+.tan-list b{color:var(--brass);font-weight:400;font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.1em;min-width:34px}
+footer{border-top:1px solid var(--line);background:var(--deep);padding:36px 0 44px;color:var(--soft)}
+.foot{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-end}
+.foot b{display:block;color:var(--cream);font-size:22px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+.foot p{margin:4px 0;font-size:13px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.spec{border-left:0;border-top:1px solid var(--line)}.craft{grid-template-columns:repeat(2,1fr)}.prov{grid-template-columns:1fr}.ribbon-label{display:none}}
+@media(max-width:560px){.bench{margin:7px}.bench:before{inset:6px}.craft{grid-template-columns:1fr}.bag-stage{grid-template-columns:1fr}.swatches{flex-wrap:wrap}.swatch{flex:1 1 50%}.hrow{min-height:62px}}
 </style>
 </head>
 <body>
-<header><div class="wrap hrow">
-  <a class="mark" href="#top"><span class="mon">A</span><b>Atelier Cuir</b></a>
-  <nav><a href="#builder">Bespoke bag</a><a href="#craft">Our craft</a><a href="#hides">The leathers</a><a href="#salon">Salon</a></nav>
-</div></header>
-
-<main id="top">
-<section class="hero"><div class="wrap">
-  <div class="hero-grid">
-    <div>
-      <div class="eyebrow small">Firenze · Dal 1976 · Made to order</div>
-      <h1>A bag made <em>around your life</em></h1>
-      <p class="dek">Choose a silhouette, a vegetable-tanned hide, a stitching thread and an initials stamp. Every Atelier Cuir piece is cut, saddle-stitched and edge-painted by one maker in our Santa Croce workshop.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#builder">Begin your commission</a><a class="btn line" href="#craft">See the process</a></div>
-      <div style="display:flex;gap:28px;flex-wrap:wrap;margin-top:32px;border-top:1px solid var(--line);padding-top:18px">
-        <div><span class="small" style="color:var(--tan);display:block">Lead time</span><strong style="font-weight:400;font-size:17px">5–6 weeks</strong></div>
-        <div><span class="small" style="color:var(--tan);display:block">Stitch</span><strong style="font-weight:400;font-size:17px">Hand saddle, 7 spi</strong></div>
-        <div><span class="small" style="color:var(--tan);display:block">Leather</span><strong style="font-weight:400;font-size:17px">Tuscan vegetable tan</strong></div>
-      </div>
-    </div>
-    <div class="hero-art">
-      <span class="small tag">BORSA 28 · COGNAC</span>
-      <svg viewBox="0 0 340 300" role="img" aria-label="Structured leather handbag illustration">
-        <path d="M118 92 Q118 30 170 30 Q222 30 222 92" fill="none" stroke="#6d3f22" stroke-width="11"/>
-        <path d="M52 96 L288 96 L272 266 L68 266 Z" fill="#a8643b" stroke="#593319" stroke-width="2"/>
-        <path d="M52 96 L288 96 L282 122 L58 122 Z" fill="#8a4f2c" stroke="#593319" stroke-width="1.5"/>
-        <rect x="148" y="114" width="44" height="24" rx="3" fill="#b98d51" stroke="#6e512a"/>
-        <circle cx="170" cy="126" r="4" fill="#593319"/>
-        <path d="M76 136 L84 254 M264 136 L256 254" stroke="#d6a77f" stroke-width="1.5" stroke-dasharray="4 4"/>
-        <path d="M68 258 L272 258" stroke="#593319" stroke-width="3"/>
-        <text x="170" y="204" text-anchor="middle" fill="#6b3c20" font-family="Georgia,serif" font-size="17" letter-spacing="4" font-style="italic">A.C.</text>
-      </svg>
-      <div class="cap small"><span>Hand-cut from one hide</span><span>€ 1,180</span></div>
-    </div>
+<div class="bench">
+<header>
+ <div class="wrap hrow">
+  <a class="brand" href="#top"><span class="seal">A</span><span><b>Atelier Cuir</b><small>Santa Croce · Firenze · dal 1976</small></span></a>
+  <nav><a href="#hides">The Hides</a><a href="#commission">Commission</a><a href="#craft">Bench Craft</a><a href="#salon">Salon</a></nav>
+ </div>
+</header>
+<div id="top" class="hero">
+ <div class="bench-left">
+  <div class="emboss" aria-hidden="true">AC</div>
+  <div class="hero-head">
+   <span class="mono kicker">Hand-stitched to order · No. 04 / 1976</span>
+   <span class="mono est">Via de' Benci 14<br>Firenze</span>
   </div>
-</div></section>
-
-<section id="builder"><div class="wrap">
-  <div class="sec-head"><div><span class="small">01 / Your commission</span><h2>Bag builder</h2></div><span class="small">Every choice is made by hand</span></div>
-  <div class="builder">
-    <div class="stage">
-      <svg id="bag-svg" viewBox="0 0 340 300" role="img" aria-label="Live bespoke bag preview">
-        <path id="bag-handle" d="M118 96 Q118 32 170 32 Q222 32 222 96" fill="none" stroke="#6d3f22" stroke-width="11"/>
-        <path id="bag-body" d="M52 96 L288 96 L272 266 L68 266 Z" fill="#a8643b" stroke="#593319" stroke-width="2"/>
-        <path id="bag-flap" d="M52 96 L288 96 L282 122 L58 122 Z" fill="#8a4f2c" stroke="#593319" stroke-width="1.5"/>
-        <rect x="148" y="114" width="44" height="24" rx="3" fill="#b98d51" stroke="#6e512a"/>
-        <circle cx="170" cy="126" r="4" fill="#593319"/>
-        <path id="bag-stitch" d="M76 136 L84 254 M264 136 L256 254" stroke="#d6a77f" stroke-width="1.5" stroke-dasharray="4 4"/>
-        <path d="M68 258 L272 258" stroke="#593319" stroke-width="3"/>
-        <text id="bag-mono" x="170" y="204" text-anchor="middle" fill="#6b3c20" font-family="Georgia,serif" font-size="20" letter-spacing="4" font-style="italic"></text>
-      </svg>
-      <div class="stage-foot small"><span id="stage-label">Borsa 28 · Cognac · Natural thread</span><span id="stage-code">B28-CG-N</span></div>
-    </div>
-    <div>
-      <div class="opt"><h3>1. Silhouette</h3><div class="chips" id="silhouettes">
-        <button class="chip sel" type="button" data-shape="borsa" data-code="B28" data-name="Borsa 28" data-price="1180"><b>Borsa 28</b> · structured tote</button>
-        <button class="chip" type="button" data-shape="valigetta" data-code="VAL" data-name="Valigetta" data-price="1340"><b>Valigetta</b> · briefcase</button>
-        <button class="chip" type="button" data-shape="sacca" data-code="SAC" data-name="Sacca" data-price="960"><b>Sacca</b> · soft shoulder bag</button>
-      </div></div>
-      <div class="opt"><h3>2. Vegetable-tanned leather</h3><div class="swatches" id="leathers">
-        <button class="sw sel" type="button" data-fill="#a8643b" data-flap="#8a4f2c" data-stroke="#593319" data-mono="#6b3c20" data-code="CG" data-name="Cognac" data-add="0"><i style="background:#a8643b"></i>Cognac</button>
-        <button class="sw" type="button" data-fill="#6f2c26" data-flap="#56211d" data-stroke="#3a1411" data-mono="#e5c4b8" data-code="OX" data-name="Oxblood" data-add="80"><i style="background:#6f2c26"></i>Oxblood</button>
-        <button class="sw" type="button" data-fill="#3b2820" data-flap="#2c1d17" data-stroke="#1c120e" data-mono="#d5bfa8" data-code="ES" data-name="Espresso" data-add="60"><i style="background:#3b2820"></i>Espresso</button>
-        <button class="sw" type="button" data-fill="#262320" data-flap="#1a1816" data-stroke="#0e0d0c" data-mono="#d9ccb8" data-code="NE" data-name="Nero" data-add="60"><i style="background:#262320"></i>Nero</button>
-      </div></div>
-      <div class="opt"><h3>3. Saddle-stitch thread</h3><div class="swatches" id="threads">
-        <button class="sw sel" type="button" data-col="#d6a77f" data-code="N" data-name="Natural linen" data-add="0"><i style="background:#d6a77f"></i>Natural</button>
-        <button class="sw" type="button" data-col="#e8e2d4" data-code="C" data-name="Chalk" data-add="20"><i style="background:#e8e2d4"></i>Chalk</button>
-        <button class="sw" type="button" data-col="#8d3028" data-code="R" data-name="Oxblood red" data-add="20"><i style="background:#8d3028"></i>Oxblood</button>
-      </div></div>
-      <div class="opt field"><h3>4. Blind-stamped monogram (up to 6 letters)</h3><input id="mono" type="text" maxlength="6" placeholder="e.g. E.M.R."></div>
-      <div class="ledger">
-        <div><span>Silhouette · <span id="l-shape">Borsa 28</span></span><span id="p-shape">€ 1,180</span></div>
-        <div><span>Leather · <span id="l-leather">Cognac</span></span><span id="p-leather">€ 0</span></div>
-        <div><span>Thread · <span id="l-thread">Natural linen</span></span><span id="p-thread">€ 0</span></div>
-        <div><span>Hand-stamped monogram</span><span id="p-mono">€ 0</span></div>
-        <div class="tot"><span>Commission total</span><b id="p-total">€ 1,180</b></div>
-      </div>
-      <button class="btn" type="button" id="commission-btn" style="margin-top:16px">Request this commission</button>
-      <p class="small" id="order-msg" role="status"></p>
-    </div>
+  <div>
+   <h1>A hide, a needle, <em>and patience.</em></h1>
+   <p class="dek">Every bag begins as a single vegetable-tanned shoulder cut on this bench. We skive, saddle-stitch and burnish it by hand, then blind-stamp your initials into the grain.</p>
   </div>
-</div></section>
-
-<section class="craft" id="craft"><div class="wrap">
-  <div class="sec-head"><div><span class="small">02 / Four hands, one maker</span><h2>How a bag is born</h2></div><span class="small">Santa Croce, Firenze</span></div>
-  <div class="steps">
-    <div class="step"><span>I / SELECT</span><h3>Choosing the hide</h3><p>Each hide is inspected in daylight for natural grain and healed marks. We cut around flaws so the finished panels read as one continuous piece.</p></div>
-    <div class="step"><span>II / CUT</span><h3>Hand skiving</h3><p>Edges are thinned with a French skiving knife so seams lie flat and the bag holds its shape without synthetic stiffeners or linings.</p></div>
-    <div class="step"><span>III / STITCH</span><h3>Two needles, one line</h3><p>At seven stitches per inch, waxed linen is passed through each hole from opposite sides. If a thread breaks, the whole seam is unpicked and redone.</p></div>
-    <div class="step"><span>IV / FINISH</span><h3>Five coats of edge paint</h3><p>Raw edges are burnished, sanded and painted five times with a water-based finish, then rested overnight between coats. Finally the monogram is struck by hand.</p></div>
+  <div class="bag-stage">
+   <svg id="bagSvg" viewBox="0 0 360 300" role="img" aria-label="Hand-stitched leather bag preview">
+    <defs>
+     <linearGradient id="hideGrad" x1="0" y1="0" x2="1" y2="1"><stop id="g1" offset="0" stop-color="#9c5b32"/><stop id="g2" offset="1" stop-color="#63361d"/></linearGradient>
+     <pattern id="grain" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#fff" opacity=".07"/><circle cx="6" cy="5" r=".6" fill="#000" opacity=".13"/></pattern>
+    </defs>
+    <path id="handles" d="M126 88 C126 32 234 32 234 88" fill="none" stroke="#5a321b" stroke-width="15" stroke-linecap="round"/>
+    <path id="handleStitch" d="M126 88 C126 32 234 32 234 88" fill="none" stroke="#e5c89c" stroke-width="1.6" stroke-dasharray="5 5"/>
+    <path id="body" d="M72 88 L288 88 L302 254 Q302 266 290 266 L70 266 Q58 266 58 254 Z" fill="url(#hideGrad)" stroke="#301a0f" stroke-width="3"/>
+    <path d="M72 88 L288 88 L302 254 Q302 266 290 266 L70 266 Q58 266 58 254 Z" fill="url(#grain)"/>
+    <path id="bodyStitch" d="M78 98 L282 98 L293 250 Q293 257 286 257 L74 257 Q67 257 67 250 Z" fill="none" stroke="#e5c89c" stroke-width="1.8" stroke-dasharray="6 5"/>
+    <path id="flap" d="M72 88 L288 88 L278 150 Q180 176 82 150 Z" fill="#7c4526" stroke="#301a0f" stroke-width="2.5"/>
+    <path id="flapStitch" d="M80 96 L280 96 L271 145 Q180 168 89 145 Z" fill="none" stroke="#e5c89c" stroke-width="1.7" stroke-dasharray="6 5"/>
+    <rect id="clasp" x="166" y="142" width="28" height="38" rx="3" fill="#c99953" stroke="#3b2313" stroke-width="2"/>
+    <circle cx="180" cy="160" r="4" fill="#3b2313"/>
+    <text id="stamp" x="180" y="222" text-anchor="middle" font-family="Georgia,serif" font-size="28" letter-spacing="5" fill="rgba(255,224,178,.42)">AC</text>
+    <text x="180" y="288" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" letter-spacing="3" fill="#c9b393">BENCH NO. 04 · FIRENZE</text>
+   </svg>
+   <div class="stage-note"><strong>Live bench preview</strong>Silhouette <span id="vSil">Tote</span> · Hide <span id="vHide">Cognac</span> · Thread <span id="vThread">Natural linen</span></div>
   </div>
-</div></section>
-
-<section id="hides"><div class="wrap">
-  <div class="sec-head"><div><span class="small">03 / Provenance</span><h2>Where the leather comes from</h2></div><span class="small">Tanned with chestnut &amp; mimosa bark</span></div>
-  <div class="hides">
-    <article class="hide"><span class="small">Tuscany · 18 months</span><h3>Concia al Vegetale</h3><p>Full-grain calfskin pit-tanned in Santa Croce sull'Arno with chestnut, quebracho and mimosa extracts. It darkens gently with sunlight and handling.</p></article>
-    <article class="hide"><span class="small">Hardware · Florence</span><h3>Solid Brass</h3><p>Clasps, feet and rings are cast by a third-generation foundry and left unlacquered. They develop a soft patina alongside the leather.</p></article>
-    <article class="hide"><span class="small">Care · Included</span><h3>A lifetime of repair</h3><p>Every bag returns to our bench for free stitch repair, edge refreshing and strap adjustment. We keep a record of each commission by its stamped code.</p></article>
+ </div>
+ <aside class="spec" id="commission">
+  <div class="spec-title"><h2>Commission spec</h2><span class="mono" id="code">AC-1976-01</span></div>
+  <div class="opt"><label>01 / Silhouette</label><div class="chips" id="silChips">
+    <button class="chip on" data-sil="Tote">Tote · 34cm</button><button class="chip" data-sil="Satchel">Satchel · 28cm</button><button class="chip" data-sil="Folio">Folio · 38cm</button>
+  </div></div>
+  <div class="opt"><label>02 / Thread &amp; saddle stitch</label><div class="chips" id="threadChips">
+    <button class="chip on" data-thread="Natural linen" data-col="#e5c89c">Natural</button><button class="chip" data-thread="Oxblood linen" data-col="#a34b3f">Oxblood</button><button class="chip" data-thread="Espresso linen" data-col="#3a2318">Espresso</button>
+  </div></div>
+  <div class="opt"><label>03 / Blind-stamped monogram</label><input class="mono-input" id="monoIn" maxlength="3" value="AC" aria-label="Monogram, up to three letters"></div>
+  <div class="ledger">
+   <div><span>Cut, skived &amp; saddle-stitched</span><span>€ 470</span></div>
+   <div><span id="lHide">Cognac vegetable-tanned shoulder</span><span id="lHideP">€ 380</span></div>
+   <div class="total"><span>Commission total</span><b id="total">€ 850</b></div>
   </div>
-</div></section>
-</main>
-
-<footer id="salon"><div class="wrap">
-  <div class="foot-grid">
-    <div><h4>Atelier Cuir</h4><p>Hand-made leather goods in Florence since 1976. Each bag is cut, sewn and stamped by a single maker, then registered in our workshop ledger.</p><p>Via dei Bardi 19r, 50125 Firenze · Tue–Sat, 10:00–18:30</p></div>
-    <div><h4>Explore</h4><ul><li><a href="#builder">Bespoke bag builder</a></li><li><a href="#craft">The four stages</a></li><li><a href="#hides">Leather provenance</a></li><li>Repair &amp; care book</li></ul></div>
-    <div><h4>Commission terms</h4><ul><li>50% deposit on confirmation</li><li>Delivery in 5–6 weeks</li><li>Complimentary lifetime repairs</li><li>Private fittings by appointment</li></ul></div>
+  <button class="btn" id="submit">Enter the workshop ledger</button>
+  <div class="confirm mono" id="confirm" role="status">6–8 weeks · one pair of hands</div>
+ </aside>
+</div>
+<div class="ribbon" id="hides">
+ <div class="wrap ribbon-in">
+  <div class="ribbon-label mono"><span>Hide sample book</span><span>Four Tuscan tans</span></div>
+  <div class="swatches" id="swatches">
+   <button class="swatch on" data-hide="Cognac" data-c="#9c5b32" data-c2="#63361d" data-flap="#7c4526" data-price="380"><span>Cognac</span><small>Concia al vegetale · €380</small></button>
+   <button class="swatch" data-hide="Oxblood" data-c="#732f29" data-c2="#431915" data-flap="#58221d" data-price="420"><span>Oxblood</span><small>Bottaia rossa · €420</small></button>
+   <button class="swatch" data-hide="Saddle" data-c="#b2793e" data-c2="#7a4b22" data-flap="#935f30" data-price="390"><span>Saddle</span><small>Sella toscana · €390</small></button>
+   <button class="swatch" data-hide="Espresso" data-c="#4b3225" data-c2="#291a12" data-flap="#3b261b" data-price="360"><span>Espresso</span><small>Caffè scuro · €360</small></button>
   </div>
-  <div class="foot-b"><span>© Atelier Cuir · Firenze</span><span>Cut and saddle-stitched by hand</span></div>
-</div></footer>
-<script>
-(function(){
-  var S={shape:null,leather:null,thread:null}, base=1180, shapeAdd=0, leatherAdd=0, threadAdd=0, monoAdd=0;
-  function pick(g,key){var c=g.querySelector('.sel');if(c){S[key]=c;}}
-  pick(document.getElementById('silhouettes'),'shape');
-  pick(document.getElementById('leathers'),'leather');
-  pick(document.getElementById('threads'),'thread');
-  var body=document.getElementById('bag-body'), flap=document.getElementById('bag-flap');
-  var handle=document.getElementById('bag-handle'), stitch=document.getElementById('bag-stitch');
-  var mono=document.getElementById('bag-mono');
-  function money(n){return '€ '+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
-  function upd(){
-    var sh=S.shape.dataset, le=S.leather.dataset, th=S.thread.dataset, initials=document.getElementById('mono').value.trim().toUpperCase();
-    base=+sh.price; leatherAdd=+le.add; threadAdd=+th.add; monoAdd=initials?45:0;
-    body.setAttribute('fill',le.fill);body.setAttribute('stroke',le.stroke);
-    flap.setAttribute('fill',le.flap);
-    handle.setAttribute('stroke',le.stroke);
-    stitch.setAttribute('stroke',th.col);
-    mono.setAttribute('fill',le.mono);mono.textContent=initials;
-    if(sh.shape==='valigetta'){
-      body.setAttribute('d','M42 106 L298 106 L292 258 L48 258 Z');
-      flap.setAttribute('d','M42 106 L298 106 L298 136 L42 136 Z');
-      handle.setAttribute('d','M126 106 Q126 44 170 44 Q214 44 214 106');
-    } else if(sh.shape==='sacca'){
-      body.setAttribute('d','M70 108 L270 108 L294 250 Q170 274 46 250 Z');
-      flap.setAttribute('d','M70 108 L270 108 L276 132 L64 132 Z');
-      handle.setAttribute('d','M116 110 Q116 36 170 36 Q224 36 224 110');
-    } else {
-      body.setAttribute('d','M52 96 L288 96 L272 266 L68 266 Z');
-      flap.setAttribute('d','M52 96 L288 96 L282 122 L58 122 Z');
-      handle.setAttribute('d','M118 96 Q118 32 170 32 Q222 32 222 96');
-    }
-    var total=base+leatherAdd+threadAdd+monoAdd;
-    var code=sh.code+'-'+le.code+'-'+th.code+(initials?' · '+initials:'');
-    document.getElementById('stage-label').textContent=sh.name+' · '+le.name+' · '+th.name+(initials?' · '+initials:'');
-    document.getElementById('stage-code').textContent=code;
-    document.getElementById('l-shape').textContent=sh.name;document.getElementById('p-shape').textContent=money(base);
-    document.getElementById('l-leather').textContent=le.name;document.getElementById('p-leather').textContent=money(leatherAdd);
-    document.getElementById('l-thread').textContent=th.name;document.getElementById('p-thread').textContent=money(threadAdd);
-    document.getElementById('p-mono').textContent=money(monoAdd);
-    document.getElementById('p-total').textContent=money(total);
-    document.getElementById('order-msg').textContent='';
-  }
-  [['silhouettes','shape'],['leathers','leather'],['threads','thread']].forEach(function(pair){
-    var g=document.getElementById(pair[0]);
-    g.addEventListener('click',function(e){
-      var c=e.target.closest(pair[0]==='silhouettes'?'.chip':'.sw');if(!c)return;
-      g.querySelectorAll('.chip,.sw').forEach(function(x){x.classList.remove('sel')});
-      c.classList.add('sel');S[pair[1]]=c;upd();
-    });
-  });
-  document.getElementById('mono').addEventListener('input',upd);
-  document.getElementById('commission-btn').addEventListener('click',function(){
-    document.getElementById('order-msg').textContent='Commission '+document.getElementById('stage-code').textContent+' recorded at '+document.getElementById('p-total').textContent+'. Our workshop will write with a hide photograph and a delivery date.';
-  });
-  upd();
-})();
-</script>
+ </div>
+</div>
+<section id="craft">
+ <div class="wrap">
+  <div class="sec-head"><div><span class="mono">Four operations · one pair of hands</span><h2>How a bag is born</h2></div><span class="mono">No machines in the stitching room</span></div>
+  <div class="craft">
+   <div class="step"><span class="num">I</span><div><h3>Cutting</h3><p>Each panel is struck from a single hide with a brass-edged knife, following the grain of the shoulder rather than the grain of fashion.</p><div class="stitch-line"></div></div></div>
+   <div class="step"><span class="num">II</span><div><h3>Skiving</h3><p>Edges are thinned to half a millimetre so seams fold flat, then sealed with beeswax before the first needle passes through.</p><div class="stitch-line"></div></div></div>
+   <div class="step"><span class="num">III</span><div><h3>Saddle stitch</h3><p>Two needles, one waxed linen thread, seven stitches to the inch. If a stitch breaks, the entire row holds rather than unravelling.</p><div class="stitch-line"></div></div></div>
+   <div class="step"><span class="num">IV</span><div><h3>Edge painting</h3><p>Four coats of gum tragacanth, sanded between each, burnished with a warmed bone folder until the edge gleams like polished wood.</p><div class="stitch-line"></div></div></div>
+  </div>
+ </div>
+</section>
+<section style="padding-top:0">
+ <div class="wrap prov">
+  <div class="prov-art">
+   <svg viewBox="0 0 420 240" role="img" aria-label="Leather hide and tooling diagram">
+    <path d="M40 60 C90 20 220 18 310 42 C375 60 392 110 370 155 C350 196 260 218 170 210 C90 202 35 160 40 60Z" fill="#a56538" stroke="#e5c89c" stroke-width="2" stroke-dasharray="7 5"/>
+    <path d="M62 70 C110 40 220 38 296 58 C345 72 360 110 342 145 C325 178 250 196 175 190 C108 184 58 150 62 70Z" fill="none" stroke="#3a2318" stroke-width="1.5" opacity=".6"/>
+    <path d="M120 90 L270 90 L280 155 L110 155 Z" fill="none" stroke="#f1e4cd" stroke-width="1.6" stroke-dasharray="5 5"/>
+    <path d="M130 100 L260 100 L268 145 L122 145 Z" fill="none" stroke="#d8a862" stroke-width="1"/>
+    <circle cx="360" cy="52" r="22" fill="none" stroke="#d8a862" stroke-width="1.5"/><text x="360" y="56" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#d8a862">AC</text>
+    <text x="210" y="228" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" letter-spacing="2" fill="#e5c89c">SHOULDER CUT · 2.2 MM · PIANTA D'OLIVO TANNERY</text>
+   </svg>
+  </div>
+  <div class="prov-copy">
+   <span class="mono" style="color:var(--brass)">Provenance / Tuscany</span>
+   <h2>Nothing arrives from further than two valleys away.</h2>
+   <p>Our vegetable-tanned shoulders come from a three-generation tannery in Santa Croce sull'Arno, cured with chestnut and mimosa bark for forty days. The linen thread is spun in Prato; the brass fittings are cast in Pistoia.</p>
+   <p>We keep a hide book of every commission — a stamped square of the exact leather used, filed with your monogram and stitch notes so a repair twenty years hence can match the original.</p>
+   <div class="tan-list">
+    <div><b>01</b><span>Bark-tanned in Santa Croce sull'Arno · 40-day pit cycle</span></div>
+    <div><b>02</b><span>Waxed Irish linen, seven stitches per inch</span></div>
+    <div><b>03</b><span>Lifetime re-stitching at the bench, no charge</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+<footer id="salon">
+ <div class="wrap foot">
+  <div><b>Atelier Cuir</b><p class="mono" style="color:var(--brass)">Via de' Benci 14, 50122 Firenze</p><p>Tuesday–Saturday, 10:00–18:30 · appointments welcome</p></div>
+  <div><p class="mono" style="color:var(--brass)">The hide book</p><p>Write to us with a silhouette, a hide, and the initials you wish to keep.</p><p style="opacity:.65;font-size:12px">Fictional workshop created for design demonstration.</p></div>
+ </div>
+</footer>
+</div>
+<script>(function(){
+ var hides=document.querySelectorAll('.swatch'),silChips=document.querySelectorAll('#silChips .chip'),threadChips=document.querySelectorAll('#threadChips .chip');
+ var state={hide:'Cognac',price:380,c1:'#9c5b32',c2:'#63361d',flap:'#7c4526',sil:'Tote',silPrice:0,thread:'Natural linen',threadCol:'#e5c89c'};
+ var g1=document.getElementById('g1'),g2=document.getElementById('g2'),flap=document.getElementById('flap'),bodyStitch=document.getElementById('bodyStitch'),flapStitch=document.getElementById('flapStitch'),handleStitch=document.getElementById('handleStitch'),stamp=document.getElementById('stamp'),handles=document.getElementById('handles'),body=document.getElementById('body'),clasp=document.getElementById('clasp');
+ function render(){
+  g1.setAttribute('stop-color',state.c1);g2.setAttribute('stop-color',state.c2);flap.setAttribute('fill',state.flap);
+  [bodyStitch,flapStitch,handleStitch].forEach(function(p){p.setAttribute('stroke',state.threadCol)});
+  stamp.textContent=(document.getElementById('monoIn').value||'AC').toUpperCase().slice(0,3);
+  if(state.sil==='Tote'){body.setAttribute('d','M72 88 L288 88 L302 254 Q302 266 290 266 L70 266 Q58 266 58 254 Z');handles.setAttribute('d','M126 88 C126 32 234 32 234 88');flap.setAttribute('d','M72 88 L288 88 L278 150 Q180 176 82 150 Z');flapStitch.setAttribute('d','M80 96 L280 96 L271 145 Q180 168 89 145 Z');bodyStitch.setAttribute('d','M78 98 L282 98 L293 250 Q293 257 286 257 L74 257 Q67 257 67 250 Z');}
+  if(state.sil==='Satchel'){body.setAttribute('d','M60 96 L300 96 L292 252 Q290 264 278 264 L82 264 Q70 264 68 252 Z');handles.setAttribute('d','M132 96 C132 46 228 46 228 96');flap.setAttribute('d','M60 96 L300 96 L292 184 Q180 220 68 184 Z');flapStitch.setAttribute('d','M68 104 L292 104 L284 179 Q180 211 76 179 Z');bodyStitch.setAttribute('d','M70 104 L290 104 L283 248 L77 248 Z');}
+  if(state.sil==='Folio'){body.setAttribute('d','M48 84 L312 84 L312 268 L48 268 Z');handles.setAttribute('d','M150 84 L150 54 L210 54 L210 84');flap.setAttribute('d','M48 84 L312 84 L312 134 L48 134 Z');flapStitch.setAttribute('d','M56 92 L304 92 L304 126 L56 126 Z');bodyStitch.setAttribute('d','M56 92 L304 92 L304 260 L56 260 Z');}
+  document.getElementById('lHide').textContent=state.hide+' vegetable-tanned shoulder';
+  document.getElementById('lHideP').textContent='€ '+state.price;
+  var total=240+state.price+160+70+state.silPrice;
+  document.getElementById('total').textContent='€ '+total;
+  document.getElementById('code').textContent='AC-'+String(240+state.price+state.silPrice).slice(-4)+'-'+(document.getElementById('monoIn').value||'AC').toUpperCase();
+  document.getElementById('vSil').textContent=state.sil;document.getElementById('vHide').textContent=state.hide;document.getElementById('vThread').textContent=state.thread;
+ }
+ hides.forEach(function(b){b.addEventListener('click',function(){
+  hides.forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+  state.hide=b.dataset.hide;state.price=+b.dataset.price;state.c1=b.dataset.c;state.c2=b.dataset.c2;state.flap=b.dataset.flap;render();});});
+ silChips.forEach(function(b){b.addEventListener('click',function(){silChips.forEach(function(x){x.classList.remove('on')});b.classList.add('on');state.sil=b.dataset.sil;state.silPrice=b.dataset.sil==='Folio'?90:(b.dataset.sil==='Satchel'?60:0);render();});});
+ threadChips.forEach(function(b){b.addEventListener('click',function(){threadChips.forEach(function(x){x.classList.remove('on')});b.classList.add('on');state.thread=b.dataset.thread;state.threadCol=b.dataset.col;render();});});
+ document.getElementById('monoIn').addEventListener('input',render);
+ document.getElementById('submit').addEventListener('click',function(){
+  document.getElementById('confirm').textContent='Ledger entered · '+state.sil+' in '+state.hide+' · '+document.getElementById('total').textContent+' · 6–8 weeks';});
+ render();
+})();</script>
 </body>
 </html>

@@ -5,126 +5,371 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>10,900 m</title>
 <style>
+:root{--top:#28c3d8;--bot:#0a6790;--ink:#eef9fc;--dim:#a9cddb;--cyan:#7df0e4;--line:rgba(146,224,240,.24);--rail:108px}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#081725;color:#dce9f2;font-family:Helvetica,Arial,sans-serif;line-height:1.55}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:#01060d;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-button{font:inherit}
-.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
-.mono{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
-header{position:sticky;top:0;z-index:30;background:rgba(6,18,29,.94);border-bottom:1px solid #1c4159;backdrop-filter:blur(6px)}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
-.brand b{font-size:19px;letter-spacing:.14em;display:block}
-.brand small{font-size:9px;color:#7fa8bd;letter-spacing:.18em;text-transform:uppercase}
-nav{display:flex;gap:17px;flex-wrap:wrap;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
-nav a{border-bottom:1px solid transparent;padding:3px 0}
-nav a:hover{border-color:#6fb5c9;color:#8fd3e3}
-.hero{min-height:78vh;display:flex;align-items:center;background:linear-gradient(180deg,#164664 0%,#0d2e47 45%,#071b2c 100%);border-bottom:1px solid #1b415b;position:relative;overflow:hidden}
-.hero .wrap{position:relative;z-index:2;padding-top:60px;padding-bottom:60px}
-.hero h1{font-size:clamp(42px,8vw,96px);font-weight:200;line-height:.98;margin:14px 0 18px;letter-spacing:-.03em}
-.hero h1 em{color:#7fc9d6;font-style:normal}
-.hero p{max-width:48ch;color:#b4d0df;font-size:16px;margin:0 0 26px}
-.btn{display:inline-block;border:1px solid #7fc9d6;color:#dce9f2;padding:11px 19px;cursor:pointer;background:none;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
-.btn:hover{background:#7fc9d6;color:#071725}
-.rays{position:absolute;inset:0;background:repeating-linear-gradient(105deg,rgba(140,215,230,.05) 0 2px,transparent 2px 68px);pointer-events:none}
-.depthbar{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:25;background:rgba(6,18,29,.88);border:1px solid #2c5871;padding:10px 12px;text-align:right;min-width:132px}
-.depthbar .num{font-family:Georgia,serif;font-size:26px;color:#8fd3e3;line-height:1.1}
-.depthbar .zone{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#8db1c3;margin-top:3px}
-.depthbar .track{height:3px;background:#1d3e52;margin-top:9px;width:100%}
-.depthbar .fill{height:100%;background:#7fc9d6;width:0}
-.section{padding:64px 0;border-bottom:1px solid #193b52}
-.zone-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:20px}
-.zone-head h2{font-weight:200;font-size:clamp(26px,4vw,44px);margin:5px 0 0}
-.zone-head .depth{font-family:Georgia,serif;font-size:20px;color:#7fc9d6}
-.z1{background:linear-gradient(180deg,#0d2e47,#0a2439)}
-.z2{background:linear-gradient(180deg,#0a2439,#081c2e)}
-.z3{background:linear-gradient(180deg,#081c2e,#061522)}
-.z4{background:linear-gradient(180deg,#061522,#040e18)}
-.z5{background:linear-gradient(180deg,#040e18,#02080f)}
-.lead{max-width:60ch;color:#a9c6d6;font-size:15px}
-.fauna{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
-.fcard{background:rgba(20,52,72,.45);border:1px solid #1e4760;padding:15px}
-.fcard svg{width:100%;height:82px;display:block;margin-bottom:8px}
-.fcard h3{font-size:17px;font-weight:normal;margin:0 0 3px;color:#e6f2f8}
-.fcard .latin{font-family:Georgia,serif;font-style:italic;font-size:12px;color:#7fc9d6}
-.fcard p{font-size:12.5px;color:#9cb9c9;margin:7px 0 0}
-.notes{display:grid;grid-template-columns:1fr 1fr;gap:30px}
-table{padding:0;width:100%;border-collapse:collapse;font-family:"Courier New",monospace;font-size:11px}
-td{padding:11px 0;border-bottom:1px solid #1d4158;color:#a9c6d6}
-td:last-child{text-align:right;color:#dce9f2}
-.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}
-.chip{border:1px solid #2c5871;background:none;color:#a9c6d6;padding:7px 12px;cursor:pointer;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-.chip.on,.chip:hover{background:#7fc9d6;color:#061725;border-color:#7fc9d6}
-footer{background:#02080f;color:#8aa9ba;padding:40px 0 24px;font-size:13px}
-.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
-footer h4{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#7fc9d6;margin:0 0 10px}
-footer p{margin:0 0 8px}
-footer a{border-bottom:1px dotted #4a758b}
-.fbot{border-top:1px solid #1c3c50;margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-@media(max-width:900px){.fauna,.notes,.foot{grid-template-columns:1fr}.depthbar{right:8px;top:auto;bottom:10px;transform:none;padding:7px 9px;min-width:112px}.depthbar .num{font-size:20px}.section{padding:46px 0}}
+button{font:inherit;cursor:pointer}
+#sea{position:fixed;inset:0;z-index:-3;background:linear-gradient(180deg,var(--top) 0%,var(--bot) 100%)}
+#rays{position:fixed;inset:0;z-index:-2;pointer-events:none;background:repeating-linear-gradient(104deg,rgba(215,253,255,.11) 0 18px,transparent 18px 130px),radial-gradient(ellipse 70% 45% at 78% -5%,rgba(220,255,255,.42),transparent 70%);transition:opacity .1s linear}
+#snow{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.15;background-image:radial-gradient(1.5px 1.5px at 12% 20%,#dff9ff 99%,transparent),radial-gradient(1px 1px at 37% 61%,#dff9ff 99%,transparent),radial-gradient(2px 2px at 68% 33%,#dff9ff 99%,transparent),radial-gradient(1px 1px at 84% 78%,#dff9ff 99%,transparent),radial-gradient(1.5px 1.5px at 53% 89%,#dff9ff 99%,transparent),radial-gradient(1px 1px at 24% 74%,#dff9ff 99%,transparent);background-size:420px 520px;animation:snowfall 22s linear infinite}
+@keyframes snowfall{to{background-position:0 520px,0 520px,0 520px,0 520px,0 520px,0 520px}}
+.mono{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+/* Full-height vertical depth ruler */
+#ruler{position:fixed;left:0;top:0;bottom:0;width:var(--rail);z-index:40;background:rgba(2,10,19,.82);border-right:1px solid var(--line);backdrop-filter:blur(8px);display:flex;flex-direction:column;color:#d7f2f9}
+#ruler .rtop{padding:14px 10px 10px;border-bottom:1px solid var(--line)}
+#ruler .rtop b{display:block;font-size:10px;letter-spacing:.16em}
+#ruler .rtop span{display:block;font-family:Georgia,serif;font-size:28px;line-height:1.05;color:var(--cyan);margin-top:4px}
+#ruler .rtop small{display:block;font-family:"Courier New",monospace;font-size:9px;letter-spacing:.08em;color:#8bb8c9;margin-top:2px}
+#readout{padding:10px;border-bottom:1px solid var(--line);font-family:"Courier New",monospace;font-size:9px;line-height:1.7;color:#b9dce8}
+#readout div{display:flex;justify-content:space-between;gap:4px}
+#readout b{color:#fff;font-weight:700}
+#scale{position:relative;flex:1;margin:0;overflow:hidden;background:repeating-linear-gradient(180deg,rgba(150,225,240,.24) 0 1px,transparent 1px 28px)}
+#scale .bands{position:absolute;left:0;top:0;bottom:0;width:9px;display:flex;flex-direction:column}
+#scale .bands i{display:block}
+#scale .bands i:nth-child(1){height:12%;background:#6cf0e2}
+#scale .bands i:nth-child(2){height:16%;background:#2898cc}
+#scale .bands i:nth-child(3){height:22%;background:#164a94}
+#scale .bands i:nth-child(4){height:22%;background:#1e2868}
+#scale .bands i:nth-child(5){height:28%;background:#080a1e}
+#scale .lbl{position:absolute;left:16px;font-family:"Courier New",monospace;font-size:9px;letter-spacing:.06em;color:#8fb9c9;white-space:nowrap}
+#scale .lbl.zn{color:#e6f8fc;letter-spacing:.1em;font-weight:700}
+#cursor{position:absolute;left:0;right:0;top:0;height:2px;background:var(--cyan);box-shadow:0 0 14px var(--cyan);z-index:3;transition:top .08s linear}
+#cursor:after{content:"";position:absolute;left:0;top:-5px;border:6px solid transparent;border-left-color:var(--cyan)}
+#rbot{padding:9px 10px;border-top:1px solid var(--line);font-family:"Courier New",monospace;font-size:9px;letter-spacing:.08em;color:#8bb8c9}
+.stage{margin-left:var(--rail)}
+header{position:sticky;top:0;z-index:25;background:rgba(2,13,25,.86);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px clamp(18px,4vw,56px);flex-wrap:wrap}
+.brand b{display:block;font-size:15px;letter-spacing:.2em;font-weight:700}
+.brand small{display:block;font-family:"Courier New",monospace;font-size:9px;letter-spacing:.11em;color:#8bb8c9;margin-top:2px}
+nav{display:flex;gap:16px;flex-wrap:wrap;font-family:"Courier New",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+nav a{padding:3px 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--cyan);color:var(--cyan)}
+.hero{min-height:calc(100vh - 62px);position:relative;display:flex;flex-direction:column;justify-content:center;padding:28px clamp(20px,5vw,72px) 26px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,24,40,.42),transparent 62%);pointer-events:none}
+.hero>*+*{position:relative}
+.hero-art{position:absolute;right:-2%;top:4%;width:min(52%,600px);pointer-events:none;opacity:.95}
+.hero .kicker{display:inline-flex;align-items:center;gap:9px;font-family:"Courier New",monospace;font-size:11px;letter-spacing:.16em;color:#dffbff;background:rgba(3,25,41,.55);border:1px solid rgba(210,250,255,.42);padding:7px 12px;width:max-content;max-width:100%}
+.hero .kicker i{width:7px;height:7px;border-radius:50%;background:#7df0e4;box-shadow:0 0 10px #7df0e4;flex:none}
+.hero h1{font-size:clamp(40px,6.6vw,88px);font-weight:900;line-height:.93;letter-spacing:-.045em;margin:14px 0 12px;text-transform:uppercase;max-width:14ch;text-shadow:0 3px 30px rgba(0,20,36,.45)}
+.hero .bigline{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;border-left:5px solid #7df0e4;padding-left:18px;margin:0 0 18px}
+.hero .bigline strong{font-size:clamp(38px,6vw,76px);line-height:1;letter-spacing:-.04em;color:#fff}
+.hero .bigline span{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.14em;color:#e2fbff}
+.hero p{max-width:54ch;font-size:16px;color:#e8f8fc;margin:0 0 26px;text-shadow:0 1px 10px rgba(0,24,40,.5)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;border:2px solid #e8fbff;background:none;color:#fff;font-family:"Courier New",monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+.btn:hover{background:#e8fbff;color:#05263b}
+.btn.solid{background:#062d44;border-color:#062d44;color:#e4fbff}
+.btn.solid:hover{background:#7df0e4;border-color:#7df0e4;color:#04141f}
+.hero-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:20px;border-top:1px solid rgba(220,250,255,.4);border-bottom:1px solid rgba(220,250,255,.4);background:rgba(2,16,30,.4);max-width:760px}
+.hero-metrics div{padding:14px 18px;border-right:1px solid rgba(220,250,255,.25)}
+.hero-metrics div:last-child{border-right:0}
+.hero-metrics b{display:block;font-family:Georgia,serif;font-size:26px;color:#fff;margin-top:3px}
+.hero-metrics span{font-family:"Courier New",monospace;font-size:9px;letter-spacing:.14em;color:#c3e8f2}
+.zone{padding:74px clamp(20px,5vw,72px);border-top:1px solid var(--line);position:relative}
+.zone-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;border-bottom:2px solid rgba(160,235,248,.34);padding-bottom:16px;margin-bottom:30px}
+.zone-head .num{font-size:clamp(40px,6vw,78px);font-weight:900;line-height:.9;letter-spacing:-.04em}
+.zone-head h2{margin:0;font-size:clamp(24px,3.4vw,42px);font-weight:800;letter-spacing:-.025em;text-transform:uppercase}
+.zone-head .tag{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.16em;color:var(--cyan)}
+.zone-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(22px,4vw,54px);align-items:start}
+.zone-copy p{font-size:16px;color:#d8eef5;margin:0 0 20px;max-width:44ch}
+.zone-facts{border-top:1px solid var(--line)}
+.zone-facts div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-family:"Courier New",monospace;font-size:11px;color:#b9dce8}
+.zone-facts b{color:#fff}
+.creatures{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.creature{background:rgba(1,10,20,.72);border:1px solid rgba(150,225,240,.35);padding:14px;opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease,border-color .2s}
+.creature.in{opacity:1;transform:none}
+.creature:hover{border-color:var(--cyan)}
+.creature .plate{height:132px;background:linear-gradient(180deg,rgba(30,96,132,.32),rgba(1,8,17,.85));border:1px solid rgba(140,220,235,.2);display:grid;place-items:center;margin-bottom:12px;position:relative;overflow:hidden}
+.creature .plate svg{width:86%;height:86%}
+.creature .plate .pn{position:absolute;left:8px;top:6px;font-family:"Courier New",monospace;font-size:9px;letter-spacing:.12em;color:#8fb8c9}
+.creature h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.creature .latin{font-family:Georgia,serif;font-style:italic;font-size:12px;color:var(--cyan);display:block;margin:2px 0 8px}
+.creature p{margin:0;font-size:13px;color:#bcdbe6}
+.section{padding:74px clamp(20px,5vw,72px);border-top:1px solid var(--line);background:rgba(1,7,15,.68)}
+.section h2{font-size:clamp(28px,4vw,48px);font-weight:900;letter-spacing:-.03em;text-transform:uppercase;margin:8px 0 10px}
+.section .lead{max-width:60ch;color:#bddbe6;font-size:15px;margin:0 0 28px}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.specwrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:start}
+.hull{background:rgba(3,18,32,.85);border:1px solid var(--line);padding:18px}
+.hull svg{width:100%;height:auto;display:block}
+.tw{width:100%;max-width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);background:rgba(3,20,34,.8)}
+td{color:#d5ebf3}
+td b{color:#fff}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{background:none;border:1px solid rgba(150,225,240,.4);color:#c7e5ee;padding:8px 13px;font-family:"Courier New",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.chip.on,.chip:hover{background:#7df0e4;border-color:#7df0e4;color:#04141f;font-weight:700}
+.sight tbody tr.hidden{display:none}
+footer{padding:40px clamp(20px,5vw,72px) 54px;background:#020912;border-top:2px solid rgba(125,240,228,.4);display:grid;grid-template-columns:1fr 1fr;gap:24px;font-family:"Courier New",monospace;font-size:11px;line-height:1.8;color:#8fb8c9}
+footer b{color:#e6f8fc;letter-spacing:.14em}
+footer .links{text-align:right}
+footer a:hover{color:var(--cyan)}
+@media(max-width:820px){.zone-grid,.specwrap,.hero-metrics{grid-template-columns:1fr}.hero-metrics div{border-right:0;border-bottom:1px solid rgba(220,250,255,.25)}.hero-art{width:70%;opacity:.55}}
+@media(max-width:600px){:root{--rail:66px}#ruler .rtop b{font-size:8px;letter-spacing:.08em}#ruler .rtop span{font-size:21px}#readout{font-size:8px}#scale .lbl{left:12px;font-size:8px}.nav{padding:10px 14px}.brand b{font-size:12px}.nav nav{gap:10px}.hero{min-height:calc(100svh - 76px);padding:34px 16px 26px}.zone,.section{padding:50px 16px}.hero .bigline{gap:8px}.hero h1{font-size:clamp(34px,10vw,50px)}footer{grid-template-columns:1fr}footer .links{text-align:left}th,td{padding:9px 7px;font-size:11px}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-  <a class="brand" href="#top"><b>10,900 m</b><small>Hadal descent · Survey log</small></a>
-  <nav><a href="#sunlight">Zones</a><a href="#fauna">Fauna</a><a href="#notes">Pressurization</a><a href="#log">Expedition</a></nav>
-</div></header>
-<div class="depthbar" aria-live="polite"><div class="num" id="dNum">0 m</div><div class="zone" id="dZone">Surface</div><div class="track"><div class="fill" id="dFill"></div></div></div>
-<main id="top">
-<section class="hero"><div class="rays"></div><div class="wrap">
-  <div class="mono" style="color:#7fc9d6">Survey trench · 11° 22′ N, 142° 35′ E</div>
-  <h1>Ten thousand <em>nine hundred</em> metres down.</h1>
-  <p>A descent through five worlds of water, recorded by the crew of the survey vessel <em>Meridian</em>. Light runs out in the first two hundred metres; everything after that is patience, pressure and instruments.</p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#sunlight">Begin the descent</a><a class="btn" href="#notes">Read hull notes</a></div>
-  <p class="mono" style="color:#7fa8bd;margin-top:26px">Ambient pressure at floor: 1,086 bar · Water temperature: 1.4 °C</p>
-</div></section>
-<section class="section z1" id="sunlight"><div class="wrap">
-  <div class="zone-head"><div><div class="mono" style="color:#7fc9d6">Zone 01 · Epipelagic</div><h2>The Sunlight Zone</h2></div><span class="depth">0 – 200 m</span></div>
-  <p class="lead">Ninety per cent of the sea's visible life lives in this thin bright skin. Photosynthesis still wins here, and the surface weather makes itself felt all the way down to the last shafts of green light.</p>
-  <div class="fauna"><div class="fcard"><svg viewBox="0 0 160 70" aria-hidden="true"><path d="M22 36c26-20 72-20 108 0-36 20-82 20-108 0z" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><path d="M130 36l20-14v28z" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><circle cx="46" cy="34" r="2" fill="#9bd7e3"/></svg><h3>Blue Shoal Tuna</h3><div class="latin">Thunnus caeruleus</div><p>Fast, warm-bodied and rarely still; the crew logs them at the top of every morning cast.</p></div><div class="fcard"><svg viewBox="0 0 160 70" aria-hidden="true"><ellipse cx="80" cy="36" rx="42" ry="17" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><path d="M38 36c-8-12-16-16-22-16 4 10 4 22 0 32 6 0 14-4 22-16z" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><circle cx="62" cy="33" r="2" fill="#9bd7e3"/></svg><h3>Glass Lantern</h3><div class="latin">Vitrum lucens</div><p>Transparent drifting bell that catches sunlight like a held breath.</p></div><div class="fcard"><svg viewBox="0 0 160 70" aria-hidden="true"><circle cx="80" cy="35" r="22" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><g stroke="#9bd7e3" stroke-width="1"><path d="M58 35h44M80 13v44M64 19l32 32M96 19L64 51"/></g></svg><h3>Radiate Drifter</h3><div class="latin">Actinula solis</div><p>Plankton colony whose spines flare when the surface turns rough.</p></div></div>
-</div></section>
-<section class="section z2" id="twilight"><div class="wrap">
-  <div class="zone-head"><div><div class="mono" style="color:#7fc9d6">Zone 02 · Mesopelagic</div><h2>The Twilight Zone</h2></div><span class="depth">200 – 1,000 m</span></div>
-  <p class="lead">Colour drains away one wavelength at a time: red first, then orange, then yellow. Here the daily migration of countless small creatures is the largest movement of animals on the planet, rising at dusk and sinking before dawn.</p>
-  <div class="fauna"><div class="fcard"><svg viewBox="0 0 160 70" aria-hidden="true"><path d="M34 35c0-14 22-22 52-22s52 8 52 22-22 22-52 22-52-8-52-22z" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><path d="M34 35l-18-12M34 35l-18 12" stroke="#9bd7e3" stroke-width="1.5"/><circle cx="58" cy="31" r="3" fill="#9bd7e3"/><circle cx="120" cy="31" r="3" fill="#9bd7e3"/></svg><h3>Hatchetfin</h3><div class="latin">Argyropelecus vesper</div><p>Silver-sided and knife-thin, with downward-looking eyes tuned to faint silhouettes above.</p></div><div class="fcard"><svg viewBox="0 0 160 70" aria-hidden="true"><path d="M44 48c6-24 26-36 42-36 22 0 36 16 36 34 0 10-8 16-18 16H60z" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><circle cx="98" cy="26" r="2" fill="#9bd7e3"/></svg><h3>Lanternbelly</h3><div class="latin">Lampanyctus noctis</div><p>Rows of light organs along the belly cancel its own shadow from below.</p></div></div>
-</div></section>
-<section class="section z3" id="midnight"><div class="wrap">
-  <div class="zone-head"><div><div class="mono" style="color:#7fc9d6">Zone 03 · Bathypelagic</div><h2>The Midnight Zone</h2></div><span class="depth">1,000 – 4,000 m</span></div>
-  <p class="lead">No sunlight reaches this water at any hour. The only light is made by living things, and food arrives as a slow snow of debris from the world above. Bodies here are soft, patient and economical.</p>
-  <div class="fauna"><div class="fcard"><svg viewBox="0 0 160 70" aria-hidden="true"><path d="M24 36c18-20 56-22 86-12l24-14-8 26 8 26-24-14c-30 10-68 8-86-12z" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><circle cx="52" cy="33" r="2" fill="#9bd7e3"/><path d="M52 47l22 14M62 49l10 14" stroke="#9bd7e3"/></svg><h3>Deep Angler</h3><div class="latin">Melanocetus umbra</div><p>A luminous lure held over an enormous mouth; the female is three times the male's length.</p></div><div class="fcard"><svg viewBox="0 0 160 70" aria-hidden="true"><ellipse cx="80" cy="36" rx="34" ry="22" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><path d="M46 36c-14-6-22-2-28 0 6 2 14 6 28 0z" fill="none" stroke="#9bd7e3"/><g stroke="#9bd7e3" stroke-width="1"><path d="M64 30l32 12M64 42l32-12"/></g></svg><h3>Gulper Eel</h3><div class="latin">Saccopharynx vorax</div><p>A loose-jawed silhouette that can swallow prey larger than itself when opportunity rarely knocks.</p></div></div>
-</div></section>
-<section class="section z4" id="abyssal"><div class="wrap">
-  <div class="zone-head"><div><div class="mono" style="color:#7fc9d6">Zone 04 · Abyssopelagic</div><h2>The Abyssal Plain</h2></div><span class="depth">4,000 – 6,000 m</span></div>
-  <p class="lead">Vast, flat and almost motionless, the abyssal floor covers more of the planet than all dry land combined. Sea cucumbers and brittle stars work through the silt; an entire ecosystem lives on what falls from four kilometres up.</p>
-  <div class="fauna"><div class="fcard"><svg viewBox="0 0 160 70" aria-hidden="true"><path d="M30 44c12-16 32-20 50-20s38 4 50 20c-12 10-32 14-50 14s-38-4-50-14z" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><g stroke="#9bd7e3" stroke-width="1"><path d="M52 26l-8-14M72 24l-4-16M92 24l4-16M110 26l8-14"/></g></svg><h3>Sea Cucumber</h3><div class="latin">Holothuria ima</div><p>Slowly processes the sediment, turning the finest organic dust back into a living seabed.</p></div><div class="fcard"><svg viewBox="0 0 160 70" aria-hidden="true"><circle cx="80" cy="36" r="11" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><g stroke="#9bd7e3" stroke-width="1.2"><path d="M69 36L40 16M69 40L36 44M71 44L46 62M91 36l29-20M91 40l33 4M89 44l25 18"/></g></svg><h3>Brittle Star</h3><div class="latin">Ophiura nocturna</div><p>Five long, unhurried arms that detach cleanly when a predator gets too close.</p></div></div>
-</div></section>
-<section class="section z5" id="hadal"><div class="wrap">
-  <div class="zone-head"><div><div class="mono" style="color:#7fc9d6">Zone 05 · Hadal</div><h2>The Hadal Trench</h2></div><span class="depth">6,000 – 10,900 m</span></div>
-  <p class="lead">Named for the underworld, the trench is a narrow wound in the crust where the pressure reaches a thousand times that of the surface. Our descent stops at 10,900 m; the floor is still two hundred metres below the lights.</p>
-  <div class="fauna"><div class="fcard"><svg viewBox="0 0 160 70" aria-hidden="true"><path d="M36 38c18-10 42-12 64-6 12 3 20 3 26 0-6 10-16 16-32 18-24 3-46-2-58-12z" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><path d="M126 32l16-10v24z" fill="none" stroke="#9bd7e3"/><circle cx="54" cy="36" r="2" fill="#9bd7e3"/></svg><h3>Trench Snailfish</h3><div class="latin">Pseudoliparis hadalis</div><p>Soft, translucent and gelatinous; the deepest fish yet recorded in any ocean basin.</p></div><div class="fcard"><svg viewBox="0 0 160 70" aria-hidden="true"><circle cx="80" cy="35" r="13" fill="none" stroke="#9bd7e3" stroke-width="1.5"/><path d="M80 22v26M67 35h26" stroke="#9bd7e3"/><circle cx="80" cy="35" r="3" fill="#9bd7e3"/></svg><h3>Hadal Amphipod</h3><div class="latin">Hirondellea profunda</div><p>A palm-sized scavenger that arrives in clouds at any bait dropped into the trench.</p></div></div>
-</div></section>
-<section class="section" id="notes"><div class="wrap notes">
-  <div><div class="mono" style="color:#7fc9d6">Pressurization notes</div><h2 style="font-weight:200;font-size:clamp(25px,3.5vw,36px);margin:6px 0 14px">Keeping the cabin dry</h2><p style="color:#a9c6d6;font-size:14.5px">Every external fitting is rated well beyond the target depth, then tested again in the pressure chamber on deck. The greatest danger at this depth is not the crush of water but the small, patient leak.</p>
-  <table><tbody><tr><td>Sphere wall</td><td>88 mm forged alloy</td></tr><tr><td>Viewports</td><td>Three, 140 mm fused quartz</td></tr><tr><td>Seals</td><td>Double O-ring, pressure-energized</td></tr><tr><td>Internal pressure</td><td>1.0 bar throughout</td></tr><tr><td>Ballast</td><td>Drop-weight, dual release</td></tr><tr><td>Descent rate</td><td>42 m / minute average</td></tr><tr><td>Lights</td><td>Four banks, low-glare white</td></tr></tbody></table></div>
-  <div id="fauna"><div class="mono" style="color:#7fc9d6">Species index</div><h2 style="font-weight:200;font-size:clamp(25px,3.5vw,36px);margin:6px 0 14px">What we expect to see</h2><p style="color:#a9c6d6;font-size:14px">Filter the observed fauna by depth zone. Records are from the current cruise only; anything unidentified is photographed and logged for later review.</p>
-  <div class="chips" id="fFilter"><button class="chip on" data-z="all">All zones</button><button class="chip" data-z="z1">Sunlight</button><button class="chip" data-z="z2">Twilight</button><button class="chip" data-z="z3">Midnight</button><button class="chip" data-z="z4">Abyssal</button><button class="chip" data-z="z5">Hadal</button></div>
-  <table style="margin-top:18px" id="fTable"><tbody><tr data-z="z1"><td>Blue Shoal Tuna · 0–120 m</td><td>12 sightings</td></tr><tr data-z="z1"><td>Glass Lantern · 10–180 m</td><td>34 sightings</td></tr><tr data-z="z2"><td>Hatchetfin · 300–900 m</td><td>19 sightings</td></tr><tr data-z="z2"><td>Lanternbelly · 250–850 m</td><td>27 sightings</td></tr><tr data-z="z3"><td>Deep Angler · 1,400–3,200 m</td><td>3 sightings</td></tr><tr data-z="z3"><td>Gulper Eel · 1,800–3,900 m</td><td>2 sightings</td></tr><tr data-z="z4"><td>Sea Cucumber · 4,200–5,800 m</td><td>41 sightings</td></tr><tr data-z="z4"><td>Brittle Star · 4,000–5,900 m</td><td>63 sightings</td></tr><tr data-z="z5"><td>Trench Snailfish · 8,100–10,700 m</td><td>4 sightings</td></tr><tr data-z="z5"><td>Hadal Amphipod · 7,600–10,900 m</td><td>88 sightings</td></tr></tbody></table></div>
-</div></section>
+<div id="sea"></div><div id="rays"></div><div id="snow"></div>
+<aside id="ruler" aria-label="Live depth ruler">
+  <div class="rtop"><b>DEPTH</b><span id="dNum">0 m</span><small>HADAL SURVEY</small></div>
+  <div id="readout">
+    <div><span>PRESS</span><b id="dPress">1 bar</b></div>
+    <div><span>TEMP</span><b id="dTemp">24.2 °C</b></div>
+    <div><span>LIGHT</span><b id="dLight">100 %</b></div>
+    <div><span>ZONE</span><b id="dZone">SUNLIGHT</b></div>
+  </div>
+  <div id="scale">
+    <div class="bands"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="lbl zn" style="top:2%">SUNLIGHT</div>
+    <div class="lbl" style="top:13%">200 m</div>
+    <div class="lbl zn" style="top:17%">TWILIGHT</div>
+    <div class="lbl" style="top:31%">1,000 m</div>
+    <div class="lbl zn" style="top:36%">MIDNIGHT</div>
+    <div class="lbl" style="top:55%">4,000 m</div>
+    <div class="lbl zn" style="top:60%">ABYSSAL</div>
+    <div class="lbl" style="top:79%">6,000 m</div>
+    <div class="lbl zn" style="top:84%">HADAL</div>
+    <div class="lbl" style="top:96%">10,900 m</div>
+    <div id="cursor"></div>
+  </div>
+  <div id="rbot">11°22′N<br>142°35′E</div>
+</aside>
+<div class="stage">
+<header>
+  <div class="nav">
+    <div class="brand"><b>MERIDIAN</b><small>SURVEY VESSEL · DIVE 041 · TRENCH TRANSECT</small></div>
+    <nav><a href="#zones">Zones</a><a href="#fauna">Fauna</a><a href="#hull">Pressurization</a><a href="#expedition">Expedition</a></nav>
+  </div>
+</header>
+<main>
+<section class="hero" id="top">
+  <svg class="hero-art" viewBox="0 0 600 560" aria-hidden="true">
+    <defs>
+      <radialGradient id="sunG"><stop offset="0" stop-color="#f4ffff" stop-opacity=".95"/><stop offset=".5" stop-color="#9cf3f5" stop-opacity=".45"/><stop offset="1" stop-color="#9cf3f5" stop-opacity="0"/></radialGradient>
+      <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6ffff" stop-opacity=".5"/><stop offset="1" stop-color="#e6ffff" stop-opacity="0"/></linearGradient>
+    </defs>
+    <circle cx="430" cy="70" r="190" fill="url(#sunG)"/>
+    <path d="M320 0 L210 560 L290 560 L390 0Z" fill="url(#beam)"/>
+    <path d="M430 0 L360 560 L440 560 L500 0Z" fill="url(#beam)"/>
+    <path d="M520 0 L500 560 L575 560 L600 180 L600 0Z" fill="url(#beam)"/>
+    <path d="M0 22 Q70 4 140 22 T280 22 T420 22 T560 22 L600 22 L600 0 L0 0Z" fill="#a7f5f5" opacity=".22"/>
+    <path d="M0 26 Q70 8 140 26 T280 26 T420 26 T560 26 L600 26" stroke="#e6ffff" stroke-width="3" fill="none" opacity=".8"/>
+    <g transform="translate(238 236)">
+      <line x1="86" y1="-140" x2="86" y2="0" stroke="#ddfaff" stroke-width="3" stroke-dasharray="8 6"/>
+      <path d="M40 62 L132 62 L118 82 L54 82Z" fill="#09384f" stroke="#c9f7fb" stroke-width="2"/>
+      <circle cx="86" cy="48" r="56" fill="#0d4a68" stroke="#e6fdff" stroke-width="4"/>
+      <path d="M52 36 A42 42 0 0 1 120 36" fill="none" stroke="#7df0e4" stroke-width="3" opacity=".8"/>
+      <circle cx="86" cy="46" r="22" fill="#7df0e4" opacity=".85"/>
+      <circle cx="86" cy="46" r="12" fill="#0b2e43"/>
+      <path d="M30 48 L-10 48 L-10 74 L30 74Z" fill="#e2fbff"/>
+      <path d="M-10 50 L-170 12 L-170 100 L-10 76Z" fill="#7df0e4" opacity=".13"/>
+      <path d="M142 48 L166 48 L166 66 L142 66Z" fill="#e2fbff"/>
+      <path d="M166 50 L290 4 L290 116 L166 66Z" fill="#7df0e4" opacity=".13"/>
+      <rect x="62" y="100" width="48" height="12" fill="#e2fbff"/>
+      <circle cx="70" cy="122" r="6" fill="#7df0e4"/><circle cx="102" cy="122" r="6" fill="#7df0e4"/>
+      <path d="M86 0 L86 -26 M74 -26 L98 -26" stroke="#e2fbff" stroke-width="3"/>
+    </g>
+    <g fill="#e6ffff" opacity=".75"><circle cx="150" cy="320" r="2"/><circle cx="480" cy="290" r="2.5"/><circle cx="530" cy="420" r="2"/><circle cx="330" cy="480" r="1.8"/><circle cx="205" cy="430" r="2"/></g>
+  </svg>
+  <div class="kicker"><i></i> SURVEY VESSEL MERIDIAN · DIVE 041 · 11°22′N 142°35′E</div>
+  <h1>Ten thousand nine hundred metres down.</h1>
+  <div class="bigline"><strong>10,900 m</strong><span>HADAL FLOOR · 1,086 BAR · 1.4 °C</span></div>
+  <p>A descent through five worlds of water, recorded from the lamp-lit sphere of the survey vessel Meridian. Light runs out in the first two hundred metres; everything after that is patience, pressure and instruments.</p>
+  <div class="cta"><a class="btn solid" href="#zones">Begin the descent ↓</a><a class="btn" href="#hull">Read hull notes</a></div>
+  <div class="hero-metrics">
+    <div><span>AMBIENT PRESSURE</span><b>1,086 bar</b></div>
+    <div><span>WATER TEMPERATURE</span><b>1.4 °C</b></div>
+    <div><span>TARGET DEPTH</span><b>10,900 m</b></div>
+  </div>
+</section>
+
+<section class="zone" id="zones" data-zone="SUNLIGHT">
+  <div class="zone-head"><div><span class="tag">ZONE 01 · EPIPELAGIC · 0 – 200 m</span><h2>The Sunlight Zone</h2></div><div class="num">200 m</div></div>
+  <div class="zone-grid">
+    <div class="zone-copy">
+      <p>Ninety per cent of the sea's visible life lives in this thin bright skin. Photosynthesis still wins here, and the surface weather makes itself felt all the way down to the last shafts of green light.</p>
+      <div class="zone-facts"><div><span>PRESSURE RANGE</span><b>1 – 21 bar</b></div><div><span>TEMPERATURE</span><b>24.2 → 14 °C</b></div><div><span>SUNLIGHT</span><b>100 → 1 %</b></div></div>
+    </div>
+    <div class="creatures">
+      <article class="creature"><div class="plate"><span class="pn">SPECIMEN 01-A</span><svg viewBox="0 0 220 110" aria-hidden="true"><path d="M20 55 C55 20 120 18 168 45 L198 25 L190 55 L198 85 L168 65 C120 92 55 90 20 55Z" fill="#a6f4ee" stroke="#e9ffff" stroke-width="2"/><path d="M92 24 L108 6 L124 26 M100 85 L112 102 L126 84" fill="#5ad3d9"/><circle cx="52" cy="49" r="5" fill="#05263b"/><path d="M64 56 L150 56" stroke="#1a8da5" stroke-width="2"/></svg></div><h3>Blue Shoal Tuna</h3><span class="latin">Thunnus caeruleus</span><p>Fast, warm-bodied and rarely still; logged at the top of every morning cast.</p></article>
+      <article class="creature"><div class="plate"><span class="pn">SPECIMEN 01-B</span><svg viewBox="0 0 220 110" aria-hidden="true"><path d="M110 14 C72 14 58 48 62 70 C66 92 92 100 110 96 C128 100 154 92 158 70 C162 48 148 14 110 14Z" fill="#7df0e4" opacity=".75" stroke="#e9ffff" stroke-width="2"/><path d="M62 62 C34 66 24 86 18 104 M158 62 C186 66 196 86 202 104 M88 92 Q80 104 76 108 M132 92 Q140 104 144 108" stroke="#a9f7f0" stroke-width="2" fill="none"/><circle cx="110" cy="52" r="16" fill="#e9ffff" opacity=".55"/></svg></div><h3>Glass Lantern</h3><span class="latin">Vitrum lucens</span><p>Transparent drifting bell that catches sunlight like a held breath.</p></article>
+      <article class="creature"><div class="plate"><span class="pn">SPECIMEN 01-C</span><svg viewBox="0 0 220 110" aria-hidden="true"><circle cx="110" cy="55" r="24" fill="#a6f4ee" stroke="#e9ffff" stroke-width="2"/><g stroke="#7df0e4" stroke-width="2"><path d="M110 31 L110 6 M110 79 L110 104 M86 55 L44 48 M134 55 L176 48 M93 38 L60 18 M127 38 L160 18 M93 72 L60 92 M127 72 L160 92"/></g><circle cx="110" cy="55" r="8" fill="#e9ffff"/></svg></div><h3>Radiate Drifter</h3><span class="latin">Actinula solis</span><p>Plankton colony whose spines flare when the surface turns rough.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="zone" id="twilight" data-zone="TWILIGHT">
+  <div class="zone-head"><div><span class="tag">ZONE 02 · MESOPELAGIC · 200 – 1,000 m</span><h2>The Twilight Zone</h2></div><div class="num">1,000 m</div></div>
+  <div class="zone-grid">
+    <div class="zone-copy">
+      <p>Colour drains away one wavelength at a time: red first, then orange, then yellow. The daily migration of countless small creatures is the largest movement of animals on the planet, rising at dusk and sinking before dawn.</p>
+      <div class="zone-facts"><div><span>PRESSURE RANGE</span><b>21 – 101 bar</b></div><div><span>TEMPERATURE</span><b>14 → 4 °C</b></div><div><span>SUNLIGHT</span><b>1 → 0 %</b></div></div>
+    </div>
+    <div class="creatures">
+      <article class="creature"><div class="plate"><span class="pn">SPECIMEN 02-A</span><svg viewBox="0 0 220 110" aria-hidden="true"><path d="M42 55 L96 18 L142 46 L176 32 L172 55 L176 78 L142 64 L96 92Z" fill="#8ed4ef" stroke="#e4f9ff" stroke-width="2"/><circle cx="72" cy="44" r="9" fill="#05263b"/><circle cx="72" cy="44" r="3" fill="#7df0e4"/><path d="M96 55 L145 55" stroke="#1a5a8a" stroke-width="2"/></svg></div><h3>Hatchetfin</h3><span class="latin">Argyropelecus vesper</span><p>Silver-sided and knife-thin, with downward-looking eyes tuned to faint silhouettes above.</p></article>
+      <article class="creature"><div class="plate"><span class="pn">SPECIMEN 02-B</span><svg viewBox="0 0 220 110" aria-hidden="true"><path d="M24 55 C62 20 134 20 174 48 L202 30 L194 55 L202 80 L174 62 C134 90 62 90 24 55Z" fill="#5a9fd6" stroke="#d9f3ff" stroke-width="2"/><g fill="#7df0e4"><circle cx="70" cy="72" r="4"/><circle cx="88" cy="76" r="4"/><circle cx="106" cy="77" r="4"/><circle cx="124" cy="76" r="4"/><circle cx="142" cy="72" r="4"/></g><circle cx="50" cy="47" r="6" fill="#041a2c"/></svg></div><h3>Lanternbelly</h3><span class="latin">Lampanyctus noctis</span><p>Rows of light organs along the belly cancel its own shadow from below.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="zone" id="midnight" data-zone="MIDNIGHT">
+  <div class="zone-head"><div><span class="tag">ZONE 03 · BATHYPELAGIC · 1,000 – 4,000 m</span><h2>The Midnight Zone</h2></div><div class="num">4,000 m</div></div>
+  <div class="zone-grid">
+    <div class="zone-copy">
+      <p>No sunlight reaches this water at any hour. The only light is made by living things, and food arrives as a slow snow of debris from the world above. Bodies here are soft, patient and economical.</p>
+      <div class="zone-facts"><div><span>PRESSURE RANGE</span><b>101 – 401 bar</b></div><div><span>TEMPERATURE</span><b>4 → 1.8 °C</b></div><div><span>SUNLIGHT</span><b>NONE</b></div></div>
+    </div>
+    <div class="creatures">
+      <article class="creature"><div class="plate"><span class="pn">SPECIMEN 03-A</span><svg viewBox="0 0 220 110" aria-hidden="true"><path d="M46 62 C46 28 90 18 130 34 C152 42 166 52 178 56 C166 64 150 78 122 84 C84 92 46 86 46 62Z" fill="#4b6d9e" stroke="#d6e9ff" stroke-width="2"/><path d="M66 74 L100 96 L118 82" fill="#4b6d9e" stroke="#d6e9ff" stroke-width="2"/><path d="M60 56 L96 42 L98 72 L60 66Z" fill="#071528" stroke="#d6e9ff" stroke-width="1.5"/><path d="M84 28 C82 8 116 6 126 20" stroke="#7df0e4" stroke-width="2" fill="none"/><circle cx="126" cy="20" r="7" fill="#7df0e4"/><circle cx="72" cy="52" r="4" fill="#e9ffff"/></svg></div><h3>Deep Angler</h3><span class="latin">Melanocetus umbra</span><p>A luminous lure held over an enormous mouth; the female is three times the male's length.</p></article>
+      <article class="creature"><div class="plate"><span class="pn">SPECIMEN 03-B</span><svg viewBox="0 0 220 110" aria-hidden="true"><path d="M30 44 C74 28 118 34 148 48 C172 58 186 58 204 54 C190 74 168 84 144 78 C112 70 78 64 30 68Z" fill="#42618f" stroke="#d6e9ff" stroke-width="2"/><path d="M30 44 L14 34 L16 78 L30 68Z" fill="#7df0e4"/><path d="M52 64 L88 104 L112 72" fill="#42618f" stroke="#d6e9ff" stroke-width="2"/><circle cx="52" cy="48" r="4" fill="#e9ffff"/><circle cx="204" cy="54" r="4" fill="#7df0e4"/></svg></div><h3>Gulper Eel</h3><span class="latin">Saccopharynx vorax</span><p>A loose-jawed silhouette that can swallow prey larger than itself.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="zone" id="abyssal" data-zone="ABYSSAL">
+  <div class="zone-head"><div><span class="tag">ZONE 04 · ABYSSOPELAGIC · 4,000 – 6,000 m</span><h2>The Abyssal Plain</h2></div><div class="num">6,000 m</div></div>
+  <div class="zone-grid">
+    <div class="zone-copy">
+      <p>Vast, flat and almost motionless, the abyssal floor covers more of the planet than all dry land combined. Sea cucumbers and brittle stars work through the silt; an entire ecosystem lives on what falls from four kilometres up.</p>
+      <div class="zone-facts"><div><span>PRESSURE RANGE</span><b>401 – 601 bar</b></div><div><span>TEMPERATURE</span><b>1.8 → 1.5 °C</b></div><div><span>SEDIMENT</span><b>FINE SILT</b></div></div>
+    </div>
+    <div class="creatures">
+      <article class="creature"><div class="plate"><span class="pn">SPECIMEN 04-A</span><svg viewBox="0 0 220 110" aria-hidden="true"><path d="M36 74 C40 44 78 36 116 40 C156 44 186 56 184 76 C182 92 140 96 104 94 C66 92 32 90 36 74Z" fill="#6f86a6" stroke="#e1f0ff" stroke-width="2"/><g stroke="#c4dbf0" stroke-width="2"><path d="M64 42 L60 28 M88 39 L86 22 M112 40 L114 22 M138 44 L144 27 M162 52 L172 38"/></g><path d="M36 74 L20 68 M36 78 L20 84" stroke="#e1f0ff" stroke-width="2"/></svg></div><h3>Sea Cucumber</h3><span class="latin">Holothuria ima</span><p>Slowly processes the sediment, turning the finest organic dust back into a living seabed.</p></article>
+      <article class="creature"><div class="plate"><span class="pn">SPECIMEN 04-B</span><svg viewBox="0 0 220 110" aria-hidden="true"><circle cx="110" cy="55" r="13" fill="#8ed4ef" stroke="#e9ffff" stroke-width="2"/><g stroke="#a6e6f7" stroke-width="4" fill="none" stroke-linecap="round"><path d="M110 55 Q80 20 42 34"/><path d="M110 55 Q140 20 178 34"/><path d="M110 55 Q74 64 44 92"/><path d="M110 55 Q146 64 176 92"/><path d="M110 55 Q110 22 110 10"/></g></svg></div><h3>Brittle Star</h3><span class="latin">Ophiura nocturna</span><p>Five long, unhurried arms that detach cleanly when a predator gets too close.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="zone" id="hadal" data-zone="HADAL">
+  <div class="zone-head"><div><span class="tag">ZONE 05 · HADAL · 6,000 – 10,900 m</span><h2>The Hadal Trench</h2></div><div class="num">10,900 m</div></div>
+  <div class="zone-grid">
+    <div class="zone-copy">
+      <p>Named for the underworld, the trench is a narrow wound in the crust where pressure reaches a thousand times that of the surface. Our descent stops at 10,900 m; the floor is still two hundred metres below the lights.</p>
+      <div class="zone-facts"><div><span>PRESSURE AT FLOOR</span><b>1,086 bar</b></div><div><span>TEMPERATURE</span><b>1.4 °C</b></div><div><span>LAST SIGHTING</span><b>10,702 m</b></div></div>
+    </div>
+    <div class="creatures">
+      <article class="creature"><div class="plate"><span class="pn">SPECIMEN 05-A</span><svg viewBox="0 0 220 110" aria-hidden="true"><path d="M30 58 C48 30 96 24 138 42 C164 52 182 54 196 52 C182 68 160 78 130 78 C86 78 48 76 30 58Z" fill="#b7d5e8" opacity=".82" stroke="#f2fbff" stroke-width="2"/><path d="M92 44 C104 18 132 16 148 36" fill="#b7d5e8" opacity=".6" stroke="#f2fbff" stroke-width="2"/><circle cx="50" cy="52" r="4" fill="#071628"/><path d="M96 76 L110 98 L134 76" fill="#b7d5e8" opacity=".7" stroke="#f2fbff" stroke-width="2"/></svg></div><h3>Trench Snailfish</h3><span class="latin">Pseudoliparis hadalis</span><p>Soft, translucent and gelatinous; the deepest fish yet recorded in any ocean basin.</p></article>
+      <article class="creature"><div class="plate"><span class="pn">SPECIMEN 05-B</span><svg viewBox="0 0 220 110" aria-hidden="true"><ellipse cx="110" cy="60" rx="46" ry="22" fill="#8fb7cb" opacity=".65" stroke="#e9ffff" stroke-width="2"/><g stroke="#e9ffff" stroke-width="2" fill="none"><path d="M70 60 L44 44 M70 64 L42 74 M150 60 L176 44 M150 64 L178 74"/><path d="M96 40 Q110 20 124 40 M96 80 Q110 98 124 80"/></g><circle cx="110" cy="60" r="8" fill="#e9ffff" opacity=".5"/></svg></div><h3>Hadal Amphipod</h3><span class="latin">Hirondellea profunda</span><p>A pale scavenger that arrives in hundreds at any bait left on the trench floor.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="hull">
+  <div class="shead"><div><span class="mono" style="color:#7df0e4">04 / PRESSURIZATION NOTES</span><h2>One sphere against a thousand atmospheres</h2></div><span class="mono">DIVE 041 · ENGINEERING LEDGER</span></div>
+  <p class="lead">Every component of the Meridian's descent sphere is rated beyond the planned floor. At 10,900 m the pressure equals roughly one tonne on every square centimetre of the hull.</p>
+  <div class="specwrap">
+    <div class="hull">
+      <svg viewBox="0 0 420 300" aria-hidden="true">
+        <rect x="0" y="0" width="420" height="300" fill="#041827"/>
+        <path d="M20 250 L400 250" stroke="#7df0e4" stroke-width="2" stroke-dasharray="6 5"/>
+        <circle cx="210" cy="138" r="88" fill="#0b3a54" stroke="#dffaff" stroke-width="5"/>
+        <circle cx="210" cy="138" r="78" fill="none" stroke="#7df0e4" stroke-width="2" stroke-dasharray="4 5"/>
+        <circle cx="210" cy="138" r="32" fill="#7df0e4" opacity=".8" stroke="#fff" stroke-width="2"/>
+        <path d="M176 118 L244 118 L232 158 L188 158Z" fill="#041827"/>
+        <rect x="122" y="196" width="176" height="26" fill="#0e4d6b" stroke="#dffaff" stroke-width="2"/>
+        <path d="M150 222 L140 250 M270 222 L280 250" stroke="#dffaff" stroke-width="4"/>
+        <g stroke="#7df0e4" stroke-width="1.5" fill="none"><path d="M298 76 L358 42 L402 42"/><path d="M286 168 L354 196 L402 196"/><path d="M122 70 L62 42 L18 42"/></g>
+        <g fill="#e6fbff" font-family="Courier New, monospace" font-size="10">
+          <text x="18" y="34">90 mm TITANIUM WALL</text>
+          <text x="304" y="34">CONICAL VIEWPORT</text>
+          <text x="304" y="190">SYNTHETIC FOAM</text>
+          <text x="18" y="270">TRENCH FLOOR · 1,086 BAR</text>
+        </g>
+      </svg>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>Component</th><th>Specification</th><th>Rating</th><th>Field note</th></tr></thead>
+      <tbody>
+        <tr><td><b>Sphere walls</b></td><td>90 mm forged shell, 1.42 m inner diameter</td><td>1,300 bar</td><td>Cold-proofed and ultrasonically scanned before each cast; no weld seams on the pressure boundary.</td></tr>
+        <tr><td><b>Viewports</b></td><td>Three conical fused-quartz ports, 140 mm clear aperture</td><td>1,250 bar</td><td>The forward port carries a double seal; at depth its tint shifts from cyan to near-black.</td></tr>
+        <tr><td><b>Ballast</b></td><td>Two drop-weight trays, 38 kg steel each</td><td>Passive release</td><td>Released only at the floor. Ascent relies on buoyancy foam, never on a pump.</td></tr>
+        <tr><td><b>Tether</b></td><td>12,400 m synthetic fibre, 0.9 % stretch</td><td>24 tonne break</td><td>Carries power and data; its own weight is compensated by a mid-water float loop.</td></tr>
+        <tr><td><b>Sampling arm</b></td><td>Two-function hydraulic claw, 4 kg payload</td><td>1,100 bar</td><td>Recovered a sediment core and one amphipod at 10,702 m on the evening cast.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="section" id="fauna">
+  <div class="shead"><div><span class="mono" style="color:#7df0e4">05 / SIGHTING INDEX</span><h2>What the lamps found</h2></div><div class="chips" id="filters"><button class="chip on" data-z="ALL">All zones</button><button class="chip" data-z="SUNLIGHT">Sunlight</button><button class="chip" data-z="TWILIGHT">Twilight</button><button class="chip" data-z="MIDNIGHT">Midnight</button><button class="chip" data-z="ABYSSAL">Abyssal</button><button class="chip" data-z="HADAL">Hadal</button></div></div>
+  <div class="tw"><table class="sight"><thead><tr><th>Species</th><th>Zone</th><th>Depth range</th><th>Log note</th></tr></thead><tbody id="rows">
+    <tr data-z="SUNLIGHT"><td><b>Blue Shoal Tuna</b></td><td>Sunlight</td><td>0 – 180 m</td><td>Fast school crossing the camera tow at 08:40.</td></tr>
+    <tr data-z="SUNLIGHT"><td><b>Glass Lantern</b></td><td>Sunlight</td><td>20 – 190 m</td><td>Dense bloom under the morning surface chop.</td></tr>
+    <tr data-z="SUNLIGHT"><td><b>Radiate Drifter</b></td><td>Sunlight</td><td>0 – 140 m</td><td>Spines extended in rougher water at 11:15.</td></tr>
+    <tr data-z="TWILIGHT"><td><b>Hatchetfin</b></td><td>Twilight</td><td>320 – 880 m</td><td>Twelve individuals rising with the dusk migration.</td></tr>
+    <tr data-z="TWILIGHT"><td><b>Lanternbelly</b></td><td>Twilight</td><td>240 – 990 m</td><td>Photophore rows clearly resolved at 610 m.</td></tr>
+    <tr data-z="MIDNIGHT"><td><b>Deep Angler</b></td><td>Midnight</td><td>1,420 – 3,100 m</td><td>Lure active for four minutes beside the port.</td></tr>
+    <tr data-z="MIDNIGHT"><td><b>Gulper Eel</b></td><td>Midnight</td><td>1,800 – 3,800 m</td><td>Single silhouette at 2,640 m, moving upward.</td></tr>
+    <tr data-z="ABYSSAL"><td><b>Sea Cucumber</b></td><td>Abyssal</td><td>4,100 – 5,950 m</td><td>Three tracks in silt beside the camera sled.</td></tr>
+    <tr data-z="ABYSSAL"><td><b>Brittle Star</b></td><td>Abyssal</td><td>4,000 – 5,800 m</td><td>Arms raised into the current on the plain.</td></tr>
+    <tr data-z="HADAL"><td><b>Trench Snailfish</b></td><td>Hadal</td><td>8,200 – 10,702 m</td><td>Deepest verified fish of the expedition.</td></tr>
+    <tr data-z="HADAL"><td><b>Hadal Amphipod</b></td><td>Hadal</td><td>7,500 – 10,900 m</td><td>First arrival at the baited lander, 19:02.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="section" id="expedition">
+  <div class="shead"><div><span class="mono" style="color:#7df0e4">06 / EXPEDITION RECORD</span><h2>Notes from the shipboard log</h2></div></div>
+  <div class="zone-grid">
+    <div class="zone-copy"><p>The Meridian holds station over the trench for nineteen days, lowering the sphere twice each day and recovering it with the same patient rhythm. Surface weather sets the schedule; below 200 m the sea keeps its own time entirely.</p><p style="font-family:'Courier New',monospace;font-size:12px;color:#7df0e4">CAST 041 · LAUNCH 06:12 · FLOOR ARRIVAL 08:51 · RECOVERY 13:04</p></div>
+    <div class="zone-facts"><div><span>VESSEL</span><b>RV Meridian, 68 m</b></div><div><span>TRANSECT</span><b>11°22′N · 142°35′E</b></div><div><span>PLANNED FLOOR</span><b>10,900 m</b></div><div><span>LOWEST LIGHT</span><b>10,702 m</b></div><div><span>CAST DURATION</span><b>6 h 52 m</b></div><div><span>RECOVERED CORES</span><b>14</b></div></div>
+  </div>
+</section>
 </main>
-<footer id="log"><div class="wrap"><div class="foot">
-  <div><h4>10,900 m</h4><p>Survey log of the vessel <em>Meridian</em><br>Cruise 14, western Pacific trench</p><p>Dive 09 · 6 hours 18 minutes bottom time</p></div>
-  <div><h4>Read the log</h4><p><a href="#sunlight">Depth zones</a><br><a href="#fauna">Species index</a><br><a href="#notes">Pressurization notes</a><br><a href="#top">Return to surface</a></p></div>
-  <div><h4>On the record</h4><p>All depths are corrected for local sound velocity. Samples are archived in chilled brine aboard ship and transferred to shore laboratories at the end of the cruise.</p></div>
-</div><div class="fbot"><span>Surface to hadal floor · One descent at a time</span><span>© Meridian Survey · Cruise log 14</span></div></div></footer>
-<script>(()=>{
-  var zones=[['Surface',0],['Sunlight Zone',0],['Twilight Zone',200],['Midnight Zone',1000],['Abyssal Plain',4000],['Hadal Trench',6000]],num=document.getElementById('dNum'),zn=document.getElementById('dZone'),fill=document.getElementById('dFill');
-  function update(){var h=document.documentElement.scrollHeight-window.innerHeight,y=Math.max(0,Math.min(1,window.scrollY/(h||1))),m=Math.round(y*10900),name='Surface';
-    for(var i=1;i<zones.length;i++){if(m>=zones[i][1])name=zones[i][0]}
-    num.textContent=m.toLocaleString('en-US')+' m';zn.textContent=name;fill.style.width=(y*100).toFixed(1)+'%';
+<footer>
+  <div><b>RV MERIDIAN · HADAL SURVEY</b><br>Shipboard survey log · Dive 041<br>11°22′N, 142°35′E · Western Pacific<br>Pressure readings calibrated to 1,086 bar at floor</div>
+  <div class="links"><a href="#top">Back to surface ↑</a><br><a href="#zones">Depth zones</a><br><a href="#hull">Pressurization</a><br><a href="#fauna">Sighting index</a></div>
+</footer>
+</div>
+<script>(function(){
+  var stops=[
+    {p:0,  top:[40,195,216], bot:[10,103,144], ray:1,   snow:.12},
+    {p:.16,top:[16,127,168], bot:[7,63,107],   ray:.5,  snow:.28},
+    {p:.38,top:[7,50,92],    bot:[3,22,47],    ray:.12, snow:.48},
+    {p:.64,top:[3,13,33],    bot:[1,5,16],     ray:0,   snow:.68},
+    {p:1,  top:[0,2,7],      bot:[0,1,3],      ray:0,   snow:.9}
+  ];
+  var root=document.documentElement, rays=document.getElementById('rays'), snow=document.getElementById('snow');
+  var dNum=document.getElementById('dNum'), dPress=document.getElementById('dPress'), dTemp=document.getElementById('dTemp'), dLight=document.getElementById('dLight'), dZone=document.getElementById('dZone'), cursor=document.getElementById('cursor');
+  function lerp(a,b,t){return Math.round(a+(b-a)*t)}
+  function rgb(a){return 'rgb('+a[0]+','+a[1]+','+a[2]+')'}
+  function tick(){
+    var max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+    var p=Math.min(1,Math.max(0,window.scrollY/max));
+    var i=0; while(i<stops.length-2 && p>stops[i+1].p)i++;
+    var a=stops[i],b=stops[i+1],t=(p-a.p)/Math.max(.001,b.p-a.p);
+    root.style.setProperty('--top',rgb([lerp(a.top[0],b.top[0],t),lerp(a.top[1],b.top[1],t),lerp(a.top[2],b.top[2],t)]));
+    root.style.setProperty('--bot',rgb([lerp(a.bot[0],b.bot[0],t),lerp(a.bot[1],b.bot[1],t),lerp(a.bot[2],b.bot[2],t)]));
+    rays.style.opacity=String(a.ray+(b.ray-a.ray)*t);
+    snow.style.opacity=String(a.snow+(b.snow-a.snow)*t);
+    var depth=Math.round(p*10900);
+    dNum.textContent=depth.toLocaleString()+' m';
+    dPress.textContent=Math.round(1+depth/10.05).toLocaleString()+' bar';
+    dTemp.textContent=(depth<200?24.2-(depth/200)*10.2:depth<1000?14-((depth-200)/800)*10:depth<4000?4-((depth-1000)/3000)*2.2:depth<6000?1.8-((depth-4000)/2000)*.3:1.5-((depth-6000)/4900)*.1).toFixed(1)+' °C';
+    dLight.textContent=depth<200?Math.max(1,Math.round(100*Math.pow(.01,depth/200)))+' %':'0 %';
+    dZone.textContent=depth<200?'SUNLIGHT':depth<1000?'TWILIGHT':depth<4000?'MIDNIGHT':depth<6000?'ABYSSAL':'HADAL';
+    cursor.style.top=(p*100)+'%';
   }
-  window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update();
-  var ff=document.getElementById('fFilter'),rows=[].slice.call(document.querySelectorAll('#fTable tr'));
-  ff.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(ff.children,function(x){x.classList.toggle('on',x===b)});var z=b.getAttribute('data-z');rows.forEach(function(r){r.style.display=(z==='all'||r.getAttribute('data-z')===z)?'table-row':'none'})});
+  var queued=false;
+  window.addEventListener('scroll',function(){if(!queued){queued=true;requestAnimationFrame(function(){tick();queued=false})}},{passive:true});
+  window.addEventListener('resize',tick);
+  tick();
+  var cards=document.querySelectorAll('.creature');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    cards.forEach(function(c){io.observe(c)});
+  }else{cards.forEach(function(c){c.classList.add('in')})}
+  var chips=document.getElementById('filters'), rows=document.querySelectorAll('#rows tr');
+  chips.addEventListener('click',function(e){
+    var b=e.target.closest('.chip'); if(!b)return;
+    chips.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    var z=b.getAttribute('data-z');
+    rows.forEach(function(r){r.classList.toggle('hidden',z!=='ALL'&&r.getAttribute('data-z')!==z)});
+  });
 })();</script>
 </body>
 </html>

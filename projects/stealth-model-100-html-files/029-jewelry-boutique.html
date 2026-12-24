@@ -5,252 +5,258 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lune &amp; Lait</title>
 <style>
-:root{--ivory:#faf7f2;--pearl:#f2ece4;--blush:#e6d5d0;--gold:#b69256;--ink:#332c28;--muted:#8a7d73;--line:#e2d8cc;}
+:root{--burg:#5c1828;--burg2:#3f101c;--gold:#d7ab5a;--gold2:#a97c37;--ivory:#f6f0e4;--ink:#2b151b;--soft:#7c6566;--rule:#d9ccb8}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ivory);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.65}
+html{background:var(--burg2)}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
 a{color:inherit;text-decoration:none}
-button,input,select{font:inherit}
-.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
-.cap{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.26em;text-transform:uppercase}
-header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(250,247,242,.96);z-index:20;backdrop-filter:blur(6px)}
-.hrow{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:74px;flex-wrap:wrap}
-.brand{font-size:22px;font-weight:400;letter-spacing:.14em}
-.brand span{color:var(--gold)}
-nav{display:flex;gap:24px;flex-wrap:wrap}
-nav a{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:5px 0;border-bottom:1px solid transparent}
-nav a:hover{color:var(--gold);border-color:var(--gold)}
-.hero{padding:clamp(50px,7vw,92px) 0;background:linear-gradient(135deg,#f7efe9 0%,var(--ivory) 55%,#f0e7de 100%);border-bottom:1px solid var(--line)}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,5vw,66px);align-items:center}
-.eyebrow{color:var(--gold)}
-h1{font-size:clamp(44px,6.4vw,80px);font-weight:400;line-height:1.04;margin:0 0 18px;letter-spacing:-.02em}
-h1 em{font-style:italic;color:var(--gold)}
-.dek{font-size:16px;max-width:44ch;color:#665b54;margin:0 0 26px}
-.btn{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:var(--ivory);padding:12px 22px;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
-.btn:hover{background:#9d7c44;border-color:#9d7c44}
-.btn.line{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn.line:hover{border-color:var(--gold);color:var(--gold)}
-.hero-art{aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 42% 36%,#fffdf9,#efe5db);border:1px solid var(--line);display:grid;place-items:center;position:relative}
-.hero-art svg{width:78%;height:auto}
-.hero-art .seal{position:absolute;bottom:10%;right:6%;width:76px;height:76px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--gold);font-family:Arial,Helvetica,sans-serif;font-size:8px;letter-spacing:.18em;line-height:1.5;background:var(--ivory)}
-section{padding:clamp(48px,6vw,84px) 0}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:30px;flex-wrap:wrap}
-.sec-head h2{font-size:clamp(28px,3.8vw,44px);font-weight:400;margin:8px 0 0;line-height:1.1}
-.sec-head .cap{color:var(--gold)}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-.filt{border:1px solid var(--line);background:transparent;padding:9px 15px;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);cursor:pointer}
-.filt:hover{border-color:var(--gold);color:var(--gold)}
-.filt.active{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px)}
-.piece{border:1px solid var(--line);background:#fffdf9}
-.piece.hide{display:none}
-.piece-art{background:linear-gradient(160deg,#f5eee7,#eee2da);aspect-ratio:4/3.4;display:grid;place-items:center;padding:16px}
-.piece-art svg{width:min(100%,220px);height:auto}
-.piece-body{padding:14px 16px 18px;border-top:1px solid var(--line)}
-.piece-body .cap{color:var(--gold);display:block;margin-bottom:6px}
-.piece-body h3{font-size:19px;font-weight:400;margin:0 0 4px}
-.piece-body p{font-size:12px;color:var(--muted);margin:0}
-.piece-body .price{float:right;font-size:14px;color:var(--ink)}
-.sizer{background:var(--pearl);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.sizer-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,64px);align-items:center}
-.sizer-visual{background:var(--ivory);border:1px solid var(--line);padding:26px;display:grid;place-items:center}
-.sizer-visual svg{width:min(100%,260px)}
-.sizer-panel h3{font-size:26px;font-weight:400;margin:0 0 8px}
-.sizer-panel p{font-size:14px;color:#6f635b;margin:0 0 20px}
-.rng{width:100%;accent-color:var(--gold)}
-.sizes-out{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
-.sizes-out div{border:1px solid var(--line);background:var(--ivory);padding:12px 8px;text-align:center}
-.sizes-out b{display:block;font-size:20px;font-weight:400;color:var(--gold)}
-.sizes-out span{font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.care-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,58px)}
-.acc{border-top:1px solid var(--line)}
-.ac{border-bottom:1px solid var(--line)}
-.ac button{width:100%;background:none;border:none;text-align:left;padding:15px 2px;display:flex;justify-content:space-between;gap:12px;cursor:pointer;font-size:16px}
-.ac button span:last-child{color:var(--gold)}
-.ac p{display:none;font-size:13px;color:#6f635b;margin:0 0 16px}
-.ac.open p{display:block}
-.appt{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(26px,5vw,60px)}
-.appt p{font-size:15px;color:#6f635b;max-width:42ch}
-.form{border:1px solid var(--line);background:#fffdf9;padding:clamp(18px,3vw,28px);display:grid;gap:14px}
-.form label{display:block;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.form input,.form select{width:100%;padding:11px 12px;border:1px solid var(--line);background:var(--ivory);font-size:14px;color:var(--ink)}
-#appt-msg{font-size:13px;color:var(--gold);min-height:1.2em}
-footer{background:#2e2824;color:#cdc2b8;padding:48px 0 24px}
-.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;padding-bottom:28px;border-bottom:1px solid #504640}
-footer h4{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#dcc39a;font-weight:400;margin:0 0 12px}
-footer p,footer li{font-size:12px;margin:0 0 7px}
-footer ul{list-style:none;padding:0;margin:0}
-.foot-b{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#9d9187}
-@media(max-width:900px){.hero-grid,.sizer-grid,.care-grid,.appt{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:580px){.gallery{grid-template-columns:1fr}.sizes-out{grid-template-columns:repeat(2,1fr)}.foot-grid{grid-template-columns:1fr}nav{gap:14px}}
+button,input,select{font:inherit;color:inherit}
+.shell{display:grid;grid-template-columns:minmax(290px,34%) minmax(0,1fr);align-items:start;min-height:100vh}
+/* full-height burgundy monogram rail */
+.rail{position:sticky;top:0;height:100vh;background:radial-gradient(circle at 30% 24%,#782236 0%,var(--burg) 46%,var(--burg2) 100%);color:var(--ivory);padding:clamp(24px,3.2vw,44px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border-right:4px solid var(--gold);z-index:10}
+.rail:before{content:"";position:absolute;inset:14px;border:1px solid rgba(215,171,90,.42);pointer-events:none}
+.monogram{position:relative;font-size:clamp(118px,17vw,230px);line-height:.78;letter-spacing:-.07em;color:var(--gold);font-weight:400;margin:20px 0 8px;text-shadow:0 12px 34px rgba(0,0,0,.42);user-select:none}
+.monogram i{font-style:italic;font-size:.58em;color:#f3dfb8;vertical-align:.14em;margin:0 -.04em}
+.rail .brandline{font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:#f2dfc0}
+.rail h1{font-size:clamp(26px,3vw,40px);font-weight:400;line-height:1.16;margin:14px 0 12px;max-width:17ch}
+.rail p{font-size:14px;color:#e6cbc9;max-width:30ch;margin:0}
+nav{display:grid;gap:2px;margin:24px 0;position:relative;z-index:2}
+nav a{font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;padding:11px 0;border-bottom:1px solid rgba(215,171,90,.28);color:#f0dcc0;display:flex;justify-content:space-between}
+nav a span{color:var(--gold)}
+nav a:hover{color:var(--gold);padding-left:6px}
+.rail-foot{border-top:1px solid rgba(215,171,90,.4);padding-top:16px;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#e6cbc9;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+/* right ivory catalogue */
+.catalog{min-width:0;padding:clamp(22px,3.4vw,48px) clamp(18px,3.6vw,52px) 70px}
+.ctop{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:14px;flex-wrap:wrap}
+.ctop .tag{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--burg)}
+.ctop b{font-size:15px;font-weight:400;letter-spacing:.18em;text-transform:uppercase}
+.btn{border:2px solid var(--burg);background:var(--burg);color:var(--ivory);padding:11px 18px;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:.18s}
+.btn:hover{background:transparent;color:var(--burg)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--burg2)}
+.btn.gold:hover{background:transparent;color:var(--burg2)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:36px 0 20px;border-bottom:1px solid var(--rule);padding-bottom:12px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(26px,3.2vw,38px);font-weight:400;margin:4px 0 0;line-height:1.1}
+.sec-head .tag{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--burg)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:1px solid var(--rule);background:transparent;padding:8px 14px;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;color:var(--soft)}
+.filters button.on,.filters button:hover{border-color:var(--burg);background:var(--burg);color:var(--ivory)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.item{background:var(--ivory);padding:20px;display:flex;flex-direction:column;gap:10px;transition:.2s}
+.item:hover{background:#fffaf0}
+.item[hidden]{display:none}
+.art{height:190px;display:grid;place-items:center;background:linear-gradient(155deg,#fbf6ec,#efe4d1);border:1px solid var(--rule);position:relative;overflow:hidden}
+.art svg{width:min(86%,220px);height:164px}
+.art .no{position:absolute;top:10px;left:12px;font-family:ui-monospace,monospace;font-size:10px;color:var(--burg);letter-spacing:.12em}
+.item h3{font-size:20px;font-weight:400;margin:0}
+.item .meta{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.1em;color:var(--soft);text-transform:uppercase}
+.item .desc{font-size:13px;color:#5e4b4d;margin:0;min-height:38px}
+.item .price{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:10px;font-size:16px;color:var(--burg)}
+.item .price button{border:0;background:none;color:var(--burg);font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+/* sizer banner + accordion + booking */
+.sizer-band{background:var(--burg);color:var(--ivory);padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin-top:42px}
+.sizer-band h2{font-size:clamp(24px,3vw,34px);font-weight:400;margin:6px 0 8px}
+.sizer-band p{font-size:14px;color:#e6cbc9;margin:0;max-width:46ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:44px}
+.acc{border-top:2px solid var(--ink)}
+.acc button{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:15px 0;font-size:16px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.acc button:after{content:"+";color:var(--burg);font-size:20px}
+.acc button.open:after{content:"−"}
+.acc p{margin:0;padding:0 0 14px;border-bottom:1px solid var(--rule);font-size:13px;color:#5e4b4d;display:none}
+.acc p.show{display:block}
+.book{background:#efe4d1;border:1px solid var(--rule);padding:24px}
+.book h2{font-size:26px;font-weight:400;margin:0 0 8px}
+.book p{font-size:13px;color:#5e4b4d;margin:0 0 18px}
+.book label{display:block;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px;color:var(--burg)}
+.book input,.book select{width:100%;background:var(--ivory);border:1px solid var(--rule);padding:10px;margin-bottom:14px;outline:none}
+.book input:focus,.book select:focus{border-color:var(--burg)}
+.status{font-size:12px;color:var(--burg);min-height:17px}
+footer{border-top:2px solid var(--ink);margin-top:48px;padding-top:22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+/* ring sizer modal */
+.modal{position:fixed;inset:0;background:rgba(35,10,17,.78);display:grid;place-items:center;z-index:50;padding:16px}
+.modal[hidden]{display:none}
+.mcard{background:var(--ivory);border:4px solid var(--gold);max-width:520px;width:100%;padding:clamp(20px,4vw,34px);position:relative;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.mcard h2{font-size:30px;font-weight:400;margin:0 0 6px;color:var(--burg)}
+.mcard .close{position:absolute;top:14px;right:14px;border:1px solid var(--burg);background:none;width:34px;height:34px;cursor:pointer;font-size:20px;line-height:1;color:var(--burg)}
+.dial{display:flex;gap:24px;align-items:center;margin:18px 0;padding:16px;background:#efe4d1;border:1px solid var(--rule);flex-wrap:wrap}
+.dial svg{width:150px;height:150px;flex:0 0 auto}
+.dial input[type=range]{width:100%;accent-color:var(--burg);margin:10px 0}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.sizes div{border:1px solid var(--rule);padding:10px 6px;background:#fffaf0}
+.sizes b{display:block;font-size:22px;font-weight:400;color:var(--burg)}
+.sizes span{font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.16em;color:var(--soft)}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.rail{position:relative;height:auto;min-height:430px;border-right:0;border-bottom:4px solid var(--gold)}.monogram{font-size:clamp(100px,26vw,170px)}nav{grid-template-columns:1fr 1fr;column-gap:20px}.two{grid-template-columns:1fr}.sizer-band{grid-template-columns:1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.art{height:170px}.sizes b{font-size:18px}.monogram{font-size:92px}}
 </style>
 </head>
 <body>
-<header><div class="wrap hrow">
-  <a class="brand" href="#top">Lune <span>&amp;</span> Lait</a>
-  <nav><a href="#gallery">The gallery</a><a href="#sizer">Ring sizer</a><a href="#care">Care guide</a><a href="#appointment">Appointment</a></nav>
-</div></header>
-
-<main id="top">
-<section class="hero"><div class="wrap">
-  <div class="hero-grid">
-    <div>
-      <div class="eyebrow cap">Fine gold · Recycled 18k · Paris</div>
-      <h1>Jewellery for <em>ordinary</em> days</h1>
-      <p class="dek">Small, quiet objects in 18k recycled gold and freshwater pearl: made to be worn on a Tuesday, taken off for the garden, and passed down without ceremony.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#gallery">View the collection</a><a class="btn line" href="#sizer">Find your ring size</a></div>
-      <div style="display:flex;gap:26px;flex-wrap:wrap;margin-top:32px;border-top:1px solid var(--line);padding-top:18px">
-        <div><span class="cap" style="color:var(--gold);display:block">Metal</span><strong style="font-weight:400;font-size:15px">18k recycled yellow gold</strong></div>
-        <div><span class="cap" style="color:var(--gold);display:block">Stones</span><strong style="font-weight:400;font-size:15px">Ethically sourced, small</strong></div>
-        <div><span class="cap" style="color:var(--gold);display:block">Made in</span><strong style="font-weight:400;font-size:15px">Paris 11e, by four hands</strong></div>
-      </div>
-    </div>
-    <div class="hero-art">
-      <svg viewBox="0 0 300 300" role="img" aria-label="Gold crescent and pearl pendant illustration">
-        <defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6cb92"/><stop offset=".5" stop-color="#b69256"/><stop offset="1" stop-color="#8d6b36"/></linearGradient></defs>
-        <path d="M62 34 Q150 118 238 34" fill="none" stroke="url(#gold)" stroke-width="3"/>
-        <path d="M150 76 A72 72 0 1 0 150 220 A56 56 0 1 1 150 76 Z" fill="url(#gold)"/>
-        <circle cx="150" cy="214" r="18" fill="#fbf7f0" stroke="#d8cbbd" stroke-width="1.5"/>
-        <circle cx="144" cy="207" r="5" fill="#fff" opacity=".8"/>
-        <circle cx="150" cy="76" r="4" fill="url(#gold)"/>
-      </svg>
-      <span class="seal cap">LUNE<br>&amp; LAIT<br>PARIS</span>
-    </div>
+<div class="shell">
+<header class="rail">
+ <div>
+  <div class="brandline">Rue de l'Éperon · Paris VI</div>
+  <div class="monogram" aria-label="Lune et Lait monogram">L<i>&amp;</i>L</div>
+  <h1>Quiet gold, warm pearl, made by hand in an eleven-rue workshop.</h1>
+  <p>18k recycled gold and freshwater pearl, cast and finished at the bench by two jewellers. Nothing plated, nothing hurried.</p>
+ </div>
+ <nav>
+  <a href="#catalogue">The Catalogue <span>01</span></a>
+  <a href="#sizer">Ring Sizer <span>02</span></a>
+  <a href="#care">Care &amp; Bench <span>03</span></a>
+  <a href="#viewing">Private Viewing <span>04</span></a>
+ </nav>
+ <div class="rail-foot"><span>Édition 2026</span><span>One guest at a time</span></div>
+</header>
+<main class="catalog">
+ <div class="ctop"><b>Lune &amp; Lait</b><span class="tag">Six pieces · 18k recycled gold</span><button class="btn gold" id="openSizer">Open ring sizer</button></div>
+ <section id="catalogue">
+  <div class="sec-head"><div><span class="tag">01 / Catalogue</span><h2>Six pieces, drawn at actual scale</h2></div>
+   <div class="filters" id="filters"><button class="on" data-f="all">All</button><button data-f="rings">Rings</button><button data-f="necklaces">Necklaces</button><button data-f="earrings">Earrings</button></div>
   </div>
-</div></section>
-
-<section id="gallery"><div class="wrap">
-  <div class="sec-head"><div><span class="cap">01 / The collection</span><h2>Six quiet pieces</h2></div><span class="cap">Each piece arrives in a cotton pouch</span></div>
-  <div class="filters" id="filters">
-    <button class="filt active" type="button" data-c="all">All pieces</button>
-    <button class="filt" type="button" data-c="rings">Rings</button>
-    <button class="filt" type="button" data-c="necklaces">Necklaces</button>
-    <button class="filt" type="button" data-c="earrings">Earrings</button>
+  <div class="grid" id="grid">
+   <article class="item" data-cat="rings">
+    <div class="art"><span class="no">LL–01</span><svg viewBox="0 0 200 160" aria-label="Signet ring drawing">
+      <ellipse cx="100" cy="118" rx="44" ry="16" fill="none" stroke="#2b151b" stroke-width="6"/>
+      <path d="M62 104 L62 66 Q100 40 138 66 L138 104" fill="none" stroke="#2b151b" stroke-width="6"/>
+      <ellipse cx="100" cy="62" rx="34" ry="18" fill="#d7ab5a" stroke="#2b151b" stroke-width="5"/>
+      <path d="M80 62 Q100 50 120 62 Q100 74 80 62Z" fill="none" stroke="#fff4dc" stroke-width="2.5"/>
+     </svg></div>
+    <h3>Signet du Matin</h3><div class="meta">18k gold · 9.4 g · size made to order</div>
+    <p class="desc">A flat oval face with a softly hand-chased lip, cast from a wax carved in our rue. Worn plain or stamped with one initial.</p>
+    <div class="price"><span>€ 1,240</span><button data-sizer>Size this ring</button></div>
+   </article>
+   <article class="item" data-cat="necklaces">
+    <div class="art"><span class="no">LL–02</span><svg viewBox="0 0 200 160" aria-label="Crescent and pearl pendant drawing">
+      <path d="M30 34 Q100 102 170 34" fill="none" stroke="#2b151b" stroke-width="4"/>
+      <path d="M104 84 A30 30 0 1 0 104 134 A22 22 0 1 1 104 84Z" fill="#d7ab5a" stroke="#2b151b" stroke-width="5"/>
+      <circle cx="130" cy="122" r="10" fill="#fffaf0" stroke="#2b151b" stroke-width="4"/>
+      <circle cx="127" cy="119" r="3" fill="#fff"/>
+     </svg></div>
+    <h3>Pendentif Lune</h3><div class="meta">18k gold · 7.1 g · freshwater pearl 7mm</div>
+    <p class="desc">A hand-sawn crescent cradling a single baroque pearl, suspended on a 45cm cable chain with a lobster clasp.</p>
+    <div class="price"><span>€ 980</span><button data-sizer>Tell me more</button></div>
+   </article>
+   <article class="item" data-cat="earrings">
+    <div class="art"><span class="no">LL–03</span><svg viewBox="0 0 200 160" aria-label="Hoop earrings drawing">
+      <circle cx="66" cy="82" r="34" fill="none" stroke="#2b151b" stroke-width="7"/>
+      <circle cx="66" cy="82" r="34" fill="none" stroke="#d7ab5a" stroke-width="3"/>
+      <circle cx="134" cy="82" r="34" fill="none" stroke="#2b151b" stroke-width="7"/>
+      <circle cx="134" cy="82" r="34" fill="none" stroke="#d7ab5a" stroke-width="3"/>
+      <circle cx="66" cy="48" r="5" fill="#fffaf0" stroke="#2b151b" stroke-width="3"/>
+      <circle cx="134" cy="48" r="5" fill="#fffaf0" stroke="#2b151b" stroke-width="3"/>
+     </svg></div>
+    <h3>Cercles de Lait</h3><div class="meta">18k gold · 4.8 g pair · 68mm</div>
+    <p class="desc">Hammered flat hoops that catch the light along their inner edge, each finished with a tiny pearl at the post.</p>
+    <div class="price"><span>€ 760</span><button data-sizer>Tell me more</button></div>
+   </article>
+   <article class="item" data-cat="rings">
+    <div class="art"><span class="no">LL–04</span><svg viewBox="0 0 200 160" aria-label="Solitaire ring drawing">
+      <ellipse cx="100" cy="118" rx="42" ry="14" fill="none" stroke="#2b151b" stroke-width="6"/>
+      <path d="M58 112 L70 72 L130 72 L142 112" fill="none" stroke="#2b151b" stroke-width="6"/>
+      <path d="M84 72 L88 46 L112 46 L116 72" fill="none" stroke="#d7ab5a" stroke-width="5"/>
+      <circle cx="100" cy="40" r="16" fill="#fffaf0" stroke="#2b151b" stroke-width="4"/>
+      <path d="M100 24 L106 38 L100 56 L94 38Z" fill="none" stroke="#a97c37" stroke-width="1.6"/>
+     </svg></div>
+    <h3>Solitaire Claire</h3><div class="meta">18k gold · 5.2 g · pearl 8.5mm</div>
+    <p class="desc">A round freshwater pearl held in four fine claws above a knife-edge shank, quiet enough for every day.</p>
+    <div class="price"><span>€ 1,090</span><button data-sizer>Size this ring</button></div>
+   </article>
+   <article class="item" data-cat="necklaces">
+    <div class="art"><span class="no">LL–05</span><svg viewBox="0 0 200 160" aria-label="Pearl strand drawing">
+      <path d="M34 34 C44 130 156 130 166 34" fill="none" stroke="#2b151b" stroke-width="3"/>
+      <circle cx="42" cy="56" r="8" fill="#fffaf0" stroke="#2b151b" stroke-width="3"/><circle cx="52" cy="80" r="8" fill="#fffaf0" stroke="#2b151b" stroke-width="3"/>
+      <circle cx="68" cy="100" r="8" fill="#fffaf0" stroke="#2b151b" stroke-width="3"/><circle cx="86" cy="112" r="8" fill="#fffaf0" stroke="#2b151b" stroke-width="3"/>
+      <circle cx="106" cy="114" r="8" fill="#fffaf0" stroke="#2b151b" stroke-width="3"/><circle cx="126" cy="106" r="8" fill="#fffaf0" stroke="#2b151b" stroke-width="3"/>
+      <circle cx="144" cy="88" r="8" fill="#fffaf0" stroke="#2b151b" stroke-width="3"/><circle cx="156" cy="62" r="8" fill="#fffaf0" stroke="#2b151b" stroke-width="3"/>
+      <rect x="92" y="120" width="16" height="12" fill="#d7ab5a" stroke="#2b151b" stroke-width="3"/>
+     </svg></div>
+    <h3>Rivage de Perles</h3><div class="meta">Freshwater pearls · 6–7mm · gold clasp</div>
+    <p class="desc">Graduated pearls matched by hand over three mornings, knotted individually on silk and closed with a gold bar.</p>
+    <div class="price"><span>€ 620</span><button data-sizer>Tell me more</button></div>
+   </article>
+   <article class="item" data-cat="earrings">
+    <div class="art"><span class="no">LL–06</span><svg viewBox="0 0 200 160" aria-label="Bar stud earrings drawing">
+      <rect x="44" y="56" width="18" height="56" rx="4" fill="#d7ab5a" stroke="#2b151b" stroke-width="5" transform="rotate(-14 53 84)"/>
+      <rect x="138" y="56" width="18" height="56" rx="4" fill="#d7ab5a" stroke="#2b151b" stroke-width="5" transform="rotate(14 147 84)"/>
+      <circle cx="53" cy="124" r="7" fill="#fffaf0" stroke="#2b151b" stroke-width="3"/>
+      <circle cx="147" cy="124" r="7" fill="#fffaf0" stroke="#2b151b" stroke-width="3"/>
+     </svg></div>
+    <h3>Barres d'Aube</h3><div class="meta">18k gold · 2.6 g pair · 14mm</div>
+    <p class="desc">Little brushed gold bars with a pearl drop, made for someone who wants one small bright thing at each ear.</p>
+    <div class="price"><span>€ 440</span><button data-sizer>Tell me more</button></div>
+   </article>
   </div>
-  <div class="gallery" id="gallery-grid">
-    <article class="piece" data-c="rings"><div class="piece-art"><svg viewBox="0 0 200 160" role="img" aria-label="Signet ring illustration"><ellipse cx="100" cy="94" rx="42" ry="46" fill="none" stroke="#b69256" stroke-width="11"/><ellipse cx="100" cy="46" rx="26" ry="13" fill="#d5b77d" stroke="#8d6b36" stroke-width="1.5"/><path d="M84 46 Q100 38 116 46" fill="none" stroke="#fff6df" stroke-width="1.5" opacity=".7"/></svg></div><div class="piece-body"><span class="price">€ 620</span><span class="cap">18k gold · 6.4 g</span><h3>The Small Signet</h3><p>Oval face, satin-brushed, can be engraved on the reverse.</p></div></article>
-    <article class="piece" data-c="necklaces"><div class="piece-art"><svg viewBox="0 0 200 160" role="img" aria-label="Crescent pendant illustration"><path d="M40 22 Q100 82 160 22" fill="none" stroke="#b69256" stroke-width="2"/><path d="M100 54 A28 28 0 1 0 100 110 A21 21 0 1 1 100 54 Z" fill="#c6a367"/><circle cx="100" cy="116" r="8" fill="#fbf7f0" stroke="#d8cbbd"/></svg></div><div class="piece-body"><span class="price">€ 480</span><span class="cap">18k gold · pearl · 45 cm</span><h3>Crescent &amp; Pearl</h3><p>A hand-cut crescent resting above one freshwater pearl.</p></div></article>
-    <article class="piece" data-c="rings"><div class="piece-art"><svg viewBox="0 0 200 160" role="img" aria-label="Twisted band ring illustration"><ellipse cx="100" cy="96" rx="40" ry="40" fill="none" stroke="#c6a367" stroke-width="9"/><path d="M62 96 Q80 72 100 96 T138 96" fill="none" stroke="#8d6b36" stroke-width="2"/><path d="M62 96 Q80 120 100 96 T138 96" fill="none" stroke="#f1dbaa" stroke-width="2"/></svg></div><div class="piece-body"><span class="price">€ 390</span><span class="cap">18k gold · 3.1 g</span><h3>Twist Band</h3><p>Two fine wires twisted by hand and soldered into a single band.</p></div></article>
-    <article class="piece" data-c="earrings"><div class="piece-art"><svg viewBox="0 0 200 160" role="img" aria-label="Pearl drop earrings illustration"><circle cx="68" cy="48" r="8" fill="#c6a367"/><circle cx="132" cy="48" r="8" fill="#c6a367"/><line x1="68" y1="56" x2="68" y2="78" stroke="#b69256" stroke-width="2"/><line x1="132" y1="56" x2="132" y2="78" stroke="#b69256" stroke-width="2"/><ellipse cx="68" cy="96" rx="12" ry="16" fill="#fbf7f0" stroke="#d8cbbd"/><ellipse cx="132" cy="96" rx="12" ry="16" fill="#fbf7f0" stroke="#d8cbbd"/></svg></div><div class="piece-body"><span class="price">€ 340</span><span class="cap">18k gold · freshwater pearl</span><h3>Lait Drops</h3><p>Two mismatched pearls chosen for their natural lustre, on fine hooks.</p></div></article>
-    <article class="piece" data-c="rings"><div class="piece-art"><svg viewBox="0 0 200 160" role="img" aria-label="Solitaire ring illustration"><ellipse cx="100" cy="102" rx="38" ry="38" fill="none" stroke="#b69256" stroke-width="6"/><path d="M100 34 L114 52 L100 70 L86 52 Z" fill="#fbf7f0" stroke="#c5b7a5" stroke-width="1.5"/><path d="M86 52 L114 52 M100 34 L100 70" stroke="#e4dcd0" stroke-width="1"/><path d="M88 62 L84 74 M112 62 L116 74" stroke="#b69256" stroke-width="3"/></svg></div><div class="piece-body"><span class="price">€ 1,140</span><span class="cap">18k gold · 0.18 ct diamond</span><h3>Morning Star</h3><p>A small old-cut diamond in a four-claw setting, low on the finger.</p></div></article>
-    <article class="piece" data-c="necklaces"><div class="piece-art"><svg viewBox="0 0 200 160" role="img" aria-label="Fine gold chain illustration"><path d="M36 28 Q100 116 164 28" fill="none" stroke="#b69256" stroke-width="3"/><circle cx="100" cy="86" r="5" fill="#d5b77d"/><path d="M92 94 L108 94" stroke="#b69256" stroke-width="2"/></svg></div><div class="piece-body"><span class="price">€ 290</span><span class="cap">18k gold · 42 cm</span><h3>Thread Chain</h3><p>A delicate cable chain with two tiny end beads; made for layering.</p></div></article>
+ </section>
+ <section id="sizer" class="sizer-band">
+  <div><span style="font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.2em;color:var(--gold)">02 / At the bench</span><h2>Find your ring size in millimetres.</h2><p>Measure the inner diameter of a ring you already wear, or slide the dial to compare US, UK and EU sizing before your fitting.</p></div>
+  <button class="btn gold" id="openSizer2">Launch sizer</button>
+ </section>
+ <section class="two">
+  <div id="care"><div class="sec-head" style="margin-top:0"><div><span class="tag">03 / Care &amp; bench</span><h2>Keeping gold warm</h2></div></div>
+   <div class="acc" id="acc">
+    <button>How should I clean pearls? <span hidden></span></button><p>Wipe pearls with a barely damp cotton cloth after wearing and lay them flat to dry. Never soak them in ultrasonic baths, and put perfume on before fastening the clasp.</p>
+    <button>Will 18k gold tarnish?</button><p>Recycled 18k gold does not tarnish, though skin oils soften its polish. A yearly wipe with a jeweller's cloth restores the original lustre; matte finishes can be re-brushed at our bench.</p>
+    <button>Do you resize and repair?</button><p>Yes. Rings can be sized up or down by up to two sizes in our rue, and loose pearl knots are re-tied while you wait. Re-tipping claws is free for the first five years.</p>
+    <button>Are the pearls ethically sourced?</button><p>Every freshwater pearl is traced to a single family-run farm in the Dordogne, and our gold is refined from certified recycled stock in Lyon.</p>
+   </div>
   </div>
-</div></section>
-
-<section class="sizer" id="sizer"><div class="wrap">
-  <div class="sec-head"><div><span class="cap">02 / At home</span><h2>Ring sizer</h2></div><span class="cap">Inner diameter in millimetres</span></div>
-  <div class="sizer-grid">
-    <div class="sizer-visual">
-      <svg viewBox="0 0 260 260" role="img" aria-label="Ring inner diameter diagram">
-        <circle id="ring-circle" cx="130" cy="120" r="62" fill="none" stroke="#b69256" stroke-width="9"/>
-        <line x1="68" y1="120" x2="192" y2="120" stroke="#8a7d73" stroke-width="1" stroke-dasharray="4 4"/>
-        <text x="130" y="114" text-anchor="middle" fill="#332c28" font-family="Georgia,serif" font-size="18" id="ring-mm">17.3 mm</text>
-        <text x="130" y="134" text-anchor="middle" fill="#8a7d73" font-family="Arial,sans-serif" font-size="9" letter-spacing="2">INNER DIAMETER</text>
-        <path d="M68 198 L192 198" stroke="#b69256" stroke-width="1.5"/><path d="M68 192 L68 204 M192 192 L192 204" stroke="#b69256" stroke-width="1.5"/>
-        <text x="130" y="220" text-anchor="middle" fill="#8a7d73" font-family="Arial,sans-serif" font-size="9" letter-spacing="2">MEASURE ACROSS THE WIDEST POINT</text>
-      </svg>
-    </div>
-    <div class="sizer-panel">
-      <h3>Find your size</h3>
-      <p>Slide to the inner diameter of a ring you already own, or the measured circumference divided by 3.14. We will convert it to the standard sizing used by our bench.</p>
-      <span class="cap" style="color:var(--gold)">Diameter: <span id="diam-val">17.3</span> mm</span>
-      <input class="rng" id="diam" type="range" min="14.0" max="21.0" step="0.1" value="17.3">
-      <div class="sizes-out">
-        <div><b id="s-us">7</b><span>US</span></div>
-        <div><b id="s-uk">N</b><span>UK</span></div>
-        <div><b id="s-eu">54</b><span>EU</span></div>
-        <div><b id="s-circ">54.3</b><span>Circ. mm</span></div>
-      </div>
-      <p style="font-size:12px;color:var(--muted);margin:0">Measure in the evening, when fingers are at their widest. Between sizes? Choose the larger one for wide bands and the smaller one for slim bands.</p>
-    </div>
+  <div id="viewing" class="book">
+   <h2>Private viewing</h2><p>One guest, one hour, the whole tray of six pieces on the velvet board. No appointment fee.</p>
+   <form id="bookForm">
+    <label for="bName">Your name</label><input id="bName" type="text" placeholder="Camille Laurent" required>
+    <label for="bDay">Preferred day</label><select id="bDay"><option>Thursday 12 March</option><option>Friday 13 March</option><option>Saturday 14 March</option></select>
+    <label for="bTime">Hour</label><select id="bTime"><option>11:00</option><option>14:30</option><option>17:00</option></select>
+    <button class="btn" type="submit">Request the salon</button><div class="status" id="bookStatus" role="status"></div>
+   </form>
   </div>
-</div></section>
-
-<section id="care"><div class="wrap">
-  <div class="sec-head"><div><span class="cap">03 / Keeping it</span><h2>Care guide</h2></div><span class="cap">Complimentary polishing for life</span></div>
-  <div class="care-grid">
-    <div class="acc" id="acc">
-      <div class="ac open"><button type="button"><span>Everyday wear</span><span>−</span></button><p>Gold does not tarnish, but soap and lotion can dull its shine. Take rings off before washing hands, applying cream, or gardening; put them on last when dressing.</p></div>
-      <div class="ac"><button type="button"><span>Cleaning at home</span><span>+</span></button><p>Soak in lukewarm water with a drop of mild dish soap for ten minutes, brush gently with a soft baby toothbrush, rinse and dry on a lint-free cloth. Avoid ultrasonic cleaners for pearls and diamonds in old-cut settings.</p></div>
-      <div class="ac"><button type="button"><span>Pearls</span><span>+</span></button><p>Freshwater pearls are organic and dislike perfume, hairspray and prolonged water. Wipe with a damp soft cloth after wearing and store separately so gold edges do not scratch the nacre.</p></div>
-      <div class="ac"><button type="button"><span>Storage &amp; travel</span><span>+</span></button><p>Keep each piece in its own cotton pouch inside the box. Gold is soft: two rings loose in a pocket will mark each other within an afternoon.</p></div>
-    </div>
-    <div style="background:var(--blush);padding:clamp(20px,3vw,32px)">
-      <span class="cap" style="color:var(--gold)">The bench</span>
-      <h3 style="font-size:26px;font-weight:400;margin:10px 0 12px">Repairs, resizing and re-tipping</h3>
-      <p style="font-size:14px;color:#675a52;margin:0 0 14px">All Lune &amp; Lait pieces carry a lifetime care promise. Send or bring a piece back to our Paris bench for complimentary polishing, clasp tightening and pearl re-knotting.</p>
-      <p style="font-size:14px;color:#675a52;margin:0 0 14px">Resizing is free within the first year and charged at cost thereafter. Engraved signets can be re-engraved or have their original stamp refreshed.</p>
-      <p class="cap" style="color:var(--gold);margin:0">Workshop · 11 Rue Oberkampf, 75011 Paris</p>
-    </div>
-  </div>
-</div></section>
-
-<section id="appointment"><div class="wrap">
-  <div class="sec-head"><div><span class="cap">04 / Private viewing</span><h2>Book the salon</h2></div><span class="cap">Tuesday to Saturday · 11:00–18:30</span></div>
-  <div class="appt">
-    <div>
-      <p>Try pieces on in natural light, discuss an engraving, or commission a ring in your own gold. The salon is a small room above the workshop; we see one guest at a time.</p>
-      <p style="font-size:13px">11 Rue Oberkampf, 75011 Paris<br>Entrée through the courtyard, second floor on the left.</p>
-    </div>
-    <form class="form" id="form" novalidate>
-      <div><label for="n">Name</label><input id="n" type="text" placeholder="Full name"></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label for="d">Preferred day</label><select id="d"><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div><div><label for="t">Time</label><select id="t"><option>11:30</option><option>13:30</option><option>15:00</option><option>16:30</option></select></div></div>
-      <div><label for="e">Email</label><input id="e" type="email" placeholder="name@example.com"></div>
-      <button class="btn" type="submit">Request viewing</button>
-      <div id="appt-msg" role="status"></div>
-    </form>
-  </div>
-</div></section>
+ </section>
+ <footer><span>Lune &amp; Lait · 11 rue de l'Éperon, Paris</span><span>Hand-finished in France · Fictional boutique for design demonstration</span></footer>
 </main>
-
-<footer><div class="wrap">
-  <div class="foot-grid">
-    <div><h4>Lune &amp; Lait</h4><p>Fine jewellery in recycled 18k gold and freshwater pearl, made in small numbers in Paris. Lifetime care, honest weights, no plated pieces.</p><p>11 Rue Oberkampf, 75011 Paris · +33 1 55 55 01 47</p></div>
-    <div><h4>Explore</h4><ul><li><a href="#gallery">The gallery</a></li><li><a href="#sizer">Ring sizer</a></li><li><a href="#care">Care guide</a></li><li><a href="#appointment">Private viewing</a></li></ul></div>
-    <div><h4>House notes</h4><ul><li>Recycled 18k gold, hallmarked</li><li>Gift wrapping in cotton and paper</li><li>Lifetime polishing at the bench</li><li>One guest per appointment</li></ul></div>
+</div>
+<div class="modal" id="sizerModal" hidden role="dialog" aria-modal="true" aria-label="Ring sizer">
+ <div class="mcard">
+  <button class="close" id="closeSizer" aria-label="Close">×</button>
+  <span style="font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.2em;color:var(--gold2)">Ring sizing dial</span>
+  <h2>Inner diameter</h2>
+  <div class="dial">
+   <svg viewBox="0 0 150 150" aria-label="Resizing ring diagram"><circle id="ringOuter" cx="75" cy="75" r="50" fill="none" stroke="#2b151b" stroke-width="11"/><circle id="ringInner" cx="75" cy="75" r="44" fill="none" stroke="#d7ab5a" stroke-width="3"/><line id="diamLine" x1="42" y1="75" x2="108" y2="75" stroke="#5c1828" stroke-width="2" stroke-dasharray="3 3"/><text id="diamText" x="75" y="142" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#5c1828">17.3 MM</text></svg>
+   <div style="flex:1;min-width:150px"><label style="font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--burg)">Slide to your diameter</label>
+    <input id="diam" type="range" min="14" max="23" step="0.1" value="17.3" aria-label="Inner diameter in millimetres">
+    <div style="font-size:13px;color:#5e4b4d">Circumference <strong id="circ">54.4 mm</strong></div>
+   </div>
   </div>
-  <div class="foot-b"><span>© Lune &amp; Lait · Paris</span><span>Made by four hands, worn for decades</span></div>
-</div></footer>
-<script>
-(function(){
-  document.getElementById('filters').addEventListener('click',function(e){
-    var b=e.target.closest('.filt');if(!b)return;
-    document.getElementById('filters').querySelectorAll('.filt').forEach(function(x){x.classList.remove('active')});
-    b.classList.add('active');
-    document.getElementById('gallery-grid').querySelectorAll('.piece').forEach(function(p){
-      p.classList.toggle('hide',b.dataset.c!=='all'&&p.dataset.c!==b.dataset.c);
-    });
-  });
-  var us=['4','4.5','5','5.5','6','6.5','7','7.5','8','8.5','9','9.5','10','10.5','11','11.5','12','12.5','13','13.5','14'];
-  var uk=['H','H.5','I','I.5','J','J.5','K','K.5','L','L.5','M','M.5','N','N.5','O','O.5','P','P.5','Q','Q.5','R'];
-  var rng=document.getElementById('diam');
-  rng.addEventListener('input',function(){
-    var d=+rng.value, circ=Math.PI*d, idx=Math.round((d-14.0)/0.35);
-    if(idx<0)idx=0;if(idx>us.length-1)idx=us.length-1;
-    document.getElementById('diam-val').textContent=d.toFixed(1);
-    document.getElementById('ring-mm').textContent=d.toFixed(1)+' mm';
-    document.getElementById('ring-circle').setAttribute('r',(d*3.6).toFixed(1));
-    document.getElementById('s-us').textContent=us[idx];
-    document.getElementById('s-uk').textContent=uk[idx];
-    document.getElementById('s-eu').textContent=Math.round(circ);
-    document.getElementById('s-circ').textContent=circ.toFixed(1);
-  });
-  rng.dispatchEvent(new Event('input'));
-  var acc=document.getElementById('acc');
-  acc.addEventListener('click',function(e){
-    var b=e.target.closest('button');if(!b)return;
-    var it=b.parentElement, was=it.classList.contains('open');
-    acc.querySelectorAll('.ac').forEach(function(x){x.classList.remove('open');x.querySelector('span:last-child').textContent='+'});
-    if(!was){it.classList.add('open');b.querySelector('span:last-child').textContent='−';}
-  });
-  var form=document.getElementById('form');
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var n=document.getElementById('n').value.trim(), em=document.getElementById('e').value.trim();
-    document.getElementById('appt-msg').textContent=(!n||em.indexOf('@')<1)
-      ?'Please provide your name and a valid email address.'
-      :'Thank you, '+n+'. We have noted '+document.getElementById('d').value+' at '+document.getElementById('t').value+' and will confirm by email.';
-  });
-})();
-</script>
+  <div class="sizes"><div><b id="us">7</b><span>US</span></div><div><b id="uk">N</b><span>UK</span></div><div><b id="eu">54</b><span>EU</span></div></div>
+  <p style="font-size:12px;color:#5e4b4d;margin:16px 0 0">Between sizes? Choose the larger size — our bench will fit it to your finger at the viewing.</p>
+ </div>
+</div>
+<script>(function(){
+ var modal=document.getElementById('sizerModal'),diam=document.getElementById('diam');
+ function open(){modal.hidden=false;update();}
+ function close(){modal.hidden=true;}
+ function update(){var d=+diam.value,c=Math.PI*d;
+  var r=22+d*1.5;document.getElementById('ringOuter').setAttribute('r',r);document.getElementById('ringInner').setAttribute('r',r-5.5);
+  document.getElementById('diamLine').setAttribute('x1',75-(r-5.5));document.getElementById('diamLine').setAttribute('x2',75+(r-5.5));
+  document.getElementById('diamText').textContent=d.toFixed(1)+' MM';
+  document.getElementById('circ').textContent=c.toFixed(1)+' mm';
+  var us=Math.round((d-13.35)*1.55+3.5),uk=['J','K','L','M','N','O','P','Q','R','S','T','U','V'],eu=Math.round(c-0.5);
+  document.getElementById('us').textContent=Math.max(3,us);
+  document.getElementById('uk').textContent=uk[Math.max(0,Math.min(uk.length-1,us-4))];
+  document.getElementById('eu').textContent=eu;
+ }
+ document.getElementById('openSizer').addEventListener('click',open);
+ document.getElementById('openSizer2').addEventListener('click',open);
+ document.getElementById('closeSizer').addEventListener('click',close);
+ modal.addEventListener('click',function(e){if(e.target===modal)close();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+ diam.addEventListener('input',update);
+ document.querySelectorAll('[data-sizer]').forEach(function(b){b.addEventListener('click',function(){
+  if(b.closest('.item').dataset.cat==='rings')open();else document.getElementById('viewing').scrollIntoView({behavior:'smooth'});});});
+ document.querySelectorAll('#filters button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#filters button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+  var f=b.dataset.f;document.querySelectorAll('.item').forEach(function(it){it.hidden=f!=='all'&&it.dataset.cat!==f;});});});
+ document.querySelectorAll('#acc button').forEach(function(b){b.addEventListener('click',function(){
+  var p=b.nextElementSibling,on=p.classList.toggle('show');b.classList.toggle('open',on);});});
+ document.getElementById('bookForm').addEventListener('submit',function(e){e.preventDefault();
+  document.getElementById('bookStatus').textContent='Thank you, '+document.getElementById('bName').value+'. Your '+document.getElementById('bDay').value+' at '+document.getElementById('bTime').value+' is pencilled in.';});
+ update();
+})();</script>
 </body>
 </html>

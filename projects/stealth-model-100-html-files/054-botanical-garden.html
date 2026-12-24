@@ -5,178 +5,316 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glasshouse Gardens</title>
 <style>
-:root{--sage:#e8efe6;--paper:#f8f8f3;--forest:#1f3b2c;--moss:#4f7053;--terra:#b96a4b;--line:#ccd9cb;--ink:#233329;--muted:#627467}
+:root{--forest:#0b3828;--deep:#06241a;--green:#187a4d;--lime:#a6d63d;--terra:#e4763b;--orchid:#cf3f7c;--water:#2a74d6;--paper:#f5f3e6;--ink:#102a20}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 Georgia,"Times New Roman",serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-button,input{font:inherit;color:inherit;cursor:pointer}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:20}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:.01em}
-.brand svg{flex:none}
-.navlinks{display:flex;gap:22px;font:600 11px -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);flex-wrap:wrap}
-.navlinks a:hover{color:var(--terra)}
-.btn{border:1px solid var(--forest);background:var(--forest);color:#fff;padding:10px 17px;font:600 11px -apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase}
-.btn:hover{background:var(--terra);border-color:var(--terra)}
-.hero{padding:62px 0 46px;background:linear-gradient(180deg,var(--sage),var(--paper));border-bottom:1px solid var(--line)}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-.kicker{font:700 10px -apple-system,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);margin-bottom:14px}
-h1,h2,h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.12;margin:0}
-h1{font-size:clamp(38px,5.2vw,66px)}h1 em{font-style:italic;color:var(--moss)}
-.lead{font-size:16px;color:#4b5d50;max-width:46ch;margin:18px 0 26px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-.botanical{border:1px solid var(--line);background:#f4f7f1;padding:16px;display:grid;place-items:center}
-.botanical svg{width:100%;max-width:360px;height:auto}
-section{padding:64px 0;border-bottom:1px solid var(--line)}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:26px}
-h2{font-size:clamp(28px,3.5vw,42px)}
-.sec-head p{color:var(--muted);max-width:42ch;font-size:14px;margin:0}
-.map-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:start}
-.map-box{border:1px solid var(--line);background:#f2f6ef;padding:14px}
-.map-box svg{width:100%;height:auto;display:block}
-.zone-info{border-top:3px solid var(--terra);padding-top:14px}
-.zone-info h3{font-size:25px;margin:8px 0}
-.zone-info p{font-size:14px;color:var(--muted);margin:0 0 14px}
-.zone-list{display:flex;flex-direction:column;gap:6px}
-.zone-list button{border:1px solid var(--line);background:#fff;padding:9px 12px;text-align:left;font-size:13px;display:flex;justify-content:space-between}
-.zone-list button.on{background:var(--forest);border-color:var(--forest);color:#fff}
-.hours{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
-.hbox{border:1px solid var(--line);padding:16px;background:#fff}
-.hbox b{display:block;font:700 10px -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin-bottom:8px}
-.hbox span{font-size:13px;color:var(--muted)}
-.plant-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.search{border:1px solid var(--line);background:#fff;padding:9px 12px;min-width:210px;outline:none}
-.search:focus{border-color:var(--forest)}
-.plant-filters{display:flex;gap:6px;flex-wrap:wrap}
-.plant-filters button{border:1px solid var(--line);background:#fff;padding:8px 13px;font:600 11px -apple-system,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.plant-filters button.on{background:var(--forest);border-color:var(--forest);color:#fff}
-.plants{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.plant{border:1px solid var(--line);background:#fff;padding:18px;cursor:pointer;transition:transform .18s}
-.plant:hover{transform:translateY(-2px)}
-.plant .leaf{height:92px;display:grid;place-items:center;border-bottom:1px solid var(--line);margin-bottom:12px}
-.plant .lat{font:italic 12px Georgia,serif;color:var(--terra)}
-.plant h3{font-size:22px;margin:3px 0 6px}
-.plant p{font-size:12px;color:var(--muted);margin:0}
-.events{background:var(--sage)}
-.ev-row{display:grid;grid-template-columns:130px 1fr 170px;gap:16px;padding:17px 0;border-top:1px solid var(--line);align-items:baseline}
-.ev-row time{font:700 11px -apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--terra)}
-.ev-row h3{font-size:21px}.ev-row span{font-size:12px;color:var(--muted);text-align:right}
-footer{background:var(--forest);color:#d5e1d6;padding:40px 0 26px;font-size:12px}
-.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:26px;padding-bottom:26px;border-bottom:1px solid #3a5745}
-.foot h4{color:#fff;font:700 10px -apple-system,sans-serif;letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px}
-.foot a{display:block;margin:6px 0}.foot-b{padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:940px){.hero-grid,.map-layout,.hours,.plants{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.wrap{padding:0 18px}.nav{min-height:auto;padding:12px 0}.navlinks{order:3;width:100%;gap:12px}.hero{padding:40px 0 30px}.hours,.plants,.ev-row{grid-template-columns:1fr}.ev-row span{text-align:left}.foot{grid-template-columns:1fr}}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.conden{font-family:Impact,"Arial Narrow","Franklin Gothic Heavy",sans-serif;text-transform:uppercase;letter-spacing:.03em;line-height:.88;font-weight:900}
+.mono{font-family:"Courier New",monospace}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--forest);color:var(--paper);padding:14px 32px;flex-wrap:wrap}
+.topbar .logo{display:flex;align-items:center;gap:11px;font:900 18px/1 Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.topbar .logo svg{width:26px;height:26px;color:var(--lime)}
+.topbar nav{display:flex;gap:22px;font:700 11px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase}
+.topbar nav a:hover{color:var(--lime)}
+.topbar .tag{font:700 10px/1 "Courier New",monospace;letter-spacing:.18em;color:var(--lime)}
+/* FULL-WIDTH ILLUSTRATED FLOORPLAN HERO */
+.hero{position:relative;background:var(--deep);overflow:hidden}
+.hero svg#floorplan{display:block;width:100%;height:auto;max-height:520px}
+.zone{cursor:pointer;transition:opacity .2s}
+.zone:hover{opacity:.9}
+.zone .outline{stroke:#f5f3e6;stroke-width:3;fill:none;opacity:0;transition:opacity .2s}
+.zone.active .outline{opacity:1;stroke-width:6}
+.zone .zlabel{font:900 20px/1 Impact,"Arial Narrow",sans-serif;fill:#fff;letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:#06241a;stroke-width:7px;stroke-linejoin:round}
+.zone .zsub{font:700 10px/1 "Courier New",monospace;fill:#fff;letter-spacing:.14em;paint-order:stroke;stroke:#06241a;stroke-width:4px;stroke-linejoin:round}
+.hero-title{position:relative;z-index:3;background:var(--forest);color:var(--paper);border-left:8px solid var(--lime);padding:20px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.hero-title .kick{font:700 10px/1 "Courier New",monospace;letter-spacing:.22em;color:var(--lime);text-transform:uppercase}
+.hero-title h1{font-size:clamp(38px,4.6vw,60px);margin:8px 0 0}
+.hero-title p{margin:0;font:14px/1.5 Georgia,serif;color:#dcebd9;max-width:440px}
+.hero-hint{display:inline-block;background:var(--lime);color:var(--deep);padding:9px 14px;font:900 11px/1 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase}
+/* VISITOR SIDE + ZONE DETAIL */
+.visit-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:0;background:var(--paper)}
+.sidebar{background:var(--forest);color:var(--paper);padding:36px 30px 40px}
+.sidebar h2{margin:0 0 8px;font-size:34px;color:var(--lime)}
+.sidebar .lead{margin:0 0 24px;font:14px/1.6 Georgia,serif;color:#cfe6d5}
+.hours-ticket{background:var(--paper);color:var(--ink);padding:18px 20px;position:relative;border:3px solid var(--lime);margin-bottom:24px}
+.hours-ticket:before,.hours-ticket:after{content:"";position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--forest);transform:translateY(-50%)}
+.hours-ticket:before{left:-11px}.hours-ticket:after{right:-11px}
+.hours-ticket .tt{display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed #b9c9aa;padding-bottom:10px;margin-bottom:10px}
+.hours-ticket .tt b{font:900 19px/1 Impact,sans-serif;text-transform:uppercase}
+.season-btns{display:flex;gap:6px}
+.season-btns button{border:1px solid var(--forest);background:transparent;padding:5px 9px;font:700 10px/1 "Courier New",monospace;text-transform:uppercase;cursor:pointer}
+.season-btns button.on{background:var(--forest);color:var(--paper)}
+.hours-rows{font:13px/1.6 "Courier New",monospace}
+.hours-rows div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted #c5d0b8;padding:5px 0}
+.hours-rows div:last-child{border:0}
+.facts{list-style:none;padding:0;margin:0}
+.facts li{padding:12px 0;border-top:1px solid rgba(245,243,230,.25);font:13px/1.5 Georgia,serif}
+.facts li b{display:block;font:700 10px/1 "Courier New",monospace;letter-spacing:.18em;color:var(--lime);text-transform:uppercase;margin-bottom:4px}
+.zone-panel{padding:38px 40px 44px;min-width:0}
+.zone-panel .eyebrow{font:700 11px/1 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--green)}
+.zone-panel h2{margin:10px 0 12px;font-size:clamp(38px,4.6vw,60px);color:var(--forest)}
+.zone-panel .zdesc{font:17px/1.65 Georgia,serif;max-width:680px;color:#234234;margin:0 0 22px}
+.zone-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.zone-pills button{border:2px solid var(--ink);background:var(--paper);padding:9px 13px;font:900 12px/1 Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:7px}
+.zone-pills button .dot{width:11px;height:11px;border-radius:50%}
+.zone-pills button.on{background:var(--ink);color:var(--paper)}
+.detail-card{display:grid;grid-template-columns:150px 1fr;gap:24px;border-top:4px solid var(--zcol,var(--green));background:#fffdf3;padding:20px;box-shadow:6px 6px 0 rgba(11,56,40,.14)}
+.detail-badge{width:150px;height:150px;background:var(--zcol,var(--green));display:grid;place-items:center;color:#fff;font:900 54px/1 Impact,sans-serif}
+.detail-card h3{margin:0 0 8px;font:900 22px/1.1 Impact,sans-serif;text-transform:uppercase;color:var(--forest)}
+.detail-card p{margin:0 0 10px;font:14px/1.6 Georgia,serif;color:#2a4739}
+.detail-card .bloom{font:700 11px/1.5 "Courier New",monospace;letter-spacing:.08em;color:var(--green);text-transform:uppercase}
+/* PLANT INDEX */
+.plants{background:#e8edd9;padding:60px 34px 66px;border-top:4px solid var(--forest)}
+.plants .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.plants h2{margin:0;font-size:clamp(36px,4.5vw,58px);color:var(--forest)}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap}
+.searchrow input{padding:11px 14px;border:2px solid var(--forest);background:#fffdf3;min-width:210px;font:14px/1.2 Georgia,serif}
+.searchrow button{border:2px solid var(--forest);background:transparent;padding:10px 14px;font:700 11px/1 "Courier New",monospace;text-transform:uppercase;letter-spacing:.12em;cursor:pointer}
+.searchrow button.on{background:var(--forest);color:var(--paper)}
+.specimens{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.spec{background:#fffdf3;border-top:7px solid var(--sc,var(--green));padding:18px 20px;cursor:pointer;transition:transform .15s}
+.spec:hover{transform:translateY(-3px)}
+.spec .lat{font:italic 13px/1.3 Georgia,serif;color:var(--green)}
+.spec h3{margin:6px 0 8px;font:900 21px/1.1 Impact,sans-serif;text-transform:uppercase;color:var(--forest)}
+.spec p{margin:0;font:13px/1.55 Georgia,serif;color:#3b5445}
+.spec .care{display:none;margin-top:12px;padding-top:10px;border-top:1px dashed #a7ba9c;font:12px/1.55 "Courier New",monospace;color:#1f4734}
+.spec.open .care{display:block}
+/* EVENTS STRIP */
+.events{background:var(--forest);color:var(--paper);padding:52px 34px}
+.events h2{margin:0 0 24px;font-size:clamp(34px,4vw,52px);color:var(--lime)}
+.event-list{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.event{ border-top:2px solid var(--lime);padding-top:14px}
+.event .date{font:900 12px/1 "Courier New",monospace;letter-spacing:.18em;color:var(--lime)}
+.event h3{margin:9px 0 6px;font:900 21px/1.1 Impact,sans-serif;text-transform:uppercase}
+.event p{margin:0;font:13px/1.55 Georgia,serif;color:#cde1d0}
+footer{background:var(--deep);color:#b9d2bf;padding:32px 34px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:12px/1.6 "Courier New",monospace}
+footer b{color:var(--lime)}
+@media(max-width:960px){.visit-grid{grid-template-columns:1fr}.hero-title{left:16px;top:16px;padding:16px 18px;max-width:320px}.specimens,.event-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.topbar{padding:12px 16px}.topbar .tag{display:none}.topbar nav{gap:12px;font-size:10px}.hero svg#floorplan{min-height:340px}.hero-title{position:relative;left:0;top:0;max-width:none;margin:12px}.hero-hint{right:12px;bottom:10px;font-size:9px}.sidebar,.zone-panel{padding:28px 18px}.detail-card{grid-template-columns:1fr}.detail-badge{width:100%;height:80px;font-size:34px}.plants,.events{padding:40px 18px}.specimens,.event-list{grid-template-columns:1fr}footer{padding:26px 18px}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-  <a href="#top" class="brand"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M13 24V10M13 14C7 14 4 10 4 4c6 0 9 3 9 10zm0-2c0-6 3-10 9-10 0 6-3 10-9 10z" stroke="#1f3b2c" stroke-width="1.4" stroke-linecap="round"/></svg>Glasshouse Gardens</a>
-  <nav class="navlinks" aria-label="Primary"><a href="#map">Visitor map</a><a href="#visit">Hours</a><a href="#plants">Plant index</a><a href="#events">Events</a></nav>
-  <a href="#visit" class="btn">Plan your visit</a>
-</div></header>
+<div class="topbar">
+  <div class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 C9 9 5 14 5 19 a10 10 0 0 0 20 0 C25 14 21 9 15 2Z" fill="currentColor"/><path d="M15 8 v19" stroke="#0b3828" stroke-width="2"/></svg>Glasshouse Gardens</div>
+  <nav><a href="#map">Floorplan</a><a href="#plants">Plant index</a><a href="#events">What's on</a></nav>
+  <div class="tag">River Orwell · founded 1892</div>
+</div>
 
-<main id="top">
-  <section class="hero"><div class="wrap hero-grid">
-    <div><div class="kicker">Botanical gardens · Founded 1892 · Open all year</div><h1>A quiet <em>glass canopy</em> over a growing city.</h1><p class="lead">Four hectares of glasshouses, walled beds and shaded paths along the River Orwell. Come for the cloud-forest palm house, stay for the herb garden and a pot of tea under the fig tree.</p><div class="hero-actions"><a class="btn" href="#map">Explore the grounds</a><a href="#visit" style="font:600 11px -apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--terra);padding-bottom:3px">Opening hours &amp; admission ↓</a></div></div>
-    <div class="botanical"><svg viewBox="0 0 340 320" role="img" aria-label="Botanical line illustration of a fern"><g stroke="#1f3b2c" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M170 300 C168 220 168 120 170 32"/><path d="M170 70 C130 58 104 36 92 12 C132 16 158 38 170 70Z" fill="#dce8d8"/><path d="M170 70 C210 58 236 36 248 12 C208 16 182 38 170 70Z" fill="#dce8d8"/><path d="M169 115 C118 106 84 78 68 44 C120 48 154 76 169 115Z" fill="#e6efe3"/><path d="M171 115 C222 106 256 78 272 44 C220 48 186 76 171 115Z" fill="#e6efe3"/><path d="M169 166 C108 158 66 124 44 84 C108 88 148 122 169 166Z" fill="#dce8d8"/><path d="M171 166 C232 158 274 124 296 84 C232 88 192 122 171 166Z" fill="#dce8d8"/><path d="M169 220 C104 212 62 178 40 138 C108 142 148 178 169 220Z" fill="#e6efe3"/><path d="M171 220 C236 212 278 178 300 138 C232 142 192 178 171 220Z" fill="#e6efe3"/><path d="M169 272 C116 266 82 238 62 204 C118 206 152 236 169 272Z" fill="#dce8d8"/><path d="M171 272 C224 266 258 238 278 204 C222 206 188 236 171 272Z" fill="#dce8d8"/></g><text x="170" y="314" text-anchor="middle" font="italic 12px Georgia,serif" fill="#627467">Dryopteris filix-mas · Male Fern</text></svg></div>
-  </div></section>
+<section class="hero" id="map">
+  <div class="hero-title">
+    <div class="kick">Four hectares · six glasshouses</div>
+    <h1 class="conden">Glasshouse<br><span style="color:var(--lime)">Gardens</span></h1>
+    <p>A living floorplan of palm domes, fern grottos and water gardens. Pick any zone below to plan your walk.</p>
+    <div class="hero-hint">Tap a coloured zone ↓</div>
+  </div>
+  <svg id="floorplan" viewBox="0 0 1200 560" role="img" aria-label="Illustrated glasshouse floorplan with six clickable plant zones">
+    <defs>
+      <pattern id="ribs" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M0 0 H60 M0 0 V60" stroke="#d8f0d0" stroke-opacity=".18" stroke-width="2"/></pattern>
+      <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#b9e0ad" opacity=".22"/></pattern>
+    </defs>
+    <rect width="1200" height="560" fill="#082d20"/>
+    <rect width="1200" height="560" fill="url(#grid)"/>
+    <!-- glasshouse outer glass vault -->
+    <path d="M44 80 L1156 80 L1156 510 L44 510 Z" fill="#0d3d2b" stroke="#cfe8c2" stroke-opacity=".55" stroke-width="4"/>
+    <rect x="44" y="80" width="1112" height="430" fill="url(#ribs)"/>
+    <path d="M44 80 Q600 8 1156 80" fill="none" stroke="#d7f0cc" stroke-opacity=".45" stroke-width="3"/>
+    <!-- river band right -->
+    <path d="M1168 0 Q1120 140 1180 280 Q1220 410 1168 560 L1200 560 L1200 0 Z" fill="#2575b8" opacity=".65"/>
+    <!-- cream garden paths -->
+    <path d="M600 510 L600 415 M600 415 L250 415 M600 415 L950 415 M600 415 L600 270 M600 270 L310 270 M600 270 L900 270" stroke="#e9e4c9" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/>
+    <circle cx="600" cy="415" r="26" fill="#e9e4c9"/>
+    <circle cx="600" cy="270" r="18" fill="#e9e4c9"/>
+    <!-- ZONE 1: Palm House -->
+    <g class="zone active" data-zone="palm" role="button" tabindex="0">
+      <path class="outline" d="M90 120 Q230 84 370 120 L370 368 Q230 396 90 368 Z"/>
+      <path d="M90 120 Q230 84 370 120 L370 368 Q230 396 90 368 Z" fill="#188a54"/>
+      <g fill="#0b5234">
+        <path d="M160 320 C150 250 170 200 196 160 C204 220 198 270 186 320Z"/>
+        <path d="M196 175 C160 160 130 178 118 205 C154 205 182 196 196 175Z"/>
+        <path d="M196 175 C232 152 268 162 284 190 C248 196 216 192 196 175Z"/>
+        <path d="M282 330 C272 262 292 214 316 180 C324 238 316 286 306 330Z"/>
+        <path d="M316 196 C284 182 258 196 248 220 C280 222 304 214 316 196Z"/>
+        <path d="M316 196 C350 176 378 188 392 214 C358 220 332 214 316 196Z"/>
+      </g>
+      <text class="zlabel" x="120" y="352">Palm House</text>
+      <text class="zsub" x="120" y="132">01 · TROPICAL CANOPY</text>
+    </g>
+    <!-- ZONE 2: Arid Dome -->
+    <g class="zone" data-zone="arid" role="button" tabindex="0">
+      <path class="outline" d="M430 112 Q600 62 770 112 L770 244 Q600 266 430 244 Z"/>
+      <path d="M430 112 Q600 62 770 112 L770 244 Q600 266 430 244 Z" fill="#e4763b"/>
+      <g fill="#9c3f1c">
+        <path d="M500 222 v-58 a18 18 0 0 1 36 0 v58Z"/><path d="M518 164 v-22" stroke="#9c3f1c" stroke-width="9" stroke-linecap="round"/>
+        <path d="M575 226 v-36 M559 208 h32" stroke="#9c3f1c" stroke-width="15" stroke-linecap="round"/>
+        <path d="M650 224 v-64 a15 15 0 0 1 30 0 v64Z"/>
+        <ellipse cx="718" cy="216" rx="24" ry="11"/>
+      </g>
+      <text class="zlabel" x="458" y="236">Arid Dome</text>
+      <text class="zsub" x="458" y="130">02 · DESERT &amp; SUCCULENTS</text>
+    </g>
+    <!-- ZONE 3: Orchid Gallery -->
+    <g class="zone" data-zone="orchid" role="button" tabindex="0">
+      <path class="outline" d="M830 112 Q990 84 1130 112 L1130 240 Q980 262 830 240 Z"/>
+      <path d="M830 112 Q990 84 1130 112 L1130 240 Q980 262 830 240 Z" fill="#cf3f7c"/>
+      <g fill="#ffe0ee">
+        <circle cx="900" cy="180" r="18"/><circle cx="882" cy="166" r="13"/><circle cx="918" cy="166" r="13"/><circle cx="900" cy="158" r="11"/>
+        <circle cx="1010" cy="190" r="16"/><circle cx="994" cy="176" r="11"/><circle cx="1026" cy="176" r="11"/>
+        <circle cx="1080" cy="164" r="14"/>
+      </g>
+      <g fill="#7a1d49"><circle cx="900" cy="178" r="6"/><circle cx="1010" cy="188" r="5"/><circle cx="1080" cy="163" r="5"/></g>
+      <text class="zlabel" x="856" y="234">Orchid Gallery</text>
+      <text class="zsub" x="856" y="132">03 · CLOUD-FOREST BLOOMS</text>
+    </g>
+    <!-- ZONE 4: Fern Grotto -->
+    <g class="zone" data-zone="fern" role="button" tabindex="0">
+      <path class="outline" d="M90 434 Q230 408 370 434 L370 490 L90 490 Z"/>
+      <path d="M90 434 Q230 408 370 434 L370 490 L90 490 Z" fill="#a6d63d"/>
+      <g stroke="#2f6c22" stroke-width="5" fill="none" stroke-linecap="round">
+        <path d="M150 470 v-28 M150 458 l-18 -12 M150 458 l18 -12 M150 446 l-12 -12 M150 446 l12 -12"/>
+        <path d="M240 470 v-30 M240 456 l-20 -12 M240 456 l20 -12 M240 442 l-13 -12 M240 442 l13 -12"/>
+        <path d="M320 470 v-26 M320 456 l-16 -10 M320 456 l16 -10"/>
+      </g>
+      <text class="zlabel" x="112" y="476">Fern Grotto</text>
+      <text class="zsub" x="112" y="440">04 · SHADE &amp; MOSS</text>
+    </g>
+    <!-- ZONE 5: Water Lily Basin -->
+    <g class="zone" data-zone="water" role="button" tabindex="0">
+      <ellipse class="outline" cx="600" cy="350" rx="140" ry="52"/>
+      <ellipse cx="600" cy="350" rx="140" ry="52" fill="#2a74d6"/>
+      <g fill="#6bc46b"><ellipse cx="545" cy="345" rx="24" ry="11"/><ellipse cx="630" cy="360" rx="20" ry="9"/><ellipse cx="680" cy="338" rx="16" ry="8"/></g>
+      <g fill="#ffd9e8"><circle cx="545" cy="340" r="7"/><circle cx="630" cy="355" r="6"/></g>
+      <text class="zlabel" x="520" y="390" style="font-size:16px">Water Lily Basin</text>
+      <text class="zsub" x="540" y="320">05 · AQUATIC</text>
+    </g>
+    <!-- ZONE 6: Alpine Rockery -->
+    <g class="zone" data-zone="alpine" role="button" tabindex="0">
+      <path class="outline" d="M830 434 Q980 408 1130 434 L1130 490 L830 490 Z"/>
+      <path d="M830 434 Q980 408 1130 434 L1130 490 L830 490 Z" fill="#2c8f8a"/>
+      <g fill="#d8e4d0"><path d="M870 480 l34 -44 l34 44Z"/><path d="M980 480 l40 -52 l40 52Z"/><path d="M1070 480 l24 -32 l24 32Z"/></g>
+      <g fill="#f7e26b"><circle cx="930" cy="450" r="6"/><circle cx="1010" cy="446" r="6"/><circle cx="1090" cy="456" r="5"/></g>
+      <text class="zlabel" x="854" y="476">Alpine Rockery</text>
+      <text class="zsub" x="854" y="440">06 · HIGH-COUNTRY STONES</text>
+    </g>
+    <!-- entrance -->
+    <rect x="560" y="490" width="80" height="34" rx="4" fill="#f5f3e6"/>
+    <text x="600" y="512" text-anchor="middle" font-family="Courier New,monospace" font-size="11" font-weight="700" fill="#06241a">ENTRANCE</text>
+  </svg>
+</section>
 
-  <section id="map"><div class="wrap">
-    <div class="sec-head"><div><div class="kicker">01 / Find your way</div><h2>Visitor map</h2></div><p>Select a garden zone to read its notes and highlight it on the plan.</p></div>
-    <div class="map-layout">
-      <div class="map-box"><svg id="garden-map" viewBox="0 0 620 370" role="img" aria-label="Garden visitor map"></svg></div>
-      <div><div class="zone-info"><div class="kicker" id="z-kicker">Zone 01</div><h3 id="z-name">The Palm House</h3><p id="z-desc">Restored in 1998, the iron-and-glass palm house holds 140 subtropical species, a raised walkway and the annual fern display.</p></div>
-        <div class="zone-list" id="zone-list"></div>
+<div class="visit-grid">
+  <aside class="sidebar">
+    <h2 class="conden">Plan your visit</h2>
+    <p class="lead">Four hectares, six glasshouses and a riverside lawn where you can lose an entire afternoon.</p>
+    <div class="hours-ticket">
+      <div class="tt"><b>Opening hours</b><div class="season-btns"><button class="on" data-season="summer">Summer</button><button data-season="winter">Winter</button></div></div>
+      <div class="hours-rows" id="hoursRows">
+        <div><span>Mon – Fri</span><span>09:30 – 17:30</span></div>
+        <div><span>Saturday</span><span>09:30 – 18:00</span></div>
+        <div><span>Sunday</span><span>10:00 – 17:00</span></div>
+        <div><span>Last entry</span><span>45 min before close</span></div>
       </div>
     </div>
-    <div class="hours" id="visit">
-      <div class="hbox"><b>Opening hours</b><span>Tue–Sun · 09:30–17:30<br>Glasshouses close 17:00<br>Closed Mondays except bank holidays</span></div>
-      <div class="hbox"><b>Admission</b><span>Adult £9 · Concession £6<br>Under 16 free · Members free<br>Gift vouchers at the gate</span></div>
-      <div class="hbox"><b>Getting here</b><span>Orwell Road, Ipswich<br>Bus 14 &amp; 18 stop at the main gate<br>Cycle racks beside the tea room</span></div>
+    <ul class="facts">
+      <li><b>Admission</b>£9 adults · £5 concessions · under-12s free. Annual pass £32.</li>
+      <li><b>Getting here</b>Orwell Road, 12 min walk from the station. Cycle racks at the south gate.</li>
+      <li><b>On site</b>The Potting Shed café serves soup, cake and pots of tea from 10:00.</li>
+    </ul>
+  </aside>
+
+  <section class="zone-panel">
+    <div class="eyebrow" id="zEyebrow">Zone 01 · currently selected</div>
+    <h2 class="conden" id="zTitle">Palm House</h2>
+    <p class="zdesc" id="zDesc">A vaulted 1892 iron-and-glass dome holding the oldest collection in the gardens: date palms, tree ferns and a climbing philodendron that reaches the roof ridge.</p>
+    <div class="zone-pills" id="zonePills">
+      <button class="on" data-zone="palm"><span class="dot" style="background:#188a54"></span>Palm House</button>
+      <button data-zone="arid"><span class="dot" style="background:#e4763b"></span>Arid Dome</button>
+      <button data-zone="orchid"><span class="dot" style="background:#cf3f7c"></span>Orchid Gallery</button>
+      <button data-zone="fern"><span class="dot" style="background:#a6d63d"></span>Fern Grotto</button>
+      <button data-zone="water"><span class="dot" style="background:#2a74d6"></span>Water Lily Basin</button>
+      <button data-zone="alpine"><span class="dot" style="background:#2c8f8a"></span>Alpine Rockery</button>
     </div>
-  </div></section>
+    <div class="detail-card" id="detailCard">
+      <div class="detail-badge" id="zNum">01</div>
+      <div>
+        <h3 id="zFeature">What to look for today</h3>
+        <p id="zDetail">The tallest Canary Island date palm was planted the year the glasshouse opened. Look up for the hanging baskets of staghorn fern, then follow the warm south path to the Arid Dome.</p>
+        <div class="bloom" id="zBloom">Now in bloom: Bird of paradise · Egyptian paper reed</div>
+      </div>
+    </div>
+  </section>
+</div>
 
-  <section id="plants"><div class="wrap">
-    <div class="sec-head"><div><div class="kicker">02 / Living collection</div><h2>Plant index</h2></div><p>A small selection from our 2,400 accessioned specimens. Click a card for cultivation notes.</p></div>
-    <div class="plant-tools"><input class="search" id="p-search" type="search" placeholder="Search common or Latin name…"><div class="plant-filters" id="p-filters"></div></div>
-    <div class="plants" id="plant-cards" aria-label="Plant specimens"></div>
-    <div id="plant-note" style="margin-top:16px;padding:16px;border:1px solid var(--line);background:#fff;font-size:13px;color:var(--muted)">Select a plant card to read its native range and growing conditions.</div>
-  </div></section>
+<section class="plants" id="plants">
+  <div class="head"><h2 class="conden">Specimen index</h2>
+    <div class="searchrow"><input id="plantSearch" type="search" placeholder="Search name or Latin binomial"><button class="on" data-cat="all">All</button><button data-cat="tropical">Tropical</button><button data-cat="dry">Dry</button><button data-cat="shade">Shade</button></div>
+  </div>
+  <div class="specimens" id="specimens">
+    <article class="spec" data-cat="tropical" style="--sc:#188a54"><div class="lat">Phoenix canariensis</div><h3>Canary Island Date Palm</h3><p>Centrepiece of the Palm House since 1892, with a crown that brushes the iron rafters.</p><div class="care">Range: Canary Islands · Keep above 12°C in winter, water freely in summer.</div></article>
+    <article class="spec" data-cat="tropical" style="--sc:#cf3f7c"><div class="lat">Phalaenopsis aphrodite</div><h3>Moth Orchid</h3><p>Three generations of hand-pollinated seedlings hang along the Orchid Gallery rail.</p><div class="care">Range: Philippines · Warm humid air, bright filtered light, never wet roots.</div></article>
+    <article class="spec" data-cat="dry" style="--sc:#e4763b"><div class="lat">Carnegiea gigantea</div><h3>Saguaro Cactus</h3><p>A slow-growing forty-year specimen near the south window of the Arid Dome.</p><div class="care">Range: Sonoran Desert · Gritty compost, dry winter rest, full sun.</div></article>
+    <article class="spec" data-cat="shade" style="--sc:#a6d63d"><div class="lat">Dicksonia antarctica</div><h3>Tasmanian Tree Fern</h3><p>Mossy trunks line the cool stream running through the Fern Grotto.</p><div class="care">Range: Tasmania · Constant moisture, deep shade, shelter from wind.</div></article>
+    <article class="spec" data-cat="tropical" style="--sc:#2a74d6"><div class="lat">Nymphaea 'Marliacea'</div><h3>White Water Lily</h3><p>Floats in the shallow basin at the crossroads of the garden paths.</p><div class="care">Range: Garden hybrid · Still water 20–40 cm deep, full sun.</div></article>
+    <article class="spec" data-cat="dry" style="--sc:#2c8f8a"><div class="lat">Saxifraga cotyledon</div><h3>Alpine Saxifrage</h3><p>Encrusts the limestone crevices of the Alpine Rockery each late spring.</p><div class="care">Range: European Alps · Sharp drainage, cool roots, sheltered morning sun.</div></article>
+  </div>
+</section>
 
-  <section id="events" class="events"><div class="wrap">
-    <div class="sec-head"><div><div class="kicker">03 / What's on</div><h2>Seasonal events</h2></div><p>Workshops, walks and quiet evenings under glass. Booking opens two weeks ahead.</p></div>
-    <div class="ev-row"><time>17 Oct · 10:30</time><h3>Autumn seed collecting walk</h3><span>Walled Garden · £6</span></div>
-    <div class="ev-row"><time>24 Oct · 14:00</time><h3>Potting up: winter tender plants</h3><span>Potting Shed · £12</span></div>
-    <div class="ev-row"><time>07 Nov · 18:00</time><h3>Lantern evening in the Palm House</h3><span>Palm House · £14</span></div>
-    <div class="ev-row"><time>21 Nov · 11:00</time><h3>Winter pruning demonstration</h3><span>Orchard Path · Free with entry</span></div>
-  </div></section>
-</main>
-
-<footer><div class="wrap"><div class="foot">
-  <div><div class="brand" style="color:#fff;margin-bottom:12px">Glasshouse Gardens</div><p style="margin:0;max-width:36ch">A public botanical garden and living archive on the banks of the Orwell, tended since 1892.</p></div>
-  <div><h4>Visit</h4><a href="#map">Visitor map</a><a href="#visit">Hours &amp; admission</a><a href="#events">Events</a></div>
-  <div><h4>Contact</h4><a href="#visit">Orwell Road, Ipswich IP4 2LG</a><a href="#visit">gardens@glasshouse.example</a><a href="#visit">Volunteer &amp; membership desk</a></div>
-</div><div class="foot-b"><span>© 2026 Glasshouse Gardens Trust · Registered charity</span><span>Dog-friendly on outer paths · Assistance dogs welcome everywhere</span></div></div></footer>
+<section class="events" id="events">
+  <h2 class="conden">What's on this month</h2>
+  <div class="event-list">
+    <div class="event"><div class="date">SAT 12 DEC · 11:00</div><h3>Winter Orchid Walk</h3><p>Our horticulturist opens the propagation house for a slow tour of the flowering collection.</p></div>
+    <div class="event"><div class="date">SUN 20 DEC · 14:00</div><h3>Paper &amp; Pressing Workshop</h3><p>Press a leaf from the Fern Grotto and mount it on herbarium card to take home.</p></div>
+    <div class="event"><div class="date">WED 30 DEC · 10:30</div><h3>Seeds for the New Year</h3><p>Swap saved seed packets by the potting shed and collect the garden's sowing calendar.</p></div>
+  </div>
+</section>
+<footer><span><b>Glasshouse Gardens</b> · Orwell Road, Ipswich · 01473 555 192</span><span>Open daily except 25 December · Dogs on leads in the outer grounds</span></footer>
 <script>
 (function(){
-  var ZONES=[
-    {n:'The Palm House',c:'#b9d4bd',x:26,y:26,w:212,h:118,d:'Restored in 1998, the iron-and-glass palm house holds 140 subtropical species, a raised walkway and the annual fern display.'},
-    {n:'Walled Garden',c:'#e6c9b6',x:252,y:26,w:186,h:118,d:'Kitchen garden beds, espaliered pears and a herb border laid out from the 1892 planting plan.'},
-    {n:'Cloud Forest House',c:'#c7dbc9',x:452,y:26,w:142,h:118,d:'Misted temperate house with tree ferns, moss-covered boulders and a canopy bridge.'},
-    {n:'The Orchard',c:'#dce6cb',x:26,y:160,w:180,h:106,d:'Twenty-four heritage apple and quince varieties, best visited during the October harvest.'},
-    {n:'Tea Room & Fig Walk',c:'#e8dfc8',x:220,y:160,w:180,h:106,d:'A glass-sided tea room beside a south-facing fig wall, serving cake, soup and loose-leaf tea.'},
-    {n:'Rockery & Pond',c:'#c5d8df',x:414,y:160,w:180,h:106,d:'Alpine troughs, a shallow wildlife pond and a stone seat overlooking the water meadow.'}
-  ];
-  var PLANTS=[
-    {n:'Tree Fern',lat:'Dicksonia antarctica',cat:'Ferns',ico:'❧',x:'Tasmania · Cloud Forest House',note:'Keep the fibrous trunk moist year-round; Mist twice daily in summer and protect from direct midday sun.'},
-    {n:'Giant Palm',lat:'Archontophoenix cunninghamiana',cat:'Palms',ico:'✿',x:'Australia · Palm House',note:'Prefers filtered light and steady humidity; Feed monthly between April and September.'},
-    {n:'Broad-leaved Fern',lat:'Dryopteris filix-mas',cat:'Ferns',ico:'❦',x:'Europe · Walled Garden',note:'Hardy deciduous fern for shaded borders; Cut back old fronds in late winter.'},
-    {n:'Sweet Bay',lat:'Laurus nobilis',cat:'Herbs',ico:'❀',x:'Mediterranean · Fig Walk',note:'Container-grown against the sunny wall; Clip lightly after flowering in spring.'},
-    {n:'Quince',lat:'Cydonia oblonga',cat:'Orchard',ico:'✾',x:'Caucasus · The Orchard',note:'Pollinated by bees in April; Fruit ripens in October for jams and membrillo.'},
-    {n:'Alpine Saxifrage',lat:'Saxifraga × urbium',cat:'Alpines',ico:'✼',x:'Europe · Rockery',note:'Thrives in gritty, free-draining crevices; Divide clumps every three years.'}
-  ];
-  var zone=0,cat='All',query='';
-  function renderMap(){
-    var s='<rect x="10" y="10" width="600" height="350" rx="8" fill="#f8f8f3" stroke="#1f3b2c" stroke-width="1.5"/>';
-    s+='<path d="M10 300 Q180 282 330 310 T610 296" stroke="#8fb5c8" stroke-width="12" fill="none" opacity=".6"/>';
-    s+='<path d="M230 10 V340 M410 10 V340 M10 150 H610" stroke="#b4c6b4" stroke-width="8" stroke-dasharray="1 0" fill="none"/>';
-    ZONES.forEach(function(z,i){
-      s+='<g data-z="'+i+'" style="cursor:pointer"><rect x="'+z.x+'" y="'+z.y+'" width="'+z.w+'" height="'+z.h+'" rx="4" fill="'+z.c+'" stroke="'+(i===zone?'#b96a4b':'#4f7053')+'" stroke-width="'+(i===zone?3:1)+'"/><text x="'+(z.x+10)+'" y="'+(z.y+24)+'" font-size="11" font-family="sans-serif" font-weight="600" fill="#1f3b2c">'+String(i+1).padStart(2,'0')+' · '+z.n+'</text></g>';
+  var zones={
+    palm:{num:'01',eyebrow:'Zone 01 · tropical canopy',title:'Palm House',col:'#188a54',desc:'A vaulted 1892 iron-and-glass dome holding the oldest collection in the gardens: date palms, tree ferns and a climbing philodendron that reaches the roof ridge.',detail:'The tallest Canary Island date palm was planted the year the glasshouse opened. Look up for the hanging baskets of staghorn fern, then follow the warm south path to the Arid Dome.',bloom:'Now in bloom: Bird of paradise · Egyptian paper reed'},
+    arid:{num:'02',eyebrow:'Zone 02 · desert & succulents',title:'Arid Dome',col:'#e4763b',desc:'Dry heat, pale gravel and an unlikely collection of columnar cacti, agaves and stone plants gathered from three continents.',detail:'The Saguaro is forty years old and grows barely two centimetres a season. The bench by the east window is the warmest seat in the gardens.',bloom:'Now in bloom: Christmas cactus · Desert marigold'},
+    orchid:{num:'03',eyebrow:'Zone 03 · cloud-forest blooms',title:'Orchid Gallery',col:'#cf3f7c',desc:'A humid gallery of mounted orchids, bromeliads and mosses, misted twice daily from the original copper pipework.',detail:'Look for the moth orchid seedlings raised here from seed in 2019. The gallery is at its most fragrant in the hour after morning misting.',bloom:'Now in bloom: Phalaenopsis · Cattleya · Masdevallia'},
+    fern:{num:'04',eyebrow:'Zone 04 · shade & moss',title:'Fern Grotto',col:'#a6d63d',desc:'A cool, dim house built into the north bank, where a shallow rill runs over limestone between tree ferns and cushion moss.',detail:'More than sixty fern species grow along the stream. The soft lime-green fronds at the entrance are maidenhair spleenwort, native to the old garden wall.',bloom:'Now in bloom: Polypody · Wood sorrel'},
+    water:{num:'05',eyebrow:'Zone 05 · aquatic',title:'Water Lily Basin',col:'#2a74d6',desc:'A round, sunlit pool at the crossing of the main paths, edged with iris, sweet flag and floating lilies.',detail:'Koi have lived here since the 1960s and are fed at 15:00 each day. Benches on the west rim catch the afternoon light.',bloom:'Now in bloom: Hardy water lily · Yellow flag iris'},
+    alpine:{num:'06',eyebrow:'Zone 06 · high-country stones',title:'Alpine Rockery',col:'#2c8f8a',desc:'Limestone from the Mendips stacked into crevices and scree beds for tiny high-mountain plants that hate wet winter feet.',detail:'The rockery is at its sharpest in early spring, when the saxifrages and purple gentians flower between the pale stones.',bloom:'Now in bloom: Alpine gentian · Stonecrop'}
+  };
+  function select(key){
+    var z=zones[key];if(!z)return;
+    document.getElementById('zEyebrow').textContent=z.eyebrow;
+    document.getElementById('zTitle').textContent=z.title;
+    document.getElementById('zDesc').textContent=z.desc;
+    document.getElementById('zDetail').textContent=z.detail;
+    document.getElementById('zBloom').textContent=z.bloom;
+    document.getElementById('zNum').textContent=z.num;
+    document.getElementById('detailCard').style.setProperty('--zcol',z.col);
+    document.querySelectorAll('.zone').forEach(function(g){g.classList.toggle('active',g.dataset.zone===key)});
+    document.querySelectorAll('#zonePills button').forEach(function(b){b.classList.toggle('on',b.dataset.zone===key)});
+  }
+  document.querySelectorAll('.zone').forEach(function(g){
+    g.addEventListener('click',function(){select(g.dataset.zone)});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();select(g.dataset.zone)}});
+  });
+  document.querySelectorAll('#zonePills button').forEach(function(b){b.addEventListener('click',function(){select(b.dataset.zone)})});
+  var hours={summer:[['Mon – Fri','09:30 – 17:30'],['Saturday','09:30 – 18:00'],['Sunday','10:00 – 17:00'],['Last entry','45 min before close']],winter:[['Mon – Fri','10:00 – 16:00'],['Saturday','10:00 – 16:30'],['Sunday','10:30 – 16:00'],['Last entry','30 min before close']]};
+  document.querySelectorAll('.season-btns button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.season-btns button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    document.getElementById('hoursRows').innerHTML=hours[b.dataset.season].map(function(r){return '<div><span>'+r[0]+'</span><span>'+r[1]+'</span></div>'}).join('');
+  })});
+  var cat='all';
+  function filter(){
+    var q=document.getElementById('plantSearch').value.trim().toLowerCase();
+    document.querySelectorAll('.spec').forEach(function(s){
+      var ok=(cat==='all'||s.dataset.cat===cat)&&(!q||s.textContent.toLowerCase().indexOf(q)>=0);
+      s.style.display=ok?'block':'none';
     });
-    s+='<text x="26" y="344" font-size="10" font-family="sans-serif" fill="#627467">MAIN GATE ← · RIVER ORWELL BELOW · PATHS ARE STEP-FREE</text>';
-    document.getElementById('garden-map').innerHTML=s;
-    document.querySelectorAll('[data-z]').forEach(function(g){g.addEventListener('click',function(){zone=Number(g.getAttribute('data-z'));renderMap();renderZones()})});
   }
-  function renderZones(){
-    var z=ZONES[zone];
-    document.getElementById('z-kicker').textContent='Zone '+String(zone+1).padStart(2,'0');
-    document.getElementById('z-name').textContent=z.n;
-    document.getElementById('z-desc').textContent=z.d;
-    document.getElementById('zone-list').innerHTML=ZONES.map(function(x,i){
-      return '<button class="'+(i===zone?'on':'')+'" data-zl="'+i+'"><span>'+String(i+1).padStart(2,'0')+' · '+x.n+'</span><span>↗</span></button>';
-    }).join('');
-    document.querySelectorAll('[data-zl]').forEach(function(b){b.addEventListener('click',function(){zone=Number(b.getAttribute('data-zl'));renderMap();renderZones()})});
-  }
-  function renderPlants(){
-    var cats=['All','Ferns','Palms','Herbs','Orchard','Alpines'];
-    document.getElementById('p-filters').innerHTML=cats.map(function(c){
-      return '<button class="'+(c===cat?'on':'')+'" data-c="'+c+'">'+c+'</button>';
-    }).join('');
-    document.querySelectorAll('[data-c]').forEach(function(b){b.addEventListener('click',function(){cat=b.getAttribute('data-c');renderPlants()})});
-    var list=PLANTS.filter(function(p){return (cat==='All'||p.cat===cat)&&(!query||(p.n+' '+p.lat+' '+p.cat).toLowerCase().indexOf(query)>-1)});
-    document.getElementById('plant-cards').innerHTML=list.map(function(p){
-      return '<article class="plant" data-p="'+PLANTS.indexOf(p)+'"><div class="leaf" style="font-size:44px;color:var(--moss)">'+p.ico+'</div><div class="lat">'+p.lat+'</div><h3>'+p.n+'</h3><p>'+p.cat+' · '+p.x+'</p></article>';
-    }).join('')||'<p style="color:var(--muted)">No plants match that search.</p>';
-    document.querySelectorAll('[data-p]').forEach(function(c){c.addEventListener('click',function(){
-      var p=PLANTS[Number(c.getAttribute('data-p'))];
-      document.getElementById('plant-note').innerHTML='<b>'+p.n+' ('+p.lat+')</b> — '+p.x+'. '+p.note;
-    })});
-  }
-  document.getElementById('p-search').addEventListener('input',function(e){query=e.target.value.trim().toLowerCase();renderPlants()});
-  renderMap();renderZones();renderPlants();
+  document.getElementById('plantSearch').addEventListener('input',filter);
+  document.querySelectorAll('.searchrow button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.searchrow button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');cat=b.dataset.cat;filter();
+  })});
+  document.querySelectorAll('.spec').forEach(function(s){s.addEventListener('click',function(){s.classList.toggle('open')})});
 })();
 </script>
 </body>

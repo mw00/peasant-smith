@@ -5,181 +5,302 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Field &amp; Fork</title>
 <style>
-:root{--green:#2c4a33;--dark:#1c3122;--cream:#f7f2e4;--ochre:#d49b43;--terra:#b45e3c;--line:#d5d8c5}
+:root{--loam:#193726;--deep:#102619;--field:#3b7a43;--leaf:#6aa14d;--ochre:#e9a536;--terra:#c45132;--paper:#faf7ee;--ink:#15291c;--line:#c5cfbb;--crate:#b57a3d}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--dark);font-family:Georgia,"Times New Roman",serif;line-height:1.65}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
-header{background:var(--dark);color:var(--cream);position:sticky;top:0;z-index:10;border-bottom:3px solid var(--ochre)}
-.hrow{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:70px;flex-wrap:wrap;padding:8px 0}
-.brand{display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:.02em}
-.brand svg{width:32px;height:32px;flex:none}
-.brand small{display:block;font:9px/1.2 "Courier New",monospace;letter-spacing:.22em;text-transform:uppercase;color:#e5c88e}
-nav{display:flex;gap:20px;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;flex-wrap:wrap}
-nav a:hover{color:#e5c88e}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;background:#e8eddd;border-bottom:1px solid var(--line)}
-.hero-txt{padding:68px 0 60px}
-.kicker{font:10px/1 "Courier New",monospace;letter-spacing:.26em;text-transform:uppercase;color:var(--terra)}
-h1{font-size:clamp(40px,6.4vw,70px);font-weight:400;line-height:1.04;margin:16px 0 18px;letter-spacing:-.02em}
-h1 em{font-style:italic;color:var(--green)}
-.hero p{font-size:16px;color:#445749;max-width:470px}
-.btn{display:inline-block;background:var(--green);color:var(--cream);border:1px solid var(--green);padding:12px 22px;font:10px/1 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;margin-top:22px}
-.btn:hover{background:var(--ochre);border-color:var(--ochre);color:var(--dark)}
-.hero-art{background:repeating-linear-gradient(90deg,#d8dfcb 0 42px,#d2dac4 42px 44px);border-left:1px solid var(--line);display:grid;place-items:center;padding:24px}
-.hero-art svg{width:100%;max-width:380px;height:auto}
-.strip{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:#f1f3e8}
-.strip div{padding:16px 18px;border-right:1px solid var(--line)}
-.strip div:last-child{border:0}
-.strip b{display:block;font-size:22px;font-weight:400;color:var(--green)}
-.strip span{font:9px/1.4 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;color:#677366}
-section{padding:64px 0}
-.sk{font:10px/1 "Courier New",monospace;letter-spacing:.26em;text-transform:uppercase;color:var(--terra)}
-h2{font-weight:400;font-size:clamp(28px,4vw,42px);margin:10px 0 10px}
-.lead{color:#4c5c4b;max-width:620px;margin:0 0 24px}
-.seasons{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-.sbtn{border:1px solid #9cae93;background:transparent;color:var(--green);padding:9px 16px;font:10px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
-.sbtn.on,.sbtn:hover{background:var(--green);color:var(--cream);border-color:var(--green)}
-.harvest{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.crop{background:#fffdf6;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;min-height:190px}
-.crop svg{width:52px;height:52px;margin-bottom:10px}
-.crop h3{font-size:19px;font-weight:400;margin:0 0 4px}
-.crop .w{font:9px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);margin-bottom:8px}
-.crop p{font-size:13px;color:#4c5c4b;flex:1;margin:0}
-.boxopts{background:var(--dark);color:var(--cream)}
-.boxopts h2{color:var(--cream)}
-.boxopts .sk{color:#e5c88e}
-.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
-.plan{border:1px solid #4d6a52;padding:24px;display:flex;flex-direction:column}
-.plan .tag{font:10px/1 "Courier New",monospace;letter-spacing:.2em;color:#e5c88e;text-transform:uppercase}
-.plan h3{font-weight:400;font-size:26px;margin:12px 0 4px}
-.plan .pr{font:12px/1 "Courier New",monospace;letter-spacing:.12em;color:#e5c88e;margin-bottom:14px}
-.plan p{font-size:14px;color:#cddbc9;flex:1}
-.plan ul{list-style:none;padding:0;margin:0 0 16px;font:11px/1.9 "Courier New",monospace;color:#aec2aa}
-.plan button{background:transparent;border:1px solid #e5c88e;color:#e5c88e;padding:10px;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
-.plan button:hover,.plan button.on{background:#e5c88e;color:var(--dark)}
-.notes{background:#eef1e5;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.ngrid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.ngrid h3{font-weight:400;font-size:22px;margin:0 0 8px}
-.ngrid p{font-size:14px;color:#4c5c4b}
-.route{font:11px/2 "Courier New",monospace;letter-spacing:.1em;text-transform:uppercase;border-top:1px solid #b8c4ae;padding-top:12px;color:var(--green)}
-.sub{background:#f1f3e8}
-.formbox{max-width:720px;margin:0 auto;background:#fffdf6;border:1px solid var(--line);padding:28px}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-label{display:block;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:6px}
-input,select{width:100%;padding:11px;border:1px solid #c5cfb9;background:#fff;font:14px Georgia,serif;color:var(--dark)}
-.formbox .btn{width:100%}
-#smsg{margin-top:16px;border-left:3px solid var(--terra);padding:12px 14px;background:#f7f2e4;font:12px/1.7 "Courier New",monospace;display:none}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1220px;margin:0 auto;padding:0 clamp(16px,3vw,34px)}
+header{background:var(--deep);color:var(--paper);position:sticky;top:0;z-index:20;border-bottom:4px solid var(--ochre)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;padding:8px clamp(16px,3vw,34px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;font:900 20px/1 Arial,Helvetica,sans-serif;letter-spacing:-.03em;text-transform:uppercase}
+.brand svg{width:36px;height:36px;flex:none}
+.brand small{display:block;font:700 9px/1.3 "Courier New",monospace;letter-spacing:.16em;color:#f0c578;text-transform:uppercase;margin-top:3px}
+nav{display:flex;gap:18px;flex-wrap:wrap;font:700 10px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase}
+nav a:hover{color:var(--ochre)}
+.hero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);background:var(--loam);color:var(--paper);border-bottom:5px solid var(--terra)}
+.hero-copy{padding:clamp(30px,4vw,56px) clamp(20px,3.4vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.kicker{display:inline-block;background:var(--ochre);color:var(--deep);font:900 10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;padding:7px 10px}
+h1{font:900 clamp(44px,6.5vw,80px)/.94 Arial,Helvetica,sans-serif;letter-spacing:-.055em;text-transform:uppercase;margin:16px 0 14px}
+h1 em{font-style:normal;color:var(--ochre);display:block}
+.hero-copy p{font-size:15px;line-height:1.6;color:#dfead7;max-width:44ch;margin:0}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;background:var(--ochre);color:var(--deep);border:2px solid var(--ochre);padding:13px 20px;font:900 11px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:var(--terra);border-color:var(--terra);color:#fff}
+.hero-tag{font:700 10px/1.5 "Courier New",monospace;letter-spacing:.14em;color:#f0c578;text-transform:uppercase}
+.hero-art{position:relative;background:#4d8a48;overflow:hidden;min-height:420px}
+.hero-art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-stamp{position:absolute;left:18px;bottom:16px;background:var(--deep);color:var(--paper);border:2px solid var(--ochre);padding:8px 12px;font:900 10px/1.5 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase}
+section{padding:clamp(38px,5vw,62px) clamp(16px,3vw,34px)}
+.sec-bar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--ink);padding-bottom:12px;margin-bottom:24px}
+.sec-bar .tag{font:900 10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--terra)}
+h2{font:900 clamp(26px,3.5vw,42px)/1 Arial,Helvetica,sans-serif;letter-spacing:-.04em;text-transform:uppercase;margin:8px 0 0}
+.sec-bar p{font-size:13px;color:#435242;max-width:40ch;margin:0}
+.crate-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:stretch}
+.crate-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.crate{border:3px solid var(--ink);background:#fff;padding:16px 14px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:9px;position:relative;transition:transform .15s,box-shadow .15s;min-height:260px}
+.crate:before,.crate:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:var(--crate);border:1px solid var(--ink);top:8px}
+.crate:before{left:8px}.crate:after{right:8px}
+.crate:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.crate.on{background:var(--ochre);box-shadow:6px 6px 0 var(--ink);transform:translate(-2px,-2px)}
+.crate .size{font:900 10px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);padding:0 8px}
+.crate.on .size{color:var(--deep)}
+.crate b{font:900 20px/1.06 Arial,Helvetica,sans-serif;letter-spacing:-.03em;text-transform:uppercase}
+.crate .price{font:900 30px/1 Arial,Helvetica,sans-serif;color:var(--loam)}
+.crate .price small{font:700 10px/1 "Courier New",monospace;letter-spacing:.1em;color:#4c5a48}
+.crate ul{list-style:none;padding:0;margin:0;font:700 11px/1.7 "Courier New",monospace;color:#3a4939;flex:1}
+.crate.on ul{color:var(--deep)}
+.crate ul li:before{content:"■ ";color:var(--terra);font-size:8px}
+.crate.on ul li:before{color:var(--deep)}
+.crate .choose{border:2px solid var(--ink);background:var(--ink);color:#fff;padding:8px;font:900 10px/1 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+.crate.on .choose{background:var(--deep)}
+.crate-display{background:var(--loam);color:var(--paper);border:3px solid var(--ink);padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.crate-display .label{font:900 10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--ochre)}
+.crate-display svg{width:100%;height:auto;display:block}
+.crate-display h3{font:900 19px/1.1 Arial,Helvetica,sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin:0}
+.crate-display p{font-size:12.5px;line-height:1.5;color:#d9e7d2;margin:0}
+.cal-band{background:var(--ochre);border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);padding:clamp(32px,4vw,50px) clamp(16px,3vw,34px)}
+.cal-band .sec-bar{border-color:var(--ink)}
+.cal-band h2{color:var(--deep)}
+.cal-band .sec-bar .tag{color:var(--deep)}
+.cal-band .sec-bar p{color:#3f351b}
+.months{display:grid;grid-template-columns:repeat(8,1fr);border:2px solid var(--ink);background:var(--ink);gap:2px}
+.month{background:var(--paper);padding:11px 9px;min-height:142px;cursor:pointer;border:0;display:flex;flex-direction:column;gap:6px;text-align:left;color:var(--ink)}
+.month:hover{background:#fff8e8}
+.month .m{font:900 12px/1 "Courier New",monospace;letter-spacing:.12em}
+.month .swatch{height:7px;background:var(--c);border:1px solid var(--ink)}
+.month b{font:900 11px/1.2 Arial,Helvetica,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.month small{font:700 9px/1.4 "Courier New",monospace;color:#4f5c4a;text-transform:uppercase;letter-spacing:.05em}
+.month.on{background:var(--loam);color:var(--paper)}
+.month.on small{color:#d3e3cc}
+.cal-detail{background:var(--paper);border:3px solid var(--ink);margin-top:16px;padding:15px 18px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+.cal-detail b{font:900 12px/1 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--terra)}
+.cal-detail p{margin:6px 0 0;font-size:13px;color:var(--ink)}
+.cal-detail .stamp{font:900 10px/1.5 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;border:2px solid var(--terra);color:var(--terra);padding:6px 10px;white-space:nowrap}
+.sub-grid{display:grid;grid-template-columns:.88fr 1.12fr;border:3px solid var(--ink)}
+.sub-info{background:var(--loam);color:var(--paper);padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.sub-info .tag{font:900 10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--ochre)}
+.sub-info h2{color:var(--paper);font-size:clamp(26px,3vw,36px)}
+.sub-info p{font-size:13px;color:#d9e6d2;margin:10px 0 0;max-width:34ch}
+.est-box{border:3px solid var(--ochre);background:var(--deep);padding:16px 18px}
+.est-box span{font:900 10px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;color:#f0c578}
+.est-box .big{font:900 42px/1.05 Arial,Helvetica,sans-serif;letter-spacing:-.04em;color:var(--ochre);margin:8px 0}
+.est-box small{display:block;font:700 10px/1.6 "Courier New",monospace;letter-spacing:.1em;text-transform:uppercase;color:#d5e3ce}
+.route-inline{border-top:2px solid #45654d;padding-top:14px;font:700 10px/1.8 "Courier New",monospace;letter-spacing:.1em;text-transform:uppercase;color:#dce8d5}
+.sub-form{background:#fff;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:16px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.full{grid-column:1/-1}
+label{display:block;font:900 10px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--loam);margin-bottom:7px}
+input,select{width:100%;border:2px solid var(--ink);background:var(--paper);padding:11px 12px;font:700 14px Arial,Helvetica,sans-serif;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--terra)}
+input::placeholder{color:#556253;opacity:1}
+.checks{display:flex;gap:10px;flex-wrap:wrap}
+.check{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);padding:9px 12px;font:700 11px/1 "Courier New",monospace;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;background:var(--paper)}
+.check input{width:auto;border:0;padding:0;accent-color:var(--terra)}
+.sub-form .btn{width:100%;text-align:center}
+#smsg{display:none;border:3px solid var(--loam);background:#e8f1de;padding:12px 14px;font:700 11px/1.6 "Courier New",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--loam)}
 #smsg.show{display:block}
-footer{background:#142418;color:#a9bca8;padding:38px 0 22px;font-size:13px}
+footer{background:var(--deep);color:#d7e3d1;border-top:5px solid var(--terra);padding:clamp(28px,4vw,44px) clamp(16px,3vw,34px) 24px}
 .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
-footer h4{font:10px/1 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;color:#e5c88e;margin:0 0 8px}
-.fbot{margin-top:26px;padding-top:12px;border-top:1px solid #2e4532;font:10px/1 "Courier New",monospace;letter-spacing:.14em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.hero-art{border-left:0;border-top:1px solid var(--line)}.harvest{grid-template-columns:1fr 1fr}.bgrid{grid-template-columns:1fr}}
-@media(max-width:580px){.harvest,.ngrid,.fields,.fgrid,.strip{grid-template-columns:1fr 1fr}.hero-txt{padding:46px 0}.hrow{justify-content:flex-start}section{padding:46px 0}}
+footer h4{font:900 10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--ochre);margin:0 0 10px}
+footer p{margin:4px 0;font-size:13px;line-height:1.6}
+.fbot{margin-top:24px;padding-top:12px;border-top:1px solid #375340;font:700 10px/1.4 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#b8cbb3}
+@media(max-width:980px){.hero{grid-template-columns:1fr}.hero-art{min-height:360px}.crate-layout{grid-template-columns:1fr}.months{grid-template-columns:repeat(4,1fr)}.sub-grid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}}
+@media(max-width:600px){
+ .hrow{min-height:auto;padding:12px 16px}.brand{font-size:17px}.brand svg{width:30px;height:30px}nav{gap:10px;font-size:9px}
+ .hero-copy{padding:34px 16px}h1{font-size:42px}.hero-art{min-height:280px}.hero-stamp{left:10px;bottom:10px;font-size:9px}
+ .crate-picker{grid-template-columns:1fr}.crate{min-height:0}.months{grid-template-columns:repeat(2,1fr)}.month{min-height:120px}
+ .fields{grid-template-columns:1fr}.cal-detail .stamp{white-space:normal}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap hrow">
- <a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#e5c88e" stroke-width="1.5"/><path d="M20 32 V14 M20 20 q-9-10-12-2 q4 7 12 2 M20 24 q9-10 12-2 q-4 7-12 2" fill="none" stroke="#e5c88e" stroke-width="1.5"/></svg><span>Field &amp; Fork<small>COMMUNITY FARM · HOLLOW VALLEY</small></span></a>
- <nav aria-label="Primary"><a href="#harvest">Harvest</a><a href="#boxes">Boxes</a><a href="#delivery">Delivery</a><a href="#subscribe">Subscribe</a></nav>
+<header><div class="hrow">
+ <a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="10" width="34" height="26" fill="none" stroke="#e9a536" stroke-width="2.5"/><path d="M3 18 H37 M3 26 H37 M12 10 V36 M28 10 V36" stroke="#e9a536" stroke-width="2"/><path d="M12 10 Q20 2 28 10" fill="none" stroke="#c45132" stroke-width="2.5"/></svg><span>Field &amp; Fork<small>Community Farm · Hollow Valley</small></span></a>
+ <nav aria-label="Primary"><a href="#crates">Crates</a><a href="#calendar">Harvest calendar</a><a href="#subscribe">Subscribe</a><a href="#routes">Pickup routes</a></nav>
 </div></header>
 <main id="top">
- <div class="hero"><div class="hero-txt"><p class="kicker">Eighteen Miles from the City · No Spray Since 1997</p>
-  <h1>From our field<br><em>to your table.</em></h1>
-  <p>Community-supported vegetables grown on twelve acres of river loam. Each week we cut what is ready, pack it by hand into returnable wooden crates, and drive it into town before noon.</p>
-  <a class="btn" href="#subscribe">Join the Harvest</a>
- </div><div class="hero-art"><svg viewBox="0 0 380 340" aria-hidden="true">
-  <rect width="380" height="340" fill="#e4ebd7"/>
-  <path d="M0 230 Q95 200 190 225 T380 215 L380 340 L0 340Z" fill="#c5d4ae"/>
-  <path d="M0 265 Q120 240 240 265 T380 255 L380 340 L0 340Z" fill="#a7bd8f"/>
-  <g stroke="#6f8b5c" stroke-width="2" fill="none"><path d="M40 275 V215 M100 290 V205 M160 280 V220 M220 290 V210 M280 285 V218 M340 280 V212"/></g>
-  <g fill="#d49b43"><circle cx="40" cy="210" r="12"/><circle cx="100" cy="200" r="14"/><circle cx="160" cy="216" r="11"/><circle cx="220" cy="205" r="13"/><circle cx="280" cy="213" r="12"/><circle cx="340" cy="207" r="11"/></g>
-  <g fill="#3f6b42"><path d="M40 210 q-16-14-2-24 q14 10 2 24 M100 200 q16-16 2-26 q-14 10-2 26 M220 205 q-16-14-2-24 q14 10 2 24 M280 213 q16-16 2-26 q-14 10-2 26"/></g>
-  <circle cx="300" cy="70" r="30" fill="#e5c88e"/>
-  <path d="M0 130 Q190 100 380 130" fill="none" stroke="#b4c4a0" stroke-width="2"/>
- </svg></div></div>
- <div class="strip"><div><b>12 acres</b>Under cultivation</div><div><b>140 members</b>Sharing the harvest</div><div><b>Thursday</b>Main delivery day</div><div><b>Zero</b>Synthetic sprays</div></div>
- <section id="harvest">
-  <div class="wrap"><p class="sk">What's in the Field</p><h2>Harvest Calendar</h2>
-   <p class="lead">A real farm box follows the weather, not a fixed list. These are the crops we expect in each season; the crate always holds eight to twelve items.</p>
-   <div class="seasons" role="group" aria-label="Filter by season"><button class="sbtn on" data-s="ALL">Whole Year</button><button class="sbtn" data-s="Spring">Spring</button><button class="sbtn" data-s="Summer">Summer</button><button class="sbtn" data-s="Autumn">Autumn</button><button class="sbtn" data-s="Winter">Winter</button></div>
-   <div class="harvest" id="harvestgrid"></div>
+ <div class="hero">
+  <div class="hero-copy">
+   <div><span class="kicker">No spray since 1997 · 12 acres of river loam</span>
+    <h1>We cut it<br><em>Thursday.</em></h1>
+    <p>Field &amp; Fork is a working vegetable farm eighteen miles from the city. We pick what is ready on Wednesday morning, pack it by hand into returnable wooden crates, and put a season's worth of river-loam flavour on your doorstep before noon.</p>
+   </div>
+   <div class="cta-row"><a class="btn" href="#crates">Pick your crate</a><span class="hero-tag">140 member households<br>Every crate packed at dawn</span></div>
   </div>
- </section>
- <section id="boxes" class="boxopts">
-  <div class="wrap"><p class="sk">Membership</p><h2>Choose a Box</h2>
-   <p style="color:#cddbc9;max-width:600px;margin:0">Paying ahead in spring buys seed, compost and labour before the first harvest. Members share both the abundance and the occasional weather disappointment.</p>
-   <div class="bgrid">
-    <article class="plan"><div class="tag">FOR ONE OR TWO</div><h3>The Small Crate</h3><div class="pr">$24 / week · 8–10 items</div><p>Enough vegetables for three or four meals, with a small bunch of herbs and a recipe card.</p><ul><li>Delivered Thursday before noon</li><li>Returnable wooden crate</li><li>Optional egg add-on</li></ul><button data-box="The Small Crate">Choose Box</button></article>
-    <article class="plan"><div class="tag">MOST POPULAR · FAMILY</div><h3>The Field Box</h3><div class="pr">$36 / week · 12–15 items</div><p>A generous mix of roots, greens, fruiting crops and storage vegetables for a household of four.</p><ul><li>Delivered Thursday before noon</li><li>First pick of seasonal extras</li><li>Farm open day invitation</li></ul><button data-box="The Field Box">Choose Box</button></article>
-    <article class="plan"><div class="tag">FOR COOKS &amp; BIG TABLES</div><h3>The Harvest Share</h3><div class="pr">$52 / week · 18+ items</div><p>Two crates with bulk storage crops, cut flowers when in season, and a extras box from the preserving kitchen.</p><ul><li>Two crates delivered Thursday</li><li>Monthly preserving jar</li><li>Priority winter storage allocation</li></ul><button data-box="The Harvest Share">Choose Box</button></article>
+  <div class="hero-art">
+   <svg viewBox="0 0 620 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vivid field grid of crop rows with a wooden market crate of freshly cut vegetables">
+    <defs>
+     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c461"/><stop offset="1" stop-color="#e9a536"/></linearGradient>
+     <linearGradient id="field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#69a24b"/><stop offset="1" stop-color="#27582f"/></linearGradient>
+    </defs>
+    <rect width="620" height="460" fill="url(#sky)"/>
+    <circle cx="494" cy="84" r="46" fill="#fff0bd" opacity=".92"/>
+    <path d="M0 146 Q154 122 310 144 T620 132 L620 460 L0 460Z" fill="#437d3f"/>
+    <path d="M0 178 L620 178 L620 460 L0 460Z" fill="url(#field)"/>
+    <!-- perspective field grid -->
+    <g stroke="#1c4425" stroke-width="2.5" opacity=".7">
+     <path d="M-60 460 L170 178 M60 460 L235 178 M180 460 L300 178 M300 460 L365 178 M420 460 L430 178 M540 460 L495 178 M660 460 L560 178"/>
+    </g>
+    <g stroke="#a5c96c" stroke-width="1.5" opacity=".55">
+     <path d="M0 214 H620 M0 258 H620 M0 312 H620 M0 378 H620"/>
+    </g>
+    <!-- crop heads marching down the rows -->
+    <g>
+     <circle cx="182" cy="222" r="9" fill="#e9a536"/><circle cx="248" cy="222" r="9" fill="#c45132"/><circle cx="312" cy="222" r="9" fill="#e9a536"/><circle cx="378" cy="222" r="9" fill="#c45132"/><circle cx="444" cy="222" r="9" fill="#e9a536"/><circle cx="510" cy="222" r="9" fill="#c45132"/>
+     <circle cx="150" cy="272" r="12" fill="#c45132"/><circle cx="226" cy="272" r="12" fill="#e9a536"/><circle cx="302" cy="272" r="12" fill="#c45132"/><circle cx="378" cy="272" r="12" fill="#e9a536"/><circle cx="454" cy="272" r="12" fill="#c45132"/><circle cx="530" cy="272" r="12" fill="#e9a536"/>
+     <circle cx="114" cy="334" r="15" fill="#e9a536"/><circle cx="202" cy="334" r="15" fill="#c45132"/><circle cx="290" cy="334" r="15" fill="#e9a536"/><circle cx="378" cy="334" r="15" fill="#c45132"/><circle cx="466" cy="334" r="15" fill="#e9a536"/><circle cx="554" cy="334" r="15" fill="#c45132"/>
+    </g>
+    <g fill="#204b28">
+     <path d="M182 222 q-14-14-2-24 q14 10 2 24 M248 222 q14-14 2-24 q-14 10-2 24 M378 222 q-14-14-2-24 q14 10 2 24 M510 222 q14-14 2-24 q-14 10-2 24"/>
+     <path d="M150 272 q-16-16-2-28 q16 12 2 28 M302 272 q16-16 2-28 q-16 12-2 28 M454 272 q-16-16-2-28 q16 12 2 28"/>
+    </g>
+    <!-- wooden market crate in foreground -->
+    <g transform="translate(322 266)">
+     <path d="M14 32 L254 32 L242 174 L26 174 Z" fill="#b57a3d" stroke="#15291c" stroke-width="4"/>
+     <g stroke="#15291c" stroke-width="3"><path d="M10 68 H258 M18 112 H250 M24 150 H244 M68 32 L74 174 M132 32 L132 174 M196 32 L190 174"/></g>
+     <g stroke="#e0b478" stroke-width="2" opacity=".6"><path d="M18 40 H250 M22 82 H252"/></g>
+     <!-- produce heaped over the rim -->
+     <circle cx="66" cy="26" r="26" fill="#c45132" stroke="#15291c" stroke-width="3"/>
+     <circle cx="116" cy="16" r="24" fill="#e9a536" stroke="#15291c" stroke-width="3"/>
+     <circle cx="168" cy="22" r="27" fill="#d96b3a" stroke="#15291c" stroke-width="3"/>
+     <circle cx="216" cy="30" r="23" fill="#6aa14d" stroke="#15291c" stroke-width="3"/>
+     <path d="M104 -4 q-20-24-4-34 q20 16 4 34 M170 -2 q22-26 8-36 q-20 14-8 36 M214 8 q18-20 6-30 q-16 12-6 30" fill="#2c6d37" stroke="#15291c" stroke-width="2"/>
+     <rect x="62" y="84" width="146" height="54" fill="#faf7ee" stroke="#15291c" stroke-width="3"/>
+     <text x="135" y="106" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="900" letter-spacing="1" fill="#193726">FIELD &amp; FORK</text>
+     <text x="135" y="126" text-anchor="middle" font-family="Courier New,monospace" font-size="10" font-weight="700" letter-spacing="2" fill="#c45132">HOLLOW VALLEY</text>
+    </g>
+   </svg>
+   <div class="hero-stamp">Thursday delivery<br>Route A 08:30 · Route B 10:45</div>
+  </div>
+ </div>
+
+ <section id="crates"><div class="wrap">
+  <div class="sec-bar"><div><span class="tag">01 / Seasonal box selector</span><h2>Choose your crate</h2></div><p>Three returnable wooden crates, packed from whatever the field gives that week. Pick one to preview the pack and set your weekly share.</p></div>
+  <div class="crate-layout">
+   <div class="crate-picker" id="cratePicker"></div>
+   <div class="crate-display">
+    <div><div class="label" id="displayTag">WEEKLY PACK · SMALL CRATE</div><div id="crateArt"></div></div>
+    <div><h3 id="displayName">The Small Crate</h3><p id="displayDesc"></p></div>
    </div>
   </div>
- </section>
- <section id="delivery" class="notes">
-  <div class="wrap ngrid"><div><p class="sk">On the Road</p><h2>Delivery Notes</h2>
-   <p>Our old blue van leaves the farm at 07:30 on Thursdays. If you are not home, leave a shaded porch or a cool box with a note; the crates are stackable and the driver will text you a photo.</p>
-   <p>We return and wash every crate on Friday afternoons. Please leave last week's empty crate outside your door by Wednesday evening.</p></div>
-   <div style="padding-top:24px"><div class="route">ROUTE A — 08:30–10:30<br>Northside, Mill Quarter, University</div>
-    <div class="route" style="margin-top:10px">ROUTE B — 10:45–12:15<br>River End, Old Town, Southgate</div>
-    <div class="route" style="margin-top:10px">FARM PICKUP — THURSDAY 14:00–18:00<br>Collect at the packing shed and walk the rows</div></div></div>
- </section>
- <section id="subscribe" class="sub">
-  <div class="wrap"><div class="formbox"><p class="sk">Join the Farm</p><h2>Start a Subscription</h2>
-   <form id="sf"><div class="fields">
-    <div><label for="box">Box Size</label><select id="box"><option value="24">The Small Crate — $24/week</option><option value="36" selected>The Field Box — $36/week</option><option value="52">The Harvest Share — $52/week</option></select></div>
-    <div><label for="rhythm">Delivery</label><select id="rhythm"><option>Every Thursday</option><option>Every Other Thursday</option><option>Farm Pickup Thursday</option></select></div>
-    <div><label for="add">Add-Ons</label><select id="add"><option value="0">None</option><option value="7">Half dozen farm eggs — +$7</option><option value="9">Fresh cut flowers — +$9</option></select></div>
-    <div><label for="name">Name</label><input id="name" type="text" placeholder="Your name" required></div>
-    <div style="grid-column:1/-1"><label for="addr">Delivery Address or Pickup Note</label><input id="addr" type="text" placeholder="Street, porch instructions..." required></div>
-   </div><div style="margin-top:18px;font:12px/1.8 'Courier New',monospace;color:var(--green)" id="est"></div>
-   <button class="btn" type="submit" style="margin-top:16px">Sign Up for the Season</button></form>
-   <div id="smsg" role="status"></div>
-  </div></div>
- </section>
+ </div></section>
+
+ <div class="cal-band" id="calendar"><div class="wrap">
+  <div class="sec-bar"><div><span class="tag">02 / What the field is giving</span><h2>Harvest calendar</h2></div><p>Tap a month to see what goes into the crates. Weather moves the dates by a week or two; the rhythm stays the same.</p></div>
+  <div class="months" id="months" role="group" aria-label="Harvest months"></div>
+  <div class="cal-detail"><div><b id="calTitle">APRIL · SPRING GREENS</b><p id="calDesc"></p></div><div class="stamp">Packed Wednesday · Delivered Thursday</div></div>
+ </div></div>
+
+ <section id="subscribe"><div class="wrap">
+  <div class="sec-bar"><div><span class="tag">03 / Membership</span><h2>Start a subscription</h2></div><p>Paying ahead buys seed, compost and labour before the first cut. No lock-in — pause any week with a note.</p></div>
+  <div class="sub-grid">
+   <div class="sub-info">
+    <div><span class="tag">Your weekly share</span><h2>Fresh from river loam.</h2><p>Every crate is washed and returned on Friday. Leave last week's empty box outside by Wednesday evening.</p></div>
+    <div class="est-box"><span>Estimated weekly total</span><div class="big" id="est">$36</div><small id="estNote">The Field Box · 12–15 items · Thursday delivery</small></div>
+    <div class="route-inline">ROUTE A · 08:30–10:30 · Northside, Mill Quarter, University<br>ROUTE B · 10:45–12:15 · River End, Old Town, Southgate<br>FARM PICKUP · Thursday 14:00–18:00 at the packing shed</div>
+   </div>
+   <form class="sub-form" id="sf">
+    <div class="fields">
+     <div class="full"><label for="box">Crate size</label><select id="box"><option value="24">The Small Crate — $24/week</option><option value="36" selected>The Field Box — $36/week</option><option value="52">The Harvest Share — $52/week</option></select></div>
+     <div><label for="rhythm">Delivery rhythm</label><select id="rhythm"><option>Every Thursday</option><option>Every other Thursday</option><option>Farm pickup Thursday</option></select></div>
+     <div><label for="name">Your name</label><input id="name" type="text" placeholder="Name for the crate label" required></div>
+     <div class="full"><label for="addr">Delivery address or pickup note</label><input id="addr" type="text" placeholder="Street, porch shade, gate code…" required></div>
+    </div>
+    <div><label>Add-ons</label><div class="checks">
+     <label class="check"><input type="checkbox" class="addon" value="7"> Farm eggs +$7</label>
+     <label class="check"><input type="checkbox" class="addon" value="9"> Cut flowers +$9</label>
+     <label class="check"><input type="checkbox" class="addon" value="12"> Preserving jar +$12</label>
+    </div></div>
+    <button class="btn" type="submit">Sign up for the season</button>
+    <div id="smsg" role="status"></div>
+   </form>
+  </div>
+ </div></section>
 </main>
-<footer><div class="wrap">
- <div class="fgrid"><div><h4>Field &amp; Fork</h4><p>Hollow Valley Farm<br>River Road, Mile 18<br>Hollow Valley, HV 20410</p></div>
- <div><h4>Farm Shop</h4><p>Open Thursdays 14:00–18:00<br>Saturdays 09:00–13:00<br>Eggs, honey, preserves &amp; flowers</p></div>
- <div><h4>Colophon</h4><p>Set in Georgia &amp; Courier New.</p><p>Crop illustrations drawn in SVG.</p></div></div>
- <div class="fbot"><span>© 2026 Field &amp; Fork · Community Supported Agriculture</span><span>Grown in river loam</span></div>
+<footer id="routes"><div class="wrap">
+ <div class="fgrid">
+  <div><h4>Field &amp; Fork</h4><p>Hollow Valley Farm · River Road, Mile 18<br>Hollow Valley, HV 20410<br>Grown in river loam, no synthetic sprays since 1997.</p></div>
+  <div><h4>Farm shop</h4><p>Thursday 14:00–18:00<br>Saturday 09:00–13:00<br>Eggs, honey, preserves &amp; cut flowers</p></div>
+  <div><h4>Colophon</h4><p>Crates built in the farm workshop from reclaimed pine. Field illustrations drawn in vector.</p></div>
+ </div>
+ <div class="fbot"><span>© 2026 Field &amp; Fork · Community Supported Agriculture</span><span>Packed Wednesday · Delivered Thursday</span></div>
 </div></footer>
 <script>
 (function(){
-  var crops=[
-   {n:'Rainbow Chard',s:'Spring',w:'APR – JUN',c:'#3f7a4a',d:'Cut young and tender all spring; the stems are as good as the leaves.'},
-   {n:'Spring Radish',s:'Spring',w:'APR – MAY',c:'#c34b5a',d:'French breakfast radishes, pulled daily and packed with their greens.'},
-   {n:'Sugar Snap Peas',s:'Spring',w:'MAY – JUN',c:'#6c9c55',d:'Sweet enough to eat straight from the crate on the drive home.'},
-   {n:'Heirloom Tomatoes',s:'Summer',w:'JUL – SEP',c:'#c84937',d:'Six varieties including Brandywine and a small yellow pear that never lasts.'},
-   {n:'Courgette &amp; Blossom',s:'Summer',w:'JUN – AUG',c:'#4e8c48',d:'Picked small, with a handful of blossoms when the mornings are cool.'},
-   {n:'Sweet Corn',s:'Summer',w:'JUL – AUG',c:'#e0b34b',d:'Picked at dawn and delivered the same day for maximum sweetness.'},
-   {n:'Kabocha Squash',s:'Autumn',w:'SEP – NOV',c:'#c47c35',d:'Dense, nutty winter squash that keeps in a cool cupboard for months.'},
-   {n:'Beetroot &amp; Greens',s:'Autumn',w:'SEP – DEC',c:'#8e3f58',d:'Roast the roots, sauté the tops — nothing from this bed goes to waste.'},
-   {n:'Leeks',s:'Autumn',w:'OCT – DEC',c:'#5f8b58',d:'Long white shafts lifted with a fork, washed and trimmed by hand.'},
-   {n:'Kale &amp; Cavolo',s:'Winter',w:'NOV – MAR',c:'#2f6344',d:'Sweeter after the first hard frost; sturdy enough for winter soups.'},
-   {n:'Storage Potatoes',s:'Winter',w:'NOV – APR',c:'#b69058',d:'Waxy Charlotte and floury Maris Piper, cured in the root cellar.'},
-   {n:'Winter Carrots',s:'Winter',w:'DEC – MAR',c:'#d27a3a',d:'Left in the ground under straw until needed, for a clean, earthy sweetness.'}
+  var crates=[
+    {n:'The Small Crate',tag:'FOR ONE OR TWO',price:24,count:8,items:['8–10 seasonal items','Small bunch of herbs','Recipe card'],desc:'Enough vegetables for three or four meals, with herbs and a handwritten recipe card tucked under the lid.',cols:['#c45132','#e9a536','#6aa14d','#d96b3a']},
+    {n:'The Field Box',tag:'MOST POPULAR · FAMILY',price:36,count:14,items:['12–15 seasonal items','First pick of extras','Open day invitation'],desc:'A generous mix of roots, greens, fruiting crops and storage vegetables for a household of four.',cols:['#e9a536','#c45132','#6aa14d','#e9a536','#d96b3a','#8e3f58']},
+    {n:'The Harvest Share',tag:'FOR COOKS & BIG TABLES',price:52,count:20,items:['18+ items · two crates','Monthly preserving jar','Priority winter storage'],desc:'Two crates with bulk storage crops, cut flowers when in season, and extras from the preserving kitchen.',cols:['#c45132','#6aa14d','#e9a536','#8e3f58','#d96b3a','#3b7a43']}
   ];
-  var season='ALL';
-  function icon(c){return '<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="none" stroke="'+c+'" stroke-width="2"/><path d="M30 12 Q46 26 30 48 Q14 26 30 12Z" fill="'+c+'" opacity=".85"/><path d="M30 14 V46" stroke="#fffdf6" stroke-width="1.5"/></svg>'}
-  function render(){
-    var list=crops.filter(function(x){return season==='ALL'||x.s===season});
-    document.getElementById('harvestgrid').innerHTML=list.map(function(x){return '<article class="crop">'+icon(x.c)+'<h3>'+x.n+'</h3><div class="w">'+x.s+' · '+x.w+'</div><p>'+x.d+'</p></article>'}).join('');
+  var months=[
+    {m:'APR',name:'April',c:'#6aa14d',lead:'Spring greens',desc:'Rainbow chard, spring radish, young spinach, first herbs and radicchio from the cold frames.'},
+    {m:'MAY',name:'May',c:'#8ebf52',lead:'Peas & salad',desc:'Sugar snap peas, butterhead lettuce, radishes, spring onions and the first curly kale.'},
+    {m:'JUN',name:'June',c:'#4f9c4a',lead:'Early summer',desc:'Courgettes with blossoms, broad beans, new potatoes, chard and bunches of dill.'},
+    {m:'JUL',name:'July',c:'#e9a536',lead:'Fruiting crops',desc:'Heirloom tomatoes, sweet corn, cucumbers, runners beans and the first sweet peppers.'},
+    {m:'AUG',name:'August',c:'#c45132',lead:'Peak harvest',desc:'Tomatoes by the tray, sweetcorn picked at dawn, courgettes, aubergine and basil.'},
+    {m:'SEP',name:'September',c:'#d58836',lead:'Squash & roots',desc:'Kabocha squash, beetroot, leeks, late tomatoes, apples and the first winter greens.'},
+    {m:'OCT',name:'October',c:'#8e3f58',lead:'Autumn store',desc:'Beetroot and greens, leeks, carrots, kale, winter squash and stored onions.'},
+    {m:'NOV',name:'November',c:'#3b7a43',lead:'Winter beds',desc:'Kale and cavolo, storage potatoes, winter carrots under straw and the last of the squash.'}
+  ];
+  var sel=1,activeMonth=0;
+  function crateArt(c){
+    var s='<svg viewBox="0 0 360 190" role="img" aria-label="Market crate packed with seasonal vegetables">';
+    s+='<rect x="0" y="0" width="360" height="190" fill="#244930"/>';
+    s+='<path d="M0 150 H360" stroke="#4e7a52" stroke-width="2"/>';
+    var pts=[[52,54],[94,42],[136,50],[178,38],[220,48],[262,40],[304,52],[72,82],[116,74],[160,80],[204,72],[248,80],[292,74],[332,84],[50,104],[94,98],[138,104],[182,96],[226,102],[270,96]];
+    for(var i=0;i<c.count;i++){
+      var p=pts[i%pts.length],row=Math.floor(i/pts.length),x=p[0]+(row?14:0),y=p[1]+row*14,r=15+(i%3)*3;
+      s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c.cols[i%c.cols.length]+'" stroke="#102619" stroke-width="2"/>';
+      if(i%3===0)s+='<path d="M'+(x-2)+' '+(y-r+2)+' q-12-14-2-22 q12 10 2 22" fill="#6aa14d" stroke="#102619" stroke-width="1.5"/>';
+    }
+    s+='<path d="M18 108 L342 108 L330 178 L30 178 Z" fill="#b57a3d" stroke="#102619" stroke-width="3"/>';
+    s+='<g stroke="#102619" stroke-width="2.5"><path d="M22 132 H338 M26 156 H334 M86 108 L92 178 M180 108 V178 M274 108 L268 178"/></g>';
+    s+='<rect x="96" y="126" width="168" height="38" fill="#faf7ee" stroke="#102619" stroke-width="2.5"/>';
+    s+='<text x="180" y="143" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="900" fill="#193726">'+c.n.toUpperCase()+'</text>';
+    s+='<text x="180" y="157" text-anchor="middle" font-family="Courier New,monospace" font-size="9" font-weight="700" letter-spacing="1.5" fill="#c45132">THURSDAY · $'+c.price+'/WEEK</text>';
+    return s+='</svg>';
   }
-  document.querySelectorAll('.sbtn').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.sbtn').forEach(function(x){x.classList.remove('on')});b.classList.add('on');season=b.getAttribute('data-s');render()})});
-  function est(){var t=Number(document.getElementById('box').value)+Number(document.getElementById('add').value);document.getElementById('est').textContent='ESTIMATED WEEKLY SHARE: $'+t+'.00 · First delivery Thursday, 07:30–12:15.'}
-  document.getElementById('box').addEventListener('change',est);document.getElementById('add').addEventListener('change',est);
-  document.querySelectorAll('[data-box]').forEach(function(b){b.addEventListener('click',function(){
-    var opts=document.getElementById('box').options,v=b.getAttribute('data-box');
-    for(var i=0;i<opts.length;i++){if(opts[i].text.indexOf(v)>-1){document.getElementById('box').selectedIndex=i;break}}
-    document.querySelectorAll('[data-box]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');est();
-    document.getElementById('subscribe').scrollIntoView({behavior:'smooth'});
-  })});
+  function renderCrates(){
+    document.getElementById('cratePicker').innerHTML=crates.map(function(c,i){
+      return '<button class="crate'+(sel===i?' on':'')+'" data-c="'+i+'"><div class="size">'+c.tag+'</div><b>'+c.n+'</b><div class="price">$'+c.price+' <small>/ WEEK</small></div><ul>'+c.items.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="choose">'+(sel===i?'Selected':'Choose crate')+'</div></button>';
+    }).join('');
+    var c=crates[sel];
+    document.getElementById('displayTag').textContent='WEEKLY PACK · '+c.n.toUpperCase();
+    document.getElementById('crateArt').innerHTML=crateArt(c);
+    document.getElementById('displayName').textContent=c.n;
+    document.getElementById('displayDesc').textContent=c.desc;
+    document.querySelectorAll('.crate').forEach(function(b){b.addEventListener('click',function(){
+      sel=Number(b.getAttribute('data-c'));
+      document.getElementById('box').selectedIndex=sel;
+      renderCrates();estimate();
+    })});
+  }
+  function renderMonths(){
+    document.getElementById('months').innerHTML=months.map(function(m,i){
+      return '<button class="month'+(activeMonth===i?' on':'')+'" data-m="'+i+'" style="--c:'+m.c+'"><span class="m">'+m.m+'</span><span class="swatch"></span><b>'+m.lead+'</b><small>'+(m.desc.split(',').slice(0,2).join(', '))+'</small></button>';
+    }).join('');
+    document.getElementById('calTitle').textContent=months[activeMonth].name.toUpperCase()+' · '+months[activeMonth].lead.toUpperCase();
+    document.getElementById('calDesc').textContent=months[activeMonth].desc;
+    document.querySelectorAll('.month').forEach(function(b){b.addEventListener('click',function(){activeMonth=Number(b.getAttribute('data-m'));renderMonths()})});
+  }
+  function estimate(){
+    var c=Number(document.getElementById('box').value),add=0,names=[];
+    document.querySelectorAll('.addon').forEach(function(x){if(x.checked){add+=Number(x.value);names.push(x.parentNode.textContent.trim())}});
+    var total=c+add;
+    document.getElementById('est').textContent='$'+total;
+    document.getElementById('estNote').textContent=crates[document.getElementById('box').selectedIndex].n+' · '+crates[document.getElementById('box').selectedIndex].items[0]+(names.length?' · + '+names.join(', '):'')+' · Thursday delivery';
+    sel=document.getElementById('box').selectedIndex;renderCrates();
+  }
+  document.getElementById('box').addEventListener('change',estimate);
+  document.querySelectorAll('.addon').forEach(function(x){x.addEventListener('change',estimate)});
   document.getElementById('sf').addEventListener('submit',function(e){
-    e.preventDefault();var m=document.getElementById('smsg');m.classList.add('show');
-    m.textContent='Welcome to the farm, '+document.getElementById('name').value.trim()+'. Your '+document.getElementById('box').options[document.getElementById('box').selectedIndex].text.split(' — ')[0]+' is on the list for Thursday.';
+    e.preventDefault();
+    var m=document.getElementById('smsg');m.classList.add('show');
+    m.textContent='Welcome to the farm, '+document.getElementById('name').value.trim()+'. Your '+crates[document.getElementById('box').selectedIndex].n+' ('+document.getElementById('est').textContent+'/week, '+document.getElementById('rhythm').value+') is on the list for Thursday.';
   });
-  render();est();
+  renderMonths();estimate();
 })();
 </script>
 </body>

@@ -5,277 +5,227 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rose &amp; Resin</title>
 <style>
-:root{--parch:#f7f1e8;--paper:#fffaf2;--ink:#3b2d2a;--rose:#a65e60;--rose-lt:#e5c9c5;--amber:#b98245;--sage:#7c8474;--line:#dfd2c2;}
+:root{--plum:#230e1f;--plum2:#34142c;--rose:#d97f9a;--rose2:#f0c2c9;--amber:#e0a265;--pink:#f4ded8;--ink:#2d1326;--mute:#c39fae}
 *{box-sizing:border-box}
-body{margin:0;background:var(--parch);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.65}
+html,body{margin:0;background:var(--plum);color:var(--pink);font-family:Georgia,"Times New Roman",serif;line-height:1.55;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-button,input{font:inherit}
-.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
-.cap{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.24em;text-transform:uppercase}
-header{border-bottom:1px solid var(--line);background:var(--parch);position:sticky;top:0;z-index:20}
-.hrow{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:72px;flex-wrap:wrap}
-.logo{font-size:21px;font-style:italic;letter-spacing:.02em;font-weight:400}
-.logo b{font-style:normal;font-weight:400;letter-spacing:.2em;font-size:11px;font-family:Arial,Helvetica,sans-serif;text-transform:uppercase;display:block;color:var(--rose)}
-nav{display:flex;gap:22px;flex-wrap:wrap}
-nav a{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:5px 0;border-bottom:1px solid transparent}
-nav a:hover{border-color:var(--rose);color:var(--rose)}
-.hero{background:radial-gradient(ellipse at 72% 34%,#f3dfd4 0%,var(--parch) 62%);padding:clamp(44px,6vw,84px) 0 clamp(50px,6vw,80px);border-bottom:1px solid var(--line)}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,5vw,70px);align-items:center}
-.eyebrow{color:var(--rose);margin-bottom:18px}
-h1{font-size:clamp(44px,6.6vw,82px);font-weight:400;line-height:1.03;margin:0 0 14px;letter-spacing:-.02em}
-h1 em{font-style:italic;color:var(--rose)}
-.dek{font-size:17px;max-width:44ch;color:#5b4a46;margin:0 0 26px}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-.btn{background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:12px 22px;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:.2s}
-.btn:hover{background:var(--rose);border-color:var(--rose)}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn.ghost:hover{color:var(--paper)}
-.bottle-wrap{display:grid;place-items:center;position:relative;min-height:340px}
-.bottle-wrap:before{content:"";position:absolute;width:min(80%,320px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f0d8cd 0%,rgba(240,216,205,0) 68%)}
-.bottle{width:min(100%,290px);height:auto;position:relative;filter:drop-shadow(0 18px 24px rgba(90,60,45,.14))}
-.hero-foot{display:flex;gap:clamp(18px,4vw,52px);flex-wrap:wrap;margin-top:36px;border-top:1px solid var(--line);padding-top:20px}
-.hero-foot div span{display:block;color:var(--rose);margin-bottom:4px}
-.hero-foot div strong{font-weight:400;font-size:15px}
-section{padding:clamp(50px,6vw,86px) 0}
-.sec-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:34px;border-bottom:1px solid var(--line);padding-bottom:16px;flex-wrap:wrap}
-.sec-top h2{font-size:clamp(28px,4vw,46px);font-weight:400;line-height:1.1;margin:8px 0 0}
-.sec-top .cap{color:var(--rose)}
-.pyramid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);align-items:end}
-.tier{border:1px solid var(--line);background:var(--paper);padding:22px;position:relative}
-.tier:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--tier-color)}
-.tier .cap{color:var(--tier-color)}
-.tier h3{font-size:24px;font-weight:400;margin:12px 0 4px}
-.tier .pct{font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:.14em;color:var(--sage);margin-bottom:14px}
-.tier ul{list-style:none;padding:0;margin:0;font-size:14px}
-.tier li{padding:8px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
-.tier li span{color:#7a6863;font-size:12px;font-style:italic}
-.tier p{font-size:13px;color:#6d5b56;margin:14px 0 0}
-.discovery{background:#efe5d8;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.disc-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(26px,5vw,64px)}
-.vials{display:flex;flex-direction:column;gap:10px}
-.vial{display:flex;gap:16px;align-items:center;border:1px solid var(--line);background:var(--paper);padding:14px 16px;cursor:pointer;transition:border-color .2s,transform .2s;text-align:left;width:100%}
-.vial:hover{transform:translateX(3px)}
-.vial.sel{border-color:var(--rose);box-shadow:inset 3px 0 0 var(--rose)}
-.vial svg{width:26px;height:58px;flex:none}
-.vial b{display:block;font-weight:400;font-size:17px}
-.vial small{display:block;font-size:12px;color:#7a6863;margin-top:2px}
-.vial .tick{margin-left:auto;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
-.bundle{border:1px solid var(--rose);background:var(--paper);padding:clamp(20px,3vw,30px)}
-.bundle h3{font-size:27px;font-weight:400;margin:8px 0 10px}
-.bundle p{font-size:14px;color:#6c5a55}
-.bundle-list{border-top:1px solid var(--line);margin:18px 0}
-.bundle-list div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
-.bundle-total{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;margin-bottom:18px}
-.bundle-total strong{font-size:24px;font-weight:400;color:var(--rose)}
-.finder{background:var(--ink);color:var(--parch)}
-.finder .sec-top{border-color:#5f4c47}
-.finder .sec-top .cap{color:#e3b6b2}
-.finder-intro{max-width:60ch;font-size:16px;color:#d7c8c1;margin:0 0 30px}
-.q{border-top:1px solid #5f4c47;padding:22px 0}
-.q h3{font-size:22px;font-weight:400;margin:0 0 14px}
-.opts{display:flex;gap:10px;flex-wrap:wrap}
-.opt{border:1px solid #6b5752;background:transparent;color:var(--parch);padding:10px 16px;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:.1em;cursor:pointer}
-.opt:hover{border-color:#e3b6b2}
-.opt.sel{background:#e3b6b2;border-color:#e3b6b2;color:var(--ink)}
-.result{margin-top:28px;border:1px solid #e3b6b2;padding:24px;background:#493834;display:none}
-.result.show{display:block}
-.result h3{font-size:26px;font-weight:400;margin:4px 0 8px;color:#f2d8d4}
-.result p{font-size:14px;color:#d8c9c2;margin:0 0 12px}
-.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,58px);align-items:start}
-.story-grid p{font-size:15px;color:#5d4d49;margin:0 0 16px}
-.story-grid h3{font-size:23px;font-weight:400;margin:0 0 10px}
-.atelier-note{border-left:2px solid var(--amber);padding-left:18px;font-style:italic;color:#7a6359}
-footer{background:#2e2321;color:#cbbcB5;padding:48px 0 26px}
-.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;padding-bottom:28px;border-bottom:1px solid #584642}
-footer h4{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#e3b6b2;font-weight:400;margin:0 0 12px}
-footer p,footer li{font-size:12px;margin:0 0 7px;color:#bbaaa3}
-footer ul{list-style:none;padding:0;margin:0}
-.foot-b{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:18px;font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#9b8882}
-@media(max-width:860px){.hero-grid,.disc-grid,.story-grid{grid-template-columns:1fr}.pyramid{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){nav{gap:14px}.foot-grid{grid-template-columns:1fr}.bottle-wrap{min-height:260px}.opt{padding:8px 12px}}
+button{font:inherit;cursor:pointer}
+.mono{font-family:"Courier New",monospace;letter-spacing:.18em;text-transform:uppercase}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 30px;border-bottom:1px solid rgba(240,194,201,.28);flex-wrap:wrap}
+.brand{font-size:18px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.brand small{display:block;font:9px/1.4 "Courier New",monospace;letter-spacing:.22em;color:var(--rose);text-transform:uppercase;font-weight:400}
+nav{display:flex;gap:20px;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;flex-wrap:wrap}
+nav a:hover{color:var(--rose)}
+.mast{padding:24px 30px 14px;max-width:1180px;margin:0 auto}
+.mastgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:end}
+.eyebrow{font:10px/1 "Courier New",monospace;letter-spacing:.26em;color:var(--amber);text-transform:uppercase}
+h1{font-size:clamp(54px,8.2vw,112px);font-weight:400;line-height:.84;letter-spacing:-.05em;margin:12px 0 0;color:var(--pink)}
+h1 span{display:block;color:var(--rose)}
+h1 em{font-style:italic;color:var(--amber);font-weight:400}
+.mast p{font-size:14px;color:#d9b6c2;max-width:40ch;margin:0 0 8px}
+.mast .facts{font:10px/1.6 "Courier New",monospace;letter-spacing:.16em;color:var(--rose2);text-transform:uppercase;border-top:1px solid rgba(240,194,201,.35);padding-top:10px}
+.pyramid{position:relative;height:326px;margin-top:14px;border-top:1px solid rgba(240,194,201,.3);border-bottom:1px solid rgba(240,194,201,.3);overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#431a38,#230e1f 68%)}
+.pyrsvg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pband{cursor:pointer;transition:filter .2s;opacity:.92}
+.pband.on{opacity:1;filter:brightness(1.08)}
+.pylabels{position:absolute;inset:0;pointer-events:none}
+.binfo{position:absolute;left:8%;right:8%;display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:#2a0f24;background:transparent;border:0;padding:0;text-align:left;pointer-events:auto;cursor:pointer}
+.binfo:hover b{text-decoration:underline}
+.binfo .lbl{font:10px/1.6 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;font-weight:700;display:block}
+.binfo b{display:block;font-family:Georgia,serif;font-size:clamp(21px,2.6vw,32px);font-weight:400;letter-spacing:0}
+.binfo .pct{font:10px/1.5 "Courier New",monospace;letter-spacing:.16em;font-weight:700;white-space:nowrap}
+.notesbar{max-width:1180px;margin:0 auto;padding:26px 30px;display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:start;border-bottom:1px solid rgba(240,194,201,.28)}
+.notesbar .k{font:10px/1 "Courier New",monospace;letter-spacing:.22em;color:var(--amber);text-transform:uppercase}
+.notesbar h2{font-size:28px;font-weight:400;margin:10px 0 0;color:var(--rose2)}
+#bandDetail{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.nd{border-left:1px solid rgba(240,194,201,.4);padding-left:12px}
+.nd b{display:block;font-size:15px;font-weight:400;color:var(--pink)}
+.nd span{font:10px/1.5 "Courier New",monospace;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.nd p{font-size:12px;color:#d2aeb9;margin:6px 0 0}
+section{padding:64px 30px;border-bottom:1px solid rgba(240,194,201,.25)}
+.wrap{max-width:1180px;margin:0 auto}
+.shead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+h2.big{font-size:clamp(32px,4.4vw,52px);font-weight:400;line-height:1.06;margin:10px 0 0;color:var(--pink)}
+.shead p{font-size:13px;color:#cda9b7;max-width:42ch;margin:0}
+.discovery{background:var(--plum2)}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:rgba(240,194,201,.28);border:1px solid rgba(240,194,201,.3)}
+.vial{border:0;background:#2a1124;padding:20px 14px;text-align:center;color:var(--pink);display:flex;flex-direction:column;align-items:center;gap:10px;transition:background .2s,transform .2s}
+.vial:hover{background:#3d1833}
+.vial.on{background:linear-gradient(180deg,rgba(217,127,154,.35),#2a1124);box-shadow:inset 0 4px 0 var(--rose)}
+.vial svg{height:96px;width:44px}
+.vial b{font-size:15px;font-weight:400;line-height:1.2}
+.vial small{font:9px/1.5 "Courier New",monospace;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.vial .mark{font:9px/1 "Courier New",monospace;letter-spacing:.18em;color:var(--rose2);border:1px solid rgba(240,194,201,.4);padding:5px 9px;text-transform:uppercase}
+.vial.on .mark{background:var(--rose);border-color:var(--rose);color:var(--plum);font-weight:700}
+.bundle{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap;margin-top:20px;padding:18px 22px;border:1px solid rgba(224,162,101,.55);background:rgba(35,14,31,.75)}
+.bundle .txt{font:11px/1.7 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--rose2)}
+.bundle b{font-family:Georgia,serif;font-size:28px;font-weight:400;color:var(--amber);letter-spacing:0;text-transform:none}
+.btn{border:1px solid var(--rose);background:var(--rose);color:var(--plum);padding:12px 22px;font:10px/1 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.btn:hover{background:var(--amber);border-color:var(--amber)}
+#bmsg{font:11px/1.7 "Courier New",monospace;color:var(--rose2);margin:12px 0 0;min-height:16px}
+.finder{background:linear-gradient(135deg,#5c2348,#2b1025)}
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.q{border-top:2px solid rgba(240,194,201,.5);padding-top:16px}
+.q h3{font-size:18px;font-weight:400;margin:0 0 14px;color:var(--pink)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{border:1px solid rgba(240,194,201,.4);background:transparent;color:var(--pink);padding:10px 13px;text-align:left;font:11px/1.4 "Courier New",monospace}
+.opt.on{background:var(--rose2);border-color:var(--rose2);color:var(--plum);font-weight:700}
+.result{margin-top:26px;border:1px solid var(--amber);padding:20px 24px;display:none;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:rgba(35,14,31,.6)}
+.result.show{display:flex}
+.result h3{font-size:26px;font-weight:400;margin:6px 0 4px;color:var(--amber)}
+.result p{font-size:13px;color:#e2c4cf;margin:0;max-width:60ch}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.story p{font-size:14.5px;color:#d9b6c2;margin:0 0 14px}
+.story h3{font-size:24px;font-weight:400;color:var(--pink);margin:0 0 12px}
+.quote{font-style:italic;font-size:22px;line-height:1.45;color:var(--rose2);border-left:3px solid var(--amber);padding-left:20px}
+footer{background:#180817;padding:36px 30px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font:10px/1.8 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;color:#b18c9c}
+footer b{display:block;color:var(--amber);margin-bottom:5px;letter-spacing:.22em}
+footer a:hover{color:var(--rose)}
+@media(max-width:980px){.mastgrid,.story{grid-template-columns:1fr;gap:22px}.strip{grid-template-columns:repeat(3,1fr)}.qs,.notesbar{grid-template-columns:1fr}#bandDetail{grid-template-columns:1fr 1fr}.pyramid{height:380px}}
+@media(max-width:600px){
+  header{padding:14px 16px}nav{gap:11px;font-size:9px}.mast{padding:32px 16px 18px}h1{font-size:58px}
+  .pyramid{height:340px;margin-top:16px}.band .blabel{top:28%}.band .bpct{top:32%;right:4%}
+  .notesbar,section,footer{padding-left:16px;padding-right:16px}
+  .strip{grid-template-columns:1fr 1fr}.vial{padding:14px 8px}.vial svg{height:72px}
+  #bandDetail{grid-template-columns:1fr}.story{gap:20px}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap hrow">
-  <a class="logo" href="#top">Rose &amp; Resin<b>Parfumerie · Grasse</b></a>
-  <nav><a href="#notes">The notes</a><a href="#discovery">Discovery set</a><a href="#finder">Scent finder</a><a href="#atelier">Atelier</a></nav>
-</div></header>
-
+<header>
+  <a class="brand" href="#top">Rose &amp; Resin<small>EXTRAIT DE PARFUM · GRASSE</small></a>
+  <nav><a href="#pyramid">Notes Pyramid</a><a href="#discovery">Discovery Set</a><a href="#finder">Scent Finder</a><a href="#atelier">Atelier</a></nav>
+</header>
 <main id="top">
-<section class="hero"><div class="wrap">
-  <div class="hero-grid">
-    <div>
-      <div class="eyebrow cap">Extrait de parfum · No. 03 · 50 ml</div>
-      <h1>Rose &amp; <em>Resin</em></h1>
-      <p class="dek">A slow, warm floral built around Damask rose absolue and the ambered breath of labdanum. It opens like a courtyard at dusk and stays on the skin until morning.</p>
-      <div class="actions"><a class="btn" href="#discovery">Build a discovery set</a><a class="btn ghost" href="#notes">Read the notes</a></div>
-      <div class="hero-foot">
-        <div><span class="cap">Concentration</span><strong>24% extrait</strong></div>
-        <div><span class="cap">Longevity</span><strong>10–14 hours</strong></div>
-        <div><span class="cap">Flacon</span><strong>Hand-filled, 50 ml</strong></div>
-        <div><span class="cap">Price</span><strong>€ 168</strong></div>
+  <div class="mast">
+    <div class="mastgrid">
+      <div><div class="eyebrow">ATELIER DE PARFUMERIE · NO. 03 · 24% EXTRAIT</div><h1>ROSE <span>&amp;</span> <em>RESIN</em></h1></div>
+      <div><p>Damask rose absolue held against warm labdanum resin. It opens like a courtyard at dusk, settles into leather and honeyed petal, and stays on the skin until morning.</p><div class="facts">GRASSE · FRANCE &nbsp;·&nbsp; 50 ML · € 168<br>MACERATED 12 WEEKS · HAND-FILLED</div></div>
+    </div>
+  </div>
+  <section class="pyramid" id="pyramid" aria-label="Fragrance notes pyramid of overlapping translucent colour bands">
+    <svg class="pyrsvg" viewBox="0 0 1200 326" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f5d8d6"/><stop offset=".55" stop-color="#eec1c9"/><stop offset="1" stop-color="#f5d8cf"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e69bb0"/><stop offset=".5" stop-color="#f0b4c1"/><stop offset="1" stop-color="#d98aa4"/></linearGradient>
+        <linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8b885"/><stop offset=".5" stop-color="#f4cfa1"/><stop offset="1" stop-color="#d8a06e"/></linearGradient>
+      </defs>
+      <path class="pband on" data-band="0" d="M96 0 H1104 L1200 124 H0Z" fill="url(#g1)"/>
+      <path class="pband" data-band="1" d="M0 116 H1200 L1164 236 H36Z" fill="url(#g2)"/>
+      <path class="pband" data-band="2" d="M36 228 H1164 L1104 326 H96Z" fill="url(#g3)"/>
+    </svg>
+    <div class="pylabels">
+      <button class="binfo" data-band="0" style="top:13%" type="button"><div><span class="lbl">TOP · 0–20 MIN</span><b>First light</b></div><span class="pct">22% OF FORMULA</span></button>
+      <button class="binfo" data-band="1" style="top:46%" type="button"><div><span class="lbl">HEART · 20 MIN–4 HRS</span><b>The rose garden</b></div><span class="pct">41% OF FORMULA</span></button>
+      <button class="binfo" data-band="2" style="top:79%" type="button"><div><span class="lbl">BASE · 4–14 HRS</span><b>Warm residue</b></div><span class="pct">37% OF FORMULA</span></button>
+    </div>
+  </section>
+  <div class="notesbar">
+    <div><div class="k" id="bandK">TOP MOVEMENT · 22%</div><h2 id="bandTitle">First light</h2><p id="bandCopy" style="font-size:12.5px;color:#cda9b7;margin:10px 0 0">A cool, slightly sharp opening that lifts the rose rather than competing with it.</p></div>
+    <div id="bandDetail"></div>
+  </div>
+  <section class="discovery" id="discovery">
+    <div class="wrap">
+      <div class="shead"><div><div class="mono" style="color:var(--amber)">DISCOVERY SET · 2 ML VIALS</div><h2 class="big">Choose three to try.</h2></div><p>Select any three 2 ml spray vials. The € 18 set cost is credited toward your first full-size flacon.</p></div>
+      <div class="strip" id="vials"></div>
+      <div class="bundle">
+        <div class="txt"><div id="selNames" style="margin-bottom:6px">Rose &amp; Resin · Vetiver Noir · Fig &amp; Salt</div><span id="selCount">3 VIALS SELECTED · LETTERPRESS SLEEVE INCLUDED</span></div>
+        <b id="selPrice">€ 18</b>
+        <button class="btn" id="reserveBtn" type="button">Reserve this set</button>
       </div>
+      <p id="bmsg" role="status"></p>
     </div>
-    <div class="bottle-wrap">
-      <svg class="bottle" viewBox="0 0 260 400" role="img" aria-label="Rose and Resin perfume bottle illustration">
-        <defs><linearGradient id="juice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7b28f"/><stop offset="1" stop-color="#a95f4a"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffaf2" stop-opacity=".72"/><stop offset=".2" stop-color="#fffaf2" stop-opacity=".12"/><stop offset=".85" stop-color="#c1a695" stop-opacity=".25"/><stop offset="1" stop-color="#8d7263" stop-opacity=".4"/></linearGradient></defs>
-        <rect x="107" y="24" width="46" height="42" rx="4" fill="#3b2d2a"/>
-        <rect x="112" y="66" width="36" height="32" fill="#c9a97a"/>
-        <rect x="96" y="96" width="68" height="22" rx="4" fill="#e3d4c0" stroke="#b99f83"/>
-        <rect x="48" y="116" width="164" height="248" rx="14" fill="url(#juice)" stroke="#c7a98f" stroke-width="2"/>
-        <rect x="48" y="116" width="164" height="248" rx="14" fill="url(#glass)"/>
-        <path d="M60 130 L60 350" stroke="#fffaf2" stroke-width="5" opacity=".5" stroke-linecap="round"/>
-        <rect x="76" y="192" width="108" height="112" fill="#f7f1e8" stroke="#c7a98f" stroke-width="1"/>
-        <text x="130" y="222" text-anchor="middle" fill="#3b2d2a" font-family="Georgia,serif" font-size="13" letter-spacing="2">ROSE</text>
-        <text x="130" y="240" text-anchor="middle" fill="#a65e60" font-family="Georgia,serif" font-size="11" font-style="italic">&amp;</text>
-        <text x="130" y="258" text-anchor="middle" fill="#3b2d2a" font-family="Georgia,serif" font-size="13" letter-spacing="2">RESIN</text>
-        <line x1="94" y1="270" x2="166" y2="270" stroke="#b98245" stroke-width=".8"/>
-        <text x="130" y="285" text-anchor="middle" fill="#7a6863" font-family="Arial,sans-serif" font-size="7" letter-spacing="3">NO. 03 · GRASSE</text>
-        <text x="130" y="370" text-anchor="middle" fill="#7a6863" font-family="Arial,sans-serif" font-size="7" letter-spacing="3">EXTRAIT DE PARFUM · 50 ML</text>
-      </svg>
+  </section>
+  <section class="finder" id="finder">
+    <div class="wrap">
+      <div class="shead"><div><div class="mono" style="color:var(--amber)">A SHORT CONSULTATION</div><h2 class="big">Find your scent.</h2></div><p>Answer as you would describe a place you would rather be. We will suggest one of five compositions.</p></div>
+      <div class="qs">
+        <div class="q" data-q="0"><h3>1. Which hour feels most like yours?</h3><div class="opts"><button class="opt" type="button" data-v="rose">Early morning, windows open</button><button class="opt" type="button" data-v="fig">Afternoon, strong sun</button><button class="opt" type="button" data-v="tabac">After dinner, lamps low</button><button class="opt" type="button" data-v="vetiver">Late night, rain outside</button></div></div>
+        <div class="q" data-q="1"><h3>2. Which texture do you reach for?</h3><div class="opts"><button class="opt" type="button" data-v="neroli">Clean linen</button><button class="opt" type="button" data-v="rose">Worn velvet</button><button class="opt" type="button" data-v="vetiver">Rough wool</button><button class="opt" type="button" data-v="tabac">Polished wood</button></div></div>
+        <div class="q" data-q="2"><h3>3. How close should it sit?</h3><div class="opts"><button class="opt" type="button" data-v="fig">A fresh halo around me</button><button class="opt" type="button" data-v="neroli">Close, like skin</button><button class="opt" type="button" data-v="rose">Noticeable when I pass</button><button class="opt" type="button" data-v="vetiver">A room remembers me</button></div></div>
+      </div>
+      <div class="result" id="result"><div><div class="mono" style="color:var(--amber)">YOUR RECOMMENDATION</div><h3 id="recName"></h3><p id="recCopy"></p></div><button class="btn" id="addRec" type="button">Add to discovery set</button></div>
     </div>
-  </div>
-</div></section>
-
-<section id="notes"><div class="wrap">
-  <div class="sec-top"><div><span class="cap">01 / Olfactory architecture</span><h2>The notes pyramid</h2></div><p style="font-size:13px;color:#7a6863;max-width:32ch;margin:0">Composed in three movements, macerated for twelve weeks in dark glass before filling.</p></div>
-  <div class="pyramid">
-    <div class="tier" style="--tier-color:#7c8474"><span class="cap">Top · 0–20 min</span><h3>First light</h3><div class="pct">22% OF THE FORMULA</div>
-      <ul><li>Bitter orange peel <span>Calabria</span></li><li>Pink pepper <span>Réunion</span></li><li>Cardamom seed <span>Guatemala</span></li><li>Blackcurrant bud <span>Burgundy</span></li></ul>
-      <p>A cool, slightly sharp opening that lifts the rose rather than competing with it.</p>
+  </section>
+  <section id="atelier">
+    <div class="wrap story">
+      <div><div class="mono" style="color:var(--amber)">THE HOUSE · EST. 2011</div><h3 style="margin-top:14px">Mixed by hand in Grasse.</h3><p>Rose &amp; Resin is a two-person perfumery tucked into a former tannery on the edge of Grasse. We buy small lots from growers we know by name and compose in 500 ml batches, macerating each formula in a cellar for at least twelve weeks before a single flacon is filled.</p><p>Nothing is accelerated. The rose absolue is diluted and rested twice; the labdanum is warmed gently to release its amber notes before it meets the floral heart.</p></div>
+      <div><div class="mono" style="color:var(--amber)">NOTE FROM THE PERFUMER</div><blockquote class="quote" style="margin-top:14px">“The mistake people make with rose is making it sweet. A real rose has a green stem, a dust on the petal, and a shade of leather underneath. That is what the resin is there to hold.”</blockquote><p style="margin-top:18px;font:11px/1.6 'Courier New',monospace;letter-spacing:.16em;color:var(--mute)">— CAMILLE ARNAUD, COMPOSER</p></div>
     </div>
-    <div class="tier" style="--tier-color:#a65e60"><span class="cap">Heart · 20 min–4 hrs</span><h3>The rose garden</h3><div class="pct">41% OF THE FORMULA</div>
-      <ul><li>Damask rose absolue <span>Isparta</span></li><li>Centifolia rose <span>Grasse</span></li><li>Orris butter <span>Florence, 3 yrs</span></li><li>Clove bud <span>Madagascar</span></li></ul>
-      <p>Three rose harvests blended by hand: honeyed, powdered, and faintly green.</p>
-    </div>
-    <div class="tier" style="--tier-color:#b98245"><span class="cap">Base · 4–14 hrs</span><h3>Warm residue</h3><div class="pct">37% OF THE FORMULA</div>
-      <ul><li>Labdanum resin <span>Andalusia</span></li><li>Frankincense <span>Oman</span></li><li>Guaiac wood <span>Paraguay</span></li><li>White musk <span>Soft, skin-close</span></li></ul>
-      <p>Ambered, balsamic and quietly smoky; the part people remember the next day.</p>
-    </div>
-  </div>
-</div></section>
-
-<section class="discovery" id="discovery"><div class="wrap">
-  <div class="sec-top"><div><span class="cap">02 / Try before committing</span><h2>Build a discovery set</h2></div><p style="font-size:13px;color:#7a6863;max-width:32ch;margin:0">Choose three 2 ml vials. The € 18 cost is credited toward your first full bottle.</p></div>
-  <div class="disc-grid">
-    <div class="vials" id="vials">
-      <button class="vial sel" type="button" data-id="r" data-name="Rose &amp; Resin" data-note="Damask rose, labdanum, orris" data-price="18"><svg viewBox="0 0 26 58"><rect x="8" y="2" width="10" height="10" rx="2" fill="#3b2d2a"/><rect x="3" y="14" width="20" height="42" rx="3" fill="#d9a48f" stroke="#8e6d60"/><rect x="5" y="26" width="16" height="20" fill="#f7f1e8"/></svg><span><b>Rose &amp; Resin</b><small>Damask rose · labdanum · orris</small></span><span class="tick">Selected</span></button>
-      <button class="vial" type="button" data-id="v" data-name="Vetiver Noir" data-note="Haitian vetiver, cedar, smoke" data-price="18"><svg viewBox="0 0 26 58"><rect x="8" y="2" width="10" height="10" rx="2" fill="#3b2d2a"/><rect x="3" y="14" width="20" height="42" rx="3" fill="#8a9075" stroke="#5a6050"/><rect x="5" y="26" width="16" height="20" fill="#f7f1e8"/></svg><span><b>Vetiver Noir</b><small>Haitian vetiver · cedar · smoke</small></span><span class="tick">Add</span></button>
-      <button class="vial" type="button" data-id="f" data-name="Fig &amp; Salt" data-note="Green fig, sea salt, cypress" data-price="18"><svg viewBox="0 0 26 58"><rect x="8" y="2" width="10" height="10" rx="2" fill="#3b2d2a"/><rect x="3" y="14" width="20" height="42" rx="3" fill="#b7c3ab" stroke="#7b8a71"/><rect x="5" y="26" width="16" height="20" fill="#f7f1e8"/></svg><span><b>Fig &amp; Salt</b><small>Green fig · sea salt · cypress</small></span><span class="tick">Add</span></button>
-      <button class="vial" type="button" data-id="t" data-name="Tabac Pâle" data-note="Leaf tobacco, tonka, bergamot" data-price="18"><svg viewBox="0 0 26 58"><rect x="8" y="2" width="10" height="10" rx="2" fill="#3b2d2a"/><rect x="3" y="14" width="20" height="42" rx="3" fill="#c49b6c" stroke="#8c6a46"/><rect x="5" y="26" width="16" height="20" fill="#f7f1e8"/></svg><span><b>Tabac Pâle</b><small>Leaf tobacco · tonka · bergamot</small></span><span class="tick">Add</span></button>
-      <button class="vial" type="button" data-id="n" data-name="Néroli Blanc" data-note="Orange blossom, petitgrain, musk" data-price="18"><svg viewBox="0 0 26 58"><rect x="8" y="2" width="10" height="10" rx="2" fill="#3b2d2a"/><rect x="3" y="14" width="20" height="42" rx="3" fill="#eee0bd" stroke="#bfae85"/><rect x="5" y="26" width="16" height="20" fill="#f7f1e8"/></svg><span><b>Néroli Blanc</b><small>Orange blossom · petitgrain · musk</small></span><span class="tick">Add</span></button>
-    </div>
-    <div class="bundle">
-      <span class="cap" style="color:var(--rose)">Your selection</span>
-      <h3>Discovery Set of Three</h3>
-      <p>Three 2 ml spray vials in a letterpress paper sleeve, with printed note cards and a voucher for € 18 off a full-size flacon.</p>
-      <div class="bundle-list" id="bundle-list"></div>
-      <div class="bundle-total"><span id="bundle-count">3 vials selected</span><strong id="bundle-price">€ 18</strong></div>
-      <button class="btn" type="button" id="bundle-btn">Reserve this set</button>
-      <p id="bundle-msg" style="margin:12px 0 0;font-size:13px;color:var(--rose);min-height:1.2em"></p>
-    </div>
-  </div>
-</div></section>
-
-<section class="finder" id="finder"><div class="wrap">
-  <div class="sec-top"><div><span class="cap">03 / A short consultation</span><h2>Find your scent</h2></div><span class="cap">Three questions · One minute</span></div>
-  <p class="finder-intro">Answer as you would describe a place you would rather be. We will suggest the composition from our five extrait flacons that best matches your instinct.</p>
-  <div class="q" data-q="0"><h3>1. Which hour of the day feels most like yours?</h3><div class="opts"><button class="opt" type="button" data-v="rose">Early morning, windows open</button><button class="opt" type="button" data-v="fig">Afternoon, strong sun</button><button class="opt" type="button" data-v="tabac">After dinner, lamps low</button><button class="opt" type="button" data-v="vetiver">Late night, rain outside</button></div></div>
-  <div class="q" data-q="1"><h3>2. Which texture do you reach for?</h3><div class="opts"><button class="opt" type="button" data-v="neroli">Clean linen</button><button class="opt" type="button" data-v="rose">Worn velvet</button><button class="opt" type="button" data-v="vetiver">Rough wool</button><button class="opt" type="button" data-v="tabac">Polished wood</button></div></div>
-  <div class="q" data-q="2"><h3>3. How close should the fragrance sit?</h3><div class="opts"><button class="opt" type="button" data-v="fig">A fresh halo around me</button><button class="opt" type="button" data-v="neroli">Close, like skin</button><button class="opt" type="button" data-v="rose">Noticeable when I pass</button><button class="opt" type="button" data-v="vetiver">A room remembers me</button></div></div>
-  <div class="result" id="result" role="status"><span class="cap">Your recommendation</span><h3 id="res-name"></h3><p id="res-copy"></p><a class="btn" href="#discovery" style="background:#e3b6b2;border-color:#e3b6b2;color:#2e2321">Add to discovery set</a></div>
-</div></section>
-
-<section id="atelier"><div class="wrap">
-  <div class="sec-top"><div><span class="cap">04 / The house</span><h2>Mixed by hand in Grasse</h2></div><span class="cap">Est. 2011</span></div>
-  <div class="story-grid">
-    <div>
-      <h3>A small atelier, a slow method</h3>
-      <p>Rose &amp; Resin is a two-person perfumery tucked into a former tannery on the edge of Grasse. We buy small lots from growers we know by name and compose in 500 ml batches, macerating each formula in a cellar for at least twelve weeks before a single flacon is filled.</p>
-      <p>Nothing is accelerated. The rose absolue is diluted and rested twice; the labdanum is warmed gently to release its amber notes before it meets the floral heart. Our labels are printed letterpress on cotton stock and applied by hand.</p>
-    </div>
-    <div>
-      <h3>Notes from the perfumer</h3>
-      <p class="atelier-note">“The mistake people make with rose is making it sweet. A real rose has a green stem, a dust on the petal, and a shade of leather underneath. That is what the resin is there to hold.”</p>
-      <p style="margin-top:20px"><strong style="font-weight:400"> — Camille Arnaud, composer</strong></p>
-      <p>Every flacon is numbered and refillable at the atelier. Bring the bottle back within five years and we will clean the atomiser, polish the cap and refill it for half the price of a new one.</p>
-    </div>
-  </div>
-</div></section>
+  </section>
 </main>
-
-<footer><div class="wrap">
-  <div class="foot-grid">
-    <div><h4>Rose &amp; Resin</h4><p>Parfumerie artisanale · 14 Chemin des Tanneries, 06130 Grasse, France. Small-batch extrait de parfum, mixed and bottled by hand.</p></div>
-    <div><h4>Explore</h4><ul><li><a href="#notes">No. 03 notes pyramid</a></li><li><a href="#discovery">Discovery sets</a></li><li><a href="#finder">Scent finder</a></li><li><a href="#atelier">The atelier</a></li></ul></div>
-    <div><h4>Visit &amp; care</h4><ul><li>Grasse salon · Thu–Sat, 11:00–17:00</li><li>Refill service, five-year window</li><li>Samples included with every order</li><li>Written consultations by appointment</li></ul></div>
-  </div>
-  <div class="foot-b"><span>© Rose &amp; Resin · Grasse, France</span><span>Composed, macerated and filled by hand</span></div>
-</div></footer>
+<footer>
+  <div><b>ROSE &amp; RESIN</b>14 Chemin des Tanneries · 06130 Grasse, France</div>
+  <div><b>SALON</b>Thursday–Saturday · 11:00–17:00 · By appointment</div>
+  <div><b>CARE</b>Every flacon numbered and refillable at the atelier</div>
+  <div><a href="#pyramid">Notes</a> · <a href="#discovery">Discovery</a> · <a href="#top">Top</a></div>
+</footer>
 <script>
 (function(){
-  var vials=document.getElementById('vials'), list=document.getElementById('bundle-list');
-  var cnt=document.getElementById('bundle-count'), pr=document.getElementById('bundle-price'), msg=document.getElementById('bundle-msg');
-  var scores={rose:0,vetiver:0,fig:0,tabac:0,neroli:0};
-  var map={rose:['Rose & Resin','Damask rose, orris and labdanum in a warm, skin-close floral that unfolds slowly over an evening.'],
-           vetiver:['Vetiver Noir','Smoky Haitian vetiver over dry cedar — quiet, earthy and made for rain and late hours.'],
-           fig:['Fig & Salt','Green fig leaf and sea salt with cypress: bright, airy and sun-warmed without ever turning sweet.'],
-           tabac:['Tabac Pâle','Pale leaf tobacco and tonka softened with bergamot, like an empty library after dinner.'],
-           neroli:['Néroli Blanc','Orange blossom and three-year petitgrain over clean musk, as crisp as fresh linen.']};
-  var recKey='rose';
-  function render(){
-    var sel=Array.prototype.slice.call(vials.querySelectorAll('.vial.sel'));
-    list.innerHTML='';
-    sel.forEach(function(v){
-      var d=document.createElement('div');d.innerHTML='<span>'+v.dataset.name+'</span><span>2 ml</span>';list.appendChild(d);
-    });
-    cnt.textContent=sel.length+' '+(sel.length===1?'vial':'vials')+' selected';
-    pr.textContent='€ '+Math.max(sel.length*6,0);
-    vials.querySelectorAll('.vial').forEach(function(v){
-      var on=v.classList.contains('sel');
-      v.querySelector('.tick').textContent=on?'Selected':'Add';
-    });
+  var bands=[
+    {k:'TOP MOVEMENT · 22%',title:'First light',copy:'A cool, slightly sharp opening that lifts the rose rather than competing with it.',items:[['Bitter orange peel','Calabria','Bright, cool zest'],['Pink pepper','Réunion','Dry sparkle'],['Cardamom seed','Guatemala','Green spice'],['Blackcurrant bud','Burgundy','Sharp fruit']]},
+    {k:'HEART MOVEMENT · 41%',title:'The rose garden',copy:'Three rose harvests blended by hand: honeyed, powdered and faintly green.',items:[['Damask rose absolue','Isparta','Honeyed petal'],['Centifolia rose','Grasse','Powdered, soft'],['Orris butter','Florence, 3 yrs','Cool root'],['Clove bud','Madagascar','Warm edge']]},
+    {k:'BASE MOVEMENT · 37%',title:'Warm residue',copy:'Ambered, balsamic and quietly smoky; the part people remember the next day.',items:[['Labdanum resin','Andalusia','Ambered leather'],['Frankincense','Oman','Resinous lift'],['Guaiac wood','Paraguay','Quiet smoke'],['White musk','Soft, skin-close','Second skin']]}
+  ];
+  function paintBand(i){
+    var b=bands[i];
+    document.getElementById('bandK').textContent=b.k;
+    document.getElementById('bandTitle').textContent=b.title;
+    document.getElementById('bandCopy').textContent=b.copy;
+    document.getElementById('bandDetail').innerHTML=b.items.map(function(x){return '<div class="nd"><b>'+x[0]+'</b><span>'+x[1]+'</span><p>'+x[2]+'</p></div>'}).join('');
+    document.querySelectorAll('.pband, .binfo').forEach(function(el){el.classList.toggle('on',Number(el.getAttribute('data-band'))===i)});
   }
-  vials.addEventListener('click',function(e){
-    var v=e.target.closest('.vial');if(!v)return;
-    var sel=vials.querySelectorAll('.vial.sel');
-    if(v.classList.contains('sel')){
-      if(sel.length<=1){msg.textContent='Choose at least one vial for your set.';return;}
-      v.classList.remove('sel');
-    } else {
-      if(sel.length>=3){msg.textContent='A discovery set holds three vials. Remove one to add another.';return;}
-      v.classList.add('sel');msg.textContent='';
-    }
-    render();
+  document.querySelectorAll('.pband, .binfo').forEach(function(el){el.addEventListener('click',function(){paintBand(Number(el.getAttribute('data-band')))})});
+  paintBand(0);
+  var vialData=[
+    {id:'rose',n:'Rose & Resin',note:'Damask rose · labdanum',c:'#d9758e'},
+    {id:'vetiver',n:'Vetiver Noir',note:'Vetiver · cedar · smoke',c:'#87906e'},
+    {id:'fig',n:'Fig & Salt',note:'Green fig · sea salt',c:'#a9bda6'},
+    {id:'tabac',n:'Tabac Pâle',note:'Tobacco · tonka · bergamot',c:'#c4935e'},
+    {id:'neroli',n:'Néroli Blanc',note:'Orange blossom · musk',c:'#ebd8ad'}
+  ];
+  var sel=['rose','vetiver','fig'], recKey='rose';
+  function vialSVG(c){return '<svg viewBox="0 0 44 96" aria-hidden="true"><rect x="16" y="2" width="12" height="12" rx="2" fill="#2a1124" stroke="#d97f9a"/><rect x="7" y="16" width="30" height="76" rx="5" fill="'+c+'" fill-opacity=".72" stroke="#f0c2c9" stroke-width="1.2"/><rect x="10" y="44" width="24" height="28" fill="#f7eae4" fill-opacity=".88"/><line x1="13" y1="54" x2="31" y2="54" stroke="#2a1124" stroke-width="1"/><line x1="15" y1="61" x2="29" y2="61" stroke="#d97f9a" stroke-width="1"/><path d="M11 22 V86" stroke="#fff" stroke-opacity=".4" stroke-width="2"/></svg>'}
+  function paintVials(){
+    document.getElementById('vials').innerHTML=vialData.map(function(v,i){
+      var on=sel.indexOf(v.id)>-1;
+      return '<button class="vial'+(on?' on':'')+'" type="button" data-i="'+i+'">'+vialSVG(v.c)+'<b>'+v.n+'</b><small>'+v.note+'</small><span class="mark">'+(on?'In set':'Add vial')+'</span></button>';
+    }).join('');
+    var names=sel.map(function(id){for(var i=0;i<vialData.length;i++)if(vialData[i].id===id)return vialData[i].n;return ''});
+    document.getElementById('selNames').textContent=names.join(' · ')||'No vials chosen';
+    document.getElementById('selCount').textContent=sel.length+' VIAL'+(sel.length===1?'':'S')+' SELECTED · LETTERPRESS SLEEVE INCLUDED';
+    document.getElementById('selPrice').textContent='€ '+sel.length*6;
+    document.querySelectorAll('.vial').forEach(function(b){b.addEventListener('click',function(){toggleVial(Number(b.getAttribute('data-i')))})});
+  }
+  function toggleVial(i){
+    var id=vialData[i].id,at=sel.indexOf(id);
+    if(at>-1){if(sel.length<=1){document.getElementById('bmsg').textContent='Choose at least one vial for your set.';return}sel.splice(at,1);document.getElementById('bmsg').textContent=''}
+    else{if(sel.length>=3){document.getElementById('bmsg').textContent='A set holds three vials. Remove one to add another.';return}sel.push(id);document.getElementById('bmsg').textContent=''}
+    paintVials();
+  }
+  paintVials();
+  document.getElementById('reserveBtn').addEventListener('click',function(){
+    var names=sel.map(function(id){for(var i=0;i<vialData.length;i++)if(vialData[i].id===id)return vialData[i].n;return ''});
+    document.getElementById('bmsg').textContent='Reserved: '+names.join(' · ')+' · € '+sel.length*6+'. A letterpress sleeve will be prepared for you.';
   });
-  render();
-  document.getElementById('bundle-btn').addEventListener('click',function(){
-    var names=Array.prototype.slice.call(vials.querySelectorAll('.vial.sel')).map(function(v){return v.dataset.name;});
-    msg.textContent='Reserved: '+names.join(' · ')+'. A letterpress sleeve will be prepared for you.';
-  });
-  document.querySelectorAll('.q').forEach(function(q){
-    q.addEventListener('click',function(e){
-      var o=e.target.closest('.opt');if(!o)return;
-      q.querySelectorAll('.opt').forEach(function(x){x.classList.remove('sel')});
-      o.classList.add('sel');
-      scores={rose:0,vetiver:0,fig:0,tabac:0,neroli:0};
-      document.querySelectorAll('.q .opt.sel').forEach(function(s){scores[s.dataset.v]++});
-      var best='rose';
-      Object.keys(scores).forEach(function(k){if(scores[k]>scores[best])best=k});
-      recKey=best;
-      var r=document.getElementById('result');
-      document.getElementById('res-name').textContent=map[best][0];
-      document.getElementById('res-copy').textContent=map[best][1];
-      r.classList.add('show');
-    });
-  });
-  document.querySelector('#result a').addEventListener('click',function(){
-    var target=vials.querySelector('.vial[data-name="'+map[recKey][0]+'"]');
-    if(target&&!target.classList.contains('sel')){
-      var n=vials.querySelectorAll('.vial.sel').length;
-      if(n>=3){vials.querySelector('.vial.sel').classList.remove('sel');}
-      target.classList.add('sel');render();
-    }
+  var scores={rose:0,vetiver:0,fig:0,tabac:0,neroli:0};
+  var map={rose:['Rose & Resin','Damask rose, orris and labdanum in a warm, skin-close floral that unfolds over an evening.'],vetiver:['Vetiver Noir','Smoky Haitian vetiver over dry cedar — quiet, earthy and made for rain and late hours.'],fig:['Fig & Salt','Green fig leaf and sea salt with cypress: bright, airy and sun-warmed without sweetness.'],tabac:['Tabac Pâle','Pale leaf tobacco and tonka softened with bergamot, like an empty library after dinner.'],neroli:['Néroli Blanc','Orange blossom and three-year petitgrain over clean musk, as crisp as fresh linen.']};
+  document.querySelectorAll('.q').forEach(function(q){q.addEventListener('click',function(e){
+    var o=e.target.closest('.opt');if(!o)return;
+    q.querySelectorAll('.opt').forEach(function(x){x.classList.remove('on')});o.classList.add('on');
+    scores={rose:0,vetiver:0,fig:0,tabac:0,neroli:0};
+    document.querySelectorAll('.q .opt.on').forEach(function(s){scores[s.dataset.v]++});
+    var best='rose';Object.keys(scores).forEach(function(k){if(scores[k]>scores[best])best=k});
+    recKey=best;
+    document.getElementById('recName').textContent=map[best][0];
+    document.getElementById('recCopy').textContent=map[best][1];
+    document.getElementById('result').classList.add('show');
+  })});
+  document.getElementById('addRec').addEventListener('click',function(){
+    if(sel.indexOf(recKey)>-1){document.getElementById('bmsg').textContent=map[recKey][0]+' is already in your discovery set.';return}
+    if(sel.length>=3)sel.shift();
+    sel.push(recKey);paintVials();
+    document.getElementById('bmsg').textContent=map[recKey][0]+' added to your discovery set.';
   });
 })();
 </script>

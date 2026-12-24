@@ -5,158 +5,185 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>13.8 Billion Years</title>
 <style>
+:root{--void:#05070e;--panel:#0c111e;--star:#eee8d8;--muted:#9aa4b8;--amber:#f5b349;--line:#252e44}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#111218;color:#e8e2d5;font-family:Helvetica,Arial,sans-serif;line-height:1.55}
+body{margin:0;background:var(--void);color:var(--star);font-family:Arial,Helvetica,sans-serif;line-height:1.5;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-button{font:inherit}
-.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
-.mono{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-header{background:#111218;border-bottom:1px solid #333238;position:sticky;top:0;z-index:20}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0;flex-wrap:wrap}
-.brand b{font-size:18px;letter-spacing:.1em;display:block;color:#e0a24a}
-.brand small{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#8e8a82}
-nav{display:flex;gap:18px;flex-wrap:wrap;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
-nav a{border-bottom:1px solid transparent;padding:3px 0}
-nav a:hover{border-color:#e0a24a;color:#f0c37d}
-.hero{padding:60px 0 48px;border-bottom:1px solid #333238;background:radial-gradient(circle at 70% 40%,rgba(224,162,74,.1),transparent 52%)}
-.hero h1{font-family:Georgia,serif;font-size:clamp(40px,7vw,80px);font-weight:normal;line-height:1;margin:12px 0 18px;letter-spacing:-.025em}
-.hero h1 em{color:#e0a24a;font-style:italic}
-.hero p{max-width:56ch;color:#b4ada1;font-size:15.5px;margin:0 0 24px}
-.btn{display:inline-block;border:1px solid #e0a24a;padding:10px 18px;background:none;color:#f0c37d;cursor:pointer;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
-.btn:hover{background:#e0a24a;color:#111218}
-.section{padding:54px 0;border-bottom:1px solid #333238}
-.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-.shead h2{font-family:Georgia,serif;font-weight:normal;font-size:clamp(25px,3.5vw,36px);margin:5px 0 0}
-.chips{display:flex;gap:7px;flex-wrap:wrap}
-.chip{border:1px solid #4a4640;background:none;color:#b4ada1;padding:7px 12px;cursor:pointer;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-.chip.on,.chip:hover{background:#e0a24a;color:#111218;border-color:#e0a24a}
-.strip{background:#191a20;border:1px solid #3a3835;padding:22px;overflow:hidden}
-.rail{position:relative;height:110px;margin:22px 0 8px;border-bottom:1px solid #4c4740}
-.rail:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,#6b5b3a,#e0a24a)}
-.marker{position:absolute;bottom:0;transform:translateX(-50%);cursor:pointer;text-align:center;transition:left .3s}
-.marker .stem{width:1px;height:34px;background:#8b8375;margin:0 auto 6px}
-.marker .dot{width:11px;height:11px;border-radius:50%;background:#8b8375;margin:0 auto -6px;border:2px solid #191a20}
-.marker .lab{font-family:"Courier New",monospace;font-size:9px;color:#a49c8e;white-space:nowrap;margin-top:12px}
-.marker.on .dot{background:#e0a24a;transform:scale(1.5)}
-.marker.on .stem{background:#e0a24a}
-.marker.on .lab{color:#f0c37d}
-.detail{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;margin-top:24px;align-items:start}
-.ep-art{background:#1d1e25;border:1px solid #3a3835;min-height:240px;display:grid;place-items:center;padding:18px}
-.ep-art svg{width:100%;max-width:340px;height:auto}
-.ep h3{font-family:Georgia,serif;font-size:30px;font-weight:normal;margin:6px 0}
-.ep .when{font-family:Georgia,serif;font-size:20px;color:#e0a24a}
-.ep p{color:#b4ada1;font-size:14.5px}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
-.facts div{border:1px solid #3a3835;padding:11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#8e8a82}
-.facts b{display:block;font-family:Georgia,serif;font-size:18px;letter-spacing:0;text-transform:none;color:#f0c37d;font-weight:normal;margin-top:3px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.epcard{border-top:2px solid #4a4640;padding-top:12px;cursor:pointer}
-.epcard.on,.epcard:hover{border-color:#e0a24a}
-.epcard .t{font-family:"Courier New",monospace;font-size:10px;color:#e0a24a}
-.epcard h4{font-family:Georgia,serif;font-weight:normal;font-size:18px;margin:5px 0}
-.epcard p{font-size:12px;color:#a49c8e;margin:0}
+button{font:inherit;cursor:pointer}
+.mono{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+#stars{position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 8% 12%,#fff 99%,transparent),radial-gradient(1px 1px at 22% 40%,#c7d8ff 99%,transparent),radial-gradient(2px 2px at 35% 18%,#ffdfaa 99%,transparent),radial-gradient(1px 1px at 48% 62%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 61% 25%,#fff 99%,transparent),radial-gradient(1px 1px at 74% 72%,#c7d8ff 99%,transparent),radial-gradient(2px 2px at 87% 14%,#fff 99%,transparent),radial-gradient(1px 1px at 93% 55%,#ffdfaa 99%,transparent),radial-gradient(1px 1px at 15% 82%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 55% 90%,#c7d8ff 99%,transparent);background-size:560px 480px;opacity:.8}
+#haze{position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(ellipse 65% 40% at 70% 10%,rgba(48,68,128,.22),transparent 70%),radial-gradient(ellipse 50% 45% at 10% 85%,rgba(245,179,73,.07),transparent 70%)}
+header{position:sticky;top:0;z-index:30;background:rgba(5,7,14,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-size:15px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;display:block}
+.brand small{display:block;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#8995ad}
+nav{display:flex;gap:15px;flex-wrap:wrap;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+nav a{padding:3px 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--amber);color:var(--amber)}
+.hero{position:relative;padding:18px 0 46px;border-bottom:1px solid var(--line);overflow:hidden}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.hero .kicker{color:var(--amber)}
+.bignum{font-size:clamp(126px,22vw,290px);font-weight:900;line-height:.78;letter-spacing:-.075em;margin:10px 0 0;background:linear-gradient(180deg,#fff8e8 0%,#f5b349 55%,#9b6021 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 60px rgba(245,179,73,.14)}
+.bignum small{font-size:.22em;letter-spacing:.18em;vertical-align:top;margin-left:.18em;-webkit-text-fill-color:var(--amber)}
+.hero-side{max-width:36ch;font-size:14px;color:#aeb8cb;padding-bottom:10px}
+.hero-side b{display:block;color:var(--star);font-size:15px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+.mode{display:flex;gap:0;border:1px solid #3a4560;width:max-content;max-width:100%;margin-top:12px}
+.mode button{border:0;background:none;color:#9aa4b8;padding:8px 12px;font-family:"Courier New",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.mode button+button{border-left:1px solid #3a4560}
+.mode button.on,.mode button:hover{background:var(--amber);color:#05070e;font-weight:700}
+/* Logarithmic epoch ladder */
+.ladder{position:relative;margin:18px 0 14px;padding:34px 0 90px;border-top:1px solid #2c3752;border-bottom:1px solid #2c3752;background:linear-gradient(180deg,rgba(18,26,46,.55),rgba(5,7,14,0))}
+.ladder .line{position:absolute;left:0;right:0;top:56px;height:2px;background:linear-gradient(90deg,rgba(245,179,73,.25),var(--amber) 55%,rgba(245,179,73,.5));box-shadow:0 0 18px rgba(245,179,73,.4)}
+.tick{position:absolute;top:56px;transform:translateX(-50%);text-align:center;cursor:pointer;transition:left .35s ease}
+.tick .dot{width:13px;height:13px;border-radius:50%;background:#5a6680;border:2px solid #05070e;box-shadow:0 0 0 2px #43506c;margin:-6px auto 0;transition:all .2s}
+.tick .stem{width:1px;height:28px;background:#43506c;margin:0 auto}
+.tick .yr{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.04em;color:#a8b3c8;white-space:nowrap}
+.tick .nm{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#d5dce8;white-space:nowrap;margin-top:2px}
+.tick.on .dot{background:var(--amber);box-shadow:0 0 0 4px rgba(245,179,73,.22),0 0 22px var(--amber);transform:scale(1.35)}
+.tick.on .stem{background:var(--amber)}
+.tick.on .yr,.tick.on .nm{color:#ffe1a8}
+.ladder .ends{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:space-between;color:#7c88a0}
+/* Epoch detail drawer */
+.drawer{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);border:1px solid #3a4560;background:var(--panel);box-shadow:0 0 50px rgba(245,179,73,.06)}
+.diag{min-height:270px;border-right:1px solid #3a4560;background:radial-gradient(circle at 50% 50%,#16203a,#080c16 72%);display:grid;place-items:center;padding:14px;position:relative}
+.diag .dn{position:absolute;left:12px;top:10px;color:var(--amber)}
+.diag svg{width:100%;max-width:340px;height:auto}
+.dtext{padding:22px 26px;position:relative}
+.dtext .mono{color:var(--amber)}
+.dtext h2{font-size:clamp(26px,3.6vw,42px);font-weight:900;letter-spacing:-.025em;text-transform:uppercase;line-height:1;margin:7px 0 4px}
+.dtext .when{font-family:"Courier New",monospace;font-size:13px;color:#ffdca2;margin-bottom:12px}
+.dtext p{font-size:14.5px;color:#bcc6d8;margin:0 0 18px;max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:10px 12px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts span{display:block;font-family:"Courier New",monospace;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#7f8ba3}
+.facts b{display:block;font-size:17px;color:var(--amber);margin-top:3px}
+.dfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.dfoot .note{font-family:"Courier New",monospace;font-size:10px;color:#8793ab;max-width:52ch}
+.dfoot .navbtns{display:flex;gap:6px}
+.dfoot button{border:1px solid #4b5876;background:none;color:var(--star);padding:7px 12px;font-family:"Courier New",monospace;font-size:10px;letter-spacing:.1em}
+.dfoot button:hover{background:var(--amber);color:#05070e;border-color:var(--amber)}
+.section{padding:56px 0;border-bottom:1px solid var(--line)}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.shead .mono{color:var(--amber)}
+.shead h2{font-size:clamp(24px,3.4vw,38px);font-weight:900;letter-spacing:-.025em;text-transform:uppercase;line-height:1;margin:6px 0 0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.epcard{background:var(--panel);border:1px solid var(--line);border-top:2px solid #3a4560;padding:14px;cursor:pointer;transition:border-color .2s,transform .2s}
+.epcard:hover,.epcard.on{border-top-color:var(--amber);transform:translateY(-3px)}
+.epcard .idx{display:flex;justify-content:space-between;font-family:"Courier New",monospace;font-size:10px;color:var(--amber)}
+.epcard svg{width:100%;height:62px;display:block;margin:10px 0}
+.epcard h3{font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;margin:0 0 5px}
+.epcard p{font-size:12px;color:#9aa4b8;margin:0}
 .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.note{border-left:2px solid #e0a24a;padding-left:14px;font-size:13.5px;color:#b4ada1}
-.note h3{font-family:Georgia,serif;font-weight:normal;font-size:19px;color:#e8e2d5;margin:4px 0}
-footer{background:#0a0b0f;color:#8e8a82;padding:40px 0 24px;font-size:13px}
-.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
-footer h4{color:#e0a24a;margin:0 0 10px}
-footer p{color:#827d74;margin:0 0 8px}
-footer a{border-bottom:1px dotted #49453e}
-.fbot{border-top:1px solid #25252a;margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:"Courier New",monospace;font-size:10px;text-transform:uppercase}
-@media(max-width:900px){.detail,.notes,.foot{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:480px){.cards{grid-template-columns:1fr}.strip{padding:14px 8px}}
+.note{border-left:3px solid var(--amber);padding-left:15px;font-size:13.5px;color:#b0bacb}
+.note .mono{color:var(--amber)}
+.note h3{font-size:17px;font-weight:900;text-transform:uppercase;letter-spacing:.02em;color:var(--star);margin:5px 0}
+.pow{display:grid;grid-template-columns:repeat(9,1fr);gap:0;margin:0 0 28px;border:1px solid var(--line)}
+.pow div{padding:10px 6px;text-align:center;border-right:1px solid var(--line);font-family:"Courier New",monospace;font-size:10px;color:#9aa4b8}
+.pow div:last-child{border-right:0}
+.pow div b{display:block;color:var(--amber);font-size:12px;margin-bottom:3px}
+footer{background:#020308;color:#8793ab;padding:36px 0 22px;font-size:12.5px}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
+footer h4{color:var(--amber);margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+footer p{color:#7e89a0;margin:0 0 6px}
+footer a{border-bottom:1px dotted #4b5876}
+.fbot{border-top:1px solid #20283b;margin-top:18px;padding-top:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:"Courier New",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:900px){.drawer,.notes,.foot{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.diag{border-right:0;border-bottom:1px solid #3a4560}.pow{grid-template-columns:repeat(3,1fr)}.pow div{border-bottom:1px solid var(--line)}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}.ladder{padding-top:30px}.ladder .line{top:58px}.tick{top:58px}.tick .nm{display:none}.facts{grid-template-columns:1fr}.facts div{border-right:0;border-bottom:1px solid var(--line)}.dtext{padding:18px 16px}.hero{padding-top:18px}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-  <a class="brand" href="#top"><b>13.8 Billion Years</b><small>A logarithmic history of everything</small></a>
-  <nav><a href="#epochs">Epochs</a><a href="#scale">Scale</a><a href="#notes">Field notes</a><a href="#index">Index</a></nav>
-</div></header>
+<div id="haze"></div><div id="stars"></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#f5b349" stroke-width="1.2"/><path d="M13 1v24M1 13h24" stroke="#f5b349" stroke-width="1"/><circle cx="13" cy="13" r="3.5" fill="#f5b349"/></svg><span><b>13.8 Billion Years</b><small>Deep time atlas · 10⁻⁴³ s → now</small></span></a>
+    <nav><a href="#ladder">Epoch ladder</a><a href="#epochs">Index of epochs</a><a href="#notes">Field notes</a><a href="#colophon">Colophon</a></nav>
+  </div>
+</header>
 <main id="top">
-<section class="wrap hero">
-  <div class="mono" style="color:#e0a24a">From the first instant to the first evening</div>
-  <h1>A history drawn <em>out of scale.</em></h1>
-  <p>Thirteen point eight billion years cannot be drawn evenly on a page: the first second would be thinner than a hair and the last thirteen billion years would fill nearly all of it. This atlas uses a logarithmic scale so every epoch gets room to speak, then lets you compare it with an even spacing.</p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#epochs">Walk the epochs</a><a class="btn" href="#scale">About the scale</a></div>
-</section>
-<section class="section" id="epochs"><div class="wrap">
-  <div class="shead"><div><div class="mono" style="color:#e0a24a">01 / Interactive timeline</div><h2>Select an epoch</h2></div>
-  <div class="chips" id="mode"><button class="chip on" data-mode="log">Logarithmic scale</button><button class="chip" data-mode="even">Evenly spaced</button></div></div>
-  <div class="strip"><div class="mono" style="color:#8e8a82">10⁻⁴³ s ································· 13.8 billion years</div><div class="rail" id="rail"></div><div class="mono" style="color:#8e8a82;text-align:right">Select a marker or a card below</div></div>
-  <div class="detail"><div class="ep-art" id="epArt" aria-label="Epoch illustration"></div>
-    <div class="ep"><div class="mono" id="epTag" style="color:#e0a24a">Epoch 01 of 08</div><h3 id="epName">The Planck Instant</h3><div class="when" id="epWhen">10⁻⁴³ seconds after the beginning</div>
-    <p id="epText">At scales smaller than any distance we can probe, gravity and the other forces are thought to have behaved as one. Our familiar words — space, time, before, after — lose their ordinary meaning here.</p>
-    <div class="facts"><div>Elapsed<b id="fTime">10⁻⁴³ s</b></div><div>Temperature<b id="fTemp">10³² K</b></div><div>State<b id="fState">Unified</b></div></div>
-    <p class="mono" style="color:#8e8a82;font-size:10px" id="epNote">Reading note: the first row of this timeline is an extrapolation, not a direct observation.</p></div>
+<section class="hero"><div class="wrap">
+  <div class="hero-top">
+    <div><div class="mono kicker">FROM THE FIRST INSTANT TO THE FIRST EVENING · STARLIGHT SCALE</div><h1 class="bignum">13.8<small>BYR</small></h1></div>
+    <div class="hero-side"><b>A history drawn out of scale</b>Thirteen point eight billion years cannot be drawn evenly on a page: the first second would be thinner than a hair and the last thirteen billion years would fill nearly all of it. This ladder gives each power of ten room to speak — then lets you compare it with even spacing.</div>
+  </div>
+  <div class="mode" id="mode"><button class="on" data-mode="log">Logarithmic ladder</button><button data-mode="even">Evenly spaced</button></div>
+  <div class="ladder" id="ladder">
+    <div class="line"></div>
+    <div id="ticks"></div>
+    <div class="ends mono"><span>10⁻⁴³ s</span><span>13.8 Gyr</span></div>
+  </div>
+  <div class="drawer" id="drawer">
+    <div class="diag"><span class="mono dn" id="dNum">EPOCH 01 / 08</span><div id="dArt"></div></div>
+    <div class="dtext">
+      <div class="mono">EPOCH DOSSIER · STARLIGHT LEDGER</div>
+      <h2 id="dName">The Planck Instant</h2>
+      <div class="when" id="dWhen">10⁻⁴³ seconds after the beginning</div>
+      <p id="dText">At scales smaller than any distance we can probe, gravity and the other forces are thought to have behaved as one. Our familiar words — space, time, before, after — lose their ordinary meaning here.</p>
+      <div class="facts"><div><span>ELAPSED</span><b id="dTime">10⁻⁴³ s</b></div><div><span>TEMPERATURE</span><b id="dTemp">10³² K</b></div><div><span>STATE</span><b id="dState">Unified</b></div></div>
+      <div class="dfoot"><span class="note" id="dNote">Reading note: the first row is an extrapolation, not a direct observation.</span><span class="navbtns"><button id="prev">← Earlier</button><button id="next">Later →</button></span></div>
+    </div>
   </div>
 </div></section>
-<section class="section" id="scale"><div class="wrap">
-  <div class="shead"><div class="mono" style="color:#e0a24a">02 / The eight epochs</div><h2>Everything, in eight cards</h2></div>
+
+<section class="section" id="epochs"><div class="wrap">
+  <div class="shead"><div><span class="mono">01 / Complete sequence</span><h2>Eight epochs, in order</h2></div><span class="mono">SELECT A CARD TO OPEN ITS DOSSIER ABOVE</span></div>
   <div class="cards" id="cards"></div>
 </div></section>
+
 <section class="section" id="notes"><div class="wrap">
-  <div class="shead"><div class="mono" style="color:#e0a24a">03 / Field notes</div><h2>Reading deep time</h2></div>
+  <div class="shead"><div><span class="mono">02 / Field notes</span><h2>Reading deep time</h2></div></div>
+  <div class="pow"><div><b>10⁻⁴³ s</b>PLANCK</div><div><b>10⁻³² s</b>INFLATION</div><div><b>10⁻⁶ s</b>QUARK SEA</div><div><b>20 min</b>NUCLEI</div><div><b>380 kyr</b>FIRST LIGHT</div><div><b>150 Myr</b>DARK AGES</div><div><b>1 Gyr</b>GALAXIES</div><div><b>9.2 Gyr</b>SOLAR SYSTEM</div><div><b>13.8 Gyr</b>TODAY</div></div>
   <div class="notes">
-    <div class="note"><div class="mono" style="color:#e0a24a">On logarithms</div><h3>Why the first second is wide</h3><p>A logarithmic ruler gives equal space to each power of ten. That is why the first second of the universe occupies nearly half of this strip while nine billion years of quiet stellar history get a much shorter span.</p></div>
-    <div class="note"><div class="mono" style="color:#e0a24a">On evidence</div><h3>Three kinds of knowing</h3><p>The earliest epochs are inferred from the afterglow and the abundance of light elements; the middle ages are read in the oldest starlight; the recent chapters are written in rocks, fossils and telescopes pointed outward.</p></div>
-    <div class="note"><div class="mono" style="color:#e0a24a">On the present</div><h3>A late arrival</h3><p>Our solar system forms roughly nine billion years into the story. Every human lifetime so far occupies less than one part in a hundred million of the line above.</p></div>
+    <div class="note"><div class="mono">On logarithms</div><h3>Why the first second is wide</h3><p>A logarithmic ruler gives equal space to each power of ten. That is why the first second of the universe occupies nearly half of this strip while nine billion years of quiet stellar history get a much shorter span.</p></div>
+    <div class="note"><div class="mono">On evidence</div><h3>Three kinds of knowing</h3><p>The earliest epochs are inferred from the afterglow and the abundance of light elements; the middle ages are read in the oldest starlight; the recent chapters are written in rocks, fossils and telescopes pointed outward.</p></div>
+    <div class="note"><div class="mono">On the present</div><h3>A late arrival</h3><p>Our solar system forms roughly nine billion years into the story. Every human lifetime so far occupies less than one part in a hundred million of the line above.</p></div>
   </div>
 </div></section>
 </main>
-<footer id="index"><div class="wrap"><div class="foot">
+<footer id="colophon"><div class="wrap"><div class="foot">
   <div><h4>13.8 Billion Years</h4><p>Deep Time Reading Room<br>4 Meridian Close, Cambridge CB2 1TN</p><p>Wall chart and printed companion available at the desk</p></div>
-  <div><h4>Navigate</h4><p><a href="#epochs">Interactive timeline</a><br><a href="#scale">Epoch cards</a><br><a href="#notes">Field notes</a><br><a href="#top">Back to the beginning</a></p></div>
+  <div><h4>Navigate</h4><p><a href="#ladder">Epoch ladder</a><br><a href="#epochs">Index of epochs</a><br><a href="#notes">Field notes</a><br><a href="#top">Back to the first instant ↑</a></p></div>
   <div><h4>Scale note</h4><p>Temperatures and elapsed times are rounded to the nearest order of magnitude. Dates after the formation of the Solar System are given in billions of years before the present.</p></div>
 </div><div class="fbot"><span>10⁻⁴³ seconds → 13.8 billion years</span><span>© 13.8 Billion Years · Deep Time ledger 2026</span></div></div></footer>
-<script>(()=>{
+<script>(function(){
   var E=[
-    {n:'The Planck Instant',w:'10⁻⁴³ seconds after the beginning',t:'10⁻⁴³ s',tp:'10³² K',st:'Unified',pos:2,
-     d:'At scales smaller than any distance we can probe, gravity and the other forces are thought to have behaved as one. Our familiar words — space, time, before, after — lose their ordinary meaning here.',
-     note:'Reading note: the first row is an extrapolation, not a direct observation.',
-     svg:'<svg viewBox="0 0 300 200" aria-hidden="true"><circle cx="150" cy="100" r="66" fill="none" stroke="#e0a24a" stroke-width="1" opacity=".3"/><circle cx="150" cy="100" r="44" fill="none" stroke="#e0a24a" stroke-width="1" opacity=".6"/><circle cx="150" cy="100" r="22" fill="#e0a24a" opacity=".85"/><g stroke="#e0a24a" stroke-width="1"><path d="M150 10v180M60 100h180M86 36l128 128M214 36L86 164" opacity=".35"/></g></svg>'},
-    {n:'Inflation',w:'10⁻³⁶ to 10⁻³² seconds',t:'10⁻³² s',tp:'10²⁷ K',st:'Expansion',pos:12,
-     d:'In an almost immeasurably brief moment, space expanded by a staggering factor, smoothing out its wrinkles and stretching tiny quantum fluctuations into the seeds of future galaxies.',
-     note:'Reading note: the faint pattern in the afterglow is the imprint of those stretched fluctuations.',
-     svg:'<svg viewBox="0 0 300 200" aria-hidden="true"><g fill="none" stroke="#e0a24a"><path d="M150 100m-20 0a20 20 0 1 0 40 0a20 20 0 1 0 -40 0" opacity=".9"/><path d="M150 100m-48 0a48 48 0 1 0 96 0a48 48 0 1 0 -96 0" opacity=".6"/><path d="M150 100m-76 0a76 76 0 1 0 152 0a76 76 0 1 0 -152 0" opacity=".3"/></g><circle cx="150" cy="100" r="4" fill="#f0c37d"/></svg>'},
-    {n:'The Quark Sea',w:'10⁻¹¹ to 10⁻⁶ seconds',t:'10⁻⁶ s',tp:'10¹³ K',st:'Plasma',pos:24,
-     d:'The universe was a hot, dense soup of quarks, gluons and photons. Nothing could bind into a proton yet; every collision broke the would-be particles apart as fast as it made them.',
-     note:'Reading note: heavy experiments recreate a few microseconds of these conditions in tiny volumes.',
-     svg:'<svg viewBox="0 0 300 200" aria-hidden="true"><g fill="#e0a24a"><circle cx="90" cy="70" r="7"/><circle cx="180" cy="54" r="7"/><circle cx="222" cy="132" r="7"/><circle cx="112" cy="148" r="7"/><circle cx="150" cy="102" r="9"/></g><g stroke="#e0a24a" stroke-width="1" opacity=".5"><path d="M90 70l60 32M180 54l-30 48M222 132l-72-30M112 148l38-46M90 70l90-16"/></g></svg>'},
-    {n:'First Nuclei',w:'3 to 20 minutes',t:'20 min',tp:'10⁹ K',st:'Nucleosynthesis',pos:34,
-     d:'As the fire cooled, protons and neutrons could finally hold together. In twenty minutes the universe forged mostly hydrogen, a quarter helium by mass, and traces of lithium — the raw material of every later star.',
-     note:'Reading note: the ratio of hydrogen to helium is one of the strongest checks on this chapter.',
-     svg:'<svg viewBox="0 0 300 200" aria-hidden="true"><g stroke="#e0a24a" stroke-width="1.5" fill="none"><circle cx="100" cy="100" r="22"/><circle cx="156" cy="66" r="16"/><circle cx="156" cy="134" r="16"/><circle cx="212" cy="100" r="22"/></g><g fill="#f0c37d"><circle cx="100" cy="100" r="5"/><circle cx="156" cy="66" r="4"/><circle cx="156" cy="134" r="4"/><circle cx="212" cy="100" r="5"/></g></svg>'},
-    {n:'First Light',w:'380,000 years',t:'380,000 yr',tp:'3,000 K',st:'Transparent',pos:45,
-     d:'Electrons slowed enough to join nuclei into neutral atoms. For the first time photons could travel freely instead of scattering endlessly. That released glow is still arriving from every direction today.',
-     note:'Reading note: this afterglow has been cooled by expansion to a faint microwave whisper.',
-     svg:'<svg viewBox="0 0 300 200" aria-hidden="true"><circle cx="150" cy="100" r="72" fill="none" stroke="#e0a24a" stroke-width="1" stroke-dasharray="4 5"/><circle cx="150" cy="100" r="52" fill="#e0a24a" opacity=".12"/><g stroke="#f0c37d" stroke-width="1.2"><path d="M150 100L70 58M150 100l88-36M150 100l70 76M150 100L82 158"/></g></svg>'},
-    {n:'The Dark Ages',w:'1 million – 150 million years',t:'150 Myr',tp:'60 K',st:'Neutral gas',pos:58,
-     d:'No stars yet existed. Clouds of hydrogen drifted in near-total darkness, slowly drawing inward under gravity until the first pockets grew dense enough to ignite.',
-     note:'Reading note: radio arrays are attempting to map the hydrogen signal from this quiet era.',
-     svg:'<svg viewBox="0 0 300 200" aria-hidden="true"><g fill="#e0a24a" opacity=".25"><ellipse cx="80" cy="70" rx="46" ry="20"/><ellipse cx="210" cy="128" rx="54" ry="24"/><ellipse cx="160" cy="56" rx="36" ry="16"/></g><g stroke="#8e8a82" stroke-width="1" fill="none"><path d="M20 160h260M40 40h220" stroke-dasharray="3 6"/></g></svg>'},
-    {n:'First Stars &amp; Galaxies',w:'150 million – 1 billion years',t:'1 Gyr',tp:'—',st:'Reionization',pos:72,
-     d:'Massive blue stars flared and died in a few million years, seeding space with carbon, oxygen and iron. Gravity gathered gas and dark matter into the first small galaxies, which merged and grew.',
-     note:'Reading note: the earliest galaxies now visible are seen as they were thirteen billion years ago.',
-     svg:'<svg viewBox="0 0 300 200" aria-hidden="true"><g fill="#e0a24a"><path d="M150 42l4 14 14 4-14 4-4 14-4-14-14-4 14-4z"/><path d="M68 118l3 10 10 3-10 3-3 10-3-10-10-3 10-3z" opacity=".8"/><path d="M230 106l3 10 10 3-10 3-3 10-3-10-10-3 10-3z" opacity=".8"/></g><ellipse cx="150" cy="100" rx="112" ry="42" fill="none" stroke="#8e8a82" stroke-dasharray="3 5"/></svg>'},
-    {n:'The Solar System',w:'4.6 billion years ago to now',t:'4.6 Gyr ago',tp:'288 K here',st:'Planets &amp; life',pos:90,
-     d:'A cloud enriched by earlier generations of stars collapsed into a disk. Near one ordinary yellow star, dust gathered into pebbles, pebbles into worlds — and on one of them, water found a stable shore.',
-     note:'Reading note: every atom in this room heavier than helium was made inside a star.',
-     svg:'<svg viewBox="0 0 300 200" aria-hidden="true"><circle cx="150" cy="100" r="20" fill="#e0a24a"/><g fill="none" stroke="#8e8a82" stroke-width="1"><ellipse cx="150" cy="100" rx="50" ry="22"/><ellipse cx="150" cy="100" rx="84" ry="35"/><ellipse cx="150" cy="100" rx="120" ry="50"/></g><circle cx="196" cy="88" r="4" fill="#f0c37d"/><circle cx="234" cy="128" r="5" fill="#b4ada1"/><circle cx="86" cy="76" r="3" fill="#b4ada1"/></svg>'}
+    {n:'The Planck Instant',s:'Planck',w:'10⁻⁴³ seconds after the beginning',t:'10⁻⁴³ s',tp:'10³² K',st:'Unified',pos:3,d:'At scales smaller than any distance we can probe, gravity and the other forces are thought to have behaved as one. Our familiar words — space, time, before, after — lose their ordinary meaning here.',note:'Reading note: the first row is an extrapolation, not a direct observation.',
+      svg:'<svg viewBox="0 0 300 200" aria-hidden="true"><circle cx="150" cy="100" r="72" fill="none" stroke="#f5b349" stroke-opacity=".25"/><circle cx="150" cy="100" r="46" fill="none" stroke="#f5b349" stroke-opacity=".55"/><circle cx="150" cy="100" r="20" fill="#f5b349"/><g stroke="#f5b349" stroke-opacity=".35"><path d="M150 6v188M56 100h188M84 34l132 132M216 34L84 166"/></g></svg>'},
+    {n:'Inflation',s:'Inflation',w:'10⁻³⁶ to 10⁻³² seconds',t:'10⁻³² s',tp:'10²⁷ K',st:'Expansion',pos:15,d:'In an almost immeasurably brief moment, space expanded by a staggering factor, smoothing out its wrinkles and stretching tiny quantum fluctuations into the seeds of future galaxies.',note:'Reading note: the faint pattern in the afterglow is the imprint of those stretched fluctuations.',
+      svg:'<svg viewBox="0 0 300 200" aria-hidden="true"><g fill="none" stroke="#f5b349"><circle cx="150" cy="100" r="20" stroke-opacity=".95"/><circle cx="150" cy="100" r="48" stroke-opacity=".6"/><circle cx="150" cy="100" r="76" stroke-opacity=".28"/></g><circle cx="150" cy="100" r="5" fill="#ffe1a8"/><g stroke="#f5b349" stroke-opacity=".5" stroke-dasharray="3 5"><path d="M150 100L60 34M150 100l100-56M150 100l82 82M150 100l-92 72"/></g></svg>'},
+    {n:'The Quark Sea',s:'Quark Sea',w:'10⁻¹¹ to 10⁻⁶ seconds',t:'10⁻⁶ s',tp:'10¹³ K',st:'Plasma',pos:27,d:'The universe was a hot, dense soup of quarks, gluons and photons. Nothing could bind into a proton yet; every collision broke the would-be particles apart as fast as it made them.',note:'Reading note: heavy experiments recreate a few microseconds of these conditions in tiny volumes.',
+      svg:'<svg viewBox="0 0 300 200" aria-hidden="true"><g fill="#f5b349"><circle cx="78" cy="66" r="8"/><circle cx="184" cy="48" r="8"/><circle cx="228" cy="138" r="8"/><circle cx="106" cy="154" r="8"/><circle cx="154" cy="102" r="11"/></g><g stroke="#f5b349" stroke-opacity=".55" stroke-width="1.5"><path d="M78 66l76 36M184 48l-30 54M228 138l-74-36M106 154l48-52M78 66l106-18"/></g></svg>'},
+    {n:'First Nuclei',s:'Nuclei',w:'3 to 20 minutes',t:'20 min',tp:'10⁹ K',st:'Nucleosynthesis',pos:39,d:'As the fire cooled, protons and neutrons could finally hold together. In twenty minutes the universe forged mostly hydrogen, a quarter helium by mass, and traces of lithium — the raw material of every later star.',note:'Reading note: the ratio of hydrogen to helium is one of the strongest checks on this chapter.',
+      svg:'<svg viewBox="0 0 300 200" aria-hidden="true"><g fill="none" stroke="#f5b349" stroke-width="2"><circle cx="92" cy="100" r="24"/><circle cx="154" cy="60" r="18"/><circle cx="154" cy="140" r="18"/><circle cx="216" cy="100" r="24"/></g><g fill="#ffe1a8"><circle cx="92" cy="100" r="6"/><circle cx="154" cy="60" r="5"/><circle cx="154" cy="140" r="5"/><circle cx="216" cy="100" r="6"/></g></svg>'},
+    {n:'First Light',s:'First Light',w:'380,000 years',t:'380,000 yr',tp:'3,000 K',st:'Transparent',pos:51,d:'Electrons slowed enough to join nuclei into neutral atoms. For the first time photons could travel freely instead of scattering endlessly. That released glow is still arriving from every direction today.',note:'Reading note: this afterglow has been cooled by expansion to a faint microwave whisper.',
+      svg:'<svg viewBox="0 0 300 200" aria-hidden="true"><circle cx="150" cy="100" r="78" fill="none" stroke="#f5b349" stroke-dasharray="4 6"/><circle cx="150" cy="100" r="52" fill="#f5b349" opacity=".13"/><g stroke="#ffe1a8" stroke-width="1.5"><path d="M150 100L62 50M150 100l96-44M150 100l82 82M150 100l-74 68"/></g></svg>'},
+    {n:'The Dark Ages',s:'Dark Ages',w:'1 million – 150 million years',t:'150 Myr',tp:'60 K',st:'Neutral gas',pos:63,d:'No stars yet existed. Clouds of hydrogen drifted in near-total darkness, slowly drawing inward under gravity until the first pockets grew dense enough to ignite.',note:'Reading note: radio arrays are attempting to map the hydrogen signal from this quiet era.',
+      svg:'<svg viewBox="0 0 300 200" aria-hidden="true"><g fill="#f5b349" opacity=".22"><ellipse cx="78" cy="68" rx="48" ry="20"/><ellipse cx="214" cy="136" rx="56" ry="24"/><ellipse cx="160" cy="54" rx="38" ry="16"/></g><g stroke="#6a7795" stroke-dasharray="3 6"><path d="M16 164h268M36 38h228"/></g></svg>'},
+    {n:'First Stars & Galaxies',s:'First Galaxies',w:'150 million – 1 billion years',t:'1 Gyr',tp:'—',st:'Reionization',pos:76,d:'Massive blue stars flared and died in a few million years, seeding space with carbon, oxygen and iron. Gravity gathered gas and dark matter into the first small galaxies, which merged and grew.',note:'Reading note: the earliest galaxies now visible are seen as they were thirteen billion years ago.',
+      svg:'<svg viewBox="0 0 300 200" aria-hidden="true"><g fill="#f5b349"><path d="M150 36l5 16 16 5-16 5-5 16-5-16-16-5 16-5z"/><path d="M66 116l3 11 11 3-11 3-3 11-3-11-11-3 11-3z" opacity=".85"/><path d="M234 108l3 11 11 3-11 3-3 11-3-11-11-3 11-3z" opacity=".85"/></g><ellipse cx="150" cy="100" rx="116" ry="44" fill="none" stroke="#6a7795" stroke-dasharray="3 6"/></svg>'},
+    {n:'The Solar System',s:'Solar System',w:'4.6 billion years ago to now',t:'4.6 Gyr',tp:'288 K here',st:'Planets & life',pos:89,d:'A cloud enriched by earlier generations of stars collapsed into a disk. Near one ordinary yellow star, dust gathered into pebbles, pebbles into worlds — and on one of them, water found a stable shore.',note:'Reading note: every atom in this room heavier than helium was made inside a star.',
+      svg:'<svg viewBox="0 0 300 200" aria-hidden="true"><circle cx="150" cy="100" r="20" fill="#f5b349"/><g fill="none" stroke="#6a7795"><ellipse cx="150" cy="100" rx="50" ry="22"/><ellipse cx="150" cy="100" rx="84" ry="36"/><ellipse cx="150" cy="100" rx="122" ry="52"/></g><circle cx="196" cy="86" r="4" fill="#ffe1a8"/><circle cx="234" cy="130" r="5" fill="#b2bdd2"/><circle cx="84" cy="76" r="3" fill="#b2bdd2"/></svg>'}
   ];
-  var mode='log',sel=0,rail=document.getElementById('rail'),cards=document.getElementById('cards');
-  function pos(e){return mode==='log'?e.pos:8+E.indexOf(e)*11.7}
-  function renderRail(){rail.innerHTML=E.map(function(e,i){return '<div class="marker '+(i===sel?'on':'')+'" data-i="'+i+'" style="left:'+pos(e)+'%"><div class="stem"></div><div class="dot"></div><div class="lab">'+e.n.split(' ')[0]+' '+e.n.split(' ')[1]+'</div></div>'}).join('')}
-  function renderCards(){cards.innerHTML=E.map(function(e,i){return '<div class="epcard '+(i===sel?'on':'')+'" data-i="'+i+'"><div class="t">0'+(i+1)+' · '+e.t+'</div><h4>'+e.n+'</h4><p>'+e.d.slice(0,92)+'…</p></div>'}).join('')}
-  function show(i){sel=i;var e=E[i];document.getElementById('epTag').textContent='Epoch 0'+(i+1)+' of 08';document.getElementById('epName').textContent=e.n.replace('&amp;','&');
-    document.getElementById('epWhen').textContent=e.w;document.getElementById('epText').textContent=e.d;
-    document.getElementById('fTime').textContent=e.t;document.getElementById('fTemp').textContent=e.tp;document.getElementById('fState').textContent=e.st.replace('&amp;','&');
-    document.getElementById('epNote').textContent=e.note;document.getElementById('epArt').innerHTML=e.svg;renderRail();renderCards();}
-  rail.addEventListener('click',function(ev){var m=ev.target.closest('.marker');if(m)show(parseInt(m.getAttribute('data-i'),10))});
-  cards.addEventListener('click',function(ev){var c=ev.target.closest('.epcard');if(c)show(parseInt(c.getAttribute('data-i'),10))});
-  var md=document.getElementById('mode');
-  md.addEventListener('click',function(ev){var b=ev.target.closest('.chip');if(!b)return;[].forEach.call(md.children,function(x){x.classList.toggle('on',x===b)});mode=b.getAttribute('data-mode');renderRail()});
+  var mode='log',sel=0,ticks=document.getElementById('ticks'),cards=document.getElementById('cards');
+  function pos(e,i){return mode==='log'?e.pos:4+i*13.1}
+  function drawTicks(){ticks.innerHTML=E.map(function(e,i){return '<div class="tick '+(i===sel?'on':'')+'" data-i="'+i+'" style="left:'+pos(e,i)+'%"><div class="dot"></div><div class="stem"></div><div class="yr">'+e.t+'</div><div class="nm">'+e.s+'</div></div>'}).join('')}
+  function drawCards(){cards.innerHTML=E.map(function(e,i){return '<div class="epcard '+(i===sel?'on':'')+'" data-i="'+i+'"><div class="idx"><span>0'+(i+1)+'</span><span>'+e.t+'</span></div>'+e.svg+'<h3>'+e.n+'</h3><p>'+e.d.slice(0,86)+'…</p></div>'}).join('')}
+  function show(i){sel=(i+E.length)%E.length;var e=E[sel];
+    document.getElementById('dNum').textContent='EPOCH 0'+(sel+1)+' / 08';
+    document.getElementById('dName').textContent=e.n.replace('&amp;','&');
+    document.getElementById('dWhen').textContent=e.w;document.getElementById('dText').textContent=e.d;
+    document.getElementById('dTime').textContent=e.t;document.getElementById('dTemp').textContent=e.tp;
+    document.getElementById('dState').textContent=e.st.replace('&amp;','&');document.getElementById('dNote').textContent=e.note;
+    document.getElementById('dArt').innerHTML=e.svg;drawTicks();drawCards();
+  }
+  ticks.addEventListener('click',function(e){var t=e.target.closest('.tick');if(t)show(parseInt(t.getAttribute('data-i'),10))});
+  cards.addEventListener('click',function(e){var c=e.target.closest('.epcard');if(c){show(parseInt(c.getAttribute('data-i'),10));document.getElementById('drawer').scrollIntoView({behavior:'smooth',block:'center'})}});
+  document.getElementById('prev').addEventListener('click',function(){show(sel-1)});
+  document.getElementById('next').addEventListener('click',function(){show(sel+1)});
+  document.getElementById('mode').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});mode=b.getAttribute('data-mode');drawTicks()});
   show(0);
 })();</script>
 </body>

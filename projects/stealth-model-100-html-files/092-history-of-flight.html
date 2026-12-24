@@ -5,157 +5,233 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>First to Orbit</title>
 <style>
+:root{--paper:#e8dcc2;--paper2:#f3ead6;--cobalt:#173c8a;--navy:#102238;--red:#c3412c;--alu:#aeb9be;--line:#b8a98c}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#f3ecdd;color:#14293a;font-family:"Trebuchet MS",Arial,sans-serif;line-height:1.55}
+body{margin:0;background:var(--paper);color:var(--navy);font-family:"Trebuchet MS",Arial,Helvetica,sans-serif;line-height:1.5;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-button{font:inherit}
-.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
-.mono{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.08em}
-.cap{font-size:10px;letter-spacing:.18em;text-transform:uppercase}
-header{background:#14293a;color:#f3ecdd;border-bottom:4px solid #c44632;position:sticky;top:0;z-index:20}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}
+.mono{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.09em}
+.cap{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header{background:var(--cobalt);color:#f6eedc;border-bottom:5px solid var(--red);position:sticky;top:0;z-index:30}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:11px}
-.brand b{font-size:19px;letter-spacing:.1em;text-transform:uppercase;display:block}
-.brand small{display:block;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#9ab0bd}
-nav{display:flex;gap:18px;flex-wrap:wrap;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
-nav a{border-bottom:1px solid transparent;padding:3px 0}
-nav a:hover{border-color:#c44632;color:#f2a695}
-.hero{padding:58px 0 48px;border-bottom:2px solid #14293a;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;background:radial-gradient(circle at 85% 25%,rgba(196,70,50,.12),transparent 45%)}
-.hero h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,68px);font-weight:normal;line-height:1.02;margin:12px 0 18px;letter-spacing:-.02em}
-.hero h1 em{color:#c44632;font-style:italic}
-.hero p{color:#435766;font-size:16px;max-width:46ch;margin:0 0 24px}
-.btn{display:inline-block;border:1.5px solid #14293a;padding:10px 18px;background:none;cursor:pointer;color:#14293a;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
-.btn:hover{background:#14293a;color:#f3ecdd}
-.btn.red{background:#c44632;border-color:#c44632;color:#fff5e8}
-.alt-meter{background:#14293a;color:#f3ecdd;padding:22px;border:1px solid #8e9ba4;position:relative}
-.alt-meter .cap{color:#f2a695}
-.alt-meter .big{font-family:Georgia,serif;font-size:44px;margin:8px 0 2px;color:#fff}
-.scale-rail{margin-top:18px;border-left:2px solid #6d8290;padding-left:14px}
-.tick{display:flex;justify-content:space-between;gap:10px;font-family:"Courier New",monospace;font-size:10px;color:#9ab0bd;padding:6px 0;border-bottom:1px dotted #385265;position:relative}
-.tick:before{content:"";position:absolute;left:-20px;top:11px;width:10px;height:1px;background:#9ab0bd}
-.tick.active{color:#f2a695;font-weight:bold}
-.tick.active:before{background:#c44632;height:3px}
-.section{padding:54px 0;border-bottom:2px solid #14293a}
-.shead{margin-bottom:24px}
-.shead h2{font-family:Georgia,serif;font-weight:normal;font-size:clamp(25px,3.5vw,37px);margin:5px 0 0}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px}
-.tab{border:1px solid #14293a;background:none;padding:9px 15px;cursor:pointer;font-family:"Courier New",monospace;font-size:12px;color:#14293a}
-.tab.on,.tab:hover{background:#c44632;border-color:#c44632;color:#fff}
-.feature{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
-.art{background:#dde4e6;border:1px solid #a7b4b9;min-height:250px;display:grid;place-items:center;padding:18px}
-.art svg{width:100%;max-width:380px;height:auto}
-.mile .cap{color:#c44632}
-.mile h3{font-family:Georgia,serif;font-size:30px;font-weight:normal;margin:6px 0 8px}
-.mile p{color:#435766;font-size:14.5px}
-.spec{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
-.spec div{background:#14293a;color:#f3ecdd;padding:11px}
-.spec b{font-family:Georgia,serif;font-size:20px;font-weight:normal;display:block;color:#f2a695}
-.spec span{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#9ab0bd}
-.caption{border-left:3px solid #c44632;padding-left:14px;font-family:Georgia,serif;font-style:italic;font-size:14px;color:#435766}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
-.card{border-top:3px solid #14293a;padding-top:12px}
-.card .yr{font-family:"Courier New",monospace;color:#c44632;font-size:12px}
-.card h3{font-family:Georgia,serif;font-weight:normal;font-size:19px;margin:5px 0}
-.card p{font-size:12.5px;color:#435766}
-.archive{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
-.arch{background:#e6dfd0;border:1px solid #c7bda9;padding:16px;font-size:13px;color:#435766}
-.arch b{display:block;font-family:Georgia,serif;color:#14293a;font-size:16px;font-weight:normal;margin-bottom:5px}
-.arch .mono{color:#c44632;font-size:10px}
-footer{background:#14293a;color:#c3d0d8;padding:40px 0 24px;font-size:13px}
-.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
-footer h4{color:#f2a695;margin:0 0 10px}
-footer p{color:#9ab0bd;margin:0 0 8px}
-footer a{border-bottom:1px dotted #5c7686}
-.fbot{border-top:1px solid #2d4759;margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-@media(max-width:880px){.hero,.feature,.foot{grid-template-columns:1fr}.cards,.archive{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.cards,.archive{grid-template-columns:1fr}.spec{grid-template-columns:1fr}}
+.brand b{font-size:19px;font-weight:900;letter-spacing:.14em;display:block;text-transform:uppercase}
+.brand small{display:block;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#b9cbe9}
+nav{display:flex;gap:16px;flex-wrap:wrap;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+nav a{padding:3px 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:#f5b59b;color:#ffd9c7}
+/* Full-width altitude ruler */
+.altbar{background:var(--navy);color:#f3ead6;border-bottom:2px solid var(--cobalt);overflow:hidden}
+.altbar .in{max-width:1180px;margin:0 auto;padding:10px 22px 8px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.altbar .t{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.16em;color:#9eb6d8}
+.altbar .live b{font-size:20px;color:#ffc7a9;letter-spacing:.02em}
+.tickstrip{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid #38527a;background:#0c1b2e}
+.tickstrip div{padding:6px 8px 7px;border-right:1px solid #38527a;font-family:"Courier New",monospace;font-size:10px;letter-spacing:.02em;color:#c6d6ec}
+.tickstrip div:last-child{border-right:0}
+.tickstrip div b{display:block;color:#fff;font-size:11px;margin-bottom:2px}
+.tickstrip div.on{background:var(--red);color:#ffe7de}
+.tickstrip div.on b{color:#fff}
+/* Wall chart hero */
+.chart{position:relative;background:linear-gradient(180deg,#071427 0%,#123263 34%,#6e9bb8 62%,#d8c5a0 82%,#e8dcc2 100%);border-bottom:3px solid var(--navy);overflow:hidden}
+.chart svg{display:block;width:100%;height:auto;min-height:410px}
+.chart-overlay{position:absolute;left:0;right:0;top:0;bottom:auto;padding:18px 22px;pointer-events:none}
+.chart-overlay .in{max-width:540px;margin:0;background:var(--paper2);border:2px solid var(--navy);box-shadow:7px 7px 0 rgba(16,34,56,.45);padding:15px 20px}
+.chart h1{font-size:clamp(30px,3.8vw,48px);font-weight:900;line-height:.94;letter-spacing:-.035em;text-transform:uppercase;margin:0;color:var(--navy);max-width:14ch}
+.chart h1 span{display:block;color:var(--cobalt)}
+.chart .sub{max-width:48ch;font-size:13px;color:#1b3048;margin:9px 0 12px;font-weight:700}
+.btn{display:inline-block;padding:9px 15px;border:2px solid var(--navy);background:none;color:var(--navy);font-size:10px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;pointer-events:auto}
+.btn:hover{background:var(--navy);color:var(--paper)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff5e6}
+.btn.red:hover{background:#9c2e1d;border-color:#9c2e1d}
+.stamp{position:absolute;right:clamp(16px,4vw,54px);bottom:22px;width:126px;height:126px;border:4px double var(--red);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--red);font-family:"Courier New",monospace;font-size:10px;font-weight:700;letter-spacing:.1em;line-height:1.35;transform:rotate(-14deg);background:rgba(248,238,216,.86);box-shadow:0 0 0 3px rgba(248,238,216,.5)}
+.section{padding:54px 0;border-bottom:2px solid var(--navy)}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.shead .cap{color:var(--red)}
+.shead h2{font-size:clamp(26px,3.8vw,42px);font-weight:900;letter-spacing:-.025em;text-transform:uppercase;line-height:1;margin:6px 0 0}
+.tabs{display:flex;gap:0;flex-wrap:wrap;border:2px solid var(--navy);width:max-content;max-width:100%}
+.tab{border:0;border-right:2px solid var(--navy);background:var(--paper2);color:var(--navy);padding:12px 20px;font-family:"Courier New",monospace;font-size:14px;font-weight:700;letter-spacing:.08em}
+.tab:last-child{border-right:0}
+.tab.on,.tab:hover{background:var(--red);color:#fff}
+.feature{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;background:var(--paper2);border:2px solid var(--navy);box-shadow:8px 8px 0 #c6b695}
+.blueprint{background:#d7e2e9;border-right:2px solid var(--navy);position:relative;min-height:280px;display:grid;place-items:center;padding:18px;background-image:linear-gradient(rgba(23,60,138,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(23,60,138,.09) 1px,transparent 1px);background-size:24px 24px}
+.blueprint svg{width:100%;max-width:480px;height:auto}
+.blueprint .bnum{position:absolute;left:12px;top:10px;font-family:"Courier New",monospace;font-size:10px;letter-spacing:.12em;color:var(--cobalt)}
+.detail{padding:22px 24px;position:relative}
+.detail .cap{color:var(--red)}
+.detail h3{font-size:clamp(24px,3vw,34px);font-weight:900;line-height:1.02;letter-spacing:-.02em;text-transform:uppercase;margin:6px 0 10px}
+.detail p{font-size:14.5px;margin:0 0 16px;color:#2e4056}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--navy);border-bottom:2px solid var(--navy);margin-bottom:16px}
+.spec div{padding:10px 8px;border-right:1px solid var(--line)}
+.spec div:last-child{border-right:0}
+.spec b{display:block;font-family:"Courier New",monospace;font-size:17px;color:var(--cobalt);font-weight:700}
+.spec span{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#63707c}
+.quote{border-left:4px solid var(--red);padding-left:12px;font-family:Georgia,serif;font-size:13.5px;color:#3d4f63}
+.mini-stamp{position:absolute;right:16px;bottom:14px;width:76px;height:76px;border:2px solid var(--red);border-radius:50%;display:grid;place-items:center;transform:rotate(12deg);color:var(--red);font-family:"Courier New",monospace;font-size:8px;font-weight:700;text-align:center;line-height:1.25;letter-spacing:.05em}
+/* Atmospheric band diagram */
+.atmos{background:var(--navy);color:#f3ead6;padding:24px 22px;border:2px solid var(--navy)}
+.atmos-row{display:grid;grid-template-columns:140px 1fr;gap:0;border-bottom:1px solid #38527a}
+.atmos-row:last-child{border-bottom:0}
+.atmos-row .h{padding:14px 10px;font-family:"Courier New",monospace;font-size:11px;letter-spacing:.1em;border-right:1px solid #38527a;color:#ffc7a9}
+.atmos-row .d{padding:14px 16px;font-size:13.5px;color:#d8e3f2}
+.atmos-row .d b{display:block;color:#fff;font-size:15px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.atmos-row:nth-child(1) .d{background:linear-gradient(90deg,#50709a,#173c8a)}
+.atmos-row:nth-child(2) .d{background:linear-gradient(90deg,#173c8a,#0d285b)}
+.atmos-row:nth-child(3) .d{background:linear-gradient(90deg,#0d285b,#07152e)}
+/* Stamped milestone slips */
+.slips{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.slip{background:var(--paper2);border:1px solid var(--line);border-top:4px solid var(--cobalt);padding:15px;position:relative;min-height:162px}
+.slip:before{content:"";position:absolute;left:0;right:0;top:0;border-top:1px dashed var(--navy);opacity:.3}
+.slip .yr{font-family:"Courier New",monospace;font-size:12px;font-weight:700;color:var(--red)}
+.slip h3{font-size:18px;font-weight:900;letter-spacing:-.01em;text-transform:uppercase;margin:6px 0 6px;line-height:1.1}
+.slip p{font-size:12.5px;color:#435567;margin:0}
+.slip .st{position:absolute;right:8px;bottom:8px;border:1.5px solid var(--red);color:var(--red);font-family:"Courier New",monospace;font-size:8px;font-weight:700;letter-spacing:.1em;padding:3px 5px;transform:rotate(-9deg)}
+.plates{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.plate{background:var(--paper2);border:1px solid var(--line);padding:14px}
+.plate svg{width:100%;height:110px;background:#d7d0be;border:1px solid #b8a98c;display:block;margin-bottom:10px}
+.plate .mono{color:var(--red);font-size:10px}
+.plate b{display:block;font-size:17px;font-weight:900;text-transform:uppercase;margin:4px 0 5px}
+.plate p{font-size:13px;color:#435567;margin:0}
+footer{background:var(--navy);color:#adc0d8;padding:38px 0 24px;font-size:12.5px}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
+footer h4{color:#ffc7a9;margin:0 0 8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+footer p{color:#9fb2c9;margin:0 0 7px}
+footer a{border-bottom:1px dotted #5c7696}
+.fbot{border-top:1px solid #38527a;margin-top:20px;padding-top:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:"Courier New",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:900px){.feature,.plates,.foot{grid-template-columns:1fr}.slips{grid-template-columns:repeat(2,1fr)}.blueprint{border-right:0;border-bottom:2px solid var(--navy)}.stamp{width:96px;height:96px;font-size:8px}}
+@media(max-width:560px){.slips,.tickstrip{grid-template-columns:repeat(2,1fr)}.tickstrip div{border-bottom:1px solid #38527a}.atmos-row{grid-template-columns:1fr}.atmos-row .h{border-right:0;border-bottom:1px solid #38527a}.chart h1{font-size:clamp(34px,9.5vw,48px)}.chart .sub{font-size:12.5px}.chart-overlay{padding-bottom:16px}.stamp{display:none}.spec{grid-template-columns:1fr}.spec div{border-right:0;border-bottom:1px solid var(--line)}.tab{padding:10px 13px;font-size:12px}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-  <a class="brand" href="#top"><svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><path d="M2 20L32 6 22 24l-6-8z" fill="#c44632"/><path d="M16 16L2 20" stroke="#f3ecdd" stroke-width="1.5"/></svg><span><b>First to Orbit</b><small>Flight archive · 1903–1969</small></span></a>
-  <nav><a href="#timeline">Timeline</a><a href="#scale">Altitude scale</a><a href="#milestones">Milestones</a><a href="#captions">Archive captions</a></nav>
-</div></header>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><svg width="36" height="28" viewBox="0 0 36 28" aria-hidden="true"><path d="M2 18L34 4 24 25l-7-9z" fill="#f3ead6"/><path d="M17 16L2 18" stroke="#c3412c" stroke-width="2"/></svg><span><b>First to Orbit</b><small>Flight archive · 1903–1969</small></span></a>
+    <nav><a href="#timeline">Timeline</a><a href="#scale">Altitude scale</a><a href="#milestones">Milestones</a><a href="#captions">Archive captions</a></nav>
+  </div>
+</header>
+<div class="altbar">
+  <div class="in"><span class="t">ALTITUDE RULER · GROUND TO LUNAR ORBIT</span><span class="mono live">SELECTED: <b id="altLive">3 m</b> · <span id="altYear">1903</span></span></div>
+  <div class="tickstrip" id="tickstrip">
+    <div data-t="0" class="on"><b>0 m</b>SEA LEVEL</div>
+    <div data-t="1"><b>3 m</b>KITTY HAWK · 1903</div>
+    <div data-t="2"><b>3,000 m</b>ATLANTIC · 1927</div>
+    <div data-t="3"><b>18 km</b>SOUND BARRIER · 1947</div>
+    <div data-t="4"><b>327 km</b>EARTH ORBIT · 1961</div>
+    <div data-t="5"><b>384,400 km</b>LUNAR ORBIT · 1969</div>
+  </div>
+</div>
 <main id="top">
-<section class="wrap hero">
-  <div><div class="cap" style="color:#c44632">An exhibition in altitude</div>
-  <h1>Sixty-six years from <em>the sand</em> to the Moon.</h1>
-  <p>Every flight in this archive is measured by how far it lifted us from the ground. Choose a year, watch the altitude needle climb, and read the notes left by the people who made the attempt.</p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn red" href="#timeline">Walk the timeline</a><a class="btn" href="#scale">Read the altitude scale</a></div></div>
-  <div class="alt-meter"><div class="cap">Selected altitude</div><div class="big" id="altBig">3 m</div><div class="mono" id="altSub" style="color:#9ab0bd">1903 · First powered flight</div>
-    <div class="scale-rail" id="rail">
-      <div class="tick" data-t="0"><span>0 m · Ground</span><span>Sea level</span></div>
-      <div class="tick" data-t="1"><span>3 m · Kitty Hawk</span><span>1903</span></div>
-      <div class="tick" data-t="2"><span>3,000 m · First crossing</span><span>1927</span></div>
-      <div class="tick" data-t="3"><span>18,000 m · Edge of air</span><span>1947</span></div>
-      <div class="tick" data-t="4"><span>100 km · Kármán line</span><span>1961</span></div>
-      <div class="tick" data-t="5"><span>384,400 km · Lunar orbit</span><span>1969</span></div>
-    </div></div>
+<section class="chart" aria-label="Ascending flight path wall chart">
+  <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="bandSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071427"/><stop offset=".5" stop-color="#123263"/><stop offset="1" stop-color="#d8c5a0"/></linearGradient>
+    </defs>
+    <rect width="1200" height="460" fill="url(#bandSky)"/>
+    <g fill="#f6eedc" opacity=".85"><circle cx="92" cy="42" r="1.5"/><circle cx="220" cy="76" r="1"/><circle cx="380" cy="28" r="1.5"/><circle cx="520" cy="64" r="1"/><circle cx="720" cy="34" r="1.8"/><circle cx="880" cy="80" r="1.2"/><circle cx="1040" cy="28" r="1.5"/><circle cx="1130" cy="110" r="1"/><circle cx="640" cy="104" r="1.1"/></g>
+    <g stroke="#f6eedc" stroke-opacity=".18" stroke-width="1"><path d="M0 170h1200M0 250h1200M0 330h1200M0 400h1200"/></g>
+    <path d="M60 400 C260 376 360 324 510 276 C660 228 820 176 980 118 C1060 90 1110 66 1150 46" fill="none" stroke="#c3412c" stroke-width="3" stroke-dasharray="10 7"/>
+    <path d="M60 400 C260 376 360 324 510 276 C660 228 820 176 980 118 C1060 90 1110 66 1150 46" fill="none" stroke="#f6eedc" stroke-opacity=".3" stroke-width="10"/>
+    <!-- 1903 biplane -->
+    <g transform="translate(70 366) scale(1.05)" fill="#102238" stroke="#f6eedc" stroke-width="1.5"><path d="M0 24l78-8M6 42l80-6" stroke-width="3"/><g stroke-width="1"><path d="M20 24v18M38 22v18M56 20v18M72 18v18"/></g><rect x="34" y="28" width="26" height="10" fill="#c3412c"/><circle cx="68" cy="31" r="9" fill="none"/></g>
+    <!-- 1927 monoplane -->
+    <g transform="translate(590 255) scale(1.05)" fill="#c3412c" stroke="#102238" stroke-width="1.5"><path d="M0 30l120-10 22 10-22 7-120-3z"/><path d="M52 20l4-20h8l4 20" fill="#f6eedc"/><rect x="78" y="24" width="20" height="8" fill="#102238"/><circle cx="118" cy="30" r="8" fill="none" stroke="#f6eedc"/></g>
+    <!-- 1947 rocket plane -->
+    <g transform="translate(670 186) scale(1.05)" fill="#c3412c" stroke="#102238" stroke-width="1.5"><path d="M0 32l108-18 26 6-20 20-114 2z"/><path d="M22 38l-18 22 26-8M62 34l-12 30 20-30" fill="#c3412c"/><rect x="96" y="16" width="18" height="10" fill="#102238"/><path d="M0 34l-30 8M0 40l-24 14" stroke="#ffc7a9" stroke-width="3"/></g>
+    <!-- 1961 capsule -->
+    <g transform="translate(800 128)" fill="none" stroke="#f6eedc" stroke-width="1.5"><circle cx="34" cy="34" r="30" fill="#173c8a"/><path d="M12 30h44l-8 16H20z" fill="#102238"/><path d="M34 4v-22l12 10" stroke="#c3412c" stroke-width="2.5"/><path d="M0 70c30 12 80 12 110-6" stroke="#c3412c" stroke-dasharray="4 4"/></g>
+    <!-- 1969 lunar orbiter -->
+    <g transform="translate(1010 44)" fill="none" stroke="#f6eedc" stroke-width="1.5"><circle cx="90" cy="62" r="44" fill="#b9c2c6" stroke="#102238"/><circle cx="74" cy="46" r="8" fill="#9ba6aa" stroke="none"/><circle cx="106" cy="76" r="11" fill="#9ba6aa" stroke="none"/><ellipse cx="90" cy="62" rx="72" ry="24" transform="rotate(-18 90 62)" stroke="#c3412c" stroke-width="2"/><g transform="translate(10 44)" fill="#f6eedc" stroke="#102238"><path d="M0 8l22-4 12 8-12 8-22-4z"/><path d="M34 8h18" stroke="#c3412c" stroke-width="2"/></g></g>
+    <g font-family="Courier New, monospace" font-size="11" fill="#f6eedc" font-weight="bold"><text x="58" y="422">1903 · 3 m</text><text x="585" y="238">1927 · 3,000 m</text><text x="655" y="168">1947 · 18 km</text><text x="790" y="104">1961 · 327 km</text><text x="994" y="24">1969 · 384,400 km</text></g>
+    <path d="M0 442 L1200 442" stroke="#102238" stroke-width="3"/>
+  </svg>
+  <div class="stamp">FLIGHT<br>ARCHIVE<br>PLATE 01<br>1903–1969</div>
+  <div class="chart-overlay"><div class="in">
+    <h1>Sixty-six years <span>from sand to orbit.</span></h1>
+    <p class="sub">Every flight in this archive is measured by how far it lifted us from the ground. Choose a year on the ruler, watch the altitude needle climb, and read the notes left by the people who made the attempt.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn red" href="#timeline">Walk the timeline ↓</a><a class="btn" href="#scale">Read the altitude scale</a></div>
+  </div></div>
 </section>
+
 <section class="section" id="timeline"><div class="wrap">
-  <div class="shead"><div class="cap" style="color:#c44632">01 / Timeline</div><h2>Select a milestone</h2></div>
+  <div class="shead"><div><span class="cap">01 / Timeline</span><h2>Select a milestone</h2></div><span class="mono">FIVE FLIGHTS · ONE ASCENDING LINE</span></div>
   <div class="tabs" id="tabs"><button class="tab on" data-y="0">1903</button><button class="tab" data-y="1">1927</button><button class="tab" data-y="2">1947</button><button class="tab" data-y="3">1961</button><button class="tab" data-y="4">1969</button></div>
-  <div class="feature"><div class="art" id="art" aria-label="Aviation illustration"></div>
-    <div class="mile"><div class="cap" id="mYear">1903 · Kitty Hawk, North Carolina</div><h3 id="mName">Twelve Seconds Over Sand</h3>
-    <p id="mText">A spruce-and-muslin biplane lifted off a flat stretch of dune and stayed airborne for twelve seconds. There was no runway, no crowd and no certainty that the thing would ever fly again.</p>
-    <div class="spec"><div><b id="mAlt">3 m</b><span>Peak altitude</span></div><div><b id="mDur">12 s</b><span>Duration</span></div><div><b id="mDist">37 m</b><span>Distance</span></div></div>
-    <div class="caption" id="mCap">Archive caption: “The machine rose after a short run against the wind, the propeller turning with a sound like a sheet shaken in a doorway.” — observer's notebook, 17 December 1903</div>
-    </div></div>
+  <div class="feature" style="margin-top:18px">
+    <div class="blueprint" id="art"><span class="bnum">ARCHIVE DRAWING · PLATE 014</span></div>
+    <div class="detail">
+      <div class="cap" id="mYear">1903 · KITTY HAWK, NORTH CAROLINA</div>
+      <h3 id="mName">Twelve Seconds Over Sand</h3>
+      <p id="mText">A spruce-and-muslin biplane lifted off a flat stretch of dune and stayed airborne for twelve seconds. There was no runway, no crowd and no certainty that the thing would ever fly again.</p>
+      <div class="spec"><div><b id="mAlt">3 m</b><span>Peak altitude</span></div><div><b id="mDur">12 s</b><span>Duration</span></div><div><b id="mDist">37 m</b><span>Distance</span></div></div>
+      <div class="quote" id="mCap">“The machine rose after a short run against the wind, the propeller turning with a sound like a sheet shaken in a doorway.” — observer's notebook, 17 December 1903</div>
+      <div class="mini-stamp" id="mStamp">CLEARED<br>FOR<br>FLIGHT</div>
+    </div>
+  </div>
 </div></section>
+
 <section class="section" id="scale"><div class="wrap">
-  <div class="shead"><div class="cap" style="color:#c44632">02 / Reading the scale</div><h2>Where air ends and space begins</h2></div>
-  <div class="archive">
-    <div class="arch"><span class="mono">0 – 12 km</span><b>The weather layer</b>Clouds, wind and nearly all human flight. Pressure falls to a quarter of its sea-level value by 12 km; a paper aircraft would not recognise the air up here.</div>
-    <div class="arch"><span class="mono">12 – 100 km</span><b>Stratosphere &amp; beyond</b>The air grows too thin for wings to bite. At 100 km, the Kármán line, a vehicle must travel fast enough that its speed, not its wings, keeps it aloft.</div>
-    <div class="arch"><span class="mono">100 km +</span><b>Orbit and onward</b>Low orbit circles the Earth once every ninety minutes at roughly 400 km. The Moon is a thousand times farther still — a journey measured not in hours of wing but in days of fall.</div>
+  <div class="shead"><div><span class="cap">02 / Altitude scale</span><h2>Where air ends and space begins</h2></div><span class="mono">VERTICAL CROSS-SECTION · NOT TO SCALE</span></div>
+  <div class="atmos">
+    <div class="atmos-row"><div class="h">0 – 12 km</div><div class="d"><b>The weather layer</b>Clouds, wind and nearly all human flight. Pressure falls to a quarter of its sea-level value by 12 km; a paper aircraft would not recognise the air up here.</div></div>
+    <div class="atmos-row"><div class="h">12 – 100 km</div><div class="d"><b>Stratosphere &amp; beyond</b>The air grows too thin for wings to bite. At 100 km, the Kármán line, a vehicle must travel fast enough that its speed, not its wings, keeps it aloft.</div></div>
+    <div class="atmos-row"><div class="h">100 km +</div><div class="d"><b>Orbit and onward</b>Low orbit circles the Earth once every ninety minutes at roughly 400 km. The Moon is a thousand times farther still — a journey measured not in hours of wing but in days of fall.</div></div>
   </div>
 </div></section>
+
 <section class="section" id="milestones"><div class="wrap">
-  <div class="shead"><div class="cap" style="color:#c44632">03 / Milestone cards</div><h2>The whole sequence at a glance</h2></div>
-  <div class="cards">
-    <div class="card"><div class="yr">1903 · 3 m</div><h3>First powered lift</h3><p>Wings, a small petrol motor and a wooden propeller on a North Carolina beach.</p></div>
-    <div class="card"><div class="yr">1927 · 3,000 m</div><h3>Non-stop Atlantic</h3><p>Thirty-three and a half hours alone between New York and Paris, navigating by stars and compass.</p></div>
-    <div class="card"><div class="yr">1947 · 18,000 m</div><h3>Beyond the sound barrier</h3><p>A rocket-powered orange aircraft climbed into the thin stratosphere and made the sky crack.</p></div>
-    <div class="card"><div class="yr">1961 · 327 km</div><h3>One complete circuit</h3><p>A single orbit in a spherical capsule, lasting one hundred and eight minutes from launch to landing.</p></div>
-    <div class="card"><div class="yr">1965 · 350 km</div><h3>First spacewalk</h3><p>Twelve minutes outside the hatch, tethered only by a line and a shared breath of nerve.</p></div>
-    <div class="card"><div class="yr">1969 · 384,400 km</div><h3>Lunar orbit</h3><p>Three travellers looped the Moon ten times while two of them prepared to descend to the dust.</p></div>
-    <div class="card"><div class="yr">1971 · 50 m</div><h3>Wheels on another world</h3><p>A four-wheeled rover crossed the Sea of Tranquility, leaving tracks that will last an age.</p></div>
-    <div class="card"><div class="yr">1981 · 320 km</div><h3>A reusable wing</h3><p>A delta-winged orbiter returned from orbit and landed like an unpowered glider on a dry lake.</p></div>
+  <div class="shead"><div><span class="cap">03 / Milestone ledger</span><h2>The whole sequence at a glance</h2></div><span class="mono">EIGHT ENTRIES FROM THE FLIGHT REGISTER</span></div>
+  <div class="slips">
+    <div class="slip"><div class="yr">1903 · 3 m</div><h3>First powered lift</h3><p>Wings, a small petrol motor and a wooden propeller on a North Carolina beach.</p><span class="st">LOGGED</span></div>
+    <div class="slip"><div class="yr">1927 · 3,000 m</div><h3>Non-stop Atlantic</h3><p>Thirty-three and a half hours alone between New York and Paris, navigating by stars and compass.</p><span class="st">LOGGED</span></div>
+    <div class="slip"><div class="yr">1947 · 18,000 m</div><h3>Sound barrier</h3><p>A rocket-powered orange aircraft climbed into the thin stratosphere and made the sky crack.</p><span class="st">VERIFIED</span></div>
+    <div class="slip"><div class="yr">1961 · 327 km</div><h3>One complete circuit</h3><p>A single orbit in a spherical capsule, lasting one hundred and eight minutes from launch to landing.</p><span class="st">VERIFIED</span></div>
+    <div class="slip"><div class="yr">1965 · 350 km</div><h3>First spacewalk</h3><p>Twelve minutes outside the hatch, tethered only by a line and a shared breath of nerve.</p><span class="st">VERIFIED</span></div>
+    <div class="slip"><div class="yr">1969 · 384,400 km</div><h3>Lunar orbit</h3><p>Three travellers looped the Moon ten times while two of them prepared to descend to the dust.</p><span class="st">VERIFIED</span></div>
+    <div class="slip"><div class="yr">1971 · 50 m</div><h3>Wheels on another world</h3><p>A four-wheeled rover crossed the Sea of Tranquility, leaving tracks that will last an age.</p><span class="st">ARCHIVED</span></div>
+    <div class="slip"><div class="yr">1981 · 320 km</div><h3>A reusable wing</h3><p>A delta-winged orbiter returned from orbit and landed like an unpowered glider on a dry lake.</p><span class="st">ARCHIVED</span></div>
   </div>
 </div></section>
+
 <section class="section" id="captions"><div class="wrap">
-  <div class="shead"><div class="cap" style="color:#c44632">04 / From the archive</div><h2>Notes on the photographs</h2></div>
-  <div class="archive">
-    <div class="arch"><span class="mono">Plate 014 · Glass negative</span><b>The wind sock</b>A hand-lettered card pinned to a fencepost reads “wind N.E. 22 mph”. The photographer stood knee-deep in beach grass to keep the tripod steady.</div>
-    <div class="arch"><span class="mono">Plate 088 · Contact print</span><b>Pre-dawn hangar</b>Ground crew warm their hands around a drum in front of a silver fuselage; the nose cone is still covered in canvas.</div>
-    <div class="arch"><span class="mono">Plate 203 · Colour transparency</span><b>Blue marble, cropped</b>The original frame shows a curve of cloud and a thin brown line of coast. We reproduce it here without enlargement so the grain stays honest.</div>
+  <div class="shead"><div><span class="cap">04 / From the archive</span><h2>Notes on the photographs</h2></div></div>
+  <div class="plates">
+    <div class="plate"><svg viewBox="0 0 260 110" aria-hidden="true"><rect width="260" height="110" fill="#d3cbb7"/><path d="M0 86h260" stroke="#7b7365" stroke-width="2"/><path d="M60 86V28h4v58M62 30l40-8v10l-40 6" fill="#8a806f"/><rect x="150" y="48" width="46" height="26" fill="#e8dcc2" stroke="#5f574a"/><text x="173" y="64" text-anchor="middle" font-family="Courier New" font-size="7" fill="#5f574a">WIND N.E.</text></svg><div class="mono">PLATE 014 · GLASS NEGATIVE</div><b>The wind sock</b><p>A hand-lettered card pinned to a fencepost reads “wind N.E. 22 mph”. The photographer stood knee-deep in beach grass to keep the tripod steady.</p></div>
+    <div class="plate"><svg viewBox="0 0 260 110" aria-hidden="true"><rect width="260" height="110" fill="#c8c4bb"/><path d="M0 84h260" stroke="#6b675f" stroke-width="2"/><path d="M36 84V26l128-8v66z" fill="#aeb9be" stroke="#56524b"/><circle cx="60" cy="68" r="10" fill="#c3412c"/><circle cx="78" cy="72" r="9" fill="#c3412c"/><rect x="180" y="54" width="44" height="30" fill="#8b8578"/></svg><div class="mono">PLATE 088 · CONTACT PRINT</div><b>Pre-dawn hangar</b><p>Ground crew warm their hands around a drum in front of a silver fuselage; the nose cone is still covered in canvas.</p></div>
+    <div class="plate"><svg viewBox="0 0 260 110" aria-hidden="true"><rect width="260" height="110" fill="#0d285b"/><circle cx="196" cy="74" r="70" fill="#173c8a"/><path d="M124 56c30-22 70-16 98 10" fill="none" stroke="#e8dcc2" stroke-width="4" opacity=".8"/><path d="M108 92c40-10 84 0 130-10" fill="none" stroke="#c3412c" stroke-width="2"/><g fill="#f6eedc"><circle cx="42" cy="24" r="1.3"/><circle cx="86" cy="18" r="1"/><circle cx="148" cy="30" r="1.2"/></g></svg><div class="mono">PLATE 203 · COLOUR TRANSPARENCY</div><b>Blue marble, cropped</b><p>The original frame shows a curve of cloud and a thin brown line of coast. We reproduce it here without enlargement so the grain stays honest.</p></div>
   </div>
 </div></section>
 </main>
 <footer><div class="wrap"><div class="foot">
   <div><h4>First to Orbit</h4><p>Flight Records Room<br>7 Hangar Row, Farnborough GU14 6XZ</p><p>Tue–Sat 10:00–17:00 · Free admission</p></div>
-  <div><h4>In this exhibit</h4><p><a href="#timeline">Interactive timeline</a><br><a href="#scale">Altitude scale</a><br><a href="#milestones">Milestone cards</a><br><a href="#top">Back to ground</a></p></div>
+  <div><h4>In this exhibit</h4><p><a href="#timeline">Interactive timeline</a><br><a href="#scale">Altitude scale</a><br><a href="#milestones">Milestone ledger</a><br><a href="#top">Back to ground ↑</a></p></div>
   <div><h4>About the holdings</h4><p>Altitudes are rounded from the original flight records. Where instruments disagreed, the lower value is printed and the discrepancy noted in the bound catalogue.</p></div>
 </div><div class="fbot"><span>0 m to 384,400 km · Measured from the sand</span><span>© First to Orbit · Archive ledger 2026</span></div></div></footer>
-<script>(()=>{
+<script>(function(){
   var data=[
-    {yr:'1903 · Kitty Hawk, North Carolina',name:'Twelve Seconds Over Sand',text:'A spruce-and-muslin biplane lifted off a flat stretch of dune and stayed airborne for twelve seconds. There was no runway, no crowd and no certainty that the thing would ever fly again.',alt:'3 m',dur:'12 s',dist:'37 m',cap:'Archive caption: “The machine rose after a short run against the wind, the propeller turning with a sound like a sheet shaken in a doorway.” — observer’s notebook, 17 December 1903',altBig:'3 m',altSub:'1903 · First powered flight',tick:1,
-      svg:'<svg viewBox="0 0 360 190" aria-hidden="true"><path d="M0 160h360" stroke="#14293a" stroke-width="2"/><path d="M60 118l240-18" stroke="#14293a" stroke-width="3"/><rect x="150" y="86" width="60" height="22" fill="#c44632"/><path d="M40 96l200-10M60 122l210-8" stroke="#14293a" stroke-width="2"/><g stroke="#14293a" stroke-width="1.2"><path d="M80 96v24M110 94v26M140 92v28M170 90v30M200 88v32M230 86v34"/></g><circle cx="212" cy="112" r="16" fill="none" stroke="#14293a" stroke-width="2"/><path d="M212 96v32M196 112h32"/></svg>'},
-    {yr:'1927 · New York to Paris',name:'Thirty-Three Hours Alone',text:'A single-engined monoplane crossed the Atlantic without stopping, guided by a compass, dead reckoning and sheer stubbornness. When the wheels touched a Normandy field, a crowd lifted the pilot from the cockpit.',alt:'3,000 m',dur:'33 h 30 m',dist:'5,800 km',cap:'Archive caption: “There were no landmarks for hours; only the needle trembling over the chart and the smell of oil and cold coffee.” — flight log, page 19',altBig:'3,000 m',altSub:'1927 · First non-stop Atlantic crossing',tick:2,
-      svg:'<svg viewBox="0 0 360 190" aria-hidden="true"><path d="M0 162c60-14 120-14 180 0s120 14 180 0" fill="none" stroke="#7a9cb0" stroke-width="2"/><path d="M28 88l230-14 70 16-70 10-230-6z" fill="#c44632" stroke="#14293a" stroke-width="1.5"/><path d="M60 76l190-12" stroke="#14293a" stroke-width="2"/><path d="M120 62v58M190 58v60" stroke="#14293a" stroke-width="1.2"/><rect x="156" y="72" width="34" height="18" fill="#14293a"/><circle cx="262" cy="90" r="12" fill="none" stroke="#14293a" stroke-width="2"/><path d="M262 78v24M250 90h24"/></svg>'},
-    {yr:'1947 · Mojave Desert',name:'The Sound Barrier Broken',text:'A bright orange rocket plane dropped from a bomber’s belly, lit its four chambers and accelerated past the speed at which air can no longer politely move aside. For the first time, a piloted craft outran its own noise.',alt:'18,000 m',dur:'14 min',dist:'1,120 km/h',cap:'Archive caption: “The buffeting stopped all at once. It became very quiet, and the horizon seemed to hold its breath.” — pilot’s debrief, 14 October 1947',altBig:'18 km',altSub:'1947 · Fastest piloted climb to date',tick:3,
-      svg:'<svg viewBox="0 0 360 190" aria-hidden="true"><path d="M0 170h360" stroke="#14293a" stroke-width="2"/><path d="M50 100l210-24 46 6-28 28-228 8z" fill="#c44632" stroke="#14293a" stroke-width="1.5"/><path d="M58 116l-28 24 34-8M126 104l-20 46 24-44" stroke="#14293a" stroke-width="2" fill="#c44632"/><rect x="232" y="76" width="26" height="16" fill="#14293a"/><g stroke="#e0a24a" stroke-width="3"><path d="M46 110l-34 10M46 118l-30 18"/></g></svg>'},
-    {yr:'1961 · Baikonur to Earth',name:'One Hundred and Eight Minutes',text:'A spherical capsule carried one man completely around the planet, strapped to a rocket that had never before flown with a person aboard. The whole circuit took less time than a feature film.',alt:'327 km',dur:'108 min',dist:'40,000 km',cap:'Archive caption: “The horizon turned blue, then violet, then black. I could see the whole curve of the Earth in one glance and no edge anywhere.” — post-flight transcript',altBig:'327 km',altSub:'1961 · First orbital flight',tick:4,
-      svg:'<svg viewBox="0 0 360 190" aria-hidden="true"><circle cx="180" cy="120" r="68" fill="#9ab0bd" stroke="#14293a" stroke-width="1.5"/><path d="M30 120c44-66 256-66 300 0" fill="none" stroke="#c44632" stroke-width="2" stroke-dasharray="6 4"/><circle cx="268" cy="72" r="11" fill="#c44632" stroke="#14293a"/><path d="M268 61v-16M268 83l10 18" stroke="#14293a" stroke-width="2"/><circle cx="180" cy="120" r="40" fill="none" stroke="#e6dfd0" stroke-width="1"/></svg>'},
-    {yr:'1969 · Lunar orbit',name:'Around the Far Side',text:'Three travellers arrived at the Moon, fired a single engine to slow into orbit, and circled the grey ball ten times while the Earth disappeared behind it. Two of them would descend the next day.',alt:'384,400 km',dur:'10 orbits',dist:'3 days 4 h',cap:'Archive caption: “There is no atmosphere to soften the light here. Shadows are like ink and the stars came out in the middle of the afternoon.” — voice transcript, orbit 4',altBig:'384,400 km',altSub:'1969 · First crewed lunar orbit',tick:5,
-      svg:'<svg viewBox="0 0 360 190" aria-hidden="true"><circle cx="235" cy="96" r="62" fill="#c7c2b6" stroke="#14293a" stroke-width="1.5"/><circle cx="212" cy="74" r="11" fill="#a8a396"/><circle cx="262" cy="112" r="16" fill="#a8a396"/><circle cx="244" cy="62" r="7" fill="#a8a396"/><ellipse cx="235" cy="96" rx="102" ry="34" fill="none" stroke="#c44632" stroke-width="1.8" transform="rotate(-18 235 96)"/><circle cx="145" cy="126" r="8" fill="#14293a"/><circle cx="62" cy="44" r="14" fill="#7a9cb0"/></svg>'}
+    {yr:'1903 · KITTY HAWK, NORTH CAROLINA',name:'Twelve Seconds Over Sand',text:'A spruce-and-muslin biplane lifted off a flat stretch of dune and stayed airborne for twelve seconds. There was no runway, no crowd and no certainty that the thing would ever fly again.',alt:'3 m',dur:'12 s',dist:'37 m',cap:'“The machine rose after a short run against the wind, the propeller turning with a sound like a sheet shaken in a doorway.” — observer’s notebook, 17 December 1903',live:'3 m',tick:1,plate:'ARCHIVE DRAWING · PLATE 014',
+      svg:'<svg viewBox="0 0 460 240" aria-hidden="true"><path d="M0 200h460" stroke="#102238" stroke-width="2"/><path d="M40 134l360-22" stroke="#102238" stroke-width="3"/><path d="M50 166l370-16" stroke="#102238" stroke-width="3"/><g stroke="#102238" stroke-width="1.5"><path d="M96 134v32M142 130v34M188 126v36M234 122v38M280 118v40M326 114v42"/></g><rect x="176" y="112" width="86" height="28" fill="#c3412c" stroke="#102238" stroke-width="2"/><circle cx="296" cy="144" r="22" fill="none" stroke="#102238" stroke-width="2"/><path d="M296 122v44M274 144h44" stroke="#102238"/><path d="M18 212h424" stroke="#173c8a" stroke-dasharray="8 6"/></svg>'},
+    {yr:'1927 · NEW YORK TO PARIS',name:'Thirty-Three Hours Alone',text:'A single-engined monoplane crossed the Atlantic without stopping, guided by a compass, dead reckoning and sheer stubbornness. When the wheels touched a Normandy field, a crowd lifted the pilot from the cockpit.',alt:'3,000 m',dur:'33 h 30 m',dist:'5,800 km',cap:'“There were no landmarks for hours; only the needle trembling over the chart and the smell of oil and cold coffee.” — flight log, page 19',live:'3,000 m',tick:2,plate:'ARCHIVE DRAWING · PLATE 041',
+      svg:'<svg viewBox="0 0 460 240" aria-hidden="true"><path d="M0 206c60-16 120-16 180 0s120 16 180 0 60-8 100 0" fill="none" stroke="#173c8a" stroke-width="2"/><path d="M36 118l300-20 88 22-88 12-300-6z" fill="#c3412c" stroke="#102238" stroke-width="2"/><path d="M84 102l246-18" stroke="#102238" stroke-width="2"/><path d="M156 86v78M250 78v82" stroke="#102238" stroke-width="1.5"/><rect x="200" y="98" width="46" height="24" fill="#102238"/><circle cx="340" cy="120" r="16" fill="none" stroke="#102238" stroke-width="2"/><path d="M340 104v32M324 120h32" stroke="#102238"/><g stroke="#173c8a" stroke-width="1" opacity=".5"><path d="M0 48h460M0 72h460"/></g></svg>'},
+    {yr:'1947 · MOJAVE DESERT',name:'The Sound Barrier Broken',text:'A bright orange rocket plane dropped from a bomber’s belly, lit its four chambers and accelerated past the speed at which air can no longer politely move aside. For the first time, a piloted craft outran its own noise.',alt:'18,000 m',dur:'14 min',dist:'1,120 km/h',cap:'“The buffeting stopped all at once. It became very quiet, and the horizon seemed to hold its breath.” — pilot’s debrief, 14 October 1947',live:'18 km',tick:3,plate:'ARCHIVE DRAWING · PLATE 092',
+      svg:'<svg viewBox="0 0 460 240" aria-hidden="true"><path d="M0 214h460" stroke="#102238" stroke-width="2"/><path d="M64 128l272-34 58 8-36 36-294 10z" fill="#c3412c" stroke="#102238" stroke-width="2"/><path d="M78 150l-36 32 44-10M164 136l-26 58 30-56" fill="#c3412c" stroke="#102238" stroke-width="2"/><rect x="296" y="98" width="34" height="18" fill="#102238"/><g stroke="#c3412c" stroke-width="3"><path d="M60 144L12 156M60 154l-42 20M60 164l-30 24"/></g><g stroke="#173c8a" stroke-width="1" stroke-dasharray="5 5"><path d="M0 68h460M0 40h460"/></g></svg>'},
+    {yr:'1961 · BAIKONUR TO EARTH',name:'One Hundred and Eight Minutes',text:'A spherical capsule carried one man completely around the planet, strapped to a rocket that had never before flown with a person aboard. The whole circuit took less time than a feature film.',alt:'327 km',dur:'108 min',dist:'40,000 km',cap:'“The horizon turned blue, then violet, then black. I could see the whole curve of the Earth in one glance and no edge anywhere.” — post-flight transcript',live:'327 km',tick:4,plate:'ARCHIVE DRAWING · PLATE 147',
+      svg:'<svg viewBox="0 0 460 240" aria-hidden="true"><circle cx="230" cy="158" r="92" fill="#173c8a" stroke="#102238" stroke-width="2"/><path d="M24 158c56-86 336-86 412 0" fill="none" stroke="#c3412c" stroke-width="2.5" stroke-dasharray="8 5"/><circle cx="340" cy="94" r="16" fill="#f3ead6" stroke="#102238" stroke-width="2"/><path d="M340 78V46M340 110l12 24" stroke="#102238" stroke-width="2"/><circle cx="230" cy="158" r="54" fill="none" stroke="#f3ead6" stroke-width="1" opacity=".5"/></svg>'},
+    {yr:'1969 · LUNAR ORBIT',name:'Around the Far Side',text:'Three travellers arrived at the Moon, fired a single engine to slow into orbit, and circled the grey ball ten times while the Earth disappeared behind it. Two of them would descend the next day.',alt:'384,400 km',dur:'10 orbits',dist:'3 days 4 h',cap:'“There is no atmosphere to soften the light here. Shadows are like ink and the stars came out in the middle of the afternoon.” — voice transcript, orbit 4',live:'384,400 km',tick:5,plate:'ARCHIVE DRAWING · PLATE 203',
+      svg:'<svg viewBox="0 0 460 240" aria-hidden="true"><circle cx="290" cy="120" r="82" fill="#b9c2c6" stroke="#102238" stroke-width="2"/><circle cx="260" cy="92" r="14" fill="#9ba6aa"/><circle cx="326" cy="146" r="20" fill="#9ba6aa"/><circle cx="302" cy="76" r="9" fill="#9ba6aa"/><ellipse cx="290" cy="120" rx="132" ry="44" fill="none" stroke="#c3412c" stroke-width="2.2" transform="rotate(-18 290 120)"/><g transform="translate(108 132)" fill="#f3ead6" stroke="#102238" stroke-width="1.5"><path d="M0 8l30-6 16 10-16 10-30-6z"/><path d="M46 12h26" stroke="#c3412c" stroke-width="2"/></g><circle cx="66" cy="48" r="18" fill="#173c8a"/></svg>'}
   ];
-  var tabs=document.getElementById('tabs');
-  function show(i){var d=data[i];['mYear','mName','mText','mAlt','mDur','mDist','mCap','altBig','altSub'].forEach(function(id,k){document.getElementById(id).textContent=[d.yr,d.name,d.text,d.alt,d.dur,d.dist,d.cap,d.altBig,d.altSub][k]});
-    document.getElementById('art').innerHTML=d.svg;[].forEach.call(tabs.children,function(b,idx){b.classList.toggle('on',idx===i)});
-    [].forEach.call(document.querySelectorAll('#rail .tick'),function(t,idx){t.classList.toggle('active',idx===d.tick)});}
+  var tabs=document.getElementById('tabs'),ticks=document.querySelectorAll('#tickstrip div');
+  function show(i){var d=data[i];
+    document.getElementById('mYear').textContent=d.yr;document.getElementById('mName').textContent=d.name;
+    document.getElementById('mText').textContent=d.text;document.getElementById('mAlt').textContent=d.alt;
+    document.getElementById('mDur').textContent=d.dur;document.getElementById('mDist').textContent=d.dist;
+    document.getElementById('mCap').textContent=d.cap;document.getElementById('altLive').textContent=d.live;
+    document.getElementById('altYear').textContent=d.yr.slice(0,4);
+    document.getElementById('art').innerHTML='<span class="bnum">'+d.plate+'</span>'+d.svg;
+    [].forEach.call(tabs.children,function(b,idx){b.classList.toggle('on',idx===i)});
+    ticks.forEach(function(t,idx){t.classList.toggle('on',idx===d.tick)});
+  }
   tabs.addEventListener('click',function(e){var b=e.target.closest('.tab');if(b)show(parseInt(b.getAttribute('data-y'),10))});
+  ticks.forEach(function(t){t.style.cursor='pointer';t.addEventListener('click',function(){var idx=parseInt(t.getAttribute('data-t'),10);if(idx>0)show(idx-1)})});
   show(0);
 })();</script>
 </body>

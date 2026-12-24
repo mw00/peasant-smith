@@ -5,165 +5,259 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ice Memory</title>
 <style>
+:root{--slate:#102430;--slate2:#1b3746;--ice:#c5e4ef;--chalk:#f0f4f3;--rust:#c45632;--line:#b6c9d0}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#e7eef2;color:#1d3545;font-family:"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.55}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:var(--chalk);color:var(--slate);font-family:"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.5;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-button,input{font:inherit}
-.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
-.cap{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
-header{background:#f3f8fa;border-bottom:2px solid #1d3545;position:sticky;top:0;z-index:20}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}
+.mono{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:30;background:var(--slate);color:var(--chalk);border-bottom:4px solid var(--rust)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px}
-.brand b{font-size:22px;font-weight:300;letter-spacing:.04em;display:block}
-.brand small{display:block;color:#5d7f91}
-nav{display:flex;gap:18px;flex-wrap:wrap;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
-nav a{border-bottom:1px solid transparent;padding:3px 0}
-nav a:hover{border-color:#b55b3c;color:#b55b3c}
-.hero{padding:54px 0 42px;border-bottom:1px solid #b7cbd6;display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}
-.hero h1{font-size:clamp(36px,5.5vw,62px);font-weight:300;line-height:1.04;margin:10px 0 16px;letter-spacing:-.025em}
-.hero h1 em{color:#4a7d9b;font-style:italic}
-.hero p{font-size:15.5px;color:#4b6676;max-width:45ch;margin:0 0 20px}
-.btn{display:inline-block;border:1px solid #1d3545;padding:10px 17px;background:none;cursor:pointer;color:#1d3545;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
-.btn:hover{background:#1d3545;color:#e7eef2}
-.btn.rust{background:#b55b3c;border-color:#b55b3c;color:#fff8f2}
-.hero-stat{background:#1d3545;color:#e7eef2;padding:22px}
-.hero-stat .big{font-family:Georgia,serif;font-size:46px;color:#a8d4e3;margin:6px 0}
-.hero-stat p{font-size:13px;color:#b6cfda;margin:0}
-.section{padding:52px 0;border-bottom:1px solid #b7cbd6}
-.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
-.shead h2{font-weight:300;font-size:clamp(25px,3.5vw,36px);margin:5px 0 0}
-.scrub{background:#f3f8fa;border:1px solid #b7cbd6;padding:22px}
-.yr-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:12px}
-.yr-row .yr{font-family:Georgia,serif;font-size:clamp(38px,6vw,58px);color:#1d3545;line-height:1}
-.yr-row .station{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#b55b3c}
-input[type=range]{width:100%;accent-color:#b55b3c;height:26px;cursor:pointer}
-.ticks{display:flex;justify-content:space-between;font-family:"Courier New",monospace;font-size:10px;color:#6d8b9c;margin-bottom:18px}
-.glacier-svg{width:100%;height:auto;display:block;background:#dceaf0;border:1px solid #c3d6df}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
-.metric{background:#1d3545;color:#e7eef2;padding:15px}
-.metric b{display:block;font-family:Georgia,serif;font-size:26px;color:#a8d4e3;font-weight:normal}
-.metric span{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9abccd}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
-.chip{border:1px solid #4a7d9b;background:none;color:#1d3545;padding:7px 12px;cursor:pointer;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-.chip.on,.chip:hover{background:#1d3545;color:#e7eef2;border-color:#1d3545}
-.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.note{background:#f3f8fa;border:1px solid #c3d6df;border-top:3px solid #b55b3c;padding:17px;font-size:13.5px;color:#4b6676}
-.note .cap{color:#b55b3c}
-.note h3{font-weight:400;font-size:19px;color:#1d3545;margin:6px 0}
-.tbl{width:100%;border-collapse:collapse;font-family:"Courier New",monospace;font-size:11px;margin-top:16px}
-.tbl td{padding:9px 4px;border-bottom:1px solid #c3d6df;color:#4b6676}
-.tbl td:last-child{text-align:right;color:#1d3545}
-.tbl tr.hi td{background:#dce9ef;color:#1d3545;font-weight:bold}
-footer{background:#1d3545;color:#c4d8e1;padding:40px 0 24px;font-size:13px}
-.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
-footer h4{color:#a8d4e3;margin:0 0 10px}
-footer p{color:#9db9c6;margin:0 0 8px}
-footer a{border-bottom:1px dotted #5d8294}
-.fbot{border-top:1px solid #355468;margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:"Courier New",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
-@media(max-width:880px){.hero,.notes,.foot{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.section{padding:40px 0}}
+.brand b{font-size:18px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;display:block}
+.brand small{display:block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#9dbcc9}
+nav{display:flex;gap:15px;flex-wrap:wrap;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+nav a{padding:3px 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--rust);color:#ffbda5}
+.mast{padding:20px 0 16px;background:var(--chalk);border-bottom:2px solid var(--slate)}
+.mast .in{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.mast .cap{color:var(--rust)}
+.mast h1{font-size:clamp(28px,4.1vw,48px);font-weight:900;line-height:.96;letter-spacing:-.03em;text-transform:uppercase;margin:6px 0 0}
+.mast p{font-size:13.5px;color:#4d6572;max-width:52ch;margin:8px 0 0}
+.mast-stat{text-align:right;border-left:3px solid var(--rust);padding-left:16px}
+.mast-stat b{display:block;font-size:clamp(30px,4vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1;color:var(--slate)}
+.mast-stat span{font-family:"Courier New",monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#5f7a88}
+/* Draggable before/after hero */
+.compare-wrap{background:var(--slate);padding:14px 22px 22px;border-bottom:4px solid var(--slate)}
+.compare{max-width:1156px;margin:0 auto;position:relative;height:clamp(320px,55vh,510px);background:#d8e7ed;border:2px solid #081720;overflow:hidden;user-select:none;touch-action:none;cursor:ew-resize}
+.layer{position:absolute;inset:0}
+.layer svg{width:100%;height:100%;display:block}
+#after{clip-path:inset(0 50% 0 0)}
+.badge{position:absolute;top:14px;padding:6px 11px;background:rgba(16,36,48,.9);color:#eef8fb;font-family:"Courier New",monospace;font-size:11px;font-weight:700;letter-spacing:.14em;z-index:5;pointer-events:none}
+.badge.l{left:14px;border-left:3px solid #7fd0e8}
+.badge.r{right:14px;border-right:3px solid var(--rust)}
+#handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--rust);z-index:8;transform:translateX(-50%);cursor:ew-resize;border:0;padding:0}
+#knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:var(--rust);color:#fff;border:3px solid #fff;display:grid;place-items:center;font-size:18px;font-weight:900;box-shadow:0 4px 16px rgba(0,0,0,.4);pointer-events:none}
+.hud{position:absolute;left:14px;right:14px;bottom:14px;z-index:6;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;pointer-events:none}
+.hud .readout{background:rgba(6,20,29,.88);border:1px solid rgba(197,228,239,.45);color:#eaf7fa;padding:8px 14px;font-family:"Courier New",monospace;font-size:11px;letter-spacing:.1em}
+.hud .readout b{color:#ffbda5;font-size:15px}
+.hud .btns{display:flex;gap:6px;pointer-events:auto}
+.hud button{background:rgba(6,20,29,.88);border:1px solid rgba(197,228,239,.5);color:#eaf7fa;padding:7px 10px;font-family:"Courier New",monospace;font-size:10px;letter-spacing:.1em}
+.hud button:hover{background:var(--rust);border-color:var(--rust)}
+.section{padding:56px 0;border-bottom:1px solid var(--line)}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.shead .mono{color:var(--rust)}
+.shead h2{font-size:clamp(24px,3.4vw,38px);font-weight:900;letter-spacing:-.025em;text-transform:uppercase;line-height:1;margin:6px 0 0}
+/* Temperature bars */
+.tempbox{background:var(--slate);color:var(--chalk);padding:24px 26px 22px}
+.temp-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.temp-head b{font-size:18px;letter-spacing:.06em;text-transform:uppercase}
+.temp-head span{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.12em;color:#a8c7d4}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;align-items:end;height:220px;border-bottom:2px solid #7ba2b2;padding-bottom:2px;position:relative}
+.bars:before{content:"";position:absolute;left:0;right:0;bottom:44%;border-top:1px dashed #7ba2b2;opacity:.7}
+.bar{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;position:relative}
+.bar i{display:block;width:100%;background:linear-gradient(180deg,#f08b63,var(--rust));border-top:2px solid #ffd0ba;transition:filter .15s}
+.bar:hover i,.bar.on i{filter:brightness(1.22)}
+.bar em{font-style:normal;font-family:"Courier New",monospace;font-size:10px;color:#ffbda5;margin-bottom:5px;font-weight:700}
+.bar-labels{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin-top:8px}
+.bar-labels span{text-align:center;font-family:"Courier New",monospace;font-size:9px;color:#a8c7d4}
+.temp-note{margin:18px 0 0;font-size:14px;color:#c7dde5;max-width:72ch}
+/* Stations */
+.stations{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.station{background:#fff;border:1px solid var(--line);border-top:4px solid var(--slate2);padding:16px;cursor:pointer}
+.station.on,.station:hover{border-top-color:var(--rust);box-shadow:0 6px 0 #d7e4e9}
+.station .mono{color:var(--rust)}
+.station h3{font-size:20px;font-weight:900;letter-spacing:-.015em;margin:6px 0 4px;text-transform:uppercase}
+.station svg{width:100%;height:76px;display:block;margin:8px 0}
+.station p{font-size:13px;color:#4d6572;margin:0}
+.station .num{font-family:"Courier New",monospace;font-size:16px;font-weight:700;color:var(--slate);margin-top:8px;display:block}
+/* Photo essay */
+.essay{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.plate{background:#fff;border:1px solid var(--line)}
+.plate svg{width:100%;height:150px;display:block;background:#dbe9ef;border-bottom:1px solid var(--line)}
+.plate .body{padding:16px}
+.plate .mono{color:var(--rust)}
+.plate h3{font-size:20px;font-weight:900;text-transform:uppercase;margin:5px 0 8px;letter-spacing:-.015em}
+.plate p{font-size:13.5px;color:#4d6572;margin:0}
+table{width:100%;border-collapse:collapse;font-family:"Courier New",monospace;font-size:12px}
+.tw{width:100%;max-width:100%;overflow-x:auto}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--slate);color:var(--ice);font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:#e2edf1}
+tbody tr.hi td{background:#f8e6dc;font-weight:700}
+footer{background:var(--slate);color:#a9c5d1;padding:38px 0 24px;font-size:12.5px}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
+footer h4{color:#ffbda5;margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+footer p{color:#9ab8c5;margin:0 0 6px}
+footer a{border-bottom:1px dotted #587b8b}
+.fbot{border-top:1px solid #355466;margin-top:20px;padding-top:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:"Courier New",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:900px){.stations,.essay,.foot{grid-template-columns:1fr}.bars,.bar-labels{grid-template-columns:repeat(6,1fr)}.bars{height:180px}}
+@media(max-width:560px){.mast-stat{text-align:left;border-left:0;border-top:3px solid var(--rust);padding:8px 0 0}.compare{height:340px}#knob{width:42px;height:42px}.badge{font-size:9px;padding:4px 7px}.hud .readout{font-size:9px}.section{padding:40px 0}.tempbox{padding:16px 12px}.bars,.bar-labels{gap:4px}.bar em{font-size:8px}.bar-labels span{font-size:8px}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-  <a class="brand" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11 19c-4 6-18 6-22 0z" fill="none" stroke="#4a7d9b" stroke-width="1.5"/><path d="M6 22h20M11 13l5 9 5-9" fill="none" stroke="#b55b3c" stroke-width="1.2"/></svg><span><b>Ice Memory</b><small class="cap">A century of glacial retreat · field archive</small></span></a>
-  <nav><a href="#scrub">Century scrub</a><a href="#stations">Stations</a><a href="#notes">Field notes</a><a href="#data">Data table</a></nav>
-</div></header>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2l11 19c-3 6-19 6-22 0z" fill="#c5e4ef"/><path d="M4 21h22M10 12l5 9 5-9" fill="none" stroke="#c45632" stroke-width="1.6"/></svg><span><b>Ice Memory</b><small>Repeat photography · 1912–2026</small></span></a>
+    <nav><a href="#compare">Compare</a><a href="#temp">Temperature</a><a href="#stations">Stations</a><a href="#essay">Field notes</a><a href="#data">Data</a></nav>
+  </div>
+</header>
 <main id="top">
-<section class="wrap hero">
-  <div><div class="cap" style="color:#b55b3c">Valley survey · 1912 – 2024</div>
-  <h1>What the ice <em>remembers</em> of a century.</h1>
-  <p>Every summer since 1912, surveyors have photographed the same terminus from the same stone cairn. Scrub the year below to watch the ice withdraw up the valley, and read the measurements taken beside it.</p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn rust" href="#scrub">Scrub the century</a><a class="btn" href="#notes">Read field notes</a></div></div>
-  <div class="hero-stat"><div class="cap" style="color:#a8d4e3">Cumulative retreat · Rhea Glacier</div><div class="big" id="heroRetreat">0 m</div><p id="heroSummary">In 1912 the ice reached the old stone cairn at the valley mouth. The annual survey began that August.</p></div>
-</section>
-<section class="section" id="scrub"><div class="wrap">
-  <div class="shead"><div><div class="cap" style="color:#b55b3c">01 / Century scrubber</div><h2>One valley, one hundred and twelve summers</h2></div><p style="font-size:13px;color:#4b6676">Drag the slider; the ice profile, terminus distance and data captions update together.</p></div>
-  <div class="scrub">
-    <div class="yr-row"><span class="yr" id="yearOut">1912</span><span class="station" id="stationOut">Rhea Glacier · Upper Valais cabin</span></div>
-    <input type="range" id="year" min="1912" max="2024" value="1912" aria-label="Survey year">
-    <div class="ticks"><span>1912</span><span>1940</span><span>1968</span><span>1996</span><span>2024</span></div>
-    <svg class="glacier-svg" viewBox="0 0 720 250" aria-label="Glacier valley cross-section showing retreat">
-      <rect width="720" height="250" fill="#dceaf0"/>
-      <path d="M0 200L150 150 290 118 450 74 600 36 720 20V250H0Z" fill="#c4d5dc"/>
-      <path d="M0 216L180 180 340 146 520 108 720 70" fill="none" stroke="#829fae" stroke-width="2"/>
-      <g id="iceGroup"><path id="iceShape" d="M0 216L520 108 720 70 720 20 600 36 450 74 290 118 150 150 0 176Z" fill="#eef7fa" stroke="#6c9ab1" stroke-width="2"/></g>
-      <line id="termLine" x1="0" y1="40" x2="0" y2="228" stroke="#b55b3c" stroke-width="2" stroke-dasharray="5 4"/>
-      <circle id="termDot" cx="0" cy="216" r="5" fill="#b55b3c"/>
-      <text x="18" y="30" font-family="Courier New" font-size="11" fill="#4b6676">VALLEY MOUTH · CAIRN 0 km</text>
-      <text x="510" y="236" font-family="Courier New" font-size="10" fill="#6d8b9c">SNOWFIELD · 3,420 m</text>
-      <text id="svgCaption" x="18" y="240" font-family="Courier New" font-size="11" fill="#b55b3c">Terminus at cairn · 0 m retreat</text>
-    </svg>
-    <div class="metrics">
-      <div class="metric"><b id="mLoss">0 m</b><span>Terminus retreat</span></div>
-      <div class="metric"><b id="mElev">1,780 m</b><span>Terminus elevation</span></div>
-      <div class="metric"><b id="mRate">—</b><span>Decade average</span></div>
+<section class="mast"><div class="wrap in">
+  <div><div class="mono cap">Val d'Rhea · Upper Valais · Survey plate VII</div><h1>What the ice remembers of a century.</h1><p>Drag the red datum across the valley to place 1912 beside 2026. The same cairn, the same lens, one hundred and fourteen summers apart.</p></div>
+  <div class="mast-stat"><b id="mastRetreat">1,205 m</b><span>RETREAT AT CURRENT SPLIT · RHEA GLACIER</span></div>
+</div></section>
+<section class="compare-wrap" id="compare">
+  <div class="compare" id="stage" aria-label="Draggable before and after glacier comparison: 1912 and 2026">
+    <div class="layer" id="before">
+      <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f9db4"/><stop offset="1" stop-color="#dce8eb"/></linearGradient>
+          <linearGradient id="iceA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fcfe"/><stop offset=".55" stop-color="#d4ecf5"/><stop offset="1" stop-color="#93c4da"/></linearGradient>
+        </defs>
+        <rect width="1200" height="520" fill="url(#skyA)"/>
+        <circle cx="990" cy="82" r="36" fill="#fff6e2" opacity=".8"/>
+        <path d="M0 250 L130 120 L240 190 L390 60 L540 210 L700 96 L860 196 L1030 74 L1200 220 L1200 520 L0 520Z" fill="#4b6878"/>
+        <path d="M0 250 L130 120 L190 172 L240 190 L390 60 L460 148 L540 210 L700 96 L780 164 L860 196 L1030 74 L1120 156 L1200 220" fill="none" stroke="#eef7fa" stroke-width="5" opacity=".65"/>
+        <path d="M130 120 L240 190 L210 250 L110 205Z M390 60 L540 210 L470 230 L340 155Z M700 96 L860 196 L780 240 L640 175Z M1030 74 L1200 220 L1110 240 L960 150Z" fill="#dceaf0" opacity=".9"/>
+        <path d="M0 310 Q180 278 320 300 T660 286 T1000 304 T1200 292 L1200 520 L0 520Z" fill="#6d7b70"/>
+        <!-- Giant 1912 glacier tongue reaching the cairn -->
+        <path d="M0 470 C140 440 250 392 390 344 C520 298 650 254 780 220 C900 188 1020 168 1200 160 L1200 250 C1030 262 910 286 800 320 C660 364 520 420 380 470 C240 510 100 518 0 520Z" fill="url(#iceA)" stroke="#f6fcff" stroke-width="3"/>
+        <path d="M160 468 C300 422 460 368 620 318 C780 268 980 224 1200 210" fill="none" stroke="#8bbbd1" stroke-width="3" opacity=".8"/>
+        <g stroke="#6fa9c4" stroke-width="2" opacity=".7" fill="none"><path d="M350 372l40 58M470 336l32 68M600 300l40 60M730 266l30 56M870 238l28 50M1010 216l25 44"/><path d="M240 424l60-18M420 382l70-20M610 340l70-20M800 294l70-18"/></g>
+        <path d="M0 490 C140 470 260 450 380 470 C280 505 140 518 0 520Z" fill="#8b9c92" opacity=".9"/>
+        <!-- Cairn at 1912 terminus -->
+        <g transform="translate(118 432)" fill="#53636a"><path d="M0 38l10-14h-20zM4 24l8-12h-16zM7 12l6-10h-12z"/><path d="M7 2v-24" stroke="#c45632" stroke-width="2"/><path d="M7 -22l20 6-20 6z" fill="#c45632"/></g>
+        <g fill="#1f3e3a"><path d="M1040 360l14-40 14 40zM1074 372l12-36 12 36zM1108 348l16-46 16 46zM1142 376l12-34 12 34zM896 396l12-34 12 34zM930 408l10-30 10 30z"/></g>
+        <text x="24" y="36" font-family="Courier New" font-size="12" letter-spacing="2" fill="#163342">SURVEY PLATE 1912 · CAIRN 0 km</text>
+      </svg>
     </div>
-    <p style="font-size:13.5px;color:#4b6676;margin:16px 0 0" id="yearCaption">In 1912 the ice reached the old stone cairn at the valley mouth. The annual survey began that August.</p>
+    <div class="layer" id="after">
+      <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a7190"/><stop offset="1" stop-color="#c6dbe4"/></linearGradient>
+          <linearGradient id="tarn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd0e0"/><stop offset="1" stop-color="#3b7d9b"/></linearGradient>
+        </defs>
+        <rect width="1200" height="520" fill="url(#skyB)"/>
+        <circle cx="990" cy="82" r="36" fill="#fff4dc" opacity=".85"/>
+        <path d="M0 250 L130 120 L240 190 L390 60 L540 210 L700 96 L860 196 L1030 74 L1200 220 L1200 520 L0 520Z" fill="#4a5d68"/>
+        <path d="M0 250 L130 120 L190 172 L240 190 L390 60 L460 148 L540 210 L700 96 L780 164 L860 196 L1030 74 L1120 156 L1200 220" fill="none" stroke="#d6e7ee" stroke-width="2" opacity=".55"/>
+        <path d="M130 120 L240 190 L210 250 L110 205Z M390 60 L540 210 L470 230 L340 155Z M700 96 L860 196 L780 240 L640 175Z M1030 74 L1200 220 L1110 240 L960 150Z" fill="#c6dbe4" opacity=".4"/>
+        <!-- Exposed striated rock -->
+        <path d="M0 310 Q180 278 320 300 T660 286 T1000 304 T1200 292 L1200 520 L0 520Z" fill="#7a7566"/>
+        <g stroke="#5d5b50" stroke-width="2" opacity=".65"><path d="M0 350 Q220 320 380 350 T760 340 T1200 340"/><path d="M0 400 Q240 370 420 400 T820 390 T1200 382"/><path d="M0 455 Q260 430 480 458 T900 444 T1200 436"/></g>
+        <!-- Remnant high cirque ice -->
+        <path d="M740 230 C860 196 1010 172 1200 164 L1200 216 C1030 226 900 248 790 276 Z" fill="#e4f3f8" stroke="#fff" stroke-width="2"/>
+        <!-- Moraine ridge and 2026 terminal tarn -->
+        <path d="M0 470 C170 440 320 430 470 454 C600 474 700 490 800 480 L800 520 L0 520Z" fill="#8f8775"/>
+        <path d="M180 452 C290 424 430 420 560 448 C640 466 700 470 760 462 C660 492 500 500 360 486 C270 478 215 468 180 452Z" fill="url(#tarn)" stroke="#b9dfea" stroke-width="2"/>
+        <path d="M260 460 Q390 442 520 462" fill="none" stroke="#e4f6fb" stroke-width="2" opacity=".7"/>
+        <g transform="translate(118 432)" fill="#53636a"><path d="M0 38l10-14h-20zM4 24l8-12h-16zM7 12l6-10h-12z"/><path d="M7 2v-24" stroke="#53636a" stroke-width="2" stroke-dasharray="3 3"/></g>
+        <line x1="118" y1="120" x2="118" y2="470" stroke="#c45632" stroke-width="2" stroke-dasharray="8 6"/>
+        <text x="130" y="140" font-family="Courier New" font-size="11" fill="#c45632" font-weight="bold">1912 TERMINUS DATUM</text>
+        <g fill="#1f3e3a"><path d="M1040 360l14-40 14 40zM1074 372l12-36 12 36zM1108 348l16-46 16 46zM1142 376l12-34 12 34zM896 396l12-34 12 34zM930 408l10-30 10 30zM660 410l10-28 10 28zM690 420l9-24 9 24z"/></g>
+        <text x="24" y="36" font-family="Courier New" font-size="12" letter-spacing="2" fill="#163342">SURVEY PLATE 2026 · TERMINAL TARN 400 m</text>
+      </svg>
+    </div>
+    <div class="badge l">1912 · ICE AT CAIRN</div>
+    <div class="badge r">2026 · OPEN TARN</div>
+    <button id="handle" aria-label="Drag to compare 1912 and 2026"><span id="knob">⇄</span></button>
+    <div class="hud">
+      <div class="readout">SPLIT <b id="splitOut">50 %</b> · RETREAT <b id="retreatOut">1,205 m</b> · SUMMER <b id="tempOut">+0.9 °C</b></div>
+      <div class="btns"><button data-jump="100">Show 1912</button><button data-jump="0">Show 2026</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="temp"><div class="wrap">
+  <div class="shead"><div><span class="mono">01 / Temperature bars</span><h2>Summers above the baseline</h2></div><span class="mono">ANOMALY VS. 1912–1940 MEAN · VAL d'RHEA</span></div>
+  <div class="tempbox">
+    <div class="temp-head"><b>August mean temperature anomaly, by survey decade</b><span>SELECT A BAR TO SET THE COMPARISON SPLIT</span></div>
+    <div class="bars" id="bars"></div>
+    <div class="bar-labels" id="barLabels"></div>
+    <p class="temp-note" id="tempNote">The first survey summers sat close to the century baseline. Since 1990, nine of the ten warmest Augusts in the station record have occurred, and the equilibrium line has climbed roughly 255 m up the valley wall.</p>
   </div>
 </div></section>
+
 <section class="section" id="stations"><div class="wrap">
-  <div class="shead"><div><div class="cap" style="color:#b55b3c">02 / Stations</div><h2>Three valleys, three records</h2></div></div>
-  <div class="tabs" id="stationTabs"><button class="chip on" data-s="0">Rhea Glacier</button><button class="chip" data-s="1">Vesper Glacier</button><button class="chip" data-s="2">North Sill</button></div>
-  <div class="notes">
-    <div class="note"><div class="cap">Station 01</div><h3>Rhea Glacier</h3><p>The longest continuous photographic record in the range. Its lower tongue is fed by a broad snowfield and has retreated 2,410 m since the first cairn was built.</p></div>
-    <div class="note"><div class="cap">Station 02</div><h3>Vesper Glacier</h3><p>A steeper, narrower icefall above a glacial lake. Retreat accelerated sharply after 1989, when the lake began undercutting the terminus.</p></div>
-    <div class="note"><div class="cap">Station 03</div><h3>North Sill</h3><p>Once connected to Rhea, the North Sill ice separated in 1954. Its smaller basin has proved more sensitive to warm summers than its neighbours.</p></div>
+  <div class="shead"><div><span class="mono">02 / The three valleys</span><h2>One cairn each, three different losses</h2></div><span class="mono">SELECT A STATION</span></div>
+  <div class="stations" id="stations">
+    <div class="station on" data-s="0"><div class="mono">STATION 01 · RHEA GLACIER</div><h3>The long record</h3><svg viewBox="0 0 260 76" aria-hidden="true"><rect width="260" height="76" fill="#dbe9ef"/><path d="M0 62 L260 20" stroke="#90b9ca" stroke-width="12"/><path d="M0 62 L260 20" stroke="#f6fcff" stroke-width="5"/><line x1="34" y1="8" x2="34" y2="70" stroke="#c45632" stroke-width="2" stroke-dasharray="4 3"/></svg><p>The longest continuous photographic record in the range, fed by a broad snowfield at 3,420 m.</p><span class="num">2,410 m retreat</span></div>
+    <div class="station" data-s="1"><div class="mono">STATION 02 · VESPER GLACIER</div><h3>The undercut icefall</h3><svg viewBox="0 0 260 76" aria-hidden="true"><rect width="260" height="76" fill="#dbe9ef"/><path d="M0 52 L260 14" stroke="#90b9ca" stroke-width="12"/><path d="M120 52 L260 14" stroke="#f6fcff" stroke-width="5"/><path d="M0 64 Q70 54 130 66 T260 62" fill="none" stroke="#4d8fac" stroke-width="3"/></svg><p>Steep ice above a glacial lake; retreat accelerated sharply after 1989 as the water undercut the front.</p><span class="num">1,860 m retreat</span></div>
+    <div class="station" data-s="2"><div class="mono">STATION 03 · NORTH SILL</div><h3>The separated basin</h3><svg viewBox="0 0 260 76" aria-hidden="true"><rect width="260" height="76" fill="#dbe9ef"/><path d="M0 60 L260 18" stroke="#90b9ca" stroke-width="10"/><path d="M180 36 L260 18" stroke="#f6fcff" stroke-width="5"/><line x1="120" y1="8" x2="120" y2="70" stroke="#c45632" stroke-width="2" stroke-dasharray="4 3"/></svg><p>Once joined to Rhea, the smaller basin broke away in 1954 and proved sensitive to warm summers.</p><span class="num">1,180 m retreat</span></div>
+  </div>
+  <p class="mono" id="stationNote" style="color:#4d6572;margin-top:14px">STATION 01 · RHEA GLACIER · 112 CONSECUTIVE AUGUST PLATES · MAXIMUM RETREAT 2,410 m</p>
+</div></section>
+
+<section class="section" id="essay"><div class="wrap">
+  <div class="shead"><div><span class="mono">03 / Valley photo-essay</span><h2>From the survey notebooks</h2></div></div>
+  <div class="essay">
+    <article class="plate"><svg viewBox="0 0 320 150" aria-hidden="true"><rect width="320" height="150" fill="#d2e3ea"/><path d="M0 120 L320 44 L320 150 L0 150Z" fill="#8a9a92"/><path d="M0 105 L320 20" stroke="#f3fbff" stroke-width="24"/><g transform="translate(150 96)" fill="#4a5a60"><path d="M0 34l12-18h-24zM4 16l9-14h-18zM7 2l5-9h-10z"/><path d="M7 -7v-24" stroke="#c45632" stroke-width="2"/><path d="M7 -31l22 7-22 7z" fill="#c45632"/></g></svg><div class="body"><div class="mono">14 AUGUST 1912 · PLATE 001</div><h3>The first cairn</h3><p>“Built a cairn of flat slate at the ice front and tied a red cloth to the stake. The surface is dirty but firm; we could hear water moving somewhere deep inside.” — L. Bridel</p></div></article>
+    <article class="plate"><svg viewBox="0 0 320 150" aria-hidden="true"><rect width="320" height="150" fill="#c6dce4"/><path d="M0 126 L320 70 L320 150 L0 150Z" fill="#777566"/><path d="M0 126 Q90 90 180 116 T320 100" fill="none" stroke="#a8a08d" stroke-width="8"/><path d="M210 76 L320 46" stroke="#f2fbff" stroke-width="14"/><g fill="#1f3e3a"><path d="M58 118l10-30 10 30zM92 124l8-26 8 26z"/></g></svg><div class="body"><div class="mono">02 SEPTEMBER 1963 · PLATE 052</div><h3>A dry summer</h3><p>“The terminus has withdrawn past the second moraine. The pine above the path is noticeably larger than in the plate from 1931; the ice no longer reaches its shadow.” — M. Arnaud</p></div></article>
+    <article class="plate"><svg viewBox="0 0 320 150" aria-hidden="true"><rect width="320" height="150" fill="#b8d5e0"/><path d="M0 120 L320 60 L320 150 L0 150Z" fill="#8a8371"/><path d="M40 118 Q150 90 270 116 Q210 144 90 140Z" fill="#5e9cb6" stroke="#d8f0f7" stroke-width="2"/><path d="M240 60 L320 40" stroke="#eef8fb" stroke-width="10"/><g transform="translate(24 122)" fill="#4a5a60"><path d="M0 22l8-12h-16zM3 10l6-10h-12z"/></g></svg><div class="body"><div class="mono">27 AUGUST 2026 · PLATE 114</div><h3>The blue lake</h3><p>“Where the tongue lay when I was a boy there is now a tarn full of rock flour. We photographed from the same cairn; the red cloth has long gone, only the slate remains.” — S. Arnaud</p></div></article>
   </div>
 </div></section>
-<section class="section" id="notes"><div class="wrap">
-  <div class="shead"><div><div class="cap" style="color:#b55b3c">03 / Field notes</div><h2>From the survey notebooks</h2></div></div>
-  <div class="notes">
-    <article class="note"><div class="cap">14 August 1912</div><h3>The first cairn</h3><p>“Built a cairn of flat slate at the ice front and tied a red cloth to the stake. The surface is dirty but firm; we could hear water moving somewhere deep inside.” — L. Bridel</p></article>
-    <article class="note"><div class="cap">02 September 1963</div><h3>A dry summer</h3><p>“The terminus has withdrawn past the second moraine. The pine above the path is noticeably larger than in the plate from 1931; the ice no longer reaches its shadow.” — M. Arnaud</p></article>
-    <article class="note"><div class="cap">27 August 2024</div><h3>The blue lake</h3><p>“Where the tongue lay when I was a boy there is now a tarn full of rock flour. We photographed from the same cairn; the red cloth has long gone, only the slate remains.” — S. Arnaud</p></article>
-  </div>
-</div></section>
+
 <section class="section" id="data"><div class="wrap">
-  <div class="shead"><div><div class="cap" style="color:#b55b3c">04 / Survey measurements</div><h2>Decade markers · Rhea Glacier</h2></div></div>
-  <table class="tbl" id="dataTable"><tbody>
-    <tr data-y="1912"><td>1912</td><td>0 m</td><td>1,780 m</td><td>Baseline cairn established</td></tr>
-    <tr data-y="1930"><td>1930</td><td>210 m</td><td>1,795 m</td><td>Slight advance in winter months</td></tr>
-    <tr data-y="1950"><td>1950</td><td>560 m</td><td>1,825 m</td><td>First moraine lake forms</td></tr>
-    <tr data-y="1970"><td>1970</td><td>980 m</td><td>1,870 m</td><td>Sustained summer melt</td></tr>
-    <tr data-y="1990"><td>1990</td><td>1,430 m</td><td>1,920 m</td><td>Lower tongue thins sharply</td></tr>
-    <tr data-y="2010"><td>2010</td><td>2,020 m</td><td>1,985 m</td><td>Ice separates from North Sill</td></tr>
-    <tr data-y="2024"><td>2024</td><td>2,410 m</td><td>2,035 m</td><td>Terminal tarn reaches 400 m long</td></tr>
-  </tbody></table>
+  <div class="shead"><div><span class="mono">04 / Survey measurements</span><h2>Decade markers · Rhea Glacier</h2></div><span class="mono">CLICK A ROW TO MOVE THE DATUM</span></div>
+  <div class="tw"><table><thead><tr><th>Year</th><th>Terminus retreat</th><th>Terminus elevation</th><th>August anomaly</th><th>Field observation</th></tr></thead><tbody id="dataRows">
+    <tr data-y="1912"><td>1912</td><td>0 m</td><td>1,780 m</td><td>−0.1 °C</td><td>Baseline slate cairn established at the valley mouth</td></tr>
+    <tr data-y="1930"><td>1930</td><td>210 m</td><td>1,795 m</td><td>−0.2 °C</td><td>Slight advance in winter months</td></tr>
+    <tr data-y="1950"><td>1950</td><td>560 m</td><td>1,825 m</td><td>+0.1 °C</td><td>First moraine lake forms</td></tr>
+    <tr data-y="1970"><td>1970</td><td>980 m</td><td>1,870 m</td><td>+0.3 °C</td><td>Sustained summer melt</td></tr>
+    <tr data-y="1990"><td>1990</td><td>1,430 m</td><td>1,920 m</td><td>+0.6 °C</td><td>Lower tongue thins sharply</td></tr>
+    <tr data-y="2010"><td>2010</td><td>2,020 m</td><td>1,985 m</td><td>+1.1 °C</td><td>Ice separates from North Sill</td></tr>
+    <tr data-y="2026"><td>2026</td><td>2,410 m</td><td>2,035 m</td><td>+1.6 °C</td><td>Terminal tarn reaches 400 m long</td></tr>
+  </tbody></table></div>
 </div></section>
 </main>
 <footer><div class="wrap"><div class="foot">
-  <div><h4>Ice Memory</h4><p>Alpine Survey Cabin<br>Val d'Rhea, CH-3920</p><p>Field season June – September<br>Public reading room by appointment</p></div>
-  <div><h4>Archive</h4><p><a href="#scrub">Century scrubber</a><br><a href="#stations">Stations</a><br><a href="#notes">Field notes</a><br><a href="#top">Back to 1912</a></p></div>
+  <div><h4>Ice Memory</h4><p>Alpine Survey Cabin<br>Val d'Rhea, CH-3920</p><p>Field season June – September · Reading room by appointment</p></div>
+  <div><h4>Archive</h4><p><a href="#compare">Before / after comparison</a><br><a href="#temp">Temperature bars</a><br><a href="#stations">Three stations</a><br><a href="#top">Return to the cairn ↑</a></p></div>
   <div><h4>Method</h4><p>Distances are measured along the valley axis from the 1912 slate cairn. Photographs are taken from the same marked rock with the same 75 mm lens each August.</p></div>
-</div><div class="fbot"><span>1912 – 2024 · One cairn, three valleys</span><span>© Ice Memory · Survey ledger 2026</span></div></div></footer>
-<script>(()=>{
-  var stations=[
-    {name:'Rhea Glacier · Upper Valais cabin',scale:2410,max:2410,base:1780,c1:'In 1912 the ice reached the old stone cairn at the valley mouth. The annual survey began that August.',c2:'The tongue has withdrawn past the great lateral moraine; a tarn now fills the hollow it left behind.'},
-    {name:'Vesper Glacier · Lake station',scale:1860,max:1860,base:1910,c1:'In 1912 Vesper still joined the main valley ice, its front resting on a bed of coarse gravel.',c2:'The icefall ends well above the lake; fallen blocks are the only visitors to the shore now.'},
-    {name:'North Sill · Ridge hut',scale:1180,max:1180,base:2040,c1:'In 1912 the North Sill was a broad, unbroken snowfield feeding two lower tongues.',c2:'Only a compact cirque remains above the ridge hut, shaded through the hottest afternoons.'}
-  ];
-  var si=0,slider=document.getElementById('year');
-  function data(y,st){var t=(y-1912)/112;return Math.round(st.scale*(0.08*t+0.32*t*t+0.60*t*t*t))}
-  function render(){var y=parseInt(slider.value,10),st=stations[si],loss=data(y,st),pct=(y-1912)/112,x=Math.round(520-500*pct);
-    document.getElementById('yearOut').textContent=y;document.getElementById('stationOut').textContent=st.name;
-    document.getElementById('mLoss').textContent=loss.toLocaleString('en-US')+' m';
-    document.getElementById('mElev').textContent=(st.base+Math.round(loss/12)).toLocaleString('en-US')+' m';
-    var dec=Math.max(1,Math.round(loss/((y-1912)/10||1)));document.getElementById('mRate').textContent=y===1912?'—':dec.toLocaleString('en-US')+' m / decade';
-    document.getElementById('heroRetreat').textContent=loss.toLocaleString('en-US')+' m';
-    var cap=y<1960?st.c1:st.c2;document.getElementById('yearCaption').textContent='In '+y+', the terminus of '+st.name.split(' · ')[0]+' stood '+loss.toLocaleString('en-US')+' m up-valley from the 1912 cairn. '+cap;
-    document.getElementById('heroSummary').textContent=cap;
-    document.getElementById('svgCaption').textContent='Terminus · '+loss.toLocaleString('en-US')+' m retreat · '+y;
-    document.getElementById('termLine').setAttribute('x1',x);document.getElementById('termLine').setAttribute('x2',x);
-    document.getElementById('termDot').setAttribute('cx',x);
-    document.getElementById('iceShape').setAttribute('d','M0 216L'+x+' '+Math.round(216-(216-108)*(x/520))+' 720 70 720 20 600 36 450 74 290 118 150 150 0 176Z');
-    [].forEach.call(document.querySelectorAll('#dataTable tr'),function(r){r.classList.toggle('hi',parseInt(r.getAttribute('data-y'),10)===y)});
+</div><div class="fbot"><span>1912 – 2026 · One cairn, three valleys</span><span>© Ice Memory · Survey ledger 2026</span></div></div></footer>
+<script>(function(){
+  var years=[1912,1930,1950,1970,1990,2010,2026],anoms=[-0.1,-0.2,0.1,0.3,0.6,1.1,1.6],retreats=[0,210,560,980,1430,2020,2410];
+  var bars=[-0.1,0,0.1,0.2,0.3,0.4,0.5,0.6,0.8,1.0,1.3,1.6],byears=[1912,1922,1932,1942,1952,1962,1972,1982,1992,2002,2014,2026];
+  var stage=document.getElementById('stage'),after=document.getElementById('after'),handle=document.getElementById('handle');
+  var splitOut=document.getElementById('splitOut'),retreatOut=document.getElementById('retreatOut'),tempOut=document.getElementById('tempOut'),mastRetreat=document.getElementById('mastRetreat');
+  var pos=50,dragging=false;
+  function interp(y,arr){var i=0;while(i<years.length-2&&y>years[i+1])i++;var t=(y-years[i])/(years[i+1]-years[i]);return arr[i]+(arr[i+1]-arr[i])*t}
+  function setPos(v){pos=Math.max(0,Math.min(100,v));after.style.clipPath='inset(0 '+(100-pos)+'% 0 0)';handle.style.left=pos+'%';
+    var yr=1912+(pos/100)*114,r=Math.round(interp(yr,retreats)),tm=interp(yr,anoms);
+    splitOut.textContent=Math.round(pos)+' %';retreatOut.textContent=r.toLocaleString()+' m';
+    tempOut.textContent=(tm>=0?'+':'')+tm.toFixed(1)+' °C';mastRetreat.textContent=r.toLocaleString()+' m';
+    [].forEach.call(document.querySelectorAll('#dataRows tr'),function(tr){tr.classList.toggle('hi',Math.abs(parseInt(tr.getAttribute('data-y'),10)-yr)<7)});
   }
-  slider.addEventListener('input',render);
-  var tabs=document.getElementById('stationTabs');
-  tabs.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(tabs.children,function(x){x.classList.toggle('on',x===b)});si=parseInt(b.getAttribute('data-s'),10);render()});
-  document.querySelectorAll('#dataTable tr').forEach(function(r){r.style.cursor='pointer';r.addEventListener('click',function(){slider.value=r.getAttribute('data-y');render()})});
-  render();
+  function fromEvent(e){var box=stage.getBoundingClientRect();setPos(((e.clientX-box.left)/box.width)*100)}
+  stage.addEventListener('pointerdown',function(e){if(e.target.closest('button[data-jump]'))return;dragging=true;stage.setPointerCapture(e.pointerId);fromEvent(e)});
+  stage.addEventListener('pointermove',function(e){if(dragging)fromEvent(e)});
+  stage.addEventListener('pointerup',function(){dragging=false});
+  stage.addEventListener('pointercancel',function(){dragging=false});
+  handle.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){setPos(pos-4);e.preventDefault()}if(e.key==='ArrowRight'){setPos(pos+4);e.preventDefault()}});
+  document.querySelectorAll('button[data-jump]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();setPos(parseFloat(b.getAttribute('data-jump')))});
+  });
+  // Temperature bars
+  var barBox=document.getElementById('bars'),labBox=document.getElementById('barLabels');
+  barBox.innerHTML=bars.map(function(v,i){var h=Math.round(24+((v+0.6)/2.4)*72);return '<div class="bar" data-i="'+i+'" title="'+byears[i]+': '+(v>=0?'+':'')+v.toFixed(1)+' °C"><em>'+(v>=0?'+':'')+v.toFixed(1)+'</em><i style="height:'+h+'%"></i></div>'}).join('');
+  labBox.innerHTML=byears.map(function(y){return '<span>'+y+'</span>'}).join('');
+  var notes=['The baseline summer of the first survey. The cairn stood at the ice front.','A cool decade kept the lower tongue close to the 1912 datum.','The first moraine tarn forms as the ice begins its steady withdrawal.','Warm summers thin the lower tongue near the second moraine.','The terminus passes the lateral moraine; meltwater channels deepen.','A run of dry Augusts lifts the snowline above the cabin ridge.','The 1990s bring the first sustained run of strongly positive anomalies.','Rock flour clouds the growing proglacial lake.','The lower tongue separates from the North Sill basin.','Retreat accelerates beyond one metre for every two summers.','The terminal tarn doubles in length along the valley axis.','2026: the ice no longer reaches the cairn; 400 m of open water remains.'];
+  barBox.addEventListener('click',function(e){var b=e.target.closest('.bar');if(!b)return;var i=parseInt(b.getAttribute('data-i'),10);
+    [].forEach.call(barBox.children,function(x){x.classList.toggle('on',x===b)});
+    document.getElementById('tempNote').textContent=byears[i]+' · '+(bars[i]>=0?'+':'')+bars[i].toFixed(1)+' °C anomaly. '+notes[i];
+    setPos(((byears[i]-1912)/114)*100);
+  });
+  // Stations
+  var stationNotes=['STATION 01 · RHEA GLACIER · 112 CONSECUTIVE AUGUST PLATES · MAXIMUM RETREAT 2,410 m','STATION 02 · VESPER GLACIER · LAKE STATION · MAXIMUM RETREAT 1,860 m SINCE 1912','STATION 03 · NORTH SILL · RIDGE HUT · MAXIMUM RETREAT 1,180 m · SEPARATED 1954'];
+  document.getElementById('stations').addEventListener('click',function(e){var s=e.target.closest('.station');if(!s)return;
+    [].forEach.call(this.children,function(x){x.classList.toggle('on',x===s)});
+    document.getElementById('stationNote').textContent=stationNotes[parseInt(s.getAttribute('data-s'),10)];
+  });
+  document.getElementById('dataRows').addEventListener('click',function(e){var r=e.target.closest('tr');if(!r)return;setPos(((parseInt(r.getAttribute('data-y'),10)-1912)/114)*100)});
+  setPos(50);
 })();</script>
 </body>
 </html>

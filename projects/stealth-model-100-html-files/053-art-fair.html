@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FRAME / 09</title>
 <style>
-:root{--bg:#f7f7f5;--ink:#141414;--sub:#66645f;--line:#dcdad4;--red:#e2462b;--panel:#fff}
+:root{--bg:#f7f7f5;--ink:#141414;--sub:#494742;--line:#c9c6be;--red:#d43c22;--panel:#fff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:1260px;margin:0 auto;padding:0 26px}
-header{border-bottom:2px solid var(--ink);position:sticky;top:0;background:rgba(247,247,245,.97);z-index:30}
+header{border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--bg);z-index:30}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:62px;flex-wrap:wrap}
 .brand{font:900 19px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em}
 .brand i{color:var(--red);font-style:normal}
@@ -34,15 +34,15 @@ section{padding:60px 0;border-bottom:1px solid var(--line)}
 h2{font-size:clamp(26px,3.4vw,42px);letter-spacing:-.04em;text-transform:uppercase}
 .sec-head p{color:var(--sub);max-width:38ch;margin:0;font-size:13px}
 .ex-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.search{border:1px solid var(--line);background:#fff;padding:9px 12px;min-width:220px;outline:none}
+.search{border:1px solid #a8a49a;background:#fff;padding:9px 12px;min-width:220px;outline:none}
 .search:focus{border-color:var(--red)}
-.ex-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.ex{background:var(--panel);padding:16px;min-height:132px;cursor:pointer;position:relative}
-.ex:hover{background:#fff5f2}
-.ex.sel{box-shadow:inset 0 0 0 2px var(--red)}
-.ex .booth{font:700 10px ui-monospace,Menlo,monospace;color:var(--red);letter-spacing:.1em}
-.ex b{display:block;font:700 15px/1.25 "Helvetica Neue",Arial,sans-serif;margin:10px 0 4px;letter-spacing:-.02em}
-.ex span{font-size:11px;color:var(--sub)}
+.ex-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ex{background:#fdfdfc;border:1.5px solid #a8a49a;padding:18px;min-height:146px;cursor:pointer;position:relative;transition:border-color .15s,background .15s}
+.ex:hover{background:#fff3ef;border-color:var(--ink)}
+.ex.sel{background:#fff3ef;border-color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.ex .booth{font:700 10px ui-monospace,Menlo,monospace;color:#b7321b;letter-spacing:.1em}
+.ex b{display:block;font:700 17.5px/1.22 "Helvetica Neue",Arial,sans-serif;margin:11px 0 6px;letter-spacing:-.02em;color:var(--ink)}
+.ex span{font-size:12px;font-weight:600;color:#36342f}
 .floor-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:22px;align-items:start}
 .floor{border:1px solid var(--line);background:#fff;padding:16px}
 .floor svg{width:100%;height:auto;display:block}

@@ -5,146 +5,212 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VAPOR</title>
 <style>
-:root{--paper:#f2f0eb;--ink:#1e1f1d;--mute:#7a7b75;--line:#d2d0c8;--cedar:#9c6a45;--cold:#7fa5ae}
+:root{--char:#0e1114;--coal:#171c21;--stone:#2a3138;--ice:#a8d8ee;--ice2:#5b93b0;--ember:#ff6a2b;--chalk:#edf2f4;--mute:#8d9ba4}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:var(--char);color:var(--chalk);font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif;line-height:1.55;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
-header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:10}
-.hrow{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
-.brand{font-size:19px;letter-spacing:.42em;font-weight:400}
-.brand small{display:block;font:9px/1.3 "Courier New",monospace;letter-spacing:.22em;color:var(--mute);margin-top:2px}
-nav{display:flex;gap:24px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;flex-wrap:wrap}
-nav a{border-bottom:1px solid transparent;padding:4px 0}
-nav a:hover{border-color:var(--ink)}
-.hero{display:grid;grid-template-columns:1.2fr .8fr;border-bottom:1px solid var(--line);padding:92px 0 78px;gap:40px;align-items:end}
-.eyebrow{font:10px/1 "Courier New",monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--cedar)}
-h1{font-size:clamp(58px,11vw,132px);font-weight:200;line-height:.88;letter-spacing:-.06em;margin:22px 0 0}
-.hero p{font-size:16px;color:#555751;max-width:360px;margin:0}
-.hero .btn{margin-top:24px}
-.btn{display:inline-block;background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:12px 24px;font:10px/1 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
-.btn:hover{background:var(--cedar);border-color:var(--cedar)}
-section{padding:78px 0;border-bottom:1px solid var(--line)}
-.snum{font:10px/1 "Courier New",monospace;letter-spacing:.26em;color:var(--cedar);display:block;margin-bottom:14px}
-h2{font-size:clamp(26px,4vw,42px);font-weight:200;letter-spacing:-.03em;margin:0 0 14px}
-.lead{font-size:16px;color:#555751;max-width:600px}
-.temps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px}
-.temp{background:var(--paper);padding:28px}
-.temp .deg{font-size:clamp(44px,6vw,68px);font-weight:200;letter-spacing:-.05em;line-height:1}
-.temp.cold .deg{color:var(--cold)}
-.temp h3{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;margin:14px 0 6px}
-.temp p{font-size:13px;color:var(--mute);margin:0}
-.days{display:flex;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:24px}
-.day{background:none;border:0;border-bottom:2px solid transparent;padding:10px 2px;font:11px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);cursor:pointer}
-.day.on{color:var(--ink);border-color:var(--ink)}
-.sched{list-style:none;padding:0;margin:0}
-.sched li{display:grid;grid-template-columns:110px 1fr 160px 90px;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);font-size:14px}
-.sched .time{font:12px/1 "Courier New",monospace;letter-spacing:.1em;color:var(--cedar)}
-.sched .name b{font-weight:500}
-.sched .name small{display:block;color:var(--mute);font-size:12px}
-.sched .who{font:10px/1.4 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.sched button{background:transparent;border:1px solid var(--line);padding:9px 10px;font:10px/1 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-.sched button:hover,.sched button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.ethos{display:grid;grid-template-columns:1fr 1fr;gap:48px}
-.ethos p{font-size:15px;color:#555751}
-.ethos .quote{font-size:22px;font-weight:200;line-height:1.4;border-left:1px solid var(--cedar);padding-left:22px}
-#booking{margin-top:28px;border:1px solid var(--line);padding:22px;display:none}
-#booking.show{display:block}
-#booking .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
-label{display:block;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
-input{width:100%;padding:10px;border:1px solid var(--line);background:#fbfaf7;font:14px Georgia,serif;color:var(--ink)}
-footer{padding:44px 0 24px;font-size:12px;color:var(--mute)}
-.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
-footer h4{font:10px/1 "Courier New",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin:0 0 8px}
-.fbot{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:10px/1 "Courier New",monospace;letter-spacing:.14em}
-@media(max-width:860px){.hero{grid-template-columns:1fr;padding:56px 0}.temps{grid-template-columns:1fr}.ethos{grid-template-columns:1fr}.sched li{grid-template-columns:90px 1fr 80px}.sched .who{display:none}}
-@media(max-width:560px){.sched li{grid-template-columns:1fr;gap:8px}.sched button{width:100%}.booking .fields,#booking .fields,.fgrid{grid-template-columns:1fr}.hrow{justify-content:flex-start}section{padding:52px 0}}
+button{font:inherit;color:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 30px;background:rgba(14,17,20,.94);border-bottom:1px solid #2c343b;backdrop-filter:blur(8px);flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800;letter-spacing:.34em}
+.brand small{display:block;font:9px/1.4 "Courier New",monospace;letter-spacing:.22em;color:var(--ice);font-weight:400}
+nav{display:flex;gap:22px;font:10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;flex-wrap:wrap}
+nav a:hover{color:var(--ember)}
+.hero{display:grid;grid-template-columns:44% 56%;min-height:730px;border-bottom:1px solid #2c343b}
+.left{position:relative;padding:44px 34px 36px;background:var(--char);border-right:1px solid #2c343b;display:flex;flex-direction:column}
+.vrail{position:absolute;left:9px;top:150px;bottom:40px;writing-mode:vertical-rl;font:10px/1 "Courier New",monospace;letter-spacing:.3em;color:var(--ice2);text-transform:uppercase}
+.hero-k{font:10px/1 "Courier New",monospace;letter-spacing:.24em;color:var(--ember);text-transform:uppercase}
+.wordmark{font-size:clamp(56px,8vw,104px);font-weight:800;letter-spacing:-.04em;line-height:.9;margin:16px 0 24px}
+.wordmark span{color:var(--ice)}
+.rithead{display:flex;justify-content:space-between;font:10px/1 "Courier New",monospace;letter-spacing:.2em;color:var(--mute);border-bottom:1px solid #303941;padding-bottom:10px}
+.ritual{display:grid;grid-template-columns:98px 1fr;gap:14px;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #2b333a;padding:18px 0;transition:background .2s}
+.ritual:hover{background:#1b2228}
+.ritual.on{background:linear-gradient(90deg,rgba(255,106,43,.16),transparent);border-left:3px solid var(--ember);padding-left:11px}
+.ritual .num{font-size:clamp(50px,5.8vw,78px);font-weight:700;line-height:.88;letter-spacing:-.05em;color:var(--ice)}
+.ritual.on .num{color:var(--ember)}
+.ritual .num small{font:10px/1 "Courier New",monospace;letter-spacing:.14em;color:var(--mute);display:block;margin-top:6px;letter-spacing:.12em}
+.ritual h3{font-size:16px;font-weight:600;margin:0 0 4px;text-transform:uppercase;letter-spacing:.06em}
+.ritual p{font-size:12px;color:var(--mute);margin:0}
+.leftfoot{margin-top:auto;padding-top:22px}
+.leftfoot p{font-size:13px;color:#aebac2;max-width:340px;margin:0 0 16px}
+.btn{border:1px solid var(--ember);background:var(--ember);color:var(--char);padding:11px 19px;font:11px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.btn:hover{background:var(--ice);border-color:var(--ice)}
+.stage{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 62%,#33566b 0%,#1c2c38 42%,#0e151b 100%);display:flex;align-items:center;justify-content:center}
+.stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(168,216,238,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(168,216,238,.06) 1px,transparent 1px);background-size:54px 54px;pointer-events:none}
+.stage svg{width:100%;height:100%;min-height:730px;display:block}
+.stage-top{position:absolute;left:26px;top:26px;right:26px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;pointer-events:none}
+.stage-top .lbl{font:10px/1.6 "Courier New",monospace;letter-spacing:.22em;color:var(--ice);text-transform:uppercase}
+.tempbig{position:absolute;right:30px;bottom:30px;text-align:right;pointer-events:none}
+.tempbig b{display:block;font-size:clamp(72px,10vw,132px);line-height:.85;font-weight:700;letter-spacing:-.06em;color:var(--ember);text-shadow:0 0 36px rgba(255,106,43,.45)}
+.tempbig span{font:10px/1.6 "Courier New",monospace;letter-spacing:.22em;color:var(--ice);text-transform:uppercase}
+.stage-note{position:absolute;left:26px;bottom:30px;max-width:270px;background:rgba(10,16,21,.82);border-left:2px solid var(--ember);padding:12px 15px;font-size:12.5px;color:#d6e7ef;pointer-events:none}
+.heat-ring{transform-origin:300px 320px;animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.92);opacity:.55}50%{transform:scale(1.06);opacity:1}}
+.steam{animation:rise 6s ease-in-out infinite}
+@keyframes rise{0%{transform:translateY(12px);opacity:.25}50%{opacity:.9}100%{transform:translateY(-20px);opacity:.15}}
+#book{margin-top:18px;border:1px solid #3a454e;background:var(--coal);padding:16px;display:none}
+#book.show{display:block}
+#book h4{font:11px/1 "Courier New",monospace;letter-spacing:.2em;color:var(--ember);margin:0 0 12px;text-transform:uppercase}
+.brow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+input{width:100%;background:var(--char);border:1px solid #3a454e;color:var(--chalk);padding:10px;font:13px "Courier New",monospace}
+#bmsg{font:11px/1.6 "Courier New",monospace;color:var(--ice);margin:10px 0 0;min-height:16px}
+.bands{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #2c343b}
+.band{padding:36px 30px;border-right:1px solid #2c343b;position:relative;overflow:hidden}
+.band:last-child{border:0}
+.band .deg{font-size:clamp(62px,7vw,96px);font-weight:700;letter-spacing:-.06em;line-height:.9;color:var(--ember)}
+.band.cold .deg{color:var(--ice)}
+.band.steam .deg{color:#dcebf2}
+.band h3{font-size:14px;letter-spacing:.2em;text-transform:uppercase;margin:16px 0 8px;font-weight:700}
+.band p{font-size:13.5px;color:var(--mute);margin:0;max-width:32ch}
+.band .bar{height:4px;width:100%;background:#252e35;margin-top:22px}
+.band .bar i{display:block;height:100%;background:var(--ember)}
+.band.cold .bar i{background:var(--ice)}
+.band.steam .bar i{background:#dcebf2}
+section{padding:74px 30px}
+.wrap{max-width:1160px;margin:0 auto}
+.eyebrow{font:10px/1 "Courier New",monospace;letter-spacing:.24em;color:var(--ember);text-transform:uppercase}
+h2.big{font-size:clamp(34px,4.6vw,58px);line-height:1.02;font-weight:700;letter-spacing:-.03em;margin:12px 0 0}
+.ethos{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.ethos p{color:#b3c1c9;font-size:15px}
+.quote{border-left:3px solid var(--ice);padding-left:22px;font-size:24px;line-height:1.35;font-weight:300;color:var(--ice)}
+.etq{margin-top:26px;border-top:1px solid #303941;padding-top:16px;font:11px/2 "Courier New",monospace;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+footer{background:var(--ice);color:var(--char);padding:36px 30px;display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;font:11px/1.8 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase}
+footer b{font-size:14px;letter-spacing:.26em;display:block;margin-bottom:6px}
+footer a:hover{color:var(--ember)}
+@media(max-width:940px){.hero{grid-template-columns:1fr}.left{border-right:0;border-bottom:1px solid #2c343b}.stage svg{min-height:520px}.bands{grid-template-columns:1fr}.band{border-right:0;border-bottom:1px solid #2c343b}.ethos{grid-template-columns:1fr;gap:26px}}
+@media(max-width:600px){
+  header{padding:14px 16px}.brand{font-size:17px}nav{gap:12px;font-size:9px}
+  .left{padding:30px 18px 26px}.vrail{display:none}.wordmark{font-size:58px;margin:12px 0 18px}
+  .ritual{grid-template-columns:74px 1fr;gap:10px;padding:13px 0}.ritual .num{font-size:46px}
+  .stage svg{min-height:460px}.tempbig{right:16px;bottom:16px}.tempbig b{font-size:72px}.stage-note{left:16px;bottom:16px;max-width:190px;font-size:11px}
+  .stage-top{left:16px;right:16px;top:16px}
+  .brow{grid-template-columns:1fr}
+  section,.band{padding:48px 16px}
+  footer{padding:26px 16px}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap hrow">
- <a class="brand" href="#top">VAPOR<small>SAUNA &amp; COLD PLUNGE · OSLO</small></a>
- <nav aria-label="Primary"><a href="#heat">Heat &amp; Cold</a><a href="#rituals">Rituals</a><a href="#ethos">The Bath</a><a href="#rituals">Book</a></nav>
-</div></header>
+<header>
+  <a class="brand" href="#top">VAPOR<small>SAUNA &amp; COLD PLUNGE · OSLO</small></a>
+  <nav><a href="#rituals">Rituals</a><a href="#rooms">Rooms</a><a href="#bath">The Bath</a><a href="#book">Book</a></nav>
+</header>
 <main id="top">
- <div class="wrap"><div class="hero">
-  <div><p class="eyebrow">Grünerløkka · Open Daily 06:00–22:00</p><h1>VAPOR</h1></div>
-  <div><p>Three rooms of heat, one basin of cold water, and a quiet place to sit between them. No clocks on the walls, no music in the steam — only water on stone and the sound of your own breathing.</p><a class="btn" href="#rituals">Reserve a Ritual</a></div>
- </div></div>
- <section id="heat">
-  <div class="wrap"><span class="snum">01 / THE ROOMS</span><h2>Heat &amp; Cold</h2>
-   <p class="lead">We keep the temperatures steady and the benches wide. Bring a towel or borrow one of ours; leave your phone in the locker.</p>
-   <div class="temps">
-    <div class="temp"><div class="deg">85°</div><h3>Finnish Sauna</h3><p>Dry heat on aspen benches, with a stone stove and ladle. Löyly is poured on the half hour.</p></div>
-    <div class="temp"><div class="deg">60°</div><h3>Steam Room</h3><p>Humid, low-lit and scented faintly with birch leaf. The gentlest room for a first visit.</p></div>
-    <div class="temp cold"><div class="deg">6°</div><h3>Cold Plunge</h3><p>Fresh water changed twice daily. One minute is plenty; two is a conversation piece.</p></div>
-   </div>
+  <div class="hero" id="rituals">
+    <div class="left">
+      <div class="vrail">GRÜNERLØKKA · 59°55′N · OPEN 06:00–22:00</div>
+      <div class="hero-k">NORDIC HEAT / COLD WATER / OSLO</div>
+      <h1 class="wordmark">VA<span>POR</span></h1>
+      <div class="rithead"><span>TODAY'S RITUALS</span><span>8 PLACES EACH</span></div>
+      <button class="ritual on" data-r="0"><span class="num">06<small>00 · MORNING</small></span><span><h3>Morning Löyly</h3><p>Three birch pours on hot stone, then silence.</p></span></button>
+      <button class="ritual" data-r="1"><span class="num">13<small>30 · MIDDAY</small></span><span><h3>Contrast Cycle</h3><p>Heat, plunge, rest — repeated at your own pace.</p></span></button>
+      <button class="ritual" data-r="2"><span class="num">20<small>00 · EVENING</small></span><span><h3>Candle Immersion</h3><p>Low light, cedar steam, cold basin at the end.</p></span></button>
+      <div class="leftfoot">
+        <p id="ritDesc">The first heat of the day on dry aspen benches. Birch infusion is poured every fifteen minutes; the cold basin waits outside the door.</p>
+        <button class="btn" id="openBook">Reserve this ritual</button>
+        <div id="book">
+          <h4 id="bookTitle">Morning Löyly · 06:00 · NOK 390</h4>
+          <div class="brow"><input id="bName" type="text" placeholder="Full name"><input id="bEmail" type="email" placeholder="Email address"></div>
+          <button class="btn" id="confirm" type="button">Confirm place</button>
+          <p id="bmsg" role="status"></p>
+        </div>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <svg viewBox="0 0 600 730" preserveAspectRatio="xMidYMid slice" aria-label="Steaming sauna stones with concentric heat rings">
+        <defs>
+          <radialGradient id="emberGlow"><stop offset="0" stop-color="#ff8c42" stop-opacity=".95"/><stop offset=".55" stop-color="#ff6a2b" stop-opacity=".45"/><stop offset="1" stop-color="#ff6a2b" stop-opacity="0"/></radialGradient>
+          <linearGradient id="stoneA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d6870"/><stop offset="1" stop-color="#222a30"/></linearGradient>
+          <linearGradient id="stoneB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b5760"/><stop offset="1" stop-color="#171d22"/></linearGradient>
+          <linearGradient id="iceWash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8d8ee" stop-opacity=".22"/><stop offset="1" stop-color="#a8d8ee" stop-opacity="0"/></linearGradient>
+        </defs>
+        <rect width="600" height="730" fill="url(#iceWash)"/>
+        <!-- concentric heat rings -->
+        <g id="rings" fill="none" stroke="#ff6a2b">
+          <circle class="heat-ring" cx="300" cy="320" r="250" stroke-opacity=".16" stroke-width="1"/>
+          <circle class="heat-ring" cx="300" cy="320" r="205" stroke-opacity=".25" stroke-width="1.4"/>
+          <circle class="heat-ring" cx="300" cy="320" r="160" stroke-opacity=".4" stroke-width="1.8"/>
+          <circle class="heat-ring" cx="300" cy="320" r="118" stroke-opacity=".65" stroke-width="2.2"/>
+          <circle cx="300" cy="320" r="76" stroke="#a8d8ee" stroke-opacity=".35" stroke-width="1" stroke-dasharray="4 8"/>
+        </g>
+        <g stroke="#a8d8ee" stroke-opacity=".18" stroke-width="1">
+          <line x1="300" y1="40" x2="300" y2="660"/><line x1="20" y1="320" x2="580" y2="320"/>
+        </g>
+        <!-- ember bed -->
+        <ellipse cx="300" cy="560" rx="220" ry="80" fill="url(#emberGlow)" id="glow"/>
+        <path d="M80 590 Q300 545 520 590 L520 730 L80 730Z" fill="#11171c"/>
+        <!-- stacked sauna stones -->
+        <g id="stones">
+          <path d="M120 555 Q112 505 160 490 Q205 480 225 520 Q232 558 185 574 Q140 580 120 555Z" fill="url(#stoneB)" stroke="#6b7780" stroke-width="1.5"/>
+          <path d="M215 560 Q205 495 262 482 Q320 474 338 522 Q344 562 290 576 Q235 582 215 560Z" fill="url(#stoneA)" stroke="#839099" stroke-width="1.5"/>
+          <path d="M335 560 Q328 505 380 492 Q435 482 455 522 Q462 560 410 575 Q358 582 335 560Z" fill="url(#stoneB)" stroke="#6b7780" stroke-width="1.5"/>
+          <path d="M165 482 Q160 435 210 422 Q255 414 272 452 Q278 486 235 498 Q185 504 165 482Z" fill="url(#stoneA)" stroke="#839099" stroke-width="1.5"/>
+          <path d="M280 478 Q275 428 325 416 Q375 408 392 448 Q398 484 352 496 Q302 502 280 478Z" fill="url(#stoneB)" stroke="#6b7780" stroke-width="1.5"/>
+          <path d="M230 420 Q228 378 272 368 Q312 362 326 394 Q330 424 292 434 Q248 440 230 420Z" fill="url(#stoneA)" stroke="#9aa7b0" stroke-width="1.5"/>
+          <path d="M118 590 Q300 558 482 590" fill="none" stroke="#ff6a2b" stroke-opacity=".65" stroke-width="3"/>
+        </g>
+        <!-- steam plumes -->
+        <g id="steam" fill="none" stroke="#a8d8ee" stroke-linecap="round">
+          <path class="steam" d="M245 350 C215 300 285 275 250 220 C225 180 275 150 258 105" stroke-width="4" stroke-opacity=".72"/>
+          <path class="steam" d="M315 345 C350 295 280 265 325 210 C355 175 310 140 330 92" stroke-width="3" stroke-opacity=".55"/>
+          <path class="steam" d="M380 360 C410 315 360 285 392 240 C415 205 380 175 398 135" stroke-width="2.5" stroke-opacity=".4"/>
+        </g>
+      </svg>
+      <div class="stage-top"><div class="lbl">STOVE 01 · ASPEN BENCH<br>LÖYLY ON THE HALF HOUR</div><div class="lbl" style="text-align:right">HEAT INDEX<br>82° / LOW HUMIDITY</div></div>
+      <div class="stage-note" id="stageNote">Birch infusion on granite. The benches hold a dry, even heat; the door to the cold basin is twelve paces away.</div>
+      <div class="tempbig"><b id="tempNum">85°</b><span id="tempLbl">SAUNA · DRY HEAT</span></div>
+    </div>
   </div>
- </section>
- <section id="rituals">
-  <div class="wrap"><span class="snum">02 / SCHEDULE</span><h2>Ritual Schedule</h2>
-   <p class="lead">Guided sessions are limited to eight bathers. All other hours are open bath, included in the day pass of NOK 220.</p>
-   <div class="days" role="group" aria-label="Choose day"><button class="day on" data-day="mon">Monday</button><button class="day" data-day="wed">Wednesday</button><button class="day" data-day="sat">Saturday</button></div>
-   <ul class="sched" id="sched"></ul>
-   <div id="booking"><span class="snum">RESERVATION</span><h2 style="font-size:26px" id="b-title">Morning Löyly</h2>
-    <div class="fields"><div><label for="nm">Name</label><input id="nm" type="text" placeholder="Full name" required></div><div><label for="em">Email</label><input id="em" type="email" placeholder="name@example.com" required></div></div>
-    <button class="btn" id="confirm" type="button">Confirm Place</button>
-    <p id="bmsg" style="font:12px/1.6 'Courier New',monospace;color:var(--cedar);margin:12px 0 0" role="status"></p>
-   </div>
-  </div>
- </section>
- <section id="ethos" style="border-bottom:0">
-  <div class="wrap ethos"><div><span class="snum">03 / THE BATH</span><h2>A Room for Doing Less</h2>
-   <p>VAPOR occupies a former tram depot from 1932. We kept the concrete floor, added cedar screens and lowered the lights to a level where nobody checks the time.</p>
-   <p>Bathing here follows no doctrine. Alternate heat and cold as you please, drink water, and rest long enough in the lounge to feel the quiet settle. Most people find that the second hour matters more than the first.</p></div>
-   <div><div class="quote">"Heat opens what the week has closed. Cold reminds you that you are here."</div>
-    <p style="font:11px/1.8 'Courier New',monospace;letter-spacing:.14em;color:var(--mute);margin-top:22px">HOUSE ETIQUETTE<br>Shower before entering the sauna.<br>Keep voices low in the steam.<br>No glass containers beyond the changing room.<br>Towels on the benches, always.</p></div></div>
- </section>
+  <section id="rooms" aria-label="Three temperature rooms"><div class="bands">
+    <div class="band"><div class="deg">85°</div><h3>Finnish Sauna</h3><p>Dry heat on wide aspen benches, a stone stove and a copper ladle. Löyly is poured on the half hour.</p><div class="bar"><i style="width:88%"></i></div></div>
+    <div class="band steam"><div class="deg">60°</div><h3>Birch Steam</h3><p>Humid, low-lit and fragrant with birch leaf. The gentlest room for a first visit or a slow recovery.</p><div class="bar"><i style="width:62%"></i></div></div>
+    <div class="band cold"><div class="deg">6°</div><h3>Cold Plunge</h3><p>Fresh water changed twice daily in a carved granite basin. One minute is plenty; two is a conversation piece.</p><div class="bar"><i style="width:24%"></i></div></div>
+  </div></section>
+  <section id="bath"><div class="wrap">
+    <div class="eyebrow">THE BATH / 03</div><h2 class="big">Heat opens what<br>the week has closed.</h2>
+    <div class="ethos" style="margin-top:40px">
+      <div><p>VAPOR occupies a former tram depot from 1932. We kept the concrete floor, added dark cedar screens and lowered the lights to a level where nobody checks the time.</p><p>Bathing here follows no doctrine. Alternate heat and cold as you please, drink water, and rest long enough in the lounge to feel the quiet settle. Most people find that the second hour matters more than the first.</p><div class="etq"><b>HOUSE ETIQUETTE</b><br>Shower before the sauna · Keep voices low in the steam<br>Towels on the benches, always · Leave your phone in the locker</div></div>
+      <div><div class="quote">“Cold reminds you that you are here, and the steam reminds you that you do not have to be anywhere else.”</div><p style="font:11px/1.8 'Courier New',monospace;letter-spacing:.16em;color:var(--mute);margin-top:20px">— HOUSE NOTE, PINNED BY THE COLD BASIN</p></div>
+    </div>
+  </div></section>
 </main>
-<footer><div class="wrap">
- <div class="fgrid"><div><h4>VAPOR</h4><p>Thorvald Meyers gate 44<br>0552 Oslo, Norway</p><p>+47 22 55 01 90</p></div>
- <div><h4>Hours</h4><p>Daily 06:00–22:00<br>Last entry 21:00<br>Guided rituals by booking</p></div>
- <div><h4>Colophon</h4><p>Set in Helvetica Neue &amp; Courier New.</p><p>Day pass NOK 220 · Student NOK 160.</p></div></div>
- <div class="fbot"><span>© 2026 VAPOR Oslo</span><span>85° · 60° · 6°</span></div>
-</div></footer>
+<footer>
+  <div><b>VAPOR</b>Thorvald Meyers gate 44 · 0552 Oslo</div>
+  <div><b>HOURS</b>Daily 06:00–22:00 · Last entry 21:00</div>
+  <div><a href="#rituals">Today's rituals</a> · <a href="#rooms">Three rooms</a> · <a href="#top">Top</a></div>
+  <div><b>DAY PASS</b>NOK 220 · Guided rituals from NOK 390</div>
+</footer>
 <script>
 (function(){
-  var data={
-   mon:[{t:'07:00',n:'Morning Löyly',d:'Gentle heat, three pours of birch infusion',w:'8 places · 45 min',p:'390'},
-        {t:'12:30',n:'Midday Reset',d:'Sauna, cold plunge and quiet tea',w:'8 places · 60 min',p:'420'},
-        {t:'18:00',n:'Evening Stillness',d:'Slow heat cycle with guided breathing',w:'8 places · 50 min',p:'390'}],
-   wed:[{t:'07:00',n:'Morning Löyly',d:'Gentle heat, three pours of birch infusion',w:'8 places · 45 min',p:'390'},
-        {t:'16:30',n:'Cold Immersion',d:'Breathwork before and after the plunge',w:'6 places · 40 min',p:'420'},
-        {t:'19:00',n:'Candle Sauna',d:'Low light, cedar branches, no talking',w:'8 places · 60 min',p:'450'}],
-   sat:[{t:'08:30',n:'Weekend Long Bath',d:'Two hours alternating heat, cold and rest',w:'8 places · 120 min',p:'590'},
-        {t:'13:00',n:'Cold Immersion',d:'Breathwork before and after the plunge',w:'6 places · 40 min',p:'420'},
-        {t:'17:30',n:'Candle Sauna',d:'Low light, cedar branches, no talking',w:'8 places · 60 min',p:'450'}]
-  };
-  var day='mon',slot=null;
-  function render(){
-    document.getElementById('sched').innerHTML=data[day].map(function(x,i){
-      return '<li><span class="time">'+x.t+'</span><span class="name"><b>'+x.n+'</b><small>'+x.d+'</small></span><span class="who">'+x.w+' · NOK '+x.p+'</span><button data-i="'+i+'">'+(slot&&slot.i===i?'Selected':'Book')+'</button></li>';
-    }).join('');
-    document.querySelectorAll('#sched button').forEach(function(b){
-      b.addEventListener('click',function(){
-        slot={i:Number(b.getAttribute('data-i')),item:data[day][Number(b.getAttribute('data-i'))]};
-        render();
-        document.getElementById('booking').classList.add('show');
-        document.getElementById('b-title').textContent=slot.item.n+' · '+slot.item.t;
-        document.getElementById('bmsg').textContent='';
-        document.getElementById('booking').scrollIntoView({behavior:'smooth',block:'center'});
-      });
-    });
+  var rituals=[
+    {temp:'85°',lbl:'SAUNA · DRY HEAT',color:'#ff6a2b',hero:'#33566b',desc:'The first heat of the day on dry aspen benches. Birch infusion is poured every fifteen minutes; the cold basin waits outside the door.',note:'Birch infusion on granite. The benches hold a dry, even heat; the door to the cold basin is twelve paces away.',time:'06:00',name:'Morning Löyly',price:'390'},
+    {temp:'6°',lbl:'PLUNGE · COLD WATER',color:'#a8d8ee',hero:'#1b4359',desc:'A guided contrast cycle: four minutes of dry heat, sixty seconds in the six-degree basin, then a long rest wrapped in wool.',note:'Cold water changed at dawn. Slow exhales before entering, no timer on the wall — count your own breaths.',time:'13:30',name:'Contrast Cycle',price:'420'},
+    {temp:'60°',lbl:'STEAM · BIRCH LEAF',color:'#e6f2f7',hero:'#2c4654',desc:'Candle-lit steam with cedar branches and no talking. The evening sitting ends with a quiet walk across the cold floor.',note:'Low light and birch vapour. Eight bathers at most; the steam rises from heated stone in the central column.',time:'20:00',name:'Candle Immersion',price:'450'}
+  ];
+  var active=0;
+  function paint(i){
+    active=i;var r=rituals[i];
+    document.getElementById('tempNum').textContent=r.temp;
+    document.getElementById('tempNum').style.color=r.color;
+    document.getElementById('tempLbl').textContent=r.lbl;
+    document.getElementById('ritDesc').textContent=r.desc;
+    document.getElementById('stageNote').textContent=r.note;
+    document.getElementById('bookTitle').textContent=r.name+' · '+r.time+' · NOK '+r.price;
+    document.querySelectorAll('#rings circle').forEach(function(c){c.setAttribute('stroke',r.color)});
+    document.getElementById('glow').setAttribute('fill','url(#emberGlow)');
+    document.getElementById('stage').style.background='radial-gradient(circle at 50% 62%,'+r.hero+' 0%,#1a2832 46%,#0e151b 100%)';
+    document.querySelectorAll('.ritual').forEach(function(b){b.classList.toggle('on',Number(b.getAttribute('data-r'))===i)});
   }
-  document.querySelectorAll('.day').forEach(function(d){d.addEventListener('click',function(){
-    document.querySelectorAll('.day').forEach(function(x){x.classList.remove('on')});d.classList.add('on');day=d.getAttribute('data-day');slot=null;document.getElementById('booking').classList.remove('show');render();
-  })});
-  document.getElementById('confirm').addEventListener('click',function(){
-    var n=document.getElementById('nm').value.trim();
-    if(!n){document.getElementById('nm').focus();return}
-    document.getElementById('bmsg').textContent='Reserved for '+n+': '+slot.item.n+' at '+slot.item.t+' · NOK '+slot.item.p+'. Pay at the desk on arrival.';
+  document.querySelectorAll('.ritual').forEach(function(b){b.addEventListener('click',function(){paint(Number(b.getAttribute('data-r')))})});
+  document.getElementById('openBook').addEventListener('click',function(){
+    var box=document.getElementById('book');box.classList.toggle('show');
+    if(box.classList.contains('show'))document.getElementById('bName').focus();
   });
-  render();
+  document.getElementById('confirm').addEventListener('click',function(){
+    var n=document.getElementById('bName').value.trim(),r=rituals[active];
+    if(!n){document.getElementById('bName').focus();return}
+    document.getElementById('bmsg').textContent='Reserved for '+n+': '+r.name+' at '+r.time+' · NOK '+r.price+'. Pay at the desk on arrival.';
+  });
+  paint(0);
 })();
 </script>
 </body>

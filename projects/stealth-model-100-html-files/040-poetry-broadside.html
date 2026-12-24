@@ -5,226 +5,149 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weather of Words</title>
 <style>
-:root{--paper:#f6f2e8;--sheet:#fffdf7;--ink:#20201d;--rust:#a63f2c;--muted:#7b7568;--line:#d8d0bf;--lh:1.9;--measure:44ch;--pfont:Georgia,"Times New Roman",serif;--psize:22px}
+:root{--paper:#eee7d4;--ink:#171512;--verm:#d6381c;--grey:#8b8271;--rule:#c4b99f;--lead:1.08;--size:1;--measure:100%}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,serif;line-height:1.6;transition:background .35s}
-body.weather-rain{background:#e9eceb}
-body.weather-mist{background:#f0f1ec}
-.cap{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
-header{border-bottom:2px solid var(--ink);position:sticky;top:0;background:rgba(246,242,232,.96);z-index:20;backdrop-filter:blur(6px)}
-.hrow{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:66px;flex-wrap:wrap}
-.brand{font-size:18px;letter-spacing:.12em;text-transform:uppercase}
-.brand span{color:var(--rust)}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:5px 0;border-bottom:1px solid transparent}
-nav a:hover{border-color:var(--rust);color:var(--rust)}
-.hero{padding:clamp(40px,6vw,74px) 0;border-bottom:1px solid var(--line)}
-.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
-.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);align-items:center}
-.eyebrow{color:var(--rust)}
-h1{font-size:clamp(44px,6.6vw,82px);font-weight:400;line-height:1.02;margin:0 0 16px;letter-spacing:-.02em}
-h1 em{font-style:italic;color:var(--rust)}
-.dek{font-size:16px;max-width:44ch;color:#55514a;margin:0 0 24px}
-.btn{display:inline-block;border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:11px 19px;font-family:"Courier New",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-.btn:hover{background:var(--rust);border-color:var(--rust)}
-.btn.line{background:transparent;color:var(--ink)}
-.btn.line:hover{color:var(--paper)}
-.broadside{background:var(--sheet);border:1px solid var(--line);padding:clamp(22px,3.5vw,38px);position:relative;box-shadow:8px 8px 0 #e5dfd1;min-height:300px}
-.broadside:before{content:"";position:absolute;inset:10px;border:1px solid var(--line);pointer-events:none}
-.broadside .no{position:absolute;top:18px;right:22px;font-family:"Courier New",monospace;font-size:10px;color:var(--rust)}
-.broadside h2{font-size:clamp(26px,3.4vw,40px);font-weight:400;font-style:italic;margin:20px 0 16px}
-.broadside p{font-size:clamp(16px,2vw,20px);line-height:1.8;margin:0 0 6px;max-width:30ch}
-.broadside .sig{border-top:1px solid var(--line);margin-top:20px;padding-top:10px;font-family:"Courier New",monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-section{padding:clamp(46px,6vw,80px) 0}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:26px;flex-wrap:wrap}
-.sec-head h2{font-size:clamp(26px,3.6vw,42px);font-weight:400;margin:8px 0 0}
-.sec-head .cap{color:var(--rust)}
-.poem-layout{display:grid;grid-template-columns:.4fr 1fr;gap:clamp(22px,4vw,54px);align-items:start}
-.poem-list{border-top:1px solid var(--ink)}
-.poem-btn{width:100%;background:none;border:none;border-bottom:1px solid var(--line);text-align:left;padding:15px 8px;cursor:pointer}
-.poem-btn span{display:block;font-family:"Courier New",monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--rust);margin-bottom:4px}
-.poem-btn b{font-weight:400;font-size:17px;font-style:italic}
-.poem-btn.active{background:var(--sheet);box-shadow:inset 3px 0 0 var(--rust)}
-.controls{border:1px solid var(--line);background:var(--sheet);padding:clamp(16px,2.5vw,22px);margin-bottom:20px;display:grid;gap:14px}
-.ctrl-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.ctrl-group{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.ctrl-group label{font-family:"Courier New",monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.ctrl-group button{border:1px solid var(--line);background:var(--paper);padding:6px 10px;font-family:"Courier New",monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
-.ctrl-group button.active{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
-.ctrl-group input[type=range]{width:110px;accent-color:var(--rust)}
-.poem-sheet{background:var(--sheet);border:1px solid var(--line);padding:clamp(26px,5vw,56px);min-height:420px;position:relative;overflow:hidden;box-shadow:6px 6px 0 #e5dfd1}
-.weather-rain .poem-sheet:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;background:repeating-linear-gradient(105deg,transparent 0 8px,#3d7485 8px 9px,transparent 9px 18px)}
-.weather-mist .poem-sheet:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(235,238,234,.9) 50%,rgba(255,255,255,0) 100%)}
-.poem-sheet .cap{color:var(--muted);position:relative}
-.poem-sheet h3{font-family:var(--pfont);font-size:clamp(28px,4vw,46px);font-weight:400;margin:10px 0 4px;position:relative}
-.poem-sheet .author{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 30px;position:relative}
-.lines{font-family:var(--pfont);font-size:var(--psize);line-height:var(--lh);max-width:var(--measure);position:relative;cursor:pointer}
-.lines .line{display:block;padding:2px 4px;margin:0 -4px;transition:opacity .25s,background .25s}
-.lines .line.hidden{opacity:.12}
-.lines .line.current{background:rgba(166,63,44,.09)}
-.poem-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:30px;padding-top:12px;font-family:"Courier New",monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);position:relative}
-.note-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
-.note-grid p{font-size:14.5px;color:#55514a;margin:0 0 14px}
-.edition{border:1px solid var(--line);background:var(--sheet);padding:20px}
-.edition div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0;font-family:"Courier New",monospace;font-size:10px;text-transform:uppercase}
-.edition div:last-child{border:none}
-footer{background:#221f1c;color:#c9c3b8;padding:44px 0 22px;border-top:4px solid var(--rust)}
-.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;padding-bottom:24px;border-bottom:1px solid #443e38}
-footer h4{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#e59785;font-weight:400;margin:0 0 12px}
-footer p,footer li{font-size:12px;margin:0 0 7px;color:#b8b1a5}
-footer ul{list-style:none;padding:0;margin:0}
-.foot-b{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:16px;font-family:"Courier New",monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#8e877d}
-@media(max-width:900px){.hero-grid,.poem-layout,.note-grid{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.foot-grid{grid-template-columns:1fr}nav{gap:12px}.lines{font-size:19px !important}.ctrl-group input[type=range]{width:80px}}
+html{background:#d8cfb8}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;
+background-image:repeating-linear-gradient(0deg,rgba(20,18,14,.016) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 30% 20%,rgba(255,252,240,.45),transparent 55%)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+header{border-bottom:3px double var(--ink);padding:14px clamp(16px,3vw,40px);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;background:var(--paper);z-index:20}
+.brand{margin:0;font-size:20px;letter-spacing:-.01em}
+.brand em{color:var(--verm);font-style:italic}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;border-bottom:2px solid transparent;padding:3px 0}
+nav a:hover{color:var(--verm);border-color:var(--verm)}
+/* broadside layout */
+.press{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:0;border-bottom:3px solid var(--ink);min-height:660px}
+.sheet{position:relative;padding:clamp(28px,4vw,54px) clamp(18px,4vw,58px) 44px;overflow:hidden;border-right:1px solid var(--rule)}
+.sheet:before{content:"";position:absolute;inset:14px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);pointer-events:none}
+.sheet-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:clamp(18px,3vw,34px);position:relative;z-index:2}
+.sheet-top .mono{color:var(--grey)}
+.poem{position:relative;z-index:2;max-width:var(--measure)}
+.line{position:relative;display:block;font-size:calc(clamp(26px,4.7vw,64px) * var(--size));line-height:var(--lead);letter-spacing:-.035em;font-weight:700;
+padding:0;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink);transition:color .18s,transform .22s,opacity .18s;white-space:normal;max-width:100%}
+.line:hover{color:var(--verm);transform:translateX(8px)}
+.line.active{color:var(--verm)}
+.line.active:before{content:"";position:absolute;left:0;width:100%;height:3px;background:var(--verm);opacity:.35;bottom:-.08em;pointer-events:none}
+.poem.has-active .line:not(.active){opacity:.28}
+.line:nth-child(1){padding-left:0}.line:nth-child(2){padding-left:9%}.line:nth-child(3){padding-left:3%}
+.line:nth-child(4){padding-left:15%}.line:nth-child(5){padding-left:6%}.line:nth-child(6){padding-left:12%}
+.line:nth-child(7){padding-left:1%}.line:nth-child(8){padding-left:8%}
+.sheet-foot{position:relative;z-index:2;margin-top:clamp(20px,3vw,34px);border-top:1px solid var(--ink);padding-top:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--grey)}
+.margin-note{color:var(--verm);font-style:italic;font-size:14px;max-width:40ch;min-height:22px}
+/* weather overlays */
+.weather-clear{background:none}
+.weather-rain:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.32;
+background:repeating-linear-gradient(103deg,transparent 0 26px,rgba(23,21,18,.18) 26px 27px,transparent 27px 54px)}
+.weather-mist:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+background:linear-gradient(180deg,rgba(238,231,212,.75),rgba(238,231,212,.2) 48%,rgba(238,231,212,.78))}
+/* press rail */
+.rail{padding:24px 20px;background:#e4dbc6;display:flex;flex-direction:column;gap:20px}
+.rail h2{font-size:12px;font-family:ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--verm);margin:0 0 10px;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.poem-tabs{display:grid;gap:4px}
+.poem-tabs button{background:none;border:1px solid var(--rule);padding:9px 10px;text-align:left;cursor:pointer;font-size:14px}
+.poem-tabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.poem-tabs button small{display:block;font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.wxs{display:flex;gap:5px}
+.wxs button{flex:1;border:1px solid var(--ink);background:none;padding:8px 4px;font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.wxs button.on{background:var(--verm);border-color:var(--verm);color:var(--paper)}
+.rail label{display:flex;justify-content:space-between;font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.rail input[type=range]{width:100%;accent-color:var(--verm)}
+.type-sw{display:flex;gap:5px}
+.type-sw button{flex:1;border:1px solid var(--rule);background:none;padding:7px 3px;font-size:12px;cursor:pointer}
+.type-sw button.on{border-color:var(--ink);background:var(--paper)}
+.rail .stamp{border:2px solid var(--verm);color:var(--verm);padding:9px;text-align:center;transform:rotate(-3deg);font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;line-height:1.6}
+/* editorial sections */
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+section{padding:clamp(44px,5vw,74px) 0}
+.sec-head{border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(26px,3.4vw,42px);font-weight:400;margin:6px 0 0;line-height:1.08}
+.sec-head .mono{color:var(--verm)}
+.essay{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(26px,5vw,70px);align-items:start}
+.essay p{font-size:16px;margin:0 0 16px;max-width:56ch}
+.pull{border-left:6px solid var(--verm);padding-left:20px;font-size:clamp(22px,2.8vw,34px);font-style:italic;line-height:1.25;margin:0}
+.spec{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.spec th,.spec td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--rule)}
+.spec th{font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--verm)}
+.spec td:last-child{text-align:right;font-family:ui-monospace,monospace;font-size:11px}
+footer{border-top:3px double var(--ink);padding:22px 0 36px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.colophon b{color:var(--ink);font-weight:400}
+@media(max-width:900px){.press{grid-template-columns:1fr}.sheet{border-right:0;border-bottom:1px solid var(--ink)}.rail{display:grid;grid-template-columns:1fr 1fr;gap:16px}.rail h2{grid-column:1/-1}.essay{grid-template-columns:1fr}}
+@media(max-width:560px){.rail{grid-template-columns:1fr}.line:nth-child(n){padding-left:0}.line:nth-child(even){padding-left:7%}.sheet:before{inset:8px}.brand{font-size:17px}}
 </style>
 </head>
 <body>
-<header><div class="wrap hrow">
-  <a class="brand" href="#top">Weather <span>of</span> Words</a>
-  <nav><a href="#poems">Broadside</a><a href="#note">Poet's note</a><a href="#edition">Edition</a></nav>
-</div></header>
-
-<main id="top">
-<section class="hero"><div class="wrap hero-grid">
-  <div>
-    <div class="cap eyebrow">Letterpress broadsides · No. 01–04</div>
-    <h1>Weather <em>of</em> Words</h1>
-    <p class="dek">Four short poems set as printable broadsides. Change the weather, loosen the measure, set the line spacing, and reveal each line only when you are ready for it.</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#poems">Set the type</a><a class="btn line" href="#note">Read the note</a></div>
+<header>
+ <h1 class="brand">Weather <em>of</em> Words</h1>
+ <nav><a href="#press">Broadside</a><a href="#note">Press note</a><a href="#edition">Edition</a><a href="#colophon">Colophon</a></nav>
+</header>
+<section class="press weather-clear" id="press" aria-label="Kinetic poem broadside">
+ <div class="sheet" id="sheet">
+  <div class="sheet-top"><span class="mono" id="sheetNo">Broadside No. 01 / 04 · Hand-set proof</span><span class="mono">Click any line to strike the ink</span></div>
+  <div class="poem" id="poem" lang="en"></div>
+  <div class="sheet-foot"><div class="margin-note" id="note" role="status">A line waits to be chosen.</div><span class="mono" id="lineCount">00 / 00 LINES SET</span></div>
+ </div>
+ <aside class="rail">
+  <div><h2>Choose a sheet</h2><div class="poem-tabs" id="poemTabs"></div></div>
+  <div><h2>Atmosphere</h2><div class="wxs" id="weather"><button class="on" data-w="clear">Clear</button><button data-w="rain">Rain</button><button data-w="mist">Mist</button></div>
+   <div style="margin-top:16px"><label>Leading <span id="leadVal">1.08</span></label><input id="lead" type="range" min="0.95" max="1.8" step="0.01" value="1.08"></div>
+   <div style="margin-top:12px"><label>Type size <span id="sizeVal">100%</span></label><input id="size" type="range" min="0.65" max="1.25" step="0.05" value="1"></div>
   </div>
-  <div class="broadside">
-    <span class="no">BROADSIDE 01 / 04</span>
-    <span class="cap" style="color:var(--rust)">An intermittent poem</span>
-    <h2>After the Rain, the Spoons</h2>
-    <p>The gutter holds a small sky.</p>
-    <p>The spoons come out to look at it,</p>
-    <p>each one a little silver boat</p>
-    <p>afraid of being used again.</p>
-    <div class="sig">Set in a book face · 42 lines · Printed by hand</div>
+  <div><h2>Face</h2><div class="type-sw" id="faces"><button class="on" data-f="Georgia,serif">Book</button><button data-f='"Times New Roman",serif'>Roman</button><button data-f="ui-monospace,monospace">Mono</button></div></div>
+  <div class="stamp">Printed by hand<br>Edition of 40<br>Autumn 2026</div>
+ </aside>
+</section>
+<div class="wrap">
+ <section id="note">
+  <div class="sec-head"><div><span class="mono">01 / Compositor's note</span><h2>Setting weather by hand</h2></div><span class="mono">Wet ink, dry paper</span></div>
+  <div class="essay">
+   <div><p>These four poems were composed directly in lead rather than typed first. Each line is a separate sorts-line, nudged left or right with copper spaces until the white space around it felt like the edge of a cloud. Nothing is centered; the eye should travel the way rain does.</p>
+    <p>When you click a line, the broadside behaves like a proof under the composing stick: the chosen line takes the vermilion ink while the rest fall back to pale impression. Change the atmosphere and you change the reading light over the sheet — clear, rain, or the soft erasure of mist.</p>
+    <p>The type was pulled on a hand press, one sheet at a time, on an uncoated rag stock that drinks ink rather than reflecting it. Forty copies were signed; the rest were returned to the hell box.</p></div>
+   <blockquote class="pull">“A poem is a small weather system. You do not read it so much as stand inside it for a minute.”</blockquote>
   </div>
-</div></section>
-
-<section id="poems"><div class="wrap">
-  <div class="sec-head"><div><span class="cap">01 / The broadside press</span><h2>Set a poem</h2></div><span class="cap">Click the poem to reveal one line at a time</span></div>
-  <div class="poem-layout">
-    <div class="poem-list" id="poem-list">
-      <button class="poem-btn active" type="button" data-i="0"><span>BROADSIDE 01</span><b>After the Rain, the Spoons</b></button>
-      <button class="poem-btn" type="button" data-i="1"><span>BROADSIDE 02</span><b>Instructions for Fog</b></button>
-      <button class="poem-btn" type="button" data-i="2"><span>BROADSIDE 03</span><b>Small Inventory of Winter</b></button>
-      <button class="poem-btn" type="button" data-i="3"><span>BROADSIDE 04</span><b>The Clear Day Argument</b></button>
-    </div>
-    <div>
-      <div class="controls">
-        <div class="ctrl-row">
-          <div class="ctrl-group" id="weather"><label>Weather</label><button class="active" type="button" data-w="clear">Clear</button><button type="button" data-w="rain">Rain</button><button type="button" data-w="mist">Mist</button></div>
-          <div class="ctrl-group" id="fonts"><label>Typeface</label><button class="active" type="button" data-f="serif">Book</button><button type="button" data-f="italic">Italic</button><button type="button" data-f="mono">Mono</button></div>
-        </div>
-        <div class="ctrl-row">
-          <div class="ctrl-group"><label for="lh">Leading</label><input id="lh" type="range" min="1.4" max="2.6" step="0.1" value="1.9"><span class="cap" id="lh-val">1.9</span></div>
-          <div class="ctrl-group"><label for="measure">Measure</label><input id="measure" type="range" min="24" max="60" step="2" value="44"><span class="cap" id="measure-val">44ch</span></div>
-          <div class="ctrl-group"><button type="button" id="big-btn">Big type</button><button type="button" id="reveal-btn">Reveal all</button><button type="button" id="reset-btn">Reset lines</button></div>
-        </div>
-      </div>
-      <div class="poem-sheet" id="poem-sheet">
-        <span class="cap" id="p-no">BROADSIDE 01 · CLEAR</span>
-        <h3 id="p-title">After the Rain, the Spoons</h3>
-        <p class="author" id="p-author">By Ada Fenwick · From “Kitchen Weather”, 2026</p>
-        <div class="lines" id="lines" title="Click to reveal the next line"></div>
-        <div class="poem-foot"><span id="p-foot-l">7 lines revealed</span><span>Letterpress broadside · 210 × 297 mm</span></div>
-      </div>
-    </div>
-  </div>
-</div></section>
-
-<section id="note"><div class="wrap">
-  <div class="sec-head"><div><span class="cap">02 / On the page</span><h2>Poet's note &amp; typography</h2></div><span class="cap">Set by hand, one line at a time</span></div>
-  <div class="note-grid">
-    <div>
-      <p>These four poems were written over a single autumn in a kitchen with a leaking window. Each began with an object that had been left out overnight — a spoon, a jar, a coat on a chair — and the weather that found it by morning.</p>
-      <p>On the printed broadsides, the lines are set with wide leading and a narrow measure so that the eye must travel slowly, the way one reads a notice pinned to a door. Here you can loosen or tighten that pace, and let the atmosphere of the sheet change with the poem.</p>
-      <p>Click the poem to uncover a line at a time; click a revealed line to step back. Nothing is hidden permanently, and the whole poem is always one button away.</p>
-    </div>
-    <div class="edition" id="edition">
-      <div><span>Edition</span><b>120 numbered sheets</b></div>
-      <div><span>Paper</span><b>240g cotton rag, deckled</b></div>
-      <div><span>Ink</span><b>Lampblack &amp; rust red</b></div>
-      <div><span>Format</span><b>210 × 297 mm</b></div>
-      <div><span>Setting</span><b>Hand-set, 14 pt book face</b></div>
-      <div><span>Published</span><b>Autumn 2026 · Bristol</b></div>
-    </div>
-  </div>
-</div></section>
-</main>
-
-<footer><div class="wrap">
-  <div class="foot-grid">
-    <div><h4>Weather of Words</h4><p>Four short poems presented as interactive letterpress broadsides. Set in system faces, ruled by hand, and printed in a numbered edition of 120.</p><p>Press · 9 Quay Lane, Bristol · Broadside enquiries by post</p></div>
-    <div><h4>Poems</h4><ul><li><a href="#poems">01 · After the Rain, the Spoons</a></li><li><a href="#poems">02 · Instructions for Fog</a></li><li><a href="#poems">03 · Small Inventory of Winter</a></li><li><a href="#poems">04 · The Clear Day Argument</a></li></ul></div>
-    <div><h4>Reading controls</h4><ul><li>Click the poem to reveal one line</li><li>Choose clear, rain or mist</li><li>Adjust leading, measure and face</li><li>Reset to reread slowly</li></ul></div>
-  </div>
-  <div class="foot-b"><span>© Weather of Words · Bristol</span><span>Set by hand · Four broadsides · 2026</span></div>
-</div></footer>
-<script>
-(function(){
-  var poems=[
-    {title:'After the Rain, the Spoons',author:'By Ada Fenwick · From “Kitchen Weather”, 2026',
-     lines:['The gutter holds a small sky.','The spoons come out to look at it,','each one a little silver boat','afraid of being used again.','I dry them with a tea towel','and set them in a row','as if to let them sail by morning.']},
-    {title:'Instructions for Fog',author:'By Ada Fenwick · From “Kitchen Weather”, 2026',
-     lines:['Do not try to name the houses.','They have gone into the white room','where nothing keeps its address.','Walk by the sound of the gate,','by the dog who barks once,','by the warm sweep of bread','coming from a door you cannot see.','When the fog lifts, apologize','to the corner you passed twice.']},
-    {title:'Small Inventory of Winter',author:'By Ada Fenwick · From “Kitchen Weather”, 2026',
-     lines:['One jar of quince, unopened.','Two gloves, neither matching.','Three letters left in the coat','from a milder month.','A pencil shortened by patience,','a candle kept for the dark','that never quite arrived.','This is enough to begin again.']},
-    {title:'The Clear Day Argument',author:'By Ada Fenwick · From “Kitchen Weather”, 2026',
-     lines:['The sun has made a case for itself','across the table, over the sugar,','onto the chair where no one sits.','Even the dust agrees,','rising in small witness','to a window left open all morning.','I cannot argue with this light,','so I put the kettle on','and let the afternoon decide.']}
-  ];
-  var cur=0, shown=1, weather='clear', big=false;
-  function render(){
-    var p=poems[cur], box=document.getElementById('lines');box.innerHTML='';
-    p.lines.forEach(function(t,i){
-      var s=document.createElement('span');s.className='line'+(i>=shown?' hidden':'')+(i===shown-1?' current':'');
-      s.textContent=t;box.appendChild(s);
-    });
-    document.getElementById('p-no').textContent='BROADSIDE 0'+(cur+1)+' · '+weather.toUpperCase();
-    document.getElementById('p-title').textContent=p.title;
-    document.getElementById('p-author').textContent=p.author;
-    document.getElementById('p-foot-l').textContent=Math.min(shown,p.lines.length)+' of '+p.lines.length+' lines revealed';
-  }
-  document.getElementById('lines').addEventListener('click',function(e){
-    var ls=document.querySelectorAll('#lines .line'), idx=-1;
-    ls.forEach(function(l,i){if(l===e.target)idx=i});
-    if(idx>=0){shown=Math.max(1,idx+1);render();return;}
-    shown=Math.min(poems[cur].lines.length,shown+1);render();
-  });
-  document.getElementById('poem-list').addEventListener('click',function(e){
-    var b=e.target.closest('.poem-btn');if(!b)return;
-    document.querySelectorAll('.poem-btn').forEach(function(x){x.classList.remove('active')});
-    b.classList.add('active');cur=+b.dataset.i;shown=1;render();
-  });
-  document.getElementById('weather').addEventListener('click',function(e){
-    var b=e.target.closest('button');if(!b)return;
-    document.querySelectorAll('#weather button').forEach(function(x){x.classList.remove('active')});
-    b.classList.add('active');weather=b.dataset.w;
-    document.body.classList.remove('weather-rain','weather-mist');
-    if(weather!=='clear')document.body.classList.add('weather-'+weather);
-    render();
-  });
-  document.getElementById('fonts').addEventListener('click',function(e){
-    var b=e.target.closest('button');if(!b)return;
-    document.querySelectorAll('#fonts button').forEach(function(x){x.classList.remove('active')});
-    b.classList.add('active');
-    var f=b.dataset.f;
-    document.documentElement.style.setProperty('--pfont',f==='mono'?'"Courier New",monospace':(f==='italic'?'Georgia,serif':'Georgia,"Times New Roman",serif'));
-    document.getElementById('lines').style.fontStyle=f==='italic'?'italic':'normal';
-  });
-  var lh=document.getElementById('lh'), ms=document.getElementById('measure');
-  lh.addEventListener('input',function(){document.documentElement.style.setProperty('--lh',lh.value);document.getElementById('lh-val').textContent=lh.value});
-  ms.addEventListener('input',function(){document.documentElement.style.setProperty('--measure',ms.value+'ch');document.getElementById('measure-val').textContent=ms.value+'ch'});
-  document.getElementById('big-btn').addEventListener('click',function(){
-    big=!big;document.documentElement.style.setProperty('--psize',big?'28px':'22px');this.textContent=big?'Normal type':'Big type';
-  });
-  document.getElementById('reveal-btn').addEventListener('click',function(){shown=poems[cur].lines.length;render()});
-  document.getElementById('reset-btn').addEventListener('click',function(){shown=1;render()});
-  render();
-})();
-</script>
+ </section>
+ <section id="edition">
+  <div class="sec-head"><div><span class="mono">02 / Edition specification</span><h2>Four sheets, one press</h2></div><span class="mono">Letterpress · 2026</span></div>
+  <table class="spec"><thead><tr><th>Particular</th><th>Specification</th></tr></thead><tbody>
+   <tr><td>Poems</td><td>04 — Kettle, Window, Clock, First Frost</td></tr>
+   <tr><td>Type</td><td>Hand-set book face, 48pt display / 10pt colophon</td></tr>
+   <tr><td>Ink</td><td>Lampblack &amp; vermilion, mixed on the slab</td></tr>
+   <tr><td>Paper</td><td>240 gsm mould-made newsprint cream, deckle edge</td></tr>
+   <tr><td>Format</td><td>310 × 470 mm, folio broadside</td></tr>
+   <tr><td>Edition</td><td>40 numbered &amp; signed proofs</td></tr>
+  </tbody></table>
+ </section>
+ <footer id="colophon"><span class="colophon"><b>Colophon:</b> Weather of Words — four broadsides set by hand, autumn 2026.</span><span>Fictional letterpress edition created for design demonstration</span></footer>
+</div>
+<script>(function(){
+ var poems=[
+  {no:'01',name:'Kettle',sub:'Morning',lines:['The kettle keeps','a small appointed','weather of its own,','whistling through','the kitchen door','as if the house','had asked for rain.'],notes:['A small appointed','The whistle arrives before the water.','A circle of steam above the spout.','The doorframe holds the sound.','One bright note, then another.','The house asks, the kettle answers.','Rain indoors, for seven seconds.']},
+  {no:'02',name:'Window',sub:'Afternoon',lines:['Every window','is a borrowed','frame of weather:','today the clouds','move slowly as','a thought you','decide not to finish.'],notes:['The glass is a quiet editor.','Borrowed, never owned.','Light arrives in rectangular letters.','Slow cumulus over the rooftops.','The mind keeps its own pace.','A half sentence in the sky.','Leave it unfinished; that is the point.']},
+  {no:'03',name:'Clock',sub:'Evening',lines:['The kitchen clock','does not keep time','so much as keep','a little company,','ticking beside','the cooling cup','like someone patient.'],notes:['An ordinary object, given a voice.','Not mastery — accompaniment.','A small repeated promise.','Company without conversation.','Beside the cup, another kind of warmth.','Nothing is hurried in the kitchen.','Patience has a sound.']},
+  {no:'04',name:'First Frost',sub:'Night',lines:['By morning the','garden has written','one thin white','sentence across','the pumpkin leaves,','and no one was','there to read it.'],notes:['The hour before anyone wakes.','Written without a hand.','One thin white line of script.','Across the curled green leaves.','A brief and perfect margin.','The house still sleeps.','Some poems are read only by the light.']}
+ ];
+ var cur=0,active=-1;
+ function show(){
+  var p=poems[cur],el=document.getElementById('poem'),tabs=document.getElementById('poemTabs');
+  document.getElementById('sheetNo').textContent='Broadside No. '+p.no+' / 04 · '+p.name+' · Hand-set proof';
+  tabs.innerHTML=poems.map(function(x,i){return '<button data-i="'+i+'" class="'+(i===cur?'on':'')+'">'+x.name+'<small>'+x.sub+'</small></button>';}).join('');
+  tabs.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){cur=+b.dataset.i;active=-1;show();});});
+  el.classList.toggle('has-active',active>=0);
+  el.innerHTML=p.lines.map(function(l,i){return '<button class="line'+(active===i?' active':'')+'" data-i="'+i+'">'+l+'</button>';}).join('');
+  el.querySelectorAll('.line').forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.i;active=(active===i)?-1:i;show();
+   document.getElementById('note').textContent=active>=0?('Line '+(active+1)+': '+p.notes[active]):'A line waits to be chosen.';});});
+  document.getElementById('lineCount').textContent=(active>=0?String(active+1).padStart(2,'0'):'00')+' / '+String(p.lines.length).padStart(2,'0')+' LINES SET';
+  if(active>=0)document.getElementById('note').textContent='Line '+(active+1)+': '+p.notes[active];
+  else document.getElementById('note').textContent='A line waits to be chosen.';
+ }
+ document.querySelectorAll('#weather button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#weather button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');var s=document.getElementById('sheet');s.classList.remove('weather-clear','weather-rain','weather-mist');s.classList.add('weather-'+b.dataset.w);});});
+ document.getElementById('lead').addEventListener('input',function(){document.documentElement.style.setProperty('--lead',this.value);document.getElementById('leadVal').textContent=this.value;});
+ document.getElementById('size').addEventListener('input',function(){document.documentElement.style.setProperty('--size',this.value);document.getElementById('sizeVal').textContent=Math.round(this.value*100)+'%';});
+ document.querySelectorAll('#faces button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#faces button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.getElementById('poem').style.fontFamily=b.dataset.f;});});
+ show();
+})();</script>
 </body>
 </html>

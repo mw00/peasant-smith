@@ -5,138 +5,196 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Copper Ledger</title>
 <style>
-:root{--paper:#f6f1e6;--card:#fffcf5;--ink:#1e2a25;--muted:#6d7a71;--line:#d7cdb9;--copper:#b26a3d;--green:#3e7357;--red:#a54c3c}
+:root{--green:#153a2c;--green2:#215540;--cream:#f6f0df;--paper:#fffaf0;--copper:#b4652a;--copper2:#df944c;--red:#a9342b;--ink:#1c211c;--rule:#b7c8b5;--marg:#d48b81}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
-.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-header{background:#1e2a25;color:var(--paper);border-bottom:4px solid var(--copper)}
-.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--paper)}
-.brand svg{width:36px;height:36px}
-.brand b{font-size:1.4rem;font-weight:400;letter-spacing:.04em}
-.brand small{display:block;font-size:.62rem;color:#b9c2b9;letter-spacing:.16em;text-transform:uppercase;font-family:ui-monospace,monospace}
-nav{display:flex;gap:22px;flex-wrap:wrap}
-nav a{color:#c9d0c8;text-decoration:none;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-family:ui-monospace,monospace;border-bottom:2px solid transparent;padding-bottom:3px}
-nav a:hover,nav a.on{color:#fff;border-color:var(--copper)}
-.hero{padding:40px 0 30px;border-bottom:2px solid var(--ink)}
-.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.kicker{color:var(--copper)}
-h1{font-size:clamp(2.3rem,5.5vw,3.7rem);font-weight:400;line-height:1.05;margin:8px 0}
-.lead{color:var(--muted);max-width:50ch;margin:0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
-.stat{background:var(--card);border:1px solid var(--line);padding:16px 18px;border-top:3px solid var(--copper)}
-.stat .mono{color:var(--muted)}
-.stat strong{display:block;font-family:ui-monospace,monospace;font-size:clamp(1.35rem,3.2vw,2rem);font-weight:400;margin-top:6px;letter-spacing:-.02em}
-.stat.pos strong{color:var(--green)}.stat.neg strong{color:var(--red)}
-.stat small{color:var(--muted);font-size:.78rem}
-section{padding:34px 0;border-bottom:1px solid var(--line)}
-.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:9px;margin-bottom:18px}
-h2{font-size:1.5rem;font-weight:400;margin:0}
-.sec-head .mono{color:var(--muted)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:30px}
-.budget{background:var(--card);border:1px solid var(--line);padding:16px 18px;margin-bottom:10px}
-.budget .row{display:flex;justify-content:space-between;gap:12px;font-size:.92rem}
-.budget .row b{font-weight:400}
-.budget .row .mono{color:var(--muted)}
-.track{height:9px;background:#e8e0cf;margin-top:10px;border:1px solid var(--line)}
-.track i{display:block;height:100%;background:var(--green)}
-.track i.warn{background:var(--copper)}.track i.over{background:var(--red)}
-table{width:100%;border-collapse:collapse;font-size:.88rem}
-th{text-align:left;color:var(--muted);font-weight:400;border-bottom:1px solid var(--ink);padding:8px 6px}
-th.num,td.num{text-align:right}
-td{padding:10px 6px;border-bottom:1px solid var(--line)}
-td.in{color:var(--green)}td.out{color:var(--red)}
-.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
-.chip{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:6px 11px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase}
-.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.form{background:var(--card);border:1px solid var(--line);padding:20px}
-.form h3{font-weight:400;font-size:1.2rem;margin:0 0 4px}
-.form p{font-size:.82rem;color:var(--muted);margin:0 0 14px}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-label{display:block;font-family:ui-monospace,monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-input,select{width:100%;background:var(--paper);border:1px solid var(--line);padding:8px 10px;font-family:Georgia,serif;font-size:.9rem;color:var(--ink)}
-.form button{margin-top:14px;width:100%;background:var(--copper);border:1px solid var(--copper);color:#fff;padding:10px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase}
-.msg{color:var(--green);font-family:ui-monospace,monospace;font-size:.7rem;margin-top:8px;min-height:1em}
-.note{background:#eae2cf;border-left:4px solid var(--copper);padding:20px 22px;margin-top:24px}
-.note h3{font-weight:400;margin:0 0 6px;font-size:1.2rem}
-.note p{margin:0;font-size:.9rem;color:#4f5a52}
-footer{background:#1e2a25;color:#c2cbc2;padding:30px 0;font-size:.82rem}
-.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
-.foot b{color:#fff;font-weight:400;font-size:1.1rem}
-.foot a{color:#c2cbc2;text-decoration:none;display:block;margin:5px 0}
-.foot p{margin:8px 0}
-@media(max-width:840px){.two,.foot{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
-@media(max-width:480px){.wrap{padding:0 15px}.mast{padding:12px 0}nav{gap:12px}.stats{grid-template-columns:1fr}.fields{grid-template-columns:1fr}table{font-size:.8rem}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--green);color:var(--ink);font:15px/1.55 Georgia,serif;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.mono{font-family:"Courier New",monospace;font-variant-numeric:tabular-nums}
+.book{display:grid;grid-template-columns:30px minmax(0,1fr);min-height:100vh}
+.spine{background:linear-gradient(90deg,#0c261c,#1d4d39 60%,#0e2c20);position:relative;box-shadow:inset -3px 0 0 var(--copper2)}
+.spine:before{content:"";position:absolute;left:9px;top:60px;bottom:60px;width:6px;background:repeating-linear-gradient(180deg,var(--copper) 0 10px,transparent 10px 54px)}
+.page{background-color:var(--cream);background-image:repeating-linear-gradient(180deg,transparent 0 33px,rgba(33,85,64,.08) 33px 34px);position:relative}
+.page:before{content:"";position:absolute;top:0;bottom:0;left:52px;width:2px;background:rgba(169,52,43,.35);pointer-events:none}
+.inner{padding:0 32px 0 76px;max-width:1240px}
+/* MASTHEAD */
+.mast{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0 12px;border-bottom:3px double var(--green);flex-wrap:wrap}
+.mast .brand{display:flex;align-items:center;gap:13px}
+.coin{width:38px;height:38px;border-radius:50%;background:var(--copper);border:3px double var(--cream);display:grid;place-items:center;color:var(--cream);font:900 19px/1 Georgia,serif;box-shadow:0 0 0 2px var(--copper2)}
+.mast .brand b{font:700 25px/1 Georgia,serif;color:var(--green);letter-spacing:-.02em;display:block}
+.mast .brand span{font:700 10px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--copper)}
+.mast nav{display:flex;gap:20px;font:700 11px/1 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.mast nav a:hover{color:var(--copper)}
+/* OPENING SPREAD */
+.spread{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:34px;padding:26px 0 24px;border-bottom:2px solid var(--green)}
+.folio{font:700 10px/1 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--copper)}
+.spread h1{margin:12px 0 12px;font:700 clamp(36px,4.3vw,56px)/1.04 Georgia,serif;letter-spacing:-.03em;color:var(--green);max-width:560px}
+.spread .lede{margin:0;max-width:510px;font:15px/1.65 Georgia,serif;color:#38483d}
+.reconcile{margin-top:22px;padding:12px 14px;border-left:4px solid var(--copper);background:rgba(223,148,76,.12);font:700 11px/1.6 "Courier New",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.stamp{width:150px;height:150px;border-radius:50%;border:5px double var(--red);color:var(--red);display:grid;place-content:center;text-align:center;transform:rotate(-13deg);margin:12px 14px 12px auto;opacity:.9;background:rgba(255,250,240,.65)}
+.stamp b{font:900 22px/1 "Courier New",monospace;letter-spacing:.1em}
+.stamp span{font:700 9px/1.4 "Courier New",monospace;letter-spacing:.18em;margin-top:6px}
+.totals{display:grid;gap:0;border-top:3px solid var(--green);border-bottom:3px solid var(--green);align-self:start}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 4px;border-bottom:1px solid var(--rule)}
+.total-row:last-child{border-bottom:0}
+.total-row span{font:700 10px/1.5 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--green)}
+.total-row b{font:700 clamp(26px,3vw,38px)/1 "Courier New",monospace;color:var(--ink);white-space:nowrap}
+.total-row.balance b{color:var(--green)}
+.total-row.out b{color:var(--red)}
+/* BUDGET BARS */
+.budgets{padding:24px 0 30px;border-bottom:2px solid var(--green)}
+.budgets h2,.ledger-sec h2{margin:0 0 6px;font:700 34px/1.1 Georgia,serif;color:var(--green)}
+.budgets .sub,.ledger-sec .sub{margin:0 0 22px;font:12px/1.5 "Courier New",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.bar-row{display:grid;grid-template-columns:130px 1fr 150px;gap:16px;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}
+.bar-row b{font:700 15px/1.2 Georgia,serif;color:var(--green)}
+.track{height:14px;background:#e4e7d9;border:1px solid var(--green2);position:relative}
+.fill{height:100%;background:linear-gradient(90deg,var(--green2),var(--copper2));transition:width .25s}
+.fill.over{background:var(--red)}
+.bar-row .figs{text-align:right;font:700 12px/1 "Courier New",monospace;color:var(--ink);white-space:nowrap}
+/* RULED TRANSACTION LEDGER */
+.ledger-sec{padding:36px 0 40px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 18px}
+.chips button{border:1px solid var(--green);background:transparent;color:var(--green);padding:7px 11px;font:700 10px/1 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.chips button.on{background:var(--green);color:var(--cream)}
+.table-head,.entry,.new-entry{display:grid;grid-template-columns:96px minmax(160px,1fr) 120px 82px 110px;gap:12px;align-items:center}
+.table-head{padding:8px 6px;border-top:3px solid var(--green);border-bottom:2px solid var(--green);font:700 10px/1 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+.entry{padding:10px 6px;border-bottom:1px solid var(--rule);font-size:14px}
+.entry .desc{font:14px/1.3 Georgia,serif}
+.entry .cls{font:700 10px/1 "Courier New",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.entry .amt{text-align:right;font:700 14px/1 "Courier New",monospace}
+.entry .amt.plus{color:var(--green2)}.entry .amt.minus{color:var(--red)}
+.new-entry{margin-top:16px;border-top:3px double var(--green);border-bottom:3px double var(--green);padding:16px 6px;background:rgba(223,148,76,.08)}
+.new-entry input,.new-entry select{width:100%;border:0;border-bottom:1px solid var(--green);background:transparent;padding:7px 4px;font:13px/1.2 "Courier New",monospace}
+.new-entry button{border:0;background:var(--green);color:var(--cream);padding:10px 8px;font:700 11px/1 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.new-entry button:hover{background:var(--copper)}
+.post-msg{display:none;margin-top:10px;font:12px/1.5 "Courier New",monospace;color:var(--green2)}
+.post-msg.show{display:block}
+/* KEEPER'S NOTE */
+.keeper{border-top:2px solid var(--green);padding:30px 0 34px;display:grid;grid-template-columns:180px 1fr;gap:26px;align-items:start}
+.keeper .lab{font:700 10px/1 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--copper)}
+.keeper p{margin:0;font:italic 17px/1.6 Georgia,serif;color:var(--green)}
+footer{background:var(--green);color:#c7d7c8;padding:24px 0 28px;font:11px/1.6 "Courier New",monospace;letter-spacing:.08em;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{color:var(--copper2)}
+@media(max-width:900px){.spread{grid-template-columns:1fr}.stamp{margin-top:18px}.table-head,.entry,.new-entry{grid-template-columns:84px minmax(120px,1fr) 90px 92px}.table-head .dir,.entry .dir,.new-entry .dir{display:none}}
+@media(max-width:600px){.book{grid-template-columns:14px minmax(0,1fr)}.inner{padding:0 16px 0 38px}.page:before{left:24px}.mast{padding:16px 0}.spread,.budgets,.ledger-sec{padding:28px 0}.bar-row{grid-template-columns:1fr;gap:6px}.bar-row .figs{text-align:left}.table-head{display:none}.entry,.new-entry{grid-template-columns:1fr 1fr;gap:8px}.entry .desc{grid-column:1/-1}.new-entry .newdesc{grid-column:1/-1}.keeper{grid-template-columns:1fr;gap:12px}}
 </style>
 </head>
 <body>
-<header><div class="wrap mast">
-  <a class="brand" href="#top"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="6" y="4" width="28" height="32" rx="2" stroke="#b26a3d" stroke-width="1.6"/><path d="M11 13h18M11 20h18M11 27h12" stroke="#f6f1e6" stroke-width="1.2"/><circle cx="28" cy="28" r="5" stroke="#b26a3d" stroke-width="1.6"/><path d="M28 25v6M26 28h4" stroke="#b26a3d" stroke-width="1.2"/></svg><span><b>Copper Ledger</b><small>House accounts · Est. 2014</small></span></a>
-  <nav><a href="#overview" class="on">Overview</a><a href="#budgets">Budgets</a><a href="#ledger">Ledger</a><a href="#notes">Notes</a></nav>
-</div></header>
-<main id="top">
-<div class="hero" id="overview"><div class="wrap">
-  <div class="hero-top"><div><div class="mono kicker">Book XI · December 2026 · Folio 23</div><h1>Every copper accounted for.</h1><p class="lead">A plain double-entry book for a small household. No graphs that flatter, no rounded corners — just what came in, what went out, and what remains.</p></div><div class="mono" style="color:var(--muted);text-align:right">BALANCE BROUGHT FORWARD<br><b style="font-size:1.1rem;color:var(--ink)">1 Dec 2026</b></div></div>
-  <div class="stats"><div class="stat"><span class="mono">Closing balance</span><strong id="sBal">$4,820</strong><small>Available across all tills</small></div><div class="stat pos"><span class="mono">Income this month</span><strong id="sInc">$5,940</strong><small>Studio invoice &amp; royalties</small></div><div class="stat neg"><span class="mono">Outgoings this month</span><strong id="sOut">$3,164</strong><small>16 posted entries</small></div></div>
-</div></div>
-<section class="wrap" id="budgets"><div class="sec-head"><h2>Standing budgets</h2><span class="mono">DECEMBER ALLOCATIONS</span></div><div id="budgetList"></div></section>
-<section class="wrap" id="ledger"><div class="two">
-  <div><div class="sec-head"><h2>Transaction ledger</h2><span class="mono" id="entryCount">16 ENTRIES</span></div>
-    <div class="filters" id="filters"></div>
-    <table><thead><tr><th>Date</th><th>Description</th><th>Class</th><th class="num">Amount</th></tr></thead><tbody id="rows"></tbody></table>
-  </div>
-  <div class="form"><span class="mono" style="color:var(--copper)">Post an entry</span><h3>New ledger line</h3><p>Debits reduce the balance; credits add to it. Entries appear immediately in the book and the budgets above.</p>
-    <form id="entryForm"><div class="fields"><div><label for="fDate">Date</label><input id="fDate" type="date" value="2026-12-23"></div><div><label for="fKind">Direction</label><select id="fKind"><option value="out">Outgoing</option><option value="in">Income</option></select></div></div>
-    <div style="margin-top:10px"><label for="fDesc">Description</label><input id="fDesc" placeholder="e.g. Paper from the mill" maxlength="52"></div>
-    <div class="fields" style="margin-top:10px"><div><label for="fCat">Class</label><select id="fCat"><option>Provisions</option><option>Housing</option><option>Transit</option><option>Study</option><option>Leisure</option><option>Income</option></select></div><div><label for="fAmt">Amount (USD)</label><input id="fAmt" type="number" min="0.01" step="0.01" placeholder="0.00"></div></div>
-    <button type="submit">Post to ledger</button><div class="msg" id="msg"></div></form>
-  </div>
-</div></section>
-<section class="wrap" id="notes"><div class="sec-head"><h2>Keeper's notes</h2><span class="mono">ON THE ART OF KEEPING BOOKS</span></div>
-  <div class="note"><h3>On writing every line by hand</h3><p>“A budget is a map of what you actually love, not a list of things you are forbidden to buy. When the column for Leisure runs over in December, it is worth asking whether the winter concerts mattered more than the estimate — and then adjusting the estimate, not the concerts.” — H. Bell, Keeper of Accounts</p></div>
-</section>
-</main>
-<footer><div class="wrap foot"><div><b>Copper Ledger</b><p>Kept at 9 Quayside Court, Bristol BS1 6QT.<br>Statements balanced on the last Friday of each month.</p></div><div><b class="mono">Book</b><a href="#overview">Opening balance</a><a href="#budgets">Standing budgets</a><a href="#ledger">Post an entry</a></div><div><b class="mono">Colophon</b><p>Ruled in two columns, copper-riveted spine, tabular figures throughout. All figures shown are illustrative household entries.</p></div></div></footer>
-<script>(function(){
-var budgets={Housing:{spent:1420,limit:1500},Provisions:{spent:618,limit:700},Transit:{spent:246,limit:300},Study:{spent:390,limit:400},Leisure:{spent:490,limit:400}};
-var tx=[
- ["23 Dec","Bindery paper &amp; thread","Study",-46.50],["22 Dec","Winter concert tickets","Leisure",-88.00],["21 Dec","Studio invoice · Northgate Press","Income",2400],["20 Dec","Market vegetables &amp; flour","Provisions",-62.40],["19 Dec","Rail pass renewal","Transit",-128],["18 Dec","Monthly rent","Housing",-1420],["16 Dec","Typography annual","Study",-58],["14 Dec","Royalty statement","Income",720],["12 Dec","Lantern lamps for the stair","Leisure",-74],["10 Dec","Coffee beans, two tins","Provisions",-38],["09 Dec","Bicycle service","Transit",-82],["07 Dec","Ink &amp; nib refill","Study",-94.50],["05 Dec","Bookseller's catalogue","Leisure",-36],["04 Dec","Cheese &amp; sourdough","Provisions",-64],["03 Dec","Water &amp; power","Housing",-196],["02 Dec","Night ferry to the island","Transit",-36]
-];
-var filter="All",inc=3120,baseBal=2290;
-function money(n){return (n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:Math.abs(n%1)>0.001?2:0,maximumFractionDigits:2})}
-function renderBudgets(){
- document.getElementById("budgetList").innerHTML=Object.keys(budgets).map(function(k){
-  var b=budgets[k],p=Math.min(100,Math.round(b.spent/b.limit*100)),cls=p>100?"over":p>85?"warn":"";
-  return '<div class="budget"><div class="row"><b>'+k+'</b><span class="mono">'+money(b.spent)+' / '+money(b.limit)+' · '+Math.round(b.spent/b.limit*100)+'%</span></div><div class="track"><i class="'+cls+'" style="width:'+p+'%"></i></div></div>'
- }).join("");
-}
-function render(){
- var out=0;tx.forEach(function(t){if(t[3]<0)out+=-t[3]});
- document.getElementById("sInc").textContent=money(inc);
- document.getElementById("sOut").textContent=money(out);
- document.getElementById("sBal").textContent=money(baseBal+inc-out);
- document.getElementById("entryCount").textContent=tx.length+" ENTRIES";
- var cats=["All","Housing","Provisions","Transit","Study","Leisure","Income"];
- document.getElementById("filters").innerHTML=cats.map(function(c){return '<button class="chip '+(c===filter?"on":"")+'" data-c="'+c+'">'+c+'</button>'}).join("");
- Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(b){b.onclick=function(){filter=b.getAttribute("data-c");render()}});
- document.getElementById("rows").innerHTML=tx.filter(function(t){return filter==="All"||t[2]===filter}).map(function(t){
-  return '<tr><td class="mono">'+t[0]+'</td><td>'+t[1]+'</td><td class="mono">'+t[2]+'</td><td class="num mono '+(t[3]>0?"in":"out")+'">'+(t[3]>0?"+":"")+money(Math.abs(t[3]))+'</td></tr>'
- }).join("");
- renderBudgets();
-}
-document.getElementById("entryForm").onsubmit=function(e){
- e.preventDefault();var d=document.getElementById("fDate").value||"23 Dec",desc=document.getElementById("fDesc").value.trim(),kind=document.getElementById("fKind").value,cat=document.getElementById("fCat").value,amt=parseFloat(document.getElementById("fAmt").value);
- if(!desc||!amt||amt<=0){document.getElementById("msg").textContent="Please enter a description and a positive amount.";return}
- var parts=d.split("-"),date=parts.length===3?["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+parts[1]-1]+" "+(+parts[2]):d;
- var val=kind==="in"?amt:-amt;
- tx.unshift([date,desc.replace(/</g,"&lt;"),cat,val]);
- if(kind==="in")inc+=amt;else if(budgets[cat])budgets[cat].spent+=amt;
- document.getElementById("msg").textContent="✓ Posted to the ledger.";
- this.reset();document.getElementById("fDate").value="2026-12-23";filter="All";render();
-};
-document.querySelectorAll("nav a").forEach(function(a){a.onclick=function(){document.querySelectorAll("nav a").forEach(function(x){x.classList.remove("on")});a.classList.add("on")}});
-render();
-})();</script>
+<div class="book">
+  <div class="spine" aria-hidden="true"></div>
+  <main class="page"><div class="inner">
+    <header class="mast">
+      <div class="brand"><div class="coin">£</div><div><b>Copper Ledger</b><span>Household accounts · Bristol</span></div></div>
+      <nav><a href="#budgets">Standing budgets</a><a href="#ledger">The ledger</a><a href="#keeper">Keeper's note</a></nav>
+      <div class="mono" style="font-size:11px;color:var(--copper);font-weight:700">FOLIO XIV · 2026</div>
+    </header>
+
+    <section class="spread">
+      <div>
+        <div class="folio">Book open at December · week of 22 December</div>
+        <h1>Every penny accounted for, without the fuss.</h1>
+        <p class="lede">A plain record of what comes in, what goes out, and what we decided was worth spending on. Ruled by hand, balanced at the end of each month, and kept on the dresser next to the kettle.</p>
+        <div class="reconcile">Reconciled 22 December · every entry ruled and carried forward</div>
+      </div>
+      <div class="totals">
+        <div class="total-row balance"><span>Closing balance</span><b id="totBalance">£1,842.50</b></div>
+        <div class="total-row"><span>Income this month</span><b id="totIncome">£3,120.00</b></div>
+        <div class="total-row out"><span>Outgoings this month</span><b id="totOut">£1,277.50</b></div>
+        <div class="total-row"><span>Entries recorded</span><b id="totCount">08</b></div>
+        <div class="stamp" id="seal"><b id="sealText">BALANCED</b><span>FOLIO XIV · DEC 2026</span></div>
+      </div>
+    </section>
+
+    <section class="budgets" id="budgets">
+      <div class="folio">Standing budgets · November–December</div>
+      <h2>Where the money goes</h2>
+      <p class="sub">Spent against each monthly allowance, entered in copper ink</p>
+      <div id="budgetRows"></div>
+    </section>
+
+    <section class="ledger-sec" id="ledger">
+      <div class="folio">Ruled transactions · enter below the line</div>
+      <h2>The ledger</h2>
+      <p class="sub">Post a new entry as the next ruled row; every total and budget bar recalculates</p>
+      <div class="chips" id="chips"><button class="on" data-cat="all">All entries</button><button data-cat="provisions">Provisions</button><button data-cat="housing">Housing</button><button data-cat="transit">Transit</button><button data-cat="study">Study</button><button data-cat="leisure">Leisure</button><button data-cat="income">Income</button></div>
+      <div class="table-head"><span>Date</span><span>Description</span><span>Class</span><span class="dir">Direction</span><span style="text-align:right">Amount</span></div>
+      <div id="rows"></div>
+      <form class="new-entry" id="postForm">
+        <input id="eDate" type="date" value="2026-12-23" aria-label="Date">
+        <input id="eDesc" class="newdesc" type="text" placeholder="Description — e.g. Market vegetables" required>
+        <select id="eClass" aria-label="Class"><option value="provisions">Provisions</option><option value="housing">Housing</option><option value="transit">Transit</option><option value="study">Study</option><option value="leisure">Leisure</option><option value="income">Income</option></select>
+        <select id="eDir" class="dir" aria-label="Direction"><option value="out">Out</option><option value="in">In</option></select>
+        <input id="eAmt" type="number" step="0.01" min="0.01" placeholder="0.00" required>
+        <button type="submit">Post entry</button>
+      </form>
+      <div class="post-msg" id="postMsg"></div>
+    </section>
+
+    <section class="keeper" id="keeper"><div class="lab">Keeper's note</div><p>A budget is not a leash; it is a map of what you love enough to pay for. If the leisure column runs over in December, so be it — write it down and enjoy the concert.</p></section>
+    <footer><span><b>Copper Ledger</b> · bound by Alder &amp; Quill, 14 St Werburgh's Road, Bristol</span><span>Ruled rag paper · copper-ink edition · folio XIV</span></footer>
+  </div></main>
+</div>
+<script>
+(function(){
+  var entries=[
+    {date:'2026-12-01',desc:'Monthly salary',cls:'income',dir:'in',amt:3120},
+    {date:'2026-12-02',desc:'Rent and water rate',cls:'housing',dir:'out',amt:720},
+    {date:'2026-12-06',desc:'Sunday Supply market basket',cls:'provisions',dir:'out',amt:34.5},
+    {date:'2026-12-09',desc:'Season ticket renewal',cls:'transit',dir:'out',amt:86},
+    {date:'2026-12-12',desc:'Two hardback books',cls:'study',dir:'out',amt:32},
+    {date:'2026-12-15',desc:'The Blue Note Cellar, two seats',cls:'leisure',dir:'out',amt:36},
+    {date:'2026-12-19',desc:'Bakery and cheese for the week',cls:'provisions',dir:'out',amt:28.5},
+    {date:'2026-12-21',desc:'Oil, flour and winter bulbs',cls:'housing',dir:'out',amt:340.5}
+  ];
+  var budgets={housing:1150,provisions:260,transit:120,study:80,leisure:140};
+  var names={housing:'Housing',provisions:'Provisions',transit:'Transit',study:'Study',leisure:'Leisure',income:'Income'};
+  var filter='all';
+  function money(n){return '£'+Math.abs(n).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function totals(){
+    var inc=0,out=0,by={housing:0,provisions:0,transit:0,study:0,leisure:0};
+    entries.forEach(function(e){
+      if(e.dir==='in')inc+=e.amt;else{out+=e.amt;if(by[e.cls]!==undefined)by[e.cls]+=e.amt}
+    });
+    return {inc:inc,out:out,bal:inc-out,by:by};
+  }
+  function renderBudget(by){
+    document.getElementById('budgetRows').innerHTML=Object.keys(budgets).map(function(k){
+      var pct=Math.round(by[k]/budgets[k]*100),over=pct>100;
+      return '<div class="bar-row"><b>'+names[k]+'</b><div class="track"><div class="fill'+(over?' over':'')+'" style="width:'+Math.min(100,pct)+'%"></div></div><div class="figs">'+money(by[k])+' / '+money(budgets[k])+'</div></div>';
+    }).join('');
+  }
+  function renderRows(){
+    var t=totals();
+    document.getElementById('totBalance').textContent=(t.bal<0?'−':'')+money(t.bal);
+    document.getElementById('totIncome').textContent=money(t.inc);
+    document.getElementById('totOut').textContent=money(t.out);
+    document.getElementById('totCount').textContent=(entries.length<10?'0':'')+entries.length;
+    document.getElementById('sealText').textContent=t.bal<0?'IN THE RED':'BALANCED';
+    document.getElementById('seal').style.borderColor=t.bal<0?'#8b221a':'#a9342b';
+    renderBudget(t.by);
+    document.getElementById('rows').innerHTML=entries.slice().reverse().filter(function(e){return filter==='all'||e.cls===filter}).map(function(e){
+      return '<div class="entry"><span class="mono" style="font-size:12px">'+e.date.slice(5)+'</span><span class="desc">'+e.desc+'</span><span class="cls">'+names[e.cls]+'</span><span class="dir mono" style="font-size:11px;color:'+(e.dir==='in'?'#215540':'#a9342b')+'">'+(e.dir==='in'?'IN':'OUT')+'</span><span class="amt '+(e.dir==='in'?'plus':'minus')+'">'+(e.dir==='in'?'+':'−')+money(e.amt)+'</span></div>';
+    }).join('');
+  }
+  document.querySelectorAll('#chips button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('#chips button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');filter=b.dataset.cat;renderRows();
+  })});
+  document.getElementById('postForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var desc=document.getElementById('eDesc').value.trim(),amt=parseFloat(document.getElementById('eAmt').value);
+    if(!desc||!amt||isNaN(amt))return;
+    var cls=document.getElementById('eClass').value,dir=document.getElementById('eDir').value;
+    if(cls==='income')dir='in';
+    entries.push({date:document.getElementById('eDate').value||'2026-12-23',desc:desc,cls:cls,dir:dir,amt:amt});
+    document.getElementById('eDesc').value='';document.getElementById('eAmt').value='';
+    filter='all';document.querySelectorAll('#chips button').forEach(function(x){x.classList.toggle('on',x.dataset.cat==='all')});
+    renderRows();
+    var m=document.getElementById('postMsg');m.textContent='Posted to folio XIV: '+desc+' · '+(dir==='in'?'+':'−')+money(amt)+'. Balance now '+(totals().bal<0?'−':'')+money(totals().bal)+'.';m.classList.add('show');
+  });
+  renderRows();
+})();
+</script>
 </body>
 </html>

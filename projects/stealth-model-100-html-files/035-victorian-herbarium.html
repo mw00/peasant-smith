@@ -5,242 +5,240 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Herbarium Victoriensis</title>
 <style>
-:root{--parch:#efe7d5;--paper:#f9f4e7;--sepia:#4b3b2b;--green:#4c6347;--rust:#91493b;--line:#cdbfa5;--muted:#84745e;}
+:root{--parch:#e8dcc2;--parch2:#f2e8d2;--spine:#203b2c;--spine2:#14291e;--ink:#2b2116;--sepia:#4d3923;--green:#3c5a3a;--rust:#8c3926;--rule:#ad9a76}
 *{box-sizing:border-box}
-body{margin:0;background:var(--parch);color:var(--sepia);font-family:Georgia,"Times New Roman",serif;line-height:1.65}
+html{background:var(--spine2)}
+body{margin:0;color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55;
+background-color:var(--parch);background-image:
+ radial-gradient(ellipse at 18% 8%,rgba(255,250,230,.55),transparent 45%),
+ radial-gradient(ellipse at 88% 80%,rgba(120,80,40,.14),transparent 40%),
+ repeating-linear-gradient(0deg,rgba(90,60,30,.022) 0 1px,transparent 1px 4px),
+ repeating-linear-gradient(90deg,rgba(90,60,30,.018) 0 1px,transparent 1px 6px)}
 a{color:inherit;text-decoration:none}
-button,input{font:inherit}
-.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
-.cap{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase}
-header{border-bottom:2px double var(--sepia);background:var(--parch);position:sticky;top:0;z-index:20}
-.hrow{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:72px;flex-wrap:wrap}
-.brand{font-size:21px;letter-spacing:.08em}
-.brand em{font-style:italic;color:var(--green)}
-.brand small{display:block;font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:5px 0;border-bottom:1px solid transparent}
-nav a:hover{border-color:var(--rust);color:var(--rust)}
-.hero{padding:clamp(42px,6vw,78px) 0;border-bottom:1px solid var(--line)}
-.hero-grid{display:grid;grid-template-columns:1fr .85fr;gap:clamp(26px,5vw,64px);align-items:center}
-.eyebrow{color:var(--rust)}
-h1{font-size:clamp(42px,6vw,76px);font-weight:400;line-height:1.02;margin:0 0 14px;letter-spacing:-.015em}
-h1 em{font-style:italic;color:var(--green)}
-.dek{font-size:16px;max-width:46ch;color:#5d4e3c;margin:0 0 24px}
-.btn{display:inline-block;border:1px solid var(--sepia);background:var(--sepia);color:var(--paper);padding:11px 20px;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
-.btn:hover{background:var(--green);border-color:var(--green)}
-.mount{background:var(--paper);border:1px solid var(--line);padding:20px;box-shadow:inset 0 0 40px rgba(145,73,59,.06);position:relative}
-.mount:before{content:"";position:absolute;top:16px;left:16px;width:64px;height:18px;background:rgba(206,188,154,.5);border:1px solid rgba(145,120,86,.35);transform:rotate(-4deg)}
-.mount svg{width:100%;height:auto;display:block}
-.mount .stamp{position:absolute;top:18px;right:18px;border:1px solid var(--rust);color:var(--rust);padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:.16em;transform:rotate(6deg)}
-section{padding:clamp(46px,6vw,80px) 0}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;border-bottom:1px solid var(--sepia);padding-bottom:12px;margin-bottom:26px;flex-wrap:wrap}
-.sec-head h2{font-size:clamp(26px,3.6vw,42px);font-weight:400;margin:8px 0 0}
-.sec-head .cap{color:var(--rust)}
-.viewer{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,54px);align-items:start}
-.plate-frame{background:var(--paper);border:1px solid var(--line);padding:clamp(16px,3vw,28px);position:relative}
-.plate-frame.zoom svg{transform:scale(1.28);transform-origin:center 45%}
-.plate-wrap{overflow:hidden}
-.plate-svg{width:100%;height:auto;display:block;transition:transform .3s}
-.plate-num{font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--rust);border-top:1px solid var(--line);margin-top:14px;padding-top:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.spec-detail h3{font-size:clamp(28px,3.4vw,40px);font-weight:400;line-height:1.1;margin:8px 0 4px}
-.spec-detail .latin{font-style:italic;color:var(--green);font-size:18px;margin:0 0 18px}
-.label-card{background:#f4ecd9;border:1px solid var(--line);padding:18px 20px;position:relative;margin-bottom:20px}
-.label-card:before{content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:44px;height:16px;background:rgba(190,170,130,.4)}
-.label-card h4{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);margin:0 0 10px;font-weight:400}
-.label-row{display:flex;justify-content:space-between;gap:14px;font-size:13px;border-bottom:1px dotted var(--line);padding:6px 0}
-.label-row span:first-child{font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.spec-detail p{font-size:14px;color:#5d4e3c;margin:0 0 16px}
-.tools{display:flex;gap:8px;flex-wrap:wrap}
-.tools button{border:1px solid var(--sepia);background:transparent;color:var(--sepia);padding:9px 14px;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
-.tools button:hover{background:var(--sepia);color:var(--paper)}
-.taxonomy{background:#e7dcc6;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.index-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
-.index-tools input{border:1px solid var(--line);background:var(--paper);padding:9px 12px;font-size:13px;flex:1;min-width:180px;max-width:320px}
-.fam{display:flex;gap:7px;flex-wrap:wrap}
-.fam button{border:1px solid var(--line);background:var(--paper);padding:8px 12px;font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-.fam button.active{background:var(--green);border-color:var(--green);color:var(--paper)}
-.species{display:grid;grid-template-columns:repeat(2,1fr);gap:0 30px}
-.sp{border-top:1px solid var(--line);padding:14px 0;display:flex;justify-content:space-between;gap:14px;cursor:pointer;align-items:baseline}
-.sp:hover{color:var(--rust)}
-.sp.hide{display:none}
-.sp b{font-style:italic;font-weight:400;font-size:16px}
-.sp small{font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
-.notes-grid p{font-size:14px;color:#5d4e3c;margin:0 0 14px}
-footer{background:#3a3025;color:#d6cab5;padding:46px 0 24px}
-.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;padding-bottom:26px;border-bottom:1px solid #584c3d}
-footer h4{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#d4a98c;font-weight:400;margin:0 0 12px}
-footer p,footer li{font-size:12px;margin:0 0 7px;color:#c2b5a0}
-footer ul{list-style:none;padding:0;margin:0}
-.foot-b{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#9e917d}
-@media(max-width:900px){.hero-grid,.viewer,.notes-grid{grid-template-columns:1fr}.species{grid-template-columns:1fr}}
-@media(max-width:560px){.mount .stamp{font-size:7px}.foot-grid{grid-template-columns:1fr}nav{gap:14px}}
+button,input{font:inherit;color:inherit}
+.archive{display:grid;grid-template-columns:78px minmax(0,1fr);min-height:100vh}
+/* dark green spine */
+.spine{background:linear-gradient(180deg,var(--spine),var(--spine2));color:#e8dcc2;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 0;border-right:5px solid #4a6238;z-index:12}
+.spine .vert{writing-mode:vertical-rl;transform:rotate(180deg);font-size:14px;letter-spacing:.24em;text-transform:uppercase;font-weight:400;white-space:nowrap}
+.spine .num{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.14em;color:#d8c9a5}
+.spine nav{display:grid;gap:7px;justify-items:center}
+.spine nav a{width:34px;height:34px;border:1px solid #5b7554;display:grid;place-items:center;font-family:ui-monospace,monospace;font-size:11px;color:#f0e7d1}
+.spine nav a:hover,.spine nav a.on{background:#c5b58e;color:var(--spine2)}
+.folio{min-width:0;padding:0 clamp(16px,3.4vw,46px) 60px;max-width:1380px}
+.mast{border-bottom:2px solid var(--ink);padding:20px 0 16px;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.mast h1{font-size:clamp(24px,3vw,38px);font-weight:400;margin:0;letter-spacing:.06em;line-height:1.1}
+.mast .sub{font-family:ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sepia)}
+.stamp{border:2px solid var(--rust);color:var(--rust);border-radius:50%;width:84px;height:84px;display:grid;place-items:center;text-align:center;font-family:ui-monospace,monospace;font-size:8px;letter-spacing:.12em;line-height:1.4;transform:rotate(-13deg);opacity:.9;flex:0 0 auto}
+.stamp b{display:block;font-size:11px;letter-spacing:.16em}
+/* full-width specimen sheet */
+.sheet-wrap{margin:28px 0 0;border:1px solid var(--rule);background:var(--parch2);box-shadow:0 8px 28px rgba(60,40,20,.14),inset 0 0 60px rgba(140,100,50,.1);position:relative;overflow:hidden}
+.sheet-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--rule);padding:12px 18px;flex-wrap:wrap;background:rgba(232,220,194,.6)}
+.sheet-bar .mono{font-family:ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sepia)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns button{border:1px solid var(--spine);background:transparent;color:var(--spine);padding:7px 12px;font-family:ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.btns button:hover,.btns button.on{background:var(--spine);color:var(--parch2)}
+.plate-view{overflow:auto;position:relative;max-height:600px}
+.plate-inner{transition:transform .25s ease;transform-origin:40% 45%;width:100%}
+.plate-inner.zoom{transform:scale(1.55)}
+.plate-svg{width:100%;height:auto;display:block}
+.tape{position:absolute;width:76px;height:22px;background:rgba(228,210,170,.72);border:1px solid rgba(140,110,70,.35);box-shadow:0 1px 4px rgba(0,0,0,.08);z-index:3}
+.t1{top:54px;left:24px;transform:rotate(-28deg)}.t2{top:54px;right:24px;transform:rotate(25deg)}
+.t3{bottom:14px;left:24px;transform:rotate(23deg)}.t4{bottom:14px;right:24px;transform:rotate(-24deg)}
+.latin-label{position:absolute;right:clamp(16px,4vw,54px);bottom:clamp(18px,4vw,44px);width:min(270px,44%);background:#f8f2e2;border:1px solid #9e8a66;padding:15px 17px;box-shadow:2px 3px 0 rgba(90,60,30,.16);transform:rotate(-1.2deg)}
+.latin-label .mono{font-family:ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4d3923}
+.latin-label em{display:block;font-size:22px;font-style:italic;line-height:1.2;margin:5px 0;color:#1c3527}
+.latin-label dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:9px 0 0;font-size:12.5px;color:#2b2116}
+.latin-label dt{font-family:ui-monospace,monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#4d3923}
+.latin-label dd{margin:0;text-align:right;color:#2b2116}
+/* index thumbnails */
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin:44px 0 20px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(24px,3vw,34px);font-weight:400;margin:4px 0 0}
+.sec-head .mono{font-family:ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rust)}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.thumb{border:1px solid var(--rule);background:var(--parch2);padding:10px;text-align:left;cursor:pointer;transition:.18s;color:var(--ink)}
+.thumb:hover{transform:translateY(-3px);border-color:var(--spine)}
+.thumb.on{border:2px solid var(--spine);box-shadow:3px 3px 0 rgba(32,59,44,.22)}
+.thumb svg{width:100%;height:92px;display:block;background:#f8f2e2;border:1px solid #d6c5a3}
+.thumb b{display:block;font-style:italic;font-size:15px;font-weight:400;margin-top:7px;color:#2b2116}
+.thumb span{font-family:ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.1em;color:#4d3923;text-transform:uppercase}
+/* taxonomy table */
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.filter button{border:1px solid var(--rule);background:transparent;padding:7px 12px;font-family:ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:#4d3923}
+.filter button.on,.filter button:hover{background:var(--spine);color:var(--parch2);border-color:var(--spine)}
+.search{background:#f8f2e2;border:1px solid var(--rule);padding:8px 12px;font-size:13px;min-width:210px;outline:none;color:var(--ink)}
+.search::placeholder{color:#4d3923;opacity:.85}
+.search:focus{border-color:var(--spine)}
+table{width:100%;border-collapse:collapse;font-size:14px;color:#2b2116}
+th{text-align:left;font-family:ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#4d3923;padding:10px 12px;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+td{padding:11px 12px;border-bottom:1px solid var(--rule);color:#2b2116}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:rgba(60,90,58,.09)}
+tbody tr.on{background:rgba(156,68,46,.1)}
+td em{font-size:15px}
+.tag{font-family:ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8c3926;border:1px solid #8c3926;padding:3px 6px}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,54px);margin-top:48px;border-top:2px solid var(--ink);padding-top:32px}
+.methods h2{font-size:26px;font-weight:400;margin:6px 0 12px}
+.methods p{font-size:14px;color:#443521;margin:0 0 12px}
+.method-note{border-left:3px solid var(--rust);padding-left:16px;font-style:italic;color:#4d3923}
+footer{border-top:2px solid var(--ink);margin-top:42px;padding-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4d3923}
+@media(max-width:900px){.archive{grid-template-columns:54px minmax(0,1fr)}.spine .vert{font-size:12px;letter-spacing:.18em}.thumbs{grid-template-columns:repeat(2,1fr)}.methods{grid-template-columns:1fr}.latin-label{position:relative;right:auto;bottom:auto;width:auto;margin:12px;transform:none}}
+@media(max-width:560px){.archive{grid-template-columns:1fr}.spine{position:relative;height:auto;flex-direction:row;padding:10px 14px;border-right:0;border-bottom:4px solid #4a6238}.spine .vert{writing-mode:horizontal-tb;transform:none;font-size:12px;white-space:normal}.spine nav{display:flex}.stamp{width:64px;height:64px}.search{min-width:0;width:100%}
+ table,thead,tbody,tr,td{display:block;width:100%}thead{display:none}tr{border:1px solid var(--rule);margin-bottom:9px;padding:6px 9px;background:var(--parch2)}td{border:0;padding:3px 0;font-size:12.5px}td:nth-child(1){font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.12em;color:var(--rust)}td:nth-child(2){font-size:15px}td:nth-child(3),td:nth-child(5),td:nth-child(6){display:inline-block;width:auto;margin-right:10px}td:nth-child(4){color:#4d3923;font-size:12px}.sheet-bar .mono{font-size:10px}}
 </style>
 </head>
 <body>
-<header><div class="wrap hrow">
-  <a class="brand" href="#top">Herbarium <em>Victoriensis</em><small>Royal Botanical Folio · Est. 1858</small></a>
-  <nav><a href="#plates">Plate viewer</a><a href="#index">Taxonomy index</a><a href="#field">Field notes</a><a href="#archive">Archive</a></nav>
-</div></header>
-
-<main id="top">
-<section class="hero"><div class="wrap hero-grid">
-  <div>
-    <div class="eyebrow cap">Folio IV · Pteridophyta &amp; Flora Britannica</div>
-    <h1>Pressed between <em>these pages</em></h1>
-    <p class="dek">Four hundred and twelve specimens gathered from hedgerow, fen and cliff between 1858 and 1901, each dried by hand, mounted on rag paper and annotated in the collector's own hand.</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#plates">Open the plate viewer</a><a class="btn" href="#index" style="background:transparent;color:var(--sepia)">Browse taxonomy</a></div>
-    <div style="display:flex;gap:26px;flex-wrap:wrap;margin-top:28px;border-top:1px solid var(--line);padding-top:16px">
-      <div><span class="cap" style="color:var(--rust);display:block">Specimens</span><strong style="font-weight:400;font-size:17px">412 mounted sheets</strong></div>
-      <div><span class="cap" style="color:var(--rust);display:block">Collectors</span><strong style="font-weight:400;font-size:17px">Nine, 1858–1901</strong></div>
-      <div><span class="cap" style="color:var(--rust);display:block">Binding</span><strong style="font-weight:400;font-size:17px">Four linen folios</strong></div>
-    </div>
+<div class="archive">
+<aside class="spine">
+ <span class="num">HV</span>
+ <div class="vert">Herbarium Victoriensis · Shrewsbury · 1858–1901</div>
+ <nav aria-label="Archive sections">
+  <a href="#plate" class="on" title="Specimen plate">I</a>
+  <a href="#index" title="Plate index">II</a>
+  <a href="#taxonomy" title="Taxonomy index">III</a>
+  <a href="#methods" title="Method">IV</a>
+ </nav>
+ <span class="num">412</span>
+</aside>
+<main class="folio">
+ <header class="mast">
+  <div><div class="sub">The Old Physic Garden · Shrewsbury · Est. 1858</div><h1>Herbarium Victoriensis</h1></div>
+  <div class="stamp"><span><b>RHS</b>SHREWSBURY<br>PHYSIC GARDEN<br>MOUNTED · 1884</span></div>
+ </header>
+ <section id="plate" class="sheet-wrap" aria-label="Mounted specimen plate">
+  <span class="tape t1"></span><span class="tape t2"></span><span class="tape t3"></span><span class="tape t4"></span>
+  <div class="sheet-bar"><span class="mono" id="plateNo">Plate I of IV · Dry-mounted specimen sheet 41 × 29 cm</span>
+   <div class="btns"><button id="prevPlate">← Previous</button><button id="zoomBtn">Magnify ×1.5</button><button id="nextPlate">Next →</button></div>
   </div>
-  <div class="mount">
-    <span class="stamp">PLATE LXII</span>
-    <svg viewBox="0 0 320 400" role="img" aria-label="Pressed fern botanical specimen illustration">
-      <path d="M160 356 Q152 260 158 172 Q160 130 162 62" fill="none" stroke="#4c6347" stroke-width="3"/>
-      <g stroke="#4c6347" fill="none" stroke-width="1.6">
-        <path d="M158 330 Q120 318 92 296 M158 330 Q196 318 224 296"/>
-        <path d="M157 300 Q112 286 80 258 M157 300 Q204 286 236 258"/>
-        <path d="M157 268 Q112 254 84 226 M157 268 Q202 254 230 226"/>
-        <path d="M158 236 Q120 222 96 194 M158 236 Q196 222 220 194"/>
-        <path d="M159 204 Q126 190 104 164 M159 204 Q192 190 214 164"/>
-        <path d="M160 172 Q132 158 116 136 M160 172 Q188 158 204 136"/>
-        <path d="M161 140 Q140 128 130 110 M161 140 Q182 128 192 110"/>
-        <path d="M162 108 Q148 98 142 82 M162 108 Q176 98 182 82"/>
-      </g>
-      <g fill="#6c8464" opacity=".65">
-        <ellipse cx="108" cy="302" rx="13" ry="5" transform="rotate(-28 108 302)"/><ellipse cx="212" cy="302" rx="13" ry="5" transform="rotate(28 212 302)"/>
-        <ellipse cx="96" cy="272" rx="14" ry="5" transform="rotate(-30 96 272)"/><ellipse cx="220" cy="272" rx="14" ry="5" transform="rotate(30 220 272)"/>
-        <ellipse cx="100" cy="240" rx="13" ry="5" transform="rotate(-30 100 240)"/><ellipse cx="214" cy="240" rx="13" ry="5" transform="rotate(30 214 240)"/>
-        <ellipse cx="112" cy="208" rx="12" ry="4.5" transform="rotate(-32 112 208)"/><ellipse cx="206" cy="208" rx="12" ry="4.5" transform="rotate(32 206 208)"/>
-        <ellipse cx="122" cy="178" rx="11" ry="4" transform="rotate(-32 122 178)"/><ellipse cx="198" cy="178" rx="11" ry="4" transform="rotate(32 198 178)"/>
-        <ellipse cx="136" cy="146" rx="9" ry="4" transform="rotate(-34 136 146)"/><ellipse cx="186" cy="146" rx="9" ry="4" transform="rotate(34 186 146)"/>
-      </g>
-      <rect x="18" y="344" width="122" height="40" fill="#f4ecd9" stroke="#b9a88c"/>
-      <text x="26" y="360" fill="#4b3b2b" font-family="Georgia,serif" font-size="10" font-style="italic">Dryopteris filix-mas</text>
-      <text x="26" y="375" fill="#84745e" font-family="Arial,sans-serif" font-size="7" letter-spacing="1.4">LEG. E. MARLOW · 1874</text>
-    </svg>
+  <div class="plate-view" id="plateView">
+   <div class="plate-inner" id="plateInner">
+    <svg id="plateSvg" class="plate-svg" viewBox="0 0 1000 470" role="img" aria-label="Pressed botanical specimen plate"><g id="plateArt"></g></svg>
+   </div>
   </div>
-</div></section>
-
-<section id="plates"><div class="wrap">
-  <div class="sec-head"><div><span class="cap">01 / Specimen plates</span><h2>Four sheets from Folio IV</h2></div><span class="cap" id="plate-counter">Plate LXII of 412</span></div>
-  <div class="viewer">
-    <div class="plate-frame" id="plate-frame">
-      <div class="plate-wrap" id="plate-art"></div>
-      <div class="plate-num"><span id="plate-foot-l">PLATE LXII · DRYOPTERIS FILIX-MAS</span><span id="plate-foot-r">HERBARIUM VICTORIENSIS · FOLIO IV</span></div>
-    </div>
-    <div class="spec-detail">
-      <span class="cap" style="color:var(--rust)" id="sp-fam">POLYPODIACEAE · FERN</span>
-      <h3 id="sp-name">Male Fern</h3>
-      <p class="latin" id="sp-latin">Dryopteris filix-mas (L.) Schott</p>
-      <div class="label-card">
-        <h4>Mounted specimen label</h4>
-        <div class="label-row"><span>Catalogue</span><span id="lb-cat">HV-1874-062</span></div>
-        <div class="label-row"><span>Collector</span><span id="lb-col">E. Marlow</span></div>
-        <div class="label-row"><span>Locality</span><span id="lb-loc">Shady bank above the Tees, Yorkshire</span></div>
-        <div class="label-row"><span>Date</span><span id="lb-date">14 August 1874</span></div>
-        <div class="label-row"><span>Habitat</span><span id="lb-hab">Damp woodland edge, limestone soil</span></div>
-      </div>
-      <p id="sp-copy">Collected in full fruiting condition and pressed between two sheets of blotting paper for nine days. The collector noted in pencil that the fronds smelled faintly of hay when dry, and that the specimen was gathered “within sight of the old bridge”.</p>
-      <div class="tools"><button type="button" id="zoom-btn">Magnify ×1.3</button><button type="button" id="prev-btn">← Previous plate</button><button type="button" id="next-btn">Next plate →</button></div>
-    </div>
+  <div class="latin-label" id="plateLabel">
+   <div class="mono" id="lblCat">CAT. HV-0184 · DRY SPORANGIA</div>
+   <em id="lblName">Dryopteris filix-mas</em>
+   <div class="mono" id="lblCommon">Male Fern · Dryopteridaceae</div>
+   <dl><dt>Collector</dt><dd id="lblCol">E. M. Tranter</dd><dt>Locality</dt><dd id="lblLoc">Haughmond Hill, Shropshire</dd><dt>Date</dt><dd id="lblDate">14 September 1884</dd><dt>Habitat</dt><dd id="lblHab">Shaded limestone woodland</dd></dl>
   </div>
-</div></section>
-
-<section class="taxonomy" id="index"><div class="wrap">
-  <div class="sec-head"><div><span class="cap">02 / Catalogue</span><h2>Taxonomy index</h2></div><span class="cap">Select a name to open its plate</span></div>
-  <div class="index-tools">
-    <div class="fam" id="fams"><button class="active" type="button" data-f="all">All families</button><button type="button" data-f="fern">Ferns</button><button type="button" data-f="flower">Flowering plants</button></div>
-    <input id="idx-search" type="search" placeholder="Search genus, common name or locality…">
-  </div>
-  <div class="species" id="species">
-    <div class="sp" data-i="0" data-f="fern"><b>Dryopteris filix-mas</b><small>Male Fern · Tees, 1874</small></div>
-    <div class="sp" data-i="1" data-f="flower"><b>Digitalis purpurea</b><small>Foxglove · Devon, 1868</small></div>
-    <div class="sp" data-i="2" data-f="flower"><b>Cirsium vulgare</b><small>Spear Thistle · Sussex, 1881</small></div>
-    <div class="sp" data-i="3" data-f="flower"><b>Ophrys apifera</b><small>Bee Orchid · Kent, 1892</small></div>
-    <div class="sp" data-i="0" data-f="fern"><b>Asplenium trichomanes</b><small>Maidenhair Spleenwort · Wales, 1879</small></div>
-    <div class="sp" data-i="1" data-f="flower"><b>Primula veris</b><small>Cowslip · Suffolk, 1863</small></div>
-  </div>
-</div></section>
-
-<section id="field"><div class="wrap">
-  <div class="sec-head"><div><span class="cap">03 / From the collectors</span><h2>Notes on method</h2></div><span class="cap">Herbarium rules, 1858 edition</span></div>
-  <div class="notes-grid">
-    <div>
-      <p>Specimens are gathered only when three examples can be found at the same spot, so that the living plant is never uprooted for a single sheet. Roots are washed in clean water, never pulled, and the stem is laid in the natural posture of growth before pressing.</p>
-      <p>Drying takes between six and fourteen days. Blotting paper is changed daily for the first three days, then every other day. Too rapid a drying turns the leaves a dead brown; too slow invites mould, which no amount of camphor will wholly disguise.</p>
-    </div>
-    <div>
-      <p>Each sheet carries a paper label glued at the lower left with wheat starch, everlasting and reversible. The label records the number, the collector, the precise locality, the date, and one sentence about the ground the plant stood in.</p>
-      <p>The herbarium is kept in a dark oak cabinet with camphor and cedar shavings. It is opened twice a year, in April and October, to air the folios and to check the hinges of the linen boards.</p>
-    </div>
-  </div>
-</div></section>
+ </section>
+ <section id="index">
+  <div class="sec-head"><div><span class="mono">Section II · Plate cabinet</span><h2>Four mounted sheets from the folio</h2></div><span class="mono">Select a plate to open</span></div>
+  <div class="thumbs" id="thumbs"></div>
+ </section>
+ <section id="taxonomy">
+  <div class="sec-head"><div><span class="mono">Section III · Catalogue raisonné</span><h2>Latin taxonomy index</h2></div><span class="mono">412 sheets · 1858–1901</span></div>
+  <div class="controls"><div class="filter" id="filters"><button class="on" data-f="all">All groups</button><button data-f="fern">Ferns</button><button data-f="flowering">Flowering plants</button></div>
+   <input class="search" id="search" type="search" placeholder="Search genus, collector or locality…" aria-label="Search taxonomy"></div>
+  <table><thead><tr><th>Plate</th><th>Binomial</th><th>Family</th><th>Collector &amp; locality</th><th>Year</th><th>Group</th></tr></thead><tbody id="rows"></tbody></table>
+ </section>
+ <section class="methods" id="methods">
+  <div><span class="mono" style="font-size:10px;letter-spacing:.16em;color:var(--rust)">Section IV · Cabinet method</span><h2>Pressed between folded newsprint, 1858</h2>
+   <p>Each specimen is gathered in dry weather, laid flat within twenty minutes of cutting, and changed between absorbent sheets every forty-eight hours for three weeks. Stems are strung to the mounting paper with linen thread; heavy seed heads receive strips of gummed paper.</p>
+   <p>The labels are written in iron-gall ink with a crow-quill nib, then stamped with the accession number in dried rust pigment. No specimen has been remounted since 1901.</p></div>
+  <div><p class="method-note">“A dried leaf keeps the hour it was picked: the curl of a margin, the dust of a particular lane, the exact green of one September.” — E. M. Tranter, Keeper of the Physic Garden, 1889</p>
+   <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><span class="tag">Acid-free linen rag</span><span class="tag">Iron-gall ink</span><span class="tag">Oak cabinet, drawer 7</span><span class="tag">Fictional archive</span></div></div>
+ </section>
+ <footer><span>Herbarium Victoriensis · Old Physic Garden, Shrewsbury</span><span>Collection 1858–1901 · Fictional archive for design demonstration</span></footer>
 </main>
-
-<footer id="archive"><div class="wrap">
-  <div class="foot-grid">
-    <div><h4>Herbarium Victoriensis</h4><p>A private botanical collection assembled between 1858 and 1901, catalogued in four folios and housed in the old physics garden at Shrewsbury. Views by written application only.</p><p>The Garden House, Castle Foregate, Shrewsbury · April to October, Thursday afternoons</p></div>
-    <div><h4>Folios</h4><ul><li><a href="#plates">Folio IV · Plate viewer</a></li><li><a href="#index">Taxonomy index</a></li><li><a href="#field">Notes on method</a></li><li>Folios I–III · In preparation</li></ul></div>
-    <div><h4>Archive care</h4><ul><li>Aired twice yearly, April &amp; October</li><li>Wheat-starch mounted labels</li><li>No synthetic adhesives or laminates</li><li>Specimens never removed from the room</li></ul></div>
-  </div>
-  <div class="foot-b"><span>© Herbarium Victoriensis · Shrewsbury</span><span>412 sheets · Four folios · 1858–1901</span></div>
-</div></footer>
-<script>
-(function(){
-  var plates=[
-    {num:'LXII',latin:'Dryopteris filix-mas (L.) Schott',name:'Male Fern',fam:'POLYPODIACEAE · FERN',cat:'HV-1874-062',col:'E. Marlow',loc:'Shady bank above the Tees, Yorkshire',date:'14 August 1874',hab:'Damp woodland edge, limestone soil',copy:'Collected in full fruiting condition and pressed between two sheets of blotting paper for nine days. The collector noted in pencil that the fronds smelled faintly of hay when dry, and that the specimen was gathered “within sight of the old bridge”.',
-     svg:'<svg class="plate-svg" viewBox="0 0 340 400" role="img" aria-label="Male fern specimen plate"><rect x="14" y="14" width="312" height="372" fill="#f9f4e7" stroke="#cdbfa5"/><path d="M170 348 Q162 250 168 160 Q170 116 172 54" fill="none" stroke="#4c6347" stroke-width="3"/><g stroke="#4c6347" fill="none" stroke-width="1.5"><path d="M168 322 Q126 308 96 284 M168 322 Q210 308 240 284"/><path d="M167 290 Q118 274 84 244 M167 290 Q216 274 250 244"/><path d="M167 258 Q120 242 92 214 M167 258 Q214 242 242 214"/><path d="M168 226 Q128 212 102 184 M168 226 Q208 212 234 184"/><path d="M169 194 Q134 180 112 154 M169 194 Q204 180 226 154"/><path d="M170 162 Q142 148 126 126 M170 162 Q198 148 214 126"/><path d="M171 130 Q150 118 140 100 M171 130 Q192 118 202 100"/></g><g fill="#6c8464" opacity=".6"><ellipse cx="112" cy="294" rx="13" ry="5" transform="rotate(-28 112 294)"/><ellipse cx="228" cy="294" rx="13" ry="5" transform="rotate(28 228 294)"/><ellipse cx="100" cy="260" rx="14" ry="5" transform="rotate(-30 100 260)"/><ellipse cx="236" cy="260" rx="14" ry="5" transform="rotate(30 236 260)"/><ellipse cx="108" cy="228" rx="13" ry="5" transform="rotate(-30 108 228)"/><ellipse cx="230" cy="228" rx="13" ry="5" transform="rotate(30 230 228)"/><ellipse cx="120" cy="196" rx="12" ry="4.5" transform="rotate(-32 120 196)"/><ellipse cx="218" cy="196" rx="12" ry="4.5" transform="rotate(32 218 196)"/></g><rect x="28" y="342" width="126" height="36" fill="#f4ecd9" stroke="#b9a88c"/><text x="36" y="358" fill="#4b3b2b" font-family="Georgia,serif" font-size="10" font-style="italic">Dryopteris filix-mas</text><text x="36" y="372" fill="#84745e" font-family="Arial,sans-serif" font-size="7" letter-spacing="1.3">LEG. E. MARLOW · 1874</text></svg>'},
-    {num:'LXXXIX',latin:'Digitalis purpurea L.',name:'Foxglove',fam:'SCROPHULARIACEAE · FLOWERING',cat:'HV-1868-089',col:'A. Treweather',loc:'Hedges above the Dart, Devon',date:'3 July 1868',hab:'Acid sandy bank, partial shade',copy:'A second-year stalk taken entire, including the basal rosette. The corollas were pressed open with a fine needle so that the spotted throat might be studied after drying; four flowers retained their shape, two did not.',
-     svg:'<svg class="plate-svg" viewBox="0 0 340 400" role="img" aria-label="Foxglove specimen plate"><rect x="14" y="14" width="312" height="372" fill="#f9f4e7" stroke="#cdbfa5"/><path d="M168 348 Q166 240 170 74" fill="none" stroke="#4c6347" stroke-width="3"/><g stroke="#4c6347" fill="none" stroke-width="1.4"><path d="M168 320 Q132 316 110 332 M168 320 Q204 316 226 332"/><path d="M168 294 Q136 290 116 304 M168 294 Q200 290 220 304"/><path d="M169 250 Q150 244 138 252 M169 250 Q188 244 200 252"/><path d="M169 212 Q150 206 138 214 M169 212 Q188 206 200 214"/><path d="M170 174 Q152 168 140 176 M170 174 Q188 168 200 176"/><path d="M170 136 Q154 130 144 138 M170 136 Q186 130 196 138"/></g><g fill="#91493b" opacity=".72"><path d="M140 250 Q122 240 118 222 Q136 224 142 242 Z"/><path d="M200 250 Q218 240 222 222 Q204 224 198 242 Z"/><path d="M140 212 Q122 202 118 184 Q136 186 142 204 Z"/><path d="M200 212 Q218 202 222 184 Q204 186 198 204 Z"/><path d="M142 174 Q126 164 122 148 Q138 150 144 166 Z"/><path d="M198 174 Q214 164 218 148 Q202 150 196 166 Z"/><path d="M146 136 Q132 126 130 112 Q144 114 148 128 Z"/><path d="M194 136 Q208 126 210 112 Q196 114 192 128 Z"/></g><rect x="28" y="342" width="126" height="36" fill="#f4ecd9" stroke="#b9a88c"/><text x="36" y="358" fill="#4b3b2b" font-family="Georgia,serif" font-size="10" font-style="italic">Digitalis purpurea</text><text x="36" y="372" fill="#84745e" font-family="Arial,sans-serif" font-size="7" letter-spacing="1.3">LEG. A. TREWEATHER · 1868</text></svg>'},
-    {num:'CIV',latin:'Cirsium vulgare (Savi) Ten.',name:'Spear Thistle',fam:'COMPOSITAE · FLOWERING',cat:'HV-1881-104',col:'J. Harrow',loc:'Chalk pit near Lewes, Sussex',date:'19 August 1881',hab:'Disturbed chalk, full sun',copy:'Pressed in two stages: the stem and spiny leaves first, the flower head separately a week later so that the involucre might dry without bruising. The collector remarks that bees visited the head even as it lay on the pressing board.',
-     svg:'<svg class="plate-svg" viewBox="0 0 340 400" role="img" aria-label="Spear thistle specimen plate"><rect x="14" y="14" width="312" height="372" fill="#f9f4e7" stroke="#cdbfa5"/><path d="M170 348 Q168 230 170 108" fill="none" stroke="#4c6347" stroke-width="3"/><g fill="#6c8464" stroke="#4c6347" stroke-width="1"><path d="M168 324 L120 296 L112 280 L142 294 L158 306 Z"/><path d="M172 300 L220 272 L230 256 L198 270 L182 282 Z"/><path d="M168 264 L118 234 L110 218 L142 234 L160 246 Z"/><path d="M172 234 L222 206 L232 190 L198 204 L180 218 Z"/><path d="M168 198 L128 174 L122 158 L148 170 L162 182 Z"/><path d="M172 174 L212 150 L220 134 L194 146 L178 158 Z"/></g><ellipse cx="170" cy="96" rx="26" ry="30" fill="#8a6472" stroke="#4c6347" stroke-width="1.5"/><g stroke="#4c6347" stroke-width="1.2"><path d="M150 78 L136 62 M154 68 L146 48 M170 66 L170 42 M186 68 L194 48 M190 78 L204 62 M146 96 L128 92 M194 96 L212 92"/></g><g fill="#91493b" opacity=".6"><circle cx="158" cy="86" r="2"/><circle cx="170" cy="80" r="2"/><circle cx="182" cy="88" r="2"/><circle cx="164" cy="102" r="2"/><circle cx="178" cy="104" r="2"/></g><rect x="28" y="342" width="126" height="36" fill="#f4ecd9" stroke="#b9a88c"/><text x="36" y="358" fill="#4b3b2b" font-family="Georgia,serif" font-size="10" font-style="italic">Cirsium vulgare</text><text x="36" y="372" fill="#84745e" font-family="Arial,sans-serif" font-size="7" letter-spacing="1.3">LEG. J. HARROW · 1881</text></svg>'},
-    {num:'CXXXI',latin:'Ophrys apifera Huds.',name:'Bee Orchid',fam:'ORCHIDACEAE · FLOWERING',cat:'HV-1892-131',col:'E. Marlow',loc:'Old chalk quarry, Kent',date:'6 June 1892',hab:'Bare chalk with sparse grass',copy:'The root was left in the ground and only the flowering stem taken. Two open flowers and one unopened bud were laid face upward; the collector drew the lip in ink at the foot of the sheet, noting that the blue mark “faded before the paper was dry”.',
-     svg:'<svg class="plate-svg" viewBox="0 0 340 400" role="img" aria-label="Bee orchid specimen plate"><rect x="14" y="14" width="312" height="372" fill="#f9f4e7" stroke="#cdbfa5"/><path d="M170 348 Q168 250 170 120" fill="none" stroke="#4c6347" stroke-width="2.5"/><g stroke="#4c6347" fill="none" stroke-width="1.4"><path d="M170 320 Q142 300 132 278 M170 306 Q198 286 208 264 M170 280 Q140 262 132 240 M170 250 Q200 232 208 210 M170 220 Q144 204 138 184"/></g><g fill="#b48aa0" stroke="#4c6347" stroke-width="1"><ellipse cx="170" cy="118" rx="7" ry="12"/><path d="M170 130 L150 116 L144 134 L162 142 Z"/><path d="M170 130 L190 116 L196 134 L178 142 Z"/><ellipse cx="170" cy="152" rx="18" ry="12" fill="#c59a6c"/><path d="M154 152 Q170 164 186 152 Q170 144 154 152 Z" fill="#7d6b8c"/><path d="M162 150 Q170 142 178 150 Q170 156 162 150 Z" fill="#e2d5c4"/></g><g fill="#b48aa0" stroke="#4c6347" stroke-width="1"><ellipse cx="128" cy="196" rx="6" ry="10"/><path d="M128 206 L110 194 L106 210 L122 216 Z"/><path d="M128 206 L146 194 L150 210 L134 216 Z"/><ellipse cx="128" cy="226" rx="16" ry="10" fill="#c59a6c"/><path d="M114 226 Q128 236 142 226 Q128 218 114 226 Z" fill="#7d6b8c"/></g><rect x="28" y="342" width="126" height="36" fill="#f4ecd9" stroke="#b9a88c"/><text x="36" y="358" fill="#4b3b2b" font-family="Georgia,serif" font-size="10" font-style="italic">Ophrys apifera</text><text x="36" y="372" fill="#84745e" font-family="Arial,sans-serif" font-size="7" letter-spacing="1.3">LEG. E. MARLOW · 1892</text></svg>'}
-  ];
-  var cur=0, zoom=false;
-  function show(i){
-    cur=i;var p=plates[i];
-    document.getElementById('plate-art').innerHTML=p.svg;
-    document.getElementById('plate-foot-l').textContent='PLATE '+p.num+' · '+p.latin.toUpperCase();
-    document.getElementById('plate-counter').textContent='Plate '+p.num+' of 412';
-    document.getElementById('sp-fam').textContent=p.fam;
-    document.getElementById('sp-name').textContent=p.name;
-    document.getElementById('sp-latin').textContent=p.latin;
-    document.getElementById('lb-cat').textContent=p.cat;
-    document.getElementById('lb-col').textContent=p.col;
-    document.getElementById('lb-loc').textContent=p.loc;
-    document.getElementById('lb-date').textContent=p.date;
-    document.getElementById('lb-hab').textContent=p.hab;
-    document.getElementById('sp-copy').textContent=p.copy;
+</div>
+<script>(function(){
+ var plates=[
+  {no:'CAT. HV-0184 · DRY SPORANGIA',name:'Dryopteris filix-mas',common:'Male Fern · Dryopteridaceae',col:'E. M. Tranter',loc:'Haughmond Hill, Shropshire',date:'14 September 1884',hab:'Shaded limestone woodland',group:'fern',num:'I',kind:'fern'},
+  {no:'CAT. HV-0217 · COROLLA PRESSED',name:'Digitalis purpurea',common:'Foxglove · Plantaginaceae',col:'M. A. Beddow',loc:'Carding Mill Valley',date:'2 July 1879',hab:'Acidic banks beneath hazel',group:'flowering',num:'II',kind:'foxglove'},
+  {no:'CAT. HV-0309 · CAPITULUM',name:'Cirsium vulgare',common:'Spear Thistle · Asteraceae',col:'E. M. Tranter',loc:'Attingham Park meadows',date:'28 August 1891',hab:'Dry chalk pasture',group:'flowering',num:'III',kind:'thistle'},
+  {no:'CAT. HV-0388 · BERRIES & LEAF',name:'Crataegus monogyna',common:'Hawthorn · Rosaceae',col:'H. P. Lydiat',loc:'Lythwood Lane hedgerow',date:'11 October 1897',hab:'Ancient hedgerow on clay',group:'flowering',num:'IV',kind:'hawthorn'}
+ ];
+ function art(kind,num){
+  var s='<rect width="1000" height="470" fill="#f2e8d2"/><rect x="22" y="18" width="956" height="434" fill="none" stroke="#cdbb96" stroke-width="1.5"/><path d="M22 18 L978 452 M978 18 L22 452" stroke="#e0d2b4" stroke-width="0.7"/>';
+  s+='<text x="48" y="58" font-family="ui-monospace,monospace" font-size="13" font-weight="bold" letter-spacing="3" fill="#8c3926" opacity=".9">HERBARIUM VICTORIENSIS · SHEET</text>';
+  if(kind==='fern'){
+   s+='<g stroke="#314d30" fill="none" stroke-linecap="round">';
+   // central arching frond
+   s+='<path d="M420 442 Q408 260 466 54" stroke-width="5"/>';
+   for(var i=0;i<15;i++){var t=i/14,y=420-i*25,x=420+Math.pow(t,1.7)*46+Math.sin(t*3)*8,len=118*(1-t*.82)+12;
+    s+='<path d="M'+x.toFixed(1)+' '+y.toFixed(1)+' Q'+(x-len*.55).toFixed(1)+' '+(y-10).toFixed(1)+' '+(x-len).toFixed(1)+' '+(y-32-t*16).toFixed(1)+'" stroke-width="2"/>';
+    s+='<path d="M'+x.toFixed(1)+' '+y.toFixed(1)+' Q'+(x+len*.55).toFixed(1)+' '+(y-10).toFixed(1)+' '+(x+len).toFixed(1)+' '+(y-32-t*16).toFixed(1)+'" stroke-width="2"/>';
+    var n=Math.max(3,Math.round(9-t*6)),pl=len/n;
+    for(var j=1;j<=n;j++){
+     var lx=x-pl*j,ly=y-3-j*(28+t*14)/n,rx=x+pl*j,ry=y-3-j*(28+t*14)/n,sz=Math.max(4,10-t*5);
+     s+='<path d="M'+lx.toFixed(1)+' '+ly.toFixed(1)+' q'+(-sz).toFixed(1)+' '+(-sz*1.5).toFixed(1)+' '+(-sz*1.9).toFixed(1)+' '+(-sz*.4).toFixed(1)+' q'+sz.toFixed(1)+' '+(sz*1.1).toFixed(1)+' '+(sz*1.9).toFixed(1)+' '+(sz*.4).toFixed(1)+'Z" fill="#5e7c4f" fill-opacity=".45" stroke-width="1"/>';
+     s+='<path d="M'+rx.toFixed(1)+' '+ry.toFixed(1)+' q'+sz.toFixed(1)+' '+(-sz*1.5).toFixed(1)+' '+(sz*1.9).toFixed(1)+' '+(-sz*.4).toFixed(1)+' q'+(-sz).toFixed(1)+' '+(sz*1.1).toFixed(1)+' '+(-sz*1.9).toFixed(1)+' '+(sz*.4).toFixed(1)+'Z" fill="#5e7c4f" fill-opacity=".45" stroke-width="1"/>';
+    }
+   }
+   // second arching frond with pinnules
+   s+='<path d="M445 442 Q545 330 632 174" stroke-width="3.5"/>';
+   for(var k=0;k<11;k++){var fy=410-k*21,fx=445+k*17,ll=64*(1-k*.065);
+    s+='<path d="M'+fx.toFixed(1)+' '+fy.toFixed(1)+' q'+(-ll*.55).toFixed(1)+' -8 '+(-ll).toFixed(1)+' -24 M'+fx.toFixed(1)+' '+fy.toFixed(1)+' q'+(ll*.55).toFixed(1)+' -8 '+ll.toFixed(1)+' -24" stroke-width="1.4"/>';
+    for(var m=1;m<=5;m++){var sz=Math.max(3.5,7-k*.28),px=ll*m/5;
+     s+='<ellipse cx="'+(fx-px).toFixed(1)+'" cy="'+(fy-m*4.4).toFixed(1)+'" rx="'+sz.toFixed(1)+'" ry="'+(sz*.55).toFixed(1)+'" transform="rotate(-24 '+(fx-px).toFixed(1)+' '+(fy-m*4.4).toFixed(1)+')" fill="#5e7c4f" fill-opacity=".45" stroke-width=".8"/>';
+     s+='<ellipse cx="'+(fx+px).toFixed(1)+'" cy="'+(fy-m*4.4).toFixed(1)+'" rx="'+sz.toFixed(1)+'" ry="'+(sz*.55).toFixed(1)+'" transform="rotate(24 '+(fx+px).toFixed(1)+' '+(fy-m*4.4).toFixed(1)+')" fill="#5e7c4f" fill-opacity=".45" stroke-width=".8"/>';
+    }
+   }
+   s+='</g>';
+   s+='<g fill="#9c442e" opacity=".7">'+Array.from({length:14},function(_,i){return '<circle cx="'+(470+i*4)+'" cy="'+(90+i*20)+'" r="1.8"/>'}).join('')+'</g>';
   }
-  document.getElementById('zoom-btn').addEventListener('click',function(){
-    zoom=!zoom;document.getElementById('plate-frame').classList.toggle('zoom',zoom);
-    this.textContent=zoom?'Restore ×1':'Magnify ×1.3';
-  });
-  document.getElementById('prev-btn').addEventListener('click',function(){show((cur+plates.length-1)%plates.length)});
-  document.getElementById('next-btn').addEventListener('click',function(){show((cur+1)%plates.length)});
-  document.getElementById('species').addEventListener('click',function(e){
-    var s=e.target.closest('.sp');if(!s)return;show(+s.dataset.i);document.getElementById('plates').scrollIntoView({behavior:'smooth'});
-  });
-  var fam='all';
-  function idx(){
-    var q=document.getElementById('idx-search').value.trim().toLowerCase();
-    document.querySelectorAll('.sp').forEach(function(s){
-      s.classList.toggle('hide',(fam!=='all'&&s.dataset.f!==fam)||(q&&s.textContent.toLowerCase().indexOf(q)<0));
-    });
+  if(kind==='foxglove'){
+   s+='<g stroke="#3d5436" fill="none"><path d="M470 442 Q464 290 482 66" stroke-width="6"/>'
+    +'<path d="M470 380 Q390 350 344 388 Q400 392 470 392Z" fill="#6a8256" fill-opacity=".45" stroke-width="2"/>'
+    +'<path d="M474 330 Q560 300 612 336 Q548 348 474 346Z" fill="#6a8256" fill-opacity=".45" stroke-width="2"/>'
+    +'<path d="M470 272 Q398 246 362 276 Q410 286 470 284Z" fill="#6a8256" fill-opacity=".4" stroke-width="2"/></g>';
+   for(var f=0;f<14;f++){var by=100+f*22,bx=482-Math.sin(f*.8)*10,dir=f%2?1:-1,r=13-f*.25;
+    s+='<path d="M'+bx+' '+by+' q'+(dir*30)+' 4 '+(dir*34)+' 22 q'+(dir*-12)+' 14 '+(dir*-32)+' 8 q'+(dir*-12)+' -14 0 -30Z" fill="#9a5244" fill-opacity=".58" stroke="#5e2f2a" stroke-width="2"/>';
+    s+='<circle cx="'+(bx+dir*22)+'" cy="'+(by+16)+'" r="2.5" fill="#f2e8d2"/>';
+   }
   }
-  document.getElementById('fams').addEventListener('click',function(e){
-    var b=e.target.closest('button');if(!b)return;
-    document.querySelectorAll('#fams button').forEach(function(x){x.classList.remove('active')});
-    b.classList.add('active');fam=b.dataset.f;idx();
-  });
-  document.getElementById('idx-search').addEventListener('input',idx);
-  show(0);
-})();
-</script>
+  if(kind==='thistle'){
+   s+='<g stroke="#354f30" fill="none"><path d="M490 442 Q480 280 500 110" stroke-width="7"/>';
+   for(var th=0;th<7;th++){var ty=400-th*42,tx=486+th*2,w=110-th*10,dir=th%2?-1:1;
+    s+='<path d="M'+tx+' '+ty+' Q'+(tx+dir*w*.5)+' '+(ty-25)+' '+(tx+dir*w)+' '+(ty-8)+' L'+(tx+dir*w*.72)+' '+(ty+6)+' L'+(tx+dir*w*.9)+' '+(ty+18)+' Q'+(tx+dir*w*.45)+' '+(ty+24)+' '+tx+' '+(ty+14)+'Z" fill="#5d7a4e" fill-opacity=".42" stroke-width="2"/>';
+   }
+   s+='<ellipse cx="500" cy="96" rx="34" ry="42" fill="#6c5b74" fill-opacity=".5" stroke="#483850" stroke-width="2.5"/>';
+   for(var sp=0;sp<20;sp++){var a=sp*Math.PI*2/20;s+='<path d="M'+(500+Math.cos(a)*28)+' '+(96+Math.sin(a)*34)+' L'+(500+Math.cos(a)*54)+' '+(96+Math.sin(a)*62)+'" stroke="#483850" stroke-width="1.8"/>'}
+   s+='</g>';
+  }
+  if(kind==='hawthorn'){
+   s+='<g stroke="#4b3b27" fill="none"><path d="M320 442 Q430 330 520 240 Q590 170 700 90 M470 300 Q560 320 680 290 M520 240 Q450 180 390 140" stroke-width="6"/>';
+   var leaves=[[380,380,-25],[440,335,20],[500,285,-30],[560,245,25],[620,190,-20],[665,140,18],[560,312,30],[620,304,-25],[440,190,-35],[400,155,20]];
+   leaves.forEach(function(L){var x=L[0],y=L[1],r=L[2];
+    s+='<g transform="translate('+x+' '+y+') rotate('+r+')"><path d="M0 0 Q24 -34 56 -26 Q46 -8 62 0 Q44 10 52 26 Q22 32 0 0Z" fill="#6d854e" fill-opacity=".48" stroke="#3f5733" stroke-width="2"/><path d="M0 0 L48 0" stroke="#3f5733" stroke-width="1.2"/></g>';});
+   [[530,220],[575,270],[645,175],[610,300],[470,275]].forEach(function(B){s+='<circle cx="'+B[0]+'" cy="'+B[1]+'" r="11" fill="#a63d2d" fill-opacity=".72" stroke="#6d271d" stroke-width="2"/><circle cx="'+(B[0]-3)+'" cy="'+(B[1]-3)+'" r="2.5" fill="#e8b89a"/>'});
+   s+='</g>';
+  }
+  s+='<text x="880" y="430" text-anchor="end" font-family="Georgia,serif" font-size="42" font-style="italic" fill="#9c442e" opacity=".28">'+(num||plates[cur].num)+'</text>';
+  return s;
+ }
+ var cur=0,zoom=false;
+ function render(){
+  document.getElementById('plateArt').innerHTML=art(plates[cur].kind);
+  var p=plates[cur];
+  document.getElementById('plateNo').textContent='Plate '+p.num+' of IV · Dry-mounted specimen sheet 41 × 29 cm';
+  document.getElementById('lblCat').textContent=p.no;document.getElementById('lblName').textContent=p.name;
+  document.getElementById('lblCommon').textContent=p.common;document.getElementById('lblCol').textContent=p.col;
+  document.getElementById('lblLoc').textContent=p.loc;document.getElementById('lblDate').textContent=p.date;document.getElementById('lblHab').textContent=p.hab;
+  document.querySelectorAll('.thumb').forEach(function(t,i){t.classList.toggle('on',i===cur)});
+  document.querySelectorAll('#rows tr').forEach(function(r){r.classList.toggle('on',+r.dataset.i===cur);});
+ }
+ document.getElementById('thumbs').innerHTML=plates.map(function(p,i){
+  return '<button class="thumb" data-i="'+i+'"><svg viewBox="0 0 1000 470" aria-hidden="true">'+art(p.kind,p.num)+'</svg><span>Plate '+p.num+' · '+p.no.slice(4,12)+'</span><b>'+p.name+'</b></button>';
+ }).join('');
+ document.querySelectorAll('.thumb').forEach(function(t){t.addEventListener('click',function(){cur=+t.dataset.i;render();document.getElementById('plate').scrollIntoView({behavior:'smooth'});});});
+ document.getElementById('prevPlate').addEventListener('click',function(){cur=(cur+3)%4;render();});
+ document.getElementById('nextPlate').addEventListener('click',function(){cur=(cur+1)%4;render();});
+ document.getElementById('zoomBtn').addEventListener('click',function(){zoom=!zoom;document.getElementById('plateInner').classList.toggle('zoom',zoom);this.classList.toggle('on',zoom);this.textContent=zoom?'Reduce ×1':'Magnify ×1.5';});
+ var rows=document.getElementById('rows'),filter='all';
+ function table(){
+  var q=document.getElementById('search').value.toLowerCase();
+  rows.innerHTML=plates.map(function(p,i){
+   if(filter!=='all'&&p.group!==filter)return '';
+   if(q&&!(p.name+p.common+p.col+p.loc).toLowerCase().includes(q))return '';
+   return '<tr data-i="'+i+'"><td>PL. '+p.num+'</td><td><em>'+p.name+'</em></td><td>'+p.common.split('· ')[1]+'</td><td>'+p.col+' · '+p.loc+'</td><td>'+p.date.slice(-4)+'</td><td><span class="tag">'+p.group+'</span></td></tr>';
+  }).join('');
+  rows.querySelectorAll('tr').forEach(function(r){r.addEventListener('click',function(){cur=+r.dataset.i;render();document.getElementById('plate').scrollIntoView({behavior:'smooth'});});});
+  document.querySelectorAll('#rows tr').forEach(function(r){r.classList.toggle('on',+r.dataset.i===cur);});
+ }
+ document.querySelectorAll('#filters button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#filters button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');filter=b.dataset.f;table();});});
+ document.getElementById('search').addEventListener('input',table);
+ table();render();
+})();</script>
 </body>
 </html>
