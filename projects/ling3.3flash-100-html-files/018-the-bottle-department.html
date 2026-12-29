@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bottle Department — Natural Wine, Fitzroy</title>
+<style>
+:root{
+  --base:#1d3a2a; --panel:#274a36; --panel2:#2e5440; --line:#3a5c44; --deep:#162e21;
+  --ink:#f0e9d8; --muted:#9ab0a0; --wax:#8a2f2b; --gold:#c9a227;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--base); color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif;
+  line-height:1.75; overflow-x:clip; overflow-wrap:break-word;
+}
+svg{display:block;max-width:100%;height:auto}
+svg text{font-family:'Courier New',Courier,monospace}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+a{color:var(--gold)}
+.masthead{border-bottom:1px solid var(--line);background:var(--base)}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;padding-top:16px;padding-bottom:14px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:1.25rem;font-weight:bold;color:var(--ink);text-decoration:none;letter-spacing:.3px}
+.brand span{color:var(--gold)}
+.brandMark{width:18px;height:26px;flex:none}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto}
+nav a{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--muted);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover{color:var(--ink);border-bottom-color:var(--gold)}
+.hero{padding:70px 0 0;border-bottom:1px solid var(--line)}
+.kicker{font-family:'Courier New',Courier,monospace;font-size:.76rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-size:clamp(2.4rem,6vw,3.9rem);line-height:1.05;font-weight:normal;letter-spacing:-.5px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero .sub{margin-top:20px;max-width:54ch;color:var(--muted);font-size:1.05rem}
+.hero .cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font-family:'Courier New',Courier,monospace;font-size:.88rem;background:var(--wax);color:var(--ink);border:1px solid var(--wax);padding:12px 22px;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn:hover{background:#a03a34;border-color:#a03a34}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.mapFig{margin-top:42px}
+.mapFig svg{width:100%;border:1px solid var(--line);border-radius:3px;background:var(--panel)}
+.cap{font-family:'Courier New',Courier,monospace;font-size:.74rem;color:var(--muted);text-align:center;margin:12px 0 34px;line-height:1.6}
+section{padding:80px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:normal;line-height:1.15;margin-bottom:14px}
+h2 .no{display:block;font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--gold);margin-bottom:8px;letter-spacing:1px}
+.lede{color:var(--muted);max-width:64ch;margin-bottom:32px}
+.prose p{margin-bottom:18px;max-width:66ch}
+.idxControls{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:18px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:16px 30px;align-items:flex-end}
+.ctrl{display:flex;flex-direction:column;gap:7px}
+.ctrlLabel{font-family:'Courier New',Courier,monospace;font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.buzzRow{display:flex;flex-wrap:wrap;gap:6px}
+.buzzBtn{font-family:'Courier New',Courier,monospace;font-size:.74rem;padding:6px 11px;border:1px solid var(--line);background:var(--deep);color:var(--muted);cursor:pointer;border-radius:2px}
+.buzzBtn:hover{border-color:var(--gold);color:var(--ink)}
+.buzzBtn.sel{background:var(--gold);color:var(--deep);border-color:var(--gold);font-weight:bold}
+select{
+  background:var(--deep);color:var(--ink);border:1px solid var(--line);border-radius:2px;
+  padding:8px 10px;font-family:'Courier New',Courier,monospace;font-size:.8rem;min-width:150px;
+}
+select:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.sortRow{display:flex;gap:6px}
+.idxHead{display:grid;grid-template-columns:52px 1.3fr 0.9fr 84px 60px 1.5fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-family:'Courier New',Courier,monospace;font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.idxRow{display:grid;grid-template-columns:52px 1.3fr 0.9fr 84px 60px 1.5fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.idxRow:hover{background:rgba(240,233,216,0.035)}
+.idxNo{font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--muted)}
+.wineBtn{background:none;border:none;color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:1rem;cursor:pointer;text-align:left;padding:0;border-bottom:1px dotted transparent;line-height:1.35}
+.wineBtn:hover{color:var(--gold);border-bottom-color:var(--gold)}
+.inlineDot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-left:6px;vertical-align:middle}
+.idxGrower{display:block;font-size:.78rem;color:var(--muted);font-style:italic;margin-top:2px}
+.idxGrape{font-family:'Courier New',Courier,monospace;font-size:.78rem;color:var(--muted)}
+.idxBuzz{font-family:'Courier New',Courier,monospace;font-size:.74rem;display:flex;align-items:center;gap:6px}
+.buzzDots{display:inline-flex;gap:2px}
+.buzzDots i{width:6px;height:6px;border-radius:50%;border:1px solid var(--muted);display:inline-block}
+.buzzDots i.on{background:var(--gold);border-color:var(--gold)}
+.idxPrice{font-family:'Courier New',Courier,monospace;font-size:.9rem;color:var(--gold);font-weight:bold}
+.idxNote{font-size:.86rem;color:var(--muted);font-style:italic}
+.idxCount{font-family:'Courier New',Courier,monospace;font-size:.74rem;color:var(--muted);margin:14px 0 0}
+.notePanel{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:3px;padding:22px;margin-top:26px}
+.npHead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.npTitle{font-size:1.1rem}
+.npCount{font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--muted)}
+.notePanel textarea{
+  width:100%;background:var(--deep);color:var(--ink);border:1px solid var(--line);border-radius:2px;
+  padding:11px 13px;font-family:Georgia,'Times New Roman',serif;font-size:.92rem;resize:vertical;
+}
+.notePanel textarea:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.npActions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.npMsg{font-family:'Courier New',Courier,monospace;font-size:.74rem;color:var(--gold);margin-top:10px;min-height:1.2em}
+.npList{list-style:none;margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
+.npList li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:.84rem;cursor:pointer}
+.npList li:hover{color:var(--gold)}
+.npList .npNo{font-family:'Courier New',Courier,monospace;font-size:.7rem;color:var(--gold);margin-right:8px}
+.npList .npTxt{color:var(--muted);font-style:italic}
+.shelfFig{margin:30px 0 0}
+.shelfFig svg{width:100%;border:1px solid var(--line);background:var(--panel)}
+.flightGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.flightCard{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.flightCard h3{font-size:1.15rem;font-weight:normal}
+.flightPrice{font-family:'Courier New',Courier,monospace;font-size:1.2rem;color:var(--gold);font-weight:bold}
+.flightDesc{font-size:.88rem;color:var(--muted);flex:1}
+.subGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.subCard{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.subCard h3{font-size:1.2rem;font-weight:normal}
+.subPrice{font-family:'Courier New',Courier,monospace;font-size:1.35rem;color:var(--gold);font-weight:bold}
+.subPer{font-family:'Courier New',Courier,monospace;font-size:.7rem;color:var(--muted)}
+.subCard ul{list-style:none;margin:6px 0;font-size:.86rem;color:var(--muted)}
+.subCard li{padding:5px 0;border-bottom:1px dashed var(--line)}
+.subNote{font-size:.8rem;color:var(--muted);font-style:italic;flex:1}
+.visitGrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.visitCol p{font-size:.94rem;color:var(--muted);max-width:52ch;margin-bottom:16px}
+.visitCol h4{font-size:1.05rem;font-weight:normal;color:var(--gold);margin:0 0 10px}
+.addr{font-family:'Courier New',Courier,monospace;font-size:.9rem;color:var(--ink);line-height:1.9}
+.hoursBox{background:var(--deep);border:1px solid var(--line);border-radius:3px;padding:16px 18px;font-family:'Courier New',Courier,monospace;font-size:.78rem;color:var(--muted);line-height:1.9}
+.hoursBox b{color:var(--ink)}
+footer{padding:46px 0 56px;font-size:.86rem;color:var(--muted)}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:26px}
+footer h4{color:var(--gold);font-weight:normal;margin-bottom:10px;font-size:.95rem}
+footer p{margin-bottom:10px;line-height:1.8}
+.colophon{font-family:'Courier New',Courier,monospace;font-size:.72rem;line-height:1.9}
+@media (max-width:900px){
+  .flightGrid,.subGrid{grid-template-columns:1fr}
+  .visitGrid{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .idxHead{display:none}
+  .idxRow{grid-template-columns:44px 1fr 56px;grid-template-areas:'no wine price' 'no grape buzz' 'note note note';row-gap:4px}
+  .idxNo{grid-area:no}
+  .idxWine{grid-area:wine}
+  .idxGrape{grid-area:grape}
+  .idxBuzz{grid-area:buzz;justify-content:flex-end}
+  .idxPrice{grid-area:price;text-align:right}
+  .idxNote{grid-area:note}
+}
+@media (max-width:560px){
+  section{padding:58px 0}
+  .hero{padding:46px 0 44px}
+  footer .wrap{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg class="brandMark" viewBox="0 0 18 26" aria-hidden="true"><rect x="7" y="1" width="4" height="7" fill="#274a36" stroke="#9ab0a0" stroke-width="0.8"/><path d="M7 8 L3 12 L3 24 Q3 25 4 25 L14 25 Q15 25 15 24 L15 12 L11 8 Z" fill="#1d3a2a" stroke="#9ab0a0" stroke-width="0.9"/><rect x="5.5" y="0" width="7" height="3" rx="1" fill="#8a2f2b"/><rect x="5" y="15" width="8" height="6" fill="#f0e9d8" opacity="0.9"/><line x1="6.5" y1="17" x2="11.5" y2="17" stroke="#8a2f2b" stroke-width="0.8"/></svg>
+      The Bottle <span>Department</span>
+    </a>
+    <nav>
+      <a href="#index">The Index</a>
+      <a href="#room">The Tasting Room</a>
+      <a href="#subs">Subscriptions</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="kicker">214 Gertrude Street, Fitzroy · natural wine · six growers</p>
+    <h1>Everything from a grower. <em>Nothing added.</em></h1>
+    <p class="sub">A natural wine shop in Fitzroy. Twelve bottles on the shelf, six growers who farm without chemicals, and a rule: nothing is added that shouldn't be.</p>
+    <div class="cta">
+      <a class="btn" href="#index">Browse the index</a>
+      <a class="btn ghost" href="#room">Book a flight</a>
+    </div>
+    <div class="mapFig" id="growerMap"></div>
+    <p class="cap">The growers, plotted from memory. Distances are honest; coastlines are not. Every bottle on the shelf comes from one of these six farms.</p>
+  </div>
+</section>
+
+<section id="index">
+  <div class="wrap">
+    <h2><span class="no">No. 01 — The Index</span>Twelve bottles, one ledger</h2>
+    <p class="lede">The shelf is a ledger: buzz level, grape, price, and a tasting note in the last column. Click a wine to write a private note — it stays in this browser and marks the bottle with a small gold dot.</p>
+    <div class="idxControls">
+      <div class="ctrl">
+        <span class="ctrlLabel">Buzz level</span>
+        <div class="buzzRow" id="buzzRow">
+          <button class="buzzBtn sel" data-buzz="all" type="button">All</button>
+          <button class="buzzBtn" data-buzz="zero" type="button">Zero</button>
+          <button class="buzzBtn" data-buzz="low" type="button">Low</button>
+          <button class="buzzBtn" data-buzz="medium" type="button">Medium</button>
+          <button class="buzzBtn" data-buzz="high" type="button">High</button>
+        </div>
+      </div>
+      <div class="ctrl">
+        <span class="ctrlLabel">Grape</span>
+        <select id="grapeSel"><option value="all">All grapes</option></select>
+      </div>
+      <div class="ctrl">
+        <span class="ctrlLabel">Price</span>
+        <select id="priceSel">
+          <option value="all">Any price</option>
+          <option value="u30">Under $30</option>
+          <option value="30to40">$30 – $40</option>
+          <option value="o40">Over $40</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <span class="ctrlLabel">Sort</span>
+        <div class="sortRow" id="sortRow">
+          <button class="buzzBtn sel" data-sort="price" type="button">Price</button>
+          <button class="buzzBtn" data-sort="name" type="button">Name</button>
+        </div>
+      </div>
+    </div>
+    <div class="idxHead">
+      <span>No.</span><span>Wine</span><span>Grape</span><span>Buzz</span><span>Price</span><span>Tasting note</span>
+    </div>
+    <div id="indexBody"></div>
+    <p class="idxCount" id="idxCount"></p>
+    <div class="notePanel" id="notePanel">
+      <div class="npHead">
+        <span class="npTitle" id="npTitle">Choose a bottle to write a note</span>
+        <span class="npCount" id="npCount">0 notes kept</span>
+      </div>
+      <textarea id="npText" rows="3" placeholder="What did you taste? Write it down; it stays in this browser, on this shelf."></textarea>
+      <div class="npActions">
+        <button class="btn" id="npSave" type="button">Save note</button>
+        <button class="btn ghost" id="npClear" type="button">Clear note</button>
+      </div>
+      <p class="npMsg" id="npMsg"></p>
+      <ul class="npList" id="npList"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="room">
+  <div class="wrap">
+    <h2><span class="no">No. 02 — The Tasting Room</span>Twelve seats, one long table</h2>
+    <p class="lede">The room seats twelve at one long table. The bottles are open from 12:00; the last pour is at 19:30. No music, no televisions, one rule: taste before you buy.</p>
+    <div class="flightGrid">
+      <article class="flightCard">
+        <h3>The Buzz Flight</h3>
+        <div class="flightPrice">$22</div>
+        <div class="flightDesc">Four glasses, zero to high. The whole point of the shop in one sit-down: what fizz does to a wine, and what it does to you.</div>
+      </article>
+      <article class="flightCard">
+        <h3>The Grower Flight</h3>
+        <div class="flightPrice">$28</div>
+        <div class="flightDesc">Three growers, one sitting. Pétillon, Ribeiro, and Mtsare — three soils, three farming arguments, one table.</div>
+      </article>
+      <article class="flightCard">
+        <h3>The Whole Shelf</h3>
+        <div class="flightPrice">$36</div>
+        <div class="flightDesc">Six glasses across the index. The barman chooses; the shelf decides. Allow ninety minutes and a notebook.</div>
+      </article>
+    </div>
+    <figure class="shelfFig">
+      <div id="shelfFig"></div>
+      <figcaption class="cap">The shelf, six of twelve. Wax caps in the colours of the cases they arrived in.</figcaption>
+    </figure>
+    <div class="hoursBox" style="margin-top:26px">
+      <b>THE ROOM</b><br>
+      TUE–SUN 12:00–20:00 · CLOSED MONDAY<br>
+      LAST POUR 19:30 · FLIGHTS UNTIL 19:00<br>
+      BUY A BOTTLE, DRINK IT AT THE TABLE — CORKAGE IS THE PRICE OF A GLASS, AND THE GLASS IS $6
+    </div>
+  </div>
+</section>
+
+<section id="subs">
+  <div class="wrap">
+    <h2><span class="no">No. 03 — Subscriptions</span>A mixed case, every month</h2>
+    <p class="lede">A case chosen by the shelf, not by an algorithm. Every bottle from a grower who farms without chemicals; nothing added that shouldn't be. Pause or cancel any month.</p>
+    <div class="subGrid">
+      <article class="subCard">
+        <h3>The Monthly Case</h3>
+        <div class="subPrice">$110</div>
+        <div class="subPer">per month · 3 bottles</div>
+        <ul>
+          <li>Three bottles, one grower or three</li>
+          <li>A printed card per bottle: soil, buzz, note</li>
+          <li>Ships the first Tuesday</li>
+        </ul>
+        <p class="subNote">For one drinker who reads the labels.</p>
+      </article>
+      <article class="subCard">
+        <h3>The Half Case</h3>
+        <div class="subPrice">$210</div>
+        <div class="subPer">per month · 6 bottles</div>
+        <ul>
+          <li>Six bottles across the buzz levels</li>
+          <li>One bottle you would not have picked</li>
+          <li>A tasting note from the shelf, in the box</li>
+        </ul>
+        <p class="subNote">For a household, or two friends who split everything.</p>
+      </article>
+      <article class="subCard">
+        <h3>The Whole Shelf</h3>
+        <div class="subPrice">$400</div>
+        <div class="subPer">per month · 12 bottles</div>
+        <ul>
+          <li>The entire index, twelve bottles</li>
+          <li>A grower letter from one of the six farms</li>
+          <li>First pick of the limited batches</li>
+        </ul>
+        <p class="subNote">For a restaurant, a club, or a serious habit.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <h2><span class="no">No. 04 — Visit</span>Gertrude Street, Fitzroy</h2>
+    <p class="lede">Look for the green door and the wax-red sign. The bell is broken; the smell of the room is not.</p>
+    <div class="visitGrid">
+      <div class="visitCol">
+        <h4>The shop</h4>
+        <p class="addr">The Bottle Department<br>214 Gertrude Street<br>Fitzroy, Melbourne VIC 3065<br>+61 3 5550 0184</p>
+        <h4>Getting here</h4>
+        <p>Tram 11 and 86 to Gertrude Street, two minutes on foot. Bike racks in front; the lane behind is a shortcut from Brunswick Street. The room is on the ground floor and the table is the only seat in the house.</p>
+        <h4>What the shop believes</h4>
+        <p>Everything is bought from a grower who farms without chemicals. Nothing is added that shouldn't be. If a bottle tastes of the cellar instead of the field, it does not get a shelf.</p>
+      </div>
+      <div class="visitCol">
+        <h4>Hours</h4>
+        <div class="hoursBox">
+          <b>THE SHOP</b><br>
+          TUE–SUN 12:00–20:00<br>
+          CLOSED MONDAY — THE SHELF RESTS<br>
+          FLIGHTS 12:00–19:00 · LAST POUR 19:30
+        </div>
+        <h4 style="margin-top:22px">Contact</h4>
+        <p class="addr">shelf@bottledepartment.au<br>+61 3 5550 0184<br>@bottledepartment</p>
+        <h4 style="margin-top:22px">The rule, printed</h4>
+        <p style="font-style:italic">Nothing is added that shouldn't be. The bottle says what it is; the shelf says where it grew; the note says what you tasted.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>The Bottle Department</h4>
+      <p>214 Gertrude Street<br>Fitzroy, Melbourne VIC 3065<br>+61 3 5550 0184</p>
+    </div>
+    <div>
+      <h4>Hours</h4>
+      <p>Tue–Sun 12:00–20:00<br>Closed Monday<br>Flights until 19:00</p>
+    </div>
+    <div class="colophon">
+      <p>Set in Georgia and Courier New. The bottles are drawn in inline SVG; the notes live in your browser and nowhere else.</p>
+      <p>© 2027 The Bottle Department. Nothing added that shouldn't be.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- data ---------- */
+  var WINES = [
+    {id:'BD-01', no:'BD-01', name:'The Quarter Block', grower:'M. Pétillon, Loire', grape:'Chenin Blanc', buzz:'zero', price:38, note:'Green apple, wet slate, a finish like a cold cellar.'},
+    {id:'BD-02', no:'BD-02', name:'Skin Contact No. 4', grower:'A. Ribeiro, Galicia', grape:'Godello', buzz:'low', price:32, note:'Apricot skin, black tea, a grip like unpolished wood.'},
+    {id:'BD-03', no:'BD-03', name:'The Long Ride', grower:'J. Mounier, Jura', grape:'Savagnin', buzz:'medium', price:46, note:'Walnut, curry leaf, salted lemon. Open it near bread.'},
+    {id:'BD-04', no:'BD-04', name:'Pét-Nat of the Block', grower:'M. Pétillon, Loire', grape:'Chenin Blanc', buzz:'medium', price:28, note:'Cloudy, green plum, a bead that will not sit still.'},
+    {id:'BD-05', no:'BD-05', name:'Cold Cellar Red', grower:'T. Okonkwo, Margaret River', grape:'Cabernet Franc', buzz:'low', price:34, note:'Cold red fruit, graphite, a stalk of celery. Serve at 14°C.'},
+    {id:'BD-06', no:'BD-06', name:'The Orchard Floor', grower:'A. Ribeiro, Galicia', grape:'Mencía', buzz:'zero', price:30, note:'Sour cherry, forest floor, a mouthful of cold air.'},
+    {id:'BD-07', no:'BD-07', name:'Amphora No. 2', grower:'K. Mtsare, Kakheti', grape:'Rkatsiteli', buzz:'medium', price:42, note:'Apricot, beeswax, tannin like dry bread. The qvevri did this.'},
+    {id:'BD-08', no:'BD-08', name:'The Quiet One', grower:'S. Vidal, Minho', grape:'Loureiro', buzz:'zero', price:24, note:'White flowers, lemon pith, nothing to argue about.'},
+    {id:'BD-09', no:'BD-09', name:'Smoke Signal', grower:'J. Mounier, Jura', grape:'Poulsard', buzz:'high', price:48, note:'Smoke, wild strawberry, a whisper of farmyard. Fizzy and faintly wild.'},
+    {id:'BD-10', no:'BD-10', name:'The Field Blend', grower:'T. Okonkwo, Margaret River', grape:'Field Blend', buzz:'low', price:36, note:'Whatever grew together: blackberry, rosemary, a long mineral tail.'},
+    {id:'BD-11', no:'BD-11', name:'Last Pick', grower:'K. Mtsare, Kakheti', grape:'Saperavi', buzz:'high', price:44, note:'Black plum, iron, a spice that arrives late and stays.'},
+    {id:'BD-12', no:'BD-12', name:'The House Bottle', grower:'S. Vidal, Minho', grape:'Vinhão', buzz:'high', price:26, note:'Dark purple, crushed pepper, the colour of a bruise. The house pour.'}
+  ];
+  var BUZZ_LEVEL = {zero:0, low:1, medium:2, high:3};
+
+  /* ---------- grower map ---------- */
+  function growerMapSVG(){
+    var s = '<svg viewBox="0 0 640 340" role="img" aria-label="A stylised map with the six growers plotted: Loire, Galicia, Jura, Minho, Kakheti, and Margaret River.">';
+    s += '<rect x="0" y="0" width="640" height="340" fill="#274a36"/>';
+    var g = '<g stroke="#3a5c44" stroke-width="0.6" opacity="0.7">';
+    for(var x=0;x<=640;x+=40){ g += '<line x1="'+x+'" y1="0" x2="'+x+'" y2="340"/>'; }
+    for(var y=0;y<=340;y+=40){ g += '<line x1="0" y1="'+y+'" x2="640" y2="'+y+'"/>'; }
+    s += g + '</g>';
+    s += '<line x1="0" y1="170" x2="640" y2="170" stroke="#c9a227" stroke-width="0.8" stroke-dasharray="6 5" opacity="0.6"/>';
+    s += '<text x="8" y="166" font-size="7" fill="#c9a227" opacity="0.8">EQUATOR</text>';
+    s += '<path d="M40 60 C80 40 120 60 110 110 C100 150 70 160 60 200 C50 240 80 270 60 300 L30 300 C20 250 30 200 25 150 C20 100 20 80 40 60 Z" fill="#2e5440" stroke="#9ab0a0" stroke-width="0.8" opacity="0.55"/>';
+    s += '<path d="M250 60 C300 40 340 60 330 100 C320 140 300 150 310 190 C320 230 300 270 280 290 L240 290 C230 250 240 200 230 160 C220 120 230 80 250 60 Z" fill="#2e5440" stroke="#9ab0a0" stroke-width="0.8" opacity="0.55"/>';
+    s += '<path d="M360 50 C420 30 480 50 500 90 C520 130 490 160 470 180 C450 200 420 190 400 170 C380 150 350 100 360 50 Z" fill="#2e5440" stroke="#9ab0a0" stroke-width="0.8" opacity="0.55"/>';
+    s += '<path d="M480 230 C510 220 540 230 545 260 C550 290 520 300 495 295 C470 290 460 250 480 230 Z" fill="#2e5440" stroke="#9ab0a0" stroke-width="0.8" opacity="0.55"/>';
+    s += '<text x="500" y="36" text-anchor="middle" font-size="10" font-weight="bold" fill="#f0e9d8" letter-spacing="1.5">THE GROWERS — SIX FARMS, NO CHEMICALS</text>';
+    s += '<g transform="translate(600,52)"><circle r="14" fill="none" stroke="#9ab0a0"/><path d="M0 -10 L3.5 3 L0 1 L-3.5 3 Z" fill="#c9a227"/><text y="-18" text-anchor="middle" font-size="7" fill="#9ab0a0">N</text></g>';
+    var growers = [
+      {x:300, y:95,  lx:352, ly:64,  name:'LOIRE — M. PÉTILLON'},
+      {x:272, y:105, lx:150, ly:64,  name:'GALICIA — A. RIBEIRO'},
+      {x:318, y:92,  lx:392, ly:42,  name:'JURA — J. MOUNIER'},
+      {x:268, y:118, lx:150, ly:140, name:'MINHO — S. VIDAL'},
+      {x:395, y:100, lx:470, ly:64,  name:'KAKHETI — K. M TSARE'},
+      {x:505, y:262, lx:400, ly:310, name:'MARGARET RIVER — T. OKONKWO'}
+    ];
+    growers.forEach(function(gr){
+      s += '<line x1="'+gr.lx+'" y1="'+(gr.ly-3)+'" x2="'+gr.x+'" y2="'+gr.y+'" stroke="#9ab0a0" stroke-width="0.7" stroke-dasharray="3 3" opacity="0.8"/>';
+      s += '<circle cx="'+gr.x+'" cy="'+gr.y+'" r="4.5" fill="#8a2f2b" stroke="#c9a227" stroke-width="1.5"/>';
+      s += '<text x="'+gr.lx+'" y="'+gr.ly+'" font-size="7.5" fill="#c9a227">'+gr.name+'</text>';
+    });
+    s += '<text x="320" y="330" text-anchor="middle" font-size="7" fill="#9ab0a0" letter-spacing="1">PLOTTED FROM MEMORY · DISTANCES HONEST, COASTLINES NOT · EVERY BOTTLE FROM ONE OF THESE SIX FARMS</text>';
+    s += '</svg>';
+    return s;
+  }
+  document.getElementById('growerMap').innerHTML = growerMapSVG();
+
+  /* ---------- bottle shelf ---------- */
+  function bottle(x,y,h,cap){
+    var w = h*0.3;
+    var s = '<g transform="translate('+x+','+y+')">';
+    s += '<rect x="'+(-w*0.16)+'" y="0" width="'+(w*0.32)+'" height="'+(h*0.24)+'" fill="#274a36" stroke="#9ab0a0" stroke-width="1"/>';
+    s += '<path d="M'+(-w*0.16)+' '+(h*0.2)+' L'+(-w/2)+' '+(h*0.38)+' L'+(w/2)+' '+(h*0.38)+' L'+(w*0.16)+' '+(h*0.2)+' Z" fill="#1d3a2a" stroke="#9ab0a0" stroke-width="1.2"/>';
+    s += '<rect x="'+(-w/2)+'" y="'+(h*0.38)+'" width="'+w+'" height="'+(h*0.6)+'" rx="'+(w*0.12)+'" fill="#1d3a2a" stroke="#9ab0a0" stroke-width="1.2"/>';
+    s += '<rect x="'+(-w*0.24)+'" y="'+(-h*0.05)+'" width="'+(w*0.48)+'" height="'+(h*0.09)+'" rx="2" fill="'+cap+'"/>';
+    s += '<path d="M'+(-w*0.3)+' '+(-h*0.1)+' Q0 '+(-h*0.16)+' '+(w*0.3)+' '+(-h*0.1)+' L'+(w*0.3)+' '+(-h*0.02)+' Q0 '+(h*0.02)+' '+(-w*0.3)+' '+(-h*0.02)+' Z" fill="'+cap+'" opacity="0.9"/>';
+    s += '<rect x="'+(-w*0.32)+'" y="'+(h*0.55)+'" width="'+(w*0.64)+'" height="'+(h*0.2)+'" fill="#f0e9d8" opacity="0.92"/>';
+    s += '<line x1="'+(-w*0.22)+'" y1="'+(h*0.62)+'" x2="'+(w*0.22)+'" y2="'+(h*0.62)+'" stroke="#8a2f2b" stroke-width="1"/>';
+    s += '<line x1="'+(-w*0.22)+'" y1="'+(h*0.68)+'" x2="'+(w*0.1)+'" y2="'+(h*0.68)+'" stroke="#4a4642" stroke-width="0.8"/>';
+    s += '</g>';
+    return s;
+  }
+  function shelfSVG(){
+    var s = '<svg viewBox="0 0 600 210" role="img" aria-label="A wooden shelf with six wine bottles, their wax caps in different colours.">';
+    s += '<rect x="0" y="0" width="600" height="210" fill="#274a36"/>';
+    s += '<text x="300" y="26" text-anchor="middle" font-size="9" font-weight="bold" fill="#f0e9d8" letter-spacing="1.5">THE SHELF — SIX OF TWELVE</text>';
+    s += '<rect x="20" y="176" width="560" height="10" fill="#3a2f22"/>';
+    s += '<rect x="20" y="176" width="560" height="3" fill="#5a4a36"/>';
+    var caps = ['#8a2f2b','#c9a227','#6b7a4f','#4a4642','#8a2f2b','#c9a227'];
+    var hs = [130,118,138,122,132,120];
+    for(var i=0;i<6;i++){
+      s += bottle(60+i*96, 176-hs[i], hs[i], caps[i]);
+    }
+    s += '<text x="300" y="202" text-anchor="middle" font-size="7" fill="#9ab0a0" letter-spacing="1">WAX CAPS IN THE COLOURS OF THE CASES THEY ARRIVED IN</text>';
+    s += '</svg>';
+    return s;
+  }
+  document.getElementById('shelfFig').innerHTML = shelfSVG();
+
+  /* ---------- notes (localStorage) ---------- */
+  var notes = {};
+  try { notes = JSON.parse(localStorage.getItem('bd-notes') || '{}') || {}; } catch(e) { notes = {}; }
+  function saveNotes(){
+    try { localStorage.setItem('bd-notes', JSON.stringify(notes)); } catch(e) {}
+  }
+
+  /* ---------- index ---------- */
+  var buzzFilter = 'all', grapeFilter = 'all', priceFilter = 'all', sortBy = 'price';
+  var indexBody = document.getElementById('indexBody');
+  var idxCount = document.getElementById('idxCount');
+  var grapeSel = document.getElementById('grapeSel');
+  var priceSel = document.getElementById('priceSel');
+  var buzzRow = document.getElementById('buzzRow');
+  var sortRow = document.getElementById('sortRow');
+
+  var grapes = [];
+  WINES.forEach(function(w){ if(grapes.indexOf(w.grape) === -1){ grapes.push(w.grape); } });
+  grapes.sort();
+  grapes.forEach(function(gr){
+    var o = document.createElement('option');
+    o.value = gr; o.textContent = gr;
+    grapeSel.appendChild(o);
+  });
+
+  function priceMatch(w){
+    if(priceFilter === 'u30'){ return w.price < 30; }
+    if(priceFilter === '30to40'){ return w.price >= 30 && w.price <= 40; }
+    if(priceFilter === 'o40'){ return w.price > 40; }
+    return true;
+  }
+  function buzzDots(b){
+    var n = BUZZ_LEVEL[b] || 0;
+    var s = '<span class="buzzDots">';
+    for(var i=0;i<3;i++){ s += '<i class="'+(i<n?'on':'')+'"></i>'; }
+    return s + '</span>';
+  }
+  function rowHTML(w){
+    var dot = notes[w.id] ? '<i class="inlineDot" title="You have a note on this bottle"></i>' : '';
+    return '<div class="idxRow">' +
+      '<span class="idxNo">'+w.no+'</span>' +
+      '<span class="idxWine"><button class="wineBtn" data-id="'+w.id+'" type="button">'+w.name+dot+'</button><span class="idxGrower">'+w.grower+'</span></span>' +
+      '<span class="idxGrape">'+w.grape+'</span>' +
+      '<span class="idxBuzz">'+buzzDots(w.buzz)+w.buzz+'</span>' +
+      '<span class="idxPrice">$'+w.price+'</span>' +
+      '<span class="idxNote">'+w.note+'</span>' +
+    '</div>';
+  }
+  function renderIndex(){
+    var rows = WINES.filter(function(w){
+      return (buzzFilter === 'all' || w.buzz === buzzFilter) &&
+             (grapeFilter === 'all' || w.grape === grapeFilter) &&
+             priceMatch(w);
+    });
+    rows.sort(function(a,b){
+      return sortBy === 'price' ? a.price - b.price : a.name.localeCompare(b.name);
+    });
+    indexBody.innerHTML = rows.map(rowHTML).join('');
+    idxCount.textContent = 'Showing ' + rows.length + ' of ' + WINES.length + ' bottles · sort: ' + (sortBy === 'price' ? 'price, low to high' : 'name, A to Z');
+    var btns = indexBody.querySelectorAll('.wineBtn');
+    for(var i=0;i<btns.length;i++){
+      btns[i].addEventListener('click', function(){ selectWine(this.getAttribute('data-id')); });
+    }
+  }
+  buzzRow.addEventListener('click', function(e){
+    var b = e.target.closest('.buzzBtn');
+    if(!b){ return; }
+    buzzFilter = b.getAttribute('data-buzz');
+    var all = buzzRow.querySelectorAll('.buzzBtn');
+    for(var i=0;i<all.length;i++){ all[i].classList.toggle('sel', all[i] === b); }
+    renderIndex();
+  });
+  sortRow.addEventListener('click', function(e){
+    var b = e.target.closest('.buzzBtn');
+    if(!b){ return; }
+    sortBy = b.getAttribute('data-sort');
+    var all = sortRow.querySelectorAll('.buzzBtn');
+    for(var i=0;i<all.length;i++){ all[i].classList.toggle('sel', all[i] === b); }
+    renderIndex();
+  });
+  grapeSel.addEventListener('change', function(){ grapeFilter = grapeSel.value; renderIndex(); });
+  priceSel.addEventListener('change', function(){ priceFilter = priceSel.value; renderIndex(); });
+
+  /* ---------- note panel ---------- */
+  var npTitle = document.getElementById('npTitle');
+  var npCount = document.getElementById('npCount');
+  var npText = document.getElementById('npText');
+  var npMsg = document.getElementById('npMsg');
+  var npList = document.getElementById('npList');
+  var npSave = document.getElementById('npSave');
+  var npClear = document.getElementById('npClear');
+  var notePanel = document.getElementById('notePanel');
+  var selectedWine = null;
+
+  function wineById(id){
+    for(var i=0;i<WINES.length;i++){ if(WINES[i].id === id){ return WINES[i]; } }
+    return null;
+  }
+  function selectWine(id){
+    var w = wineById(id);
+    if(!w){ return; }
+    selectedWine = id;
+    npTitle.textContent = w.no + ' — ' + w.name + ' · ' + w.grower;
+    npText.value = notes[id] || '';
+    npMsg.textContent = '';
+    if(notePanel.scrollIntoView){ notePanel.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+    npText.focus({preventScroll:true});
+  }
+  function renderNoteList(){
+    var ids = Object.keys(notes).filter(function(k){ return notes[k]; });
+    npCount.textContent = ids.length + ' note' + (ids.length === 1 ? '' : 's') + ' kept';
+    if(ids.length === 0){
+      npList.innerHTML = '<li style="cursor:default;color:var(--muted)">No notes yet. Click a bottle above to write one.</li>';
+      return;
+    }
+    npList.innerHTML = ids.map(function(id){
+      var w = wineById(id);
+      var txt = notes[id].length > 70 ? notes[id].slice(0,70) + '…' : notes[id];
+      return '<li data-id="'+id+'"><span class="npNo">'+id+'</span><strong>'+w.name+'</strong> — <span class="npTxt">'+txt+'</span></li>';
+    }).join('');
+    var lis = npList.querySelectorAll('li[data-id]');
+    for(var i=0;i<lis.length;i++){
+      lis[i].addEventListener('click', function(){ selectWine(this.getAttribute('data-id')); });
+    }
+  }
+  npSave.addEventListener('click', function(){
+    if(!selectedWine){ npMsg.textContent = 'Choose a bottle first — click its name in the index.'; return; }
+    var v = npText.value.trim();
+    if(v){ notes[selectedWine] = v; npMsg.textContent = 'Note kept on ' + selectedWine + '. It stays in this browser.'; }
+    else { delete notes[selectedWine]; npMsg.textContent = 'Note cleared.'; }
+    saveNotes(); renderIndex(); renderNoteList();
+  });
+  npClear.addEventListener('click', function(){
+    if(!selectedWine){ npMsg.textContent = 'Choose a bottle first.'; return; }
+    delete notes[selectedWine];
+    npText.value = '';
+    saveNotes(); renderIndex(); renderNoteList();
+    npMsg.textContent = 'Note cleared from ' + selectedWine + '.';
+  });
+
+  renderIndex();
+  renderNoteList();
+})();
+</script>
+</body>
+</html>

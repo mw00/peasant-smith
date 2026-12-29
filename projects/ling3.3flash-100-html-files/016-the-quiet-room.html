@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Quiet Room — Silent Dining, Tokyo</title>
+<style>
+:root{
+  --base:#141414; --panel:#1e1e1e; --panel2:#242424; --line:#2e2e2e; --deep:#1a1a1a;
+  --ink:#efe9dc; --muted:#8a8578; --accent:#d9722c; --moss:#6b7a4f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(239,233,220,0.035),transparent 62%),
+    repeating-linear-gradient(0deg,rgba(239,233,220,0.014) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(239,233,220,0.010) 0 1px,transparent 1px 4px),
+    var(--base);
+  color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif;
+  line-height:1.9; overflow-x:clip; overflow-wrap:break-word;
+}
+svg{display:block;max-width:100%;height:auto}
+svg text{font-family:Georgia,'Times New Roman',serif}
+.wrap{max-width:640px;margin:0 auto;padding:0 24px}
+a{color:var(--accent)}
+.masthead{border-bottom:1px solid var(--line);padding:24px 0}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 24px}
+.brand{font-size:1.3rem;letter-spacing:2px;color:var(--ink);text-decoration:none;font-weight:normal}
+.brand span{color:var(--accent);font-style:italic}
+nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 18px}
+nav a{font-size:.82rem;font-style:italic;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;padding:2px 0}
+nav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+.hero{padding:110px 0 90px;text-align:center;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(2.6rem,7vw,4.4rem);font-weight:normal;line-height:1.06;letter-spacing:-.5px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero .sub{margin:26px auto 0;max-width:40ch;color:var(--muted);font-size:1.05rem;font-style:italic}
+.ensoFig{margin:48px auto 0;max-width:220px}
+.ensoStroke{stroke-dasharray:410;stroke-dashoffset:410;animation:draw 2.6s cubic-bezier(.4,0,.2,1) .3s forwards}
+.ensoTail{opacity:0;animation:tail 1.2s ease 2.4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes tail{to{opacity:.9}}
+.hero .cta{margin-top:44px;display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font-family:Georgia,'Times New Roman',serif;font-size:.92rem;background:var(--accent);color:#141414;border:1px solid var(--accent);padding:13px 26px;text-decoration:none;cursor:pointer;border-radius:2px;font-style:normal}
+.btn:hover{background:#e8853f;border-color:#e8853f}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+section{padding:110px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:normal;line-height:1.15;margin-bottom:8px}
+h2 .no{display:block;font-size:.85rem;font-style:italic;color:var(--accent);margin-bottom:12px;letter-spacing:.5px}
+.lede{color:var(--muted);font-style:italic;margin-bottom:44px}
+.prose p{margin-bottom:22px}
+.pull{border-left:2px solid var(--accent);padding-left:22px;margin:40px 0;font-size:1.25rem;font-style:italic;line-height:1.6}
+.pull .who{display:block;margin-top:12px;font-size:.85rem;color:var(--muted)}
+.courseList{list-style:none}
+.courseList li{padding:20px 0;border-bottom:1px solid var(--line)}
+.courseNo{font-style:italic;color:var(--accent);font-size:.8rem;letter-spacing:1px}
+.courseName{font-size:1.15rem;margin:4px 0;line-height:1.4}
+.courseDesc{color:var(--muted);font-size:.95rem;font-style:italic}
+.menuPrice{margin-top:32px;padding:24px;background:var(--panel);border:1px solid var(--line);text-align:center}
+.menuPrice .big{font-size:1.7rem;color:var(--accent);line-height:1.3}
+.menuPrice .per{color:var(--muted);font-style:italic;font-size:.85rem;margin-top:6px}
+.menuPrice .incl{color:var(--moss);font-style:italic;font-size:.8rem;margin-top:8px}
+.roomFig{margin:40px 0 0}
+.roomFig svg{width:100%;border:1px solid var(--line);background:var(--panel)}
+.roomFig .cap{font-size:.78rem;color:var(--muted);font-style:italic;text-align:center;margin-top:14px;line-height:1.7}
+form.reserve{margin-top:10px}
+.prefGroup{margin-bottom:28px}
+.prefLabel{display:block;font-style:italic;color:var(--accent);font-size:.85rem;margin-bottom:12px;letter-spacing:.5px}
+.prefRow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pref{position:relative;display:flex;flex-direction:column;gap:5px;border:1px solid var(--line);background:var(--panel);padding:16px 14px;border-radius:2px;cursor:pointer;transition:border-color .2s,background .2s}
+.pref:hover{border-color:var(--muted)}
+.pref input{position:absolute;opacity:0;pointer-events:none}
+.pref.sel{border-color:var(--accent);background:#221a14}
+.prefName{font-size:1rem;line-height:1.3}
+.prefDesc{font-size:.76rem;color:var(--muted);font-style:italic;line-height:1.5}
+.prefDot{position:absolute;top:12px;right:12px;width:8px;height:8px;border-radius:50%;border:1px solid var(--muted)}
+.pref.sel .prefDot{background:var(--accent);border-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:18px}
+.field label{display:block;font-style:italic;font-size:.8rem;color:var(--accent);margin-bottom:7px}
+input[type=text],input[type=email],input[type=date],select,textarea{
+  width:100%;background:var(--deep);color:var(--ink);border:1px solid var(--line);
+  border-radius:2px;padding:11px 13px;font-family:Georgia,'Times New Roman',serif;font-size:.92rem;
+}
+select:focus,input:focus,textarea:focus{outline:1px solid var(--accent);border-color:var(--accent)}
+.recPanel{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);padding:24px;border-radius:2px}
+.recTime{font-size:2.3rem;color:var(--accent);line-height:1.1}
+.recLabel{font-style:italic;color:var(--muted);font-size:.82rem;margin:8px 0 14px}
+.recNote{font-size:.95rem;font-style:italic;line-height:1.75}
+.recNote .host{display:block;margin-top:12px;color:var(--muted);font-size:.8rem}
+.formNote{font-size:.8rem;color:var(--muted);margin-top:16px;font-style:italic}
+.confirm{margin-top:22px;background:var(--deep);border:1px solid var(--accent);border-radius:2px;padding:20px;display:none}
+.confirm.show{display:block}
+.confirm h4{color:var(--accent);font-weight:normal;margin-bottom:8px;font-size:1.1rem}
+.confirm p{font-size:.9rem;color:var(--muted);margin-bottom:6px}
+.confirm .ref{font-size:1.15rem;color:var(--ink);letter-spacing:1px}
+footer{padding:90px 0 100px;text-align:center;font-size:.86rem;color:var(--muted)}
+footer .ensoSmall{width:56px;margin:0 auto 24px;opacity:.55}
+footer p{margin-bottom:10px;line-height:1.9}
+footer .colophon{font-size:.76rem;font-style:italic}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .ensoStroke{stroke-dashoffset:0;animation:none}
+  .ensoTail{opacity:.9;animation:none}
+}
+@media (max-width:560px){
+  section{padding:80px 0}
+  .hero{padding:80px 0 64px}
+  .prefRow{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr}
+  .pull{font-size:1.1rem}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top">The Quiet <span>Room</span></a>
+    <nav>
+      <a href="#rule">The Rule</a>
+      <a href="#menu">The Menu</a>
+      <a href="#room">The Room</a>
+      <a href="#reserve">Reserve</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Silence, served in <em>eight courses.</em></h1>
+    <p class="sub">A silent-dining restaurant in Tokyo. No music, no phones, no talking above a whisper.</p>
+    <div class="ensoFig">
+      <svg viewBox="0 0 200 200" role="img" aria-label="An ensō circle, drawn in one brush stroke">
+        <path class="ensoStroke" d="M100 30 A70 70 0 1 1 135 45" fill="none" stroke="#efe9dc" stroke-width="11" stroke-linecap="round"/>
+        <path class="ensoTail" d="M135 45 q14 6 16 22" fill="none" stroke="#efe9dc" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="cta">
+      <a class="btn" href="#reserve">Reserve a table</a>
+      <a class="btn ghost" href="#rule">Read the rule</a>
+    </div>
+  </div>
+</section>
+
+<section id="rule">
+  <div class="wrap reveal">
+    <h2><span class="no">I. The Rule</span>The room is the point</h2>
+    <p class="lede">The first thing you notice is what is missing. The second thing you notice is everything else.</p>
+    <div class="pull">
+      No music. No phones. No talking above a whisper. The room is the point.
+      <span class="who">— printed on the card at every seat</span>
+    </div>
+    <div class="prose">
+      <p>The Quiet Room opened in 2019 in a former tea house in Yanaka, and it has never had a speaker. The chef, M. Sato, spent eleven years in loud kitchens and heard the room for the first time in 2014, during a power cut: the water, the knife, the charcoal, fourteen people breathing. He opened the restaurant to keep that sound.</p>
+      <p>The rules are three and they are not negotiable. Phones go into the wooden box at the door — not silent, in the box. Conversation stays below a whisper; the room will tell you if you break it. And the kitchen is open to the room, so you hear the cooking the way it happens: a knife on a board, a lid lifted, water finding its boil.</p>
+      <p>What you get instead of noise is attention. The chairs are fourteen, each one different, made by a single joiner in Kumano. The light is paper and flame. The menu is eight courses and the silence is included in the price, which is the only thing in the room that is.</p>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap reveal">
+    <h2><span class="no">II. The Menu</span>Kaiseki, eight courses</h2>
+    <p class="lede">The menu changes with the market and the moss garden. This is the week of the persimmon.</p>
+    <ul class="courseList">
+      <li>
+        <span class="courseNo">COURSE I — SAKIZUKE</span>
+        <div class="courseName">Smoked trout in dashi, yuzu foam, one leaf of shiso</div>
+        <div class="courseDesc">The tray arrives warm. You hear the foam settle before you taste it.</div>
+      </li>
+      <li>
+        <span class="courseNo">COURSE II — HASSUN</span>
+        <div class="courseName">Autumn hassun: chestnut, matsutake, ginkgo, persimmon</div>
+        <div class="courseDesc">Four things from one hillside, arranged so you have to look before you eat.</div>
+      </li>
+      <li>
+        <span class="courseNo">COURSE III — MUKŌZUKE</span>
+        <div class="courseName">Sashimi: bluefin tuna, sea bream, sweet shrimp — three cuts, one knife</div>
+        <div class="courseDesc">The knife is the same one the host sharpened at 06:00. You will hear it again at course six.</div>
+      </li>
+      <li>
+        <span class="courseNo">COURSE IV — TAKIAWASE</span>
+        <div class="courseName">Simmered: lotus root, gobo, tofu skin — dashi of kombu and bonito</div>
+        <div class="courseDesc">A quiet dish on purpose. The broth is clear enough to read the newspaper through.</div>
+      </li>
+      <li>
+        <span class="courseNo">COURSE V — SHIIZAKANA</span>
+        <div class="courseName">Charcoal-grilled ayu with sansho, salt, and lemon</div>
+        <div class="courseDesc">The strong dish. The charcoal is binchōtan; the smell arrives two courses early.</div>
+      </li>
+      <li>
+        <span class="courseNo">COURSE VI — SUIMONO</span>
+        <div class="courseName">Clear soup: clam, mitsuba, a thread of yuzu peel</div>
+        <div class="courseDesc">Drink it from the bowl, not the spoon. The room gets quieter around you.</div>
+      </li>
+      <li>
+        <span class="courseNo">COURSE VII — SHIOKU</span>
+        <div class="courseName">Kama-age rice, red miso, pickled plum, crispy garlic</div>
+        <div class="courseDesc">The rice is cooked in the morning and kept warm over the embers. It is the best thing on the table.</div>
+      </li>
+      <li>
+        <span class="courseNo">COURSE VIII — MIZUMONO</span>
+        <div class="courseName">Persimmon, yōkan, and a sweet potato ice cream</div>
+        <div class="courseDesc">The persimmon is from the tree in the garden. It was picked yesterday. It was ripening for a year.</div>
+      </li>
+    </ul>
+    <div class="menuPrice">
+      <div class="big">¥18,000 per person</div>
+      <div class="per">Wine pairing ¥8,000 · Tea ceremony after ¥2,000 · Two seatings: 17:30 and 20:30</div>
+      <div class="incl">The silence is included. So is the sound of the room.</div>
+    </div>
+  </div>
+</section>
+
+<section id="room">
+  <div class="wrap reveal">
+    <h2><span class="no">III. The Room</span>Fourteen chairs, one window</h2>
+    <p class="lede">A former tea house in Yanaka, nine minutes on foot from Nippori. The garden is moss, a stone lantern, and one persimmon tree.</p>
+    <div class="prose">
+      <p>The room seats fourteen: four tables of two along the south wall, five stools at the counter, one table for the host, and a corner seat that the regulars call the library. The window faces the moss garden and nothing else. The paper screens take the afternoon light and turn it into weather.</p>
+      <p>The chairs are fourteen years of one joiner's work, no two alike, like the elephants at the cooking school down the street — a joke the host tells once and then never again. The lanterns are three, and they come on one at a time, in no particular order, at dusk.</p>
+    </div>
+    <figure class="roomFig">
+      <svg viewBox="0 0 400 300" role="img" aria-label="A plan of the room from above: fourteen seats, a counter, a kitchen, and a window onto the moss garden">
+        <rect x="0" y="0" width="400" height="300" fill="#1e1e1e"/>
+        <text x="200" y="24" text-anchor="middle" font-size="10" font-style="italic" fill="#efe9dc">THE ROOM — FOURTEEN SEATS, FROM ABOVE</text>
+        <rect x="30" y="40" width="340" height="200" fill="#1a1a1a" stroke="#3a3a3a" stroke-width="2"/>
+        <line x1="30" y1="40" x2="30" y2="90" stroke="#3a3a3a" stroke-width="2"/>
+        <line x1="30" y1="170" x2="30" y2="240" stroke="#3a3a3a" stroke-width="2"/>
+        <line x1="28" y1="90" x2="28" y2="170" stroke="#8a8578" stroke-width="1"/>
+        <line x1="32" y1="90" x2="32" y2="170" stroke="#8a8578" stroke-width="1"/>
+        <circle cx="14" cy="112" r="8" fill="#6b7a4f" opacity="0.55"/>
+        <circle cx="12" cy="140" r="6" fill="#6b7a4f" opacity="0.45"/>
+        <circle cx="16" cy="160" r="5" fill="#6b7a4f" opacity="0.4"/>
+        <rect x="8" y="120" width="7" height="12" fill="#8a8578" opacity="0.7"/>
+        <text x="30" y="262" font-size="7" font-style="italic" fill="#8a8578">MOSS GARDEN BEYOND THE WINDOW</text>
+        <rect x="300" y="50" width="60" height="70" fill="#242424" stroke="#3a3a3a" stroke-width="1.5"/>
+        <text x="330" y="88" text-anchor="middle" font-size="7" font-style="italic" fill="#efe9dc">KITCHEN</text>
+        <circle cx="315" cy="65" r="4" fill="none" stroke="#8a8578" stroke-width="1"/>
+        <circle cx="330" cy="65" r="4" fill="none" stroke="#8a8578" stroke-width="1"/>
+        <line x1="310" y1="105" x2="350" y2="105" stroke="#8a8578" stroke-width="1.5"/>
+        <rect x="285" y="140" width="12" height="90" fill="#242424" stroke="#3a3a3a" stroke-width="1.5"/>
+        <g fill="none" stroke="#6b7a4f" stroke-width="1.5">
+          <circle cx="270" cy="150" r="5"/><circle cx="270" cy="170" r="5"/><circle cx="270" cy="190" r="5"/><circle cx="270" cy="210" r="5"/><circle cx="270" cy="230" r="5"/>
+        </g>
+        <text x="240" y="130" font-size="6.5" font-style="italic" fill="#8a8578">COUNTER — FIVE STOOLS</text>
+        <g fill="#242424" stroke="#3a3a3a" stroke-width="1.5">
+          <rect x="55" y="195" width="28" height="18"/><rect x="105" y="195" width="28" height="18"/><rect x="155" y="195" width="28" height="18"/><rect x="205" y="195" width="28" height="18"/>
+        </g>
+        <g fill="none" stroke="#8a8578" stroke-width="1.2">
+          <circle cx="69" cy="188" r="4"/><circle cx="69" cy="220" r="4"/>
+          <circle cx="119" cy="188" r="4"/><circle cx="119" cy="220" r="4"/>
+          <circle cx="169" cy="188" r="4"/><circle cx="169" cy="220" r="4"/>
+          <circle cx="219" cy="188" r="4"/><circle cx="219" cy="220" r="4"/>
+        </g>
+        <rect x="80" y="70" width="40" height="24" fill="#242424" stroke="#3a3a3a" stroke-width="1.5"/>
+        <circle cx="100" cy="60" r="4" fill="none" stroke="#d9722c" stroke-width="1.2"/>
+        <text x="100" y="110" text-anchor="middle" font-size="6.5" font-style="italic" fill="#8a8578">HOST'S TABLE</text>
+        <g fill="#d9722c" opacity="0.75">
+          <circle cx="100" cy="140" r="3"/><circle cx="170" cy="140" r="3"/><circle cx="240" cy="140" r="3"/>
+        </g>
+        <line x1="30" y1="240" x2="320" y2="240" stroke="#3a3a3a" stroke-width="2"/>
+        <line x1="350" y1="240" x2="370" y2="240" stroke="#3a3a3a" stroke-width="2"/>
+        <path d="M350 240 A20 20 0 0 1 330 220" fill="none" stroke="#8a8578" stroke-width="1" stroke-dasharray="2 2"/>
+        <text x="335" y="262" text-anchor="middle" font-size="7" font-style="italic" fill="#8a8578">DOOR</text>
+        <rect x="355" y="248" width="22" height="14" fill="#242424" stroke="#d9722c" stroke-width="1"/>
+        <text x="366" y="278" text-anchor="middle" font-size="6" font-style="italic" fill="#d9722c">PHONE BOX</text>
+        <text x="200" y="292" text-anchor="middle" font-size="6.5" font-style="italic" fill="#8a8578">THREE LANTERNS · ONE WINDOW · FOURTEEN CHAIRS, NO TWO ALIKE</text>
+      </svg>
+      <figcaption class="cap">The room, from above. The window is the only thing that faces outward; everything else faces the table.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="reserve">
+  <div class="wrap reveal">
+    <h2><span class="no">IV. Reserve</span>Ask for a seat</h2>
+    <p class="lede">Three preferences, one date, and a name. The house will tell you when to come and where to sit.</p>
+    <form class="reserve" id="reserveForm" novalidate>
+      <div class="prefGroup">
+        <span class="prefLabel">I. Silence</span>
+        <div class="prefRow" id="silenceRow">
+          <label class="pref"><input type="radio" name="silence" value="library" checked><span class="prefDot"></span><span class="prefName">Library</span><span class="prefDesc">No talking at all. The room at its quietest.</span></label>
+          <label class="pref"><input type="radio" name="silence" value="whisper"><span class="prefDot"></span><span class="prefName">Whisper</span><span class="prefDesc">Conversation below a whisper, as the house asks.</span></label>
+          <label class="pref"><input type="radio" name="silence" value="none"><span class="prefDot"></span><span class="prefName">None</span><span class="prefDesc">The last seating. The silence is total.</span></label>
+        </div>
+      </div>
+      <div class="prefGroup">
+        <span class="prefLabel">II. Light</span>
+        <div class="prefRow" id="lightRow">
+          <label class="pref"><input type="radio" name="light" value="daylight"><span class="prefDot"></span><span class="prefName">Daylight</span><span class="prefDesc">Paper screens, garden light, a room like a print.</span></label>
+          <label class="pref"><input type="radio" name="light" value="dusk" checked><span class="prefDot"></span><span class="prefName">Dusk</span><span class="prefDesc">The lanterns come on one at a time.</span></label>
+          <label class="pref"><input type="radio" name="light" value="candle"><span class="prefDot"></span><span class="prefName">Candle</span><span class="prefDesc">One flame per table. The room shrinks to it.</span></label>
+        </div>
+      </div>
+      <div class="prefGroup">
+        <span class="prefLabel">III. Table</span>
+        <div class="prefRow" id="positionRow">
+          <label class="pref"><input type="radio" name="position" value="window"><span class="prefDot"></span><span class="prefName">Window</span><span class="prefDesc">The last light on the moss garden.</span></label>
+          <label class="pref"><input type="radio" name="position" value="garden" checked><span class="prefDot"></span><span class="prefName">Garden</span><span class="prefDesc">Facing the moss and the stone lantern.</span></label>
+          <label class="pref"><input type="radio" name="position" value="corner"><span class="prefDot"></span><span class="prefName">Corner</span><span class="prefDesc">The room's quietest seat, back to the wall.</span></label>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="rDate">Date</label>
+          <input type="date" id="rDate">
+        </div>
+        <div class="field">
+          <label for="rParty">Party</label>
+          <select id="rParty">
+            <option value="1">1 guest</option>
+            <option value="2" selected>2 guests</option>
+            <option value="3">3 guests</option>
+            <option value="4">4 guests</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="rName">Name</label>
+        <input type="text" id="rName" autocomplete="name" placeholder="Aiko Tanaka">
+      </div>
+      <div class="field">
+        <label for="rEmail">Email</label>
+        <input type="email" id="rEmail" autocomplete="email" placeholder="aiko@example.jp">
+      </div>
+      <button class="btn" type="submit">Request the table</button>
+      <p class="formNote">We hold tables for 24 hours. The room seats fourteen; the silence seats everyone.</p>
+      <div class="recPanel" id="recPanel">
+        <div class="recTime" id="recTime">19:00</div>
+        <div class="recLabel" id="recLabel">Recommended seating — the dusk seating</div>
+        <p class="recNote" id="recNote"></p>
+      </div>
+      <div class="confirm" id="reserveConfirm"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <svg class="ensoSmall" viewBox="0 0 200 200" aria-hidden="true">
+      <path d="M100 30 A70 70 0 1 1 135 45" fill="none" stroke="#efe9dc" stroke-width="12" stroke-linecap="round"/>
+      <path d="M135 45 q14 6 16 22" fill="none" stroke="#efe9dc" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+    </svg>
+    <p>The Quiet Room · 2-14-7 Yanaka, Taito-ku, Tokyo · +81 3 5555 0184</p>
+    <p>Wed–Mon · two seatings, 17:30 and 20:30 · closed Tuesday, the room rests</p>
+    <p class="colophon">Set in Georgia. No sans serif was harmed in the making of this room. The ensō is drawn in one stroke, as the room is built.</p>
+    <p class="colophon">© 2027 The Quiet Room. The silence is included.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- scroll reveal ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      for(var i=0;i<entries.length;i++){
+        if(entries[i].isIntersecting){
+          entries[i].target.classList.add('in');
+          io.unobserve(entries[i].target);
+        }
+      }
+    }, {threshold:0.1, rootMargin:'0px 0px -40px 0px'});
+    for(var r=0;r<reveals.length;r++){ io.observe(reveals[r]); }
+  } else {
+    for(var j=0;j<reveals.length;j++){ reveals[j].classList.add('in'); }
+  }
+
+  /* ---------- seating recommender ---------- */
+  var LIGHT_SLOT = {daylight:0, dusk:1, candle:2};
+  var SILENCE_SLOT = {library:0, whisper:1, none:2};
+  var POSITION_SLOT = {window:0, garden:1, corner:2};
+  var SLOTS = ['17:30', '19:00', '20:30'];
+  var SLOT_NAME = ['the first seating', 'the dusk seating', 'the last seating'];
+  var LIGHT_NOTE = {
+    daylight:'Daylight: the paper screens glow, and the garden reads like a print.',
+    dusk:'Dusk: the lanterns come on one at a time, in no particular order.',
+    candle:'Candle: one flame per table, and the room shrinks to it.'
+  };
+  var POSITION_NOTE = {
+    window:'The window table catches the last light on the moss garden.',
+    garden:'The garden table faces the moss and the stone lantern.',
+    corner:'The corner table is the room\'s quietest seat, back to the wall.'
+  };
+  var SILENCE_NOTE = {
+    library:'The room at its quietest — you will hear the water before you hear the knife.',
+    whisper:'The room in its ordinary voice — a whisper, as the house asks.',
+    none:'The last seating — the room is yours, and the silence is total.'
+  };
+
+  var form = document.getElementById('reserveForm');
+  var silenceRow = document.getElementById('silenceRow');
+  var lightRow = document.getElementById('lightRow');
+  var positionRow = document.getElementById('positionRow');
+  var recTime = document.getElementById('recTime');
+  var recLabel = document.getElementById('recLabel');
+  var recNote = document.getElementById('recNote');
+  var rDate = document.getElementById('rDate');
+  var rParty = document.getElementById('rParty');
+  var rName = document.getElementById('rName');
+  var rEmail = document.getElementById('rEmail');
+  var confirmBox = document.getElementById('reserveConfirm');
+
+  function current(name){
+    var el = form.querySelector('input[name="'+name+'"]:checked');
+    return el ? el.value : null;
+  }
+  function recommend(){
+    var s = SILENCE_SLOT[current('silence')];
+    var l = LIGHT_SLOT[current('light')];
+    var p = POSITION_SLOT[current('position')];
+    var scores = [0,0,0];
+    scores[s]++; scores[l]++; scores[p]++;
+    var best = 0;
+    for(var i=1;i<3;i++){ if(scores[i] > scores[best]){ best = i; } }
+    if(scores[l] === scores[best] && l !== best){ best = l; }
+    return best;
+  }
+  function syncPrefs(){
+    var labels = document.querySelectorAll('.pref');
+    for(var i=0;i<labels.length;i++){
+      var inp = labels[i].querySelector('input');
+      labels[i].classList.toggle('sel', inp.checked);
+    }
+  }
+  function renderRec(){
+    var best = recommend();
+    var light = current('light'), position = current('position'), silence = current('silence');
+    recTime.textContent = SLOTS[best];
+    recLabel.textContent = 'Recommended seating — ' + SLOT_NAME[best];
+    recNote.innerHTML = LIGHT_NOTE[light] + ' ' + POSITION_NOTE[position] + ' ' + SILENCE_NOTE[silence] +
+      '<span class="host">— M. Sato, host</span>';
+    confirmBox.classList.remove('show');
+  }
+  form.addEventListener('change', function(e){
+    if(e.target.type === 'radio'){ syncPrefs(); renderRec(); }
+  });
+
+  var today = new Date();
+  var def = new Date(today.getTime() + 7*86400000);
+  rDate.min = today.toISOString().slice(0,10);
+  rDate.value = def.toISOString().slice(0,10);
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = rName.value.trim(), email = rEmail.value.trim(), date = rDate.value;
+    if(!name || !email || !date){
+      confirmBox.innerHTML = '<h4>Almost</h4><p>A name, an email, and a date — the house needs all three.</p>';
+      confirmBox.classList.add('show');
+      return;
+    }
+    var best = recommend();
+    var party = parseInt(rParty.value, 10) || 1;
+    var code = 'QR-2027-' + Math.floor(1000 + Math.random()*9000);
+    var d = new Date(date + 'T12:00:00');
+    var dateStr = d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', year:'numeric'});
+    var light = current('light'), position = current('position'), silence = current('silence');
+    confirmBox.innerHTML =
+      '<h4>Table requested</h4>' +
+      '<p class="ref">'+code+'</p>' +
+      '<p>'+dateStr+' — '+SLOTS[best]+', '+party+' guest'+(party>1?'s':'')+'.</p>' +
+      '<p>'+light.charAt(0).toUpperCase()+light.slice(1)+' light · '+position+' table · '+silence+' silence.</p>' +
+      '<p>We reply within a day. The room seats fourteen; the silence seats everyone.</p>';
+    confirmBox.classList.add('show');
+  });
+
+  syncPrefs();
+  renderRec();
+})();
+</script>
+</body>
+</html>

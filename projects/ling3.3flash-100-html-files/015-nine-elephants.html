@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine Elephants — Thai Cooking School, Chiang Mai</title>
+<style>
+:root{
+  --base:#d98a9e; --panel:#c97a8e; --panel2:#d3849a; --line:#b56a80; --deep:#c1708a;
+  --ink:#4a2d3a; --ink2:#6b4453; --muted:#a87a88;
+  --leaf:#4a6b3a; --gold:#c9a227; --paper:#f5efe0; --paperline:#e0d6c0; --paper2:#fffdf6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--base); color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif;
+  line-height:1.7; overflow-x:clip; overflow-wrap:break-word;
+}
+svg{display:block;max-width:100%;height:auto}
+svg text{font-family:'Courier New',Courier,monospace}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+a{color:var(--leaf)}
+.masthead{background:var(--ink);border-bottom:4px solid var(--gold)}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;padding-top:14px;padding-bottom:12px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:1.35rem;font-weight:bold;color:var(--paper);text-decoration:none;letter-spacing:.3px}
+.brand span{color:var(--gold)}
+.brandMark{width:30px;height:22px;flex:none}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto}
+nav a{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:#d9a8b8;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover{color:var(--paper);border-bottom-color:var(--gold)}
+.hero{padding:64px 0 0;border-bottom:1px solid var(--line);
+  background-image:radial-gradient(rgba(74,45,58,0.06) 1px,transparent 1px);background-size:18px 18px;
+}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;font-weight:normal;letter-spacing:-.5px;max-width:22ch}
+.hl{background:var(--gold);color:var(--ink);padding:0 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero .sub{margin-top:22px;max-width:54ch;color:var(--ink2);font-size:1.05rem}
+.hero .cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font-family:'Courier New',Courier,monospace;font-size:.88rem;background:var(--leaf);color:var(--paper);border:1px solid var(--leaf);padding:12px 22px;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn:hover{background:#3d5a2f;border-color:#3d5a2f}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn:disabled{opacity:.4;cursor:default}
+.gardenFig{margin-top:44px}
+.gardenFig svg{width:100%;border:1px solid var(--line);border-radius:3px}
+.cap{font-family:'Courier New',Courier,monospace;font-size:.74rem;color:var(--ink2);text-align:center;margin:12px 0 34px;line-height:1.6}
+section{padding:78px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:normal;line-height:1.15;margin-bottom:14px}
+h2 .no{display:block;font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--ink);opacity:.75;margin-bottom:8px;letter-spacing:1px}
+.lede{color:var(--ink2);max-width:64ch;margin-bottom:32px}
+.prose p{margin-bottom:18px;max-width:66ch}
+.gardenGrid{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:start}
+.paperCard{background:var(--paper);border:1px solid var(--paperline);border-radius:4px;padding:24px;box-shadow:4px 4px 0 rgba(74,45,58,0.1)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--paperline);border:1px solid var(--paperline);margin-bottom:20px}
+.facts div{background:var(--paper2);padding:14px 16px}
+.facts dt{font-family:'Courier New',Courier,monospace;font-size:1.3rem;color:var(--leaf);font-weight:bold;margin-bottom:2px}
+.facts dd{font-size:.8rem;color:var(--ink2);line-height:1.45}
+.growList{list-style:none;font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--ink2);line-height:2}
+.growList li{border-bottom:1px dashed var(--paperline)}
+.growList b{color:var(--leaf)}
+.classGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.classCard{background:var(--paper);border:1px solid var(--paperline);border-radius:4px;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:4px 4px 0 rgba(74,45,58,0.1)}
+.classNo{font-family:'Courier New',Courier,monospace;font-size:.7rem;color:var(--leaf);letter-spacing:1.5px}
+.classCard h3{font-size:1.3rem;font-weight:normal;line-height:1.2}
+.classDesc{font-size:.9rem;color:var(--ink2);flex:1}
+.classMeta{font-family:'Courier New',Courier,monospace;font-size:.74rem;color:var(--ink2);line-height:1.7;border-top:1px dashed var(--paperline);padding-top:10px}
+.classPrice{font-family:'Courier New',Courier,monospace;font-size:1.25rem;color:var(--leaf);font-weight:bold}
+.classSeats{font-family:'Courier New',Courier,monospace;font-size:.68rem;color:var(--muted)}
+.schoolNote{margin-top:26px;font-family:'Courier New',Courier,monospace;font-size:.78rem;color:var(--ink2);max-width:70ch}
+.recipeSpread{display:grid;grid-template-columns:1fr 1fr;position:relative;margin-top:10px}
+.page{background:var(--paper);padding:32px 30px;position:relative}
+.page.left{border-radius:5px 0 0 5px;border:1px solid var(--paperline);border-right:none}
+.page.right{border-radius:0 5px 5px 0;border:1px solid var(--paperline);border-left:none}
+.recipeSpread:before{content:'';position:absolute;left:50%;top:0;bottom:0;width:44px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(74,45,58,0.10),transparent);pointer-events:none;z-index:2}
+.chap{font-family:'Courier New',Courier,monospace;font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--leaf);margin-bottom:14px;border-bottom:1px solid var(--paperline);padding-bottom:8px}
+.recipeTitle{font-size:1.7rem;font-weight:normal;line-height:1.15;margin-bottom:4px}
+.recipeSub{font-style:italic;color:var(--ink2);font-size:.92rem;margin-bottom:22px}
+.ingHead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.ingHead h4{font-size:1rem;font-weight:normal}
+.ingCount{font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--ink2)}
+.ingList{list-style:none}
+.ingList li{display:flex;gap:10px;padding:7px 4px;border-bottom:1px dashed var(--paperline);cursor:pointer;font-size:.92rem;align-items:baseline;border-radius:2px}
+.ingList li:hover{background:rgba(74,45,58,0.05)}
+.ingCheck{width:15px;height:15px;border:1.5px solid var(--ink);border-radius:2px;flex:none;position:relative;top:3px;transition:background .15s,border-color .15s}
+.ingList li.got .ingCheck{background:var(--leaf);border-color:var(--leaf)}
+.ingList li.got .ingCheck:after{content:'✓';color:var(--paper);font-size:11px;position:absolute;left:2px;top:-2px}
+.ingList li.got .ingName{text-decoration:line-through;color:var(--muted)}
+.ingQty{font-family:'Courier New',Courier,monospace;font-size:.78rem;color:var(--ink2);margin-left:auto;white-space:nowrap}
+.ingNote{margin-top:18px;font-style:italic;color:var(--ink2);font-size:.86rem;border-top:1px solid var(--paperline);padding-top:12px}
+.steps{list-style:none}
+.step{display:flex;gap:12px;padding:11px 10px;border:1px solid transparent;border-radius:3px;margin-bottom:6px;cursor:pointer;transition:background .15s,border-color .15s}
+.step:hover{background:rgba(74,45,58,0.05)}
+.step.active{border-color:var(--leaf);border-left:4px solid var(--leaf);background:var(--paper2)}
+.step.done .stepNo{background:var(--leaf);border-color:var(--leaf);color:var(--paper)}
+.step.done .stepText{color:var(--muted)}
+.stepNo{font-family:'Courier New',Courier,monospace;font-size:.72rem;font-weight:bold;width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.stepText{font-size:.9rem;color:var(--ink2);line-height:1.55}
+.step.active .stepText{color:var(--ink);font-size:.97rem}
+.timerSlot{margin-top:8px}
+.timerChip{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--paper);border-radius:3px;padding:8px 12px;font-family:'Courier New',Courier,monospace;font-size:.78rem;flex-wrap:wrap}
+.timerChip .tcLabel{color:var(--gold);letter-spacing:.5px;font-size:.66rem}
+.timerChip .tcTime{font-size:1.1rem;font-weight:bold;min-width:56px}
+.timerChip .tcBtn{background:var(--gold);color:var(--ink);border:none;border-radius:2px;padding:4px 12px;font-family:'Courier New',Courier,monospace;font-size:.72rem;cursor:pointer;font-weight:bold}
+.timerChip.done{background:var(--leaf)}
+.timerChip.done .tcLabel{color:var(--paper)}
+.stepControls{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.progressWrap{margin-top:16px}
+.progressLabel{display:flex;justify-content:space-between;font-family:'Courier New',Courier,monospace;font-size:.7rem;color:var(--ink2);margin-bottom:6px}
+.progressBar{height:8px;background:var(--paperline);border-radius:4px;overflow:hidden}
+.progressBar i{display:block;height:100%;background:var(--leaf);width:0;transition:width .3s ease}
+.doneBanner{margin-top:16px;background:var(--leaf);color:var(--paper);border-radius:3px;padding:16px;display:none}
+.doneBanner.show{display:block}
+.doneBanner h4{font-weight:normal;margin-bottom:6px;font-size:1.1rem}
+.doneBanner p{font-size:.88rem;line-height:1.6}
+.doneBanner a{color:var(--gold)}
+form.book{background:var(--paper);border:1px solid var(--paperline);border-radius:4px;padding:26px;max-width:640px;box-shadow:4px 4px 0 rgba(74,45,58,0.1)}
+form.book .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:16px}
+.field label{display:block;font-family:'Courier New',Courier,monospace;font-size:.7rem;color:var(--leaf);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;font-weight:bold}
+select,input[type=text],input[type=email],input[type=date],textarea{
+  width:100%;background:var(--paper2);color:var(--ink);border:1px solid var(--paperline);
+  border-radius:2px;padding:10px 12px;font-family:'Courier New',Courier,monospace;font-size:.88rem;
+}
+select:focus,input:focus,textarea:focus{outline:1px solid var(--leaf);border-color:var(--leaf)}
+.formNote{font-size:.8rem;color:var(--ink2);margin-top:14px;font-style:italic}
+.confirm{margin-top:18px;background:var(--ink);color:var(--paper);border-radius:3px;padding:18px;display:none}
+.confirm.show{display:block}
+.confirm h4{color:var(--gold);font-weight:normal;margin-bottom:8px}
+.confirm p{font-size:.9rem;color:#e8d8de;margin-bottom:6px}
+.confirm .ref{font-family:'Courier New',Courier,monospace;color:var(--paper);font-size:1.1rem}
+footer{background:var(--ink);color:#d9a8b8;padding:46px 0 56px;font-size:.86rem}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:26px}
+footer h4{color:var(--gold);font-weight:normal;margin-bottom:10px;font-size:.95rem}
+footer p{margin-bottom:10px;line-height:1.8}
+footer a{color:var(--gold)}
+.colophon{font-family:'Courier New',Courier,monospace;font-size:.72rem;line-height:1.9}
+@media (max-width:900px){
+  .gardenGrid,.classGrid{grid-template-columns:1fr}
+  .recipeSpread{grid-template-columns:1fr}
+  .recipeSpread:before{display:none}
+  .page.left{border-radius:5px 5px 0 0;border-right:1px solid var(--paperline);border-bottom:none}
+  .page.right{border-radius:0 0 5px 5px;border-left:1px solid var(--paperline)}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  section{padding:58px 0}
+  .hero{padding:46px 0 44px}
+  form.book .row{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr}
+  .page{padding:24px 18px}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg class="brandMark" viewBox="0 0 30 22" aria-hidden="true"><ellipse cx="13" cy="11" rx="9" ry="6" fill="#f5efe0"/><circle cx="22" cy="8" r="4" fill="#f5efe0"/><path d="M25 9 q4 1 3.5 5 q-0.2 2.5 -2 3.2" fill="none" stroke="#f5efe0" stroke-width="1.6" stroke-linecap="round"/><line x1="8" y1="16" x2="8" y2="21" stroke="#f5efe0" stroke-width="1.8"/><line x1="12" y1="16.5" x2="12" y2="21" stroke="#f5efe0" stroke-width="1.8"/><line x1="16" y1="16.5" x2="16" y2="21" stroke="#f5efe0" stroke-width="1.8"/><path d="M4 9 q-3 1 -2.5 4" fill="none" stroke="#f5efe0" stroke-width="1.2"/></svg>
+      Nine <span>Elephants</span>
+    </a>
+    <nav>
+      <a href="#garden">The Garden</a>
+      <a href="#school">The School</a>
+      <a href="#recipe">Recipe of the Week</a>
+      <a href="#book">Book</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Nine elephants, <span class="hl">no two alike.</span></h1>
+    <p class="sub">A Thai cooking school in a Chiang Mai garden. We grow the herbs, pound the paste, and cook at one long table. The name is the first lesson.</p>
+    <div class="cta">
+      <a class="btn" href="#recipe">See the recipe</a>
+      <a class="btn ghost" href="#book">Book a class</a>
+    </div>
+    <div class="gardenFig" id="gardenMap"></div>
+    <p class="cap">The garden, drawn from the kitchen window. Nine elephants are planted in the beds. Find them all — the ninth is by the gate.</p>
+  </div>
+</section>
+
+<section id="garden">
+  <div class="wrap">
+    <h2><span class="no">No. 01 — The Garden</span>What grows, and what counts</h2>
+    <p class="lede">The school sits behind a house on Suthep Road, up a soi that smells of lemongrass and charcoal. Everything below was planted by hand, and most of it was planted twice.</p>
+    <div class="gardenGrid">
+      <div class="prose">
+        <p>The garden is 1,400 square metres of beds, a pond, and one granite mortar older than the school itself. The mortar came from a temple renovation in 1998; the teacher who owns it refuses to use anything else, and the paste tastes like the argument.</p>
+        <p>The name is the first thing every student learns: nine elephants, no two alike. The garden was planted in 2016 by a woman named Dao, who counted elephants on her morning walk and stopped at nine — one for each year of her daughter's school. The topiary followed. Students find them the way you find anything in a garden: slowly, and by accident.</p>
+        <p>The kitchen buys nothing it can grow. The menu changes when the beds do, which is to say it changes every week, and the teachers like it that way. What grows: lemongrass, kaffir lime, galangal, bird's eye chili, Thai basil, turmeric, ginger, and six kinds of jasmine rice. The sixth rice is a mistake nobody will admit to planting.</p>
+      </div>
+      <div>
+        <div class="paperCard">
+          <dl class="facts">
+            <div><dt>9</dt><dd>elephants, planted as topiary, found by students</dd></div>
+            <div><dt>1,400 m²</dt><dd>of garden behind the house on Suthep Road</dd></div>
+            <div><dt>40</dt><dd>herbs and vegetables in the beds, six kinds of rice</dd></div>
+            <div><dt>1</dt><dd>granite mortar, older than the school and louder</dd></div>
+          </dl>
+          <h4 style="font-size:1rem;font-weight:normal;margin-bottom:8px">In the beds this week</h4>
+          <ul class="growList">
+            <li><b>lemongrass</b> — the whole east bed, cut on Mondays</li>
+            <li><b>kaffir lime</b> — two trees, one of them opinionated</li>
+            <li><b>galangal &amp; turmeric</b> — the root row, dug by hand</li>
+            <li><b>bird's eye chili</b> — 40 plants, no two equally hot</li>
+            <li><b>Thai basil &amp; mint</b> — the window boxes by the kitchen</li>
+            <li><b>jasmine rice</b> — six kinds, one paddy, one argument</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="school">
+  <div class="wrap">
+    <h2><span class="no">No. 02 — The School</span>Three classes, one long table</h2>
+    <p class="lede">Every class is eight seats or fewer, ends at the long table, and sends you home with recipe cards and a stamp on the back of your hand.</p>
+    <div class="classGrid">
+      <article class="classCard">
+        <div class="classNo">CLASS 01</div>
+        <h3>The Paste</h3>
+        <p class="classDesc">Make the paste from scratch: mortar, pestle, and the order of things. You pound it, you taste it, you take it home in a jar with your name on the lid.</p>
+        <div class="classMeta">Saturdays · 10:00–13:00<br>8 seats · all levels</div>
+        <div class="classPrice">1,450 THB</div>
+        <div class="classSeats">per person · meal included</div>
+      </article>
+      <article class="classCard">
+        <div class="classNo">CLASS 02</div>
+        <h3>The Wok</h3>
+        <p class="classDesc">High heat, one wok, and the courage to let it smoke. Two dishes, one breath, no fear. The wok is older than most of the teachers.</p>
+        <div class="classMeta">Wednesdays · 18:00–21:00</div>
+        <div class="classPrice">1,250 THB</div>
+        <div class="classSeats">per person · 10 seats · meal included</div>
+      </article>
+      <article class="classCard">
+        <div class="classNo">CLASS 03</div>
+        <h3>The Curry</h3>
+        <p class="classDesc">Five curries, one coconut, and the difference between them. The curry is a sentence; the paste is the grammar.</p>
+        <div class="classMeta">Sundays · 10:00–14:00</div>
+        <div class="classPrice">1,650 THB</div>
+        <div class="classSeats">per person · 8 seats · meal included</div>
+      </article>
+    </div>
+    <p class="schoolNote">Every class ends at the long table. Prices include the meal, the apron, and the recipe cards to take home. The garden is open to students from 09:00; the elephants are open all the time.</p>
+  </div>
+</section>
+
+<section id="recipe">
+  <div class="wrap">
+    <h2><span class="no">No. 03 — Recipe of the Week</span>The chapter opens</h2>
+    <p class="lede">Gaeng Keow Wan Gai — green curry chicken, from the garden. Click the ingredients to gather them, walk the method one step at a time, and let the timers do the counting.</p>
+    <div class="recipeSpread">
+      <div class="page left">
+        <div class="chap">Chapter 04 · The Ingredients</div>
+        <h3 class="recipeTitle">Gaeng Keow Wan Gai</h3>
+        <p class="recipeSub">Green curry chicken · serves 4 · 45 minutes · from the garden beds</p>
+        <div class="ingHead">
+          <h4>Gather the ingredients</h4>
+          <span class="ingCount" id="ingCount">0 of 14 gathered</span>
+        </div>
+        <ul class="ingList" id="ingList"></ul>
+        <p class="ingNote">The paste is the recipe. Everything else is negotiation. If you have no palm sugar, use coconut cream and a spoon of good honey; if you have no time, use the market paste and tell nobody.</p>
+      </div>
+      <div class="page right">
+        <div class="chap">The Method · Eight Steps</div>
+        <ol class="steps" id="steps"></ol>
+        <div class="stepControls">
+          <button class="btn ghost" id="prevBtn" type="button">Back</button>
+          <button class="btn" id="nextBtn" type="button">Next step</button>
+        </div>
+        <div class="progressWrap">
+          <div class="progressLabel"><span id="progressText">Step 1 of 8</span><span id="progressPct">0%</span></div>
+          <div class="progressBar"><i id="progressFill"></i></div>
+        </div>
+        <div class="doneBanner" id="doneBanner">
+          <h4>Cooked. The table is set.</h4>
+          <p>Gaeng Keow Wan Gai serves 4. Take the recipe cards; the paste is the recipe. <a href="#book">Book another class</a> or <button class="btn ghost" id="againBtn" type="button" style="padding:4px 10px;font-size:.72rem">cook it again</button></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <h2><span class="no">No. 04 — Book</span>Save a seat at the table</h2>
+    <p class="lede">Classes are eight to ten seats and fill by word of mouth. We hold your seat for 48 hours pending a reply; the garden does the rest.</p>
+    <form class="book" id="bookForm" novalidate>
+      <div class="row">
+        <div class="field">
+          <label for="bName">Name</label>
+          <input type="text" id="bName" autocomplete="name" placeholder="Dao Suthida">
+        </div>
+        <div class="field">
+          <label for="bEmail">Email</label>
+          <input type="email" id="bEmail" autocomplete="email" placeholder="dao@example.co.th">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="bClass">Class</label>
+          <select id="bClass">
+            <option value="paste">The Paste — Sat 10:00 — 1,450 THB</option>
+            <option value="wok">The Wok — Wed 18:00 — 1,250 THB</option>
+            <option value="curry">The Curry — Sun 10:00 — 1,650 THB</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bDate">Preferred date</label>
+          <input type="date" id="bDate">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="bGuests">Seats</label>
+          <select id="bGuests">
+            <option value="1">1 seat</option>
+            <option value="2" selected>2 seats</option>
+            <option value="3">3 seats</option>
+            <option value="4">4 seats</option>
+            <option value="5">5 seats</option>
+            <option value="6">6 seats</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bLevel">Experience</label>
+          <select id="bLevel">
+            <option>First time at a wok</option>
+            <option selected>Comfortable in a kitchen</option>
+            <option>Professional, here for the paste</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="bNotes">Notes for the school</label>
+        <textarea id="bNotes" rows="3" placeholder="Allergies, a birthday, a chili intolerance — we will sort it."></textarea>
+      </div>
+      <button class="btn" type="submit">Request a seat</button>
+      <p class="formNote">The house phone is +66 53 555 019. The elephants do not answer, but they listen.</p>
+      <div class="confirm" id="bookConfirm"></div>
+    </form>
+  </div>
+</section>
+
+<footer id="visit">
+  <div class="wrap">
+    <div>
+      <h4>Nine Elephants</h4>
+      <p>9 Soi 12, Suthep Road<br>Muang, Chiang Mai 50200<br>Thailand</p>
+    </div>
+    <div>
+      <h4>Hours</h4>
+      <p>Garden: Tue–Sun 09:00–17:00<br>Classes: Wed, Sat, Sun<br>Long table: every class night</p>
+      <p>+66 53 555 019<br>hello@nine-elephants.th</p>
+    </div>
+    <div class="colophon">
+      <p>Set in Georgia and Courier New. The garden is drawn in inline SVG; the elephants are planted in dashed lines, as topiary should be.</p>
+      <p>© 2027 Nine Elephants. No two alike.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- garden map ---------- */
+  function elephant(x,y,rot,scale,flip){
+    var sx = flip ? -scale : scale;
+    return '<g transform="translate('+x+','+y+') rotate('+rot+') scale('+sx+','+scale+')">' +
+      '<ellipse cx="0" cy="0" rx="13" ry="8.5" fill="rgba(74,107,58,0.18)" stroke="#4a6b3a" stroke-width="1.1" stroke-dasharray="2.5 2"/>' +
+      '<circle cx="11" cy="-3" r="5.5" fill="rgba(74,107,58,0.18)" stroke="#4a6b3a" stroke-width="1.1" stroke-dasharray="2.5 2"/>' +
+      '<path d="M15 -1 q5 1 4.5 7 q-0.3 3.5 -3 4.5" fill="none" stroke="#4a6b3a" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<ellipse cx="7" cy="-5" rx="3.2" ry="4.2" fill="none" stroke="#4a6b3a" stroke-width="0.9" stroke-dasharray="1.5 1.5"/>' +
+      '<line x1="-8" y1="7" x2="-8" y2="13" stroke="#4a6b3a" stroke-width="2"/>' +
+      '<line x1="-3" y1="8" x2="-3" y2="14" stroke="#4a6b3a" stroke-width="2"/>' +
+      '<line x1="3" y1="8" x2="3" y2="14" stroke="#4a6b3a" stroke-width="2"/>' +
+      '<line x1="8" y1="7" x2="8" y2="13" stroke="#4a6b3a" stroke-width="2"/>' +
+      '<path d="M-13 -2 q-4 1 -3.5 5" fill="none" stroke="#4a6b3a" stroke-width="1.1"/>' +
+    '</g>';
+  }
+  function bed(x,y,w,h,label){
+    var s = '<g><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" fill="rgba(74,107,58,0.16)" stroke="#4a6b3a" stroke-width="1.2"/>';
+    for(var i=1;i<4;i++){
+      s += '<line x1="'+(x+12)+'" y1="'+(y+h*i/4)+'" x2="'+(x+w-12)+'" y2="'+(y+h*i/4)+'" stroke="#4a6b3a" stroke-width="0.7" stroke-dasharray="3 4" opacity="0.6"/>';
+    }
+    s += '<text x="'+(x+w/2)+'" y="'+(y-7)+'" text-anchor="middle" font-size="8" fill="#4a2d3a" letter-spacing="1">'+label+'</text></g>';
+    return s;
+  }
+  function gardenPath(d){
+    return '<path d="'+d+'" fill="none" stroke="#e8dcc0" stroke-width="16" stroke-linecap="round"/>' +
+      '<path d="'+d+'" fill="none" stroke="#c9b896" stroke-width="1.2" stroke-dasharray="6 6"/>';
+  }
+  function gardenSVG(){
+    var s = '<svg viewBox="0 0 1000 430" role="img" aria-label="A garden plan with nine elephant topiaries planted among the beds. Find them all.">';
+    s += '<rect x="0" y="0" width="1000" height="430" fill="#f5efe0"/>';
+    s += '<rect x="12" y="12" width="976" height="406" fill="none" stroke="#4a2d3a" stroke-width="2"/>';
+    s += '<rect x="20" y="20" width="960" height="390" fill="none" stroke="#c9a227" stroke-width="1"/>';
+    s += '<text x="500" y="46" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a2d3a" letter-spacing="2">THE GARDEN — NINE ELEPHANTS, NO TWO ALIKE</text>';
+    s += '<text x="500" y="64" text-anchor="middle" font-size="8" fill="#a87a88" letter-spacing="1.5">COOKING SCHOOL · SUTHEP ROAD · CHIANG MAI · DRAWN FROM THE KITCHEN WINDOW</text>';
+    s += '<g transform="translate(940,58)"><circle r="16" fill="none" stroke="#4a2d3a" stroke-width="1"/><path d="M0 -12 L4 4 L0 1 L-4 4 Z" fill="#c9a227"/><text y="-21" text-anchor="middle" font-size="8" fill="#4a2d3a">N</text></g>';
+    s += gardenPath('M500 400 C480 370 400 370 340 360 C280 350 220 360 160 355');
+    s += gardenPath('M520 396 C560 360 640 340 720 330 C780 322 830 310 880 300');
+    s += gardenPath('M150 285 C170 250 220 225 280 215 C340 205 380 185 420 165');
+    s += bed(60,100,260,110,'THE PASTE GARDEN');
+    s += bed(400,90,200,80,'THE WOK BEDS');
+    s += bed(820,230,130,100,'THE CURRY ROWS');
+    s += bed(220,230,140,60,'THE RICE PATCH');
+    s += '<g><ellipse cx="700" cy="150" rx="90" ry="55" fill="#f5efe0" stroke="#c9a227" stroke-width="1.5" stroke-dasharray="5 4"/>';
+    s += '<path d="M660 138 q10 -5 20 0 t20 0" fill="none" stroke="#c9a227" stroke-width="1" opacity="0.7"/>';
+    s += '<path d="M700 165 q10 -5 20 0 t20 0" fill="none" stroke="#c9a227" stroke-width="1" opacity="0.7"/>';
+    s += '<text x="700" y="155" text-anchor="middle" font-size="8" fill="#a87a88" letter-spacing="2">POND</text></g>';
+    s += '<g><rect x="70" y="290" width="120" height="90" fill="#c97a8e" stroke="#4a2d3a" stroke-width="1.5"/>';
+    s += '<path d="M70 290 L130 265 L190 290 Z" fill="#4a2d3a"/>';
+    s += '<rect x="115" y="350" width="30" height="30" fill="#4a2d3a"/>';
+    s += '<rect x="85" y="305" width="20" height="16" fill="#f5efe0"/>';
+    s += '<text x="130" y="340" text-anchor="middle" font-size="9" fill="#f5efe0" letter-spacing="1">THE KITCHEN</text></g>';
+    s += '<g><rect x="215" y="296" width="120" height="22" fill="#f5efe0" stroke="#4a2d3a" stroke-width="1.2"/>';
+    for(var t=0;t<6;t++){
+      s += '<circle cx="'+(228+t*19)+'" cy="292" r="3" fill="#4a2d3a" opacity="0.5"/><circle cx="'+(228+t*19)+'" cy="322" r="3" fill="#4a2d3a" opacity="0.5"/>';
+    }
+    s += '<text x="275" y="334" text-anchor="middle" font-size="7" fill="#4a2d3a">THE LONG TABLE</text></g>';
+    s += '<g><path d="M480 400 L520 400" stroke="#4a2d3a" stroke-width="2"/>';
+    s += '<path d="M500 396 L500 380 M494 386 L500 378 L506 386" stroke="#4a2d3a" stroke-width="1.5" fill="none"/>';
+    s += '<text x="500" y="414" text-anchor="middle" font-size="8" fill="#4a2d3a" letter-spacing="1">GATE</text></g>';
+    s += '<g opacity="0.7"><circle cx="40" cy="250" r="14" fill="rgba(74,107,58,0.2)" stroke="#4a6b3a" stroke-width="1" stroke-dasharray="2 2"/><circle cx="965" cy="190" r="12" fill="rgba(74,107,58,0.2)" stroke="#4a6b3a" stroke-width="1" stroke-dasharray="2 2"/><circle cx="380" cy="380" r="11" fill="rgba(74,107,58,0.2)" stroke="#4a6b3a" stroke-width="1" stroke-dasharray="2 2"/></g>';
+    s += elephant(140,150,-8,1,false);
+    s += elephant(255,175,6,0.8,false);
+    s += elephant(465,125,-5,1,false);
+    s += elephant(555,150,10,0.75,false);
+    s += elephant(640,205,-12,0.9,false);
+    s += elephant(790,115,6,0.95,true);
+    s += elephant(880,275,-6,1,false);
+    s += elephant(290,262,8,0.7,false);
+    s += elephant(560,355,-3,1.1,false);
+    s += '<g><rect x="700" y="350" width="250" height="58" fill="#f5efe0" stroke="#4a2d3a" stroke-width="1"/>';
+    s += '<text x="712" y="368" font-size="8" fill="#4a2d3a">— path · - - planting row · -·- elephant</text>';
+    s += elephant(724,392,0,0.5,false);
+    s += '<text x="742" y="396" font-size="8" fill="#4a2d3a">elephant — nine, no two alike</text>';
+    s += '<text x="712" y="404" font-size="6.5" fill="#a87a88">FIND THEM ALL. THE NINTH IS BY THE GATE.</text></g>';
+    s += '<g><line x1="60" y1="398" x2="160" y2="398" stroke="#4a2d3a" stroke-width="1.5"/>';
+    s += '<line x1="60" y1="394" x2="60" y2="402" stroke="#4a2d3a" stroke-width="1.5"/><line x1="110" y1="394" x2="110" y2="402" stroke="#4a2d3a" stroke-width="1.5"/><line x1="160" y1="394" x2="160" y2="402" stroke="#4a2d3a" stroke-width="1.5"/>';
+    s += '<text x="60" y="412" font-size="7" fill="#4a2d3a">0</text><text x="110" y="412" text-anchor="middle" font-size="7" fill="#4a2d3a">5</text><text x="160" y="412" text-anchor="end" font-size="7" fill="#4a2d3a">10 m</text></g>';
+    s += '</svg>';
+    return s;
+  }
+  document.getElementById('gardenMap').innerHTML = gardenSVG();
+
+  /* ---------- recipe stepper ---------- */
+  var INGREDIENTS = [
+    ['Chicken thigh, sliced','400 g'],
+    ['Green curry paste','3 tbsp'],
+    ['Coconut milk','400 ml'],
+    ['Coconut cream (the thick top)','2 tbsp'],
+    ['Thai eggplant, quartered','150 g'],
+    ['Green beans, cut','100 g'],
+    ['Kaffir lime leaves','2'],
+    ['Fish sauce','1 tbsp'],
+    ['Palm sugar','1 tsp'],
+    ['Chicken stock','200 ml'],
+    ['Red chili, sliced','1'],
+    ['Thai basil','a handful'],
+    ['Jasmine rice','to serve'],
+    ['Lime','to serve']
+  ];
+  var STEPS = [
+    {t:'Spoon the coconut cream from the top of the can into a cold wok. Warm it over medium heat until the oil separates and the kitchen smells like a decision.', min:0},
+    {t:'Add the green curry paste. Fry it in the coconut oil, stirring, until it darkens and smells like something is happening.', min:3},
+    {t:'Add the chicken. Stir to coat every slice in paste. Cook until the outside turns opaque.', min:4},
+    {t:'Pour in the remaining coconut milk and the stock. Add the kaffir lime leaves. Bring to a gentle simmer — never a rolling boil.', min:12},
+    {t:'Add the eggplant and green beans. Simmer until the vegetables give when pressed.', min:6},
+    {t:'Season with fish sauce and palm sugar. Taste. The curry should be salty first, then sweet, then hot — in that order.', min:0},
+    {t:'Kill the heat. Stir in the red chili and Thai basil. Let it sit — the basil should wilt, not cook.', min:1},
+    {t:'Serve over jasmine rice. Squeeze lime over the top. Argue about whether to add more chili.', min:0}
+  ];
+  var state = {step:0, done:false, got:new Array(INGREDIENTS.length).fill(false)};
+  var timer = {total:0, left:0, running:false, interval:null};
+
+  var ingList = document.getElementById('ingList');
+  var ingCount = document.getElementById('ingCount');
+  var stepsEl = document.getElementById('steps');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var progressText = document.getElementById('progressText');
+  var progressPct = document.getElementById('progressPct');
+  var progressFill = document.getElementById('progressFill');
+  var doneBanner = document.getElementById('doneBanner');
+  var againBtn = document.getElementById('againBtn');
+
+  ingList.innerHTML = INGREDIENTS.map(function(ing,i){
+    return '<li data-i="'+i+'" tabindex="0" role="checkbox" aria-checked="false" aria-label="'+ing[0]+'">' +
+      '<span class="ingCheck"></span><span class="ingName">'+ing[0]+'</span><span class="ingQty">'+ing[1]+'</span></li>';
+  }).join('');
+  function updateIngCount(){
+    var n = state.got.filter(Boolean).length;
+    ingCount.textContent = n + ' of ' + INGREDIENTS.length + ' gathered';
+  }
+  function toggleIngredient(li){
+    var i = parseInt(li.getAttribute('data-i'), 10);
+    state.got[i] = !state.got[i];
+    li.classList.toggle('got', state.got[i]);
+    li.setAttribute('aria-checked', state.got[i] ? 'true' : 'false');
+    updateIngCount();
+  }
+  var ings = ingList.querySelectorAll('li');
+  for(var i=0;i<ings.length;i++){
+    (function(li){
+      li.addEventListener('click', function(){ toggleIngredient(li); });
+      li.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleIngredient(li); }
+      });
+    })(ings[i]);
+  }
+
+  function fmt(sec){
+    var m = Math.floor(sec/60), ss = sec%60;
+    return (m<10?'0':'')+m+':'+(ss<10?'0':'')+ss;
+  }
+  function stopTimer(){
+    timer.running = false;
+    if(timer.interval){ clearInterval(timer.interval); timer.interval = null; }
+  }
+  function renderTimerChip(slot){
+    var s = STEPS[state.step];
+    timer.total = s.min*60;
+    timer.left = timer.total;
+    timer.running = false;
+    slot.innerHTML = '<div class="timerChip" id="timerChip"><span class="tcLabel">TIMER — '+s.min+' MIN</span><span class="tcTime" id="tcTime">'+fmt(timer.left)+'</span><button class="tcBtn" id="tcBtn" type="button">Start</button></div>';
+    document.getElementById('tcBtn').addEventListener('click', function(e){ e.stopPropagation(); toggleTimer(); });
+  }
+  function toggleTimer(){
+    if(timer.left <= 0){ return; }
+    timer.running = !timer.running;
+    var b = document.getElementById('tcBtn');
+    if(timer.running){
+      if(b){ b.textContent = 'Pause'; }
+      timer.interval = setInterval(function(){
+        timer.left--;
+        if(timer.left <= 0){
+          timer.left = 0;
+          timer.running = false;
+          stopTimer();
+          var chip = document.getElementById('timerChip');
+          if(chip){
+            chip.classList.add('done');
+            chip.querySelector('.tcLabel').textContent = 'DONE — ON TO THE NEXT';
+            chip.querySelector('.tcBtn').textContent = 'Done';
+          }
+        }
+        var t = document.getElementById('tcTime');
+        if(t){ t.textContent = fmt(timer.left); }
+        var btn = document.getElementById('tcBtn');
+        if(btn && timer.left > 0){ btn.textContent = timer.running ? 'Pause' : 'Resume'; }
+      }, 1000);
+    } else {
+      stopTimer();
+      if(b){ b.textContent = 'Resume'; }
+    }
+  }
+
+  stepsEl.innerHTML = STEPS.map(function(s,i){
+    return '<li class="step" data-i="'+i+'" tabindex="0" role="button" aria-label="Step '+(i+1)+'">' +
+      '<span class="stepNo">'+(i+1<10?'0':'')+(i+1)+'</span>' +
+      '<div class="stepBody"><p class="stepText">'+s.t+'</p><div class="timerSlot"></div></div></li>';
+  }).join('');
+  var stepEls = stepsEl.querySelectorAll('.step');
+  for(var k=0;k<stepEls.length;k++){
+    (function(li){
+      li.addEventListener('click', function(){
+        if(state.done){ return; }
+        state.step = parseInt(li.getAttribute('data-i'), 10);
+        updateSteps();
+      });
+      li.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          if(!state.done){ state.step = parseInt(li.getAttribute('data-i'), 10); updateSteps(); }
+        }
+      });
+    })(stepEls[k]);
+  }
+
+  function updateSteps(){
+    stopTimer();
+    for(var i=0;i<stepEls.length;i++){
+      var active = !state.done && i === state.step;
+      stepEls[i].classList.toggle('active', active);
+      stepEls[i].classList.toggle('done', state.done || i < state.step);
+      var slot = stepEls[i].querySelector('.timerSlot');
+      if(active && STEPS[i].min){ renderTimerChip(slot); } else { slot.innerHTML = ''; }
+    }
+    prevBtn.disabled = state.done || state.step === 0;
+    nextBtn.textContent = state.done ? 'Cook it again' : (state.step === STEPS.length-1 ? 'Finish' : 'Next step');
+    var pct = state.done ? 100 : Math.round(state.step / STEPS.length * 100);
+    progressFill.style.width = pct + '%';
+    progressText.textContent = state.done ? 'Cooked — 8 of 8' : 'Step ' + (state.step+1) + ' of ' + STEPS.length;
+    progressPct.textContent = pct + '%';
+    doneBanner.classList.toggle('show', state.done);
+  }
+  prevBtn.addEventListener('click', function(){
+    if(state.step > 0){ state.step--; updateSteps(); }
+  });
+  nextBtn.addEventListener('click', function(){
+    if(state.done){ resetRecipe(); return; }
+    if(state.step < STEPS.length-1){ state.step++; updateSteps(); }
+    else { state.done = true; updateSteps(); }
+  });
+  againBtn.addEventListener('click', function(e){ e.preventDefault(); resetRecipe(); });
+  function resetRecipe(){
+    state.step = 0; state.done = false;
+    updateSteps();
+  }
+  updateSteps();
+
+  /* ---------- booking ---------- */
+  var CLASSES = {
+    paste:{name:'The Paste', price:1450, when:'Saturdays 10:00–13:00'},
+    wok:{name:'The Wok', price:1250, when:'Wednesdays 18:00–21:00'},
+    curry:{name:'The Curry', price:1650, when:'Sundays 10:00–14:00'}
+  };
+  var form = document.getElementById('bookForm');
+  var bName = document.getElementById('bName');
+  var bEmail = document.getElementById('bEmail');
+  var bClass = document.getElementById('bClass');
+  var bDate = document.getElementById('bDate');
+  var bGuests = document.getElementById('bGuests');
+  var bookConfirm = document.getElementById('bookConfirm');
+  var today = new Date();
+  var def = new Date(today.getTime() + 7*86400000);
+  bDate.min = today.toISOString().slice(0,10);
+  bDate.value = def.toISOString().slice(0,10);
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = bName.value.trim(), email = bEmail.value.trim(), date = bDate.value;
+    if(!name || !email || !date){
+      bookConfirm.innerHTML = '<h4>Almost</h4><p>A name, an email, and a date — the school needs all three.</p>';
+      bookConfirm.classList.add('show');
+      return;
+    }
+    var c = CLASSES[bClass.value] || CLASSES.paste;
+    var seats = parseInt(bGuests.value, 10) || 1;
+    var total = c.price * seats;
+    var ref = 'NE-2027-' + Math.floor(1000 + Math.random()*9000);
+    var d = new Date(date + 'T12:00:00');
+    var dateStr = d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', year:'numeric'});
+    bookConfirm.innerHTML =
+      '<h4>Seat requested</h4>' +
+      '<p class="ref">'+ref+'</p>' +
+      '<p>'+c.name+' — '+dateStr+', '+seats+' seat'+(seats>1?'s':'')+'. '+c.when+'.</p>' +
+      '<p>'+total.toLocaleString('en-US')+' THB all in, meal and apron included. We reply within a day; the garden does the rest.</p>' +
+      '<p>House: +66 53 555 019 · hello@nine-elephants.th</p>';
+    bookConfirm.classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>

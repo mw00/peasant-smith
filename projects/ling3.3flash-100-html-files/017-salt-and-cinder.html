@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salt &amp; Cinder — Live Fire, Basque Coast</title>
+<style>
+:root{
+  --base:#1a1714; --panel:#26221d; --panel2:#2e2a24; --line:#3a352e; --deep:#211d18;
+  --ink:#ece5d6; --muted:#8a8078; --flame:#e25822; --flame2:#b8451c; --cinder:#4a4642;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--base); color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif;
+  line-height:1.8; overflow-x:clip; overflow-wrap:break-word;
+}
+svg{display:block;max-width:100%;height:auto}
+svg text{font-family:'Courier New',Courier,monospace}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+a{color:var(--flame)}
+.masthead{border-bottom:1px solid var(--line);background:var(--base)}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;padding-top:16px;padding-bottom:14px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:'Courier New',Courier,monospace;font-weight:bold;font-size:1.15rem;letter-spacing:3px;color:var(--ink);text-decoration:none}
+.brand span{color:var(--flame)}
+.brandMark{width:16px;height:20px;flex:none}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto}
+nav a{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--muted);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover{color:var(--ink);border-bottom-color:var(--flame)}
+.hero{padding:70px 0 0;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(2.4rem,6vw,3.8rem);line-height:1.05;font-weight:normal;letter-spacing:-.5px}
+.hero h1 em{font-style:italic;color:var(--flame)}
+.hero .sub{margin-top:20px;max-width:54ch;color:var(--muted);font-size:1.05rem}
+.hero .cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font-family:'Courier New',Courier,monospace;font-size:.88rem;background:var(--flame);color:#1a1714;border:1px solid var(--flame);padding:12px 22px;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn:hover{background:#f06a30;border-color:#f06a30}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--flame);color:var(--flame)}
+.heroFig{margin-top:42px}
+.heroFig svg{width:100%;border:1px solid var(--line);border-radius:2px;background:var(--panel)}
+.cap{font-family:'Courier New',Courier,monospace;font-size:.74rem;color:var(--muted);text-align:center;margin:12px 0 34px;line-height:1.6}
+section{padding:80px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:normal;line-height:1.15;margin-bottom:14px}
+h2 .no{display:block;font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--flame);margin-bottom:8px;letter-spacing:1px}
+.lede{color:var(--muted);max-width:64ch;margin-bottom:32px}
+.prose p{margin-bottom:18px;max-width:66ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px}
+.facts div{background:var(--panel);padding:14px 16px}
+.facts dt{font-family:'Courier New',Courier,monospace;font-size:.7rem;color:var(--flame);margin-bottom:4px;letter-spacing:.5px}
+.facts dd{font-size:.92rem}
+.kitchenFig svg{width:100%;border:1px solid var(--line);background:var(--panel)}
+.tlFig svg{width:100%;border:1px solid var(--line);background:var(--panel)}
+.tlStage{cursor:pointer;outline:none}
+.tlStage .band{transition:fill-opacity .2s}
+.tlStage:hover .band,.tlStage:focus-visible .band{fill-opacity:.5}
+.tlStage.active .band{fill-opacity:.8}
+.tlStage.active .marker{stroke-width:3}
+.tlDetail{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--flame);padding:22px;margin-top:18px;border-radius:2px}
+.tlHead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tlName{font-size:1.3rem;font-weight:normal}
+.tlTime{font-family:'Courier New',Courier,monospace;font-size:.85rem;color:var(--flame)}
+.tlMeta{font-family:'Courier New',Courier,monospace;font-size:.78rem;color:var(--muted);margin:8px 0 14px;line-height:1.8}
+.tlNote{font-style:italic;color:var(--muted);margin-bottom:14px}
+.tlCourses{list-style:none}
+.tlCourses li{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.94rem}
+.tlCourses .dots{flex:1;border-bottom:1px dotted var(--muted)}
+.tlCourses .price{font-family:'Courier New',Courier,monospace;font-size:.85rem;color:var(--flame)}
+.tlActions{margin:20px 0 6px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tlHint{font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--muted);font-style:italic}
+.menuStage{margin-bottom:36px}
+.menuStageHead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px}
+.menuStageName{font-family:'Courier New',Courier,monospace;font-weight:bold;font-size:1rem;color:var(--flame);letter-spacing:2px}
+.menuStageTemp{font-family:'Courier New',Courier,monospace;font-size:.78rem;color:var(--muted)}
+.menuList{list-style:none}
+.menuList li{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.menuList .dish{font-size:1rem}
+.menuList .dots{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-4px)}
+.menuList .price{font-family:'Courier New',Courier,monospace;font-size:.88rem;color:var(--flame);white-space:nowrap}
+.menuNote{font-family:'Courier New',Courier,monospace;font-size:.78rem;color:var(--muted);margin-top:22px;line-height:1.8}
+form.book{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:26px;max-width:600px}
+form.book .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:16px}
+.field label{display:block;font-family:'Courier New',Courier,monospace;font-size:.7rem;color:var(--flame);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+select,input[type=text],input[type=email],input[type=date],textarea{
+  width:100%;background:var(--deep);color:var(--ink);border:1px solid var(--line);
+  border-radius:2px;padding:10px 12px;font-family:'Courier New',Courier,monospace;font-size:.88rem;
+}
+select:focus,input:focus,textarea:focus{outline:1px solid var(--flame);border-color:var(--flame)}
+.formNote{font-size:.8rem;color:var(--muted);margin-top:14px;font-style:italic}
+.confirm{margin-top:18px;background:var(--deep);border:1px solid var(--flame);border-radius:2px;padding:18px;display:none}
+.confirm.show{display:block}
+.confirm h4{color:var(--flame);font-weight:normal;margin-bottom:8px}
+.confirm p{font-size:.9rem;color:var(--muted);margin-bottom:6px}
+.confirm .ref{font-family:'Courier New',Courier,monospace;color:var(--ink);font-size:1.1rem}
+footer{padding:46px 0 56px;font-size:.86rem;color:var(--muted)}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:26px}
+footer h4{color:var(--flame);font-weight:normal;margin-bottom:10px;font-size:.95rem}
+footer p{margin-bottom:10px;line-height:1.8}
+.colophon{font-family:'Courier New',Courier,monospace;font-size:.72rem;line-height:1.9}
+@media (max-width:900px){
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  section{padding:58px 0}
+  .hero{padding:46px 0 44px}
+  form.book .row{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg class="brandMark" viewBox="0 0 16 20" aria-hidden="true"><path d="M8 1 q6 5 6 10 q0 5 -6 8 q-6 -3 -6 -8 q0 -5 6 -10 Z" fill="#e25822"/><path d="M8 7 q3 3 3 5 q0 3 -3 4 q-3 -1 -3 -4 q0 -2 3 -5 Z" fill="#1a1714"/></svg>
+      SALT <span>&amp;</span> CINDER
+    </a>
+    <nav>
+      <a href="#fire">The Fire</a>
+      <a href="#kitchen">The Kitchen</a>
+      <a href="#menu">The Menu</a>
+      <a href="#book">Book</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>The fire is <em>the menu.</em></h1>
+    <p class="sub">A live-fire restaurant on the Basque coast. One oak fire, lit at 18:00, fed by hand, and never once by gas.</p>
+    <div class="cta">
+      <a class="btn" href="#menu">See the menu</a>
+      <a class="btn ghost" href="#fire">Read the fire</a>
+    </div>
+    <div class="heroFig" id="fireFig"></div>
+    <p class="cap">The fire, in section. Four heats, one pit: flame at 400°C, ember at 250, coal at 180, ash at 120. The kitchen cooks at whatever the fire is willing to give.</p>
+  </div>
+</section>
+
+<section id="fire">
+  <div class="wrap">
+    <h2><span class="no">No. 01 — The Fire</span>The practice, the wood, the heat</h2>
+    <p class="lede">There is no gas line in the building and no electric hob in the kitchen. There is a pit, a grate, an ash oven, and a wood store. That is the whole kitchen.</p>
+    <div class="prose">
+      <p>The fire is lit at 18:00 every service, from oak split that morning in the hills behind Getaria. It is lit once and left alone: the first hour is the fire finding its own way, and the kitchen watches. Nothing is cooked until the flame has settled into ember — the kitchen calls that 19:30, but the fire decides.</p>
+      <p>The wood is oak and beech, never pine, never anything resinous. Oak gives the flame its heat and its patience; beech gives the coal its evenness. The ash is not waste: it is sieved at 01:00, and the ash oven — the dome at the back of the kitchen — bakes the last bread of the night in what is left.</p>
+      <p>The heat is the menu. When the flame is high, the grill is open and the kitchen cooks fast: txuleta, prawns, quail. When the fire is pressed to coal, the slow things come out: lamb shoulder, onions, potatoes. When the fire is ash, the oven takes over, and the last guests stay warm. The kitchen does not choose the menu. The fire does.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>WOOD</dt><dd>Oak and beech, split daily, from the hills behind Getaria</dd></div>
+      <div><dt>FLAME</dt><dd>400°C — the open grill, the fast cooks, the loud stage</dd></div>
+      <div><dt>EMBER</dt><dd>250°C — the bed of the fire, the touch cooks, the buried things</dd></div>
+      <div><dt>COAL</dt><dd>180°C — pressed and even, the slow things, the quiet stage</dd></div>
+      <div><dt>ASH</dt><dd>120°C — the oven at the end of the night, the last bread</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="kitchen">
+  <div class="wrap">
+    <h2><span class="no">No. 02 — The Kitchen</span>The blueprint, annotated</h2>
+    <p class="lede">Drawn by hand at 1:50, the way the kitchen was built: one fire, no gas, no electric hob. The notes are the rules.</p>
+    <figure class="kitchenFig">
+      <div id="kitchenFig"></div>
+      <figcaption class="cap">Sheet 02 — the live-fire kitchen, plan. The fire pit is the only heat source; everything else is storage, salt, and the pass that faces the room.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <h2><span class="no">No. 03 — The Menu</span>The night, drawn to scale</h2>
+    <p class="lede">Five stages from 18:00 to 01:00. Click a stage to read what the fire is cooking, with what wood, at what heat. A la carte from the four stages; a set menu of seven courses is €68, wine pairing €24.</p>
+    <div class="tlActions">
+      <button class="btn" id="tonightBtn" type="button">Tonight — find the stage</button>
+      <span class="tlHint" id="tlHint">The timeline is a drawing until you ask it what time it is.</span>
+    </div>
+    <div class="tlFig" id="tlFig"></div>
+    <div class="tlDetail" id="tlDetail"></div>
+    <div id="menuStages" style="margin-top:44px"></div>
+    <p class="menuNote">Everything is cooked over one fire, lit at 18:00 and fed with oak and beech. No gas, no electric hob. When the fire says it is done, the kitchen is done. The set menu is seven courses, €68 per person, wine pairing €24 — the kitchen chooses, the fire decides.</p>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <h2><span class="no">No. 04 — Book</span>Ask for a seat</h2>
+    <p class="lede">Two seatings, 19:30 and 21:30, Wednesday to Sunday. The fire is lit at 18:00; the first course lands at 19:45.</p>
+    <form class="book" id="bookForm" novalidate>
+      <div class="row">
+        <div class="field">
+          <label for="bName">Name</label>
+          <input type="text" id="bName" autocomplete="name" placeholder="Maite Etxebarria">
+        </div>
+        <div class="field">
+          <label for="bEmail">Email</label>
+          <input type="email" id="bEmail" autocomplete="email" placeholder="maite@example.es">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="bDate">Date</label>
+          <input type="date" id="bDate">
+        </div>
+        <div class="field">
+          <label for="bSeating">Seating</label>
+          <select id="bSeating">
+            <option value="19:30">19:30 — the ember seating</option>
+            <option value="21:30">21:30 — the coal seating</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="bParty">Party</label>
+          <select id="bParty">
+            <option value="1">1 guest</option>
+            <option value="2" selected>2 guests</option>
+            <option value="3">3 guests</option>
+            <option value="4">4 guests</option>
+            <option value="5">5 guests</option>
+            <option value="6">6 guests</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bNotes">Notes for the kitchen</label>
+          <input type="text" id="bNotes" placeholder="Allergies, a birthday, a fear of smoke">
+        </div>
+      </div>
+      <button class="btn" type="submit">Request the table</button>
+      <p class="formNote">We hold tables for 24 hours. The fire is lit at 18:00 whether or not you come; the kitchen insists this is the point.</p>
+      <div class="confirm" id="bookConfirm"></div>
+    </form>
+  </div>
+</section>
+
+<footer id="visit">
+  <div class="wrap">
+    <div>
+      <h4>Salt &amp; Cinder</h4>
+      <p>Itsaspe Auzoa 14<br>Getaria, Gipuzkoa<br>Basque Country</p>
+    </div>
+    <div>
+      <h4>Hours</h4>
+      <p>Wed–Sun · seatings 19:30 and 21:30<br>Closed Monday and Tuesday<br>The fire is lit at 18:00</p>
+      <p>+34 943 555 018<br>mesa@saltandcinder.es</p>
+    </div>
+    <div class="colophon">
+      <p>Set in Georgia and Courier New. The kitchen is drawn as a blueprint, as it was built: one fire, no gas, no electric hob.</p>
+      <p>© 2027 Salt &amp; Cinder. The fire is the menu.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- drawing helpers ---------- */
+  function grid(w,h,step){
+    var s = '<g stroke="#4a4642" stroke-width="0.5" opacity="0.25">';
+    for(var x=0;x<=w;x+=step){ s += '<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+h+'"/>'; }
+    for(var y=0;y<=h;y+=step){ s += '<line x1="0" y1="'+y+'" x2="'+w+'" y2="'+y+'"/>'; }
+    return s + '</g>';
+  }
+  function dimH(x0,x1,y,label){
+    var s = '<g stroke="#8a8078" stroke-width="0.8">';
+    s += '<line x1="'+x0+'" y1="'+(y-14)+'" x2="'+x0+'" y2="'+(y+6)+'"/>';
+    s += '<line x1="'+x1+'" y1="'+(y-14)+'" x2="'+x1+'" y2="'+(y+6)+'"/>';
+    s += '<line x1="'+x0+'" y1="'+y+'" x2="'+x1+'" y2="'+y+'"/>';
+    s += '<path d="M'+x0+' '+y+' l8 -3 v6 Z" fill="#8a8078" stroke="none"/>';
+    s += '<path d="M'+x1+' '+y+' l-8 -3 v6 Z" fill="#8a8078" stroke="none"/>';
+    s += '</g>';
+    s += '<text x="'+((x0+x1)/2)+'" y="'+(y-6)+'" text-anchor="middle" font-size="8" fill="#ece5d6">'+label+'</text>';
+    return s;
+  }
+  function dimV(x,y0,y1,label){
+    var s = '<g stroke="#8a8078" stroke-width="0.8">';
+    s += '<line x1="'+(x-6)+'" y1="'+y0+'" x2="'+(x+14)+'" y2="'+y0+'"/>';
+    s += '<line x1="'+(x-6)+'" y1="'+y1+'" x2="'+(x+14)+'" y2="'+y1+'"/>';
+    s += '<line x1="'+x+'" y1="'+y0+'" x2="'+x+'" y2="'+y1+'"/>';
+    s += '<path d="M'+x+' '+y0+' l-3 8 h6 Z" fill="#8a8078" stroke="none"/>';
+    s += '<path d="M'+x+' '+y1+' l-3 -8 h6 Z" fill="#8a8078" stroke="none"/>';
+    s += '</g>';
+    s += '<text x="'+(x-8)+'" y="'+((y0+y1)/2)+'" text-anchor="middle" font-size="8" fill="#ece5d6" transform="rotate(-90 '+(x-8)+' '+((y0+y1)/2)+')">'+label+'</text>';
+    return s;
+  }
+  function noteBox(x,y,w,h,lines){
+    var s = '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="none" stroke="#4a4642" stroke-width="1"/>';
+    for(var i=0;i<lines.length;i++){
+      s += '<text x="'+(x+14)+'" y="'+(y+18+i*14)+'" font-size="7.5" fill="#8a8078">'+lines[i]+'</text>';
+    }
+    return s;
+  }
+  function flame(x,y,scale){
+    return '<g transform="translate('+x+','+y+') scale('+scale+')"><path d="M0 60 C-16 38 -12 18 0 0 C12 18 16 38 0 60 Z" fill="#e25822" opacity="0.85"/><path d="M0 52 C-8 38 -6 26 0 16 C6 26 8 38 0 52 Z" fill="#f2a06a" opacity="0.9"/></g>';
+  }
+
+  /* ---------- hero: fire in section ---------- */
+  function fireSVG(){
+    var s = '<svg viewBox="0 0 1000 320" role="img" aria-label="A cross-section of the fire pit: flame at 400 degrees, ember at 250, coal at 180, ash at 120.">';
+    s += '<rect x="0" y="0" width="1000" height="320" fill="#1e1b17"/>';
+    s += grid(1000,320,25);
+    s += '<text x="500" y="34" text-anchor="middle" font-size="13" font-weight="bold" fill="#ece5d6" letter-spacing="2">THE FIRE, IN SECTION — ONE PIT, FOUR HEATS</text>';
+    s += '<text x="500" y="52" text-anchor="middle" font-size="8" fill="#8a8078" letter-spacing="1.5">GETARIA · SCALE 1:20 · FED BY HAND FROM THE LEFT · ASH SIEVED AT 01:00</text>';
+    s += '<text x="105" y="134" text-anchor="end" font-size="9" font-weight="bold" fill="#e25822">FLAME — 400°C</text>';
+    s += '<text x="105" y="189" text-anchor="end" font-size="9" font-weight="bold" fill="#e25822">EMBER — 250°C</text>';
+    s += '<text x="105" y="229" text-anchor="end" font-size="9" font-weight="bold" fill="#b8451c">COAL — 180°C</text>';
+    s += '<text x="105" y="274" text-anchor="end" font-size="9" font-weight="bold" fill="#8a8078">ASH — 120°C</text>';
+    s += '<g stroke="#8a8078" stroke-width="0.8" stroke-dasharray="3 3">';
+    s += '<line x1="110" y1="130" x2="150" y2="130"/>';
+    s += '<line x1="110" y1="185" x2="150" y2="185"/>';
+    s += '<line x1="110" y1="225" x2="150" y2="225"/>';
+    s += '<line x1="110" y1="270" x2="150" y2="270"/>';
+    s += '</g>';
+    s += '<rect x="150" y="200" width="730" height="60" fill="#211d18" stroke="#ece5d6" stroke-width="1.5"/>';
+    s += '<line x1="150" y1="260" x2="880" y2="260" stroke="#ece5d6" stroke-width="2"/>';
+    var logX = [220,300,380,460,540,620,700,780];
+    logX.forEach(function(x,i){ s += '<circle cx="'+x+'" cy="242" r="'+(11+(i%3))+'" fill="#4a4642" stroke="#8a8078" stroke-width="1.2"/>'; });
+    s += '<rect x="150" y="252" width="730" height="8" fill="#e25822" opacity="0.25"/>';
+    s += '<line x1="150" y1="190" x2="880" y2="190" stroke="#ece5d6" stroke-width="2"/>';
+    for(var gx=160;gx<880;gx+=12){ s += '<line x1="'+gx+'" y1="190" x2="'+gx+'" y2="196" stroke="#ece5d6" stroke-width="1"/>'; }
+    s += flame(300,130,1.1) + flame(500,120,1.4) + flame(700,135,1.0);
+    s += '<rect x="430" y="176" width="44" height="12" rx="2" fill="#4a4642" stroke="#8a8078" stroke-width="1"/>';
+    s += '<line x1="474" y1="182" x2="500" y2="182" stroke="#8a8078" stroke-width="2"/>';
+    s += '<line x1="580" y1="176" x2="650" y2="162" stroke="#8a8078" stroke-width="1.5"/>';
+    s += '<circle cx="600" cy="172" r="4" fill="#e25822" opacity="0.8"/><circle cx="615" cy="169" r="4" fill="#e25822" opacity="0.8"/><circle cx="630" cy="166" r="4" fill="#e25822" opacity="0.8"/>';
+    s += '<defs><linearGradient id="tempGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e25822"/><stop offset="0.5" stop-color="#b8451c"/><stop offset="1" stop-color="#4a4642"/></linearGradient></defs>';
+    s += '<rect x="915" y="100" width="14" height="180" fill="url(#tempGrad)"/>';
+    s += '<text x="940" y="108" font-size="8" fill="#e25822">400°C</text>';
+    s += '<text x="940" y="158" font-size="8" fill="#b8451c">250°C</text>';
+    s += '<text x="940" y="208" font-size="8" fill="#8a8078">180°C</text>';
+    s += '<text x="940" y="278" font-size="8" fill="#8a8078">120°C</text>';
+    s += '<line x1="910" y1="104" x2="932" y2="104" stroke="#8a8078" stroke-width="0.8"/>';
+    s += '<line x1="910" y1="154" x2="932" y2="154" stroke="#8a8078" stroke-width="0.8"/>';
+    s += '<line x1="910" y1="204" x2="932" y2="204" stroke="#8a8078" stroke-width="0.8"/>';
+    s += '<line x1="910" y1="274" x2="932" y2="274" stroke="#8a8078" stroke-width="0.8"/>';
+    s += dimH(150, 880, 292, '3.6 m');
+    s += dimV(130, 200, 260, '0.6 m');
+    s += '<text x="500" y="314" text-anchor="middle" font-size="7.5" fill="#8a8078" letter-spacing="1">THE PIT IS FED BY HAND FROM THE LEFT. THE ASH IS SIEVED AT 01:00. THE FIRE IS NEVER TOUCHED BY GAS.</text>';
+    s += '</svg>';
+    return s;
+  }
+  document.getElementById('fireFig').innerHTML = fireSVG();
+
+  /* ---------- kitchen blueprint ---------- */
+  function kitchenSVG(){
+    var s = '<svg viewBox="0 0 1000 620" role="img" aria-label="A blueprint plan of the live-fire kitchen: wood store, salt station, fire pit, ash oven, prep, pass, and sink, with dimension lines and notes.">';
+    s += '<rect x="0" y="0" width="1000" height="620" fill="#1e1b17"/>';
+    s += grid(1000,620,25);
+    s += '<rect x="20" y="20" width="960" height="580" fill="none" stroke="#ece5d6" stroke-width="1.5"/>';
+    s += '<text x="500" y="48" text-anchor="middle" font-size="14" font-weight="bold" fill="#ece5d6" letter-spacing="2">SALT &amp; CINDER — LIVE FIRE KITCHEN — PLAN</text>';
+    s += '<text x="500" y="66" text-anchor="middle" font-size="8" fill="#8a8078" letter-spacing="1.5">GETARIA · GIPUZKOA · SHEET 02 · SCALE 1:50 · ONE FIRE, NO GAS, NO ELECTRIC HOB</text>';
+    s += '<g transform="translate(940,70)"><circle r="16" fill="none" stroke="#8a8078"/><path d="M0 -12 L4 4 L0 1 L-4 4 Z" fill="#e25822"/><text y="-21" text-anchor="middle" font-size="8" fill="#8a8078">N</text></g>';
+    s += '<rect x="80" y="80" width="600" height="420" fill="#211d18" stroke="#ece5d6" stroke-width="2"/>';
+    s += '<rect x="100" y="110" width="130" height="70" fill="none" stroke="#8a8078" stroke-width="1.2"/>';
+    [[125,140],[155,140],[185,140],[125,165],[155,165],[185,165]].forEach(function(p){
+      s += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" fill="#4a4642" stroke="#8a8078" stroke-width="1"/>';
+    });
+    s += '<text x="165" y="105" text-anchor="middle" font-size="8" fill="#ece5d6">WOOD STORE</text>';
+    s += '<rect x="300" y="110" width="140" height="50" fill="none" stroke="#8a8078" stroke-width="1.2"/>';
+    [315,345,375].forEach(function(x){ s += '<rect x="'+x+'" y="125" width="14" height="14" fill="#4a4642" stroke="#8a8078" stroke-width="1"/>'; });
+    s += '<text x="370" y="105" text-anchor="middle" font-size="8" fill="#ece5d6">SALT STATION</text>';
+    s += '<rect x="300" y="220" width="260" height="140" fill="rgba(226,88,34,0.07)" stroke="#e25822" stroke-width="2"/>';
+    for(var gx=313;gx<560;gx+=13){ s += '<line x1="'+gx+'" y1="226" x2="'+gx+'" y2="354" stroke="#e25822" stroke-width="0.7" opacity="0.5"/>'; }
+    for(var ex=315;ex<555;ex+=30){ s += '<circle cx="'+ex+'" cy="345" r="4" fill="#e25822" opacity="0.6"/>'; }
+    s += '<text x="430" y="212" text-anchor="middle" font-size="9" font-weight="bold" fill="#e25822">FIRE PIT — 3.0 × 1.8 m</text>';
+    s += '<circle cx="170" cy="330" r="55" fill="rgba(74,70,66,0.35)" stroke="#ece5d6" stroke-width="2"/>';
+    s += '<path d="M145 375 A30 30 0 0 1 195 375" fill="none" stroke="#e25822" stroke-width="1.5"/>';
+    s += '<rect x="165" y="262" width="10" height="22" fill="#4a4642" stroke="#8a8078" stroke-width="1"/>';
+    s += '<text x="170" y="402" text-anchor="middle" font-size="8" fill="#ece5d6">ASH OVEN</text>';
+    s += '<rect x="620" y="120" width="50" height="140" fill="none" stroke="#8a8078" stroke-width="1.2"/>';
+    s += '<line x1="630" y1="140" x2="660" y2="140" stroke="#8a8078" stroke-width="1.5"/>';
+    s += '<text x="645" y="275" text-anchor="middle" font-size="8" fill="#ece5d6">PREP</text>';
+    s += '<rect x="620" y="380" width="50" height="100" fill="none" stroke="#8a8078" stroke-width="1.2"/>';
+    s += '<text x="645" y="495" text-anchor="middle" font-size="8" fill="#ece5d6">PASS</text>';
+    s += '<rect x="100" y="420" width="60" height="40" fill="none" stroke="#8a8078" stroke-width="1.2"/>';
+    s += '<path d="M120 430 q10 -10 20 0" fill="none" stroke="#8a8078" stroke-width="1.2"/>';
+    s += '<text x="130" y="475" text-anchor="middle" font-size="8" fill="#ece5d6">SINK</text>';
+    s += '<line x1="350" y1="500" x2="410" y2="500" stroke="#211d18" stroke-width="4"/>';
+    s += '<path d="M350 500 A60 60 0 0 1 410 440" fill="none" stroke="#8a8078" stroke-width="1" stroke-dasharray="3 3"/>';
+    s += '<text x="380" y="516" text-anchor="middle" font-size="7" fill="#8a8078">DOOR</text>';
+    s += dimH(80, 680, 540, '9.0 m');
+    s += dimV(50, 80, 500, '6.0 m');
+    s += dimH(300, 560, 380, '3.0 m');
+    s += dimV(575, 220, 360, '1.8 m');
+    s += noteBox(700, 100, 260, 70, ['NOTE 1 — ONE FIRE. NO GAS,', 'NO ELECTRIC HOB. THE FIRE', 'IS THE MENU.']);
+    s += noteBox(700, 190, 260, 50, ['NOTE 2 — THE ASH OVEN IS', 'FED FROM THE COAL STAGE.']);
+    s += noteBox(700, 260, 260, 50, ['NOTE 3 — OAK AND BEECH,', 'FROM THE HILLS BEHIND GETARIA.']);
+    s += '<line x1="700" y1="135" x2="565" y2="250" stroke="#8a8078" stroke-width="0.8" stroke-dasharray="4 3"/><circle cx="565" cy="250" r="2.5" fill="#e25822"/>';
+    s += '<line x1="700" y1="215" x2="230" y2="330" stroke="#8a8078" stroke-width="0.8" stroke-dasharray="4 3"/><circle cx="230" cy="330" r="2.5" fill="#e25822"/>';
+    s += '<line x1="700" y1="285" x2="200" y2="150" stroke="#8a8078" stroke-width="0.8" stroke-dasharray="4 3"/><circle cx="200" cy="150" r="2.5" fill="#e25822"/>';
+    s += '<rect x="700" y="536" width="280" height="64" fill="none" stroke="#ece5d6" stroke-width="1.2"/>';
+    s += '<text x="716" y="556" font-size="11" font-weight="bold" fill="#ece5d6">SALT &amp; CINDER</text>';
+    s += '<text x="716" y="570" font-size="7.5" fill="#8a8078">LIVE FIRE KITCHEN — PLAN</text>';
+    s += '<text x="716" y="582" font-size="7.5" fill="#8a8078">SHEET 02 · SCALE 1:50</text>';
+    s += '<text x="716" y="594" font-size="7.5" fill="#8a8078">GETARIA · DRAWN BY HAND · 2019</text>';
+    s += '</svg>';
+    return s;
+  }
+  document.getElementById('kitchenFig').innerHTML = kitchenSVG();
+
+  /* ---------- fire timeline ---------- */
+  var STAGES = [
+    {id:'light', name:'Light the fire', start:0, end:90, time:'18:00–19:30', color:'#8a8078',
+     wood:'Oak, split this morning', temp:'Ambient → 400°C',
+     note:'The fire is lit at 18:00 and left alone. Nothing is cooked yet; the kitchen is listening to the wood find its way.',
+     courses:[['Bread over the coals','4'],['Salt-cured anchovy, warm oil','9']]},
+    {id:'ember', name:'Ember', start:90, end:180, time:'19:30–21:00', color:'#b8451c',
+     wood:'Oak, settled to a bed', temp:'250°C',
+     note:'The fire has settled into a bed of embers. Everything here is cooked by touch: buried, banked, and turned with a long fork.',
+     courses:[['Ember-roasted leeks, romesco','11'],['Baked celeriac in salt, hazelnut','12'],['Octopus a la brasa, paprika','18']]},
+    {id:'flame', name:'Flame', start:180, end:270, time:'21:00–22:30', color:'#e25822',
+     wood:'Beech, added in threes', temp:'400°C',
+     note:'The flame stage is loud. The grill is open, the fire is fed, and the kitchen cooks fast and hot.',
+     courses:[['Grilled txuleta, aged 40 days','38'],['Prawns in the shell, garlic','16'],['Quail, burnt honey, black garlic','17']]},
+    {id:'coal', name:'Coal', start:270, end:360, time:'22:30–00:00', color:'#4a4642',
+     wood:'Oak, pressed to coal', temp:'180°C',
+     note:'The coal stage is the quiet one. The fire is pressed down, the heat is even, and the slow things come out.',
+     courses:[['Coal-baked onion, sherry','10'],['Slow lamb shoulder, black garlic','22'],['Ash-rolled potatoes, smoked cream','8']]},
+    {id:'ash', name:'Ash', start:360, end:420, time:'00:00–01:00', color:'#6e6a64',
+     wood:'Beech ash, sieved', temp:'120°C',
+     note:'The last stage. The fire is ash and the oven is the ash itself: bread baked in the remains, and the last guests stay warm.',
+     courses:[['Ash-oven bread, cultured butter','5'],['Burnt cheesecake, sea salt','8'],['Ash-baked pear, icewine','9']]}
+  ];
+  var X0 = 60, X1 = 940, AXIS_Y = 100;
+  function tx(t){ return X0 + (t/420)*(X1-X0); }
+
+  function timelineSVG(){
+    var s = '<svg viewBox="0 0 1000 190" role="img" aria-label="A timeline of the night: the fire is lit at 18:00, then ember, flame, coal, and ash until 01:00.">';
+    var hours = [[0,'18:00'],[60,'19:00'],[120,'20:00'],[180,'21:00'],[240,'22:00'],[300,'23:00'],[360,'00:00'],[420,'01:00']];
+    hours.forEach(function(h){
+      var x = tx(h[0]);
+      s += '<line x1="'+x+'" y1="86" x2="'+x+'" y2="114" stroke="#4a4642" stroke-width="1"/>';
+      s += '<text x="'+x+'" y="132" text-anchor="middle" font-size="9" fill="#8a8078">'+h[1]+'</text>';
+    });
+    s += '<line x1="'+X0+'" y1="'+AXIS_Y+'" x2="'+X1+'" y2="'+AXIS_Y+'" stroke="#8a8078" stroke-width="1.5"/>';
+    STAGES.forEach(function(st){
+      var x0 = tx(st.start), x1 = tx(st.end);
+      s += '<g class="tlStage" data-stage="'+st.id+'" tabindex="0" role="button" aria-label="'+st.name+', '+st.time+'. Show the courses.">';
+      s += '<rect class="band" x="'+x0+'" y="88" width="'+(x1-x0)+'" height="24" fill="'+st.color+'" fill-opacity="0.25"/>';
+      s += '<circle class="marker" cx="'+x0+'" cy="'+AXIS_Y+'" r="7" fill="#1a1714" stroke="'+st.color+'" stroke-width="2"/>';
+      s += '<text x="'+((x0+x1)/2)+'" y="64" text-anchor="middle" font-size="11" font-weight="bold" fill="'+st.color+'" letter-spacing="1">'+st.name.toUpperCase()+'</text>';
+      s += '<text x="'+((x0+x1)/2)+'" y="78" text-anchor="middle" font-size="8" fill="#8a8078">'+st.temp+'</text>';
+      s += '<rect x="'+x0+'" y="40" width="'+(x1-x0)+'" height="100" fill="transparent"/>';
+      s += '</g>';
+    });
+    s += '<g id="tlNow" style="display:none"><line id="tlNowLine" x1="0" y1="46" x2="0" y2="120" stroke="#e25822" stroke-width="2"/><path d="M0 18 L7 34 L0 46 L-7 34 Z" fill="#e25822" transform="translate(0,-8)"/></g>';
+    s += '</svg>';
+    return s;
+  }
+  document.getElementById('tlFig').innerHTML = timelineSVG();
+
+  var detail = document.getElementById('tlDetail');
+  var hint = document.getElementById('tlHint');
+  var tonightBtn = document.getElementById('tonightBtn');
+  var tonightOn = false;
+
+  function renderDetail(st){
+    detail.innerHTML =
+      '<div class="tlHead"><span class="tlName">'+st.name+'</span><span class="tlTime">'+st.time+'</span></div>' +
+      '<div class="tlMeta">WOOD — '+st.wood+'<br>HEAT — '+st.temp+'</div>' +
+      '<p class="tlNote">'+st.note+'</p>' +
+      '<ul class="tlCourses">' + st.courses.map(function(c){
+        return '<li><span>'+c[0]+'</span><span class="dots"></span><span class="price">€'+c[1]+'</span></li>';
+      }).join('') + '</ul>';
+  }
+  function selectStage(id){
+    var stages = document.querySelectorAll('.tlStage');
+    for(var i=0;i<stages.length;i++){
+      stages[i].classList.toggle('active', stages[i].getAttribute('data-stage') === id);
+    }
+    for(var k=0;k<STAGES.length;k++){
+      if(STAGES[k].id === id){ renderDetail(STAGES[k]); break; }
+    }
+  }
+  var stageEls = document.querySelectorAll('.tlStage');
+  for(var i=0;i<stageEls.length;i++){
+    (function(el){
+      el.addEventListener('click', function(){ selectStage(el.getAttribute('data-stage')); });
+      el.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); selectStage(el.getAttribute('data-stage')); }
+      });
+    })(stageEls[i]);
+  }
+
+  function stageForMinutes(t){
+    for(var i=0;i<STAGES.length;i++){
+      if(t >= STAGES[i].start && t < STAGES[i].end){ return STAGES[i]; }
+    }
+    return STAGES[STAGES.length-1];
+  }
+  function showNow(){
+    var now = new Date();
+    var mins = now.getHours()*60 + now.getMinutes();
+    var t = mins - 18*60;
+    if(t < 0){ t += 24*60; }
+    var needle = document.getElementById('tlNow');
+    var line = document.getElementById('tlNowLine');
+    if(t >= 420){
+      needle.style.display = 'none';
+      selectStage('ash');
+      hint.textContent = 'It is ' + now.toTimeString().slice(0,5) + ' — the fire is ash and the kitchen is closed. It is lit again at 18:00.';
+      return;
+    }
+    var x = tx(t);
+    needle.style.display = '';
+    line.setAttribute('x1', x); line.setAttribute('x2', x);
+    var flamePath = needle.querySelector('path');
+    flamePath.setAttribute('transform', 'translate('+x+',-8)');
+    var st = stageForMinutes(t);
+    selectStage(st.id);
+    hint.textContent = 'It is ' + now.toTimeString().slice(0,5) + ' — the fire is in the ' + st.name.toLowerCase() + ' stage (' + st.temp + '). The needle moves with the clock.';
+  }
+  tonightBtn.addEventListener('click', function(){
+    tonightOn = true;
+    showNow();
+  });
+  setInterval(function(){ if(tonightOn){ showNow(); } }, 30000);
+
+  /* ---------- menu ---------- */
+  function renderMenu(){
+    var groups = STAGES.filter(function(s){ return s.id !== 'light'; });
+    document.getElementById('menuStages').innerHTML = groups.map(function(st){
+      return '<div class="menuStage">' +
+        '<div class="menuStageHead"><span class="menuStageName">'+st.name.toUpperCase()+'</span><span class="menuStageTemp">'+st.time+' · '+st.temp+' · '+st.wood+'</span></div>' +
+        '<ul class="menuList">' + st.courses.map(function(c){
+          return '<li><span class="dish">'+c[0]+'</span><span class="dots"></span><span class="price">€'+c[1]+'</span></li>';
+        }).join('') + '</ul>' +
+      '</div>';
+    }).join('');
+  }
+  renderMenu();
+  selectStage('ember');
+
+  /* ---------- booking ---------- */
+  var form = document.getElementById('bookForm');
+  var bName = document.getElementById('bName');
+  var bEmail = document.getElementById('bEmail');
+  var bDate = document.getElementById('bDate');
+  var bSeating = document.getElementById('bSeating');
+  var bParty = document.getElementById('bParty');
+  var bookConfirm = document.getElementById('bookConfirm');
+  var today = new Date();
+  var def = new Date(today.getTime() + 7*86400000);
+  bDate.min = today.toISOString().slice(0,10);
+  bDate.value = def.toISOString().slice(0,10);
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = bName.value.trim(), email = bEmail.value.trim(), date = bDate.value;
+    if(!name || !email || !date){
+      bookConfirm.innerHTML = '<h4>Almost</h4><p>A name, an email, and a date — the kitchen needs all three.</p>';
+      bookConfirm.classList.add('show');
+      return;
+    }
+    var party = parseInt(bParty.value, 10) || 1;
+    var seating = bSeating.value;
+    var ref = 'SC-2027-' + Math.floor(1000 + Math.random()*9000);
+    var d = new Date(date + 'T12:00:00');
+    var dateStr = d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', year:'numeric'});
+    bookConfirm.innerHTML =
+      '<h4>Table requested</h4>' +
+      '<p class="ref">'+ref+'</p>' +
+      '<p>'+dateStr+' — the '+seating+' seating, '+party+' guest'+(party>1?'s':'')+'.</p>' +
+      '<p>The fire is lit at 18:00; the first course lands at 19:45. We reply within a day.</p>' +
+      '<p>House: +34 943 555 018 · mesa@saltandcinder.es</p>';
+    bookConfirm.classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>

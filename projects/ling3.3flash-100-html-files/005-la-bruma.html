@@ -6,8 +6,8 @@
 <title>La Bruma — A Mountain Restaurant in Asturias</title>
 <style>
 :root{
-  --base:#3a4148; --panel:#454d55; --ink:#f0ece2; --muted:#a8b0b6;
-  --accent:#5a6b4f; --wine:#6b2737; --line:rgba(240,236,226,.16);
+  --base:#3a4148; --panel:#454d55; --ink:#f0ece2; --muted:#c2cad0;
+  --accent:#5a6b4f; --accent-text:#b8c9a3; --wine:#6b2737; --wine-text:#f0b8c8; --line:rgba(240,236,226,.16);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -17,17 +17,17 @@ a{color:inherit;text-decoration:none}
 .masthead{border-bottom:1px solid var(--line);padding:18px 0}
 .masthead .col{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .brand{font-size:1.4rem;letter-spacing:.01em}
-.brand em{font-style:normal;color:var(--accent)}
+.brand em{font-style:normal;color:var(--accent-text)}
 .brand small{display:block;font-family:Georgia,serif;font-style:italic;font-size:.78rem;color:var(--muted);margin-top:3px}
 .mast-right{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 nav{display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem}
 nav a{border-bottom:1px solid transparent;padding:2px 0}
-nav a:hover{border-color:var(--accent);color:var(--accent)}
+nav a:hover{border-color:var(--accent);color:var(--accent-text)}
 .lang{display:flex;border:1px solid var(--line)}
 .lang button{background:transparent;border:0;color:var(--muted);font-family:Georgia,serif;font-size:.78rem;padding:6px 12px;cursor:pointer}
 .lang button.active{background:var(--accent);color:var(--ink)}
 .hero{padding:64px 0 40px;text-align:center}
-.kicker{font-family:Georgia,serif;font-style:italic;font-size:.86rem;color:var(--accent);margin-bottom:16px;letter-spacing:.02em}
+.kicker{font-family:Georgia,serif;font-style:italic;font-size:.86rem;color:var(--accent-text);margin-bottom:16px;letter-spacing:.02em}
 h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.08;font-weight:normal}
 h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:normal;margin-bottom:10px}
 .mist-svg{display:block;width:100%;height:56px;overflow:visible;margin:22px 0}
@@ -41,7 +41,7 @@ h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:normal;margin-bottom:10px}
 .mist-panel{display:flex;align-items:center;gap:20px;text-align:left;border:1px solid var(--line);background:var(--panel);padding:18px 20px;margin:34px 0 0}
 .mist-panel .gauge{width:130px;flex:none}
 .mist-panel .gauge svg{display:block;width:100%;height:auto}
-.mist-panel .mp-right b{display:block;font-size:1.6rem;font-weight:normal;color:var(--accent)}
+.mist-panel .mp-right b{display:block;font-size:1.6rem;font-weight:normal;color:var(--accent-text)}
 .mist-panel .mp-right span{font-family:Georgia,serif;font-style:italic;font-size:.78rem;color:var(--muted);text-transform:lowercase}
 .mist-panel .mp-right p{font-size:.92rem;margin-top:8px;color:var(--ink);font-style:italic}
 section{padding:72px 0;border-top:1px solid var(--line)}
@@ -52,15 +52,15 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 .menu-block h3{font-weight:normal;font-size:1.2rem;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .md-course{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
 .md-course:last-of-type{border-bottom:0}
-.md-label{font-style:italic;color:var(--accent);font-size:.9rem}
+.md-label{font-style:italic;color:var(--accent-text);font-size:.9rem}
 .md-course .dish{font-style:italic}
 .includes{font-size:.84rem;color:var(--muted);font-style:italic;margin-top:14px}
 .ac-row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
 .ac-row:last-child{border-bottom:0}
-.ac-row .price{font-family:Georgia,serif;color:var(--accent);white-space:nowrap}
+.ac-row .price{font-family:Georgia,serif;color:var(--accent-text);white-space:nowrap}
 .rooms{display:grid;gap:18px}
 .room{border:1px solid var(--line);background:var(--panel);padding:22px}
-.room h3{font-weight:normal;font-size:1.15rem;margin-bottom:8px;color:var(--accent)}
+.room h3{font-weight:normal;font-size:1.15rem;margin-bottom:8px;color:var(--accent-text)}
 .room p{color:#ded9cd;font-size:.96rem}
 .route-box{border-left:2px solid var(--accent);padding:4px 0 4px 20px;margin:20px 0}
 .route-box p{color:#ded9cd;margin-bottom:12px}
@@ -72,9 +72,9 @@ input:focus,select:focus{outline:none;border-color:var(--accent)}
 button.cta{width:100%;margin-top:4px}
 .confirm{margin-top:18px;border:1px solid var(--accent);background:var(--panel);padding:20px;display:none}
 .confirm.ok{display:block}
-.confirm h3{font-weight:normal;margin-bottom:8px;color:var(--accent)}
+.confirm h3{font-weight:normal;margin-bottom:8px;color:var(--accent-text)}
 .confirm p{font-size:.92rem;color:#ded9cd}
-.confirm .ref{font-family:Georgia,serif;font-size:1.3rem;color:var(--wine);letter-spacing:.06em;margin:6px 0}
+.confirm .ref{font-family:Georgia,serif;font-size:1.3rem;color:var(--wine-text);letter-spacing:.06em;margin:6px 0}
 footer{border-top:1px solid var(--line);padding:44px 0 54px;color:var(--muted);font-size:.86rem;text-align:center}
 footer p{margin-bottom:6px}
 footer .colophon{margin-top:18px;font-style:italic;font-size:.78rem;border-top:1px solid var(--line);padding-top:16px}
@@ -124,9 +124,9 @@ footer .colophon{margin-top:18px;font-style:italic;font-size:.78rem;border-top:1
       <div class="gauge">
         <svg viewBox="0 0 200 130" role="img" aria-label="Mist gauge">
           <path d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="#454d55" stroke-width="12" stroke-linecap="round"/>
-          <path id="mistArc" d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="#5a6b4f" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 251"/>
-          <line id="mistNeedle" x1="100" y1="110" x2="100" y2="42" stroke="#6b2737" stroke-width="3"/>
-          <circle cx="100" cy="110" r="6" fill="#6b2737"/>
+          <path id="mistArc" d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="#8a9a7a" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 251"/>
+          <line id="mistNeedle" x1="100" y1="110" x2="100" y2="42" stroke="#d98a9e" stroke-width="3"/>
+          <circle cx="100" cy="110" r="6" fill="#d98a9e"/>
           <text x="20" y="126" font-family="Georgia, serif" font-size="10" fill="#a8b0b6" font-style="italic">0</text>
           <text x="180" y="126" text-anchor="end" font-family="Georgia, serif" font-size="10" fill="#a8b0b6" font-style="italic">100</text>
         </svg>

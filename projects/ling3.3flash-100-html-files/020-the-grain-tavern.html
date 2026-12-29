@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Grain Tavern — Beer Hall in a Grain Elevator, Buffalo</title>
+<style>
+:root{
+  --base:#c9a24b; --panel:#d9b25f; --panel2:#e0bc6e; --line:#8a6f4d; --deep:#b8923f;
+  --ink:#16130f; --muted:#5a4a30; --malt:#8a6f4d; --silo:#6e7b85;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--base); color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif;
+  line-height:1.7; overflow-x:clip; overflow-wrap:break-word;
+}
+svg{display:block;max-width:100%;height:auto}
+svg text{font-family:'Courier New',Courier,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+a{color:var(--ink)}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:bold}
+.masthead{background:var(--ink);border-bottom:4px solid var(--ink)}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;padding-top:14px;padding-bottom:12px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:1.2rem;font-weight:bold;letter-spacing:1px;color:var(--panel);text-decoration:none;text-transform:uppercase}
+.brand span{color:var(--base)}
+.brandMark{width:20px;height:22px;flex:none}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto}
+nav a{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:#c9a24b;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover{color:var(--panel);border-bottom-color:var(--base)}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(220px,auto);gap:18px;padding:18px 0 60px}
+.cell{border-radius:4px;padding:26px;border:1px solid var(--line);position:relative}
+.cell.dark{background:var(--ink);color:var(--panel);border-color:#2a241c}
+.cell.panel{background:var(--panel);color:var(--ink)}
+.cell.base{background:var(--base);color:var(--ink)}
+.cell.hero{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
+.cell.tall{grid-row:span 2}
+.cell.wide{grid-column:span 2}
+.cell.full{grid-column:1/-1}
+.cell h2{font-size:clamp(1.3rem,2.6vw,1.7rem);margin-bottom:14px;line-height:1.15}
+.cell h2 .no{display:block;font-family:'Courier New',Courier,monospace;font-weight:normal;font-size:.72rem;letter-spacing:1px;margin-bottom:8px;color:var(--malt)}
+.cell.dark h2{color:var(--panel)}
+.cell.dark h2 .no{color:var(--silo)}
+.cell.dark p{color:#c9a24b}
+.btn{display:inline-block;font-family:'Courier New',Courier,monospace;font-size:.85rem;background:var(--ink);color:var(--panel);border:1px solid var(--ink);padding:11px 20px;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn:hover{background:#2a241c;border-color:#2a241c}
+.btn.inv{background:var(--base);color:var(--ink);border-color:var(--base)}
+.btn.inv:hover{background:var(--panel2);border-color:var(--panel2)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--panel)}
+.btn.ghost.inv{color:var(--panel);border-color:var(--panel)}
+.btn.ghost.inv:hover{background:var(--panel);color:var(--ink)}
+.hero .kicker{font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--silo);letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.08;color:var(--panel);margin-bottom:16px}
+.hero h1 em{color:var(--base);font-style:italic}
+.hero .sub{color:#c9a24b;max-width:46ch;margin-bottom:22px;font-size:1.02rem}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.siloFig{margin-top:auto}
+.siloFig svg{width:100%}
+.prose p{font-size:.92rem;margin-bottom:14px}
+.miniFacts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:16px}
+.miniFacts div{background:var(--panel2);padding:10px 12px}
+.miniFacts dt{font-family:'Courier New',Courier,monospace;font-size:.66rem;color:var(--malt);margin-bottom:2px;letter-spacing:.5px}
+.miniFacts dd{font-size:.85rem;font-weight:bold}
+.brewGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.brewList{list-style:none}
+.brewList li{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-family:'Courier New',Courier,monospace}
+.brewNo{color:var(--malt);font-weight:bold;font-size:.78rem}
+.brewMain{display:flex;flex-direction:column;gap:1px}
+.brewName{font-size:.86rem;font-weight:bold;color:var(--ink)}
+.brewStyle{font-size:.68rem;color:var(--muted)}
+.brewPrice{margin-left:auto;font-weight:bold;color:var(--ink)}
+.cellNote{font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--muted);margin-top:16px;line-height:1.7}
+.eventList{list-style:none}
+.eventList li{padding:10px 0;border-bottom:1px dashed var(--line)}
+.evDate{font-family:'Courier New',Courier,monospace;font-size:.7rem;color:var(--malt);font-weight:bold;display:block;letter-spacing:.5px}
+.evName{font-size:.9rem;font-weight:bold}
+.evDesc{font-size:.78rem;color:var(--muted)}
+.flightGrid{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:start}
+.beerBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.beerBtn{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 11px;border-radius:3px;cursor:pointer;text-align:left;font-family:'Courier New',Courier,monospace;transition:background .15s,border-color .15s}
+.beerBtn:hover{border-color:var(--base)}
+.beerBtn .bn{font-weight:bold;font-size:.78rem}
+.beerBtn .bs{color:var(--muted);font-size:.66rem}
+.beerBtn.sel{background:var(--base);border-color:var(--base);box-shadow:inset 0 0 0 2px var(--ink)}
+.beerBtn.sel .bs{color:var(--ink)}
+.flightActions{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.flightHint{font-family:'Courier New',Courier,monospace;font-size:.7rem;color:var(--silo);margin-top:10px;font-style:italic}
+.paddleFig svg{width:100%;border:1px solid var(--line);border-radius:3px;background:var(--panel)}
+.flightPrice{font-family:'Courier New',Courier,monospace;font-size:1.25rem;color:var(--base);font-weight:bold;margin-top:14px}
+.flightNote{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--panel);margin-top:8px;line-height:1.7}
+.visitGrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.visitCol p{font-size:.88rem;margin-bottom:12px}
+.visitCol h4{font-size:.9rem;margin-bottom:8px}
+.addr{font-family:'Courier New',Courier,monospace;font-size:.84rem;line-height:1.8}
+.hoursBox{background:var(--ink);color:var(--panel);border-radius:3px;padding:14px 16px;font-family:'Courier New',Courier,monospace;font-size:.74rem;line-height:1.9}
+.hoursBox b{color:var(--base)}
+blockquote{font-size:1.05rem;font-style:italic;line-height:1.6;border-left:3px solid var(--malt);padding-left:16px;margin:10px 0}
+blockquote .who{display:block;font-size:.78rem;font-style:normal;color:var(--muted);margin-top:10px}
+footer{background:var(--ink);color:#c9a24b;padding:46px 0 56px;font-size:.86rem}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:26px}
+footer h4{color:var(--base);font-weight:normal;margin-bottom:10px;font-size:.95rem}
+footer p{margin-bottom:10px;line-height:1.8}
+footer a{color:var(--base)}
+.colophon{font-family:'Courier New',Courier,monospace;font-size:.72rem;line-height:1.9}
+@media (max-width:900px){
+  .bento{grid-template-columns:1fr}
+  .cell.hero,.cell.tall,.cell.wide,.cell.full{grid-column:span 1;grid-row:span 1}
+  .flightGrid,.brewGrid,.visitGrid{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .cell{padding:20px}
+  footer .wrap{grid-template-columns:1fr}
+  .beerBtns{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg class="brandMark" viewBox="0 0 20 22" aria-hidden="true"><rect x="2" y="6" width="16" height="14" fill="#d9b25f" opacity="0.3"/><path d="M2 6 A8 4 0 0 1 18 6 Z" fill="#d9b25f" opacity="0.5"/><line x1="6" y1="8" x2="6" y2="18" stroke="#d9b25f" stroke-width="1"/><line x1="10" y1="8" x2="10" y2="18" stroke="#d9b25f" stroke-width="1"/><line x1="14" y1="8" x2="14" y2="18" stroke="#d9b25f" stroke-width="1"/></svg>
+      The Grain <span>Tavern</span>
+    </a>
+    <nav>
+      <a href="#elevator">The Elevator</a>
+      <a href="#brews">The Brews</a>
+      <a href="#flight">The Flight</a>
+      <a href="#events">Events</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </div>
+</header>
+
+<main class="bento wrap">
+  <section class="cell dark hero" id="top">
+    <p class="kicker">Buffalo, New York · est. 1903 · the silos are the walls</p>
+    <h1>The silos are the walls. <em>The pit is the floor.</em></h1>
+    <p class="sub">A beer hall in a converted grain elevator. Ten beers on tap, four in a flight, and a receiving pit you can stand in.</p>
+    <div class="cta">
+      <a class="btn inv" href="#flight">Build a flight</a>
+      <a class="btn ghost inv" href="#brews">See the brews</a>
+    </div>
+    <div class="siloFig" id="siloFig"></div>
+  </section>
+
+  <section class="cell panel tall" id="elevator">
+    <h2><span class="no">No. 01 — The Elevator</span>1903, and the grain</h2>
+    <div class="prose">
+      <p>Built in 1903 as grain elevator No. 4, the building held two million bushels at its peak. The grain came in by rail, dropped into the receiving pit at the bottom, and climbed the leg to the headhouse, where it was weighed, sorted, and sent up into the silos to wait.</p>
+      <p>The silos are the walls now. Four of them, cleaned out and kept: the corrugated steel, the dust, the smell of the grain that never quite leaves. The headhouse is the bar. The receiving pit — four metres deep, where the grain first landed — is the floor, and half the seating is down in it.</p>
+      <p>The tavern opened in 2019. The beer is brewed two blocks away at the Buffalo Grain Brewery, in the same grain that once filled this building. The circle is not accidental; the brewer's grandfather worked the elevator.</p>
+    </div>
+    <dl class="miniFacts">
+      <div><dt>BUILT</dt><dd>1903, as elevator No. 4</dd></div>
+      <div><dt>CAPACITY</dt><dd>2 million bushels, at peak</dd></div>
+      <div><dt>SILOS</dt><dd>4, kept. The walls are the silos</dd></div>
+      <div><dt>TAVERN</dt><dd>2019. The pit is the floor</dd></div>
+    </dl>
+  </section>
+
+  <section class="cell base wide" id="brews">
+    <h2><span class="no">No. 02 — The Brews</span>Ten beers, two blocks away</h2>
+    <div class="brewGrid" id="brewGrid"></div>
+    <p class="cellNote">Ten beers, brewed two blocks away at the Buffalo Grain Brewery, in the same grain that once filled this building. The tap list changes when the grain does. ABV and IBU are printed on the pump clip; the price is printed on your palm.</p>
+  </section>
+
+  <section class="cell panel" id="events">
+    <h2><span class="no">No. 03 — Events</span>Dates</h2>
+    <ul class="eventList" id="eventList"></ul>
+    <p class="cellNote">The long table seats forty. The music is free. The pit is always open.</p>
+  </section>
+
+  <section class="cell dark full" id="flight">
+    <h2><span class="no">No. 04 — The Flight</span>Four glasses, one paddle</h2>
+    <div class="flightGrid">
+      <div>
+        <div class="beerBtns" id="beerBtns"></div>
+        <div class="flightActions">
+          <button class="btn inv" id="clearBtn" type="button">Clear the paddle</button>
+        </div>
+        <p class="flightHint" id="flightHint">Pick four. The paddle holds four and only four.</p>
+      </div>
+      <div>
+        <div class="paddleFig" id="paddleFig"></div>
+        <div class="flightPrice" id="flightPrice">Pick four glasses — $4.50 for four</div>
+        <p class="flightNote" id="flightNote">A flight of nothing yet — the paddle is empty.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cell base wide" id="visit">
+    <h2><span class="no">No. 05 — Visit</span>Childs Street, Buffalo</h2>
+    <div class="visitGrid">
+      <div class="visitCol">
+        <h4>The tavern</h4>
+        <p class="addr">The Grain Tavern<br>85 Childs Street<br>Buffalo, NY 14202<br>+1 716 555 0143</p>
+        <h4 style="margin-top:16px">Getting here</h4>
+        <p>Street parking on Childs; the lot behind the elevator is free after 18:00. The Metro Rail stops at Canalside, ten minutes on foot. Look for the grain leg and the red door.</p>
+      </div>
+      <div class="visitCol">
+        <h4>Hours</h4>
+        <div class="hoursBox">
+          <b>THE TAVERN</b><br>
+          TUE–SUN 16:00–23:00<br>
+          CLOSED MONDAY — THE SILOS REST<br>
+          KITCHEN 17:00–22:00<br>
+          THE PIT IS ALWAYS OPEN
+        </div>
+        <h4 style="margin-top:16px">Contact</h4>
+        <p class="addr">pit@graintavern.com<br>+1 716 555 0143<br>@graintavern</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cell panel" id="pit">
+    <h2><span class="no">No. 06 — The Pit</span>The house rule</h2>
+    <blockquote>
+      "The floor is the old receiving pit. You are standing where the grain came in."
+      <span class="who">— painted above the bar, in the headhouse</span>
+    </blockquote>
+    <p style="font-size:.88rem;margin-top:14px">The pit is four metres deep and now holds the bar. The stools are where the rail cars used to stop. The grain never quite leaves.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>The Grain Tavern</h4>
+      <p>85 Childs Street<br>Buffalo, NY 14202<br>+1 716 555 0143</p>
+    </div>
+    <div>
+      <h4>Hours</h4>
+      <p>Tue–Sun 16:00–23:00<br>Closed Monday<br>Kitchen 17:00–22:00</p>
+    </div>
+    <div class="colophon">
+      <p>Set in Georgia bold and Courier New. The elevator is drawn in inline SVG; the paddle is a function of the beers you pick.</p>
+      <p>© 2027 The Grain Tavern. The grain never quite leaves.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- data ---------- */
+  var BEERS = [
+    {no:'01', name:'The Receiving Pit', style:'American Pale Ale', abv:5.2, ibu:35, price:6, color:'#d98a2b'},
+    {no:'02', name:'Silo No. 1', style:'Golden Lager', abv:4.8, ibu:18, price:5.5, color:'#e8c86a'},
+    {no:'03', name:'Headhouse Ale', style:'Amber Ale', abv:5.8, ibu:28, price:6, color:'#b86a2a'},
+    {no:'04', name:'The Grain Scoop', style:'Hefeweizen', abv:5.0, ibu:12, price:6, color:'#e0b84a'},
+    {no:'05', name:'Elevator Leg', style:'IPA', abv:6.5, ibu:55, price:7, color:'#d9722c'},
+    {no:'06', name:'The Pit Master', style:'Stout', abv:6.0, ibu:40, price:7, color:'#2a1a12'},
+    {no:'07', name:'Buffalo Grain', style:'Brown Ale', abv:5.5, ibu:25, price:6, color:'#6b3a1a'},
+    {no:'08', name:'The Elevator Boy', style:'Kölsch', abv:4.6, ibu:20, price:5.5, color:'#f0e0a0'},
+    {no:'09', name:'North Slot', style:'Session IPA', abv:4.2, ibu:30, price:5.5, color:'#e8b84a'},
+    {no:'10', name:'The Last Bushel', style:'Barleywine', abv:9.0, ibu:45, price:8, color:'#a85c1a'}
+  ];
+  var EVENTS = [
+    {date:'FRI 16 JAN', name:'Live music: The Elevator Boys', desc:'Bluegrass, 21:00. Free.'},
+    {date:'SAT 24 JAN', name:'Tap takeover: Buffalo Grain Brewery', desc:'All ten beers, all day. The brewers pour.'},
+    {date:'FRI 13 FEB', name:'Live music: The Pit Band', desc:'Blues, 21:00. Free.'},
+    {date:'SAT 28 FEB', name:'The Long Table', desc:'A five-course beer dinner, $65. Forty seats.'},
+    {date:'FRI 13 MAR', name:'Tap takeover: the silo series', desc:'Four silos, four beers, all day.'}
+  ];
+
+  /* ---------- hero silo cross-section ---------- */
+  function siloSVG(){
+    var s = '<svg viewBox="0 0 600 320" role="img" aria-label="A cross-section of grain elevator number four: four silos, a headhouse, and the receiving pit that is now the bar.">';
+    s += '<text x="300" y="22" text-anchor="middle" font-size="10" font-weight="bold" fill="#d9b25f" letter-spacing="2">GRAIN ELEVATOR No. 4 — CROSS-SECTION</text>';
+    s += '<path d="M50 44 L300 24 L550 44 Z" fill="#d9b25f" opacity="0.25"/>';
+    s += '<rect x="50" y="44" width="500" height="46" fill="#d9b25f" opacity="0.18" stroke="#d9b25f" stroke-width="1.5"/>';
+    s += '<rect x="280" y="8" width="40" height="16" fill="#d9b25f" opacity="0.3" stroke="#d9b25f" stroke-width="1"/>';
+    s += '<text x="300" y="72" text-anchor="middle" font-size="8" fill="#d9b25f" letter-spacing="1">HEADHOUSE</text>';
+    var silos = [70,190,310,430];
+    silos.forEach(function(x,i){
+      s += '<path d="M'+x+' 90 A50 26 0 0 1 '+(x+100)+' 90 Z" fill="#d9b25f" opacity="0.22" stroke="#d9b25f" stroke-width="1.5"/>';
+      s += '<rect x="'+x+'" y="90" width="100" height="160" fill="#d9b25f" opacity="0.12" stroke="#d9b25f" stroke-width="1.5"/>';
+      [25,50,75].forEach(function(dx){
+        s += '<line x1="'+(x+dx)+'" y1="96" x2="'+(x+dx)+'" y2="244" stroke="#d9b25f" stroke-width="0.6" opacity="0.3"/>';
+      });
+      s += '<text x="'+(x+50)+'" y="240" text-anchor="middle" font-size="7" fill="#d9b25f">SILO '+(i+1)+'</text>';
+    });
+    s += '<line x1="300" y1="90" x2="300" y2="270" stroke="#c9a24b" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.7"/>';
+    s += '<path d="M240 250 L262 300 L338 300 L360 250 Z" fill="#c9a24b" opacity="0.5" stroke="#d9b25f" stroke-width="1.5"/>';
+    [[275,285],[290,292],[305,282],[320,290],[285,275],[310,272],[300,296],[270,296]].forEach(function(d){
+      s += '<circle cx="'+d[0]+'" cy="'+d[1]+'" r="1.6" fill="#f2ecd9" opacity="0.7"/>';
+    });
+    s += '<rect x="250" y="268" width="100" height="8" fill="#8a6f4d"/>';
+    s += '<circle cx="272" cy="290" r="6" fill="none" stroke="#d9b25f" stroke-width="1.5"/><line x1="272" y1="296" x2="272" y2="302" stroke="#d9b25f" stroke-width="1.5"/>';
+    s += '<circle cx="328" cy="290" r="6" fill="none" stroke="#d9b25f" stroke-width="1.5"/><line x1="328" y1="296" x2="328" y2="302" stroke="#d9b25f" stroke-width="1.5"/>';
+    s += '<text x="300" y="314" text-anchor="middle" font-size="7" fill="#d9b25f" letter-spacing="1">THE PIT IS NOW THE BAR</text>';
+    s += '<text x="60" y="300" font-size="7" fill="#8a6f4d">THE FLOOR IS THE OLD RECEIVING PIT</text>';
+    s += '</svg>';
+    return s;
+  }
+  document.getElementById('siloFig').innerHTML = siloSVG();
+
+  /* ---------- brew list ---------- */
+  function brewItem(b){
+    return '<li><span class="brewNo">'+b.no+'</span>' +
+      '<span class="brewMain"><span class="brewName">'+b.name+'</span>' +
+      '<span class="brewStyle">'+b.style+' · '+b.abv.toFixed(1)+'% · '+b.ibu+' IBU</span></span>' +
+      '<span class="brewPrice">$'+b.price.toFixed(2)+'</span></li>';
+  }
+  document.getElementById('brewGrid').innerHTML =
+    '<ul class="brewList">' + BEERS.slice(0,5).map(brewItem).join('') + '</ul>' +
+    '<ul class="brewList">' + BEERS.slice(5).map(brewItem).join('') + '</ul>';
+
+  /* ---------- events ---------- */
+  document.getElementById('eventList').innerHTML = EVENTS.map(function(ev){
+    return '<li><span class="evDate">'+ev.date+'</span><span class="evName">'+ev.name+'</span><span class="evDesc">'+ev.desc+'</span></li>';
+  }).join('');
+
+  /* ---------- flight builder ---------- */
+  var selected = [];
+  var beerBtns = document.getElementById('beerBtns');
+  var paddleFig = document.getElementById('paddleFig');
+  var flightPrice = document.getElementById('flightPrice');
+  var flightNote = document.getElementById('flightNote');
+  var flightHint = document.getElementById('flightHint');
+  var clearBtn = document.getElementById('clearBtn');
+
+  function glassSVG(cx, beer){
+    var s = '<g transform="translate('+cx+',0)">';
+    s += '<path d="M-17 30 L17 30 L13 100 L-13 100 Z" fill="rgba(240,233,216,0.08)" stroke="#d9b25f" stroke-width="1.5"/>';
+    s += '<path d="M-15.2 48 L15.2 48 L13 100 L-13 100 Z" fill="'+beer.color+'"/>';
+    s += '<path d="M-15.2 48 L15.2 48 L14.6 40 Q10 36 6 40 Q2 36 -2 40 Q-6 36 -10 40 Q-14 36 -14.6 40 Z" fill="#f0e9d8"/>';
+    s += '<line x1="-11" y1="34" x2="-9" y2="96" stroke="#f0e9d8" stroke-width="1" opacity="0.25"/>';
+    s += '<text x="0" y="116" text-anchor="middle" font-size="7" fill="#d9b25f">'+beer.no+'</text>';
+    return s + '</g>';
+  }
+  function emptyGlassSVG(cx){
+    return '<g transform="translate('+cx+',0)" opacity="0.4">' +
+      '<path d="M-17 30 L17 30 L13 100 L-13 100 Z" fill="none" stroke="#d9b25f" stroke-width="1.2" stroke-dasharray="4 3"/>' +
+      '<text x="0" y="116" text-anchor="middle" font-size="7" fill="#d9b25f">—</text></g>';
+  }
+  function paddleSVG(){
+    var s = '<svg viewBox="0 0 500 150" role="img" aria-label="A wooden paddle with four glasses, filled with the beers you picked.">';
+    s += '<rect x="20" y="104" width="420" height="14" rx="3" fill="#8a6f4d"/>';
+    s += '<rect x="20" y="104" width="420" height="4" fill="#a8895f"/>';
+    s += '<rect x="440" y="106" width="46" height="10" rx="3" fill="#6b5a3a"/>';
+    s += '<circle cx="470" cy="111" r="3" fill="#3a2f1d"/>';
+    for(var i=0;i<4;i++){
+      var cx = 70 + i*100;
+      s += selected[i] ? glassSVG(cx, selected[i]) : emptyGlassSVG(cx);
+    }
+    s += '<text x="250" y="140" text-anchor="middle" font-size="8" fill="#d9b25f" letter-spacing="1">THE GRAIN TAVERN — FLIGHT PADDLE</text>';
+    return s + '</svg>';
+  }
+  function hasStyle(styles, s){
+    return styles.some(function(x){ return x.toLowerCase().indexOf(s) !== -1; });
+  }
+  function flightNoteText(beers){
+    if(beers.length === 0){ return 'A flight of nothing yet — the paddle is empty.'; }
+    var styles = beers.map(function(b){ return b.style; });
+    var list = styles.length === 1 ? styles[0] : styles.slice(0,-1).join(', ') + ' and ' + styles[styles.length-1];
+    var comment = 'from the pit to the headhouse.';
+    if(hasStyle(styles,'barleywine')){ comment = 'the last bushel is in there.'; }
+    else if(hasStyle(styles,'stout') && hasStyle(styles,'brown')){ comment = 'it starts dark and ends darker.'; }
+    else if(hasStyle(styles,'ipa')){ comment = 'it bites back.'; }
+    else if(beers.length === 4 && beers.every(function(b){ return b.abv < 5.2; })){ comment = 'a light flight — the grain, unburnt.'; }
+    else if(hasStyle(styles,'hefe') || hasStyle(styles,'kölsch')){ comment = 'the grain, unburnt.'; }
+    return 'A flight of ' + list + ' — ' + comment;
+  }
+  function flightPriceText(n){
+    if(n === 0){ return 'Pick four glasses — $4.50 for four'; }
+    if(n === 4){ return '$4.50 for four'; }
+    return '$' + (n*1.5).toFixed(2) + ' for ' + n + ' — four for $4.50';
+  }
+  function renderFlight(){
+    paddleFig.innerHTML = paddleSVG();
+    flightPrice.textContent = flightPriceText(selected.length);
+    flightNote.textContent = flightNoteText(selected);
+    var btns = beerBtns.querySelectorAll('.beerBtn');
+    for(var i=0;i<btns.length;i++){
+      var on = selected.some(function(b){ return b.no === btns[i].getAttribute('data-no'); });
+      btns[i].classList.toggle('sel', on);
+    }
+  }
+  BEERS.forEach(function(b){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'beerBtn';
+    btn.setAttribute('data-no', b.no);
+    btn.innerHTML = '<span class="bn">'+b.no+' · '+b.name+'</span><span class="bs">'+b.style+' · '+b.abv.toFixed(1)+'%</span>';
+    btn.addEventListener('click', function(){
+      var idx = -1;
+      for(var i=0;i<selected.length;i++){ if(selected[i].no === b.no){ idx = i; break; } }
+      if(idx >= 0){
+        selected.splice(idx,1);
+        flightHint.textContent = 'Pick four. The paddle holds four and only four.';
+      } else if(selected.length >= 4){
+        flightHint.textContent = 'Four glasses — the paddle only holds four. Clear one first.';
+        flightHint.style.color = '#e8c86a';
+        setTimeout(function(){ flightHint.style.color = ''; }, 1600);
+        return;
+      } else {
+        selected.push(b);
+        flightHint.textContent = selected.length === 4 ? 'Four glasses. The paddle is full; the price is the deal.' : 'Pick four. The paddle holds four and only four.';
+      }
+      renderFlight();
+    });
+    beerBtns.appendChild(btn);
+  });
+  clearBtn.addEventListener('click', function(){
+    selected = [];
+    flightHint.textContent = 'Pick four. The paddle holds four and only four.';
+    renderFlight();
+  });
+  renderFlight();
+})();
+</script>
+</body>
+</html>

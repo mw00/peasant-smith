@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Nine — Bakery at the Cable-Car Station, Bernese Oberland</title>
+<style>
+:root{
+  --base:#a8c8d8; --panel:#b8d4e0; --panel2:#c4dde8; --line:#8aa8b8;
+  --ink:#f2f4f5; --rock:#4a4642; --rock2:#5a5652; --muted:#4f5f68;
+  --cable:#c1443c; --cable2:#9c2f26; --cableLight:#e88a7a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--base); color:var(--rock);
+  font-family:Georgia,'Times New Roman',serif;
+  line-height:1.75; overflow-x:clip; overflow-wrap:break-word;
+}
+svg{display:block;max-width:100%;height:auto}
+svg text{font-family:'Courier New',Courier,monospace}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+a{color:var(--cable2)}
+.masthead{background:var(--rock);border-bottom:4px solid var(--cable)}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;padding-top:14px;padding-bottom:12px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:1.15rem;letter-spacing:3px;color:var(--ink);text-decoration:none;text-transform:uppercase}
+.brand span{color:var(--cableLight)}
+.brandMark{width:26px;height:22px;flex:none}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto}
+nav a{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:#c4dde8;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover{color:var(--ink);border-bottom-color:var(--cableLight)}
+.hero{padding:64px 0 0;border-bottom:1px solid var(--line)}
+.kicker{font-family:'Courier New',Courier,monospace;font-size:.76rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-family:Arial,Helvetica,sans-serif;font-weight:bold;text-transform:uppercase;font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.02;letter-spacing:-1px;color:var(--rock);max-width:22ch}
+.hero h1 em{font-style:normal;color:var(--cable2)}
+.hero .sub{margin-top:20px;max-width:54ch;color:var(--muted);font-size:1.05rem}
+.hero .cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font-family:'Courier New',Courier,monospace;font-size:.88rem;background:var(--cable);color:var(--ink);border:1px solid var(--cable);padding:12px 22px;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn:hover{background:var(--cable2);border-color:var(--cable2)}
+.btn.ghost{background:transparent;color:var(--rock);border-color:var(--rock)}
+.btn.ghost:hover{background:var(--rock);color:var(--ink)}
+.profileFig{margin-top:42px}
+.profileFig svg{width:100%;border:1px solid var(--line);border-radius:3px;background:var(--panel)}
+.cap{font-family:'Courier New',Courier,monospace;font-size:.74rem;color:var(--muted);text-align:center;margin:12px 0 34px;line-height:1.6}
+section{padding:80px 0;border-bottom:1px solid var(--line)}
+h2{font-family:Arial,Helvetica,sans-serif;font-weight:bold;text-transform:uppercase;letter-spacing:-.3px;font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.1;margin-bottom:14px;color:var(--rock)}
+h2 .no{display:block;font-family:'Courier New',Courier,monospace;font-weight:normal;font-size:.78rem;color:var(--cable2);margin-bottom:8px;letter-spacing:1px}
+.lede{color:var(--muted);max-width:64ch;margin-bottom:32px}
+.prose p{margin-bottom:18px;max-width:66ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}
+.facts div{background:var(--panel);padding:14px 16px}
+.facts dt{font-family:'Courier New',Courier,monospace;font-size:.7rem;color:var(--cable2);margin-bottom:4px;letter-spacing:.5px}
+.facts dd{font-size:.92rem;color:var(--rock)}
+.altControls{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:22px;margin-bottom:20px}
+.altSlider{width:100%;-webkit-appearance:none;appearance:none;height:6px;background:var(--line);border-radius:3px;outline:none;cursor:pointer}
+.altSlider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--cable);border:3px solid var(--ink);cursor:pointer;box-shadow:0 0 0 1px var(--cable2)}
+.altSlider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--cable);border:3px solid var(--ink);cursor:pointer;box-shadow:0 0 0 1px var(--cable2)}
+.altSlider:focus{outline:2px solid var(--cable2);outline-offset:4px}
+.altReadout{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:16px;font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--rock)}
+.altReadout b{color:var(--cable2);font-size:1.05rem}
+.altBand{font-family:Arial,Helvetica,sans-serif;font-weight:bold;text-transform:uppercase;letter-spacing:1px;color:var(--rock);font-size:1rem;margin-top:14px}
+.altCopy{font-style:italic;color:var(--muted);margin-top:4px;font-size:.95rem}
+.altProfile{margin-top:20px}
+.altProfile svg{width:100%;border:1px solid var(--line);background:var(--panel)}
+.menuHead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;margin:26px 0 4px}
+.menuHead h3{font-family:Arial,Helvetica,sans-serif;font-weight:bold;text-transform:uppercase;font-size:1rem;letter-spacing:.5px}
+.menuCount{font-family:'Courier New',Courier,monospace;font-size:.74rem;color:var(--muted)}
+.menuGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.menuItem{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.95rem;animation:itemIn .3s ease}
+@keyframes itemIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.menuItem .mName{color:var(--rock)}
+.menuItem .band{display:block;font-family:'Courier New',Courier,monospace;font-size:.64rem;color:var(--muted);margin-top:1px}
+.menuItem .dots{flex:1;border-bottom:1px dotted var(--muted)}
+.menuItem .price{font-family:'Courier New',Courier,monospace;color:var(--cable2);font-weight:bold;white-space:nowrap}
+.menuEmpty{font-style:italic;color:var(--muted);padding:20px 0}
+.climbGrid{display:grid;grid-template-columns:1.3fr 1fr;gap:26px;align-items:start}
+.climbList{list-style:none}
+.climbList li{display:grid;grid-template-columns:56px 70px 1fr;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line);align-items:baseline}
+.cTime{font-family:'Courier New',Courier,monospace;font-size:.85rem;color:var(--cable2);font-weight:bold}
+.cAlt{font-family:'Courier New',Courier,monospace;font-size:.78rem;color:var(--muted)}
+.cName{font-size:.98rem;color:var(--rock)}
+.cNote{grid-column:3;font-size:.84rem;color:var(--muted);font-style:italic;margin-top:2px}
+.hoursBox{background:var(--rock);color:var(--ink);border-radius:3px;padding:16px 18px;font-family:'Courier New',Courier,monospace;font-size:.78rem;line-height:1.9}
+.hoursBox b{color:var(--cableLight)}
+.seasonGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.seasonCard{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:20px}
+.seasonCard h3{font-family:Arial,Helvetica,sans-serif;font-weight:bold;text-transform:uppercase;font-size:.95rem;letter-spacing:.5px;margin-bottom:8px}
+.seasonCard p{font-size:.9rem;color:var(--muted)}
+footer{background:var(--rock);color:#c4dde8;padding:46px 0 56px;font-size:.86rem}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:26px}
+footer h4{color:var(--cableLight);font-weight:normal;margin-bottom:10px;font-size:.95rem}
+footer p{margin-bottom:10px;line-height:1.8}
+footer a{color:var(--cableLight)}
+.colophon{font-family:'Courier New',Courier,monospace;font-size:.72rem;line-height:1.9}
+@media (max-width:900px){
+  .menuGrid,.climbGrid,.seasonGrid{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  section{padding:58px 0}
+  .hero{padding:46px 0 44px}
+  footer .wrap{grid-template-columns:1fr}
+  .climbList li{grid-template-columns:48px 60px 1fr}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg class="brandMark" viewBox="0 0 26 22" aria-hidden="true"><line x1="13" y1="0" x2="13" y2="5" stroke="#c4dde8" stroke-width="1.5"/><rect x="4" y="5" width="18" height="13" rx="2" fill="#c1443c" stroke="#f2f4f5" stroke-width="1.2"/><line x1="4" y1="11" x2="22" y2="11" stroke="#f2f4f5" stroke-width="1.2"/><line x1="13" y1="5" x2="13" y2="18" stroke="#f2f4f5" stroke-width="1"/></svg>
+      Cloud <span>Nine</span>
+    </a>
+    <nav>
+      <a href="#station">The Station</a>
+      <a href="#menu">The Menu</a>
+      <a href="#climb">The Climb</a>
+      <a href="#hours">Hours</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="kicker">Cloud Nine Station · Bernese Oberland · 2,000 m</p>
+    <h1>Baked at the top <em>of the lift.</em></h1>
+    <p class="sub">A bakery at the Cloud Nine cable-car station. The menu changes with the altitude, because the wind does.</p>
+    <div class="cta">
+      <a class="btn" href="#menu">See the menu</a>
+      <a class="btn ghost" href="#climb">Ride the line</a>
+    </div>
+    <div class="profileFig" id="heroProfile"></div>
+    <p class="cap">The line, from the valley at 1,200 metres to the summit at 3,100. Five stations, eleven minutes, and a bakery that gets smaller as it gets higher.</p>
+  </div>
+</section>
+
+<section id="station">
+  <div class="wrap">
+    <h2><span class="no">No. 01 — The Station</span>The cable car, the view, the queue</h2>
+    <p class="lede">Cloud Nine is a station on a line that was built for the glacier and ended up with a bakery. The queue is part of the experience; the view is the rest of it.</p>
+    <div class="prose">
+      <p>The line climbs 1,900 metres in 2.4 kilometres, in eleven minutes, in two cars that pass each other at the mid station. The valley car leaves at 08:00 with the bread still warm from the night shift; the summit car leaves at 08:44 with the first strudel of the day wrapped in paper and tied with string.</p>
+      <p>The station itself is a concrete box with a glass wall facing the glacier and a wooden counter facing the queue. The bakery is four metres by six. The oven is the size of a small car, and it is the only thing on the mountain that is always warm. The queue forms at 08:20, before the first tourist car, because the regulars know what time the strudel comes out.</p>
+      <p>The view does the rest. From the counter you can see the glacier, the valley, and — on a clear morning, which is to say most mornings — the whole argument between the two. The bakery sells what the wind allows, and the wind has opinions.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>THE LINE</dt><dd>2.4 km · 11 minutes · 1,900 m of climb · two cars, passing at the mid station</dd></div>
+      <div><dt>THE STATION</dt><dd>2,000 m · a concrete box, a glass wall, a wooden counter</dd></div>
+      <div><dt>THE BAKERY</dt><dd>4 m × 6 m · one oven · one counter · one rule about the wind</dd></div>
+      <div><dt>THE QUEUE</dt><dd>forms at 08:20 · the regulars know the strudel time</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <h2><span class="no">No. 02 — The Menu</span>The menu is a function of the altitude</h2>
+    <p class="lede">Move the slider from the valley to the summit. The menu items appear and disappear with the altitude, the profile follows the car, and the temperature drops six degrees for every thousand metres.</p>
+    <div class="altControls">
+      <input type="range" class="altSlider" id="altSlider" min="1200" max="3100" step="50" value="2000" aria-label="Altitude in metres, from 1,200 to 3,100">
+      <div class="altReadout">
+        <span>ALTITUDE <b id="altValue">2,000 m</b></span>
+        <span>TEMPERATURE <b id="tempValue">13.2°C</b></span>
+        <span>WIND <b id="windValue">18 km/h</b></span>
+      </div>
+      <div class="altBand" id="altBand">Cloud Nine</div>
+      <p class="altCopy" id="altCopy">Hot drinks and strudel. The strudel is the point; everything else is a reason to stand in the queue.</p>
+      <div class="altProfile" id="altProfile"></div>
+    </div>
+    <div class="menuHead">
+      <h3>What the wind allows</h3>
+      <span class="menuCount" id="menuCount"></span>
+    </div>
+    <div class="menuGrid" id="menuGrid"></div>
+  </div>
+</section>
+
+<section id="climb">
+  <div class="wrap">
+    <h2><span class="no">No. 03 — The Climb</span>The route, the stations, the times</h2>
+    <p class="lede">Up in five stops, down in four. The last car leaves the summit at 17:40, and the bakery closes when it does.</p>
+    <div class="climbGrid">
+      <div>
+        <h4 style="font-family:Arial,Helvetica,sans-serif;font-weight:bold;text-transform:uppercase;font-size:.95rem;letter-spacing:.5px;margin:0 0 10px">Up, in five stops</h4>
+        <ul class="climbList">
+          <li><span class="cTime">08:00</span><span class="cAlt">1,200 m</span><span class="cName">Valley station</span><span class="cNote">The first car leaves with the bread still warm.</span></li>
+          <li><span class="cTime">08:11</span><span class="cAlt">1,600 m</span><span class="cName">Mid station</span><span class="cNote">Six minutes up. The queue is already forming.</span></li>
+          <li><span class="cTime">08:22</span><span class="cAlt">2,000 m</span><span class="cName">Cloud Nine</span><span class="cNote">The bakery opens. The strudel is out at 08:30.</span></li>
+          <li><span class="cTime">08:33</span><span class="cAlt">2,600 m</span><span class="cName">Glacier</span><span class="cNote">The wind picks up. The menu picks down.</span></li>
+          <li><span class="cTime">08:44</span><span class="cAlt">3,100 m</span><span class="cName">Summit</span><span class="cNote">Eleven minutes from the valley. The whole morning in one ride.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-family:Arial,Helvetica,sans-serif;font-weight:bold;text-transform:uppercase;font-size:.95rem;letter-spacing:.5px;margin:0 0 10px">The return</h4>
+        <ul class="climbList">
+          <li><span class="cTime">16:50</span><span class="cAlt">3,100 m</span><span class="cName">Last summit car</span><span class="cNote">The summit is quiet by four. The bakery starts closing.</span></li>
+          <li><span class="cTime">17:40</span><span class="cAlt">1,200 m</span><span class="cName">Last valley car</span><span class="cNote">The last car down. The ovens go off. The mountain keeps the rest.</span></li>
+        </ul>
+        <div class="hoursBox" style="margin-top:20px">
+          <b>THE LINE</b><br>
+          EVERY 11 MINUTES, 08:00–17:40<br>
+          TWO CARS, PASSING AT THE MID STATION<br>
+          THE LAST CAR DOWN IS AT 17:40<br>
+          THE BAKERY CLOSES WHEN IT DOES
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hours">
+  <div class="wrap">
+    <h2><span class="no">No. 04 — Hours</span>Seasonal, like everything up here</h2>
+    <p class="lede">The line is weather-dependent. The mountain decides; the bakery just bakes what it can.</p>
+    <div class="seasonGrid">
+      <div class="seasonCard">
+        <h3>Summer · mid-June to mid-October</h3>
+        <p>The line runs daily, 08:00–17:40. The bakery opens 08:30–17:00. The strudel is out at 08:30 and gone by 11:00. The queue is longest on Sundays, when the valley comes up for the view.</p>
+      </div>
+      <div class="seasonCard">
+        <h3>Winter · mid-October to mid-June</h3>
+        <p>The line runs for the skiers, 08:30–16:30. The bakery opens for the first car and closes with the last. On Saturdays, when the snow is good, the strudel comes out at 09:00 and the regulars are already in the queue.</p>
+      </div>
+    </div>
+    <div class="prose" style="margin-top:26px">
+      <p>The mountain decides. If the wind closes the line, the bakery closes with it, and the strudel stays in the oven. If the cloud sits on the summit, the view is the cloud, and the cloud is worth the ride. The bakery has never once apologised for the weather, and it is not going to start.</p>
+    </div>
+  </div>
+</section>
+
+<footer id="visit">
+  <div class="wrap">
+    <div>
+      <h4>Cloud Nine</h4>
+      <p>Cloud Nine Station<br>Gündlischwand, 3815 Lütschine<br>Bernese Oberland, Switzerland</p>
+    </div>
+    <div>
+      <h4>Hours</h4>
+      <p>Line 08:00–17:40 · Bakery 08:30–17:00<br>Summer daily · winter for the skiers<br>The mountain decides</p>
+      <p>+41 33 555 01 84<br>station@cloudnine.ch</p>
+    </div>
+    <div class="colophon">
+      <p>Set in Arial, Georgia, and Courier New. The line is drawn in inline SVG; the menu is a function of the altitude.</p>
+      <p>© 2027 Cloud Nine. The wind is not responsible for the strudel.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var STATIONS = [
+    {alt:1200, name:'Valley', note:'The village. The bread is still warm.'},
+    {alt:1600, name:'Mid', note:'Six minutes up. The queue is already forming.'},
+    {alt:2000, name:'Cloud Nine', note:'The bakery. The strudel is out at 08:30.'},
+    {alt:2600, name:'Glacier', note:'The wind picks up. The menu picks down.'},
+    {alt:3100, name:'Summit', note:'Eleven minutes from the valley. The whole morning in one ride.'}
+  ];
+  var ITEMS = [
+    {name:'Mountain bread, cultured butter', price:'6', min:1200, max:2000, band:'the bakery'},
+    {name:'Alpine croissant, hazelnut', price:'7', min:1200, max:1800, band:'the bakery'},
+    {name:'Rye sourdough, 24-hour', price:'8', min:1200, max:1600, band:'the bakery'},
+    {name:'Muesli, yogurt, honey', price:'8', min:1200, max:1600, band:'the bakery'},
+    {name:'Apple strudel, cinnamon', price:'9', min:1200, max:3100, band:'every band'},
+    {name:'Hot chocolate, thick', price:'6', min:1200, max:3100, band:'every band'},
+    {name:'Coffee, valley roaster', price:'4.50', min:1200, max:3100, band:'every band'},
+    {name:'Alpine herb tea', price:'5', min:1600, max:2600, band:'the climb'}
+  ];
+  var BANDS = [
+    {alt:1200, label:'The valley bakery', copy:'The full bakery. The queue is inside, the bread is warm, and the car leaves every eleven minutes.'},
+    {alt:1600, label:'The mid station', copy:'The bakery shrinks to what the wind allows. The rye and the muesli stay below; the strudel rides.'},
+    {alt:2000, label:'Cloud Nine', copy:'Hot drinks and strudel. The strudel is the point; everything else is a reason to stand in the queue.'},
+    {alt:2600, label:'The glacier', copy:'The wind picks up. The menu picks down. What is left is what the wind cannot take.'},
+    {alt:3100, label:'The summit', copy:'Only what survives the wind: strudel, hot chocolate, coffee. The view does the rest.'}
+  ];
+
+  function tempAt(alt){ return 18 - 6*(alt-1200)/1000; }
+  function windAt(alt){ return Math.round(6 + (alt-1200)*0.015); }
+  function bandFor(alt){
+    var b = BANDS[0];
+    for(var i=0;i<BANDS.length;i++){ if(alt >= BANDS[i].alt){ b = BANDS[i]; } }
+    return b;
+  }
+  function fmtAlt(alt){ return alt.toLocaleString('en-US'); }
+
+  /* ---------- hero profile (static) ---------- */
+  function heroProfileSVG(){
+    var s = '<svg viewBox="0 0 1000 300" role="img" aria-label="The elevation profile of the Cloud Nine cable-car line, from the valley at 1,200 metres to the summit at 3,100, with five stations and a cable car at Cloud Nine.">';
+    s += '<rect x="0" y="0" width="1000" height="300" fill="#b8d4e0"/>';
+    s += '<g fill="#f2f4f5" opacity="0.75"><ellipse cx="180" cy="50" rx="56" ry="15"/><ellipse cx="220" cy="58" rx="40" ry="11"/><ellipse cx="700" cy="36" rx="64" ry="16"/><ellipse cx="750" cy="44" rx="40" ry="11"/><ellipse cx="450" cy="70" rx="36" ry="10"/></g>';
+    s += '<path d="M0 270 L80 220 L160 235 L260 160 L340 190 L440 100 L520 140 L620 60 L700 100 L780 40 L860 80 L1000 30 L1000 300 L0 300 Z" fill="#4a4642" opacity="0.2"/>';
+    s += '<path d="M440 100 L466 126 L452 120 L440 132 L428 120 L414 126 Z" fill="#f2f4f5" opacity="0.9"/>';
+    s += '<path d="M620 60 L644 84 L632 78 L620 90 L608 78 L596 84 Z" fill="#f2f4f5" opacity="0.9"/>';
+    s += '<path d="M780 40 L802 62 L790 56 L780 68 L770 56 L758 62 Z" fill="#f2f4f5" opacity="0.9"/>';
+    s += '<path d="M860 80 L880 100 L870 94 L860 106 L850 94 L840 100 Z" fill="#f2f4f5" opacity="0.75"/>';
+    s += '<text x="500" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a4642" letter-spacing="2">THE LINE — 2.4 KM · 11 MINUTES · 1,900 M OF CLIMB</text>';
+    s += '<text x="500" y="46" text-anchor="middle" font-size="8" fill="#4f5f68" letter-spacing="1">BERNESE OBERLAND · 18°C AT THE VALLEY · 6.6°C AT THE SUMMIT</text>';
+    s += '<line x1="60" y1="240" x2="940" y2="60" stroke="#c1443c" stroke-width="2" stroke-dasharray="9 6"/>';
+    var st = [
+      {x:60, y:240, label:'VALLEY', sub:'1,200 m'},
+      {x:280, y:195, label:'MID', sub:'1,600 m'},
+      {x:490, y:152, label:'CLOUD NINE', sub:'2,000 m'},
+      {x:700, y:109, label:'GLACIER', sub:'2,600 m'},
+      {x:940, y:60, label:'SUMMIT', sub:'3,100 m'}
+    ];
+    st.forEach(function(s2){
+      var big = s2.label === 'CLOUD NINE';
+      s += '<circle cx="'+s2.x+'" cy="'+s2.y+'" r="'+(big?9:6)+'" fill="#b8d4e0" stroke="#c1443c" stroke-width="'+(big?3:2)+'"/>';
+      s += '<text x="'+s2.x+'" y="'+(s2.y+26)+'" text-anchor="middle" font-size="9" font-weight="bold" fill="#4a4642">'+s2.label+'</text>';
+      s += '<text x="'+s2.x+'" y="'+(s2.y+38)+'" text-anchor="middle" font-size="8" fill="#4f5f68">'+s2.sub+'</text>';
+    });
+    s += '<g fill="#4a4642" opacity="0.7"><path d="M30 268 L40 256 L50 268 Z"/><rect x="33" y="268" width="14" height="10"/><path d="M55 268 L65 258 L75 268 Z"/><rect x="58" y="268" width="14" height="10"/></g>';
+    s += '<g stroke="#4a4642" stroke-width="2"><line x1="940" y1="40" x2="940" y2="52"/><line x1="934" y1="45" x2="946" y2="45"/></g>';
+    s += '<g transform="translate(490,152)"><line x1="0" y1="-16" x2="0" y2="-6" stroke="#4a4642" stroke-width="2"/><rect x="-11" y="-6" width="22" height="15" rx="3" fill="#c1443c" stroke="#f2f4f5" stroke-width="1.5"/><line x1="-11" y1="1" x2="11" y2="1" stroke="#f2f4f5" stroke-width="1.5"/></g>';
+    s += '<g font-size="8" fill="#4f5f68"><line x1="60" y1="288" x2="90" y2="288" stroke="#c1443c" stroke-width="2" stroke-dasharray="7 5"/><text x="98" y="291">cable line</text><circle cx="200" cy="288" r="5" fill="#b8d4e0" stroke="#c1443c" stroke-width="2"/><text x="212" y="291">station</text><path d="M300 288 l6 -10 l6 10 Z" fill="#4a4642" opacity="0.6"/><text x="318" y="291">the mountain</text></g>';
+    s += '</svg>';
+    return s;
+  }
+  document.getElementById('heroProfile').innerHTML = heroProfileSVG();
+
+  /* ---------- interactive altitude profile ---------- */
+  function altPos(alt){
+    return {x: 40 + (alt-1200)/1900*520, y: 210 - (alt-1200)/1900*150};
+  }
+  function altProfileSVG(){
+    var s = '<svg viewBox="0 0 600 260" role="img" aria-label="The elevation profile with the current altitude marked by a cable car.">';
+    s += '<rect x="0" y="0" width="600" height="260" fill="#b8d4e0"/>';
+    s += '<g fill="#f2f4f5" opacity="0.7"><ellipse cx="120" cy="50" rx="40" ry="12"/><ellipse cx="150" cy="56" rx="30" ry="9"/><ellipse cx="450" cy="36" rx="46" ry="13"/><ellipse cx="480" cy="42" rx="28" ry="8"/></g>';
+    s += '<path d="M0 240 L60 200 L120 210 L200 150 L260 170 L340 90 L400 120 L470 60 L520 90 L600 40 L600 260 L0 260 Z" fill="#4a4642" opacity="0.22"/>';
+    s += '<path d="M340 90 L360 110 L350 108 L340 116 L330 106 L320 108 Z" fill="#f2f4f5" opacity="0.85"/>';
+    s += '<path d="M470 60 L488 78 L478 74 L470 82 L462 74 L452 78 Z" fill="#f2f4f5" opacity="0.85"/>';
+    s += '<path d="M520 90 L536 106 L528 102 L520 110 L512 102 L504 106 Z" fill="#f2f4f5" opacity="0.7"/>';
+    s += '<line x1="40" y1="210" x2="560" y2="60" stroke="#c1443c" stroke-width="1.5" stroke-dasharray="7 5"/>';
+    STATIONS.forEach(function(st){
+      var p = altPos(st.alt);
+      var big = st.alt === 2000;
+      s += '<circle cx="'+p.x+'" cy="'+p.y+'" r="'+(big?7:5)+'" fill="#b8d4e0" stroke="#c1443c" stroke-width="'+(big?2.5:2)+'"/>';
+      s += '<text x="'+p.x+'" y="'+(p.y+22)+'" text-anchor="middle" font-size="7.5" fill="#4a4642">'+fmtAlt(st.alt)+' m</text>';
+      if(big){ s += '<text x="'+p.x+'" y="'+(p.y-16)+'" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#9c2f26">CLOUD NINE</text>'; }
+    });
+    s += '<line x1="30" y1="238" x2="570" y2="238" stroke="#4f5f68" stroke-width="1"/>';
+    s += '<text x="30" y="252" font-size="7" fill="#4f5f68">1,200</text>';
+    s += '<text x="570" y="252" text-anchor="end" font-size="7" fill="#4f5f68">3,100</text>';
+    s += '<text x="300" y="252" text-anchor="middle" font-size="7" fill="#4f5f68">ALTITUDE ALONG THE LINE</text>';
+    s += '<g id="altMarker"><line id="altMarkLine" x1="0" y1="0" x2="0" y2="238" stroke="#9c2f26" stroke-width="1" stroke-dasharray="3 3"/><text id="altMarkLabel" x="0" y="-24" text-anchor="middle" font-size="8" font-weight="bold" fill="#9c2f26">2,000 m</text><g id="altCar"><line x1="0" y1="-14" x2="0" y2="-4" stroke="#4a4642" stroke-width="1.5"/><rect x="-9" y="-4" width="18" height="12" rx="2" fill="#c1443c" stroke="#f2f4f5" stroke-width="1"/><line x1="-9" y1="2" x2="9" y2="2" stroke="#f2f4f5" stroke-width="1"/></g></g>';
+    s += '</svg>';
+    return s;
+  }
+  document.getElementById('altProfile').innerHTML = altProfileSVG();
+
+  /* ---------- menu ---------- */
+  var menuGrid = document.getElementById('menuGrid');
+  var menuCount = document.getElementById('menuCount');
+  var altSlider = document.getElementById('altSlider');
+  var altValue = document.getElementById('altValue');
+  var tempValue = document.getElementById('tempValue');
+  var windValue = document.getElementById('windValue');
+  var altBand = document.getElementById('altBand');
+  var altCopy = document.getElementById('altCopy');
+  var marker = document.getElementById('altMarker');
+  var markLine = document.getElementById('altMarkLine');
+  var markLabel = document.getElementById('altMarkLabel');
+
+  function itemHTML(i){
+    return '<div class="menuItem"><span class="mName">'+i.name+'<span class="band">'+i.band+'</span></span><span class="dots"></span><span class="price">CHF '+i.price+'</span></div>';
+  }
+  function renderMenu(alt){
+    var items = ITEMS.filter(function(i){ return alt >= i.min && alt <= i.max; });
+    menuGrid.innerHTML = items.map(itemHTML).join('');
+    menuCount.textContent = items.length + ' of ' + ITEMS.length + ' items at this altitude';
+  }
+  function renderAlt(alt){
+    var p = altPos(alt);
+    marker.setAttribute('transform', 'translate('+p.x+','+p.y+')');
+    markLine.setAttribute('y2', 238 - p.y);
+    markLabel.textContent = fmtAlt(alt) + ' m';
+    altValue.textContent = fmtAlt(alt) + ' m';
+    tempValue.textContent = tempAt(alt).toFixed(1) + '°C';
+    windValue.textContent = windAt(alt) + ' km/h';
+    var b = bandFor(alt);
+    altBand.textContent = b.label;
+    altCopy.textContent = b.copy;
+    renderMenu(alt);
+  }
+  altSlider.addEventListener('input', function(){ renderAlt(parseInt(altSlider.value, 10)); });
+  renderAlt(2000);
+})();
+</script>
+</body>
+</html>
