@@ -1,9 +1,9 @@
-name: Deploy AI Personality to Pages
+name: Deploy Peasant Smith to Pages
 
 on:
   push:
     branches: [main]
-    paths: ['projects/my-inner-ai-personality/**', 'projects/stealth-model-100-html-files/**', 'index.html']
+    paths: ['projects/my-inner-ai-personality/**', 'projects/stealth-model-100-html-files/**', 'projects/ling3.3flash-100-html-files/**', 'projects/voxel-paris/**', 'index.html']
   workflow_dispatch:
 
 permissions:
@@ -28,11 +28,13 @@ jobs:
         run: |
           npm ci
           npm run build
-      - name: Stage the site (app at /llm-profile/ + gallery at /stealth-model/ + hub at root)
+      - name: Stage the site (all apps + hub at root; a Pages artifact replaces the whole site)
         run: |
-          mkdir -p _site/llm-profile _site/stealth-model
+          mkdir -p _site/llm-profile _site/stealth-model _site/ling3.3flash _site/voxel-paris
           cp -r projects/my-inner-ai-personality/dist/* _site/llm-profile/
           cp -r projects/stealth-model-100-html-files/* _site/stealth-model/
+          cp -r projects/ling3.3flash-100-html-files/* _site/ling3.3flash/
+          cp -r projects/voxel-paris/* _site/voxel-paris/
           cp index.html _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
