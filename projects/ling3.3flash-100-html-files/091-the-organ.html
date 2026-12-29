@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Organ — A Perfumer's Desk</title>
+<style>
+:root{
+  --paper:#f0e9d8; --panel:#e6ddc8; --ink:#1a1a1a; --muted:#6e7b85;
+  --amber:#c98a2d; --wood:#4a2d1d; --line:#c9bda4; --deep:#8a5a1d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.mono{font-family:'Courier New',Courier,monospace}
+/* masthead */
+.masthead{border-bottom:3px double var(--wood);padding:16px 0 14px}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.brand{font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:var(--wood)}
+.brand small{display:block;font-size:10px;letter-spacing:.22em;color:var(--muted);margin-top:2px}
+nav a{font-family:'Courier New',monospace;font-size:13px;color:var(--wood);text-decoration:none;margin-left:18px;border-bottom:1px solid transparent;padding-bottom:2px}
+nav a:hover{border-bottom-color:var(--amber)}
+/* hero */
+.hero{padding:46px 0 34px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.05;font-weight:normal;color:var(--wood)}
+.lede{font-size:18px;color:var(--muted);max-width:46ch;margin:16px 0 24px}
+.cta{display:inline-block;background:var(--wood);color:var(--paper);font-family:'Courier New',monospace;font-size:13px;letter-spacing:.08em;padding:12px 22px;text-decoration:none;border:1px solid var(--wood)}
+.cta:hover{background:var(--amber);border-color:var(--amber);color:var(--wood)}
+.cta.alt{background:transparent;color:var(--wood);margin-left:10px}
+.cta.alt:hover{background:var(--panel)}
+.herofigure svg{width:100%;height:auto;display:block}
+/* sections */
+section{border-top:1px solid var(--line);padding:42px 0}
+h2{font-size:30px;font-weight:normal;color:var(--wood);margin-bottom:6px}
+h2 .no{font-family:'Courier New',monospace;font-size:13px;color:var(--amber);letter-spacing:.18em;display:block;margin-bottom:6px}
+.sub{color:var(--muted);max-width:70ch;margin-bottom:24px}
+.prose p{margin-bottom:14px;max-width:70ch}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 6px}
+.stat{background:var(--panel);border:1px solid var(--line);padding:16px 18px}
+.stat b{display:block;font-size:30px;font-weight:normal;color:var(--wood)}
+.stat span{font-family:'Courier New',monospace;font-size:12px;color:var(--muted);letter-spacing:.06em}
+/* notes */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.fbtn{font-family:'Courier New',monospace;font-size:12px;letter-spacing:.06em;padding:7px 14px;background:transparent;border:1px solid var(--line);color:var(--wood);cursor:pointer}
+.fbtn:hover{border-color:var(--wood)}
+.fbtn.on{background:var(--wood);color:var(--paper);border-color:var(--wood)}
+.notegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.note{background:var(--panel);border:1px solid var(--line);border-left:4px solid transparent;padding:13px 14px;text-align:left;cursor:pointer;font-family:Georgia,serif;color:var(--ink);display:block;width:100%}
+.note:hover{border-left-color:var(--line);background:#ece2cd}
+.note.on{border-left-color:var(--amber);background:#efe2c8}
+.note .nn{font-size:17px;color:var(--wood)}
+.note .nf{display:block;font-family:'Courier New',monospace;font-size:11px;color:var(--amber);letter-spacing:.08em;margin:3px 0 6px;text-transform:uppercase}
+.note .nd{font-size:13px;color:var(--muted);line-height:1.45;display:block}
+.note .na{display:block;font-family:'Courier New',monospace;font-size:11px;margin-top:8px;color:var(--wood)}
+.note.on .na{color:var(--deep);font-weight:bold}
+/* accord builder */
+.builder{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:26px}
+.col{background:var(--panel);border:1px solid var(--line);padding:16px}
+.col h3{font-size:19px;font-weight:normal;color:var(--wood)}
+.col .pct{font-family:'Courier New',monospace;font-size:12px;color:var(--amber);letter-spacing:.1em;display:block;margin:2px 0 12px}
+.col ul{list-style:none}
+.col li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.col li.empty{color:var(--muted);font-style:italic;font-size:13px;border:none;justify-content:flex-start}
+.col .cn{flex:1}
+.col .cm{font-family:'Courier New',monospace;font-size:12px;color:var(--deep);white-space:nowrap}
+.rm{background:none;border:1px solid var(--line);color:var(--muted);width:22px;height:22px;line-height:1;cursor:pointer;font-size:14px}
+.rm:hover{border-color:var(--deep);color:var(--deep)}
+.formula{display:grid;grid-template-columns:220px 1fr;gap:26px;background:var(--panel);border:1px solid var(--line);padding:24px;align-items:start}
+.formula svg{width:100%;height:auto;display:block}
+.accname{font-size:24px;font-style:italic;color:var(--wood);margin-bottom:4px}
+.accmeta{font-family:'Courier New',monospace;font-size:12px;color:var(--muted);margin-bottom:16px;letter-spacing:.05em}
+.fline{font-family:'Courier New',monospace;font-size:13px;padding:4px 0;border-bottom:1px dotted var(--line);display:flex;justify-content:space-between;gap:12px}
+.fline b{color:var(--deep);font-weight:normal}
+.fbtns{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+.bottled{margin-top:26px}
+.bottled h3{font-size:19px;font-weight:normal;color:var(--wood);margin-bottom:10px}
+.bottled ul{list-style:none}
+.bottled li{font-family:'Courier New',monospace;font-size:13px;padding:8px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bottled .bn{color:var(--deep)}
+/* atelier + footer */
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:720px}
+.formgrid label{display:block;font-family:'Courier New',monospace;font-size:12px;color:var(--muted);letter-spacing:.06em;margin-bottom:4px}
+.formgrid input,.formgrid select,.formgrid textarea{width:100%;background:#f7f2e6;border:1px solid var(--line);padding:10px 12px;font-family:Georgia,serif;font-size:15px;color:var(--ink)}
+.formgrid textarea{grid-column:1/-1;min-height:96px;resize:vertical}
+.formgrid .full{grid-column:1/-1}
+.confirm{margin-top:16px;background:#e9e0c6;border-left:4px solid var(--amber);padding:14px 18px;font-family:'Courier New',monospace;font-size:13px;color:var(--wood);display:none;max-width:720px}
+.confirm.show{display:block}
+footer{border-top:3px double var(--wood);margin-top:20px;padding:26px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+footer .mono{font-size:12px}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .builder{grid-template-columns:1fr}
+  .formula{grid-template-columns:1fr}
+  .formula svg{max-width:200px;margin:0 auto}
+  .stats{grid-template-columns:1fr}
+  .formgrid{grid-template-columns:1fr}
+  nav a{margin-left:0;margin-right:16px}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Organ<small>Perfumer's desk · Grasse · est. 1914</small></div>
+    <nav>
+      <a href="#desk">The Desk</a>
+      <a href="#notes">The Notes</a>
+      <a href="#accords">The Accords</a>
+      <a href="#atelier">The Atelier</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>A desk of two hundred small bottles.</h1>
+      <p class="lede">The Organ is the working desk of perfumer Odile Marchand: twenty-five notes in five families, kept in oak drawers above a 1911 cabinet. Build an accord the way she does — top, heart, base — and the desk will write the formula for you.</p>
+      <a class="cta" href="#accords">Build an accord</a>
+      <a class="cta alt" href="#desk">Read the desk</a>
+    </div>
+    <div class="herofigure" aria-label="A perfumer's desk with bottles">
+      <svg viewBox="0 0 560 400" role="img" aria-label="The organ desk">
+        <line x1="18" y1="374" x2="542" y2="374" stroke="#4a2d1d" stroke-width="2"/>
+        <rect x="50" y="168" width="460" height="14" fill="#5a3a26"/>
+        <rect x="60" y="182" width="440" height="150" fill="#4a2d1d"/>
+        <rect x="60" y="182" width="440" height="150" fill="none" stroke="#3a2418" stroke-width="2"/>
+        <g fill="#5a3a26" stroke="#3a2418" stroke-width="1.5">
+          <rect x="80" y="196" width="120" height="52"/>
+          <rect x="220" y="196" width="120" height="52"/>
+          <rect x="360" y="196" width="120" height="52"/>
+          <rect x="80" y="258" width="120" height="52"/>
+          <rect x="220" y="258" width="120" height="52"/>
+          <rect x="360" y="258" width="120" height="52"/>
+        </g>
+        <g fill="#e6ddc8" opacity="0.85">
+          <rect x="112" y="216" width="56" height="12"/>
+          <rect x="252" y="216" width="56" height="12"/>
+          <rect x="392" y="216" width="56" height="12"/>
+          <rect x="112" y="278" width="56" height="12"/>
+          <rect x="252" y="278" width="56" height="12"/>
+          <rect x="392" y="278" width="56" height="12"/>
+        </g>
+        <g fill="#c9a227">
+          <circle cx="140" cy="222" r="4"/><circle cx="280" cy="222" r="4"/><circle cx="420" cy="222" r="4"/>
+          <circle cx="140" cy="284" r="4"/><circle cx="280" cy="284" r="4"/><circle cx="420" cy="284" r="4"/>
+        </g>
+        <rect x="70" y="332" width="16" height="42" fill="#3a2418"/>
+        <rect x="474" y="332" width="16" height="42" fill="#3a2418"/>
+        <g>
+          <rect x="92" y="108" width="34" height="60" fill="#c98a2d" opacity="0.85"/>
+          <rect x="104" y="90" width="10" height="18" fill="#c98a2d"/>
+          <rect x="100" y="78" width="18" height="12" fill="#4a2d1d"/>
+          <rect x="98" y="126" width="22" height="18" fill="#f0e9d8" opacity="0.9"/>
+          <rect x="150" y="92" width="26" height="76" fill="#e6ddc8" stroke="#c9bda4"/>
+          <rect x="150" y="132" width="26" height="36" fill="#c98a2d" opacity="0.7"/>
+          <rect x="158" y="76" width="10" height="16" fill="#e6ddc8" stroke="#c9bda4"/>
+          <rect x="155" y="66" width="16" height="10" fill="#4a2d1d"/>
+          <rect x="200" y="118" width="42" height="50" fill="#e6ddc8" stroke="#c9bda4"/>
+          <rect x="200" y="140" width="42" height="28" fill="#8a5a1d" opacity="0.8"/>
+          <rect x="215" y="102" width="12" height="16" fill="#e6ddc8" stroke="#c9bda4"/>
+          <rect x="212" y="92" width="18" height="10" fill="#4a2d1d"/>
+          <rect x="272" y="84" width="22" height="84" fill="#c98a2d" opacity="0.9"/>
+          <rect x="278" y="68" width="10" height="16" fill="#c98a2d"/>
+          <rect x="275" y="58" width="16" height="10" fill="#4a2d1d"/>
+          <rect x="322" y="106" width="36" height="62" fill="#e6ddc8" stroke="#c9bda4"/>
+          <rect x="322" y="134" width="36" height="34" fill="#c98a2d" opacity="0.6"/>
+          <rect x="334" y="90" width="12" height="16" fill="#e6ddc8" stroke="#c9bda4"/>
+          <rect x="331" y="80" width="18" height="10" fill="#4a2d1d"/>
+          <rect x="390" y="98" width="30" height="70" fill="#8a5a1d" opacity="0.85"/>
+          <rect x="400" y="82" width="10" height="16" fill="#8a5a1d"/>
+          <rect x="397" y="72" width="16" height="10" fill="#4a2d1d"/>
+          <rect x="450" y="112" width="24" height="56" fill="#e6ddc8" stroke="#c9bda4"/>
+          <rect x="450" y="140" width="24" height="28" fill="#c98a2d" opacity="0.7"/>
+          <rect x="457" y="98" width="10" height="14" fill="#e6ddc8" stroke="#c9bda4"/>
+          <rect x="454" y="88" width="16" height="10" fill="#4a2d1d"/>
+        </g>
+        <rect x="298" y="160" width="128" height="8" fill="#8a6f4d"/>
+        <rect x="430" y="138" width="72" height="30" fill="#f0e9d8" stroke="#c9bda4"/>
+        <line x1="438" y1="148" x2="494" y2="148" stroke="#6e7b85" stroke-width="1"/>
+        <line x1="438" y1="156" x2="486" y2="156" stroke="#6e7b85" stroke-width="1"/>
+        <text x="300" y="392" font-family="Courier New, monospace" font-size="11" fill="#6e7b85">DESK No. 3 · RUE DES ORFÈVRES · 25 NOTES IN ROTATION</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<section id="desk">
+  <div class="wrap">
+    <h2><span class="no">01 — THE ORGAN</span>The desk that smells of its own history</h2>
+    <div class="prose">
+      <p>The Organ is a cabinet built in 1911 by a joiner in Grasse for a perfumer named Aurèle Marchand, who needed somewhere to keep two hundred bottles without losing his mind. He gave it twenty drawers, a writing slope, and a lid that locks with a key shaped like a stylus. His granddaughter Odile still uses it. The key is still cut like a stylus.</p>
+      <p>A perfumer's organ is not a church organ. It is a desk with drawers, and each drawer is a family: citrus in the top left, florals across the middle, woods and musks in the deep drawers at the bottom where the light does not reach. Odile keeps twenty-five notes in rotation — the rest are in the archive, in bottles with paper labels and dates going back to 1914.</p>
+      <p>Every formula begins the same way: a line on the back of a blotting card, three columns, and the percentages that have not changed in a century. Top notes are twenty percent of the bottle. The heart is half. The base is the last thirty, the part that is still there on someone's scarf in November.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>200</b><span>BOTTLES ON THE DESK</span></div>
+      <div class="stat"><b>25</b><span>NOTES IN ROTATION</span></div>
+      <div class="stat"><b>112</b><span>YEARS OF FORMULAS</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="notes">
+  <div class="wrap">
+    <h2><span class="no">02 — THE NOTES</span>The working library</h2>
+    <p class="sub">Twenty-five notes, five families. Click any note to drop it into the accord builder below — each note belongs to its column: top, heart, or base.</p>
+    <div class="filters" id="famFilters" role="group" aria-label="Filter notes by family"></div>
+    <div class="notegrid" id="noteGrid"></div>
+  </div>
+</section>
+
+<section id="accords">
+  <div class="wrap">
+    <h2><span class="no">03 — THE ACCORDS</span>The builder</h2>
+    <p class="sub">Three columns, one formula. Top 20%, heart 50%, base 30% of a 30 ml bottle. The desk computes the millilitres and writes the name.</p>
+    <div class="builder">
+      <div class="col">
+        <h3>Top</h3><span class="pct">20% — 6.0 ML — THE FIRST TEN MINUTES</span>
+        <ul id="col-top"></ul>
+      </div>
+      <div class="col">
+        <h3>Heart</h3><span class="pct">50% — 15.0 ML — THE FOUR HOURS</span>
+        <ul id="col-heart"></ul>
+      </div>
+      <div class="col">
+        <h3>Base</h3><span class="pct">30% — 9.0 ML — THE NOVEMBER</span>
+        <ul id="col-base"></ul>
+      </div>
+    </div>
+    <div class="formula">
+      <svg viewBox="0 0 160 260" role="img" aria-label="Accord bottle">
+        <polygon points="80,8 97,30 80,52 63,30" fill="#4a2d1d"/>
+        <rect x="70" y="52" width="20" height="20" fill="#c98a2d" opacity="0.45" stroke="#4a2d1d"/>
+        <rect x="40" y="72" width="80" height="150" rx="8" fill="#e6ddc8" stroke="#4a2d1d" stroke-width="2"/>
+        <rect id="layer-top" x="44" y="76" width="72" height="28" fill="#e8c88a"/>
+        <rect id="layer-heart" x="44" y="104" width="72" height="72" fill="#c98a2d"/>
+        <rect id="layer-base" x="44" y="176" width="72" height="42" fill="#8a5a1d"/>
+        <rect x="52" y="128" width="56" height="36" fill="#f0e9d8" stroke="#c9bda4"/>
+        <line x1="58" y1="138" x2="102" y2="138" stroke="#6e7b85" stroke-width="1"/>
+        <line x1="58" y1="146" x2="94" y2="146" stroke="#6e7b85" stroke-width="1"/>
+        <line x1="58" y1="154" x2="98" y2="154" stroke="#6e7b85" stroke-width="1"/>
+        <text x="80" y="240" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#6e7b85">30 ML · EAU DE PARFUM</text>
+      </svg>
+      <div>
+        <div class="accname" id="accName">Unnamed Accord</div>
+        <div class="accmeta" id="accMeta">0 NOTES · 0.0 ML · BOTTLE No. —</div>
+        <div id="formulaLines"></div>
+        <div class="fbtns">
+          <button type="button" class="cta" id="bottleBtn">Bottle it</button>
+          <button type="button" class="cta alt" id="clearBtn">Clear the desk</button>
+        </div>
+      </div>
+    </div>
+    <div class="bottled">
+      <h3>Bottled this season</h3>
+      <ul id="bottledList"><li><span>Nothing bottled yet. The desk is waiting.</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="atelier">
+  <div class="wrap">
+    <h2><span class="no">04 — THE ATELIER</span>Commissions</h2>
+    <p class="sub">Odile takes four commissions a month. Write to the desk; a formula is a conversation, not a transaction.</p>
+    <form class="formgrid" id="atelierForm" novalidate>
+      <div><label for="fName">Your name</label><input id="fName" name="name" type="text" required placeholder="Marguerite D."></div>
+      <div><label for="fEmail">Correspondence address</label><input id="fEmail" name="email" type="email" required placeholder="you@example.com"></div>
+      <div class="full"><label for="fType">Commission</label>
+        <select id="fType" name="type">
+          <option>A signature accord — 30 ml, one formula</option>
+          <option>A room — a single scent for a hallway or study</option>
+          <option>A restoration — re-cutting a formula from an old card</option>
+          <option>A wedding — six bottles, one name, six labels</option>
+        </select>
+      </div>
+      <div class="full"><label for="fBrief">What should it smell of?</label><textarea id="fBrief" name="brief" placeholder="My grandmother's kitchen in July. Chalk. Warm bread. A coat that has been hung in a cold room."></textarea></div>
+      <div class="full"><button type="submit" class="cta">Send to the desk</button></div>
+    </form>
+    <div class="confirm" id="atelierConfirm"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>The Organ · 14 Rue des Orfèvres, 06130 Grasse, France<br>Desk hours: Tuesday–Friday, 9:00–17:00. Saturdays by appointment.</div>
+    <div class="mono">© 2026 The Organ · Formulas are handwritten and copyrighted · No. 3 of the perfumer's desks</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var NOTES=[
+{id:'bergamot',n:'Bergamot',f:'citrus',c:'top',d:'Cold-pressed Calabrian peel; the opening of half the chypres in the drawer.'},
+{id:'yuzu',n:'Yuzu',f:'citrus',c:'top',d:'Sharp, green, almost electric; harvested in Kōchi in November.'},
+{id:'lemon',n:'Lemon Zest',f:'citrus',c:'top',d:'Sicilian lemon, expressed at the desk; fades in twenty minutes, worth it.'},
+{id:'grapefruit',n:'Grapefruit',f:'citrus',c:'top',d:'Bitter pink flesh, a little sour, the least polite of the citrus.'},
+{id:'orange',n:'Bitter Orange',f:'citrus',c:'top',d:'Seville orange peel; the bitter ancestor of every orange flower.'},
+{id:'cardamom',n:'Cardamom',f:'spice',c:'top',d:'Green pods, crushed at the last moment; coffeehouses and cold mornings.'},
+{id:'pinkpepper',n:'Pink Pepper',f:'spice',c:'top',d:'A dry, rosy crackle; used sparingly, like salt on a strawberry.'},
+{id:'juniper',n:'Juniper',f:'spice',c:'top',d:'Berries from the same valley as the gin; pine, pepper, and cold air.'},
+{id:'rose',n:'Rose de Mai',f:'floral',c:'heart',d:'Picked before eight in the morning in Grasse; thirty petals per gram.'},
+{id:'jasmine',n:'Jasmine',f:'floral',c:'heart',d:'Night-blooming, hand-picked at dawn; the heart of the heart.'},
+{id:'iris',n:'Iris',f:'floral',c:'heart',d:'Six years from rhizome to butter; the most patient note in the organ.'},
+{id:'ylang',n:'Ylang-Ylang',f:'floral',c:'heart',d:'Banana-yellow flowers, distilled the same day; tropical and slightly sour.'},
+{id:'lavender',n:'Lavender',f:'floral',c:'heart',d:'High-altitude Provençal lavender; soap, linen, and the summer field.'},
+{id:'geranium',n:'Geranium',f:'floral',c:'heart',d:'Egyptian geranium leaf; green, rosy, a little like a crushed stem.'},
+{id:'cinnamon',n:'Cinnamon',f:'spice',c:'heart',d:'Ceylon quills, not cassia; warm without the burn.'},
+{id:'clove',n:'Clove',f:'spice',c:'heart',d:'Dried buds from Pemba; one drop too many and the room disappears.'},
+{id:'nutmeg',n:'Nutmeg',f:'spice',c:'heart',d:'Grated fresh; warm, sweet, faintly of Christmas baking.'},
+{id:'sandalwood',n:'Sandalwood',f:'wood',c:'base',d:'Santalum album, Mysore; the softest wood, older than the desk.'},
+{id:'cedar',n:'Cedarwood',f:'wood',c:'base',d:'Virginia cedar; pencils, closets, and the smell of a dry attic.'},
+{id:'vetiver',n:'Vetiver',f:'wood',c:'base',d:'Haitian roots, washed and dried; wet earth after the rain.'},
+{id:'oud',n:'Oud',f:'wood',c:'base',d:'Agarwood from Assam; dark, animalic, and impossible to ignore.'},
+{id:'musk',n:'White Musk',f:'musk',c:'base',d:'The clean one; skin, cotton, and the space after a shower.'},
+{id:'amber',n:'Amber',f:'musk',c:'base',d:'Labdanum and benzoin; warm resin, the colour of a late afternoon.'},
+{id:'tonka',n:'Tonka Bean',f:'musk',c:'base',d:'Venezuelan beans, cured in rum; almond, hay, and a little smoke.'},
+{id:'benzoin',n:'Benzoin',f:'musk',c:'base',d:'Siam resin, tears like toffee; the fixative that makes a formula stay.'}
+];
+var FAMS=['all','citrus','floral','wood','musk','spice'];
+var COLS={top:{label:'Top',pct:20,ml:6},heart:{label:'Heart',pct:50,ml:15},base:{label:'Base',pct:30,ml:9}};
+var accord=[],bottled=[],seq=1,fam='all';
+function $(s){return document.querySelector(s)}
+function noteById(id){for(var i=0;i<NOTES.length;i++){if(NOTES[i].id===id)return NOTES[i]}return null}
+function inAccord(id){return accord.indexOf(id)>-1}
+function firstIn(col){for(var i=0;i<accord.length;i++){var n=noteById(accord[i]);if(n&&n.c===col)return n.n}return null}
+function renderFilters(){
+  var host=$('#famFilters');host.innerHTML='';
+  FAMS.forEach(function(f){
+    var b=document.createElement('button');
+    b.type='button';b.className='fbtn'+(f===fam?' on':'');
+    b.textContent=f==='all'?'All families':f.charAt(0).toUpperCase()+f.slice(1);
+    b.setAttribute('data-fam',f);
+    host.appendChild(b);
+  });
+}
+function renderNotes(){
+  var host=$('#noteGrid');host.innerHTML='';
+  NOTES.forEach(function(nt){
+    if(fam!=='all'&&nt.f!==fam)return;
+    var b=document.createElement('button');
+    b.type='button';b.className='note'+(inAccord(nt.id)?' on':'');
+    b.setAttribute('data-id',nt.id);
+    b.innerHTML='<span class="nn">'+nt.n+'</span><span class="nf">'+nt.f+' · '+COLS[nt.c].label+'</span><span class="nd">'+nt.d+'</span><span class="na">'+(inAccord(nt.id)?'✓ In the accord — click to remove':'+ Add to the accord')+'</span>';
+    host.appendChild(b);
+  });
+}
+function renderAccord(){
+  ['top','heart','base'].forEach(function(c){
+    var list=$('#col-'+c);list.innerHTML='';
+    var items=accord.filter(function(id){return noteById(id).c===c});
+    if(!items.length){
+      var li=document.createElement('li');li.className='empty';
+      li.textContent='Nothing here yet — click a note card above.';
+      list.appendChild(li);return;
+    }
+    items.forEach(function(id){
+      var nt=noteById(id);
+      var ml=(COLS[c].ml/items.length).toFixed(1);
+      var li=document.createElement('li');
+      li.innerHTML='<span class="cn">'+nt.n+'</span><span class="cm">'+ml+' ml</span><button type="button" class="rm" data-id="'+id+'" aria-label="Remove '+nt.n+'">×</button>';
+      list.appendChild(li);
+    });
+  });
+  var name=accordName();
+  $('#accName').textContent=name;
+  var meta=accord.length+' NOTE'+(accord.length===1?'':'S')+' · '+totalMl().toFixed(1)+' ML · BOTTLE No. '+pad(seq);
+  $('#accMeta').textContent=meta;
+  var lines='';
+  ['top','heart','base'].forEach(function(c){
+    var items=accord.filter(function(id){return noteById(id).c===c});
+    var per=items.length?(COLS[c].ml/items.length).toFixed(1):'0.0';
+    lines+='<div class="fline"><span>'+COLS[c].label+' '+COLS[c].pct+'% — '+COLS[c].ml.toFixed(1)+' ml'+(items.length?' — '+items.length+' note'+(items.length===1?'':'s'):'')+'</span><b>'+per+' ml / note</b></div>';
+  });
+  lines+='<div class="fline"><span>Bottle</span><b>30.0 ml</b></div>';
+  $('#formulaLines').innerHTML=lines;
+  drawBottle();
+  renderNotes();
+}
+function totalMl(){return accord.length?30:0}
+function pad(n){return (n<10?'0':'')+n}
+function accordName(){
+  var t=firstIn('top'),h=firstIn('heart'),b=firstIn('base');
+  var parts=[t,h,b].filter(function(x){return x});
+  if(!parts.length)return 'Unnamed Accord';
+  return parts.join(' · ');
+}
+function drawBottle(){
+  var has=function(c){return accord.some(function(id){return noteById(id).c===c})};
+  var innerY=76,innerH=142;
+  var baseH=has('base')?innerH*0.3:0;
+  var heartH=has('heart')?innerH*0.5:0;
+  var topH=has('top')?innerH*0.2:0;
+  var baseY=innerY+innerH-baseH;
+  var heartY=baseY-heartH;
+  var topY=heartY-topH;
+  var bt=$('#layer-top'),bh=$('#layer-heart'),bb=$('#layer-base');
+  bt.setAttribute('y',topY);bt.setAttribute('height',topH);bt.setAttribute('opacity',has('top')?1:0);
+  bh.setAttribute('y',heartY);bh.setAttribute('height',heartH);bh.setAttribute('opacity',has('heart')?1:0);
+  bb.setAttribute('y',baseY);bb.setAttribute('height',baseH);bb.setAttribute('opacity',has('base')?1:0);
+}
+function renderBottled(){
+  var host=$('#bottledList');host.innerHTML='';
+  if(!bottled.length){host.innerHTML='<li><span>Nothing bottled yet. The desk is waiting.</span></li>';return}
+  bottled.forEach(function(b){
+    var li=document.createElement('li');
+    li.innerHTML='<span><span class="bn">No. '+b.no+'</span> — '+b.name+'</span><span>'+b.count+' notes · '+b.date+'</span>';
+    host.appendChild(li);
+  });
+}
+document.addEventListener('click',function(e){
+  var t=e.target;
+  var fb=t.closest? t.closest('[data-fam]'):null;
+  if(fb){fam=fb.getAttribute('data-fam');renderFilters();renderNotes();return}
+  var note=t.closest? t.closest('.note'):null;
+  if(note){
+    var id=note.getAttribute('data-id');
+    if(inAccord(id)){accord=accord.filter(function(x){return x!==id})}
+    else{
+      var nt=noteById(id);
+      var count=accord.filter(function(x){return noteById(x).c===nt.c}).length;
+      if(count>=4){alert('The '+COLS[nt.c].label.toLowerCase()+' column holds four notes at most. Remove one first.');return}
+      accord.push(id);
+    }
+    renderAccord();return;
+  }
+  var rm=t.closest? t.closest('.rm'):null;
+  if(rm){var rid=rm.getAttribute('data-id');accord=accord.filter(function(x){return x!==rid});renderAccord();return}
+});
+$('#bottleBtn').addEventListener('click',function(){
+  if(!accord.length){alert('The desk is empty. Add a note or three first.');return}
+  bottled.unshift({no:seq,name:accordName(),count:accord.length,date:'12 June 2026'});
+  seq++;accord=[];
+  renderAccord();renderBottled();
+});
+$('#clearBtn').addEventListener('click',function(){accord=[];renderAccord()});
+$('#atelierForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=$('#fName').value.trim(),email=$('#fEmail').value.trim();
+  if(!name||!email){alert('A name and an address, so the desk can write back.');return}
+  var ref='ORG-2026-'+pad(40+Math.floor(Math.random()*500));
+  var c=$('#atelierConfirm');
+  c.innerHTML='Received at the desk, '+name.replace(/</g,'&lt;')+'. Your commission is logged as <b>'+ref+'</b>. Odile answers letters on Fridays, in pencil, in the order they arrived.';
+  c.classList.add('show');
+  this.reset();
+});
+renderFilters();renderNotes();renderAccord();renderBottled();
+})();
+</script>
+</body>
+</html>

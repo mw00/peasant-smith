@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Plate — A Magazine About Plates and Tableware</title>
+<style>
+:root{
+  --base:#f5f5f2; --panel:#ececea; --panel2:#e2e2de; --ink:#1a1a1a; --muted:#6e7b85;
+  --accent:#7a9a8c; --accent2:#2d4a6b; --line:#d0d0c8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.7;overflow-x:hidden}
+svg{max-width:100%}
+a{color:var(--accent2);text-decoration:none}
+a:hover{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.mono{font-family:'Courier New',Courier,monospace}
+/* masthead */
+.masthead{background:var(--base);border-bottom:4px double var(--ink)}
+.masthead .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0 8px;border-bottom:1px solid var(--ink);font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:1px}
+.masthead .name{text-align:center;padding:16px 0 10px}
+.masthead .name h1{font-size:clamp(34px,7vw,60px);letter-spacing:6px;color:var(--ink);font-weight:bold}
+.masthead .name p{font-family:Georgia,serif;font-style:italic;font-size:14px;color:var(--muted);margin-top:4px}
+.masthead nav{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;padding:10px 0 12px;border-top:1px solid var(--ink)}
+.masthead nav a{font-family:'Courier New',monospace;font-size:12px;color:var(--ink);text-transform:uppercase;letter-spacing:2px}
+.masthead nav a:hover{color:var(--accent2)}
+/* hero */
+.hero{padding:48px 0 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h2{font-size:clamp(30px,5.5vw,52px);line-height:1.08;color:var(--ink);font-weight:bold;max-width:20ch;margin-bottom:16px}
+.hero .standfirst{font-size:17px;color:var(--muted);max-width:52ch;margin-bottom:24px}
+.btn{display:inline-block;font-family:'Courier New',monospace;font-weight:bold;font-size:13px;letter-spacing:1px;background:var(--accent2);color:#f0e9d8;border:1px solid var(--accent2);border-radius:4px;padding:12px 20px;cursor:pointer;text-decoration:none}
+.btn:hover{background:#3a5f80;border-color:#3a5f80;color:#f0e9d8}
+.btn.ghost{background:transparent;color:var(--accent2);margin-left:10px}
+.btn.ghost:hover{background:var(--accent2);color:#f0e9d8}
+.hero-plate{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 0 rgba(26,26,26,.06)}
+.hero-plate svg{width:100%;max-width:320px;height:auto;animation:spin 70s linear infinite;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-cap{text-align:center;font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:1px;margin-top:14px}
+/* sections */
+section{padding:50px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(22px,3vw,30px);color:var(--ink);margin-bottom:10px;font-weight:bold}
+h2 .no{color:var(--accent2);font-family:'Courier New',monospace;font-size:15px;display:block;letter-spacing:2px;margin-bottom:6px}
+.lede{color:var(--muted);max-width:66ch;margin-bottom:26px}
+/* issue */
+.issue{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:start}
+.issue h3{font-size:20px;color:var(--ink);margin-bottom:12px}
+.issue p{color:var(--muted);font-size:15px;margin-bottom:14px}
+.issue .quote{font-style:italic;border-left:3px solid var(--accent);padding-left:14px;color:var(--ink);font-size:16px}
+.issue-list{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.issue-list h3{font-size:16px;color:var(--ink);margin-bottom:12px}
+.issue-list ul{list-style:none}
+.issue-list li{font-family:'Courier New',monospace;font-size:13px;color:var(--muted);padding:7px 0;border-bottom:1px dotted var(--line);display:flex;justify-content:space-between;gap:10px}
+.issue-list li b{color:var(--ink);font-weight:normal}
+/* collection */
+.collection{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.plate-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;cursor:pointer;text-align:left;transition:transform .15s,box-shadow .15s,border-color .15s}
+.plate-card:hover{transform:translateY(-4px);border-color:var(--accent2);box-shadow:0 6px 0 rgba(26,26,26,.08)}
+.plate-card svg{display:block;width:100%;height:auto}
+.plate-card .pname{font-size:14px;color:var(--ink);margin-top:10px;line-height:1.3}
+.plate-card .pmeta{font-family:'Courier New',monospace;font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:3px;line-height:1.5}
+/* kiln */
+.kiln{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.kiln article{border-top:3px solid var(--accent2);padding-top:12px}
+.kiln h3{font-size:16px;color:var(--ink);margin-bottom:8px}
+.kiln p{font-size:13px;color:var(--muted)}
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,20,20,.72)}
+.modal.open{display:flex}
+.modal-panel{background:var(--base);border:1px solid var(--line);border-radius:12px;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.modal-head b{font-size:22px;color:var(--ink)}
+.modal-head button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:4px;font-family:'Courier New',monospace;font-size:12px;padding:6px 12px;cursor:pointer}
+.modal-head button:hover{color:var(--ink);border-color:var(--ink)}
+.plate-stage{perspective:1200px;display:flex;justify-content:center;padding:18px 0}
+.plate-3d{width:340px;height:340px;position:relative;transform-style:preserve-3d;transition:transform .6s}
+.plate-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.plate-face.back{transform:rotateY(180deg)}
+.plate-face svg{width:100%;height:auto;display:block}
+.viewer-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin:6px 0 18px}
+.viewer-controls button{font-family:'Courier New',monospace;font-weight:bold;font-size:12px;letter-spacing:1px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:9px 16px;cursor:pointer}
+.viewer-controls button:hover{border-color:var(--accent2);color:var(--accent2)}
+#vState{font-family:'Courier New',monospace;font-size:12px;color:var(--muted);letter-spacing:1px}
+.viewer-info{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;border-top:1px solid var(--line);padding-top:18px}
+.vi-maker{font-family:'Courier New',monospace;font-size:12px;color:var(--accent2);letter-spacing:2px;margin-bottom:10px}
+.vi-note{font-size:15px;color:var(--ink);font-style:italic}
+.vi-facts{font-family:'Courier New',monospace;font-size:12px;color:var(--muted);line-height:2}
+.vi-facts b{color:var(--ink);font-weight:normal}
+.vi-price{font-family:'Courier New',monospace;font-size:20px;color:var(--accent2);margin-top:12px}
+/* subscribe */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px;border-top:4px solid var(--accent)}
+.plan.hot{border-top-color:var(--accent2);background:#e8eef2}
+.plan h3{font-size:18px;color:var(--ink);margin-bottom:4px}
+.plan .price{font-size:30px;font-weight:bold;color:var(--ink);margin:8px 0 2px}
+.plan .price span{font-size:14px;font-weight:normal;color:var(--muted)}
+.plan p{font-size:14px;color:var(--muted);margin:10px 0 16px}
+.plan ul{list-style:none;margin-bottom:18px}
+.plan li{font-size:13px;color:var(--muted);padding:4px 0 4px 18px;position:relative}
+.plan li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+.plan button{font-family:'Courier New',monospace;font-weight:bold;font-size:13px;letter-spacing:1px;background:var(--accent2);color:#f0e9d8;border:1px solid var(--accent2);border-radius:4px;padding:11px 18px;cursor:pointer}
+.plan button:hover{background:#3a5f80;border-color:#3a5f80}
+#subMsg{font-family:'Courier New',monospace;font-size:13px;color:var(--accent2);margin-top:18px;min-height:20px}
+/* footer */
+footer{border-top:4px double var(--ink);background:var(--panel);padding:36px 0 44px;margin-top:20px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{font-family:'Courier New',monospace;font-size:12px;color:var(--accent2);letter-spacing:2px;margin-bottom:10px}
+footer p,footer li{font-size:13px;color:var(--muted);line-height:1.8}
+footer ul{list-style:none}
+.colophon{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-family:'Courier New',monospace;font-size:11px;color:#55504a;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .collection{grid-template-columns:repeat(3,1fr)}
+  .issue{grid-template-columns:1fr}
+  .kiln{grid-template-columns:repeat(2,1fr)}
+  .plans{grid-template-columns:1fr}
+  .viewer-info{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .masthead nav{gap:14px}
+  .collection{grid-template-columns:repeat(2,1fr)}
+  .kiln{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr}
+  .plate-3d{width:260px;height:260px}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="top">
+      <span>VOL. VI · NO. 2</span>
+      <span>A MAGAZINE ABOUT PLATES AND TABLEWARE</span>
+      <span>THE PLATE IS THE STORY · THE FOOD IS A FOOTNOTE</span>
+    </div>
+    <div class="name">
+      <h1>THE PLATE</h1>
+      <p>A magazine about plates and tableware. The plate is the story; the food is a footnote.</p>
+    </div>
+    <nav>
+      <a href="#issue">The Issue</a>
+      <a href="#collection">The Collection</a>
+      <a href="#kiln">The Kiln</a>
+      <a href="#subscribe">Subscribe</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h2>The plate is the story. The food is a footnote.</h2>
+      <p class="standfirst">The Plate is a magazine about plates and tableware: who made them, when, where, and why they are the way they are. Ten plates in this issue, from a willow pattern to a raku black, each drawn in SVG, each with a maker's note.</p>
+      <a class="btn" href="#collection">Open the collection</a>
+      <a class="btn ghost" href="#subscribe">Subscribe</a>
+    </div>
+    <div class="hero-plate">
+      <div>
+        <div id="heroPlate"></div>
+        <div class="hero-cap">THE WILLOW PATTERN · MINTON, STAFFORDSHIRE · 1790 · SIDE A</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="issue">
+  <div class="wrap">
+    <h2><span class="no">01 · THE ISSUE</span>Vol. VI, No. 2 — the theme: the plate is the story</h2>
+    <div class="issue">
+      <div>
+        <h3>The theme of this issue</h3>
+        <p>This issue is about plates. Not the food on them, not the table under them, not the hands that hold them — the plate itself. A plate is a circle with a well and a rim, and it is the most designed object in the house, and it is the least looked at. We looked at it.</p>
+        <p>Ten plates, ten makers, ten centuries. A willow pattern from 1790. A celadon from 1420. A raku from 1960. Each is drawn as it is, in SVG, with its maker's mark on the underside and its maker's note in the margin. The food is a footnote. The plate is the story.</p>
+        <p class="quote">"A plate is a small architecture. It has a floor, a wall, a rim, and a foot. It is the only building most of us live inside, three times a day." — from the editor's note, page 3.</p>
+      </div>
+      <div class="issue-list">
+        <h3>In this issue</h3>
+        <ul>
+          <li><b>01</b><span>The Willow Pattern — Minton, 1790</span></li>
+          <li><b>02</b><span>The Celadon Bowl — Longquan, 1420</span></li>
+          <li><b>03</b><span>The Cobalt Stripe — Rörstrand, 1920</span></li>
+          <li><b>04</b><span>The Delft Tulip — Delft, 1690</span></li>
+          <li><b>05</b><span>The Imari Chrysanthemum — Arita, 1710</span></li>
+          <li><b>06</b><span>The Majolica Fruit — Urbino, 1560</span></li>
+          <li><b>07</b><span>The Blanc de Chine — Dehua, 1680</span></li>
+          <li><b>08</b><span>The Wedgwood Jasper — Wedgwood, 1790</span></li>
+          <li><b>09</b><span>The Plymouth Granite — Plymouth, 1770</span></li>
+          <li><b>10</b><span>The Raku Black — Kyoto, 1960</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="collection">
+  <div class="wrap">
+    <h2><span class="no">02 · THE COLLECTION</span>Ten plates, drawn to scale</h2>
+    <p class="lede">Click any plate to open the viewer: the plate large, with a rotate button, a flip button to see the underside and the maker's mark, and the maker's note. The plates are drawn in SVG at 300 pixels to a plate, which is to scale at 1:2.</p>
+    <div class="collection" id="collectionGrid"></div>
+  </div>
+</section>
+
+<section id="kiln">
+  <div class="wrap">
+    <h2><span class="no">03 · THE KILN</span>A column on firing</h2>
+    <p class="lede">Every plate in this issue was fired at least twice, and the difference between the first firing and the second is the difference between a pot and a plate. Four notes on the kiln, from the editor's father, who has one on his desk.</p>
+    <div class="kiln">
+      <article>
+        <h3>The three firings</h3>
+        <p>The first firing, the bisque, is at 900 degrees, and it makes the pot hard enough to handle. The second, the glaze, is at 1,250 degrees, and it makes the plate. The third, for on-glaze enamel, is at 750, and it makes the willow pattern blue. Three firings, one plate.</p>
+      </article>
+      <article>
+        <h3>Cone and temperature</h3>
+        <p>Pyrometric cones are small pyramids of ceramic that bend when they have had enough heat. Cone 6 bends at 1,222 degrees. Cone 10 at 1,285. The potter does not read the thermometer. The potter reads the cone, which has been reading the kiln for 100 years.</p>
+      </article>
+      <article>
+        <h3>Oxidation and reduction</h3>
+        <p>Oxidation is a kiln with plenty of air. Reduction is a kiln starved of air, and it is how celadon turns green and copper turns red. The same glaze, the same clay, the same fire — and the difference is the air. The potter decides the air. The potter decides everything.</p>
+      </article>
+      <article>
+        <h3>Raku</h3>
+        <p>Raku is fired at 1,000 degrees, pulled out with tongs, and put in a bin of sawdust. The sawdust catches fire. The smoke draws the crackle. The potter has been doing this since 1960, and the smoke has never once been the same, and that is the point of it.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="subscribe">
+  <div class="wrap">
+    <h2><span class="no">04 · SUBSCRIBE</span>Six issues a year, one plate at a time</h2>
+    <p class="lede">The Plate publishes six times a year: January, March, May, July, September, November. One theme each, one plate at a time, no food. The food is a footnote.</p>
+    <div class="plans">
+      <article class="plan">
+        <h3>Print</h3>
+        <div class="price">£42<span> / year</span></div>
+        <p>Six issues, posted in a stiff envelope, on 100-gram paper, with the plates at full colour.</p>
+        <ul><li>6 issues, 6 themes</li><li>Full-colour plates, 100-gram paper</li><li>A plate drawing in every issue</li></ul>
+        <button type="button" data-plan="Print">CHOOSE PRINT — £42</button>
+      </article>
+      <article class="plan hot">
+        <h3>Digital</h3>
+        <div class="price">£28<span> / year</span></div>
+        <p>Six issues, as PDF and web page, with the SVG plates at full resolution, zoomable to the foot ring.</p>
+        <ul><li>6 issues, PDF and web</li><li>SVG plates, zoomable to the foot ring</li><li>The archive of all 5 back volumes</li></ul>
+        <button type="button" data-plan="Digital">CHOOSE DIGITAL — £28</button>
+      </article>
+      <article class="plan">
+        <h3>Single Issue</h3>
+        <div class="price">£8<span> / copy</span></div>
+        <p>One issue, one theme, one plate at a time. Vol. VI, No. 2, The Plate Is the Story, is available now.</p>
+        <ul><li>One issue, one theme</li><li>Vol. VI, No. 2, in print</li><li>Posted in a stiff envelope</li></ul>
+        <button type="button" data-plan="Single Issue">CHOOSE NO. 2 — £8</button>
+      </article>
+    </div>
+    <p id="subMsg"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>THE PLATE</h4>
+      <p>14 Bridge Street, Marlow Bridge MB1 2AA<br>Edited by the editor, who has the keys<br>Printed by the Marlow Bridge Press, Mill Road<br>Six issues a year, one plate at a time</p>
+    </div>
+    <div>
+      <h4>THE MAGAZINE</h4>
+      <ul>
+        <li>Vol. VI, No. 2 — out now</li>
+        <li>Vol. VI, No. 3 — the cup</li>
+        <li>Vol. VI, No. 4 — the jug</li>
+        <li>Vol. VI, No. 5 — the bowl</li>
+      </ul>
+    </div>
+    <div>
+      <h4>THE COLLECTION</h4>
+      <ul>
+        <li>10 plates, 10 makers, 10 centuries</li>
+        <li>Drawn in SVG, at 1:2</li>
+        <li>Maker's marks on the underside</li>
+        <li>The food is a footnote</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="colophon">
+      <span>© 2026 The Plate, Marlow Bridge. Set in Georgia &amp; Courier New, drawn in SVG, fired twice.</span>
+      <span>THE PLATE IS THE STORY · THE FOOD IS A FOOTNOTE</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="viewer" role="dialog" aria-modal="true" aria-label="Plate viewer">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <b id="vName"></b>
+      <button id="vClose">CLOSE ✕</button>
+    </div>
+    <div class="plate-stage">
+      <div class="plate-3d" id="plate3d">
+        <div class="plate-face front" id="vFront"></div>
+        <div class="plate-face back" id="vBack"></div>
+      </div>
+    </div>
+    <div class="viewer-controls">
+      <button id="rotateBtn" type="button">ROTATE 45°</button>
+      <button id="flipBtn" type="button">FLIP</button>
+      <span id="vState">FRONT · 0°</span>
+    </div>
+    <div class="viewer-info">
+      <div>
+        <div class="vi-maker" id="vMaker"></div>
+        <p class="vi-note" id="vNote"></p>
+      </div>
+      <div>
+        <div class="vi-facts" id="vFacts"></div>
+        <div class="vi-price" id="vPrice"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+/* ---------- plate data ---------- */
+var plates=[
+ {name:"The Willow Pattern",maker:"Minton, Staffordshire",year:1790,origin:"Staffordshire, England",decor:"Cobalt willow, transfer-printed",style:"willow",price:1850,base:"#f7f5ef",well:"#ffffff",rim:"#2d4a6b",foot:"#e8e4d8",mark:"#2d4a6b",markText:"MINTON & CO · STAFFORDSHIRE · 1790",
+  note:"The willow pattern was invented in Staffordshire in 1790, and it has been Chinese ever since. The bridge is the only bridge in the world that is never crossed, and the two birds are always flying away from it."},
+ {name:"The Celadon Bowl",maker:"Longquan, Zhejiang",year:1420,origin:"Zhejiang, China",decor:"Celadon glaze, crackled, reduction-fired",style:"celadon",price:2400,base:"#cfe0d4",well:"#d8e6dc",rim:"#7a9a8c",foot:"#b8c8bc",mark:"#4a6b5a",markText:"LONGQUAN · ZHEJIANG · 1420",
+  note:"Longquan celadon is fired in reduction, which is a way of starving the kiln of oxygen until the iron in the glaze turns green. The crackle is not a fault. It is the glaze cooling faster than the body, and it is the point."},
+ {name:"The Cobalt Stripe",maker:"Rörstrand, Stockholm",year:1920,origin:"Stockholm, Sweden",decor:"Cobalt blue, concentric rings",style:"cobalt",price:240,base:"#f7f5ef",well:"#ffffff",rim:"#2d4a6b",foot:"#e8e4d8",mark:"#2d4a6b",markText:"RÖRSTRAND · STOCKHOLM · 1920",
+  note:"Rörstrand has been making the cobalt stripe since 1920, and the stripe has never once been widened. The company has been asked. The stripe is the answer."},
+ {name:"The Delft Tulip",maker:"De Porceleyne Fles, Delft",year:1690,origin:"Delft, Netherlands",decor:"Delft blue, hand-painted tulips",style:"delft",price:680,base:"#f7f5ef",well:"#ffffff",rim:"#2d4a6b",foot:"#e8e4d8",mark:"#2d4a6b",markText:"DE PORCELEYNE FLES · DELFT · 1690",
+  note:"Delft tulips were painted in the 1690s, when tulips were still expensive, and the painter was paid by the tulip. The tulip in the centre is the most expensive one, and it is the one that is always broken."},
+ {name:"The Imari Chrysanthemum",maker:"Arita, Saga",year:1710,origin:"Saga, Japan",decor:"Imari: red, gold, and cobalt",style:"imari",price:1200,base:"#f7f5ef",well:"#ffffff",rim:"#b5342c",foot:"#e8e4d8",mark:"#b5342c",markText:"ARITA · SAGA · 1710",
+  note:"Imari was made for the European market, which wanted red and gold, and the Japanese potters made red and gold, and the Japanese market wanted blue and white, and the potters made that too. Imari is the first export ware, and it is still exporting."},
+ {name:"The Majolica Fruit",maker:"Urbino, Marche",year:1560,origin:"Marche, Italy",decor:"Majolica: fruit, painted from life",style:"majolica",price:3200,base:"#f7f5ef",well:"#ffffff",rim:"#c9a227",foot:"#e8e4d8",mark:"#4a4642",markText:"URBINO · MARCHE · 1560",
+  note:"Urbino majolica was painted in the 1560s, when the fruit was painted from life, and the painter's name is on the back, and the fruit is still ripe. The pear is the painter's self-portrait, which is a compliment to the pear."},
+ {name:"The Blanc de Chine",maker:"Dehua, Fujian",year:1680,origin:"Fujian, China",decor:"Blanc de Chine: white on white",style:"blanc",price:950,base:"#ffffff",well:"#ffffff",rim:"#e8e8e8",foot:"#f0f0f0",mark:"#8a8a8a",markText:"DEHUA · FUJIAN · 1680",
+  note:"Dehua is the only place in China that makes white porcelain from white clay, and the white is so white that the potters call it 'the white of the snow on the plum blossom'. The plum blossom is not on the plate. It is in the name."},
+ {name:"The Wedgwood Jasper",maker:"Wedgwood, Staffordshire",year:1790,origin:"Staffordshire, England",decor:"Jasper dip, white cameo",style:"jasper",price:420,base:"#2d4a6b",well:"#2d4a6b",rim:"#1f3550",foot:"#e8e4d8",mark:"#f0f0f0",markText:"WEDGWOOD · STAFFORDSHIRE · 1790",
+  note:"Wedgwood jasper was invented in 1790, and it is a ceramic that is not a ceramic, because it is unglazed, and it is dipped in blue, and the white cameo is pressed into it, and the cameo is a profile of a woman who has never been asked."},
+ {name:"The Plymouth Granite",maker:"Plymouth, Devon",year:1770,origin:"Devon, England",decor:"Granite ware: speckled, blue band",style:"granite",price:780,base:"#e8e8e4",well:"#f0f0ec",rim:"#2d4a6b",foot:"#d8d8d0",mark:"#4a4642",markText:"PLYMOUTH · DEVON · 1770",
+  note:"Plymouth granite ware was made in 1770, and it is granite that is not granite, because it is a ceramic that looks like granite, and it was made to look like the stone that the city is built on, which is a compliment to the stone."},
+ {name:"The Raku Black",maker:"Kyoto, Japan",year:1960,origin:"Kyoto, Japan",decor:"Raku: black glaze, copper flash",style:"raku",price:180,base:"#1a1a1a",well:"#222222",rim:"#0d0d0d",foot:"#3a3a3a",mark:"#b87333",markText:"KYOTO · JAPAN · 1960",
+  note:"Raku is fired at 1,000 degrees, and it is pulled out with tongs, and it is put in a bin of sawdust, and the sawdust catches fire, and the smoke draws the crackle. The potter has been doing this since 1960, and the smoke has never once been the same."}
+];
+/* ---------- decoration ---------- */
+function decor(p){
+  var s='',i,a;
+  if(p.style==='willow'){
+    for(i=0;i<28;i++){a=i/28*Math.PI*2;s+='<rect x="'+(146+Math.cos(a)*128-2)+'" y="'+(146+Math.sin(a)*128-2)+'" width="4" height="4" fill="#2d4a6b" opacity=".7"/>';}
+    s+='<path d="M150 200 L150 110" stroke="#2d4a6b" stroke-width="4"/>';
+    s+='<path d="M150 110 q-30 -10 -34 20 M150 110 q30 -10 34 20 M150 120 q-24 -4 -28 18 M150 120 q24 -4 28 18 M150 132 q-18 -2 -22 16 M150 132 q18 -2 22 16" stroke="#2d4a6b" stroke-width="2" fill="none"/>';
+    s+='<path d="M96 200 Q150 170 204 200" stroke="#2d4a6b" stroke-width="3" fill="none"/>';
+    s+='<path d="M96 200 L96 210 M204 200 L204 210" stroke="#2d4a6b" stroke-width="2"/>';
+    s+='<path d="M110 90 q5 -5 10 0 M132 80 q5 -5 10 0" stroke="#2d4a6b" stroke-width="2" fill="none"/>';
+    s+='<path d="M186 150 l10 -16 10 16z" fill="#2d4a6b"/><rect x="192" y="150" width="8" height="14" fill="#2d4a6b"/>';
+    s+='<circle cx="120" cy="210" r="3" fill="#2d4a6b"/><circle cx="180" cy="214" r="3" fill="#2d4a6b"/>';
+  }else if(p.style==='celadon'){
+    var rng=(function(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};})(7);
+    for(i=0;i<16;i++){var x1=40+rng()*220,y1=40+rng()*220;s+='<path d="M'+x1.toFixed(0)+' '+y1.toFixed(0)+' l'+(rng()*40-20).toFixed(0)+' '+(rng()*40-20).toFixed(0)+' l'+(rng()*40-20).toFixed(0)+' '+(rng()*40-20).toFixed(0)+'" stroke="#5a7a6c" stroke-width="1" fill="none" opacity=".45"/>';}
+    s+='<path d="M150 90 q-16 10 -12 30 q12 -4 12 -30z M150 90 q16 10 12 30 q-12 -4 -12 -30z" fill="#7a9a8c" opacity=".5"/>';
+    s+='<circle cx="150" cy="150" r="95" fill="none" stroke="#7a9a8c" stroke-width="1.5" opacity=".6"/>';
+  }else if(p.style==='cobalt'){
+    var rings=[[92,3],[78,2],[64,4],[50,2],[36,3],[22,2]];
+    rings.forEach(function(r){s+='<circle cx="150" cy="150" r="'+r[0]+'" fill="none" stroke="#2d4a6b" stroke-width="'+r[1]+'"/>';});
+    s+='<circle cx="150" cy="150" r="8" fill="#2d4a6b"/>';
+    for(i=0;i<16;i++){a=i/16*Math.PI*2;s+='<circle cx="'+(150+Math.cos(a)*106).toFixed(1)+'" cy="'+(150+Math.sin(a)*106).toFixed(1)+'" r="3" fill="#2d4a6b"/>';}
+  }else if(p.style==='delft'){
+    var tulips=[[100,150],[150,125],[200,150],[125,185],[175,185]];
+    tulips.forEach(function(t){
+      s+='<path d="M'+t[0]+' '+(t[1]+40)+' L'+t[0]+' '+(t[1]+8)+'" stroke="#2d4a6b" stroke-width="2"/>';
+      s+='<path d="M'+t[0]+' '+(t[1]+8)+' q-12 -8 -8 -24 q8 6 8 8 q0 -8 8 -8 q4 16 -8 24z" fill="#2d4a6b"/>';
+      s+='<path d="M'+(t[0]-4)+' '+(t[1]+30)+' q-10 -2 -12 -12 M'+(t[0]+4)+' '+(t[1]+30)+' q10 -2 12 -12" stroke="#2d4a6b" stroke-width="1.5" fill="none"/>';
+    });
+    s+='<circle cx="150" cy="150" r="95" fill="none" stroke="#2d4a6b" stroke-width="1.5" opacity=".6"/>';
+  }else if(p.style==='imari'){
+    s+='<circle cx="150" cy="150" r="16" fill="#b5342c"/>';
+    for(i=0;i<16;i++){a=i/16*Math.PI*2;s+='<ellipse cx="'+(150+Math.cos(a)*30).toFixed(1)+'" cy="'+(150+Math.sin(a)*30).toFixed(1)+'" rx="12" ry="6" fill="#b5342c" opacity=".85" transform="rotate('+(a*180/Math.PI).toFixed(0)+' '+(150+Math.cos(a)*30).toFixed(1)+' '+(150+Math.sin(a)*30).toFixed(1)+')"/>';}
+    for(i=0;i<24;i++){a=i/24*Math.PI*2;s+='<circle cx="'+(150+Math.cos(a)*80).toFixed(1)+'" cy="'+(150+Math.sin(a)*80).toFixed(1)+'" r="4" fill="#c9a227"/>';}
+    for(i=0;i<8;i++){a=i/8*Math.PI*2;s+='<path d="M'+(150+Math.cos(a)*55).toFixed(1)+' '+(150+Math.sin(a)*55).toFixed(1)+' q'+(Math.cos(a+1.57)*14).toFixed(1)+' '+(Math.sin(a+1.57)*14).toFixed(1)+' '+(Math.cos(a+3.14)*22).toFixed(1)+' '+(Math.sin(a+3.14)*22).toFixed(1)+'" stroke="#2d4a6b" stroke-width="2" fill="none"/>';}
+  }else if(p.style==='majolica'){
+    s+='<circle cx="118" cy="160" r="16" fill="#b5342c"/><path d="M118 144 q4 -8 10 -8" stroke="#4a6b3a" stroke-width="2" fill="none"/>';
+    s+='<circle cx="182" cy="150" r="13" fill="#c9a227"/><path d="M182 137 q-4 -8 -10 -8" stroke="#4a6b3a" stroke-width="2" fill="none"/>';
+    s+='<path d="M150 190 q-16 -8 -12 -30 q16 6 12 30z" fill="#c9a227"/><path d="M150 190 q16 -8 12 -30 q-16 6 -12 30z" fill="#e0a458"/>';
+    s+='<path d="M150 160 q-14 -10 -10 -28 q14 8 10 28z M150 160 q14 -10 10 -28 q-14 8 -10 28z" fill="#4a6b3a"/>';
+    s+='<path d="M96 120 q-10 -6 -8 -18 q10 4 8 18z M204 120 q10 -6 8 -18 q-10 4 -8 18z" fill="#4a6b3a"/>';
+    s+='<circle cx="150" cy="150" r="95" fill="none" stroke="#c9a227" stroke-width="1.5" opacity=".6"/>';
+  }else if(p.style==='blanc'){
+    s+='<circle cx="150" cy="150" r="95" fill="#ffffff"/>';
+    s+='<circle cx="150" cy="150" r="62" fill="none" stroke="#ececec" stroke-width="8"/>';
+    s+='<path d="M150 120 q-14 10 -10 30 q10 -4 10 -30z M150 120 q14 10 10 30 q-10 -4 -10 -30z" fill="#f0f0f0"/>';
+    s+='<path d="M120 170 q30 16 60 0" stroke="#f0f0f0" stroke-width="6" fill="none"/>';
+    s+='<circle cx="150" cy="150" r="95" fill="none" stroke="#e8e8e8" stroke-width="2"/>';
+  }else if(p.style==='jasper'){
+    s+='<circle cx="150" cy="150" r="95" fill="#2d4a6b"/>';
+    s+='<circle cx="150" cy="150" r="95" fill="none" stroke="#f0f0f0" stroke-width="2"/>';
+    s+='<path d="M138 118 q16 -8 18 8 q2 12 -8 16 l0 22 q-12 8 -22 0 l0 -22 q-10 -4 -8 -16 q2 -8 20 -8z" fill="#f0f0f0"/>';
+    s+='<path d="M138 118 q16 -8 18 8" stroke="#2d4a6b" stroke-width="1.5" fill="none"/>';
+    s+='<path d="M120 180 q30 12 60 0" stroke="#f0f0f0" stroke-width="3" fill="none"/>';
+    s+='<circle cx="150" cy="150" r="70" fill="none" stroke="#f0f0f0" stroke-width="1" opacity=".5"/>';
+  }else if(p.style==='granite'){
+    var rng2=(function(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};})(23);
+    for(i=0;i<70;i++){var gx=60+rng2()*180,gy=60+rng2()*180;s+='<circle cx="'+gx.toFixed(0)+'" cy="'+gy.toFixed(0)+'" r="'+(0.8+rng2()*1.2).toFixed(1)+'" fill="#8a8a8a" opacity=".7"/>';}
+    s+='<circle cx="150" cy="150" r="110" fill="none" stroke="#2d4a6b" stroke-width="9"/>';
+    s+='<circle cx="150" cy="150" r="95" fill="none" stroke="#2d4a6b" stroke-width="1.5"/>';
+  }else if(p.style==='raku'){
+    s+='<path d="M100 120 q30 -22 62 -2 q22 22 -10 32 q-42 10 -52 -30z" fill="#b87333" opacity=".85"/>';
+    s+='<path d="M160 172 q22 -12 34 10 q-12 22 -34 12z" fill="#b87333" opacity=".6"/>';
+    s+='<path d="M96 180 q18 -8 30 6 q-10 14 -30 6z" fill="#b87333" opacity=".5"/>';
+    s+='<path d="M120 90 q10 20 -4 34 M180 100 q-8 18 6 30 M150 200 q12 -10 8 -26" stroke="#4a4642" stroke-width="1" fill="none" opacity=".7"/>';
+    s+='<circle cx="150" cy="150" r="95" fill="none" stroke="#b87333" stroke-width="1.5" opacity=".5"/>';
+  }
+  return s;
+}
+/* ---------- plate SVG ---------- */
+function plateSVG(p,side){
+  var s='<svg viewBox="0 0 300 300" role="img" aria-label="'+p.name+', '+(side==='front'?'front':'underside')+'" style="width:100%;height:auto;display:block">';
+  if(side==='front'){
+    s+='<ellipse cx="150" cy="278" rx="118" ry="12" fill="#000" opacity=".07"/>';
+    s+='<circle cx="150" cy="150" r="140" fill="'+p.base+'"/>';
+    s+='<circle cx="150" cy="150" r="140" fill="none" stroke="'+p.rim+'" stroke-width="3"/>';
+    s+='<circle cx="150" cy="150" r="122" fill="none" stroke="'+p.rim+'" stroke-width="1.5" opacity=".6"/>';
+    s+='<circle cx="150" cy="150" r="95" fill="'+p.well+'"/>';
+    s+=decor(p);
+  }else{
+    s+='<ellipse cx="150" cy="278" rx="118" ry="12" fill="#000" opacity=".07"/>';
+    s+='<circle cx="150" cy="150" r="140" fill="'+p.base+'"/>';
+    s+='<circle cx="150" cy="150" r="140" fill="none" stroke="'+p.rim+'" stroke-width="3"/>';
+    s+='<circle cx="150" cy="150" r="100" fill="none" stroke="#c8c0a8" stroke-width="7" opacity=".55"/>';
+    s+='<circle cx="150" cy="150" r="52" fill="none" stroke="'+p.foot+'" stroke-width="9"/>';
+    s+='<circle cx="150" cy="150" r="52" fill="none" stroke="#b0a898" stroke-width="1"/>';
+    s+='<text x="150" y="146" text-anchor="middle" font-family="Courier New,monospace" font-size="8" fill="'+p.mark+'">'+p.markText+'</text>';
+    s+='<text x="150" y="160" text-anchor="middle" font-family="Courier New,monospace" font-size="7" fill="'+p.mark+'" opacity=".8">MADE IN THE WORLD</text>';
+    s+='<text x="150" y="176" text-anchor="middle" font-family="Courier New,monospace" font-size="7" fill="'+p.mark+'" opacity=".6">FIRED TWICE · DRAWN IN SVG</text>';
+  }
+  s+='</svg>';
+  return s;
+}
+/* hero plate */
+$('#heroPlate').innerHTML=plateSVG(plates[0],'front');
+/* collection grid */
+var grid=$('#collectionGrid');
+plates.forEach(function(p,i){
+  var c=document.createElement('button');c.className='plate-card';c.type='button';
+  c.setAttribute('aria-label','Open '+p.name);
+  c.innerHTML=plateSVG(p,'front')+'<div class="pname">'+p.name+'</div><div class="pmeta">'+p.maker.toUpperCase()+'<br>'+p.year+' · '+p.decor.toUpperCase()+'</div>';
+  c.addEventListener('click',function(){openViewer(i);});
+  grid.appendChild(c);
+});
+/* ---------- viewer ---------- */
+var modal=$('#viewer'),plate3d=$('#plate3d'),vFront=$('#vFront'),vBack=$('#vBack'),vState=$('#vState');
+var rot=0,flipped=false,current=0;
+function openViewer(i){
+  current=i;var p=plates[i];
+  $('#vName').textContent=p.name;
+  $('#vMaker').textContent=p.maker.toUpperCase()+' · '+p.year;
+  $('#vNote').textContent=p.note;
+  vFront.innerHTML=plateSVG(p,'front');
+  vBack.innerHTML=plateSVG(p,'back');
+  $('#vFacts').innerHTML=
+    '<div><b>MAKER</b> '+p.maker+'</div>'+
+    '<div><b>YEAR</b> '+p.year+'</div>'+
+    '<div><b>ORIGIN</b> '+p.origin+'</div>'+
+    '<div><b>DECORATION</b> '+p.decor+'</div>'+
+    '<div><b>DIA.</b> 280 mm · drawn at 1:2</div>';
+  $('#vPrice').textContent='£'+p.price.toLocaleString();
+  rot=0;flipped=false;applyTransform();
+  modal.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function applyTransform(){
+  plate3d.style.transform='rotateZ('+rot+'deg) rotateY('+(flipped?180:0)+'deg)';
+  vState.textContent=(flipped?'UNDERSIDE':'FRONT')+' · '+rot+'°';
+}
+function closeViewer(){modal.classList.remove('open');document.body.style.overflow='';}
+$('#rotateBtn').addEventListener('click',function(){rot=(rot+45)%360;applyTransform();});
+$('#flipBtn').addEventListener('click',function(){flipped=!flipped;applyTransform();});
+$('#vClose').addEventListener('click',closeViewer);
+modal.addEventListener('click',function(e){if(e.target===modal)closeViewer();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeViewer();});
+/* subscribe */
+var subMsg=$('#subMsg');
+document.querySelectorAll('.plan button').forEach(function(b){
+  b.addEventListener('click',function(){
+    subMsg.textContent=b.dataset.plan+' reserved. Six issues a year, one plate at a time. No payment is taken on this page.';
+  });
+});
+})();
+</script>
+</body>
+</html>

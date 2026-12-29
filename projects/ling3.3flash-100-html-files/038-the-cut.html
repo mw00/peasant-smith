@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cut — A Fashion Quarterly With No Photographs</title>
+<style>
+:root{
+  --paper:#f0e9d8; --panel:#e6ddc8; --ink:#1a1a1a; --muted:#6e7b85;
+  --red:#b5342c; --chalk:#c0c5cc;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65;
+  background-image:linear-gradient(rgba(26,26,26,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(26,26,26,.045) 1px,transparent 1px);
+  background-size:24px 24px}
+.mono{font-family:'Courier New',Courier,monospace}
+a{color:var(--red)}
+svg{max-width:100%;height:auto;display:block}
+
+.masthead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;padding:16px 26px;background:var(--panel);border-bottom:2px solid var(--ink)}
+.brand{font-size:26px;letter-spacing:.01em}
+.brand em{font-style:italic;color:var(--red)}
+.mast-meta{font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:14px;font-family:'Courier New',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+nav a:hover{color:var(--red);border-bottom-color:var(--red)}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+h1{font-size:clamp(34px,5vw,62px);line-height:1.02;font-weight:400;letter-spacing:-.015em}
+h1 em{font-style:italic;color:var(--red)}
+h2{font-size:12px;font-family:'Courier New',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--red);border-bottom:1px solid var(--ink);padding-bottom:8px;margin:0 0 18px}
+h3{font-size:20px;font-weight:400;margin-bottom:6px}
+p{margin-bottom:13px}
+.small{font-size:14px;color:var(--muted)}
+.cta{display:inline-block;background:var(--ink);color:var(--paper);padding:11px 20px;font-family:'Courier New',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;margin:0 8px 8px 0}
+.cta:hover{background:var(--red)}
+.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.cta.ghost:hover{background:var(--ink);color:var(--paper)}
+
+.hero{padding:40px 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.hero .kicker{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:16px}
+.hero .standfirst{font-size:18px;color:var(--muted);max-width:40ch;margin:16px 0 22px}
+.hero .meta{font-family:'Courier New',monospace;font-size:11.5px;line-height:2;color:var(--muted);margin-top:20px}
+.hero .meta b{color:var(--ink)}
+.hero-figure{background:var(--panel);border:1px solid var(--ink);padding:14px}
+.hero-figure figcaption{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.08em;color:var(--muted);margin-top:8px;text-align:center}
+
+section{padding:34px 0 10px}
+.issue{background:var(--panel);border:1px solid var(--ink);padding:24px;border-left:5px solid var(--red)}
+.issue .no{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.issue h3{font-size:26px;margin:6px 0 10px}
+.issue p{font-size:16px;margin:0}
+
+.garment-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.garment{background:var(--panel);border:1px solid var(--ink);padding:16px 14px;cursor:pointer;text-align:left;transition:transform .15s,border-color .15s;position:relative}
+.garment:hover{transform:translateY(-3px);border-color:var(--red)}
+.garment.active{border:2px solid var(--red);background:#efe6d2}
+.garment .gname{font-family:Georgia,serif;font-size:18px;line-height:1.2;margin-bottom:4px}
+.garment .gno{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.12em;color:var(--red);text-transform:uppercase}
+.garment .gspec{font-family:'Courier New',monospace;font-size:10.5px;color:var(--muted);line-height:1.7;margin-top:8px}
+.garment .gprice{font-family:'Courier New',monospace;font-size:13px;color:var(--red);margin-top:6px}
+
+.pattern-box{background:var(--panel);border:1px solid var(--ink);padding:14px}
+.pattern-box svg{width:100%;max-height:560px;margin:0 auto}
+.pattern-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:16px}
+.pm{background:var(--paper);border:1px solid var(--ink);padding:12px 14px}
+.pm .k{font-family:'Courier New',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pm .v{font-family:'Courier New',monospace;font-size:14px;color:var(--ink);margin-top:4px}
+.pm .v.red{color:var(--red)}
+.pattern-note{margin-top:16px;font-style:italic;font-size:15.5px;color:var(--muted);border-left:3px solid var(--chalk);padding-left:16px}
+
+.atelier{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.maker{background:var(--panel);border:1px solid var(--ink);padding:20px}
+.maker .who{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.maker h3{font-size:20px;margin:4px 0 10px}
+.maker .q{font-style:italic;color:var(--muted);margin-bottom:8px}
+.maker .a{font-size:14.5px}
+.maker .a b{color:var(--red)}
+
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.plan{background:var(--panel);border:1px solid var(--ink);padding:20px}
+.plan .price{font-size:32px;color:var(--red);font-family:'Courier New',monospace;margin:6px 0}
+.plan .price small{font-size:13px;color:var(--muted)}
+.plan ul{list-style:none;font-size:14px;line-height:2}
+.plan li:before{content:"— ";color:var(--red)}
+
+footer{background:var(--panel);border-top:2px solid var(--ink);padding:26px;display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:30px}
+footer .brand{color:var(--ink);font-size:19px;margin-bottom:6px}
+footer .colophon{font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.05em;max-width:46ch;line-height:1.8}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:26px;padding-top:30px}
+  .garment-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .masthead{padding:14px 16px}
+  .brand{font-size:20px}
+  .garment-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .garment{padding:12px 10px}
+  .garment .gname{font-size:15px}
+  .pattern-box{padding:8px}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brand">The <em>Cut</em></div>
+  <div class="mast-meta">Issue 12 · Autumn 2026 · A fashion quarterly with no photographs</div>
+  <nav>
+    <a href="#issue">The Issue</a>
+    <a href="#patterns">The Patterns</a>
+    <a href="#atelier">The Atelier</a>
+    <a href="#subscribe">Subscribe</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kicker">No photographs. Only patterns, technical flats, and the words of the people who make them.</p>
+      <h1>Every garment begins as a <em>piece of paper.</em></h1>
+      <p class="standfirst">The Cut is a fashion quarterly with no photographs. We draw the clothes instead: every seam, every notch, every grainline, at the scale of the pattern table. The words are the people who cut them.</p>
+      <a class="cta" href="#patterns">Open the patterns</a>
+      <a class="cta ghost" href="#atelier">Read the makers</a>
+      <div class="meta">
+        <b>Issue 12 · Autumn 2026</b><br>
+        The theme is workwear · 96 pages · £14<br>
+        studio@thecut.example
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <div id="heroPattern"></div>
+      <figcaption>FIG. 1 — THE WINTER COAT, PLATE 01. DRAWN AT 1:4 ON THE PATTERN TABLE.</figcaption>
+    </figure>
+  </section>
+
+  <section id="issue">
+    <h2>The Issue</h2>
+    <div class="issue">
+      <div class="no">Issue 12 · Autumn 2026 · The theme is workwear</div>
+      <h3>Clothes that were designed to be worn out.</h3>
+      <p>Workwear was not designed to be beautiful. It was designed to be put on at five in the morning and taken off at seven at night, and to come back the next day. This issue is about the people who made those clothes, the people who wore them out, and the patterns that survived both. Eight garments, eight patterns, eight interviews. No photographs, because a photograph of a coat is a photograph of a coat, and a pattern is a coat that has not been made yet.</p>
+    </div>
+  </section>
+
+  <section id="patterns">
+    <h2>The Patterns — Eight Garments</h2>
+    <p class="small" style="margin-bottom:16px">Select a garment to draw its pattern pieces: the cut line, the seam allowance, the notch, and the grainline. Every pattern is drawn at 1:4 with a 1.5 cm seam allowance unless noted.</p>
+    <div class="garment-grid" id="garmentGrid"></div>
+    <div class="pattern-box" id="patternBox"></div>
+    <div class="pattern-meta" id="patternMeta"></div>
+    <div class="pattern-note" id="patternNote"></div>
+  </section>
+
+  <section id="atelier">
+    <h2>The Atelier — Three Makers</h2>
+    <div class="atelier">
+      <div class="maker">
+        <div class="who">Maker 01 · Coat maker, Leeds</div>
+        <h3>Marta Kowalczyk</h3>
+        <p class="q">“The pattern is the garment, before the garment is the garment.”</p>
+        <p class="a"><b>Q: How many coats have you made?</b><br>A: About nine hundred. The first one took a month. The last one took a day and a half. The pattern has not changed since 1988, and I have changed the pocket twice.</p>
+        <p class="a"><b>Q: What is the hardest part?</b><br>A: The collar. It is the only part that has to be right from the inside, and nobody ever sees the inside.</p>
+      </div>
+      <div class="maker">
+        <div class="who">Maker 02 · Shirt maker, Porto</div>
+        <h3>João Ferreira</h3>
+        <p class="q">“A shirt is a set of rectangles that agreed to become a person.”</p>
+        <p class="a"><b>Q: Why no photographs?</b><br>A: Because a photograph tells you what a shirt looks like. A pattern tells you what a shirt is. The difference is about forty hours.</p>
+        <p class="a"><b>Q: What is the flat note?</b><br>A: The placket. Everyone cuts it on the straight. It should be cut on the bias, and then it is a different shirt.</p>
+      </div>
+      <div class="maker">
+        <div class="who">Maker 03 · Trouser maker, Melbourne</div>
+        <h3>Ruth Okonkwo</h3>
+        <p class="q">“The trouser is the only garment that has to be right twice, once for each leg.”</p>
+        <p class="a"><b>Q: What do people get wrong?</b><br>A: The rise. They measure the waist and forget the rise, and then the trousers are a year younger than the person wearing them.</p>
+        <p class="a"><b>Q: What is your favourite tool?</b><br>A: A pencil. The pattern is a drawing before it is a cutting. The pencil is the only tool that lets you change your mind.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="subscribe">
+    <h2>Subscribe — Four Issues a Year</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Print</h3>
+        <div class="price">£48 <small>/ year</small></div>
+        <ul>
+          <li>Four issues, post paid</li>
+          <li>96 pages, two colours</li>
+          <li>Every pattern at 1:4</li>
+          <li>No photographs, ever</li>
+        </ul>
+        <a class="cta" href="#subscribe">Take the print</a>
+      </div>
+      <div class="plan">
+        <h3>Digital</h3>
+        <div class="price">£24 <small>/ year</small></div>
+        <ul>
+          <li>All four issues, as PDF</li>
+          <li>Patterns at full size</li>
+          <li>Archive back to 2018</li>
+          <li>Read on a tablet, in the studio</li>
+        </ul>
+        <a class="cta" href="#subscribe">Take the digital</a>
+      </div>
+      <div class="plan">
+        <h3>Studio</h3>
+        <div class="price">£120 <small>/ year</small></div>
+        <ul>
+          <li>Print and digital</li>
+          <li>A printed pattern, posted</li>
+          <li>Your name in the colophon</li>
+          <li>The pattern table, in your hands</li>
+        </ul>
+        <a class="cta" href="#subscribe">Take the studio</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div>
+    <div class="brand">The <em>Cut</em></div>
+    <div>4 Pattern Street, London EC1R 0AB · 020 7946 0122</div>
+    <div>Four issues a year · No photographs</div>
+  </div>
+  <div class="colophon">
+    Set in Georgia and Courier New. Patterns drawn at 1:4 with a 1.5 cm seam allowance.
+    © 2018–2026 The Cut, London. All patterns reserved.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var SHAPES={
+    bodice:'M20 10 L100 10 C110 35 110 60 100 85 L90 108 L30 108 L20 85 C10 60 10 35 20 10 Z',
+    sleeve:'M20 15 L160 15 L150 108 L30 108 Z',
+    skirt:'M30 10 L150 10 L170 108 L10 108 Z',
+    leg:'M30 10 L90 10 L85 108 L25 108 Z',
+    collar:'M20 30 L160 30 L150 80 L30 80 Z',
+    yoke:'M20 25 L160 25 L150 75 L30 75 Z',
+    facing:'M20 10 L60 10 L55 108 L15 108 Z',
+    lapel:'M20 10 L80 10 L60 108 L10 108 Z',
+    panel:'M20 10 L160 10 L150 108 L30 108 Z'
+  };
+  var GARMENTS=[
+    {n:'01',name:'The Winter Coat',fabric:'Melton wool, 620 gsm, navy',time:'14 hours',price:'£380',
+     note:'Cut the front on the fold. The collar is cut in two, and the under-collar is cut 3 mm smaller than the top-collar, which is the only secret in the coat.',
+     pieces:[{s:'bodice',c:[0,0],l:'FRONT BODICE',n:'×2'},{s:'bodice',c:[1,0],l:'BACK BODICE',n:'×1'},{s:'sleeve',c:[0,1],l:'SLEEVE',n:'×2'},{s:'collar',c:[1,1],l:'COLLAR',n:'×2'}]},
+    {n:'02',name:'The Sunday Shirt',fabric:'Cotton poplin, 120 gsm, white',time:'6 hours',price:'£120',
+     note:'Cut the placket on the bias. The yoke is cut in two, and the back yoke is cut with a 4 cm pleat, which is the only thing that makes a shirt a shirt.',
+     pieces:[{s:'bodice',c:[0,0],l:'FRONT',n:'×2'},{s:'bodice',c:[1,0],l:'BACK',n:'×1'},{s:'sleeve',c:[0,1],l:'SLEEVE',n:'×2'},{s:'yoke',c:[1,1],l:'YOKE',n:'×2'}]},
+    {n:'03',name:'The Work Trouser',fabric:'Cotton duck, 310 gsm, stone',time:'7 hours',price:'£145',
+     note:'Cut four legs, two front and two back, and match the creases before you sew them. The rise is measured from the waist to the crotch, and it is not the waist.',
+     pieces:[{s:'leg',c:[0,0],l:'FRONT LEG',n:'×2'},{s:'leg',c:[1,0],l:'BACK LEG',n:'×2'},{s:'panel',c:[0,1],l:'WAISTBAND',n:'×1'},{s:'leg',c:[1,1],l:'FRONT LEG',n:'×2'}]},
+    {n:'04',name:'The Summer Dress',fabric:'Linen, 185 gsm, natural',time:'9 hours',price:'£210',
+     note:'Cut the skirt on the fold. The dress is three rectangles and a sleeve, and the whole of the difficulty is in the armhole, which is the only curve that has to fit a person.',
+     pieces:[{s:'bodice',c:[0,0],l:'BODICE',n:'×2'},{s:'skirt',c:[1,0],l:'SKIRT',n:'×2'},{s:'sleeve',c:[0,1],l:'SLEEVE',n:'×2'},{s:'facing',c:[1,1],l:'FACING',n:'×2'}]},
+    {n:'05',name:'The A-Line Skirt',fabric:'Wool flannel, 280 gsm, charcoal',time:'4 hours',price:'£95',
+     note:'Cut two panels, one on the fold and one not. The waistband is cut in two, and the zip is 22 cm, and the zip is the only part of the skirt that has an opinion.',
+     pieces:[{s:'skirt',c:[0,0],l:'FRONT PANEL',n:'×1'},{s:'skirt',c:[1,0],l:'BACK PANEL',n:'×1'},{s:'panel',c:[0,1],l:'WAISTBAND',n:'×2'},{s:'facing',c:[1,1],l:'FACING',n:'×2'}]},
+    {n:'06',name:'The Blazer',fabric:'Wool hopsack, 340 gsm, grey',time:'16 hours',price:'£420',
+     note:'Cut the lapel in two, and cut the under-lapel 2 mm smaller than the top-lapel. The canvas is not sewn to the coat. It is sewn to itself, and the coat hangs from it.',
+     pieces:[{s:'bodice',c:[0,0],l:'FRONT',n:'×2'},{s:'bodice',c:[1,0],l:'BACK',n:'×1'},{s:'sleeve',c:[0,1],l:'SLEEVE',n:'×2'},{s:'lapel',c:[1,1],l:'LAPEL',n:'×2'}]},
+    {n:'07',name:'The Everyday Tee',fabric:'Cotton jersey, 160 gsm, ecru',time:'2 hours',price:'£45',
+     note:'Cut the front and the back in one piece on the fold. The sleeve is a rectangle with a curve at one end, and the neck is a rectangle with a curve at the other.',
+     pieces:[{s:'panel',c:[0,0],l:'FRONT',n:'×1'},{s:'panel',c:[1,0],l:'BACK',n:'×1'},{s:'sleeve',c:[0,1],l:'SLEEVE',n:'×2'},{s:'facing',c:[1,1],l:'NECK',n:'×1'}]},
+    {n:'08',name:'The Tailored Vest',fabric:'Cotton twill, 200 gsm, black',time:'5 hours',price:'£110',
+     note:'Cut the front in two, and cut the facing in two, and cut the back in one. The vest is the only garment that has no sleeves and no apologies.',
+     pieces:[{s:'bodice',c:[0,0],l:'FRONT',n:'×2'},{s:'bodice',c:[1,0],l:'BACK',n:'×1'},{s:'facing',c:[0,1],l:'FACING',n:'×2'},{s:'lapel',c:[1,1],l:'FACING',n:'×2'}]}
+  ];
+  var current=0;
+
+  function patternSVG(g){
+    var s='<svg viewBox="0 0 400 300" role="img" aria-label="Pattern pieces for '+g.name+'">';
+    var x,y;
+    for(x=0;x<=400;x+=20){s+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="300" stroke="#1a1a1a" stroke-width=".4" opacity=".14"/>';}
+    for(y=0;y<=300;y+=20){s+='<line x1="0" y1="'+y+'" x2="400" y2="'+y+'" stroke="#1a1a1a" stroke-width=".4" opacity=".14"/>';}
+    s+='<rect x="1" y="1" width="398" height="298" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>';
+    g.pieces.forEach(function(p){
+      var ox=10+p.c[0]*200, oy=10+p.c[1]*150;
+      var d=SHAPES[p.s];
+      s+='<g transform="translate('+ox+' '+oy+')">';
+      s+='<path d="'+d+'" fill="rgba(192,197,204,.22)" stroke="#1a1a1a" stroke-width="2"/>';
+      s+='<path d="'+d+'" fill="none" stroke="#b5342c" stroke-width="1" stroke-dasharray="5 3" transform="translate(90 60) scale(.9) translate(-90 -60)"/>';
+      s+='<line x1="90" y1="26" x2="90" y2="92" stroke="#6e7b85" stroke-width="1"/>';
+      s+='<path d="M90 26 l-4 8 h8 Z" fill="#6e7b85"/>';
+      s+='<path d="M90 92 l-4 -8 h8 Z" fill="#6e7b85"/>';
+      s+='<path d="M84 10 l6 9 l6 -9 Z" fill="#b5342c"/>';
+      s+='<text x="90" y="124" text-anchor="middle" font-family="Courier New, monospace" font-size="8" fill="#1a1a1a">'+p.l+'</text>';
+      s+='<text x="90" y="136" text-anchor="middle" font-family="Courier New, monospace" font-size="7" fill="#6e7b85">CUT '+p.n+'</text>';
+      s+='</g>';
+    });
+    s+='<g stroke="#b5342c" stroke-width="1" font-family="Courier New, monospace" font-size="7" fill="#b5342c">';
+    s+='<line x1="20" y1="288" x2="380" y2="288"/>';
+    s+='<line x1="20" y1="283" x2="20" y2="293"/><line x1="380" y1="283" x2="380" y2="293"/>';
+    s+='<text x="200" y="282" text-anchor="middle">SEAM ALLOWANCE 1.5 CM · NOTCH AT CENTRE · GRAINLINE ARROW</text>';
+    s+='</g>';
+    s+='<g font-family="Courier New, monospace">';
+    s+='<rect x="290" y="8" width="102" height="40" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="1"/>';
+    s+='<text x="298" y="21" font-size="7" fill="#6e7b85">THE CUT · PLATE '+g.n+'</text>';
+    s+='<text x="298" y="32" font-size="8" fill="#b5342c">'+g.name.toUpperCase()+'</text>';
+    s+='<text x="298" y="43" font-size="7" fill="#1a1a1a">SCALE 1:4 · '+g.time.toUpperCase()+'</text>';
+    s+='</g>';
+    s+='</svg>';
+    return s;
+  }
+
+  var grid=document.getElementById('garmentGrid');
+  var box=document.getElementById('patternBox');
+  var meta=document.getElementById('patternMeta');
+  var note=document.getElementById('patternNote');
+  var heroPattern=document.getElementById('heroPattern');
+
+  GARMENTS.forEach(function(g,i){
+    var b=document.createElement('button');
+    b.type='button';
+    b.className='garment';
+    b.innerHTML='<div class="gno">Pattern '+g.n+'</div><div class="gname">'+g.name+'</div><div class="gspec">'+g.fabric+'<br>'+g.time+' · 4 pieces</div><div class="gprice">'+g.price+'</div>';
+    b.addEventListener('click',function(){select(i);});
+    grid.appendChild(b);
+  });
+
+  function select(i){
+    current=i;
+    var g=GARMENTS[i];
+    var btns=grid.querySelectorAll('.garment');
+    for(var k=0;k<btns.length;k++){btns[k].classList.toggle('active',k===i);}
+    box.innerHTML=patternSVG(g);
+    meta.innerHTML=
+      '<div class="pm"><div class="k">Fabric</div><div class="v">'+g.fabric+'</div></div>'+
+      '<div class="pm"><div class="k">Bench time</div><div class="v">'+g.time+'</div></div>'+
+      '<div class="pm"><div class="k">Pieces</div><div class="v">4 · cut 2 of most</div></div>'+
+      '<div class="pm"><div class="k">From</div><div class="v red">'+g.price+'</div></div>';
+    note.textContent=g.note;
+  }
+
+  heroPattern.innerHTML=patternSVG(GARMENTS[0]);
+  select(0);
+})();
+</script>
+</body>
+</html>

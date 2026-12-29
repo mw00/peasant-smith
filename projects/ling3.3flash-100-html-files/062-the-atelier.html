@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Atelier — Bespoke Shirtmakers</title>
+<style>
+:root{
+  --base:#f5f5f2; --panel:#ececea; --ink:#1a1a1a; --muted:#6e7b85;
+  --accent:#2d4a6b; --mother:#c0c5cc; --white:#fdfdfb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,"Times New Roman",serif;background:var(--base);color:var(--ink);line-height:1.6}
+.mono{font-family:"Courier New",Courier,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* masthead */
+.masthead{background:var(--ink);color:var(--base);border-bottom:4px solid var(--accent)}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-top:14px;padding-bottom:14px}
+.brand{font-family:Georgia,serif;font-weight:700;font-size:23px;letter-spacing:.5px}
+.brand .tag{display:inline-block;background:var(--accent);color:var(--base);font:700 10.5px "Courier New",monospace;padding:2px 7px;margin-left:10px;vertical-align:3px;letter-spacing:1px}
+.masthead nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-left:auto}
+.masthead nav a{color:var(--base);text-decoration:none;font:700 12px "Courier New",monospace;letter-spacing:1px;padding:4px 0;border-bottom:2px solid transparent}
+.masthead nav a:hover{color:var(--mother);border-bottom-color:var(--accent)}
+
+/* hero */
+.hero{padding:56px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-.5px;font-weight:700}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p.sub{margin:18px 0 26px;max-width:48ch;font-size:16.5px;color:#3d4348}
+.cta{display:inline-block;background:var(--accent);color:var(--base);text-decoration:none;font:700 13px "Courier New",monospace;letter-spacing:1px;padding:13px 22px;border:2px solid var(--accent)}
+.cta:hover{background:var(--ink);border-color:var(--ink)}
+.cta.ghost{background:transparent;color:var(--ink);border-color:var(--ink);margin-left:10px}
+.cta.ghost:hover{background:var(--ink);color:var(--base)}
+.herobill{max-width:400px;margin:0 auto}
+.herobill svg{display:block;width:100%;height:auto}
+.herocap{font:11px "Courier New",monospace;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:1px}
+
+/* sections */
+section{padding:52px 0;border-top:1px solid var(--mother)}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sechead .no{font:700 13px "Courier New",monospace;color:var(--accent)}
+.sechead h2{font-size:clamp(25px,3vw,33px);letter-spacing:-.5px;font-weight:700}
+.lede{max-width:66ch;color:#3d4348;margin-bottom:26px;font-size:16px}
+.prose p{margin-bottom:14px;max-width:70ch}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.fact{background:var(--white);border:1px solid var(--mother);border-top:4px solid var(--accent);padding:16px}
+.fact .v{font:700 24px "Courier New",monospace;color:var(--accent)}
+.fact .k{font:700 10.5px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-top:4px}
+blockquote{margin:26px 0 0;padding:18px 22px;border-left:4px solid var(--accent);background:var(--panel);font-style:italic;font-size:17px;max-width:64ch}
+blockquote cite{display:block;margin-top:8px;font:11px "Courier New",monospace;font-style:normal;color:var(--muted);letter-spacing:1px}
+
+/* configurator */
+.confgrid{display:grid;grid-template-columns:1fr 400px;gap:32px;align-items:start}
+fieldset{border:1px solid var(--mother);background:var(--white);padding:16px 18px;margin-bottom:14px}
+legend{font:700 11px "Courier New",monospace;letter-spacing:2px;color:var(--accent);padding:0 8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{position:relative}
+.pill input{position:absolute;opacity:0;pointer-events:none}
+.pill span{display:inline-block;font:13px "Courier New",monospace;padding:8px 14px;border:1px solid var(--mother);background:var(--base);cursor:pointer;transition:border-color .12s}
+.pill span:hover{border-color:var(--accent)}
+.pill input:checked+span{background:var(--accent);color:var(--base);border-color:var(--accent)}
+.pill input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.monofield{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.monofield input{font:700 18px "Courier New",monospace;letter-spacing:6px;text-align:center;text-transform:uppercase;width:110px;padding:9px 6px;border:1px solid var(--mother);background:var(--base);color:var(--ink)}
+.monofield input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.monofield .hint{font:11.5px "Courier New",monospace;color:var(--muted)}
+
+/* preview */
+.previewbox{position:sticky;top:16px;background:var(--panel);border:1px solid var(--mother);padding:18px}
+.previewbox svg{display:block;width:100%;height:auto}
+.spec{background:var(--white);border:1px solid var(--mother);padding:12px 14px;margin-top:14px;font:12px "Courier New",monospace}
+.specno{font-weight:700;color:var(--accent);letter-spacing:1px;border-bottom:1px solid var(--mother);padding-bottom:6px;margin-bottom:6px}
+.specrow{display:flex;align-items:baseline;gap:6px;padding:2px 0}
+.specrow .dots{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-3px)}
+.specv{font-weight:700}
+.pricebox{background:var(--white);border:1px solid var(--mother);border-top:4px solid var(--accent);padding:12px 14px;margin-top:12px;font:12.5px "Courier New",monospace}
+.priceline{display:flex;justify-content:space-between;padding:2px 0;color:#3d4348}
+.pricetotal{display:flex;justify-content:space-between;border-top:2px solid var(--ink);margin-top:6px;padding-top:8px;font-weight:700;font-size:20px;color:var(--accent)}
+
+/* cloth */
+.clothgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.cloth{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;background:var(--white);border:1px solid var(--mother);padding:0 0 12px;cursor:pointer;font-family:Georgia,serif;color:var(--ink)}
+.cloth:hover{border-color:var(--accent)}
+.cloth.sel{border:2px solid var(--accent)}
+.swatch{display:block;width:100%;height:64px;border-bottom:1px solid var(--mother);margin-bottom:8px}
+.cname{font-weight:700;font-size:15px;padding:0 14px}
+.cmeta{font:11.5px "Courier New",monospace;color:var(--muted);padding:0 14px}
+.cprice{font:700 14px "Courier New",monospace;color:var(--accent);padding:0 14px}
+.ctag{position:absolute;top:8px;right:8px;background:var(--accent);color:var(--base);font:700 9.5px "Courier New",monospace;letter-spacing:1px;padding:2px 7px}
+.clothnote{margin-top:16px;font:12px "Courier New",monospace;color:var(--muted)}
+
+/* commission */
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.field label{font:700 11px "Courier New",monospace;letter-spacing:1px;color:var(--accent)}
+.field input,.field select,.field textarea{font:14px Georgia,serif;padding:10px;border:1px solid var(--mother);background:var(--white);color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.btn{font:700 13px "Courier New",monospace;letter-spacing:1px;padding:12px 20px;cursor:pointer;border:2px solid var(--accent);background:var(--accent);color:var(--base)}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.formnote{font:12px "Courier New",monospace;color:var(--muted);margin-top:10px;min-height:16px}
+.formnote.err{color:#b5342c;font-weight:700}
+.confirm{background:var(--panel);border:1px solid var(--mother);border-left:5px solid var(--accent);padding:20px 22px;margin-top:20px;font:13px "Courier New",monospace}
+.confirm h3{font:700 17px Georgia,serif;margin-bottom:10px;color:var(--accent)}
+.confirm p{margin:4px 0}
+.confirm .cno{font-weight:700;font-size:15px}
+.confirm button{margin-top:14px}
+
+/* footer */
+footer{background:var(--ink);color:var(--base);margin-top:56px;padding:40px 0 0}
+.footgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;padding-bottom:32px}
+footer h4{font:700 12px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--mother);margin-bottom:10px}
+footer p,footer li{font:12.5px/1.7 "Courier New",monospace;color:#b9bec4}
+footer ul{list-style:none}
+.footbar{border-top:1px solid #3d4348;padding:14px 0;font:11px "Courier New",monospace;color:#6e7b85;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:30px}
+  .confgrid{grid-template-columns:1fr}
+  .previewbox{position:static;order:-1}
+  .facts{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  .masthead nav{margin-left:0}
+  .cta.ghost{margin-left:0;margin-top:10px}
+  .fgrid{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="chk" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0,0 H10 M0,0 V10" stroke="#1a1a1a" stroke-width="1" opacity=".14"/></pattern>
+    <pattern id="str" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="2" height="8" fill="#2d4a6b" opacity=".3"/></pattern>
+  </defs>
+</svg>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Atelier<span class="tag">EST. 1911</span></div>
+    <nav>
+      <a href="#atelier">The Atelier</a>
+      <a href="#configurator">Configurator</a>
+      <a href="#cloth">The Cloth</a>
+      <a href="#commission">Commission</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="border-top:0">
+  <div class="wrap">
+    <div>
+      <h1>The pattern is <em>the</em> product.</h1>
+      <p class="sub">A bespoke shirtmaker's order tool. Choose the collar, the cuff, the placket and the cloth — the cutting room draws your shirt as you choose it, and prices it to the pound.</p>
+      <a class="cta" href="#configurator">Open the configurator</a>
+      <a class="cta ghost" href="#cloth">See the cloth</a>
+    </div>
+    <div>
+      <div class="herobill" id="heroShirt"><p class="herocap">Loading the pattern sheet…</p></div>
+      <p class="herocap">LIVE PREVIEW — DEFAULT PATTERN No. A-2214 · DRAWN TO SCALE 1:4</p>
+    </div>
+  </div>
+</section>
+
+<section id="atelier">
+  <div class="wrap">
+    <div class="sechead"><span class="no">01</span><h2>The Atelier</h2></div>
+    <p class="lede">No. 12 Savile Row, since 1911. Three cutters, two apprentices, one rule: the pattern is the product.</p>
+    <div class="prose">
+      <p>Every commission begins as a sheet of pattern paper. The cutter chalkes the body, the sleeve and the collar to the customer's measures, then punches a numbered pattern that lives in the flat file forever. What you configure below is that same sheet — collar, cuff, placket, cloth and monogram — drawn live and priced live.</p>
+      <p>The cutting room keeps six cloths in stock, all woven in Lancashire and Yorkshire. A shirt takes twenty-one days from first measure to final press: three fittings, one basting, and a final iron that takes longer than the sewing. We still write the delivery date on the pattern sheet in pencil.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="v">1911</div><div class="k">Three generations of cutters</div></div>
+      <div class="fact"><div class="v">21 days</div><div class="k">Measure to final press</div></div>
+      <div class="fact"><div class="v">6 cloths</div><div class="k">Mills in Lancashire &amp; Yorkshire</div></div>
+    </div>
+    <blockquote>“Measure twice, cut once — then measure the customer again.”<cite>— A. BERG, HEAD CUTTER SINCE 1987</cite></blockquote>
+  </div>
+</section>
+
+<section id="configurator">
+  <div class="wrap">
+    <div class="sechead"><span class="no">02</span><h2>The Configurator</h2></div>
+    <p class="lede">Left: the pattern decisions. Right: the shirt, drawn as you choose. Base £180, cloth added by weight, monogram £15. Every change redraws the preview and reprices the shirt.</p>
+    <div class="confgrid">
+      <form id="configform" onsubmit="return false">
+        <fieldset>
+          <legend>COLLAR</legend>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="collar" value="spread" checked><span>Spread</span></label>
+            <label class="pill"><input type="radio" name="collar" value="buttondown"><span>Button-down</span></label>
+            <label class="pill"><input type="radio" name="collar" value="club"><span>Club</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>CUFF</legend>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="cuff" value="single" checked><span>Single</span></label>
+            <label class="pill"><input type="radio" name="cuff" value="double"><span>Double</span></label>
+            <label class="pill"><input type="radio" name="cuff" value="convertible"><span>Convertible</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>PLACKET</legend>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="placket" value="standard" checked><span>Standard</span></label>
+            <label class="pill"><input type="radio" name="placket" value="fly"><span>Fly</span></label>
+            <label class="pill"><input type="radio" name="placket" value="concealed"><span>Concealed</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>CLOTH</legend>
+          <div class="pills" id="fabricpills"></div>
+        </fieldset>
+        <fieldset>
+          <legend>MONOGRAM · +£15</legend>
+          <div class="monofield">
+            <input id="mono" type="text" maxlength="3" autocomplete="off" aria-label="Monogram, up to three letters">
+            <span class="hint">Up to three letters, sewn on the left chest. Leave empty for no monogram.</span>
+          </div>
+        </fieldset>
+      </form>
+      <div class="previewbox">
+        <div id="preview"></div>
+        <div id="spec"></div>
+        <div id="pricebox"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cloth">
+  <div class="wrap">
+    <div class="sechead"><span class="no">03</span><h2>The Cloth</h2></div>
+    <p class="lede">Six cloths, weighed and priced per shirt. Tap a card to put it on the pattern — the preview and the price follow.</p>
+    <div class="clothgrid" id="clothgrid"></div>
+    <p class="clothnote">// Cloth prices are added to the £180 base. Monogram adds £15. All cloths are pre-shrunk and sanforised.</p>
+  </div>
+</section>
+
+<section id="commission">
+  <div class="wrap">
+    <div class="sechead"><span class="no">04</span><h2>Commission</h2></div>
+    <p class="lede">Send the pattern to the cutting room. We write back within two days to arrange the first fitting; delivery is twenty-one days from the measure.</p>
+    <form id="commform" novalidate>
+      <div class="fgrid">
+        <div class="field"><label for="cname">Name</label><input id="cname" type="text" autocomplete="name" placeholder="E. M. Berg"></div>
+        <div class="field"><label for="cemail">Email</label><input id="cemail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+        <div class="field"><label for="cneck">Neck (cm)</label><input id="cneck" type="number" step="0.5" min="30" max="60" value="39"></div>
+        <div class="field"><label for="cchest">Chest (cm)</label><input id="cchest" type="number" step="1" min="70" max="160" value="104"></div>
+        <div class="field"><label for="csleeve">Sleeve (cm)</label><input id="csleeve" type="number" step="0.5" min="50" max="80" value="64"></div>
+        <div class="field"><label for="cfit">Fit</label><select id="cfit"><option>Classic</option><option>Slim</option><option>Relaxed</option></select></div>
+      </div>
+      <div class="field"><label for="cnotes">Notes for the cutter</label><textarea id="cnotes" rows="3" placeholder="Left arm 1 cm shorter; prefer a soft collar."></textarea></div>
+      <button class="btn" type="submit">Send to the cutting room</button>
+      <p class="formnote" id="commnote">The current configuration is attached to the commission.</p>
+    </form>
+    <div id="commconfirm" class="confirm" hidden></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <h4>THE ATELIER</h4>
+        <p>No. 12 Savile Row<br>London W1S 3PR<br>+44 20 7946 0311</p>
+      </div>
+      <div>
+        <h4>HOURS</h4>
+        <ul>
+          <li>Tue–Sat · 10:00–18:00</li>
+          <li>Sunday–Monday · by appointment</li>
+          <li>Fittings · Tue &amp; Thu mornings</li>
+        </ul>
+      </div>
+      <div>
+        <h4>COLOPHON</h4>
+        <p>Set in Georgia and Courier New. Patterns kept in the flat file since 1911. No shirt leaves unpressed.</p>
+      </div>
+    </div>
+    <div class="footbar">
+      <span>© 2026 The Atelier Ltd. Cut in London.</span>
+      <span>Pattern No. A-2214 · Sheet 1 of 1</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var SLEEVE_L="M118,70 L76,92 L56,224 L98,240 L110,140 Z";
+var SLEEVE_R="M242,70 L284,92 L304,224 L262,240 L250,140 Z";
+var BODY="M118,70 L150,62 L180,90 L210,62 L242,70 L250,140 L246,412 L114,412 L110,140 Z";
+var BASE=SLEEVE_L+" "+SLEEVE_R+" "+BODY;
+var FAB_LIST=[
+  {id:"oxford",name:"White Oxford",weave:"Oxford",weight:"120 g",color:"#f7f7f4",shade:"#d8d8d2",price:0,dark:false,pattern:null},
+  {id:"sky",name:"Sky Poplin",weave:"Poplin",weight:"110 g",color:"#cfe0ee",shade:"#a9c2d6",price:20,dark:false,pattern:null},
+  {id:"navy",name:"Navy Twill",weave:"Twill",weight:"140 g",color:"#2d4a6b",shade:"#1e3450",price:30,dark:true,pattern:null},
+  {id:"linen",name:"Cream Linen",weave:"Linen",weight:"160 g",color:"#efe6d0",shade:"#d6c9ab",price:40,dark:false,pattern:null},
+  {id:"flannel",name:"Check Flannel",weave:"Flannel",weight:"180 g",color:"#c9b8a3",shade:"#a8967e",price:35,dark:false,pattern:"check"},
+  {id:"stripe",name:"Striped Broadcloth",weave:"Broadcloth",weight:"100 g",color:"#f2f2ee",shade:"#d9d9d2",price:25,dark:false,pattern:"stripe"}
+];
+var FAB={};
+for(var i=0;i<FAB_LIST.length;i++){FAB[FAB_LIST[i].id]=FAB_LIST[i];}
+var cfg={collar:"spread",cuff:"single",placket:"standard",fabric:"oxford",mono:""};
+var commNo=2213;
+var MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function gbp(n){return "£"+n;}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function fab(){return FAB[cfg.fabric];}
+function btn(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||3.2)+'" fill="#c0c5cc" stroke="#6e7b85" stroke-width=".8"/>';}
+
+function shirtSVG(patternMode){
+  var f=fab();
+  var s='<svg viewBox="'+(patternMode?"0 0 360 460":"36 40 288 392")+'" role="img" aria-label="Live shirt preview">';
+  if(patternMode){
+    s+='<rect x="8" y="8" width="344" height="444" fill="#fdfdfb" stroke="#c0c5cc"/>';
+    s+='<g transform="translate(0,18)"><path d="'+BASE+'" fill="none" stroke="#2d4a6b" stroke-width="1" stroke-dasharray="5 4" opacity=".55"/></g>';
+    s+='<g stroke="#6e7b85" stroke-width="1" fill="none">'
+      +'<line x1="118" y1="40" x2="242" y2="40"/>'
+      +'<line x1="118" y1="36" x2="118" y2="80" stroke-dasharray="3 3"/>'
+      +'<line x1="242" y1="36" x2="242" y2="80" stroke-dasharray="3 3"/>'
+      +'<line x1="114" y1="440" x2="246" y2="440"/>'
+      +'<line x1="114" y1="424" x2="114" y2="444" stroke-dasharray="3 3"/>'
+      +'<line x1="246" y1="424" x2="246" y2="444" stroke-dasharray="3 3"/>'
+      +'<line x1="36" y1="150" x2="36" y2="350"/>'
+      +'<path d="M32,156 L36,148 L40,156 M32,344 L36,352 L40,344"/>'
+      +'</g>';
+    s+='<g font-family="Courier New, monospace" font-size="9" fill="#2d4a6b">'
+      +'<text x="180" y="32" text-anchor="middle">SHOULDER 46 CM</text>'
+      +'<text x="180" y="454" text-anchor="middle">CHEST 104 CM</text>'
+      +'<text x="28" y="250" text-anchor="middle" transform="rotate(-90 28 250)">GRAINLINE</text>'
+      +'</g>';
+    s+='<g><rect x="16" y="16" width="132" height="44" fill="none" stroke="#c0c5cc"/>'
+      +'<text x="24" y="32" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#1a1a1a">THE ATELIER</text>'
+      +'<text x="24" y="44" font-family="Courier New, monospace" font-size="8" fill="#2d4a6b">PATTERN No. A-2214</text>'
+      +'<text x="24" y="54" font-family="Courier New, monospace" font-size="7" fill="#6e7b85">SCALE 1:4 · SHEET 1/1</text></g>';
+  }
+  s+='<g'+(patternMode?' transform="translate(0,14)"':'')+'>';
+  s+='<path d="'+BASE+'" fill="'+f.color+'" stroke="'+f.shade+'" stroke-width="1.2"/>';
+  if(f.pattern){s+='<path d="'+BASE+'" fill="url(#'+(f.pattern==="check"?"chk":"str")+')"/>';}
+  s+='<line x1="112" y1="132" x2="248" y2="132" stroke="'+f.shade+'" stroke-width="1"/>';
+  s+='<rect x="126" y="158" width="36" height="44" fill="'+f.shade+'" opacity=".18"/>';
+  s+='<rect x="126" y="158" width="36" height="44" fill="none" stroke="'+f.shade+'" stroke-width="1"/>';
+  s+='<line x1="126" y1="166" x2="162" y2="166" stroke="'+f.shade+'" stroke-width="1"/>';
+  var py=[130,156,182,208,234,260,286,312,338,364,390],k;
+  if(cfg.placket==="standard"){
+    s+='<line x1="180" y1="112" x2="180" y2="412" stroke="'+f.shade+'" stroke-width="1.5"/>';
+    s+='<line x1="176" y1="112" x2="176" y2="412" stroke="'+f.shade+'" stroke-width=".7" stroke-dasharray="3 3"/>';
+    for(k=0;k<py.length;k++){s+=btn(180,py[k]);}
+  }else if(cfg.placket==="fly"){
+    s+='<rect x="172" y="112" width="16" height="300" fill="'+f.shade+'" opacity=".18"/>';
+    s+='<line x1="172" y1="112" x2="172" y2="412" stroke="'+f.shade+'" stroke-width="1"/>';
+    s+='<line x1="188" y1="112" x2="188" y2="412" stroke="'+f.shade+'" stroke-width=".7" stroke-dasharray="3 3"/>';
+    for(k=0;k<py.length;k++){s+=btn(184,py[k]);}
+  }else{
+    s+='<rect x="170" y="112" width="20" height="300" fill="'+f.shade+'" opacity=".12"/>';
+    s+='<line x1="170" y1="112" x2="170" y2="412" stroke="'+f.shade+'" stroke-width="1"/>';
+    s+='<line x1="190" y1="112" x2="190" y2="412" stroke="'+f.shade+'" stroke-width="1"/>';
+    s+='<line x1="180" y1="112" x2="180" y2="412" stroke="'+f.shade+'" stroke-width=".7" stroke-dasharray="3 3"/>';
+  }
+  var cuffL,cuffR;
+  if(cfg.cuff==="single"){
+    cuffL="M56,224 L98,240 L94,268 L52,252 Z";cuffR="M304,224 L262,240 L266,268 L308,252 Z";
+  }else if(cfg.cuff==="double"){
+    cuffL="M56,224 L98,240 L90,290 L48,274 Z";cuffR="M304,224 L262,240 L270,290 L312,274 Z";
+    s+='<line x1="52" y1="252" x2="94" y2="268" stroke="'+f.shade+'" stroke-width="1"/><line x1="308" y1="252" x2="266" y2="268" stroke="'+f.shade+'" stroke-width="1"/>';
+  }else{
+    cuffL="M56,224 L98,240 L94,266 L52,250 Z";cuffR="M304,224 L262,240 L266,266 L308,250 Z";
+  }
+  s+='<path d="'+cuffL+'" fill="'+f.color+'" stroke="'+f.shade+'" stroke-width="1.2"/>';
+  s+='<path d="'+cuffR+'" fill="'+f.color+'" stroke="'+f.shade+'" stroke-width="1.2"/>';
+  if(cfg.cuff==="convertible"){
+    s+='<path d="M52,250 L94,266 L88,284 L46,268 Z" fill="'+f.color+'" stroke="'+f.shade+'" stroke-width="1"/>';
+    s+='<path d="M308,250 L266,266 L272,284 L314,268 Z" fill="'+f.color+'" stroke="'+f.shade+'" stroke-width="1"/>';
+  }
+  s+='<path d="M150,62 L210,62 L206,52 L154,52 Z" fill="'+f.color+'" stroke="'+f.shade+'" stroke-width="1.2"/>';
+  if(cfg.collar==="spread"){
+    s+='<path d="M180,88 L148,60 L132,96 L172,112 Z" fill="'+f.color+'" stroke="'+f.shade+'" stroke-width="1.2"/>';
+    s+='<path d="M180,88 L212,60 L228,96 L188,112 Z" fill="'+f.color+'" stroke="'+f.shade+'" stroke-width="1.2"/>';
+  }else if(cfg.collar==="buttondown"){
+    s+='<path d="M180,88 L152,64 L140,94 L174,106 Z" fill="'+f.color+'" stroke="'+f.shade+'" stroke-width="1.2"/>';
+    s+='<path d="M180,88 L208,64 L220,94 L186,106 Z" fill="'+f.color+'" stroke="'+f.shade+'" stroke-width="1.2"/>';
+    s+=btn(146,90,2.5)+btn(214,90,2.5);
+  }else{
+    s+='<path d="M180,90 C150,92 136,74 146,62 C158,52 176,66 180,90 Z" fill="'+f.color+'" stroke="'+f.shade+'" stroke-width="1.2"/>';
+    s+='<path d="M180,90 C210,92 224,74 214,62 C202,52 184,66 180,90 Z" fill="'+f.color+'" stroke="'+f.shade+'" stroke-width="1.2"/>';
+  }
+  if(cfg.mono){
+    s+='<text x="144" y="150" text-anchor="middle" font-family="Courier New, monospace" font-size="15" font-weight="bold" letter-spacing="2" fill="'+(f.dark?"#f0e9d8":"#2d4a6b")+'">'+esc(cfg.mono)+'</text>';
+  }
+  s+='</g></svg>';
+  return s;
+}
+function specHTML(){
+  var f=fab();
+  var rows=[["COLLAR",cfg.collar.toUpperCase()],["CUFF",cfg.cuff.toUpperCase()],["PLACKET",cfg.placket.toUpperCase()],["CLOTH",(f.name+" "+f.weight).toUpperCase()],["MONOGRAM",cfg.mono||"—"]];
+  var h='<div class="spec"><div class="specno">PATTERN No. A-2214</div>';
+  for(var i=0;i<rows.length;i++){
+    h+='<div class="specrow"><span>'+rows[i][0]+'</span><span class="dots"></span><span class="specv">'+rows[i][1]+'</span></div>';
+  }
+  return h+'</div>';
+}
+function priceHTML(){
+  var f=fab(),fp=f.price,mp=cfg.mono?15:0;
+  return '<div class="pricebox">'
+    +'<div class="priceline"><span>BASE SHIRT</span><span>£180</span></div>'
+    +'<div class="priceline"><span>CLOTH — '+f.name.toUpperCase()+'</span><span>'+gbp(fp)+'</span></div>'
+    +'<div class="priceline"><span>MONOGRAM'+(cfg.mono?' — '+esc(cfg.mono):'')+'</span><span>'+gbp(mp)+'</span></div>'
+    +'<div class="pricetotal"><span>TOTAL</span><span>'+gbp(180+fp+mp)+'</span></div>'
+    +'</div>';
+}
+function render(){
+  document.getElementById("preview").innerHTML=shirtSVG(false);
+  document.getElementById("spec").innerHTML=specHTML();
+  document.getElementById("pricebox").innerHTML=priceHTML();
+  renderCloth();
+  renderFabricPills();
+}
+function renderFabricPills(){
+  var h="";
+  for(var i=0;i<FAB_LIST.length;i++){
+    var f=FAB_LIST[i];
+    h+='<label class="pill"><input type="radio" name="fabric" value="'+f.id+'"'+(cfg.fabric===f.id?" checked":"")+'><span>'+f.name+'</span></label>';
+  }
+  document.getElementById("fabricpills").innerHTML=h;
+}
+function renderCloth(){
+  var h="";
+  for(var i=0;i<FAB_LIST.length;i++){
+    var f=FAB_LIST[i],sel=cfg.fabric===f.id;
+    var bg="background:"+f.color+";";
+    if(f.pattern==="check"){bg+="background-image:repeating-linear-gradient(0deg,rgba(26,26,26,.14) 0 1px,transparent 1px 10px),repeating-linear-gradient(90deg,rgba(26,26,26,.14) 0 1px,transparent 1px 10px);";}
+    else if(f.pattern==="stripe"){bg+="background-image:repeating-linear-gradient(90deg,rgba(45,74,107,.35) 0 2px,transparent 2px 8px);";}
+    h+='<button type="button" class="cloth'+(sel?" sel":"")+'" data-fab="'+f.id+'">'
+      +'<span class="swatch" style="'+bg+'"></span>'
+      +'<span class="cname">'+f.name+'</span>'
+      +'<span class="cmeta">'+f.weave+' · '+f.weight+'</span>'
+      +'<span class="cprice">+'+gbp(f.price)+'</span>'
+      +(sel?'<span class="ctag">SELECTED</span>':'')
+      +'</button>';
+  }
+  document.getElementById("clothgrid").innerHTML=h;
+}
+document.getElementById("configform").addEventListener("change",function(e){
+  var t=e.target;
+  if(t.name==="collar"||t.name==="cuff"||t.name==="placket"||t.name==="fabric"){
+    cfg[t.name]=t.value;render();
+  }
+});
+document.getElementById("mono").addEventListener("input",function(){
+  var v=this.value.toUpperCase().replace(/[^A-Z]/g,"").slice(0,3);
+  if(this.value!==v){this.value=v;}
+  cfg.mono=v;render();
+});
+document.getElementById("clothgrid").addEventListener("click",function(e){
+  var b=e.target.closest(".cloth");
+  if(!b)return;
+  cfg.fabric=b.getAttribute("data-fab");
+  render();
+});
+document.getElementById("commform").addEventListener("submit",function(e){
+  e.preventDefault();
+  var note=document.getElementById("commnote");
+  var name=document.getElementById("cname").value.trim();
+  var email=document.getElementById("cemail").value.trim();
+  var neck=parseFloat(document.getElementById("cneck").value);
+  var chest=parseFloat(document.getElementById("cchest").value);
+  var sleeve=parseFloat(document.getElementById("csleeve").value);
+  var fit=document.getElementById("cfit").value;
+  var notes=document.getElementById("cnotes").value.trim();
+  note.className="formnote";
+  if(!name||email.indexOf("@")<1||!(neck>0)||!(chest>0)||!(sleeve>0)){
+    note.textContent="Please give a name, a valid email and real measurements — the cutter refuses guesses.";
+    note.className="formnote err";
+    return;
+  }
+  commNo++;
+  var d=new Date(Date.now()+21*86400000);
+  var deliv=d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear();
+  var f=fab(),mp=cfg.mono?15:0;
+  var h='<h3>Commission received</h3>'
+    +'<p class="cno">COMMISSION No. A-'+commNo+'</p>'
+    +'<p>'+esc(name)+' · '+esc(email)+'</p>'
+    +'<p>SHIRT — '+cfg.collar.toUpperCase()+' COLLAR, '+cfg.cuff.toUpperCase()+' CUFF, '+cfg.placket.toUpperCase()+' PLACKET, '+f.name.toUpperCase()+' '+f.weight+(cfg.mono?', MONOGRAM '+esc(cfg.mono):'')+'</p>'
+    +'<p>MEASURES — NECK '+neck+' CM · CHEST '+chest+' CM · SLEEVE '+sleeve+' CM · '+fit.toUpperCase()+' FIT</p>'
+    +(notes?'<p>NOTES — '+esc(notes)+'</p>':'')
+    +'<p>PRICE — £'+(180+f.price+mp)+' · DELIVERY — '+deliv+'</p>'
+    +'<p>We will write within two days to arrange the first fitting. The pattern sheet is now in the flat file.</p>'
+    +'<button class="btn" type="button" id="againBtn">Start another commission</button>';
+  var box=document.getElementById("commconfirm");
+  box.innerHTML=h;box.hidden=false;
+  document.getElementById("againBtn").addEventListener("click",function(){
+    box.hidden=true;box.innerHTML="";
+    document.getElementById("commform").reset();
+    note.textContent="The current configuration is attached to the commission.";
+  });
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+document.getElementById("heroShirt").innerHTML=shirtSVG(true);
+render();
+})();
+</script>
+</body>
+</html>

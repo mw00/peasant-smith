@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dispensary — Apothecary Prescription Ledger</title>
+<style>
+:root{--base:#f0e9d8;--panel:#e6ddc8;--ink:#1a1a1a;--muted:#6e7b85;--accent:#2d4a3e;--accent2:#f2ecd9;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden;}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px;}
+.mono{font-family:'Courier New',Courier,monospace;}
+.masthead{border-bottom:4px double var(--accent);}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;padding-top:14px;padding-bottom:12px;}
+.brand{font-size:1.3rem;letter-spacing:.14em;text-transform:uppercase;}
+.brand em{color:var(--accent);font-style:italic;}
+nav{display:flex;flex-wrap:wrap;gap:14px;margin-left:auto;font-family:'Courier New',Courier,monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;}
+nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px;}
+nav a:hover{border-bottom-color:var(--accent);color:var(--accent);}
+.hero{padding:40px 0 34px;border-bottom:2px solid var(--ink);}
+.heroGrid{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;}
+h1{font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.15;}
+.lede{margin-top:14px;font-size:1.02rem;max-width:56ch;color:#33302c;}
+.heroArt svg{width:100%;height:auto;display:block;border:2px solid var(--ink);}
+section{padding:42px 0;border-bottom:1px solid #cfc4a8;}
+.secHead{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;border-bottom:2px solid var(--ink);padding-bottom:10px;}
+.secHead h2{font-size:1.45rem;}
+.secHead .num{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--accent);letter-spacing:.1em;}
+.secHead .tag{margin-left:auto;font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start;}
+.card{border:2px solid var(--ink);background:var(--panel);padding:16px;}
+.card h3{font-size:1.1rem;margin-bottom:8px;}
+.card p{font-size:.92rem;}
+.cabinetBox svg{width:100%;height:auto;display:block;border:2px solid var(--ink);background:var(--panel);}
+.drawer{cursor:pointer;}
+.drawer:hover .dbody{fill:#7a5230;}
+.drawer.open .dbody{fill:#7a5230;}
+.drawerInfo{border:2px solid var(--accent);background:var(--accent2);padding:14px;min-height:180px;}
+.drawerInfo h3{font-size:1.15rem;margin-bottom:6px;}
+.drawerInfo .letters{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;}
+.drawerInfo ul{list-style:none;margin-top:8px;}
+.drawerInfo li{border-bottom:1px dotted var(--muted);padding:4px 0;font-size:.88rem;}
+.drawerInfo li .mono{color:var(--accent);}
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.field{display:flex;flex-direction:column;gap:4px;}
+.field.full{grid-column:1/-1;}
+.field label{font-family:'Courier New',Courier,monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+.field input,.field select{font-family:'Courier New',Courier,monospace;font-size:.9rem;padding:8px;border:1px solid var(--ink);background:var(--accent2);color:var(--ink);}
+.btn{font-family:'Courier New',Courier,monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;padding:9px 16px;border:2px solid var(--accent);background:var(--accent2);color:var(--accent);cursor:pointer;text-decoration:none;display:inline-block;}
+.btn:hover{background:var(--accent);color:var(--accent2);}
+.btn.ghost{border-color:var(--ink);color:var(--ink);}
+.btn.ghost:hover{background:var(--ink);color:var(--base);}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center;}
+.out{margin-top:14px;border:2px solid var(--accent);background:var(--accent2);padding:12px;font-size:.92rem;display:none;}
+.out.show{display:block;}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;}
+.stat{border:2px solid var(--ink);background:var(--panel);padding:10px;text-align:center;}
+.stat dt{font-family:'Courier New',Courier,monospace;font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+.stat dd{font-family:'Courier New',Courier,monospace;font-size:1.3rem;font-weight:bold;color:var(--accent);}
+.tableWrap{overflow-x:auto;border:2px solid var(--ink);}
+table{width:100%;border-collapse:collapse;font-size:.86rem;}
+th{background:var(--accent);color:var(--accent2);font-family:'Courier New',Courier,monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;text-align:left;padding:8px 10px;white-space:nowrap;}
+td{padding:7px 10px;border-bottom:1px solid #cfc4a8;font-family:'Courier New',Courier,monospace;white-space:nowrap;}
+td.patient,td.remedy{font-family:Georgia,serif;white-space:normal;}
+tr:nth-child(even) td{background:var(--panel);}
+td.drawer{color:var(--accent);font-weight:bold;}
+td.status{color:var(--accent);}
+.filterNote{font-family:'Courier New',Courier,monospace;font-size:.75rem;color:var(--muted);margin:8px 0;}
+.filterNote button{font:inherit;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline;}
+footer{padding:28px 0 40px;font-size:.85rem;color:#4a463f;}
+footer .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+footer h4{font-family:'Courier New',Courier,monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px;}
+@media(max-width:860px){
+  .grid2{grid-template-columns:1fr;}
+  .stats{grid-template-columns:1fr;}
+  footer .wrap{grid-template-columns:1fr;}
+  nav{margin-left:0;}
+}
+@media(max-width:480px){
+  .formGrid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The <em>Dispensary</em></div>
+    <nav>
+      <a href="#shop">The Shop</a>
+      <a href="#drawers">The Drawers</a>
+      <a href="#log">The Log</a>
+      <a href="#remedies">The Remedies</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap heroGrid">
+    <div>
+      <h1>Twelve drawers, forty remedies, <span style="color:var(--accent);">one green ledger.</span></h1>
+      <p class="lede">The Dispensary has stood at 3 Cross Lane since 1911. Every prescription is written in the ledger, assigned a drawer by the first letter of the remedy, and dispensed from the cabinet behind the counter. Write a prescription and watch the drawer open.</p>
+    </div>
+    <div class="heroArt">
+      <svg viewBox="0 0 800 620" role="img" aria-label="The apothecary drawer cabinet">
+        <defs>
+          <pattern id="drwP" width="180" height="175" patternUnits="userSpaceOnUse">
+            <rect x="10" y="10" width="160" height="150" fill="#6e4a2d" stroke="#1a1a1a" stroke-width="2"/>
+            <rect x="30" y="26" width="120" height="34" fill="#f2ecd9" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="90" y="48" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#1a1a1a">A · M · Y</text>
+            <circle cx="90" cy="110" r="14" fill="#c9a227" stroke="#1a1a1a" stroke-width="2"/>
+            <rect x="84" y="104" width="12" height="12" fill="#8a6f4d"/>
+          </pattern>
+        </defs>
+        <rect width="800" height="620" fill="#e6ddc8"/>
+        <text x="400" y="38" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="15" letter-spacing="4" fill="#1a1a1a">THE DISPENSARY · DRAWER CABINET · EST. 1911</text>
+        <rect x="30" y="60" width="740" height="530" fill="#4a2d1d" stroke="#1a1a1a" stroke-width="3"/>
+        <rect x="50" y="80" width="700" height="490" fill="url(#drwP)"/>
+        <text x="400" y="592" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="13" fill="#4a463f">The brass handles are original; the labels are not.</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="secHead"><span class="num">01</span><h2>The Dispensary</h2><span class="tag">The shop · The remedies</span></div>
+    <div class="grid2">
+      <div>
+        <p style="font-size:1rem;">The shop is one long room with a green baize counter, a brass scale, and a mortar that has never been away from the shelf since 1911. The cabinet behind the counter holds twelve drawers, each labelled with the letters of the remedies it contains. The rule is simple: a remedy lives in the drawer that takes its first letter, and no remedy is ever moved.</p>
+        <p style="margin-top:12px;font-size:1rem;">The present dispenser is Mrs. H. Aldington, granddaughter of the founder. She keeps the ledger in a fair hand and the doses in a smaller one. Prescriptions are written at the counter, copied into the ledger, and the drawer is opened at once so the patient sees where the remedy lives.</p>
+        <p style="margin-top:12px;font-size:1rem;">The shop buys whole herbs and bottles its own tinctures. The drawers are not for sale; the remedies are. The ledger is open to the counter by custom, and closed to everyone else.</p>
+      </div>
+      <div class="card">
+        <h3>The shop</h3>
+        <ul style="list-style:none;">
+          <li style="border-bottom:1px dotted var(--muted);padding:5px 0;font-size:.9rem;"><b>Address</b> — 3 Cross Lane, Ashcombe, Suffolk CO10 8QT</li>
+          <li style="border-bottom:1px dotted var(--muted);padding:5px 0;font-size:.9rem;"><b>Hours</b> — Tuesday to Saturday, 9:00–17:00</li>
+          <li style="border-bottom:1px dotted var(--muted);padding:5px 0;font-size:.9rem;"><b>Dispenser</b> — Mrs. H. Aldington, since 1987</li>
+          <li style="border-bottom:1px dotted var(--muted);padding:5px 0;font-size:.9rem;"><b>Cabinet</b> — twelve drawers, oak, brass, 1911</li>
+          <li style="border-bottom:1px dotted var(--muted);padding:5px 0;font-size:.9rem;"><b>Ledger</b> — one volume, bound in green, 1911–</li>
+          <li style="padding:5px 0;font-size:.9rem;"><b>Telephone</b> — +44 1473 555 077</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="drawers">
+  <div class="wrap">
+    <div class="secHead"><span class="num">02</span><h2>The Drawers</h2><span class="tag">Click a drawer to open it</span></div>
+    <div class="grid2">
+      <div class="cabinetBox">
+        <svg viewBox="0 0 800 620" id="cabinetSvg" role="img" aria-label="Interactive drawer cabinet"></svg>
+      </div>
+      <div class="drawerInfo" id="drawerInfo">
+        <h3>No drawer open</h3>
+        <p style="font-size:.9rem;color:#4a463f;">Click a drawer in the cabinet to open it and see the remedies it holds. Writing a prescription in the log below opens the drawer for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="log">
+  <div class="wrap">
+    <div class="secHead"><span class="num">03</span><h2>The Log</h2><span class="tag">Write a prescription</span></div>
+    <dl class="stats">
+      <div class="stat"><dt>Prescriptions</dt><dd id="statTotal">0</dd></div>
+      <div class="stat"><dt>Drawers used</dt><dd id="statDrawers">0</dd></div>
+      <div class="stat"><dt>Last drawer</dt><dd id="statLast">—</dd></div>
+    </dl>
+    <div class="grid2">
+      <div class="card">
+        <h3>Write a prescription</h3>
+        <form id="rxForm" novalidate>
+          <div class="formGrid">
+            <div class="field"><label for="rxPatient">Patient</label><input id="rxPatient" type="text" placeholder="Mrs. A. Whitfield" required></div>
+            <div class="field"><label for="rxRemedy">Remedy</label><select id="rxRemedy"></select></div>
+            <div class="field"><label for="rxDose">Dose</label><input id="rxDose" type="number" min="1" max="60" value="2" required></div>
+            <div class="field"><label for="rxUnit">Unit</label>
+              <select id="rxUnit"><option>ml</option><option>drops</option><option>tsp</option><option>grains</option></select>
+            </div>
+            <div class="field"><label for="rxFreq">Frequency</label><input id="rxFreq" type="text" placeholder="Twice daily" required></div>
+            <div class="field"><label for="rxDate">Date</label><input id="rxDate" type="date" value="2026-12-29" required></div>
+          </div>
+          <div class="controls"><button class="btn" type="submit">Dispense</button><span class="mono" style="font-size:.72rem;color:var(--muted);">The drawer opens as the row is written.</span></div>
+        </form>
+        <div class="out" id="rxOut"></div>
+      </div>
+      <div>
+        <div class="filterNote" id="filterNote">Showing the full ledger — <button type="button" id="clearFilter" style="display:none;">clear the drawer filter</button></div>
+        <div class="tableWrap">
+          <table>
+            <thead><tr><th>Date</th><th>Patient</th><th>Remedy</th><th>Dose</th><th>Frequency</th><th>Drawer</th><th>Status</th></tr></thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="remedies">
+  <div class="wrap">
+    <div class="secHead"><span class="num">04</span><h2>The Remedies</h2><span class="tag">Twelve stock remedies</span></div>
+    <div class="tableWrap">
+      <table>
+        <thead><tr><th>Remedy</th><th>Drawer</th><th>Unit</th><th>Price</th><th>Stock</th><th>Note</th></tr></thead>
+        <tbody id="remedyRows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>The Dispensary</h4>
+      <p>3 Cross Lane, Ashcombe, Suffolk CO10 8QT<br>Tuesday to Saturday, 9:00–17:00<br>Mrs. H. Aldington, dispenser.</p>
+    </div>
+    <div>
+      <h4>Enquiries</h4>
+      <p>dispensary@theDispensary.example<br>+44 1473 555 077<br>Prescriptions answered the same day.</p>
+    </div>
+    <div>
+      <h4>Colophon</h4>
+      <p>Set in Georgia and Courier New. The cabinet is drawn as SVG; the brass is not for sale. The ledger is bound in green.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var REMEDIES=[
+ {n:'Aconitum Napellus',f:'A',u:'ml',p:'£8.50',s:'In stock',m:'For the first chill, taken at the first sign of it.'},
+ {n:'Belladonna',f:'B',u:'drops',p:'£6.00',s:'In stock',m:'The fever remedy; the dose is small and the effect is not.'},
+ {n:'Calendula',f:'C',u:'tsp',p:'£5.50',s:'In stock',m:'The garden marigold, made into a salve and a tincture.'},
+ {n:'Drosera',f:'D',u:'ml',p:'£7.00',s:'Low stock',m:'The sundew, for the cough that will not settle.'},
+ {n:'Echinacea',f:'E',u:'ml',p:'£6.50',s:'In stock',m:'The purple coneflower, for the winter months.'},
+ {n:'Ferrum Phosphoricum',f:'F',u:'ml',p:'£7.50',s:'In stock',m:'Iron phosphate, for the slow recovery.'},
+ {n:'Gelsemium',f:'G',u:'drops',p:'£6.00',s:'In stock',m:'The yellow jasmine, for the dread before the fever.'},
+ {n:'Hepar Sulphuris',f:'H',u:'ml',p:'£8.00',s:'In stock',m:'For the throat that is worse for the cold air.'},
+ {n:'Ipecacuanha',f:'I',u:'tsp',p:'£5.00',s:'In stock',m:'The ipecac, for the nausea that will not pass.'},
+ {n:'Lachesis',f:'L',u:'drops',p:'£9.00',s:'Low stock',m:'The bushmaster, for the complaint that is worse for sleep.'},
+ {n:'Magnesia Phosphorica',f:'M',u:'tsp',p:'£7.00',s:'In stock',m:'Magnesia phosphate, for the cramp and the neuralgia.'},
+ {n:'Nux Vomica',f:'N',u:'drops',p:'£6.50',s:'In stock',m:'The strychnine tree, for the too-long day and the too-short night.'}
+];
+var SEED=[
+ {date:'2026-12-28',patient:'Mrs. A. Whitfield',remedy:'Aconitum Napellus',dose:'2 ml',freq:'Twice daily',drawer:1,status:'Dispensed'},
+ {date:'2026-12-27',patient:'Mr. J. Hartley',remedy:'Nux Vomica',dose:'5 drops',freq:'Once daily',drawer:2,status:'Dispensed'},
+ {date:'2026-12-26',patient:'Miss P. Delgado',remedy:'Calendula',dose:'1 tsp',freq:'As needed',drawer:3,status:'Dispensed'},
+ {date:'2026-12-24',patient:'Mr. T. Nowak',remedy:'Ferrum Phosphoricum',dose:'3 ml',freq:'Thrice daily',drawer:6,status:'Dispensed'},
+ {date:'2026-12-22',patient:'Mrs. E. Grant',remedy:'Hepar Sulphuris',dose:'2 ml',freq:'Twice daily',drawer:8,status:'Dispensed'},
+ {date:'2026-12-20',patient:'Mr. R. Tutt',remedy:'Magnesia Phosphorica',dose:'1 tsp',freq:'As needed',drawer:1,status:'Dispensed'}
+];
+var ledger=SEED.slice();
+var openDrawer=null, filterDrawer=null;
+function drawerOf(letter){return (letter.charCodeAt(0)-65)%12+1;}
+function drawerLetters(d){
+  var out=[];
+  for(var i=0;i<26;i++){if((i%12)+1===d){out.push(String.fromCharCode(65+i));}}
+  return out.join(' · ');
+}
+function remedyByLetter(f){for(var i=0;i<REMEDIES.length;i++){if(REMEDIES[i].f===f){return REMEDIES[i];}}return null;}
+function remediesInDrawer(d){
+  var out=[];
+  for(var i=0;i<REMEDIES.length;i++){if(drawerOf(REMEDIES[i].f)===d){out.push(REMEDIES[i]);}}
+  return out;
+}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function renderCabinet(){
+  var out='<rect width="800" height="620" fill="#e6ddc8"/>';
+  out+='<text x="400" y="38" text-anchor="middle" font-family="\'Courier New\',Courier,monospace" font-size="15" letter-spacing="4" fill="#1a1a1a">THE DISPENSARY · DRAWER CABINET · EST. 1911</text>';
+  out+='<rect x="30" y="60" width="740" height="530" fill="#4a2d1d" stroke="#1a1a1a" stroke-width="3"/>';
+  for(var d=1;d<=12;d++){
+    var col=(d-1)%4,row=Math.floor((d-1)/4);
+    var x=60+col*180,y=70+row*175;
+    var open=(d===openDrawer);
+    var dy=open?18:0;
+    out+='<g class="drawer'+(open?' open':'')+'" data-d="'+d+'" transform="translate(0,'+dy+')" style="cursor:pointer">';
+    if(open){out+='<rect x="'+(x+4)+'" y="'+(y+4)+'" width="160" height="150" fill="#1a1a1a" opacity=".25"/>';}
+    out+='<rect class="dbody" x="'+x+'" y="'+y+'" width="160" height="150" fill="'+(open?'#7a5230':'#6e4a2d')+'" stroke="#1a1a1a" stroke-width="2"/>';
+    out+='<rect x="'+(x+20)+'" y="'+(y+16)+'" width="120" height="34" fill="#f2ecd9" stroke="#1a1a1a" stroke-width="1.5"/>';
+    out+='<text x="'+(x+80)+'" y="'+(y+38)+'" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#1a1a1a">'+drawerLetters(d)+'</text>';
+    out+='<circle cx="'+(x+80)+'" cy="'+(y+90)+'" r="14" fill="#c9a227" stroke="#1a1a1a" stroke-width="2"/>';
+    out+='<rect x="'+(x+74)+'" y="'+(y+84)+'" width="12" height="12" fill="#8a6f4d"/>';
+    if(open){
+      var rs=remediesInDrawer(d);
+      out+='<text x="'+(x+80)+'" y="'+(y+126)+'" text-anchor="middle" font-family="\'Courier New\',monospace" font-size="10" fill="#f2ecd9">'+rs.length+' remedy'+(rs.length===1?'':'s')+' · OPEN</text>';
+    }
+    out+='</g>';
+  }
+  out+='<text x="400" y="608" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="12" fill="#4a463f">Click a drawer to open it. The letters on the label are the remedies it holds.</text>';
+  document.getElementById('cabinetSvg').innerHTML=out;
+}
+function openAndShow(d){
+  openDrawer=d;
+  renderCabinet();
+  var rs=remediesInDrawer(d);
+  var last=null;
+  for(var i=0;i<ledger.length;i++){if(ledger[i].drawer===d){last=ledger[i];break;}}
+  var html='<div class="letters">Drawer '+d+' · letters '+drawerLetters(d)+'</div><h3>'+rs.length+' remedy'+(rs.length===1?'':'s')+' in this drawer</h3><ul>';
+  for(var j=0;j<rs.length;j++){
+    html+='<li><b>'+esc(rs[j].n)+'</b> — '+esc(rs[j].m)+' <span class="mono">('+rs[j].p+')</span></li>';
+  }
+  html+='</ul>';
+  if(last){html+='<p style="margin-top:8px;font-size:.85rem;color:#4a463f;">Last dispensed: '+esc(last.remedy)+' for '+esc(last.patient)+', '+last.date+'.</p>';}
+  document.getElementById('drawerInfo').innerHTML=html;
+  document.getElementById('statLast').textContent=d;
+}
+document.getElementById('cabinetSvg').addEventListener('click',function(ev){
+  var g=ev.target.closest('.drawer');
+  if(!g){return;}
+  var d=+g.getAttribute('data-d');
+  openAndShow(d);
+  filterDrawer=(filterDrawer===d)?null:d;
+  renderLedger();
+});
+function renderLedger(){
+  var rows='';
+  var shown=0;
+  for(var i=0;i<ledger.length;i++){
+    var r=ledger[i];
+    if(filterDrawer!==null&&r.drawer!==filterDrawer){continue;}
+    shown++;
+    rows+='<tr><td>'+r.date+'</td><td class="patient">'+esc(r.patient)+'</td><td class="remedy">'+esc(r.remedy)+'</td><td>'+esc(r.dose)+'</td><td>'+esc(r.freq)+'</td><td class="drawer">'+r.drawer+'</td><td class="status">'+esc(r.status)+'</td></tr>';
+  }
+  if(!shown){rows='<tr><td colspan="7" style="font-family:Georgia,serif;font-style:italic;">No prescriptions in this drawer yet.</td></tr>';}
+  document.getElementById('ledgerBody').innerHTML=rows;
+  var note=document.getElementById('filterNote');
+  var btn=document.getElementById('clearFilter');
+  if(filterDrawer!==null){
+    note.innerHTML='Showing drawer '+filterDrawer+' only — ';
+    btn.style.display='inline';
+  }else{
+    note.innerHTML='Showing the full ledger — ';
+    btn.style.display='none';
+  }
+}
+document.getElementById('clearFilter').addEventListener('click',function(){filterDrawer=null;renderLedger();});
+function renderStats(){
+  var used={};
+  for(var i=0;i<ledger.length;i++){used[ledger[i].drawer]=1;}
+  document.getElementById('statTotal').textContent=ledger.length;
+  document.getElementById('statDrawers').textContent=Object.keys(used).length;
+}
+function renderRemedies(){
+  var rows='';
+  for(var i=0;i<REMEDIES.length;i++){
+    var r=REMEDIES[i];
+    rows+='<tr><td class="remedy"><b>'+esc(r.n)+'</b></td><td class="drawer">'+drawerOf(r.f)+'</td><td>'+r.u+'</td><td>'+r.p+'</td><td>'+r.s+'</td><td class="remedy">'+esc(r.m)+'</td></tr>';
+  }
+  document.getElementById('remedyRows').innerHTML=rows;
+}
+var sel=document.getElementById('rxRemedy');
+for(var i=0;i<REMEDIES.length;i++){
+  var o=document.createElement('option');
+  o.value=REMEDIES[i].n;
+  o.textContent=REMEDIES[i].n+' — drawer '+drawerOf(REMEDIES[i].f);
+  sel.appendChild(o);
+}
+document.getElementById('rxForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var patient=document.getElementById('rxPatient').value.trim();
+  var freq=document.getElementById('rxFreq').value.trim();
+  var dose=document.getElementById('rxDose').value;
+  var unit=document.getElementById('rxUnit').value;
+  var date=document.getElementById('rxDate').value;
+  var remedyName=document.getElementById('rxRemedy').value;
+  if(!patient||!freq||!dose||!date){return;}
+  var remedy=null;
+  for(var i=0;i<REMEDIES.length;i++){if(REMEDIES[i].n===remedyName){remedy=REMEDIES[i];break;}}
+  if(!remedy){return;}
+  var d=drawerOf(remedy.f);
+  ledger.unshift({date:date,patient:patient,remedy:remedy.n,dose:dose+' '+unit,freq:freq,drawer:d,status:'Dispensed'});
+  filterDrawer=null;
+  renderLedger();
+  renderStats();
+  openAndShow(d);
+  var out=document.getElementById('rxOut');
+  out.innerHTML='<p><strong>Dispensed.</strong> '+esc(patient)+' — '+esc(remedy.n)+', '+esc(dose)+' '+esc(unit)+', '+esc(freq)+'. Drawer <span class="mono">'+d+'</span> is open on the cabinet. The row is written in the ledger.</p>';
+  out.className='out show';
+  document.getElementById('rxPatient').value='';
+  document.getElementById('rxFreq').value='';
+});
+renderCabinet();
+renderLedger();
+renderStats();
+renderRemedies();
+})();
+</script>
+</body>
+</html>

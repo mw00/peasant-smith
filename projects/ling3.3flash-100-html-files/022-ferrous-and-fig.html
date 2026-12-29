@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferrous &amp; Fig — A Restaurant in the Old Ironworks, Porto</title>
+<style>
+:root{
+  --base:#2e2a26;--panel:#3a352f;--ink:#efe7d6;--muted:#9a9088;
+  --accent:#a85c32;--fig:#6b3a5c;--line:#4a443c;--dark:#241f1b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.masthead{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:var(--base)}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{font-weight:700;font-size:20px;letter-spacing:.02em}
+.brand em{color:var(--accent);font-style:normal}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-family:'Courier New',Courier,monospace;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+.nav a{color:var(--muted)}
+.nav a:hover{color:var(--accent);text-decoration:none}
+.hero{padding:48px 0 30px}
+.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.05;margin-bottom:14px}
+.hero .dek{color:var(--muted);max-width:62ch;font-size:17px}
+.ba{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--dark);aspect-ratio:1200/560;touch-action:none;user-select:none;cursor:ew-resize;margin-top:26px}
+.ba svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ba .after{clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0)}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:var(--accent);transform:translateX(-1px)}
+.ba .grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--base);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;color:var(--accent);font-family:'Courier New',Courier,monospace;font-size:13px;cursor:ew-resize}
+.ba .grip:focus{outline:2px solid var(--ink);outline-offset:2px}
+.ba .tag{position:absolute;bottom:14px;font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.14em;padding:6px 10px;background:rgba(36,31,27,.85);border:1px solid var(--line);color:var(--ink);transition:opacity .25s}
+.ba .tag.left{left:14px}
+.ba .tag.right{right:14px}
+.ba-read{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:12px;font-family:'Courier New',Courier,monospace;font-size:12px;color:var(--muted);letter-spacing:.08em}
+.ba-read strong{color:var(--accent);font-weight:400}
+section{padding:52px 0;border-top:1px solid var(--line)}
+.kicker{font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+h2{font-size:clamp(26px,4vw,38px);line-height:1.1;margin-bottom:18px}
+h3{font-size:19px;margin-bottom:8px}
+.lede{color:var(--muted);max-width:68ch}
+.prose p{margin-bottom:14px;max-width:70ch}
+.prose p strong{color:var(--ink)}
+.menu{border:1px solid var(--line);background:var(--panel);margin-top:22px}
+.menu .row{display:flex;justify-content:space-between;gap:16px;padding:12px 18px;border-bottom:1px dashed var(--line)}
+.menu .row:last-child{border-bottom:0}
+.menu .row.head{background:var(--dark);color:var(--accent);text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-family:'Courier New',Courier,monospace}
+.menu .price{font-family:'Courier New',Courier,monospace;color:var(--accent);white-space:nowrap}
+.menu .note{padding:10px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);font-style:italic}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:24px;align-items:start}
+form .field{margin-bottom:16px}
+label{display:block;font-family:'Courier New',Courier,monospace;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:6px}
+input,select,textarea{width:100%;background:var(--dark);border:1px solid var(--line);color:var(--ink);font-family:Georgia,serif;font-size:15px;padding:10px 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+textarea{resize:vertical;min-height:70px}
+.btn{display:inline-block;background:var(--accent);color:var(--dark);border:0;font-family:'Courier New',Courier,monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:13px 24px;cursor:pointer}
+.btn:hover{background:var(--ink)}
+.confirm{background:var(--panel);border:1px solid var(--accent);padding:22px;display:none}
+.confirm.show{display:block}
+.confirm h3{color:var(--accent)}
+.confirm .ref{font-family:'Courier New',Courier,monospace;font-size:22px;color:var(--ink);margin:10px 0}
+.confirm p{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:20px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;font-family:'Courier New',Courier,monospace;font-size:11px;color:var(--muted);letter-spacing:.06em}
+@media(max-width:820px){
+  .book{grid-template-columns:1fr}
+  .ba .tag{font-size:10px;padding:4px 7px}
+}
+@media(max-width:400px){
+  .wrap{padding:0 14px}
+  .ba .grip{width:38px;height:38px;font-size:11px}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">Ferrous <em>&amp;</em> Fig</div>
+    <nav class="nav">
+      <a href="#works">The Works</a>
+      <a href="#room">The Room</a>
+      <a href="#menu">The Menu</a>
+      <a href="#book">Book</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div class="kicker">Porto · Est. 1890 · Rebuilt 2023</div>
+      <h1>The furnace cooled.<br>The fig tree stayed.</h1>
+      <p class="dek">A restaurant in the Fábrica de Ferro do Bonfim, where the hearth is the old furnace and the courtyard fig is older than the building. Drag the line between 1890 and today.</p>
+      <div class="ba" id="ba" style="--pos:50%">
+        <svg class="scene before" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-label="Cross-section of the ironworks in 1890">
+          <rect x="0" y="0" width="1200" height="560" fill="#2e2a26"/>
+          <rect x="0" y="470" width="1200" height="90" fill="#241f1b"/>
+          <line x1="0" y1="470" x2="1200" y2="470" stroke="#9a9088" stroke-width="2"/>
+          <rect x="60" y="150" width="1080" height="320" fill="#3a352f" stroke="#9a9088" stroke-width="2"/>
+          <polygon points="60,150 240,90 420,150 600,90 780,150 960,90 1140,150" fill="#3a352f" stroke="#9a9088" stroke-width="2"/>
+          <g fill="#14110f" opacity="0.85">
+            <rect x="100" y="180" width="120" height="40"/><rect x="260" y="180" width="120" height="40"/>
+            <rect x="420" y="180" width="120" height="40"/><rect x="580" y="180" width="120" height="40"/>
+            <rect x="740" y="180" width="120" height="40"/><rect x="900" y="180" width="120" height="40"/>
+          </g>
+          <rect x="180" y="230" width="200" height="240" fill="#241f1b" stroke="#a85c32" stroke-width="3"/>
+          <rect x="200" y="250" width="160" height="60" fill="#a85c32" opacity="0.85"/>
+          <rect x="200" y="330" width="160" height="12" fill="#a85c32" opacity="0.5"/>
+          <rect x="250" y="120" width="60" height="110" fill="#241f1b" stroke="#a85c32" stroke-width="3"/>
+          <rect x="240" y="100" width="80" height="20" fill="#241f1b" stroke="#a85c32" stroke-width="2"/>
+          <circle cx="280" cy="70" r="16" fill="#9a9088" opacity="0.35"/>
+          <circle cx="300" cy="48" r="22" fill="#9a9088" opacity="0.25"/>
+          <circle cx="330" cy="30" r="18" fill="#9a9088" opacity="0.18"/>
+          <g stroke="#9a9088" stroke-width="3" fill="none">
+            <circle cx="560" cy="330" r="52"/><circle cx="560" cy="330" r="20"/>
+            <circle cx="660" cy="380" r="36"/><circle cx="660" cy="380" r="14"/>
+          </g>
+          <g stroke="#9a9088" stroke-width="4">
+            <line x1="560" y1="270" x2="560" y2="390"/><line x1="500" y1="330" x2="620" y2="330"/>
+            <line x1="660" y1="338" x2="660" y2="422"/><line x1="618" y1="380" x2="702" y2="380"/>
+          </g>
+          <g stroke="#9a9088" stroke-width="2" opacity="0.7">
+            <line x1="820" y1="440" x2="1100" y2="440"/><line x1="820" y1="452" x2="1100" y2="452"/>
+          </g>
+          <g fill="#241f1b" stroke="#9a9088" stroke-width="2">
+            <rect x="840" y="416" width="70" height="22"/><rect x="930" y="416" width="70" height="22"/><rect x="1020" y="416" width="70" height="22"/>
+          </g>
+          <g stroke="#e8c86a" stroke-width="1.5" fill="none" opacity="0.9">
+            <line x1="60" y1="60" x2="1140" y2="60"/><line x1="60" y1="52" x2="60" y2="68"/><line x1="1140" y1="52" x2="1140" y2="68"/>
+            <line x1="1160" y1="150" x2="1160" y2="470"/><line x1="1152" y1="150" x2="1168" y2="150"/><line x1="1152" y1="470" x2="1168" y2="470"/>
+          </g>
+          <g font-family="'Courier New',Courier,monospace" font-size="16" fill="#e8c86a">
+            <text x="600" y="52" text-anchor="middle">18.4 m — CASTING HALL</text>
+            <text x="1148" y="315" text-anchor="end">9.2 m</text>
+            <text x="280" y="200" text-anchor="middle" fill="#efe7d6">FURNACE NO. 2 · 1890</text>
+            <text x="560" y="455" text-anchor="middle" fill="#9a9088">GEAR TRAIN · 1904</text>
+            <text x="960" y="400" text-anchor="middle" fill="#9a9088">INGOT RAILS</text>
+            <text x="600" y="535" text-anchor="middle" fill="#9a9088">FÁBRICA DE FERRO DO BONFIM · 1890</text>
+          </g>
+        </svg>
+        <svg class="scene after" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-label="The same cross-section as the restaurant today">
+          <rect x="0" y="0" width="1200" height="560" fill="#2e2a26"/>
+          <rect x="0" y="470" width="1200" height="90" fill="#241f1b"/>
+          <line x1="0" y1="470" x2="1200" y2="470" stroke="#9a9088" stroke-width="2"/>
+          <rect x="60" y="150" width="1080" height="320" fill="#3a352f" stroke="#9a9088" stroke-width="2"/>
+          <polygon points="60,150 240,90 420,150 600,90 780,150 960,90 1140,150" fill="#3a352f" stroke="#9a9088" stroke-width="2"/>
+          <g fill="#14110f" opacity="0.85">
+            <rect x="100" y="180" width="120" height="40"/><rect x="260" y="180" width="120" height="40"/>
+            <rect x="420" y="180" width="120" height="40"/><rect x="580" y="180" width="120" height="40"/>
+            <rect x="740" y="180" width="120" height="40"/><rect x="900" y="180" width="120" height="40"/>
+          </g>
+          <rect x="180" y="230" width="200" height="240" fill="#241f1b" stroke="#a85c32" stroke-width="3"/>
+          <path d="M220 470 v-110 a60 60 0 0 1 120 0 v110 z" fill="#14110f" stroke="#a85c32" stroke-width="2"/>
+          <ellipse cx="280" cy="440" rx="46" ry="20" fill="#a85c32" opacity="0.55"/>
+          <path d="M262 440 q-8 -34 8 -52 q-2 22 10 26 q4 -20 14 -26 q-6 20 4 28 q10 -8 8 -22 q12 16 2 46 z" fill="#a85c32"/>
+          <path d="M272 440 q-4 -22 6 -34 q0 14 8 16 q2 -12 8 -16 q-4 12 2 18 q6 -4 4 -12 q8 10 0 28 z" fill="#e8c86a" opacity="0.85"/>
+          <rect x="250" y="120" width="60" height="110" fill="#241f1b" stroke="#a85c32" stroke-width="3"/>
+          <rect x="240" y="100" width="80" height="20" fill="#241f1b" stroke="#a85c32" stroke-width="2"/>
+          <g stroke="#9a9088" stroke-width="2" fill="none" opacity="0.8">
+            <line x1="420" y1="150" x2="420" y2="250"/><line x1="600" y1="150" x2="600" y2="250"/><line x1="780" y1="150" x2="780" y2="250"/><line x1="960" y1="150" x2="960" y2="250"/>
+          </g>
+          <g fill="#efe7d6">
+            <circle cx="420" cy="258" r="9"/><circle cx="600" cy="258" r="9"/><circle cx="780" cy="258" r="9"/><circle cx="960" cy="258" r="9"/>
+          </g>
+          <g stroke="#9a9088" stroke-width="1.5" fill="none" opacity="0.7">
+            <path d="M120 200 q120 40 240 0 q120 -40 240 0 q120 40 240 0 q120 -40 240 0"/>
+          </g>
+          <g fill="#e8c86a" opacity="0.9">
+            <circle cx="180" cy="212" r="4"/><circle cx="300" cy="216" r="4"/><circle cx="420" cy="212" r="4"/><circle cx="540" cy="216" r="4"/><circle cx="660" cy="212" r="4"/><circle cx="780" cy="216" r="4"/><circle cx="900" cy="212" r="4"/><circle cx="1020" cy="216" r="4"/>
+          </g>
+          <path d="M900 470 q-6 -70 4 -120 q4 -26 -14 -44" fill="none" stroke="#9a9088" stroke-width="9" stroke-linecap="round"/>
+          <path d="M904 350 q-30 -30 -60 -34 M904 350 q34 -26 62 -30 M904 330 q-10 -40 -34 -56 M904 330 q16 -40 40 -52" fill="none" stroke="#9a9088" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="850" cy="300" r="34" fill="#3a352f" stroke="#9a9088" stroke-width="2"/>
+          <circle cx="960" cy="296" r="36" fill="#3a352f" stroke="#9a9088" stroke-width="2"/>
+          <circle cx="900" cy="252" r="40" fill="#3a352f" stroke="#9a9088" stroke-width="2"/>
+          <circle cx="900" cy="288" r="34" fill="#3a352f" stroke="#9a9088" stroke-width="2"/>
+          <g fill="#6b3a5c">
+            <circle cx="862" cy="292" r="7"/><circle cx="912" cy="262" r="7"/><circle cx="948" cy="300" r="7"/><circle cx="890" cy="238" r="7"/><circle cx="926" cy="286" r="7"/>
+          </g>
+          <g>
+            <ellipse cx="500" cy="432" rx="56" ry="14" fill="#241f1b" stroke="#efe7d6" stroke-width="2"/>
+            <rect x="488" y="432" width="24" height="38" fill="#241f1b" stroke="#efe7d6" stroke-width="1.5"/>
+            <rect x="430" y="440" width="26" height="30" fill="none" stroke="#9a9088" stroke-width="2"/>
+            <rect x="544" y="440" width="26" height="30" fill="none" stroke="#9a9088" stroke-width="2"/>
+            <ellipse cx="700" cy="432" rx="56" ry="14" fill="#241f1b" stroke="#efe7d6" stroke-width="2"/>
+            <rect x="688" y="432" width="24" height="38" fill="#241f1b" stroke="#efe7d6" stroke-width="1.5"/>
+            <rect x="630" y="440" width="26" height="30" fill="none" stroke="#9a9088" stroke-width="2"/>
+            <rect x="744" y="440" width="26" height="30" fill="none" stroke="#9a9088" stroke-width="2"/>
+          </g>
+          <g stroke="#e8c86a" stroke-width="1.5" fill="none" opacity="0.9">
+            <line x1="60" y1="60" x2="1140" y2="60"/><line x1="60" y1="52" x2="60" y2="68"/><line x1="1140" y1="52" x2="1140" y2="68"/>
+            <line x1="1160" y1="150" x2="1160" y2="470"/><line x1="1152" y1="150" x2="1168" y2="150"/><line x1="1152" y1="470" x2="1168" y2="470"/>
+          </g>
+          <g font-family="'Courier New',Courier,monospace" font-size="16" fill="#e8c86a">
+            <text x="600" y="52" text-anchor="middle">18.4 m — DINING HALL</text>
+            <text x="1148" y="315" text-anchor="end">9.2 m</text>
+            <text x="280" y="200" text-anchor="middle" fill="#efe7d6">HEARTH · FORMER FURNACE</text>
+            <text x="560" y="400" text-anchor="middle" fill="#9a9088">42 COVERS</text>
+            <text x="900" y="210" text-anchor="middle" fill="#6b3a5c">THE FIG TREE · 1841</text>
+            <text x="600" y="535" text-anchor="middle" fill="#9a9088">FERROUS &amp; FIG · 2026</text>
+          </g>
+        </svg>
+        <div class="handle" id="baHandle">
+          <div class="grip" id="baGrip" role="slider" tabindex="0" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">◂ ▸</div>
+        </div>
+        <div class="tag left" id="tagBefore">1890 · THE WORKS</div>
+        <div class="tag right" id="tagAfter">2026 · THE ROOM</div>
+      </div>
+      <div class="ba-read">
+        <span>Drag the line, or use the arrow keys on the handle.</span>
+        <strong id="baRead">50% — half furnace, half fig.</strong>
+      </div>
+    </div>
+  </div>
+
+  <section id="works">
+    <div class="wrap">
+      <div class="kicker">The Works</div>
+      <h2>Fábrica de Ferro do Bonfim, 1890–1974.</h2>
+      <div class="prose">
+        <p>The ironworks opened in <strong>1890</strong> on the Bonfim side of the Douro, where the river bends and the carts came in heavy. It cast anchors, railing, and the ironwork for the São Bento station canopy. At its height it employed two hundred and forty people and rang its bell at six, at noon, and at ten.</p>
+        <p>Furnace No. 2 was lit in <strong>1904</strong> and never fully cooled until <strong>1974</strong>, when the docks moved to Leixões and the foundry went quiet. The building stood empty for forty years. The roof went, then the windows, then the ghosts.</p>
+        <p>In <strong>2021</strong> the renovation began with a survey of what was worth keeping: the casting hall, the gear train, the ingot rails, and — in the courtyard, unharmed by a century of rust — a fig tree planted in <strong>1841</strong> by the orchard keeper's daughter, half a century before the ironworks existed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="room">
+    <div class="wrap">
+      <div class="kicker">The Room</div>
+      <h2>Forty-two covers, one hearth, one fig.</h2>
+      <div class="prose">
+        <p>The furnace became the hearth. The arch is the original arch; the fire burns oak and fig wood, and the kitchen cooks everything that can be cooked over a flame — nothing touches a gas ring. The gear train turns once an hour, on the hour, out of respect.</p>
+        <p>The dining hall seats <strong>42</strong> under the old sawtooth roof. The courtyard seats six more in summer, in the shade of the fig. The tree fruits in August; the menu fruits with it. When the figs come, the dessert changes without announcement.</p>
+        <p>There is no music before eight. After eight, the room keeps its own — the fire, the glass, the river two streets away.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="kicker">The Menu</div>
+      <h2>Four courses from the fire. €38, wine pairing €18.</h2>
+      <p class="lede">The menu changes with the market and the tree. This week, from the hearth:</p>
+      <div class="menu">
+        <div class="row head"><span>Course</span><span>Price</span></div>
+        <div class="row"><span><strong>Fig leaf soup</strong>, fresh goat cheese, toasted walnut, a little honey from the courtyard hive</span><span class="price">€9</span></div>
+        <div class="row"><span><strong>Octopus</strong>, charred leek, smoked butter, broa crumb, lemon from the tree</span><span class="price">€16</span></div>
+        <div class="row"><span><strong>Dourada</strong>, fermented chilli, white beans, fig wood smoke, bitter leaves</span><span class="price">€17</span></div>
+        <div class="row"><span><strong>Fig</strong>, sheep's yoghurt, dark honey, almond, olive oil, black pepper</span><span class="price">€8</span></div>
+        <div class="note">Everything above is cooked in the hearth. The fire is lit at 14:00 and dies at midnight. We do not apologise for the smoke; it is the point.</div>
+      </div>
+      <p class="lede" style="margin-top:18px">The full four-course menu is <strong>€38</strong>. The pairing, five glasses from the Douro and one from the coast, is <strong>€18</strong>. A vegetarian fire menu runs the same price; say so when you book.</p>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap">
+      <div class="kicker">Book</div>
+      <h2>Reserve a table by the hearth.</h2>
+      <div class="book">
+        <form id="bookForm" novalidate>
+          <div class="field">
+            <label for="bkDate">Date</label>
+            <input type="date" id="bkDate" required>
+          </div>
+          <div class="field">
+            <label for="bkTime">Seating</label>
+            <select id="bkTime">
+              <option>18:00 — first fire</option>
+              <option selected>20:30 — full dark</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bkParty">Party</label>
+            <select id="bkParty">
+              <option>1</option><option selected>2</option><option>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bkName">Name</label>
+            <input type="text" id="bkName" placeholder="Your name, as it should appear on the table" required>
+          </div>
+          <div class="field">
+            <label for="bkNotes">Notes — allergies, occasions, the fig</label>
+            <textarea id="bkNotes" placeholder="Anything the kitchen should know"></textarea>
+          </div>
+          <button class="btn" type="submit">Reserve the table</button>
+        </form>
+        <div class="confirm" id="bookConfirm" role="status">
+          <h3>Table reserved.</h3>
+          <div class="ref" id="bookRef">FF-2026-0000</div>
+          <p id="bookSummary">Details appear here.</p>
+          <p style="margin-top:10px">We hold tables for fifteen minutes past the seating. The fire waits for no one, but the fig is patient.</p>
+          <button class="btn" type="button" id="bookAgain" style="margin-top:16px">Make another booking</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Ferrous &amp; Fig · Rua do Bonfim 112, 4050-088 Porto</span>
+    <span>Wed–Sun · 18:00–23:00 · Closed Mon–Tue</span>
+    <span>+351 22 000 1890 · hearth@ferrousfig.example · © 2026</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ba=document.getElementById('ba');
+  var grip=document.getElementById('baGrip');
+  var read=document.getElementById('baRead');
+  var tagB=document.getElementById('tagBefore');
+  var tagA=document.getElementById('tagAfter');
+  var pos=50,dragging=false;
+
+  function setPos(p){
+    pos=Math.max(4,Math.min(96,p));
+    ba.style.setProperty('--pos',pos+'%');
+    grip.setAttribute('aria-valuenow',String(Math.round(pos)));
+    read.textContent=Math.round(pos)+'% — '+(pos<35?'mostly furnace.':pos>65?'mostly fig.':'half furnace, half fig.');
+    tagB.style.opacity=pos<16?'0.15':'1';
+    tagA.style.opacity=pos>84?'0.15':'1';
+  }
+  function fromEvent(e){
+    var r=ba.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width*100;
+    setPos(x);
+  }
+  ba.addEventListener('pointerdown',function(e){
+    dragging=true;
+    ba.setPointerCapture(e.pointerId);
+    fromEvent(e);
+  });
+  ba.addEventListener('pointermove',function(e){if(dragging){fromEvent(e);}});
+  ba.addEventListener('pointerup',function(){dragging=false;});
+  ba.addEventListener('pointercancel',function(){dragging=false;});
+  grip.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'||e.key==='ArrowDown'){setPos(pos-3);e.preventDefault();}
+    else if(e.key==='ArrowRight'||e.key==='ArrowUp'){setPos(pos+3);e.preventDefault();}
+    else if(e.key==='Home'){setPos(4);e.preventDefault();}
+    else if(e.key==='End'){setPos(96);e.preventDefault();}
+  });
+  setPos(50);
+
+  var form=document.getElementById('bookForm');
+  var confirmBox=document.getElementById('bookConfirm');
+  var refEl=document.getElementById('bookRef');
+  var sumEl=document.getElementById('bookSummary');
+  var again=document.getElementById('bookAgain');
+  var dateInput=document.getElementById('bkDate');
+  var d=new Date();d.setDate(d.getDate()+1);
+  dateInput.value=d.toISOString().slice(0,10);
+  dateInput.min=new Date().toISOString().slice(0,10);
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('bkName').value.trim();
+    if(!name){
+      document.getElementById('bkName').focus();
+      document.getElementById('bkName').style.outline='2px solid #b5342c';
+      return;
+    }
+    var date=dateInput.value||'a date soon';
+    var time=document.getElementById('bkTime').value;
+    var party=document.getElementById('bkParty').value;
+    var ref='FF-2026-'+String(Math.floor(1000+Math.random()*9000));
+    refEl.textContent=ref;
+    sumEl.textContent=name+' · '+party+' guest'+(party==='1'?'':'s')+' · '+date+' · '+time+'. A confirmation is on its way; the hearth is already lit.';
+    confirmBox.classList.add('show');
+    confirmBox.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  again.addEventListener('click',function(){
+    confirmBox.classList.remove('show');
+    form.reset();
+    dateInput.value=d.toISOString().slice(0,10);
+    document.getElementById('bkName').focus();
+  });
+})();
+</script>
+</body>
+</html>

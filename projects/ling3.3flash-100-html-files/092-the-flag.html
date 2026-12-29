@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Flag Institute — A Vexillology Society</title>
+<style>
+:root{
+  --paper:#f0e9d8; --panel:#e6ddc8; --ink:#1a1a1a; --muted:#6e7b85;
+  --red:#b5342c; --blue:#2d4a6b; --line:#c9bda4; --gold:#c9a227;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.mono{font-family:'Courier New',Courier,monospace}
+.masthead{border-bottom:3px double var(--ink);padding:16px 0 14px}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.brand{font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.brand small{display:block;font-size:10px;letter-spacing:.2em;color:var(--muted);margin-top:2px}
+nav a{font-family:'Courier New',monospace;font-size:13px;color:var(--blue);text-decoration:none;margin-left:18px;border-bottom:1px solid transparent;padding-bottom:2px}
+nav a:hover{border-bottom-color:var(--red)}
+.hero{padding:44px 0 32px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.05;font-weight:normal;color:var(--ink)}
+.lede{font-size:18px;color:var(--muted);max-width:46ch;margin:16px 0 24px}
+.cta{display:inline-block;background:var(--red);color:var(--paper);font-family:'Courier New',monospace;font-size:13px;letter-spacing:.08em;padding:12px 22px;text-decoration:none;border:1px solid var(--red)}
+.cta:hover{background:var(--blue);border-color:var(--blue)}
+.cta.alt{background:transparent;color:var(--blue);border-color:var(--blue);margin-left:10px}
+.cta.alt:hover{background:var(--panel)}
+.herofigure svg{width:100%;height:auto;display:block}
+section{border-top:1px solid var(--line);padding:42px 0}
+h2{font-size:30px;font-weight:normal;color:var(--ink);margin-bottom:6px}
+h2 .no{font-family:'Courier New',monospace;font-size:13px;color:var(--red);letter-spacing:.18em;display:block;margin-bottom:6px}
+.sub{color:var(--muted);max-width:72ch;margin-bottom:24px}
+.prose p{margin-bottom:14px;max-width:72ch}
+/* gallery */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.fbtn{font-family:'Courier New',monospace;font-size:12px;letter-spacing:.05em;padding:7px 13px;background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer}
+.fbtn:hover{border-color:var(--ink)}
+.fbtn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+select{background:#f7f2e6;border:1px solid var(--line);padding:8px 10px;font-family:'Courier New',monospace;font-size:12px;color:var(--ink)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:18px}
+.flagcard{background:var(--panel);border:1px solid var(--line);padding:14px;cursor:pointer;text-align:left;font-family:Georgia,serif;color:var(--ink);display:block;width:100%}
+.flagcard:hover{border-color:var(--blue);box-shadow:3px 3px 0 var(--line)}
+.flagcard svg{width:100%;height:auto;display:block;border:1px solid var(--ink)}
+.flagcard .fn{font-size:16px;color:var(--ink);margin-top:10px}
+.flagcard .fm{font-family:'Courier New',monospace;font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:.04em}
+.flagcard .ft{font-family:'Courier New',monospace;font-size:11px;color:var(--red);margin-top:6px}
+/* design desk */
+.desk{display:grid;grid-template-columns:300px 1fr;gap:26px;margin-top:34px;background:var(--panel);border:1px solid var(--line);padding:24px}
+.desk h3{font-size:21px;font-weight:normal;color:var(--ink);margin-bottom:4px}
+.desk .dsub{font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:.06em;margin-bottom:16px}
+.ctl{margin-bottom:16px}
+.ctl label{display:block;font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:34px;height:34px;border:2px solid var(--ink);cursor:pointer;padding:0}
+.sw.on{outline:3px solid var(--red);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--red)}
+.deskout svg{width:100%;max-width:420px;height:auto;display:block;border:1px solid var(--ink);background:#fff}
+.regno{font-family:'Courier New',monospace;font-size:14px;color:var(--blue);margin:12px 0 4px;letter-spacing:.06em}
+.regnote{font-family:'Courier New',monospace;font-size:12px;color:var(--muted)}
+/* principles */
+.principles{counter-reset:p;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.principle{background:var(--panel);border:1px solid var(--line);padding:20px;counter-increment:p;position:relative}
+.principle::before{content:counter(p,decimal-leading-zero);font-family:'Courier New',monospace;font-size:34px;color:var(--red);display:block;line-height:1;margin-bottom:10px}
+.principle h3{font-size:19px;font-weight:normal;color:var(--ink);margin-bottom:6px}
+.principle p{font-size:14px;color:var(--muted)}
+/* register */
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px}
+.formgrid label{display:block;font-family:'Courier New',monospace;font-size:12px;color:var(--muted);letter-spacing:.06em;margin-bottom:4px}
+.formgrid input,.formgrid select,.formgrid textarea{width:100%;background:#f7f2e6;border:1px solid var(--line);padding:10px 12px;font-family:Georgia,serif;font-size:15px;color:var(--ink)}
+.formgrid textarea{grid-column:1/-1;min-height:90px;resize:vertical}
+.formgrid .full{grid-column:1/-1}
+.confirm{margin-top:16px;background:#e9e0c6;border-left:4px solid var(--red);padding:14px 18px;font-family:'Courier New',monospace;font-size:13px;color:var(--ink);display:none;max-width:760px}
+.confirm.show{display:block}
+.reglist{margin-top:22px;max-width:760px}
+.reglist h3{font-size:19px;font-weight:normal;margin-bottom:8px}
+.reglist ul{list-style:none}
+.reglist li{font-family:'Courier New',monospace;font-size:13px;padding:8px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer{border-top:3px double var(--ink);margin-top:20px;padding:26px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+footer .mono{font-size:12px}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .desk{grid-template-columns:1fr}
+  .formgrid{grid-template-columns:1fr}
+  nav a{margin-left:0;margin-right:16px}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Flag Institute<small>Vexillology · London · est. 1971</small></div>
+    <nav>
+      <a href="#institute">The Institute</a>
+      <a href="#gallery">The Gallery</a>
+      <a href="#principles">The Principles</a>
+      <a href="#register">The Register</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>A flag is a sentence in five colours.</h1>
+      <p class="lede">The Flag Institute keeps the register of 1,204 flags — civic, county, corporate, and one or two that should not exist. Browse the gallery, learn the five principles, then design a flag and register it in the same afternoon.</p>
+      <a class="cta" href="#gallery">Browse the gallery</a>
+      <a class="cta alt" href="#design">Design a flag</a>
+    </div>
+    <div class="herofigure" aria-label="The Institute's flag on a pole">
+      <div id="heroFlag"></div>
+    </div>
+  </div>
+</div>
+
+<section id="institute">
+  <div class="wrap">
+    <h2><span class="no">01 — THE INSTITUTE</span>A society for the cloth that speaks</h2>
+    <div class="prose">
+      <p>The Flag Institute was founded in 1971 in a room above a chandler's shop in Wapping by eleven people who agreed that flags were the only art form everyone could read. The founder, a harbourmaster named Edith Crowe, kept the first register in a ship's ledger: 214 flags, each with a drawing, a date, and a note on where it flew.</p>
+      <p>Today the register holds 1,204 entries. The Institute publishes <em>The Vexillograph</em> four times a year — no photographs, only drawings, because a flag drawn from life is a flag remembered wrongly. The library in Wapping holds 4,000 books and one flag that was carried to the bottom of the sea in 1982 and came back in 2019.</p>
+      <p>Membership is open to anyone who can tell a saltire from a cross. Dues are £24 a year, which includes the journal, the newsletter, and the right to argue about the rest.</p>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <h2><span class="no">02 — THE GALLERY</span>Twelve flags from the register</h2>
+    <p class="sub">Filter by pattern or by colour. Click any flag to load its specification into the design desk below, then change it until it is yours.</p>
+    <div class="filters" id="patFilters" role="group" aria-label="Filter by pattern"></div>
+    <div class="filters">
+      <label for="colFilter" class="mono" style="font-size:12px;color:var(--muted);letter-spacing:.06em">COLOUR</label>
+      <select id="colFilter">
+        <option value="all">All colours</option>
+        <option value="red">Red</option>
+        <option value="blue">Blue</option>
+        <option value="green">Green</option>
+        <option value="black">Black</option>
+        <option value="white">White / paper</option>
+        <option value="gold">Gold</option>
+      </select>
+      <span class="mono" id="galCount" style="font-size:12px;color:var(--muted);margin-left:auto"></span>
+    </div>
+    <div class="gallery" id="galleryGrid"></div>
+
+    <div class="desk" id="design">
+      <div>
+        <h3>The design desk</h3>
+        <div class="dsub">PATTERN · FIELD · STRIPE · CHARGE</div>
+        <div class="ctl">
+          <label>Pattern</label>
+          <select id="dPattern">
+            <option value="plain">Plain</option>
+            <option value="stripes">Stripes</option>
+            <option value="cross">Cross</option>
+            <option value="canton">Canton</option>
+            <option value="quartered">Quartered</option>
+          </select>
+        </div>
+        <div class="ctl">
+          <label>Field colour</label>
+          <div class="swatches" id="dBg"></div>
+        </div>
+        <div class="ctl">
+          <label>Stripe / charge colour</label>
+          <div class="swatches" id="dStripe"></div>
+        </div>
+        <div class="ctl">
+          <label>Stripe count — <span id="dCountLabel">3</span></label>
+          <input type="range" id="dCount" min="0" max="6" step="1" value="3">
+        </div>
+        <div class="ctl">
+          <label>Charge</label>
+          <select id="dCharge">
+            <option value="none">None</option>
+            <option value="star">Star</option>
+            <option value="cross">Cross</option>
+            <option value="circle">Circle</option>
+          </select>
+        </div>
+        <button type="button" class="cta" id="dRegister">Register this flag</button>
+      </div>
+      <div class="deskout">
+        <div id="dPreview"></div>
+        <div class="regno" id="dRegNo">Registration —</div>
+        <div class="regnote" id="dRegNote">Adjust the controls; the drawing and the registration number update live.</div>
+        <div class="reglist">
+          <h3>Registered this session</h3>
+          <ul id="dSession"><li><span>No flags registered yet.</span></li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="principles">
+  <div class="wrap">
+    <h2><span class="no">03 — THE PRINCIPLES</span>The five principles of flag design</h2>
+    <p class="sub">The Institute teaches five principles, and argues about them constantly. They are printed on the wall of the Wapping library, above the door to the darkroom.</p>
+    <div class="principles">
+      <div class="principle"><h3>Keep it simple</h3><p>A child should be able to draw the flag from memory. If it needs a legend, it is a coat of arms with a pole.</p></div>
+      <div class="principle"><h3>Use meaningful colours</h3><p>Every colour should mean something: the river, the harvest, the blood, the sea. Red on a landlocked county is a rumour.</p></div>
+      <div class="principle"><h3>Use no lettering</h3><p>A flag is read at distance and in weather. Letters are for documents; a flag with a name is a sign for a shop.</p></div>
+      <div class="principle"><h3>Use no seals</h3><p>A seal is a document that has been promoted. If the flag needs the city's approval to be understood, start again.</p></div>
+      <div class="principle"><h3>Be distinctive — or be related</h3><p>Either the flag is unlike any other, or it is clearly a sibling of its neighbours. The worst flags are the ones that could belong to anyone.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="register">
+  <div class="wrap">
+    <h2><span class="no">04 — THE REGISTER</span>Propose a flag</h2>
+    <p class="sub">The register is reviewed on the first Tuesday of each month. Proposals are read in order of arrival and answered in the journal's errata column.</p>
+    <form class="formgrid" id="regForm" novalidate>
+      <div><label for="rName">Proposed name</label><input id="rName" type="text" required placeholder="The Harbour Ward"></div>
+      <div><label for="rBody">Body or place</label><input id="rBody" type="text" required placeholder="Harbour Ward, Northhaven"></div>
+      <div class="full"><label for="rColors">Colours and pattern</label><input id="rColors" type="text" required placeholder="Paper field, blue canton, red stripe, gold star"></div>
+      <div class="full"><label for="rMeaning">What it means</label><textarea id="rMeaning" placeholder="The blue is the channel, the red is the brick of the old customs house, the star is the one the pilots still steer by."></textarea></div>
+      <div class="full"><button type="submit" class="cta">Submit to the register</button></div>
+    </form>
+    <div class="confirm" id="regConfirm"></div>
+    <div class="reglist">
+      <h3>Recent proposals</h3>
+      <ul id="regList">
+        <li><span>FI-2026-0147 — The Saltmarsh Common</span><span>Received 2 June 2026</span></li>
+        <li><span>FI-2026-0146 — The Ferndale Stripe</span><span>Received 28 May 2026</span></li>
+        <li><span>FI-2026-0145 — The Bell Foundry</span><span>Received 19 May 2026</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>The Flag Institute · 3 Ropewalk Court, Wapping, London E1W 3TW<br>Library: Wednesday–Saturday, 10:00–17:00. Dues £24/year.</div>
+    <div class="mono">© 2026 The Flag Institute · The Vexillograph, Vol. 55 · Register of 1,204 flags</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var COLORS={
+  red:'#b5342c', blue:'#2d4a6b', green:'#4a6b3a', black:'#1a1a1a',
+  white:'#f7f3e8', gold:'#c9a227', paper:'#f0e9d8'
+};
+var CNAME={red:'Red',blue:'Blue',green:'Green',black:'Black',white:'White',gold:'Gold',paper:'Paper'};
+var FLAGS=[
+ {no:'FI-0101',name:'The Meridian Flag',year:'1962',pat:'plain',cols:['blue','gold'],spec:{pattern:'plain',bg:'blue',stripe:'gold',count:0,charge:'star'}},
+ {no:'FI-0102',name:"St. Aldhelm's Cross",year:'1901',pat:'cross',cols:['paper','red'],spec:{pattern:'cross',bg:'paper',stripe:'red',count:0,charge:'none'}},
+ {no:'FI-0103',name:'The Three Rivers',year:'1934',pat:'stripes',cols:['blue','white'],spec:{pattern:'stripes',bg:'blue',stripe:'white',count:3,charge:'none'}},
+ {no:'FI-0104',name:'Canton of Vess',year:'1871',pat:'canton',cols:['green','paper','red'],spec:{pattern:'canton',bg:'green',stripe:'paper',count:0,charge:'star'}},
+ {no:'FI-0105',name:'The Quartered Shore',year:'1948',pat:'quartered',cols:['red','blue'],spec:{pattern:'quartered',bg:'red',stripe:'blue',count:0,charge:'none'}},
+ {no:'FI-0106',name:'Harbour Plain',year:'1968',pat:'plain',cols:['black','white'],spec:{pattern:'plain',bg:'black',stripe:'white',count:0,charge:'circle'}},
+ {no:'FI-0107',name:'The Salt Stripe',year:'1922',pat:'stripes',cols:['paper','red'],spec:{pattern:'stripes',bg:'paper',stripe:'red',count:5,charge:'none'}},
+ {no:'FI-0108',name:'The Bell Foundry',year:'1889',pat:'plain',cols:['gold','black'],spec:{pattern:'plain',bg:'gold',stripe:'black',count:0,charge:'cross'}},
+ {no:'FI-0109',name:'Northlight',year:'1957',pat:'canton',cols:['black','blue','white'],spec:{pattern:'canton',bg:'black',stripe:'blue',count:0,charge:'star'}},
+ {no:'FI-0110',name:'The Orchard Ward',year:'1979',pat:'quartered',cols:['green','paper'],spec:{pattern:'quartered',bg:'green',stripe:'paper',count:0,charge:'none'}},
+ {no:'FI-0111',name:'The Ferndale Stripe',year:'1965',pat:'stripes',cols:['green','white'],spec:{pattern:'stripes',bg:'green',stripe:'white',count:4,charge:'none'}},
+ {no:'FI-0112',name:'The Last Lighthouse',year:'2003',pat:'plain',cols:['red','white'],spec:{pattern:'plain',bg:'red',stripe:'white',count:0,charge:'circle'}}
+];
+var PATS=['all','plain','stripes','cross','canton','quartered'];
+var pat='all',col='all';
+var design={pattern:'plain',bg:'paper',stripe:'red',count:3,charge:'none'};
+var session=[];
+function $(s){return document.querySelector(s)}
+function hex(c){return COLORS[c]||c}
+function lum(c){
+  var h=hex(c).replace('#','');
+  var r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);
+  return (0.299*r+0.587*g+0.114*b)/255;
+}
+function contrast(bg){return lum(bg)>0.55?'#1a1a1a':'#f7f3e8'}
+function starPts(cx,cy,r){
+  var pts=[],i,ang,rad;
+  for(i=0;i<10;i++){
+    ang=-Math.PI/2+i*Math.PI/5;
+    rad=i%2===0?r:r*0.42;
+    pts.push((cx+rad*Math.cos(ang)).toFixed(1)+','+(cy+rad*Math.sin(ang)).toFixed(1));
+  }
+  return pts.join(' ');
+}
+function flagSVG(spec,w){
+  w=w||240;var h=Math.round(w*0.625);
+  var s='<svg viewBox="0 0 '+w+' '+h+'" role="img">';
+  s+='<rect width="'+w+'" height="'+h+'" fill="'+hex(spec.bg)+'"/>';
+  var i,sh,bw,bh;
+  if(spec.pattern==='stripes'&&spec.count>0){
+    sh=h/spec.count;
+    for(i=0;i<spec.count;i++){
+      if(i%2===1)s+='<rect x="0" y="'+(i*sh).toFixed(1)+'" width="'+w+'" height="'+(sh+0.5).toFixed(1)+'" fill="'+hex(spec.stripe)+'"/>';
+    }
+  }else if(spec.pattern==='cross'){
+    bw=w*0.22;bh=h*0.3;
+    s+='<rect x="'+((w-bw)/2).toFixed(1)+'" y="0" width="'+bw.toFixed(1)+'" height="'+h+'" fill="'+hex(spec.stripe)+'"/>';
+    s+='<rect x="0" y="'+((h-bh)/2).toFixed(1)+'" width="'+w+'" height="'+bh.toFixed(1)+'" fill="'+hex(spec.stripe)+'"/>';
+  }else if(spec.pattern==='canton'){
+    s+='<rect x="0" y="0" width="'+(w*0.42).toFixed(1)+'" height="'+(h*0.52).toFixed(1)+'" fill="'+hex(spec.stripe)+'"/>';
+  }else if(spec.pattern==='quartered'){
+    s+='<rect x="0" y="0" width="'+(w/2)+'" height="'+(h/2)+'" fill="'+hex(spec.stripe)+'"/>';
+    s+='<rect x="'+(w/2)+'" y="'+(h/2)+'" width="'+(w/2)+'" height="'+(h/2)+'" fill="'+hex(spec.stripe)+'"/>';
+  }
+  if(spec.charge!=='none'){
+    var cc,cr;
+    if(spec.pattern==='canton'){cc=[w*0.21,h*0.26];cr=Math.min(w,h)*0.11}
+    else{cc=[w/2,h/2];cr=Math.min(w,h)*0.17}
+    var fill=contrast(spec.pattern==='canton'?spec.stripe:spec.bg);
+    if(spec.charge==='star')s+='<polygon points="'+starPts(cc[0],cc[1],cr)+'" fill="'+fill+'"/>';
+    else if(spec.charge==='circle')s+='<circle cx="'+cc[0]+'" cy="'+cc[1]+'" r="'+cr+'" fill="'+fill+'"/>';
+    else if(spec.charge==='cross'){
+      var t=cr*0.42;
+      s+='<rect x="'+(cc[0]-t/2)+'" y="'+(cc[1]-cr)+'" width="'+t+'" height="'+(cr*2)+'" fill="'+fill+'"/>';
+      s+='<rect x="'+(cc[0]-cr)+'" y="'+(cc[1]-t/2)+'" width="'+(cr*2)+'" height="'+t+'" fill="'+fill+'"/>';
+    }
+  }
+  s+='<rect x="0.5" y="0.5" width="'+(w-1)+'" height="'+(h-1)+'" fill="none" stroke="#1a1a1a" stroke-width="1"/>';
+  s+='</svg>';
+  return s;
+}
+function renderPatFilters(){
+  var host=$('#patFilters');host.innerHTML='';
+  PATS.forEach(function(p){
+    var b=document.createElement('button');
+    b.type='button';b.className='fbtn'+(p===pat?' on':'');
+    b.textContent=p==='all'?'All patterns':p.charAt(0).toUpperCase()+p.slice(1);
+    b.setAttribute('data-pat',p);
+    host.appendChild(b);
+  });
+}
+/* hero flag: a true parametric wave surface */
+var TOP=[[96,60],[170,34],[250,84],[330,58]];
+var BOT=[[96,210],[170,184],[250,234],[330,208]];
+function bez(p0,p1,p2,p3,t){
+  var mt=1-t;
+  return {
+    x:mt*mt*mt*p0[0]+3*mt*mt*t*p1[0]+3*mt*t*t*p2[0]+t*t*t*p3[0],
+    y:mt*mt*mt*p0[1]+3*mt*mt*t*p1[1]+3*mt*t*t*p2[1]+t*t*t*p3[1]
+  };
+}
+function wavePt(u,v){
+  var a=bez(TOP[0],TOP[1],TOP[2],TOP[3],u);
+  var b=bez(BOT[0],BOT[1],BOT[2],BOT[3],u);
+  return {x:a.x,y:a.y+v*(b.y-a.y)};
+}
+function regionPath(u0,v0,u1,v1){
+  var N=22,pts=[],i,p;
+  for(i=0;i<=N;i++){p=wavePt(u0+(u1-u0)*i/N,v0);pts.push(p.x.toFixed(1)+' '+p.y.toFixed(1));}
+  for(i=0;i<=N;i++){p=wavePt(u1,v0+(v1-v0)*i/N);pts.push(p.x.toFixed(1)+' '+p.y.toFixed(1));}
+  for(i=N;i>=0;i--){p=wavePt(u0+(u1-u0)*i/N,v1);pts.push(p.x.toFixed(1)+' '+p.y.toFixed(1));}
+  for(i=N;i>=0;i--){p=wavePt(u0,v0+(v1-v0)*i/N);pts.push(p.x.toFixed(1)+' '+p.y.toFixed(1));}
+  return 'M'+pts.join(' L')+' Z';
+}
+function heroFlagSVG(){
+  var s='<svg viewBox="0 0 460 400" role="img" aria-label="The Institute flag on a pole">';
+  s+='<line x1="92" y1="30" x2="92" y2="382" stroke="#4a2d1d" stroke-width="6"/>';
+  s+='<circle cx="92" cy="26" r="9" fill="#c9a227"/>';
+  s+='<rect x="86" y="352" width="12" height="30" fill="#4a2d1d"/>';
+  s+='<path d="'+regionPath(0,0,1,1)+'" fill="#f0e9d8"/>';
+  s+='<path d="'+regionPath(0,0,0.42,0.52)+'" fill="#2d4a6b"/>';
+  s+='<path d="'+regionPath(0,0.78,1,1)+'" fill="#b5342c"/>';
+  var c=wavePt(0.21,0.26);
+  s+='<polygon points="'+starPts(c.x,c.y,26)+'" fill="#c9a227"/>';
+  s+='<path d="M96 60 C 170 34, 250 84, 330 58 L 330 208 C 250 234, 170 184, 96 210 Z" fill="none" stroke="#1a1a1a" stroke-width="2"/>';
+  s+='<line x1="20" y1="382" x2="440" y2="382" stroke="#c9bda4" stroke-width="2"/>';
+  s+='<text x="20" y="398" font-family="Courier New, monospace" font-size="11" fill="#6e7b85">THE INSTITUTE FLAG · ADOPTED 1974 · PAPER, BLUE, RED, GOLD</text>';
+  s+='</svg>';
+  return s;
+}
+function renderGallery(){
+  var host=$('#galleryGrid');host.innerHTML='';
+  var shown=0;
+  FLAGS.forEach(function(f,idx){
+    if(pat!=='all'&&f.pat!==pat)return;
+    if(col!=='all'&&f.cols.indexOf(col)===-1)return;
+    shown++;
+    var b=document.createElement('button');
+    b.type='button';b.className='flagcard';
+    b.setAttribute('data-idx',idx);
+    b.innerHTML=flagSVG(f.spec,240)+'<span class="fn">'+f.name+'</span><span class="fm">'+f.no+' · ADOPTED '+f.year+' · '+f.pat.toUpperCase()+'</span><span class="ft">'+f.cols.map(function(c){return CNAME[c]}).join(' / ')+'</span>';
+    host.appendChild(b);
+  });
+  if(!shown)host.innerHTML='<p class="mono" style="color:var(--muted);font-size:13px">No flags match that combination. The register is deep but not infinite.</p>';
+  $('#galCount').textContent=shown+' of '+FLAGS.length+' shown';
+}
+function renderSwatches(hostId,key){
+  var host=$(hostId);host.innerHTML='';
+  Object.keys(COLORS).forEach(function(c){
+    var b=document.createElement('button');
+    b.type='button';b.className='sw'+(design[key]===c?' on':'');
+    b.style.background=hex(c);
+    b.setAttribute('data-col',c);b.setAttribute('data-key',key);
+    b.setAttribute('aria-label',CNAME[c]);
+    b.title=CNAME[c];
+    host.appendChild(b);
+  });
+}
+function regNumber(){
+  var s=design.pattern+design.bg+design.stripe+design.count+design.charge;
+  var h=0,i;
+  for(i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))%9000}
+  return 'FI-2026-'+String(1000+h);
+}
+function renderDesign(){
+  $('#dPattern').value=design.pattern;
+  $('#dCount').value=design.count;
+  $('#dCountLabel').textContent=design.count;
+  $('#dCharge').value=design.charge;
+  renderSwatches('#dBg','bg');renderSwatches('#dStripe','stripe');
+  $('#dPreview').innerHTML=flagSVG(design,420);
+  $('#dRegNo').textContent='Registration '+regNumber();
+}
+function renderSession(){
+  var host=$('#dSession');host.innerHTML='';
+  if(!session.length){host.innerHTML='<li><span>No flags registered yet.</span></li>';return}
+  session.forEach(function(s){
+    var li=document.createElement('li');
+    li.innerHTML='<span>'+s.no+' — '+s.name+'</span><span>'+s.pat+' · '+s.cols+'</span>';
+    host.appendChild(li);
+  });
+}
+document.addEventListener('click',function(e){
+  var t=e.target;
+  var pf=t.closest?t.closest('[data-pat]'):null;
+  if(pf){pat=pf.getAttribute('data-pat');renderPatFilters();renderGallery();return}
+  var sw=t.closest?t.closest('.sw'):null;
+  if(sw){design[sw.getAttribute('data-key')]=sw.getAttribute('data-col');renderDesign();return}
+  var fc=t.closest?t.closest('.flagcard'):null;
+  if(fc){
+    var f=FLAGS[+fc.getAttribute('data-idx')];
+    design={pattern:f.spec.pattern,bg:f.spec.bg,stripe:f.spec.stripe,count:f.spec.count,charge:f.spec.charge};
+    renderDesign();
+    document.getElementById('design').scrollIntoView({behavior:'smooth',block:'start'});
+    $('#dRegNote').textContent='Loaded '+f.no+' — '+f.name+'. Change anything, then register it.';
+    return;
+  }
+});
+$('#colFilter').addEventListener('change',function(){col=this.value;renderGallery()});
+$('#dPattern').addEventListener('change',function(){design.pattern=this.value;renderDesign()});
+$('#dCharge').addEventListener('change',function(){design.charge=this.value;renderDesign()});
+$('#dCount').addEventListener('input',function(){design.count=+this.value;renderDesign()});
+$('#dRegister').addEventListener('click',function(){
+  var no=regNumber();
+  var name='Untitled ' + design.pattern + ' in ' + CNAME[design.bg] + ' and ' + CNAME[design.stripe];
+  session.unshift({no:no,name:name,pat:design.pattern,cols:CNAME[design.bg]+' / '+CNAME[design.stripe]});
+  FLAGS.unshift({no:no,name:name,year:'2026',pat:design.pattern,cols:[design.bg,design.stripe],spec:JSON.parse(JSON.stringify(design))});
+  renderSession();renderGallery();
+  $('#dRegNote').textContent='Registered '+no+'. It now sits at the top of the gallery, in the position the register keeps new entries.';
+});
+$('#regForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=$('#rName').value.trim(),body=$('#rBody').value.trim();
+  if(!name||!body){alert('A name and a body, so the register knows what to call it.');return}
+  var no='FI-2026-'+String(148+session.length+Math.floor(Math.random()*40)).padStart(4,'0');
+  var c=$('#regConfirm');
+  c.innerHTML='Proposal <b>'+no+'</b> — “'+name.replace(/</g,'&lt;')+'” received for '+body.replace(/</g,'&lt;')+'. It will be read on the first Tuesday of next month and answered in the errata column of The Vexillograph.';
+  c.classList.add('show');
+  var li=document.createElement('li');
+  li.innerHTML='<span>'+no+' — '+name.replace(/</g,'&lt;')+'</span><span>Received 12 June 2026</span>';
+  $('#regList').insertBefore(li,$('#regList').firstChild);
+  this.reset();
+});
+renderPatFilters();renderGallery();renderDesign();renderSession();
+$('#heroFlag').innerHTML=heroFlagSVG();
+})();
+</script>
+</body>
+</html>

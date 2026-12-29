@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Confraternity of the Night Train</title>
+<style>
+:root{
+  --base:#141428; --panel:#1e1e38; --ink:#f0e9d8; --muted:#8a8aa0;
+  --accent:#c9a227; --accent2:#1a1a1a;
+  --line:rgba(201,162,39,.28); --line2:rgba(138,138,160,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.65}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+a{color:var(--accent)}
+.masthead{border-bottom:1px solid var(--line)}
+.masthead .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand svg{flex:0 0 auto}
+.brand b{display:block;font-size:17px;letter-spacing:.02em}
+.brand span{display:block;font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:.14em}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{font-family:'Courier New',monospace;font-size:13px;letter-spacing:.05em;color:var(--ink);text-decoration:none;padding:7px 11px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.hero{padding:52px 0 40px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{font-family:'Courier New',monospace;font-size:12px;letter-spacing:.22em;color:var(--accent);margin-bottom:14px}
+h1{font-size:clamp(30px,4.6vw,52px);line-height:1.08;font-weight:normal;margin-bottom:18px}
+h1 em{color:var(--accent);font-style:italic}
+.lede{color:var(--muted);font-size:17px;max-width:52ch;margin-bottom:26px}
+.btn{display:inline-block;font-family:'Courier New',monospace;font-size:13px;font-weight:bold;letter-spacing:.06em;padding:11px 20px;background:var(--accent);color:var(--accent2);text-decoration:none;border:1px solid var(--accent);cursor:pointer}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--muted)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap}
+.herofigure{background:var(--panel);border:1px solid var(--line);padding:10px}
+.herofigure svg{display:block;width:100%;height:auto}
+.puff{animation:rise 4.2s ease-out infinite}
+.puff.d2{animation-delay:1.4s}
+.puff.d3{animation-delay:2.8s}
+@keyframes rise{0%{opacity:.55;transform:translateY(0)}100%{opacity:0;transform:translateY(-34px)}}
+section{padding:54px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(24px,3vw,34px);font-weight:normal;margin-bottom:10px}
+h2 .no{font-family:'Courier New',monospace;color:var(--accent);font-size:15px;letter-spacing:.15em;display:block;margin-bottom:8px}
+.sec-intro{color:var(--muted);max-width:64ch;margin-bottom:30px}
+.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start}
+.prose p{margin-bottom:14px;color:var(--ink)}
+.prose p b{color:var(--accent)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.stat{background:var(--panel);padding:18px 16px}
+.stat b{display:block;font-family:'Courier New',monospace;font-size:26px;color:var(--accent);line-height:1.1}
+.stat span{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.rules{margin-top:26px;border:1px solid var(--line);background:var(--panel);padding:20px 22px}
+.rules h3{font-family:'Courier New',monospace;font-size:12px;letter-spacing:.2em;color:var(--accent);margin-bottom:12px}
+.rules ol{margin-left:20px;color:var(--muted)}
+.rules li{margin-bottom:6px}
+.routes-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:26px;align-items:start}
+.mapbox{background:var(--panel);border:1px solid var(--line);padding:14px}
+.mapbox svg{display:block;width:100%;height:auto}
+.maplegend{display:flex;justify-content:space-between;align-items:center;font-family:'Courier New',monospace;font-size:11px;color:var(--muted);margin-top:10px;letter-spacing:.06em}
+.route{cursor:pointer}
+.route path.line{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:stroke-width .15s,opacity .2s}
+.route.dim{opacity:.22}
+.route.active path.line{stroke-width:5.5}
+.route:hover path.line{stroke-width:4.5}
+.station{fill:var(--base);stroke:var(--ink);stroke-width:1.4}
+.stlabel{font-family:'Courier New',monospace;font-size:10px;fill:var(--muted)}
+.routelist{display:grid;gap:6px;margin-bottom:16px}
+.routebtn{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);color:var(--ink);font-family:'Courier New',monospace;font-size:13px;padding:9px 12px;cursor:pointer;text-align:left}
+.routebtn .swatch{width:14px;height:14px;flex:0 0 auto;border:1px solid var(--ink)}
+.routebtn:hover{border-color:var(--accent)}
+.routebtn.active{border-color:var(--accent);background:var(--accent2);box-shadow:inset 3px 0 0 var(--accent)}
+.detail{background:var(--panel);border:1px solid var(--line);padding:20px}
+.detail-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.badge{font-family:'Courier New',monospace;font-size:12px;font-weight:bold;background:var(--accent);color:var(--accent2);padding:3px 9px;letter-spacing:.08em}
+.detail-head h3{font-size:22px;font-weight:normal}
+.detail-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:16px}
+.ds{background:var(--base);padding:10px 8px;text-align:center}
+.ds b{display:block;font-family:'Courier New',monospace;font-size:15px;color:var(--accent)}
+.ds span{font-family:'Courier New',monospace;font-size:9.5px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.tbl{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-size:13px}
+.tbl th{text-align:left;color:var(--accent);border-bottom:2px solid var(--accent);padding:8px 10px;letter-spacing:.05em;font-size:11.5px;text-transform:uppercase}
+.tbl td{padding:8px 10px;border-bottom:1px solid var(--line2);vertical-align:top;color:var(--ink)}
+.tbl tr:hover td{background:rgba(201,162,39,.06)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.chip{font-family:'Courier New',monospace;font-size:11.5px;border:1px solid var(--muted);color:var(--muted);padding:3px 9px;letter-spacing:.04em}
+.chip.hot{border-color:var(--accent);color:var(--accent)}
+.note{border-left:3px solid var(--accent);padding:10px 14px;background:var(--base);color:var(--muted);font-style:italic;font-size:14.5px}
+.filterbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.filterbar label{font-family:'Courier New',monospace;font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+select,input[type=text],input[type=email],input[type=date],input[type=time],input[type=number],textarea{background:var(--accent2);color:var(--ink);border:1px solid var(--muted);font-family:'Courier New',monospace;font-size:13px;padding:9px 10px;max-width:100%}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line)}
+.tablewrap .tbl{min-width:640px}
+.journeys .tbl{min-width:760px}
+footer{padding:44px 0 54px}
+.footgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+footer h4{font-family:'Courier New',monospace;font-size:11.5px;letter-spacing:.2em;color:var(--accent);margin-bottom:12px;text-transform:uppercase}
+footer p,footer li{color:var(--muted);font-size:13.5px;margin-bottom:6px;list-style:none}
+footer .colophon{font-size:12.5px;border-top:1px solid var(--line2);margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:900px){
+  .hero-grid,.cols,.routes-grid{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  .hero{padding:34px 0 30px}
+  section{padding:38px 0}
+  .detail-stats{grid-template-columns:1fr 1fr}
+  .footgrid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#c9a227" stroke-width="1.6"/><path d="M17 5 v4 M17 25 v4 M5 17 h4 M25 17 h4" stroke="#c9a227" stroke-width="1.4"/><circle cx="17" cy="17" r="5.5" fill="#c9a227"/><path d="M13 17 a4 4 0 0 1 8 0" fill="none" stroke="#141428" stroke-width="1.4"/></svg>
+      <span><b>The Confraternity of the Night Train</b><span>Est. 1897 &middot; York</span></span>
+    </a>
+    <nav>
+      <a href="#society">The Society</a>
+      <a href="#routes">Routes</a>
+      <a href="#timetables">Timetables</a>
+      <a href="#journeys">Journeys</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">SOCIETY No. 48 &middot; REGISTERED 1897</div>
+      <h1>Six lines run <em>after dark.</em></h1>
+      <p class="lede">We are a society of people who ride the last departures for the pleasure of the dark &mdash; the lamp-lit carriage, the guard's lantern, the stations that exist only between midnight and five. The timetable is our scripture; the night train is our parish.</p>
+      <div class="btnrow">
+        <a class="btn" href="#routes">Explore the routes</a>
+        <a class="btn ghost" href="#society">Read the society</a>
+      </div>
+    </div>
+    <figure class="herofigure">
+      <svg viewBox="0 0 520 340" role="img" aria-label="A night train crossing a viaduct under a full moon">
+        <rect width="520" height="340" fill="#1e1e38"/>
+        <g fill="#f0e9d8" opacity=".75">
+          <circle cx="40" cy="42" r="1.6"/><circle cx="118" cy="72" r="1.1"/><circle cx="198" cy="32" r="1.6"/><circle cx="298" cy="58" r="1.1"/><circle cx="88" cy="122" r="1.1"/><circle cx="470" cy="38" r="1.6"/><circle cx="330" cy="120" r="1.1"/><circle cx="52" cy="196" r="1.1"/><circle cx="486" cy="182" r="1.1"/><circle cx="250" cy="96" r="1.1"/>
+        </g>
+        <circle cx="408" cy="82" r="46" fill="#f0e9d8"/>
+        <circle cx="392" cy="70" r="9" fill="#ddd4ba" opacity=".8"/>
+        <circle cx="424" cy="94" r="6" fill="#ddd4ba" opacity=".8"/>
+        <circle cx="414" cy="62" r="4" fill="#ddd4ba" opacity=".7"/>
+        <g class="puffs" fill="#8a8aa0">
+          <circle class="puff" cx="150" cy="196" r="7" opacity=".5"/>
+          <circle class="puff d2" cx="160" cy="190" r="5" opacity=".4"/>
+          <circle class="puff d3" cx="142" cy="192" r="4" opacity=".4"/>
+        </g>
+        <g stroke="#c9a227" stroke-width="2" fill="none">
+          <path d="M0,272 H520"/>
+          <path d="M14,272 v68 M94,272 v68 M174,272 v68 M254,272 v68 M334,272 v68 M414,272 v68 M494,272 v68"/>
+          <path d="M14,272 a40 40 0 0 1 80 0 M94,272 a40 40 0 0 1 80 0 M174,272 a40 40 0 0 1 80 0 M254,272 a40 40 0 0 1 80 0 M334,272 a40 40 0 0 1 80 0 M414,272 a40 40 0 0 1 80 0"/>
+        </g>
+        <g>
+          <rect x="118" y="228" width="72" height="40" rx="7" fill="#1a1a1a" stroke="#c9a227" stroke-width="2"/>
+          <rect x="128" y="238" width="16" height="12" fill="#c9a227" opacity=".9"/>
+          <rect x="150" y="238" width="16" height="12" fill="#c9a227" opacity=".9"/>
+          <rect x="176" y="214" width="8" height="16" fill="#1a1a1a" stroke="#c9a227" stroke-width="1.6"/>
+          <circle cx="196" cy="252" r="5" fill="#f0e9d8"/>
+          <path d="M201,247 L268,236 L268,262 L201,257 Z" fill="#f0e9d8" opacity=".12"/>
+          <rect x="196" y="234" width="86" height="34" rx="4" fill="#1a1a1a" stroke="#c9a227" stroke-width="2"/>
+          <rect x="206" y="242" width="12" height="10" fill="#c9a227" opacity=".85"/>
+          <rect x="226" y="242" width="12" height="10" fill="#c9a227" opacity=".85"/>
+          <rect x="246" y="242" width="12" height="10" fill="#c9a227" opacity=".85"/>
+          <rect x="288" y="238" width="86" height="30" rx="4" fill="#1a1a1a" stroke="#c9a227" stroke-width="2"/>
+          <rect x="298" y="246" width="12" height="9" fill="#c9a227" opacity=".85"/>
+          <rect x="318" y="246" width="12" height="9" fill="#c9a227" opacity=".85"/>
+          <rect x="338" y="246" width="12" height="9" fill="#c9a227" opacity=".85"/>
+          <g fill="#141428" stroke="#c9a227" stroke-width="1.6">
+            <circle cx="140" cy="270" r="7"/><circle cx="176" cy="270" r="7"/><circle cx="220" cy="270" r="7"/><circle cx="258" cy="270" r="7"/><circle cx="310" cy="270" r="7"/><circle cx="348" cy="270" r="7"/>
+          </g>
+        </g>
+        <text x="20" y="322" font-family="Courier New, monospace" font-size="11" fill="#8a8aa0" letter-spacing="2">THE NIGHTMAIL &middot; 21:40 &middot; PLATFORM 1</text>
+      </svg>
+    </figure>
+  </div>
+</div>
+
+<main>
+
+<section id="society">
+  <div class="wrap">
+    <h2><span class="no">I &middot; THE SOCIETY</span>Keepers of the last departure</h2>
+    <div class="cols">
+      <div class="prose">
+        <p>The Confraternity was founded on <b>14 November 1897</b> in the refreshment room at York, by eleven passengers who missed the 21:40 and decided, collectively, that they had not missed it at all &mdash; they had simply been called elsewhere. The society has met every winter since.</p>
+        <p>Our work is the recording of night railways as they are actually ridden: the guards who walk the train with a lantern, the dining cars that serve cocoa at 02:10, the halts that appear in no county atlas. Members ride, sketch, measure and write. <b>412 members</b> hold the brass lantern; 38 of them are honorary carriages &mdash; people who have slept in a brake third and written about it.</p>
+        <p>Membership is by proposal and a single night ride. Dues are two shillings a year, or one good story, whichever the treasurer prefers.</p>
+      </div>
+      <div>
+        <div class="stats">
+          <div class="stat"><b>412</b><span>Members</span></div>
+          <div class="stat"><b>6</b><span>Night lines</span></div>
+          <div class="stat"><b>38</b><span>Carriages</span></div>
+          <div class="stat"><b>1897</b><span>Founded</span></div>
+        </div>
+        <div class="rules">
+          <h3>THE THREE RULES</h3>
+          <ol>
+            <li>The timetable is the contract. Read it before you ride it.</li>
+            <li>Never wake the sleeping car. Not for any reason, not for any story.</li>
+            <li>Leave the lantern lit for the next member.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="routes">
+  <div class="wrap">
+    <h2><span class="no">II &middot; THE ROUTES</span>Six lines, drawn by hand</h2>
+    <p class="sec-intro">Every route below was walked, ridden or measured by a member and drawn for the society atlas. Click a line on the map &mdash; or a route in the list &mdash; to open its timetable, its carriages and the society's note.</p>
+    <div class="routes-grid">
+      <div class="mapbox">
+        <svg viewBox="0 0 860 500" role="img" aria-label="Schematic night route map with six lines">
+          <rect width="860" height="500" fill="#141428"/>
+          <g fill="#f0e9d8" opacity=".5">
+            <circle cx="60" cy="60" r="1.4"/><circle cx="180" cy="40" r="1.1"/><circle cx="700" cy="60" r="1.4"/><circle cx="780" cy="120" r="1.1"/><circle cx="640" cy="420" r="1.4"/><circle cx="760" cy="440" r="1.1"/><circle cx="120" cy="460" r="1.1"/><circle cx="420" cy="60" r="1.1"/><circle cx="560" cy="440" r="1.1"/><circle cx="820" cy="260" r="1.1"/>
+          </g>
+          <g stroke="rgba(138,138,160,.14)" stroke-width="1">
+            <path d="M0,125 H860 M0,250 H860 M0,375 H860 M172,0 V500 M344,0 V500 M516,0 V500 M688,0 V500"/>
+          </g>
+          <g class="route" data-route="r1" tabindex="0" role="button" aria-label="The Nightmail route">
+            <path class="line" d="M150,380 L330,250 L420,200 L500,160 L600,120" stroke="#c9a227"/>
+          </g>
+          <g class="route" data-route="r2" tabindex="0" role="button" aria-label="The Salt Path route">
+            <path class="line" d="M150,380 L235,330 L330,305 L430,340" stroke="#e0c97a"/>
+          </g>
+          <g class="route" data-route="r3" tabindex="0" role="button" aria-label="The Border Night route">
+            <path class="line" d="M365,205 L330,175 L300,135" stroke="#8a8aa0"/>
+          </g>
+          <g class="route" data-route="r4" tabindex="0" role="button" aria-label="The Wexford Sleeper route">
+            <path class="line" d="M60,210 L110,250 L155,290 L215,325" stroke="#b8b8cc"/>
+          </g>
+          <g class="route" data-route="r5" tabindex="0" role="button" aria-label="The Highland Piper route">
+            <path class="line" d="M300,135 L270,100 L235,75 L200,55" stroke="#6e6e88"/>
+          </g>
+          <g class="route" data-route="r6" tabindex="0" role="button" aria-label="The East Anglian route">
+            <path class="line" d="M150,380 L300,360 L380,368 L455,372 L540,382" stroke="#f0e9d8"/>
+          </g>
+          <g id="stations">
+            <circle class="station" cx="150" cy="380" r="4.5"/><text class="stlabel" x="150" y="400" text-anchor="middle">London</text>
+            <circle class="station" cx="235" cy="330" r="3.5"/><text class="stlabel" x="235" y="322" text-anchor="middle">Reading</text>
+            <circle class="station" cx="330" cy="305" r="3.5"/><text class="stlabel" x="330" y="297" text-anchor="middle">Taunton</text>
+            <circle class="station" cx="430" cy="340" r="4"/><text class="stlabel" x="430" y="360" text-anchor="middle">Penzance</text>
+            <circle class="station" cx="330" cy="250" r="4"/><text class="stlabel" x="330" y="242" text-anchor="middle">York</text>
+            <circle class="station" cx="420" cy="200" r="3.5"/><text class="stlabel" x="428" y="196" text-anchor="start">Newcastle</text>
+            <circle class="station" cx="500" cy="160" r="3.5"/><text class="stlabel" x="500" y="152" text-anchor="middle">Berwick</text>
+            <circle class="station" cx="600" cy="120" r="4.5"/><text class="stlabel" x="600" y="112" text-anchor="middle">Edinburgh</text>
+            <circle class="station" cx="365" cy="205" r="3.5"/><text class="stlabel" x="372" y="218" text-anchor="start">Carlisle</text>
+            <circle class="station" cx="330" cy="175" r="3"/><text class="stlabel" x="330" y="167" text-anchor="middle">Lockerbie</text>
+            <circle class="station" cx="300" cy="135" r="4.5"/><text class="stlabel" x="300" y="127" text-anchor="middle">Glasgow</text>
+            <circle class="station" cx="270" cy="100" r="3"/><text class="stlabel" x="270" y="92" text-anchor="middle">Perth</text>
+            <circle class="station" cx="235" cy="75" r="3"/><text class="stlabel" x="235" y="67" text-anchor="middle">Aviemore</text>
+            <circle class="station" cx="200" cy="55" r="4"/><text class="stlabel" x="200" y="47" text-anchor="middle">Inverness</text>
+            <circle class="station" cx="60" cy="210" r="4.5"/><text class="stlabel" x="60" y="202" text-anchor="middle">Dublin</text>
+            <circle class="station" cx="110" cy="250" r="3"/><text class="stlabel" x="110" y="242" text-anchor="middle">Carlow</text>
+            <circle class="station" cx="155" cy="290" r="3.5"/><text class="stlabel" x="155" y="282" text-anchor="middle">Waterford</text>
+            <circle class="station" cx="215" cy="325" r="4"/><text class="stlabel" x="215" y="345" text-anchor="middle">Rosslare</text>
+            <circle class="station" cx="300" cy="360" r="3"/><text class="stlabel" x="300" y="352" text-anchor="middle">Chelmsford</text>
+            <circle class="station" cx="380" cy="368" r="3"/><text class="stlabel" x="380" y="360" text-anchor="middle">Colchester</text>
+            <circle class="station" cx="455" cy="372" r="3.5"/><text class="stlabel" x="455" y="364" text-anchor="middle">Ipswich</text>
+            <circle class="station" cx="540" cy="382" r="4"/><text class="stlabel" x="540" y="402" text-anchor="middle">Harwich</text>
+          </g>
+          <g font-family="Courier New, monospace" font-size="10" fill="#8a8aa0" letter-spacing="1">
+            <text x="20" y="30">N</text><path d="M24,36 L24,58 M24,36 L20,44 M24,36 L28,44" stroke="#8a8aa0" stroke-width="1.2" fill="none"/>
+            <text x="620" y="470">0 &#8212; 100 miles</text><path d="M620,458 h120 M620,454 v8 M740,454 v8" stroke="#8a8aa0" stroke-width="1.2"/>
+          </g>
+        </svg>
+        <div class="maplegend"><span>SOCIETY ATLAS &middot; SHEET 7 &middot; DRAWN 2026</span><span>CLICK A LINE</span></div>
+      </div>
+      <div>
+        <div class="routelist" id="routelist"></div>
+        <div class="detail" id="routeDetail" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="timetables">
+  <div class="wrap">
+    <h2><span class="no">III &middot; THE TIMETABLES</span>Every departure, every arrival</h2>
+    <p class="sec-intro">The working timetable of the six night lines, as filed with the society. Filter by route; the single fare is for one adult in a corridor third, lantern included.</p>
+    <div class="filterbar">
+      <label for="ttRoute">Show</label>
+      <select id="ttRoute">
+        <option value="all">All six lines</option>
+      </select>
+    </div>
+    <div class="tablewrap">
+      <table class="tbl" id="ttTable">
+        <thead><tr><th>Route</th><th>Departs</th><th>Arrives</th><th>Duration</th><th>Carriages</th><th>Single</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="journeys" class="journeys">
+  <div class="wrap">
+    <h2><span class="no">IV &middot; THE JOURNEYS</span>Upcoming rides, 2027</h2>
+    <p class="sec-intro">Members ride together on the first Saturday of each month. Booking opens to the full membership fourteen days before; the meeting point is always a platform, never a pub.</p>
+    <div class="tablewrap">
+      <table class="tbl">
+        <thead><tr><th>Date</th><th>Route</th><th>Departs</th><th>Meeting point</th><th>Seats left</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Sat 16 Jan 2027</td><td>The Nightmail</td><td>21:40</td><td>York, Platform 1 &middot; briefing 20:50</td><td>14</td><td>&pound;84</td></tr>
+          <tr><td>Fri 22 Jan 2027</td><td>The Border Night</td><td>23:05</td><td>Carlisle, station clock</td><td>22</td><td>&pound;29</td></tr>
+          <tr><td>Sat 30 Jan 2027</td><td>The Salt Path</td><td>22:15</td><td>Reading, north concourse</td><td>9</td><td>&pound;76</td></tr>
+          <tr><td>Fri 12 Feb 2027</td><td>The Highland Piper</td><td>22:45</td><td>Glasgow, Queen Street concourse</td><td>18</td><td>&pound;52</td></tr>
+          <tr><td>Sat 27 Feb 2027</td><td>The Wexford Sleeper</td><td>21:55</td><td>Dublin, Heuston bar</td><td>11</td><td>&pound;41</td></tr>
+          <tr><td>Fri 12 Mar 2027</td><td>The East Anglian</td><td>23:20</td><td>Liverpool Street, platform 9</td><td>20</td><td>&pound;47</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <h4>The Lantern Room</h4>
+        <p>14 Platform Row, York YO1 7HF</p>
+        <p>Open Tue&ndash;Sat, 10:00&ndash;18:00</p>
+        <p>Lantern lit at dusk in winter</p>
+      </div>
+      <div>
+        <h4>The Society</h4>
+        <p>Secretary: Mrs. A. Whitlock</p>
+        <p>Treasurer: Mr. J. Airey</p>
+        <p>Atlas editor: Capt. R. Vane</p>
+        <p>Registered in England 04819273</p>
+      </div>
+      <div>
+        <h4>Colophon</h4>
+        <p>Set in Georgia and Courier New.</p>
+        <p>No photographs. All maps drawn by hand at the society table.</p>
+        <p>&copy; 2026 The Confraternity of the Night Train</p>
+      </div>
+    </div>
+    <div class="colophon">
+      <span>SOCIETY No. 48 &middot; EST. 1897</span>
+      <span>THE TIMETABLE IS THE CONTRACT</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var ROUTES=[
+ {id:"r1",num:"NT 1",name:"The Nightmail",color:"#c9a227",from:"London Euston",to:"Edinburgh Waverley",dep:"21:40",arr:"06:12",dur:"8h 32m",fare:"\u00a384",miles:393,
+  carriages:["Brake Third","Open Saloon","Restaurant","Sleeper Berth"],
+  note:"The oldest working night line in the book. Members report the dining car still serves cocoa at 02:10, exactly as the 1911 timetable promised.",
+  stops:[["21:40","London Euston","Departs platform 1"],["23:05","York","2 min"],["00:18","Newcastle","8 min"],["02:02","Berwick-upon-Tweed","4 min"],["06:12","Edinburgh Waverley","Arrives"]]},
+ {id:"r2",num:"SP 4",name:"The Salt Path",color:"#e0c97a",from:"London Victoria",to:"Penzance",dep:"22:15",arr:"05:48",dur:"7h 33m",fare:"\u00a376",miles:326,
+  carriages:["Open Saloon","Corridor Third","Pullman","Brake Composite"],
+  note:"So called for the salt spray that finds the platform at Penzance on a west wind. The 01:05 stop at Taunton is for the fish vans, and the fish is still loaded by lamplight.",
+  stops:[["22:15","London Victoria","Departs platform 3"],["23:20","Reading","3 min"],["01:05","Taunton","6 min"],["05:48","Penzance","Arrives"]]},
+ {id:"r3",num:"BN 2",name:"The Border Night",color:"#8a8aa0",from:"Carlisle",to:"Glasgow Central",dep:"23:05",arr:"00:26",dur:"1h 21m",fare:"\u00a329",miles:102,
+  carriages:["Corridor Third","Brake Third","Sleeper Berth"],
+  note:"The shortest line in the book and the one the members argue about most. At Lockerbie the guard walks the train with a lantern, as he has since 1948.",
+  stops:[["23:05","Carlisle","Departs platform 2"],["23:38","Lockerbie","2 min"],["00:26","Glasgow Central","Arrives"]]},
+ {id:"r4",num:"WS 7",name:"The Wexford Sleeper",color:"#b8b8cc",from:"Dublin Heuston",to:"Rosslare Strand",dep:"21:55",arr:"02:40",dur:"4h 45m",fare:"\u00a341",miles:118,
+  carriages:["Open Saloon","Sleeper Berth","Generator Van"],
+  note:"The only line whose carriage is sailed across the water at midnight. The society keeps a separate log of the estuary crossing, weather permitting.",
+  stops:[["21:55","Dublin Heuston","Departs platform 5"],["22:58","Carlow","2 min"],["00:12","Waterford","9 min"],["02:40","Rosslare Strand","Arrives"]]},
+ {id:"r5",num:"HP 9",name:"The Highland Piper",color:"#6e6e88",from:"Glasgow Queen Street",to:"Inverness",dep:"22:45",arr:"02:31",dur:"3h 46m",fare:"\u00a352",miles:162,
+  carriages:["Open Saloon","Corridor First","Restaurant","Sleeper Berth"],
+  note:"The line climbs all night and the windows frost over by Perth. Members rate the stretch past Aviemore the finest dark country in Britain.",
+  stops:[["22:45","Glasgow Queen Street","Departs platform 4"],["23:32","Perth","5 min"],["00:44","Aviemore","7 min"],["02:31","Inverness","Arrives"]]},
+ {id:"r6",num:"EA 3",name:"The East Anglian",color:"#f0e9d8",from:"London Liverpool Street",to:"Harwich Parkeston",dep:"23:20",arr:"02:58",dur:"3h 38m",fare:"\u00a347",miles:152,
+  carriages:["Corridor Third","Open Saloon","Restaurant","Brake Composite"],
+  note:"Runs to the boat trains. The 02:58 arrival meets the 03:15 sailings, and the society holds its annual dinner in the Parkeston carriage shed each March.",
+  stops:[["23:20","London Liverpool Street","Departs platform 9"],["00:18","Chelmsford","2 min"],["01:02","Colchester","4 min"],["01:47","Ipswich","3 min"],["02:58","Harwich Parkeston","Arrives"]]}
+];
+function byId(id){for(var i=0;i<ROUTES.length;i++){if(ROUTES[i].id===id)return ROUTES[i];}return null;}
+function el(id){return document.getElementById(id);}
+
+/* route list buttons */
+var list=el("routelist");
+ROUTES.forEach(function(r){
+  var b=document.createElement("button");
+  b.className="routebtn";b.type="button";b.setAttribute("data-route",r.id);
+  b.innerHTML='<span style="display:flex;align-items:center;gap:10px"><span class="swatch" style="background:'+r.color+'"></span>'+r.name+'</span><span>'+r.num+'</span>';
+  b.addEventListener("click",function(){selectRoute(r.id);});
+  list.appendChild(b);
+});
+
+/* map bindings */
+var mapRoutes=document.querySelectorAll(".route");
+mapRoutes.forEach(function(g){
+  g.addEventListener("click",function(){selectRoute(g.getAttribute("data-route"));});
+  g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();selectRoute(g.getAttribute("data-route"));}});
+});
+
+function selectRoute(id){
+  var r=byId(id);if(!r)return;
+  mapRoutes.forEach(function(g){
+    var on=g.getAttribute("data-route")===id;
+    g.classList.toggle("active",on);
+    g.classList.toggle("dim",!on);
+  });
+  list.querySelectorAll(".routebtn").forEach(function(b){
+    b.classList.toggle("active",b.getAttribute("data-route")===id);
+  });
+  var rows=r.stops.map(function(s){
+    return "<tr><td>"+s[0]+"</td><td>"+s[1]+"</td><td>"+s[2]+"</td></tr>";
+  }).join("");
+  var chips=r.carriages.map(function(c,i){return '<span class="chip'+(i===0?" hot":"")+'">'+c+"</span>";}).join("");
+  el("routeDetail").innerHTML=
+    '<div class="detail-head"><span class="badge">'+r.num+'</span><h3>'+r.name+'</h3></div>'+
+    '<div class="detail-stats">'+
+      '<div class="ds"><b>'+r.dep+'</b><span>Departs</span></div>'+
+      '<div class="ds"><b>'+r.arr+'</b><span>Arrives</span></div>'+
+      '<div class="ds"><b>'+r.dur+'</b><span>Duration</span></div>'+
+      '<div class="ds"><b>'+r.fare+'</b><span>Single</span></div>'+
+    '</div>'+
+    '<p style="font-family:\'Courier New\',monospace;font-size:12px;color:var(--muted);margin-bottom:12px">'+r.from+' &rarr; '+r.to+' &middot; '+r.miles+' miles</p>'+
+    '<table class="tbl"><thead><tr><th>Time</th><th>Station</th><th>Note</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '<div class="chips">'+chips+'</div>'+
+    '<p class="note">'+r.note+'</p>';
+}
+
+/* timetables table */
+var sel=el("ttRoute");
+ROUTES.forEach(function(r){
+  var o=document.createElement("option");o.value=r.id;o.textContent=r.num+" \u00b7 "+r.name;sel.appendChild(o);
+});
+function renderTT(){
+  var f=sel.value;
+  var rows=ROUTES.filter(function(r){return f==="all"||r.id===f;}).map(function(r){
+    return "<tr><td>"+r.num+" &middot; "+r.name+"</td><td>"+r.dep+"</td><td>"+r.arr+"</td><td>"+r.dur+"</td><td>"+r.carriages.slice(0,2).join(", ")+"</td><td>"+r.fare+"</td></tr>";
+  }).join("");
+  el("ttTable").querySelector("tbody").innerHTML=rows;
+}
+sel.addEventListener("change",renderTT);
+
+selectRoute("r1");
+renderTT();
+})();
+</script>
+</body>
+</html>

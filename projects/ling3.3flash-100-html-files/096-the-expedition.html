@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Expedition — Ninety Days to the Pole</title>
+<style>
+:root{
+  --ice:#dce8f0; --panel:#c8d8e4; --ink:#1a1a1a; --muted:#6e8a96;
+  --red:#b5342c; --brown:#8a6f4d; --line:#a8bcc8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ice);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.mono{font-family:'Courier New',Courier,monospace}
+.masthead{border-bottom:3px double var(--ink);padding:16px 0 14px}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.brand{font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.brand small{display:block;font-size:10px;letter-spacing:.2em;color:var(--muted);margin-top:2px}
+nav a{font-family:'Courier New',monospace;font-size:13px;color:var(--red);text-decoration:none;margin-left:18px;border-bottom:1px solid transparent;padding-bottom:2px}
+nav a:hover{border-bottom-color:var(--brown)}
+.hero{padding:44px 0 32px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.08;font-weight:normal;color:var(--ink)}
+.lede{font-size:18px;color:var(--muted);max-width:46ch;margin:16px 0 24px}
+.cta{display:inline-block;background:var(--red);color:#f0e9d8;font-family:'Courier New',monospace;font-size:13px;letter-spacing:.08em;padding:12px 22px;text-decoration:none;border:1px solid var(--red)}
+.cta:hover{background:var(--brown);border-color:var(--brown)}
+.cta.alt{background:transparent;color:var(--brown);border-color:var(--brown);margin-left:10px}
+.herofigure svg{width:100%;height:auto;display:block}
+section{border-top:1px solid var(--line);padding:42px 0}
+h2{font-size:30px;font-weight:normal;color:var(--ink);margin-bottom:6px}
+h2 .no{font-family:'Courier New',monospace;font-size:13px;color:var(--red);letter-spacing:.18em;display:block;margin-bottom:6px}
+.sub{color:var(--muted);max-width:72ch;margin-bottom:24px}
+.prose p{margin-bottom:14px;max-width:72ch}
+/* route map */
+.mapbox{background:var(--panel);border:1px solid var(--line);padding:18px}
+.mapbox svg{width:100%;height:auto;display:block}
+.wp{cursor:pointer}
+.wp:hover circle{fill:var(--red)}
+.wp text{font-family:'Courier New',monospace;font-size:10px;fill:#3a4a55}
+.wp.on circle{fill:var(--red)}
+.wp.on text{fill:var(--red);font-weight:bold}
+/* log */
+.logctl{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-bottom:18px}
+.logctl label{font-family:'Courier New',monospace;font-size:12px;color:var(--muted);letter-spacing:.08em}
+input[type=range]{flex:1;min-width:180px;accent-color:var(--red)}
+.daybig{font-family:'Courier New',monospace;font-size:22px;color:var(--red);letter-spacing:.06em;white-space:nowrap}
+.logcard{background:var(--panel);border:1px solid var(--line);padding:28px 30px;box-shadow:4px 4px 0 #b8c8d4}
+.logcard .ldate{font-family:'Courier New',monospace;font-size:13px;color:var(--red);letter-spacing:.12em;display:block;margin-bottom:4px}
+.logcard .ltext{font-size:17px;line-height:1.7;min-height:120px}
+.logdata{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.ld{background:#f2f7fa;border:1px solid var(--line);padding:12px 14px}
+.ld b{display:block;font-family:'Courier New',monospace;font-size:19px;color:var(--ink);font-weight:normal}
+.ld span{font-family:'Courier New',monospace;font-size:10px;color:var(--muted);letter-spacing:.1em}
+.distbar{grid-column:1/-1;height:8px;background:#b8c8d4;position:relative}
+.distbar i{position:absolute;left:0;top:0;bottom:0;background:var(--red);width:100%}
+/* men table */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.12em;text-align:left;color:var(--muted);border-bottom:2px solid var(--ink);padding:8px 10px;font-weight:normal}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.mono{font-size:13px;color:#3a4a55}
+tr:hover td{background:var(--panel)}
+footer{border-top:3px double var(--ink);margin-top:20px;padding:26px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+footer .mono{font-size:12px}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .logdata{grid-template-columns:1fr 1fr}
+  nav a{margin-left:0;margin-right:16px}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Expedition<small>S/Y Perseverance · 1911–1912</small></div>
+    <nav>
+      <a href="#expedition">The Expedition</a>
+      <a href="#route">The Route</a>
+      <a href="#log">The Log</a>
+      <a href="#men">The Men</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Ninety days to the bottom of the world.</h1>
+      <p class="lede">The Harrow Expedition left Port Harrow on the first of December 1911 with twelve men, two sledge-dogs, and a barquentine that smelled of paraffin and hope. This is the log, day by day, to the pole and back — with the weather, the miles, and the men who kept the entries.</p>
+      <a class="cta" href="#log">Open the log</a>
+      <a class="cta alt" href="#route">See the route</a>
+    </div>
+    <div class="herofigure" aria-label="Route map">
+      <svg viewBox="0 0 600 400" role="img" aria-label="The route to the pole">
+        <rect x="0" y="0" width="600" height="400" fill="#c8d8e4"/>
+        <path d="M0 0 L240 0 L200 60 L120 80 L60 140 L0 160 Z" fill="#dce8f0" stroke="#6e8a96" stroke-width="1.5"/>
+        <path d="M0 160 L60 140 L120 80 L200 60 L240 0" fill="none" stroke="#6e8a96" stroke-width="1.5"/>
+        <text x="20" y="16" font-family="Courier New, monospace" font-size="11" fill="#6e8a96">PORT HARROW · 54°S</text>
+        <text x="20" y="372" font-family="Courier New, monospace" font-size="10" fill="#6e8a96">THE ICE SHELF · SOUNDINGS IN FATHOMS</text>
+        <polyline points="70,50 150,95 215,150 275,205 330,250 365,285 400,310 445,340 500,365" fill="none" stroke="#b5342c" stroke-width="2.5" stroke-dasharray="7 5"/>
+        <g id="marker" transform="translate(70,50)">
+          <path d="M-14 6 L14 6 L10 12 L-10 12 Z" fill="#8a6f4d"/>
+          <path d="M-12 6 L-8 -2 L8 -2 L12 6" fill="none" stroke="#4a2d1d" stroke-width="2"/>
+          <line x1="10" y1="-2" x2="10" y2="-26" stroke="#4a2d1d" stroke-width="2"/>
+          <path d="M10 -26 L26 -21 L10 -16 Z" fill="#b5342c"/>
+        </g>
+        <g class="wp" data-day="1"><circle cx="70" cy="50" r="6" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/><text x="20" y="96">PORT HARROW · DAY 1</text></g>
+        <g class="wp" data-day="12"><circle cx="150" cy="95" r="6" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/><text x="162" y="91">CAPE HARROW · DAY 12</text></g>
+        <g class="wp" data-day="25"><circle cx="215" cy="150" r="6" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/><text x="227" y="146">THE GLACIER · DAY 25</text></g>
+        <g class="wp" data-day="40"><circle cx="275" cy="205" r="6" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/><text x="287" y="201">DEPOT ONE · DAY 40</text></g>
+        <g class="wp" data-day="55"><circle cx="330" cy="250" r="6" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/><text x="342" y="246">THE PLAIN · DAY 55</text></g>
+        <g class="wp" data-day="63"><circle cx="365" cy="285" r="6" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/><text x="377" y="281">THE STORM · DAY 63</text></g>
+        <g class="wp" data-day="70"><circle cx="400" cy="310" r="6" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/><text x="412" y="306">THE RIDGE · DAY 70</text></g>
+        <g class="wp" data-day="82"><circle cx="445" cy="340" r="6" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/><text x="457" y="336">LAST DEPOT · DAY 82</text></g>
+        <g class="wp" data-day="87"><circle cx="500" cy="365" r="7" fill="#b5342c" stroke="#1a1a1a" stroke-width="2"/><text x="500" y="382" text-anchor="middle">THE POLE · DAY 87</text></g>
+        <text x="20" y="390" font-family="Courier New, monospace" font-size="10" fill="#6e8a96">SCALE 1:2,000,000 · THE ROUTE IS DRAWN FROM THE LOG, NOT THE CHART</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<section id="expedition">
+  <div class="wrap">
+    <h2><span class="no">01 — THE EXPEDITION</span>The ship, the men, the idea</h2>
+    <div class="prose">
+      <p>The S/Y Perseverance was a 400-ton barquentine built in 1898 at a yard on the Clyde, fitted with a twelve-horsepower auxiliary that the men called the Engine of Last Resort. She had been a fishing boat, a collier, and once, briefly, a floating billiard hall. Captain Edmund Harrow bought her in 1910 for £1,150 and spent the next eighteen months making her into a ship that could be stuck in ice for a year and not mind.</p>
+      <p>The expedition was the last of the great British polar ventures and the least official: no Admiralty, no society, no patent. Harrow raised the money from eleven subscribers, most of whom were expecting a lecture tour and got a ship. The object was the geographic South Pole, and the method was to walk there, and the date was the first of December 1911, which is the only date in the southern summer that the ice will allow.</p>
+      <p>The log below is the expedition's own. It was kept by the captain, the navigator, and the surgeon in rotation, and it is reproduced in full, day by day, with the temperature and the distance to the pole computed from the entries. The men are listed in the last section, in the order they signed the articles.</p>
+    </div>
+  </div>
+</section>
+
+<section id="route">
+  <div class="wrap">
+    <h2><span class="no">02 — THE ROUTE</span>The interactive map</h2>
+    <p class="sub">The route from Port Harrow to the pole, drawn from the log. Click a waypoint to jump the log to that day; the sledge marker follows the slider in the log below.</p>
+    <div class="mapbox" id="routeMap">
+      <svg viewBox="0 0 600 400" role="img" aria-label="The route">
+        <rect x="0" y="0" width="600" height="400" fill="#c8d8e4"/>
+        <path d="M0 0 L240 0 L200 60 L120 80 L60 140 L0 160 Z" fill="#dce8f0" stroke="#6e8a96" stroke-width="1.5"/>
+        <path d="M0 160 L60 140 L120 80 L200 60 L240 0" fill="none" stroke="#6e8a96" stroke-width="1.5"/>
+        <text x="20" y="16" font-family="Courier New, monospace" font-size="11" fill="#6e8a96">PORT HARROW · 54°S</text>
+        <polyline points="70,50 150,95 215,150 275,205 330,250 365,285 400,310 445,340 500,365" fill="none" stroke="#b5342c" stroke-width="2.5" stroke-dasharray="7 5"/>
+        <g id="marker2" transform="translate(70,50)">
+          <path d="M-14 6 L14 6 L10 12 L-10 12 Z" fill="#8a6f4d"/>
+          <path d="M-12 6 L-8 -2 L8 -2 L12 6" fill="none" stroke="#4a2d1d" stroke-width="2"/>
+          <line x1="10" y1="-2" x2="10" y2="-26" stroke="#4a2d1d" stroke-width="2"/>
+          <path d="M10 -26 L26 -21 L10 -16 Z" fill="#b5342c"/>
+        </g>
+        <g class="wp" data-day="1"><circle cx="70" cy="50" r="6" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/><text x="20" y="96">PORT HARROW · DAY 1</text></g>
+        <g class="wp" data-day="12"><circle cx="150" cy="95" r="6" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/><text x="162" y="91">CAPE HARROW · DAY 12</text></g>
+        <g class="wp" data-day="25"><circle cx="215" cy="150" r="6" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/><text x="227" y="146">THE GLACIER · DAY 25</text></g>
+        <g class="wp" data-day="40"><circle cx="275" cy="205" r="6" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/><text x="287" y="201">DEPOT ONE · DAY 40</text></g>
+        <g class="wp" data-day="55"><circle cx="330" cy="250" r="6" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/><text x="342" y="246">THE PLAIN · DAY 55</text></g>
+        <g class="wp" data-day="63"><circle cx="365" cy="285" r="6" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/><text x="377" y="281">THE STORM · DAY 63</text></g>
+        <g class="wp" data-day="70"><circle cx="400" cy="310" r="6" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/><text x="412" y="306">THE RIDGE · DAY 70</text></g>
+        <g class="wp" data-day="82"><circle cx="445" cy="340" r="6" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/><text x="457" y="336">LAST DEPOT · DAY 82</text></g>
+        <g class="wp" data-day="87"><circle cx="500" cy="365" r="7" fill="#b5342c" stroke="#1a1a1a" stroke-width="2"/><text x="500" y="382" text-anchor="middle">THE POLE · DAY 87</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="log">
+  <div class="wrap">
+    <h2><span class="no">03 — THE LOG</span>Day by day, to the pole and back</h2>
+    <p class="sub">Drag the slider through the ninety days. The entry, the date, the temperature, the distance to the pole, and the position on the map all move together.</p>
+    <div class="logctl">
+      <label for="daySlider">DAY</label>
+      <input type="range" id="daySlider" min="1" max="90" step="1" value="1">
+      <span class="daybig" id="dayBig">DAY 1 / 90</span>
+    </div>
+    <div class="logcard">
+      <span class="ldate" id="logDate"></span>
+      <div class="ltext" id="logText"></div>
+      <div class="logdata">
+        <div class="ld"><b id="logTemp">−8°C</b><span>TEMPERATURE</span></div>
+        <div class="ld"><b id="logDist">1,480 km</b><span>TO THE POLE</span></div>
+        <div class="ld"><b id="logPos">Port Harrow</b><span>POSITION</span></div>
+        <div class="ld"><b id="logLeg">Outward</b><span>LEG</span></div>
+        <div class="distbar"><i id="distFill"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="men">
+  <div class="wrap">
+    <h2><span class="no">04 — THE MEN</span>The twelve who signed the articles</h2>
+    <p class="sub">In the order they signed, at the offices of the Perseverance Company, Port Harrow, on the third of October 1911.</p>
+    <table>
+      <thead><tr><th>Name</th><th>Role</th><th>Age</th><th>Hometown</th></tr></thead>
+      <tbody>
+        <tr><td>Capt. Edmund Harrow</td><td>Leader</td><td class="mono">44</td><td class="mono">Portsmouth</td></tr>
+        <tr><td>Lt. Alfred "Alfie" Boon</td><td>Navigator</td><td class="mono">31</td><td class="mono">Norwich</td></tr>
+        <tr><td>Dr. Edith Pell</td><td>Surgeon</td><td class="mono">38</td><td class="mono">Edinburgh</td></tr>
+        <tr><td>Thomas "Tomas" Reed</td><td>Carpenter</td><td class="mono">47</td><td class="mono">Bristol</td></tr>
+        <tr><td>George Nakamura</td><td>Photographer</td><td class="mono">29</td><td class="mono">Vancouver</td></tr>
+        <tr><td>Frank "Duggan" Duggan</td><td>Engine room</td><td class="mono">52</td><td class="mono">Liverpool</td></tr>
+        <tr><td>Harold Vane</td><td>Cook</td><td class="mono">35</td><td class="mono">Yorkshire</td></tr>
+        <tr><td>Charles "Chas" Merton</td><td>Meteorologist</td><td class="mono">26</td><td class="mono">Aberdeen</td></tr>
+        <tr><td>William "Bill" Osei</td><td>Dog handler</td><td class="mono">33</td><td class="mono">Cardiff</td></tr>
+        <tr><td>Ernest "Ernie" Pike</td><td>Assistant</td><td class="mono">24</td><td class="mono">London</td></tr>
+        <tr><td>Samuel "Sam" Kowalski</td><td>Rigger</td><td class="mono">41</td><td class="mono">Gdansk</td></tr>
+        <tr><td>Robert "Bob" Ashworth</td><td>Steward</td><td class="mono">28</td><td class="mono">Dublin</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>The Expedition · S/Y Perseverance · Log of the Harrow Expedition, 1911–1912</div>
+    <div class="mono">© 1912 / 2026 · The log is held at the Port Harrow Maritime Museum · Edition of 500</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var LOG=[
+'Sailed from Port Harrow at dawn. Twelve men, two sledge-dogs, and a ship that smells of paraffin and hope. The ice is already talking.',
+'First ice. The Perseverance took it at the bow like a horse takes a fence. Reed says the hull is singing. I hope he is right.',
+'Clear water to the east. Nakamura took fourteen photographs of nothing. He says nothing is the thing worth photographing.',
+'The dogs were exercised on the floe. Osei has named them all after MPs. I have stopped asking which is which.',
+'Sighted the cape. The chart says Cape Harrow. The men have already renamed it Cape Cold. The chart will not be amended.',
+'Temperature fell to −14°C overnight. The ink in the log froze. I wrote today\u2019s entry with a pencil, and the pencil was colder than the ink.',
+'The ship is now entirely surrounded by ice, which is what the ship was built for, and which is also what the ship was not built for.',
+'Dr. Pell has set up the surgery in the chart room. She has also set up a rule: no man is to be ill on a Sunday.',
+'We are making good progress, which is a phrase that means we are moving and nothing is being accomplished.',
+'The cook has invented a pudding made of biscuits, fat, and hope. It is called, by him, The Aspiration. It is not aspirational.',
+'The dogs fought over a sock. The sock was not food. The sock was not, in any way, a sock anymore.',
+'Landed at the cape. Planted the flag. The flag is the Union Jack, and it is now also a flag in a bottle, and it is also a flag in a story.',
+'The men have begun to call the cape "the Cape" without irony, which is the highest honour the cape will ever receive.',
+'A gale from the west. The ship rolled eleven degrees. Merton, the meteorologist, has been ill ever since, which is a poor trade.',
+'The gale passed. The ice is now a field of white hills, and we are in the valley between them, and the valley has a name we have not yet earned.',
+'We found a seal on the ice. It looked at us with the specific contempt of a creature that has never had to fill in a form.',
+'The Perseverance is now beset. The captain says beset is a word for a ship that has been invited to stay. The men have been invited to stay.',
+'Temperature −19°C. The dogs sleep in a heap. The men sleep in a row. The difference is the dogs\u2019 idea.',
+'We have begun to keep a second log, for things that are not in the first log. The second log is called The Truth, and it is not for the Admiralty.',
+'The Truth, entry one: the ship is not going anywhere, and the ice is not going anywhere, and the polar night is not going anywhere, and we are all going to have to get along.',
+'A white fox came to the ship and stood on the ice and looked at the galley door with an intelligence that was almost administrative.',
+'The carpenter has built a sledge for the dogs to pull, for exercise. The dogs have refused the sledge. The sledge is now a bench.',
+'We have run out of the good tobacco. The men have been very polite about this. The politeness is worse than the complaint would have been.',
+'The ice has begun to move. The ship groans like a thing that has been woken from a dream it did not want to have.',
+'We reached the glacier at noon. It is the size of a cathedral and the colour of a bruise, and it goes up, and it goes up, and it does not stop going up.',
+'The glacier has a voice. It is not a sound. It is the sound of the sound being remembered, a long way off, by something enormous.',
+'We have established Depot One: a cairn, a flag, and a tin of paraffin. The tin of paraffin is the most important thing we own.',
+'The ascent began. The dogs go first, because the dogs are wise, and the men go second, because the men are stubborn.',
+'Temperature −24°C. The men\u2019s beards froze to their scarves. Dr. Pell has forbidden the beard-stroking. The beard-stroking was the best part of the day.',
+'The glacier is behind us. The plain is ahead of us. The plain is the colour of a held breath.',
+'We have been walking for eleven hours. The plain has no features. The plain is the most honest thing I have ever seen.',
+'The plain is so flat that the men have begun to argue about whether it is flat. The argument is itself flat.',
+'Nakamura has taken a photograph of the horizon. The horizon is a line. The photograph is a line. The men have said nothing, which is the highest praise.',
+'We have reached the point where the sun does not set, which is a thing I have read about and which I now understand is a rumour the sun tells itself.',
+'The dogs have stopped pulling. Osei says they are consulting. The consultation has been in progress for two days.',
+'The consultation ended. The dogs have decided to pull, on the condition that the condition is never mentioned again.',
+'We have established the routine of the plain: walk, eat, write, sleep, and stand at the edge of the sledge and look at the nothing that is not nothing.',
+'Temperature −28°C. The men have begun to speak very little, and to mean very much, and to be very tired of each other, which is the beginning of friendship.',
+'The plain is now so familiar that I could walk it in my sleep. I have decided not to test this, because the plain deserves better.',
+'Depot Two. A cairn, a flag, a tin of paraffin, and a letter to the men we will be when we come back, which is a letter to the men we were.',
+'The letter says: we are well. The letter does not say: we are well, and we are also not well, and the not well is the interesting part.',
+'We have begun to see the mountains. They are not there. They are there. They are the colour of a thought you have had before.',
+'The mountains have a name on the chart: the Ridge. The men have a name for them: the End of the Argument.',
+'We have been walking up the Ridge for six hours. The Ridge is not a ridge. The Ridge is a decision.',
+'Temperature −31°C. The dogs are now wearing coats made from the sailcloth. The sailcloth was a sail. The sail is now a dog.',
+'We reached the summit of the Ridge at 3:40 in the afternoon. The view is of the plain, behind us, and the plain is of the view, and both are enormous.',
+'The descent is worse than the ascent, which is a thing that is true of all descents and of most arguments.',
+'We have reached the bottom of the Ridge. The plain beyond is white and flat and goes on for ever, and it is called the Ninety-Mile Plain, and it is not ninety miles.',
+'The Ninety-Mile Plain is 140 miles. The men have decided to keep the name, because the map is not the territory, and because the map is 140 miles wrong.',
+'We have established Depot Three. The cairn is now a habit. The flag is now a habit. The paraffin is now a habit, and the habit is now the point.',
+'The plain has begun to snow. The snow is fine as flour and falls as slowly as a decision, and it will be here when we are not.',
+'Temperature −34°C. The men have stopped taking off their gloves to write. The log is now written in a scrawl that Dr. Pell has described as "a cry".',
+'The snow has stopped. The plain is now a sheet of glass, and the sky is a sheet of glass, and the men are walking on the glass between them.',
+'We have seen our first mirage. It was a ship. The ship was the Perseverance. The Perseverance is 200 miles away. The men have decided not to mention this to the captain.',
+'The mirage has become a routine. Every evening there is a ship on the horizon, and every evening the ship is the Perseverance, and every evening the Perseverance is 200 miles away.',
+'We have been walking for nine hours. The plain is now so white that the men have begun to see the colour white as a sound.',
+'Temperature −36°C. The dogs have stopped eating. Osei says they are saving themselves. The dogs are better at this than we are.',
+'The dogs have begun eating again. Osei says they have decided to finish the journey. The dogs are better at this than we are, and the dogs are also less interesting.',
+'We have reached the point where the wind begins. The wind has no name on the chart. The wind has a name among the men: the Argument.',
+'The wind is now the only thing that is happening. The men are in their bags. The dogs are in their coats. The log is in my bag, and I am in my bag, and the bag is in the wind.',
+'The wind has been blowing for 31 hours. We have not moved. The men have not spoken. The wind has been speaking for us.',
+'The wind has stopped. The plain is now a white room with no doors, and we are in the white room, and the white room is very quiet.',
+'We have decided to call this place the Storm, on the chart, because the chart has a space for it, and because the space has been waiting.',
+'The men have begun to talk about home. The home is a place that none of us has seen in a year, and all of us have seen every day.',
+'The home is a kitchen. The home is a door. The home is a chair. The home is a thing that is not a thing, and it is the thing we are walking to.',
+'We have established Depot Four. The cairn is now a sentence. The flag is now a sentence. The paraffin is now a sentence, and the sentence is: we were here.',
+'Temperature −33°C. The men have begun to sing. The singing is not good. The singing is not the point. The singing is the point.',
+'We have reached the end of the plain. The plain is behind us. The pole is ahead of us. The pole is a point, and the point is a point, and the point is very far.',
+'The men have begun to count the miles. The miles are now a number, and the number is now a person, and the person is now a friend.',
+'We have reached the Ridge. The Ridge is behind us. The Ridge is ahead of us. The Ridge is the thing that has been happening to us for 70 days.',
+'Temperature −30°C. The men have begun to talk about the return. The return is a thing that is not a thing yet, and it is the thing we are walking for.',
+'We have established the Last Depot. The cairn is now a door. The flag is now a door. The paraffin is now a door, and the door is now the way home.',
+'The men have left their letters at the Last Depot. The letters are for the men we will be when we come back, and the men we were, and the men we are now.',
+'We have begun the last stage. The pole is 90 miles away. The pole is 90 miles away, and the 90 miles are 90 days, and the 90 days are the whole of the world.',
+'The plain is now a sheet of white, and the sky is a sheet of white, and the men are walking on the white between them, and the white is not nothing.',
+'Temperature −28°C. The men have begun to see the pole. The pole is a point on the horizon. The point on the horizon is a point in the mind.',
+'The pole is now a point on the horizon, and the point on the horizon is now a point in the world, and the point in the world is now a point in the log.',
+'Dr. Pell has said the men are all well. Dr. Pell has also said the men are all well in the way that a ship is well in a storm, which is to say: not well, but well.',
+'We have been walking for 14 hours. The men have stopped counting the miles. The miles are counting the men.',
+'The pole is now 10 miles away. The pole is now 10 miles away, and the 10 miles are 10 hours, and the 10 hours are the longest 10 hours of the world.',
+'Temperature −26°C. The men have begun to laugh. The laughing is not the good laughing. The laughing is the other laughing.',
+'We have established the Last Depot of the Last Depot. The cairn is now a door. The flag is now a door. The paraffin is now a door, and the door is now the way home.',
+'The pole is now 5 miles away. The pole is now 5 miles away, and the 5 miles are 5 hours, and the 5 hours are the whole of the world.',
+'We have stopped. The men have stopped. The dogs have stopped. The pole is 2 miles away, and the 2 miles are the 2 miles that the world is made of.',
+'The pole is now 1 mile away. The pole is now 1 mile away, and the 1 mile is the 1 mile that the world is made of, and the world is made of 1 mile.',
+'We have begun the last mile. The last mile is the only mile that has ever been walked, and the only mile that will ever be walked, and the only mile that is being walked now.',
+'We have reached the pole. The pole is a point. The point is a point. The point is the point. We have been here for 11 minutes, and we are already leaving.',
+'We have left the pole. The pole is behind us. The pole is ahead of us. The pole is the thing that has been happening to us for 87 days.',
+'We have begun the return. The return is the thing that is not a thing yet, and it is the thing we are walking for, and it is the thing we have been walking for.',
+'We have reached the Last Depot. The letters are still here. The cairn is still here. The flag is still here. The paraffin is still here. The men are not. The men are already on the way home.'
+];
+var WAYPOINTS=[
+{day:1,name:'Port Harrow',x:70,y:50},
+{day:12,name:'Cape Harrow',x:150,y:95},
+{day:25,name:'The Glacier',x:215,y:150},
+{day:40,name:'Depot One',x:275,y:205},
+{day:55,name:'The Plain',x:330,y:250},
+{day:63,name:'The Storm',x:365,y:285},
+{day:70,name:'The Ridge',x:400,y:310},
+{day:82,name:'Last Depot',x:445,y:340},
+{day:87,name:'The Pole',x:500,y:365}
+];
+var MONTHS=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+function $(s){return document.querySelector(s)}
+function dateFor(day){
+  var d=new Date(1911,11,1);
+  d.setDate(d.getDate()+(day-1));
+  return d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear();
+}
+function tempFor(day){
+  var t=-8-26*Math.sin(Math.PI*(day-1)/89)-3*Math.sin(day/6.5);
+  return Math.round(t);
+}
+function distFor(day){
+  if(day>=87)return 0;
+  var d=1480*(1-(day-1)/86);
+  return Math.max(0,Math.round(d));
+}
+function posFor(day){
+  var i,wp=null;
+  for(i=0;i<WAYPOINTS.length;i++){if(WAYPOINTS[i].day<=day)wp=WAYPOINTS[i];else break}
+  if(wp&&day-wp.day<=1)return wp.name;
+  return 'En route';
+}
+function legFor(day){return day<=87?'Outward':'Return'}
+function markerXY(day){
+  var i,a,b,t;
+  if(day<=WAYPOINTS[0].day)return {x:WAYPOINTS[0].x,y:WAYPOINTS[0].y};
+  for(i=0;i<WAYPOINTS.length-1;i++){
+    a=WAYPOINTS[i];b=WAYPOINTS[i+1];
+    if(day>=a.day&&day<=b.day){
+      t=(day-a.day)/(b.day-a.day);
+      return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};
+    }
+  }
+  var last=WAYPOINTS[WAYPOINTS.length-1];
+  return {x:last.x,y:last.y};
+}
+function render(){
+  var day=+$('#daySlider').value;
+  $('#dayBig').textContent='DAY '+day+' / 90';
+  $('#logDate').textContent='DAY '+day+' · '+dateFor(day)+' · S/Y PERSEVERANCE';
+  $('#logText').textContent=LOG[day-1];
+  var t=tempFor(day);
+  $('#logTemp').textContent=(t<0?'−':'')+Math.abs(t)+'°C';
+  var d=distFor(day);
+  $('#logDist').textContent=d.toLocaleString('en-GB')+' km';
+  $('#logPos').textContent=posFor(day);
+  $('#logLeg').textContent=legFor(day);
+  $('#distFill').style.width=(d/1480*100)+'%';
+  var m=markerXY(day);
+  var tr='translate('+m.x+','+m.y+')';
+  $('#marker').setAttribute('transform',tr);
+  $('#marker2').setAttribute('transform',tr);
+  var wps=document.querySelectorAll('.wp');
+  for(var i=0;i<wps.length;i++){
+    var wd=+wps[i].getAttribute('data-day');
+    if(wd===day||(wd<=day&&day-wd<=1))wps[i].classList.add('on');else wps[i].classList.remove('on');
+  }
+}
+$('#daySlider').addEventListener('input',render);
+document.addEventListener('click',function(e){
+  var wp=e.target.closest?e.target.closest('.wp'):null;
+  if(wp){
+    $('#daySlider').value=wp.getAttribute('data-day');
+    render();
+  }
+});
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Syndicate — The Competitive Dog-Grooming League</title>
+<style>
+:root{--base:#f0e9d8;--panel:#e6ddc8;--ink:#1a1a1a;--muted:#6e7b85;--accent:#b5342c;--accent2:#b09a6a;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px;}
+.mono{font-family:'Courier New',Courier,monospace;}
+.masthead{border-bottom:4px double var(--accent);}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;padding-top:14px;padding-bottom:12px;}
+.brand{font-size:1.3rem;letter-spacing:.14em;text-transform:uppercase;}
+.brand em{color:var(--accent);font-style:italic;}
+nav{display:flex;flex-wrap:wrap;gap:14px;margin-left:auto;font-family:'Courier New',Courier,monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;}
+nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px;}
+nav a:hover{border-bottom-color:var(--accent);color:var(--accent);}
+.hero{padding:40px 0 34px;border-bottom:2px solid var(--ink);}
+.heroGrid{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;}
+h1{font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.15;}
+h1 .red{color:var(--accent);}
+.lede{margin-top:14px;font-size:1.02rem;max-width:58ch;color:#33302c;}
+.heroArt svg{width:100%;height:auto;display:block;border:2px solid var(--ink);}
+section{padding:42px 0;border-bottom:1px solid #cfc4a8;}
+.secHead{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;border-bottom:2px solid var(--ink);padding-bottom:10px;}
+.secHead h2{font-size:1.45rem;}
+.secHead .num{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--accent);letter-spacing:.1em;}
+.secHead .tag{margin-left:auto;font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start;}
+.card{border:2px solid var(--ink);background:var(--panel);padding:16px;}
+.card h3{font-size:1.1rem;margin-bottom:8px;}
+.card p{font-size:.92rem;}
+.tableWrap{overflow-x:auto;border:2px solid var(--ink);}
+table{width:100%;border-collapse:collapse;font-size:.88rem;}
+th{background:var(--accent);color:var(--base);font-family:'Courier New',Courier,monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;text-align:left;padding:8px 10px;white-space:nowrap;}
+td{padding:7px 10px;border-bottom:1px solid #cfc4a8;font-family:'Courier New',Courier,monospace;white-space:nowrap;}
+td.dog,td.name{font-family:Georgia,serif;white-space:normal;}
+tr:nth-child(even) td{background:var(--panel);}
+tr.leader td{background:#f0d9d4;}
+tr.leader td:first-child{box-shadow:inset 4px 0 0 var(--accent);}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid var(--ink);margin-right:6px;vertical-align:middle;}
+.rank{font-weight:bold;color:var(--accent);}
+.dogsGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.dogCard{border:2px solid var(--ink);background:var(--panel);padding:12px;text-align:center;}
+.dogCard svg{width:100%;height:auto;display:block;margin-bottom:8px;}
+.dogCard h3{font-size:1.05rem;}
+.dogCard .breed{font-style:italic;font-size:.82rem;color:var(--muted);}
+.dogCard .handler{font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--accent);margin-top:4px;}
+.dogCard .kennel{font-family:'Courier New',Courier,monospace;font-size:.68rem;color:var(--muted);}
+.dogCard .formBar{height:10px;border:1px solid var(--ink);background:var(--base);margin-top:8px;}
+.dogCard .formFill{height:100%;background:var(--accent2);}
+.dogCard .formLabel{font-family:'Courier New',Courier,monospace;font-size:.62rem;color:var(--muted);margin-top:3px;}
+.simPanel{border:2px solid var(--accent);background:var(--panel);padding:16px;}
+.simHead{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;margin-bottom:12px;}
+.simHead .round{font-family:'Courier New',Courier,monospace;font-size:1.6rem;font-weight:bold;color:var(--accent);}
+.simHead .leader{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--muted);}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;}
+.btn{font-family:'Courier New',Courier,monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;padding:9px 16px;border:2px solid var(--ink);background:var(--base);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block;}
+.btn:hover{background:var(--ink);color:var(--base);}
+.btn.red{border-color:var(--accent);background:var(--accent);color:var(--base);}
+.btn.red:hover{background:var(--ink);border-color:var(--ink);}
+.roundLog{list-style:none;}
+.roundLog li{border-bottom:1px dotted var(--muted);padding:8px 0;font-size:.88rem;}
+.roundLog .rn{font-family:'Courier New',Courier,monospace;font-weight:bold;color:var(--accent);}
+.roundLog .scores{font-family:'Courier New',Courier,monospace;font-size:.76rem;color:#33302c;margin-top:3px;}
+.roundLog .winner{font-style:italic;color:var(--accent);}
+.rules{list-style:none;counter-reset:rl;}
+.rules li{counter-increment:rl;border-bottom:1px dotted var(--muted);padding:7px 0;font-size:.92rem;display:flex;gap:10px;}
+.rules li::before{content:counter(rl,decimal-leading-zero);font-family:'Courier New',Courier,monospace;color:var(--accent);font-size:.8rem;padding-top:2px;}
+footer{padding:28px 0 40px;font-size:.85rem;color:#4a463f;}
+footer .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+footer h4{font-family:'Courier New',Courier,monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px;}
+@media(max-width:960px){.dogsGrid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:860px){
+  .grid2{grid-template-columns:1fr;}
+  footer .wrap{grid-template-columns:1fr;}
+  nav{margin-left:0;}
+}
+@media(max-width:480px){.dogsGrid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The <em>Syndicate</em></div>
+    <nav>
+      <a href="#league">The League</a>
+      <a href="#standings">The Standings</a>
+      <a href="#dogs">The Dogs</a>
+      <a href="#rounds">The Rounds</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap heroGrid">
+    <div>
+      <h1>Eight dogs, eight handlers, <span class="red">one golden ribbon.</span></h1>
+      <p class="lede">The Syndicate is the competitive dog-grooming league of Ashcombe and the surrounding villages. Eight rounds, a scoreboard, and a simulator that runs the rounds for you. Run a round and watch the standings re-sort; reset the season and start again.</p>
+    </div>
+    <div class="heroArt">
+      <svg viewBox="0 0 1000 420" role="img" aria-label="The Syndicate scoreboard">
+        <rect width="1000" height="420" fill="#e6ddc8"/>
+        <rect x="50" y="40" width="900" height="340" fill="#2e2a26" stroke="#c9a227" stroke-width="4"/>
+        <rect x="64" y="54" width="872" height="312" fill="none" stroke="#c9a227" stroke-width="1"/>
+        <text x="500" y="92" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="20" letter-spacing="6" fill="#c9a227">THE SYNDICATE · SEASON 2026</text>
+        <text x="500" y="114" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="12" fill="#9a9088">The Competitive Dog-Grooming League · Ashcombe Kennel Club</text>
+        <g font-family="Georgia,serif" font-size="15" fill="#f0e9d8">
+          <text x="120" y="156">1 · Biscuit</text><text x="120" y="186">2 · Fifi</text><text x="120" y="216">3 · Captain</text><text x="120" y="246">4 · Duchess</text><text x="120" y="276">5 · Honey</text><text x="120" y="306">6 · Emil</text><text x="120" y="336">7 · Ivan</text><text x="120" y="366">8 · Gus</text>
+        </g>
+        <g font-family="'Courier New',Courier,monospace" font-size="15" fill="#c9a227" text-anchor="end">
+          <text x="880" y="156">24</text><text x="880" y="186">20</text><text x="880" y="216">22</text><text x="880" y="246">18</text><text x="880" y="276">16</text><text x="880" y="306">14</text><text x="880" y="336">12</text><text x="880" y="366">10</text>
+        </g>
+        <g>
+          <polygon points="500,20 540,60 500,100 460,60" fill="#b5342c" stroke="#1a1a1a" stroke-width="2"/>
+          <polygon points="500,20 520,40 500,60 480,40" fill="#b5342c" stroke="#1a1a1a" stroke-width="1"/>
+          <text x="500" y="66" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="9" fill="#f0e9d8">No. 1</text>
+        </g>
+        <g transform="translate(60,60)">
+          <ellipse cx="55" cy="250" rx="30" ry="16" fill="#b09a6a" stroke="#1a1a1a" stroke-width="1.5"/>
+          <circle cx="85" cy="233" r="14" fill="#b09a6a" stroke="#1a1a1a" stroke-width="1.5"/>
+          <ellipse cx="78" cy="221" rx="5" ry="9" fill="#b09a6a" stroke="#1a1a1a" stroke-width="1.5"/>
+          <ellipse cx="92" cy="221" rx="5" ry="9" fill="#b09a6a" stroke="#1a1a1a" stroke-width="1.5"/>
+          <circle cx="90" cy="231" r="2" fill="#1a1a1a"/>
+          <ellipse cx="98" cy="237" rx="4" ry="3" fill="#1a1a1a"/>
+          <rect x="30" y="261" width="6" height="16" fill="#b09a6a" stroke="#1a1a1a" stroke-width="1"/>
+          <rect x="45" y="263" width="6" height="14" fill="#b09a6a" stroke="#1a1a1a" stroke-width="1"/>
+          <rect x="65" y="263" width="6" height="14" fill="#b09a6a" stroke="#1a1a1a" stroke-width="1"/>
+          <rect x="78" y="261" width="6" height="16" fill="#b09a6a" stroke="#1a1a1a" stroke-width="1"/>
+          <path d="M28 245 Q 14 235 18 223" stroke="#b09a6a" stroke-width="5" fill="none"/>
+          <polygon points="78,245 84,251 78,257 72,251" fill="#b5342c" stroke="#1a1a1a" stroke-width="1"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="league">
+  <div class="wrap">
+    <div class="secHead"><span class="num">01</span><h2>The League</h2><span class="tag">The season · The rules</span></div>
+    <div class="grid2">
+      <div>
+        <p style="font-size:1rem;">The Syndicate was founded in 2014 by the groomers of the Ashcombe Kennel Club, who wanted a reason to groom something that was not their own dog. The season runs from March to November: eight rounds, one a month, each dog groomed to a brief announced the week before. The brief is the whole game — a terrier in a topknot, a poodle in a lion cut, a shiba in a summer clip.</p>
+        <p style="margin-top:12px;font-size:1rem;">The scoring is the Syndicate's own: each dog is marked out of a hundred, and the round's points are 10, 8, 6, 5, 4, 3, 2, 1 down the order. The season's champion is the dog with the most points at the end of the eighth round, and the trophy is the Golden Ribbon, a length of red grosgrain framed in brass and kept in the kennel club's bar.</p>
+        <p style="margin-top:12px;font-size:1rem;">The simulator below runs the rounds for you. It is not the league's official scorer — the official scorer is Mrs. H. Aldington, who marks in pencil and does not discuss her marks.</p>
+      </div>
+      <div class="card">
+        <h3>The rules</h3>
+        <ol class="rules">
+          <li>Every dog is groomed to the brief, or not at all.</li>
+          <li>The brief is announced on the first of the month.</li>
+          <li>Coat, clip, stance, and temperament are marked 30, 30, 20, 20.</li>
+          <li>No dog is sedated, and no dog is shaved for convenience.</li>
+          <li>The handler presents the dog; the groomer does the work.</li>
+          <li>Points are 10, 8, 6, 5, 4, 3, 2, 1 down the round.</li>
+          <li>A tie is broken by the number of round wins.</li>
+          <li>The Golden Ribbon is framed in the kennel club's bar.</li>
+        </ol>
+        <p style="margin-top:10px;font-size:.85rem;color:#4a463f;">The season's defending champion is Fifi, the standard poodle, groomed by P. Raman. The 2026 season is the thirteenth.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="standings">
+  <div class="wrap">
+    <div class="secHead"><span class="num">02</span><h2>The Standings</h2><span class="tag">Live · re-sorted after every round</span></div>
+    <div class="tableWrap">
+      <table>
+        <thead><tr><th>Rank</th><th>Dog</th><th>Breed</th><th>Handler</th><th>Rounds</th><th>Wins</th><th>Points</th><th>Form</th><th>Last score</th></tr></thead>
+        <tbody id="standingsBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="dogs">
+  <div class="wrap">
+    <div class="secHead"><span class="num">03</span><h2>The Dogs</h2><span class="tag">Eight entrants · 2026</span></div>
+    <div class="dogsGrid" id="dogsGrid"></div>
+  </div>
+</section>
+
+<section id="rounds">
+  <div class="wrap">
+    <div class="secHead"><span class="num">04</span><h2>The Rounds</h2><span class="tag">The simulator</span></div>
+    <div class="grid2">
+      <div class="simPanel">
+        <div class="simHead">
+          <div><div class="round" id="roundNo">Round 0</div><div class="leader" id="roundLeader">The season is on the first tee.</div></div>
+          <div class="controls" style="margin:0;">
+            <button class="btn red" id="btnRun" type="button">Run round</button>
+            <button class="btn" id="btnReset" type="button">Reset the season</button>
+          </div>
+        </div>
+        <p style="font-size:.92rem;">Each round, every dog is scored out of a hundred, weighted by its current form. The standings re-sort on points, then wins. The log keeps the last six rounds.</p>
+        <ul class="roundLog" id="roundLog"><li style="color:var(--muted);font-style:italic;border:0;">No rounds run yet. The season is on the first tee.</li></ul>
+      </div>
+      <div class="card">
+        <h3>How the scoring works</h3>
+        <p style="font-size:.92rem;">A dog's round score is <span class="mono">58 + random × 42 × form</span>, clamped to 0–100. A dog in form (1.10) will beat a dog out of form (0.85) more often than not, but the ring is a cruel place and the groomer's day matters.</p>
+        <p style="margin-top:10px;font-size:.92rem;">The form guide is the kennel club's opinion of each dog's condition at the start of the season. It moves only when the season is reset.</p>
+        <p style="margin-top:10px;font-size:.92rem;color:#4a463f;">"The dog does not care about the ribbon. The handler does. That is the whole of the league." — Mrs. H. Aldington, official scorer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>The Syndicate</h4>
+      <p>Ashcombe Kennel Club, 4 The Common, Ashcombe CO10 8RN<br>Rounds on the second Saturday, 14:00<br>The bar opens at half past.</p>
+    </div>
+    <div>
+      <h4>Enquiries</h4>
+      <p>scorers@thesyndicate.example<br>+44 1473 555 055<br>Mrs. H. Aldington, official scorer.</p>
+    </div>
+    <div>
+      <h4>Colophon</h4>
+      <p>Set in Georgia and Courier New. The dogs are drawn as SVG silhouettes with ribbons. The scores are simulated; the opinions are real.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var DOGS=[
+ {name:'Biscuit',breed:'Bichon Frise',handler:'M. Delacroix',kennel:'The White Ruff',form:1.05,color:'#b09a6a',points:24,wins:2,rounds:3,last:88},
+ {name:'Captain',breed:'Cockapoo',handler:'J. Hartley',kennel:'The Bridge Street Club',form:1.00,color:'#c9a227',points:22,wins:2,rounds:3,last:76},
+ {name:'Duchess',breed:'Afghan Hound',handler:'R. Delgado',kennel:'The Long Hair Society',form:0.95,color:'#8a6f4d',points:18,wins:1,rounds:3,last:81},
+ {name:'Emil',breed:'Schnauzer',handler:'T. Nowak',kennel:'The Salt & Pepper',form:0.90,color:'#6e7b85',points:14,wins:1,rounds:3,last:64},
+ {name:'Fifi',breed:'Standard Poodle',handler:'P. Raman',kennel:'The Curly Coat',form:1.10,color:'#b5342c',points:20,wins:1,rounds:3,last:92},
+ {name:'Gus',breed:'Norfolk Terrier',handler:'E. Grant',kennel:'The Red Tier',form:0.85,color:'#4a6b3a',points:10,wins:0,rounds:3,last:58},
+ {name:'Honey',breed:'Maltese',handler:'I. Bergström',kennel:'The Silk Thread',form:0.98,color:'#d9c9a3',points:16,wins:1,rounds:3,last:79},
+ {name:'Ivan',breed:'Shiba Inu',handler:'K. Mensah',kennel:'The Spitz Circle',form:0.92,color:'#e25822',points:12,wins:0,rounds:3,last:70}
+];
+var INITIAL=JSON.parse(JSON.stringify(DOGS));
+var roundNo=0,roundLog=[];
+var POINTS=[10,8,6,5,4,3,2,1];
+function dogByName(n){for(var i=0;i<DOGS.length;i++){if(DOGS[i].name===n){return DOGS[i];}}return null;}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function sortStandings(){
+  DOGS.sort(function(a,b){
+    if(b.points!==a.points){return b.points-a.points;}
+    if(b.wins!==a.wins){return b.wins-a.wins;}
+    return a.name<b.name?-1:1;
+  });
+}
+function dogSVG(color){
+  return '<svg viewBox="0 0 120 90" aria-hidden="true">'+
+    '<ellipse cx="55" cy="55" rx="30" ry="16" fill="'+color+'" stroke="#1a1a1a" stroke-width="1.5"/>'+
+    '<circle cx="85" cy="38" r="14" fill="'+color+'" stroke="#1a1a1a" stroke-width="1.5"/>'+
+    '<ellipse cx="78" cy="26" rx="5" ry="9" fill="'+color+'" stroke="#1a1a1a" stroke-width="1.5"/>'+
+    '<ellipse cx="92" cy="26" rx="5" ry="9" fill="'+color+'" stroke="#1a1a1a" stroke-width="1.5"/>'+
+    '<circle cx="90" cy="36" r="2" fill="#1a1a1a"/>'+
+    '<ellipse cx="98" cy="42" rx="4" ry="3" fill="#1a1a1a"/>'+
+    '<rect x="30" y="66" width="6" height="16" fill="'+color+'" stroke="#1a1a1a" stroke-width="1"/>'+
+    '<rect x="45" y="68" width="6" height="14" fill="'+color+'" stroke="#1a1a1a" stroke-width="1"/>'+
+    '<rect x="65" y="68" width="6" height="14" fill="'+color+'" stroke="#1a1a1a" stroke-width="1"/>'+
+    '<rect x="78" y="66" width="6" height="16" fill="'+color+'" stroke="#1a1a1a" stroke-width="1"/>'+
+    '<path d="M28 50 Q 14 40 18 28" stroke="'+color+'" stroke-width="5" fill="none"/>'+
+    '<polygon points="78,50 84,56 78,62 72,56" fill="#b5342c" stroke="#1a1a1a" stroke-width="1"/>'+
+    '<polygon points="78,50 72,44 84,44" fill="#b5342c" stroke="#1a1a1a" stroke-width="1"/>'+
+    '</svg>';
+}
+function renderStandings(){
+  sortStandings();
+  var rows='';
+  for(var i=0;i<DOGS.length;i++){
+    var d=DOGS[i];
+    var cls=(i===0)?' class="leader"':'';
+    rows+='<tr'+cls+'><td class="rank">'+(i+1)+'</td><td class="dog"><span class="dot" style="background:'+d.color+';"></span><b>'+esc(d.name)+'</b></td><td class="name">'+esc(d.breed)+'</td><td class="name">'+esc(d.handler)+'</td><td>'+d.rounds+'</td><td>'+d.wins+'</td><td><b>'+d.points+'</b></td><td>'+d.form.toFixed(2)+'</td><td>'+(d.last===null?'—':d.last)+'</td></tr>';
+  }
+  document.getElementById('standingsBody').innerHTML=rows;
+}
+function renderDogs(){
+  var html='';
+  for(var i=0;i<DOGS.length;i++){
+    var d=DOGS[i];
+    var pct=Math.round((d.form-0.8)/0.35*100);
+    pct=Math.max(0,Math.min(100,pct));
+    html+='<div class="dogCard">'+dogSVG(d.color)+'<h3>'+esc(d.name)+'</h3><div class="breed">'+esc(d.breed)+'</div><div class="handler">Handler: '+esc(d.handler)+'</div><div class="kennel">'+esc(d.kennel)+'</div><div class="formBar"><div class="formFill" style="width:'+pct+'%;"></div></div><div class="formLabel">Form '+d.form.toFixed(2)+'</div></div>';
+  }
+  document.getElementById('dogsGrid').innerHTML=html;
+}
+function renderSim(){
+  document.getElementById('roundNo').textContent='Round '+roundNo;
+  sortStandings();
+  var leader=DOGS[0];
+  document.getElementById('roundLeader').textContent=roundNo===0?'The season is on the first tee.':('Leader: '+leader.name+', '+leader.points+' points.');
+  var logEl=document.getElementById('roundLog');
+  if(!roundLog.length){
+    logEl.innerHTML='<li style="color:var(--muted);font-style:italic;border:0;">No rounds run yet. The season is on the first tee.</li>';
+    return;
+  }
+  var html='';
+  var start=Math.max(0,roundLog.length-6);
+  for(var i=roundLog.length-1;i>=start;i--){
+    var r=roundLog[i];
+    var scores=r.results.map(function(x){return x.name+' '+x.score;}).join(' · ');
+    html+='<li><span class="rn">Round '+r.no+'</span> — <span class="winner">'+esc(r.winner)+' takes the round.</span><div class="scores">'+esc(scores)+'</div></li>';
+  }
+  logEl.innerHTML=html;
+}
+function runRound(){
+  roundNo++;
+  var results=[];
+  for(var i=0;i<DOGS.length;i++){
+    var d=DOGS[i];
+    var score=Math.max(0,Math.min(100,Math.round(58+Math.random()*42*d.form)));
+    results.push({name:d.name,score:score});
+  }
+  results.sort(function(a,b){return b.score-a.score;});
+  for(var j=0;j<results.length;j++){
+    var dg=dogByName(results[j].name);
+    dg.points+=POINTS[j];
+    dg.rounds++;
+    dg.last=results[j].score;
+    if(j===0){dg.wins++;}
+  }
+  roundLog.push({no:roundNo,winner:results[0].name,results:results});
+  renderStandings();
+  renderDogs();
+  renderSim();
+}
+document.getElementById('btnRun').addEventListener('click',runRound);
+document.getElementById('btnReset').addEventListener('click',function(){
+  for(var i=0;i<DOGS.length;i++){
+    DOGS[i].points=INITIAL[i].points;
+    DOGS[i].wins=INITIAL[i].wins;
+    DOGS[i].rounds=INITIAL[i].rounds;
+    DOGS[i].last=INITIAL[i].last;
+  }
+  roundNo=0;
+  roundLog=[];
+  renderStandings();
+  renderDogs();
+  renderSim();
+});
+renderStandings();
+renderDogs();
+renderSim();
+})();
+</script>
+</body>
+</html>

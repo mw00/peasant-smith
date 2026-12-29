@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Society — The Society for the Preservation of Endangered Sounds</title>
+<style>
+:root{--base:#2e2a26;--panel:#3a352f;--ink:#f0e9d8;--muted:#9a9088;--accent:#2a9d8f;--accent2:#c9a227;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden;}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px;}
+.mono{font-family:'Courier New',Courier,monospace;}
+.masthead{border-bottom:3px double var(--accent2);}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;padding-top:14px;padding-bottom:12px;}
+.brand{font-family:'Courier New',Courier,monospace;font-weight:bold;font-size:1.25rem;letter-spacing:.1em;}
+.brand em{color:var(--accent);font-style:normal;}
+nav{display:flex;flex-wrap:wrap;gap:14px;margin-left:auto;font-family:'Courier New',Courier,monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;}
+nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px;}
+nav a:hover{border-bottom-color:var(--accent);color:var(--accent);}
+.hero{padding:42px 0 36px;border-bottom:2px solid var(--accent2);}
+h1{font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.15;}
+h1 .teal{color:var(--accent);}
+.lede{margin-top:14px;font-size:1.02rem;max-width:58ch;color:#cfc4a8;}
+.heroArt{margin-top:24px;border:1px solid var(--accent2);}
+.heroArt svg{width:100%;height:auto;display:block;}
+section{padding:42px 0;border-bottom:1px solid #4a463f;}
+.secHead{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;border-bottom:2px solid var(--accent2);padding-bottom:10px;}
+.secHead h2{font-size:1.45rem;}
+.secHead .num{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--accent);letter-spacing:.1em;}
+.secHead .tag{margin-left:auto;font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:start;}
+.card{border:1px solid var(--accent2);background:var(--panel);padding:16px;}
+.card h3{font-size:1.1rem;margin-bottom:8px;}
+.card p{font-size:.92rem;}
+.tableWrap{overflow-x:auto;border:1px solid var(--accent2);}
+table{width:100%;border-collapse:collapse;font-size:.86rem;}
+th{background:var(--accent);color:var(--base);font-family:'Courier New',Courier,monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;text-align:left;padding:8px 10px;white-space:nowrap;}
+td{padding:7px 10px;border-bottom:1px solid #4a463f;font-family:'Courier New',Courier,monospace;white-space:nowrap;color:var(--ink);}
+td.title,td.note,td.name{font-family:Georgia,serif;white-space:normal;}
+tr:nth-child(even) td{background:var(--panel);}
+tr.clickable{cursor:pointer;}
+tr.clickable:hover td{background:#4a463f;}
+tr.sel td{background:#4a463f;box-shadow:inset 3px 0 0 var(--accent);}
+.detail{border:1px solid var(--accent);background:var(--panel);padding:16px;}
+.detail .acc{font-family:'Courier New',Courier,monospace;font-size:.78rem;color:var(--accent);letter-spacing:.1em;}
+.detail h3{font-size:1.25rem;margin:4px 0 10px;}
+.detail .rows{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #4a463f;}
+.detail .rows div{padding:6px 10px;border-bottom:1px solid #4a463f;}
+.detail .rows div:nth-child(odd){border-right:1px solid #4a463f;}
+.detail .rows dt{font-family:'Courier New',Courier,monospace;font-size:.64rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+.detail .rows dd{font-family:'Courier New',Courier,monospace;font-size:.9rem;}
+.detail .desc{margin-top:10px;font-size:.92rem;color:#cfc4a8;}
+.specBox svg{width:100%;height:auto;display:block;border:1px solid #4a463f;}
+.reqList{list-style:none;}
+.reqList li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted var(--muted);padding:6px 0;font-size:.85rem;}
+.reqList .acc{color:var(--accent);}
+.reqList button{font-family:'Courier New',Courier,monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border:1px solid var(--accent2);background:transparent;color:var(--accent2);cursor:pointer;}
+.reqList button:hover{background:var(--accent2);color:var(--base);}
+.btn{font-family:'Courier New',Courier,monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;padding:9px 16px;border:2px solid var(--accent2);background:var(--accent2);color:var(--base);cursor:pointer;text-decoration:none;display:inline-block;}
+.btn:hover{background:var(--accent);border-color:var(--accent);}
+.btn.ghost{border-color:var(--ink);background:transparent;color:var(--ink);}
+.btn.ghost:hover{background:var(--ink);color:var(--base);}
+.btn.teal{border-color:var(--accent);background:var(--accent);color:var(--base);}
+.btn.teal:hover{background:var(--accent2);border-color:var(--accent2);}
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.field{display:flex;flex-direction:column;gap:4px;}
+.field.full{grid-column:1/-1;}
+.field label{font-family:'Courier New',Courier,monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+.field input,.field select{font-family:'Courier New',Courier,monospace;font-size:.9rem;padding:8px;border:1px solid var(--accent2);background:var(--base);color:var(--base);}
+.field input::placeholder{color:var(--muted);}
+.out{margin-top:14px;border:1px solid var(--accent);background:var(--panel);padding:12px;font-size:.92rem;display:none;}
+.out.show{display:block;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px;}
+.stat{border:1px solid var(--accent2);background:var(--panel);padding:10px;text-align:center;}
+.stat dt{font-family:'Courier New',Courier,monospace;font-size:.64rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+.stat dd{font-family:'Courier New',Courier,monospace;font-size:1.3rem;font-weight:bold;color:var(--accent);}
+footer{padding:28px 0 40px;font-size:.85rem;color:var(--muted);}
+footer .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+footer h4{font-family:'Courier New',Courier,monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent2);margin-bottom:6px;}
+@media(max-width:860px){
+  .grid2{grid-template-columns:1fr;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  footer .wrap{grid-template-columns:1fr;}
+  nav{margin-left:0;}
+}
+@media(max-width:480px){
+  .formGrid{grid-template-columns:1fr;}
+  .detail .rows{grid-template-columns:1fr;}
+  .detail .rows div:nth-child(odd){border-right:0;}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">THE <em>SOCIETY</em></div>
+    <nav>
+      <a href="#society">The Society</a>
+      <a href="#archive">The Archive</a>
+      <a href="#expeditions">The Expeditions</a>
+      <a href="#join">Join</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>The sounds that are <span class="teal">disappearing.</span></h1>
+    <p class="lede">The Society for the Preservation of Endangered Sounds collects the noises that are going quiet: the last press in the valley, the handbell ringers, the dial-up handshake. We record them, log them, and keep them. Below is the archive — twelve sounds and counting. Click one to open its file.</p>
+    <div class="heroArt" id="heroSpec"></div>
+  </div>
+</section>
+
+<section id="society">
+  <div class="wrap">
+    <div class="secHead"><span class="num">01</span><h2>The Society</h2><span class="tag">Est. 1998 · Ashcombe</span></div>
+    <div class="stats">
+      <div class="stat"><dt>Sounds catalogued</dt><dd>12</dd></div>
+      <div class="stat"><dt>Expeditions</dt><dd>41</dd></div>
+      <div class="stat"><dt>Members</dt><dd>308</dd></div>
+      <div class="stat"><dt>Hours of tape</dt><dd>96</dd></div>
+    </div>
+    <div class="grid2">
+      <div>
+        <p style="font-size:1rem;">The Society was founded in 1998 by four people who noticed the same thing: the valley was going quiet. D. Whitfield had recorded the last press at Lower Mill before it was scrapped. H. Aldington had the bell ringers of St. Aldhelm on a quarter-inch tape. M. Okafor had the dial-up handshake of the last modem in the village. They met above the White Hart and decided that the sounds, like the buildings, were worth keeping.</p>
+        <p style="margin-top:12px;font-size:1rem;">The method is the same as any archive: record, log, preserve, exhibit. Every sound is recorded on the best machine available, logged with its location, date, recorder, and format, and copied to two archives in two counties. The Society exhibits at the county show and publishes an annual broadsheet, <em>The Endangered Sound</em>, now in its twenty-eighth year.</p>
+        <p style="margin-top:12px;font-size:1rem;">Membership is open to anyone who has heard a sound worth keeping. The annual subscription is £18, or £12 for the unwaged, and it includes the broadsheet and the winter lecture.</p>
+      </div>
+      <div class="card">
+        <h3>The founders</h3>
+        <ul style="list-style:none;">
+          <li style="border-bottom:1px dotted var(--muted);padding:5px 0;font-size:.9rem;"><b>D. Whitfield</b> — the mill press, 1974</li>
+          <li style="border-bottom:1px dotted var(--muted);padding:5px 0;font-size:.9rem;"><b>H. Aldington</b> — the bell ringers, 1968</li>
+          <li style="border-bottom:1px dotted var(--muted);padding:5px 0;font-size:.9rem;"><b>M. Okafor</b> — the dial-up handshake, 1998</li>
+          <li style="border-bottom:1px dotted var(--muted);padding:5px 0;font-size:.9rem;"><b>R. S. Delgado</b> — the ice cream bell, 1983</li>
+        </ul>
+        <p style="margin-top:10px;font-size:.85rem;color:#cfc4a8;">The first meeting was minuted on the back of a receipt from the White Hart. The receipt is in the archive, accession SPS-0000.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="archive">
+  <div class="wrap">
+    <div class="secHead"><span class="num">02</span><h2>The Archive</h2><span class="tag">Twelve sounds · click to open</span></div>
+    <div class="grid2">
+      <div>
+        <div class="tableWrap">
+          <table>
+            <thead><tr><th>Accession</th><th>Title</th><th>Year</th><th>Location</th><th>Duration</th><th>Format</th></tr></thead>
+            <tbody id="soundRows"></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="detail" id="soundDetail">
+          <div class="acc">No file open</div>
+          <h3>Select a sound from the ledger</h3>
+          <p class="desc">Each file opens with its spectrogram, its location, its date, its recorder, and a note from the field. The request list keeps the sounds you want the Society to send you.</p>
+        </div>
+        <div class="card" style="margin-top:16px;">
+          <h3>Request list <span class="mono" id="reqCount" style="color:var(--accent);">(0)</span></h3>
+          <ul class="reqList" id="reqList"><li style="border:0;color:var(--muted);font-style:italic;">Nothing requested yet.</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="expeditions">
+  <div class="wrap">
+    <div class="secHead"><span class="num">03</span><h2>The Expeditions</h2><span class="tag">1927 season</span></div>
+    <div class="tableWrap">
+      <table>
+        <thead><tr><th>Date</th><th>Location</th><th>Target</th><th>Lead</th><th>Status</th></tr></thead>
+        <tbody id="expRows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <div class="secHead"><span class="num">04</span><h2>Join</h2><span class="tag">£18 a year · the broadsheet included</span></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Membership application</h3>
+        <form id="joinForm" novalidate>
+          <div class="formGrid">
+            <div class="field"><label for="jName">Name</label><input id="jName" type="text" placeholder="Ada Whitfield" required></div>
+            <div class="field"><label for="jEmail">Email</label><input id="jEmail" type="email" placeholder="you@example.co.uk" required></div>
+            <div class="field full"><label for="jInterest">Interest</label>
+              <select id="jInterest">
+                <option>Field recording</option>
+                <option>Archiving and cataloguing</option>
+                <option>Transcription and logging</option>
+                <option>Exhibitions and the broadsheet</option>
+              </select>
+            </div>
+            <div class="field full"><label for="jSound">A sound you have heard</label><input id="jSound" type="text" placeholder="The last ferry horn at Harwich, 1988"></div>
+          </div>
+          <div class="controls" style="margin-top:14px;"><button class="btn teal" type="submit">Apply</button></div>
+        </form>
+        <div class="out" id="joinOut"></div>
+      </div>
+      <div class="card">
+        <h3>What membership is for</h3>
+        <p style="font-size:.92rem;">Members receive the broadsheet four times a year, the winter lecture in the corn exchange, and the right to borrow the Society's recorders. Members also get first refusal on the expeditions, and their names in the annual report.</p>
+        <p style="margin-top:10px;font-size:.92rem;">The Society is a registered charity, number 1077412. The archive is open to members on Thursdays, 10:00–16:00, at the corn exchange.</p>
+        <p style="margin-top:10px;font-size:.92rem;color:#cfc4a8;">"We are not saving the sounds for the sounds' sake. We are saving the evidence that anyone was ever here." — D. Whitfield, 1998.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>The Society</h4>
+      <p>The Corn Exchange, Ashcombe, Suffolk CO10 8QE<br>Archive open to members, Thursdays 10:00–16:00<br>Registered charity 1077412.</p>
+    </div>
+    <div>
+      <h4>Enquiries</h4>
+      <p>archive@endangeredsounds.example<br>+44 1473 555 091<br>Winter lecture: the second Thursday of December.</p>
+    </div>
+    <div>
+      <h4>Colophon</h4>
+      <p>Set in Georgia and Courier New. Spectrograms are drawn as SVG from a seeded field, not from the tapes. The tapes are in two counties.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var SOUNDS=[
+ {acc:'SPS-0001',title:'The Last Press in the Valley',year:1974,loc:'Lower Mill, Ashcombe',rec:'D. Whitfield',dur:'14:22',fmt:'¼" tape',desc:'The press at Lower Mill, recorded the week before it was scrapped. The flywheel takes eleven seconds to stop. The miller, Mr. Salt, stands by the hopper and does not speak for the first four minutes.',seed:11},
+ {acc:'SPS-0002',title:'Handbell Ringers of St. Aldhelm',year:1968,loc:'St. Aldhelm, Fenn End',rec:'H. Aldington',dur:'08:45',fmt:'¼" tape',desc:'The ringers at their Tuesday practice, six bells, the room too small for the sound. The tune is '+'"Stedman Doubles"'+' and the ringers are, by their own account, not very good at it.',seed:22},
+ {acc:'SPS-0003',title:'The Dial-Up Handshake',year:1998,loc:'Bridge Street, Ashcombe',rec:'M. Okafor',dur:'00:42',fmt:'DAT',desc:'The last dial-up line in the valley, recorded at the shop on Bridge Street. The handshake is 1.4 seconds long and the line was cut three days later.',seed:33},
+ {acc:'SPS-0004',title:'Tram Bell, Route 9',year:1961,loc:'The Cornmarket, Ashcombe',rec:'E. Grant',dur:'02:10',fmt:'Wire',desc:'The bell of the number 9 tram at the corn exchange. The tram was withdrawn in 1962 and the bell went to a museum in Ipswich, where it is still rung on the first Sunday of the month.',seed:44},
+ {acc:'SPS-0005',title:'The Water Mill at Crendon',year:1955,loc:'Crendon Mill',rec:'A. Whitfield',dur:'22:08',fmt:'¼" tape',desc:'The wheel at full flow after the rain, the stones turning, the miller\'s dog asleep by the door. The longest recording in the archive and the one members ask for most.',seed:55},
+ {acc:'SPS-0006',title:'Pneumatic Tube, General Post Office',year:1963,loc:'The GPO, Ashcombe',rec:'P. Raman',dur:'03:33',fmt:'¼" tape',desc:'The tube at the post office, the capsule arriving with its little sigh. The system closed in 1964 and the tube was sold for scrap.',seed:66},
+ {acc:'SPS-0007',title:"Ship's Bell, SS Meridian",year:1959,loc:'Harwich harbour',rec:'J. Hartley',dur:'05:17',fmt:'Wire',desc:'The bell of the Meridian at the half-hour, the gulls, the hooter of the mail boat. The Meridian was broken up at Faslane in 1961.',seed:77},
+ {acc:'SPS-0008',title:'The Village Blacksmith',year:1971,loc:'Forge Lane, Fenn End',rec:'T. Nowak',dur:'18:40',fmt:'¼" tape',desc:'The forge at Fenn End, the anvil, the bellows, and the smithy\'s radio playing the shipping forecast under the hammering. The forge closed in 1972.',seed:88},
+ {acc:'SPS-0009',title:'The Ice Cream Bell',year:1983,loc:'The common, Ashcombe',rec:'R. Delgado',dur:'01:55',fmt:'Cassette',desc:'Mr. Pasco\'s bell on the common, the van outside the school at three. Mr. Pasco retired in 1991 and the bell was given to the Society by his daughter.',seed:99},
+ {acc:'SPS-0010',title:'Lighthouse Foghorn, Skerryvore',year:1966,loc:'Skerryvore, Outer Hebrides',rec:'I. Bergström',dur:'11:02',fmt:'¼" tape',desc:'The foghorn in a force 8, recorded from the keeper\'s cottage at the north end of the rock. The horn sounds every ninety seconds and the cottage shakes with it.',seed:110},
+ {acc:'SPS-0011',title:"Curfew Bell, St. Mary's",year:1952,loc:"St. Mary's, Ashcombe",rec:'H. Aldington',dur:'04:28',fmt:'Wire',desc:'The curfew bell at St. Mary\'s, rung at eight for the last time in 1952. The bell is still there; the rope is not.',seed:121},
+ {acc:'SPS-0012',title:'The Coin-Operated Phone Booth',year:1987,loc:'Outside the White Hart',rec:'W. Moore',dur:'02:51',fmt:'Cassette',desc:'The phone box outside the White Hart, the coins, the operator, the voice of the town. The box was removed in 1990 and the Society kept the receiver.',seed:132}
+];
+var EXPED=[
+ {date:'2027-01-17',loc:'Fenn End',target:'The press at Fenn End before it is scrapped',lead:'D. Whitfield',status:'Booked'},
+ {date:'2027-02-14',loc:'St. Aldhelm',target:"The ringers' practice night",lead:'M. Okafor',status:'Confirmed'},
+ {date:'2027-03-06',loc:'The valley',target:'The last dial-up line in the valley',lead:'K. Mensah',status:'Planning'},
+ {date:'2027-04-24',loc:'Crendon',target:'The mill wheel at full flow',lead:'A. Whitfield',status:'Booked'},
+ {date:'2027-05-15',loc:'The common',target:"Mr. Pasco's bell, the common",lead:'R. Delgado',status:'Confirmed'},
+ {date:'2027-06-19',loc:'Skerryvore',target:'The foghorn in a force 8',lead:'I. Bergström',status:'Weather-dependent'}
+];
+function prng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function spectrogram(seed,w,h){
+  var r=prng(seed),cols=72,rows=16,cw=w/cols,rh=h/rows,out='',c,row;
+  out+='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Spectrogram of the recording">';
+  out+='<rect width="'+w+'" height="'+h+'" fill="#1a1a1a"/>';
+  for(row=0;row<=rows;row++){out+='<line x1="0" y1="'+(row*rh)+'" x2="'+w+'" y2="'+(row*rh)+'" stroke="#3a352f" stroke-width="0.5"/>';}
+  for(c=0;c<cols;c++){
+    var t=c/cols,env=Math.sin(t*Math.PI);
+    for(row=0;row<rows;row++){
+      var band=row/rows;
+      var f1=Math.exp(-Math.pow((band-0.28)*6,2))*0.95;
+      var f2=Math.exp(-Math.pow((band-0.58)*7,2))*0.65;
+      var f3=Math.exp(-Math.pow((band-0.85)*8,2))*0.45;
+      var v=env*(f1+f2+f3)*(0.45+r()*0.55);
+      if(v>0.16){out+='<rect x="'+(c*cw).toFixed(1)+'" y="'+(row*rh).toFixed(1)+'" width="'+(cw+0.6).toFixed(1)+'" height="'+(rh+0.6).toFixed(1)+'" fill="#2a9d8f" opacity="'+Math.min(1,v).toFixed(2)+'"/>';}
+    }
+  }
+  var pts='';
+  for(c=0;c<cols;c++){
+    var x=c*cw+cw/2;
+    var amp=Math.sin(c*0.4+seed)*h*0.1*(0.5+r());
+    var y=h/2+amp;
+    pts+=(c?' L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+  }
+  out+='<path d="'+pts+'" fill="none" stroke="#c9a227" stroke-width="1.5" opacity=".85"/>';
+  out+='<text x="6" y="14" font-family="\'Courier New\',monospace" font-size="9" fill="#9a9088">kHz</text>';
+  out+='<text x="'+(w-6)+'" y="'+(h-6)+'" text-anchor="end" font-family="\'Courier New\',monospace" font-size="9" fill="#9a9088">time →</text>';
+  out+='</svg>';
+  return out;
+}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+var selectedAcc=null, requests=[];
+var rowsEl=document.getElementById('soundRows'),
+    detailEl=document.getElementById('soundDetail'),
+    reqListEl=document.getElementById('reqList'),
+    reqCountEl=document.getElementById('reqCount');
+function renderLedger(){
+  var rows='';
+  for(var i=0;i<SOUNDS.length;i++){
+    var s=SOUNDS[i];
+    rows+='<tr class="clickable'+(selectedAcc===s.acc?' sel':'')+'" data-acc="'+s.acc+'"><td>'+s.acc+'</td><td class="title">'+esc(s.title)+'</td><td>'+s.year+'</td><td class="title">'+esc(s.loc)+'</td><td>'+s.dur+'</td><td>'+s.fmt+'</td></tr>';
+  }
+  rowsEl.innerHTML=rows;
+}
+function selectSound(acc){
+  selectedAcc=acc;
+  renderLedger();
+  var s=null;
+  for(var i=0;i<SOUNDS.length;i++){if(SOUNDS[i].acc===acc){s=SOUNDS[i];break;}}
+  if(!s){return;}
+  var onReq=requests.indexOf(acc)!==-1;
+  detailEl.innerHTML='<div class="acc">'+s.acc+' · '+s.fmt+'</div><h3>'+esc(s.title)+'</h3>'+
+    '<div class="specBox">'+spectrogram(s.seed,640,200)+'</div>'+
+    '<dl class="rows">'+
+    '<div><dt>Recorded</dt><dd>'+s.year+'</dd></div>'+
+    '<div><dt>Location</dt><dd>'+esc(s.loc)+'</dd></div>'+
+    '<div><dt>Recorder</dt><dd>'+esc(s.rec)+'</dd></div>'+
+    '<div><dt>Duration</dt><dd>'+s.dur+'</dd></div>'+
+    '<div><dt>Format</dt><dd>'+s.fmt+'</dd></div>'+
+    '<div><dt>Accession</dt><dd>'+s.acc+'</dd></div>'+
+    '</dl>'+
+    '<p class="desc">'+esc(s.desc)+'</p>'+
+    '<div class="controls" style="margin-top:12px;"><button class="btn'+(onReq?' ghost':' teal')+'" id="reqBtn" type="button">'+(onReq?'On the request list — remove':'Request this sound')+'</button></div>';
+  document.getElementById('reqBtn').addEventListener('click',function(){toggleRequest(acc);});
+}
+function toggleRequest(acc){
+  var i=requests.indexOf(acc);
+  if(i===-1){requests.push(acc);}else{requests.splice(i,1);}
+  renderRequests();
+  if(selectedAcc){selectSound(selectedAcc);}
+}
+function renderRequests(){
+  reqCountEl.textContent='('+requests.length+')';
+  if(!requests.length){
+    reqListEl.innerHTML='<li style="border:0;color:var(--muted);font-style:italic;">Nothing requested yet.</li>';
+    return;
+  }
+  var html='';
+  for(var i=0;i<requests.length;i++){
+    var s=null;
+    for(var j=0;j<SOUNDS.length;j++){if(SOUNDS[j].acc===requests[i]){s=SOUNDS[j];break;}}
+    if(!s){continue;}
+    html+='<li><span><span class="acc">'+s.acc+'</span> '+esc(s.title)+'</span><button type="button" data-acc="'+s.acc+'">Remove</button></li>';
+  }
+  reqListEl.innerHTML=html;
+}
+reqListEl.addEventListener('click',function(ev){
+  var btn=ev.target.closest('button');
+  if(!btn){return;}
+  toggleRequest(btn.getAttribute('data-acc'));
+});
+rowsEl.addEventListener('click',function(ev){
+  var tr=ev.target.closest('tr');
+  if(!tr){return;}
+  selectSound(tr.getAttribute('data-acc'));
+});
+function renderExped(){
+  var rows='';
+  for(var i=0;i<EXPED.length;i++){
+    var e=EXPED[i];
+    rows+='<tr><td>'+e.date+'</td><td class="title">'+esc(e.loc)+'</td><td class="title">'+esc(e.target)+'</td><td class="name">'+esc(e.lead)+'</td><td>'+e.status+'</td></tr>';
+  }
+  document.getElementById('expRows').innerHTML=rows;
+}
+document.getElementById('joinForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var name=document.getElementById('jName').value.trim();
+  var email=document.getElementById('jEmail').value.trim();
+  if(!name||!email){return;}
+  var num='SPS-2027-'+(1000+Math.floor(Math.random()*9000));
+  var interest=document.getElementById('jInterest').value;
+  var out=document.getElementById('joinOut');
+  out.innerHTML='<p><strong>Application received.</strong> Membership number <span class="mono">'+num+'</span>. '+esc(name)+', the broadsheet will reach you at the address you have given, and the winter lecture is on the second Thursday of December. Welcome to the Society.</p>';
+  out.className='out show';
+  this.reset();
+});
+document.getElementById('heroSpec').innerHTML=spectrogram(7,1000,220);
+renderLedger();
+renderRequests();
+renderExped();
+})();
+</script>
+</body>
+</html>

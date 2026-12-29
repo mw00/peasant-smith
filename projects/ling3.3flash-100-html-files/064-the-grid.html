@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Grid — City Bike Share</title>
+<style>
+:root{
+  --base:#f0e9d8; --panel:#e6ddc8; --ink:#1a1a1a; --muted:#6e7b85;
+  --green:#4a6b3a; --grey:#4a4642; --card:#f7f1e3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--base);color:var(--ink);line-height:1.5}
+.mono{font-family:"Courier New",Courier,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* masthead */
+.masthead{background:var(--ink);color:var(--base);border-bottom:4px solid var(--green)}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-top:14px;padding-bottom:14px}
+.brand{font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:23px;letter-spacing:-.5px}
+.brand .tag{display:inline-block;background:var(--green);color:var(--base);font:700 10.5px "Courier New",monospace;padding:2px 7px;margin-left:10px;vertical-align:3px;letter-spacing:1px}
+.masthead nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-left:auto}
+.masthead nav a{color:var(--base);text-decoration:none;font:700 12px "Courier New",monospace;letter-spacing:1px;padding:4px 0;border-bottom:2px solid transparent}
+.masthead nav a:hover{color:var(--green);border-bottom-color:var(--green)}
+
+/* hero */
+.hero{padding:56px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center}
+.hero h1{font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:clamp(34px,5vw,52px);line-height:1.02;letter-spacing:-1.5px}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero p.sub{margin:18px 0 26px;max-width:48ch;font-size:16px;color:#3d3a35}
+.cta{display:inline-block;background:var(--green);color:var(--base);text-decoration:none;font:700 13px "Courier New",monospace;letter-spacing:1px;padding:13px 22px;border:2px solid var(--green);cursor:pointer}
+.cta:hover{background:var(--ink);border-color:var(--ink)}
+.cta.ghost{background:transparent;color:var(--ink);border-color:var(--ink);margin-left:10px}
+.cta.ghost:hover{background:var(--ink);color:var(--base)}
+.mapcard svg{display:block;width:100%;height:auto;border:1px solid var(--grey);background:var(--panel)}
+.mapcap{font:10.5px "Courier New",monospace;color:var(--muted);margin-top:8px;letter-spacing:1px;text-align:center}
+
+/* sections */
+section{padding:52px 0;border-top:1px solid var(--grey)}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sechead .no{font:700 13px "Courier New",monospace;color:var(--green)}
+.sechead h2{font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:clamp(24px,3vw,32px);letter-spacing:-.5px}
+.lede{max-width:66ch;color:#3d3a35;margin-bottom:26px;font-size:15.5px}
+.prose p{margin-bottom:14px;max-width:70ch}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}
+.fact{background:var(--card);border:1px solid var(--grey);border-top:4px solid var(--green);padding:16px}
+.fact .v{font:700 24px "Courier New",monospace;color:var(--green)}
+.fact .k{font:700 10.5px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-top:4px}
+
+/* docks */
+.dockgrid{display:grid;grid-template-columns:1.45fr 1fr;gap:24px;align-items:start}
+.mapbox svg{display:block;width:100%;height:auto;background:var(--panel);border:1px solid var(--grey)}
+.dockpanel{background:var(--card);border:1px solid var(--grey);border-top:4px solid var(--green);padding:18px}
+.dphead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:14px}
+.dpno{font:700 11px "Courier New",monospace;color:var(--green);letter-spacing:1px}
+.dphead h3{font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:20px;flex:1}
+.dpstatus{font:700 10px "Courier New",monospace;letter-spacing:1px;padding:3px 9px;color:var(--base)}
+.dpstatus.open{background:var(--green)}
+.dpstatus.low{background:var(--grey)}
+.dpstatus.empty{background:var(--ink)}
+.dpstats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.dpstat{background:var(--base);border:1px solid var(--grey);padding:10px 12px}
+.dpstat .v{font:700 22px "Courier New",monospace;color:var(--ink)}
+.dpstat.big .v{color:var(--green);font-size:30px}
+.dpstat .k{font:700 9.5px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-top:2px}
+.dpchart{background:var(--base);border:1px solid var(--grey);padding:10px;margin-bottom:14px}
+.dpchart svg{display:block;width:100%;height:auto}
+.dpnobtn{width:100%;font:700 13px "Courier New",monospace;letter-spacing:1px;padding:12px;border:2px solid var(--green);background:var(--green);color:var(--base);cursor:pointer}
+.dpnobtn:hover{background:var(--ink);border-color:var(--ink)}
+.dpnobtn:disabled{opacity:.4;cursor:not-allowed}
+.dpnote{font:12px "Courier New",monospace;color:var(--muted);margin-top:10px;min-height:32px}
+.dpnote.show{color:var(--green);font-weight:700}
+
+/* tables */
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--grey);margin-top:24px}
+table{width:100%;border-collapse:collapse;font-family:"Courier New",monospace;font-size:12.5px;min-width:560px}
+th{font:700 10.5px Arial,Helvetica,sans-serif;letter-spacing:1px;text-align:left;color:var(--muted);padding:10px 14px;border-bottom:2px solid var(--ink);background:var(--panel);text-transform:uppercase}
+td{padding:8px 14px;border-bottom:1px solid var(--grey)}
+tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--panel)}
+tbody tr.sel{background:var(--green);color:var(--base)}
+tbody tr.sel td{border-bottom-color:var(--green)}
+td.num{text-align:right;font-weight:700}
+.chip{display:inline-block;font:700 10px "Courier New",monospace;letter-spacing:1px;padding:2px 8px;color:var(--base)}
+.chip.open{background:var(--green)}
+.chip.low{background:var(--grey)}
+.chip.empty{background:var(--ink)}
+.tablenote{font:11.5px "Courier New",monospace;color:var(--muted);margin-top:10px}
+
+/* numbers */
+.numgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.numcard{background:var(--card);border:1px solid var(--grey);border-top:4px solid var(--green);padding:18px}
+.numcard .v{font:700 32px "Courier New",monospace;color:var(--green);letter-spacing:-1px}
+.numcard .k{font:700 10.5px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-top:4px}
+.numcard .d{font:12px "Courier New",monospace;color:#3d3a35;margin-top:8px}
+
+/* footer */
+footer{background:var(--ink);color:var(--base);margin-top:56px;padding:40px 0 0}
+.footgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;padding-bottom:32px}
+footer h4{font:700 12px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--green);margin-bottom:10px}
+footer p,footer li{font:12.5px/1.7 "Courier New",monospace;color:#b9b2a4}
+footer ul{list-style:none}
+.footbar{border-top:1px solid #3d3a35;padding:14px 0;font:11px "Courier New",monospace;color:#6e7b85;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:30px}
+  .dockgrid{grid-template-columns:1fr}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .numgrid{grid-template-columns:repeat(2,1fr)}
+  .footgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  .masthead nav{margin-left:0}
+  .cta.ghost{margin-left:0;margin-top:10px}
+  .facts{grid-template-columns:1fr}
+  .numgrid{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Grid<span class="tag">BIKE SHARE · 2014</span></div>
+    <nav>
+      <a href="#city">The City</a>
+      <a href="#docks">The Docks</a>
+      <a href="#rides">The Rides</a>
+      <a href="#numbers">The Numbers</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="border-top:0">
+  <div class="wrap">
+    <div>
+      <h1>Twelve docks. <em>One</em> city. No excuses.</h1>
+      <p class="sub">The Grid is the Borough's bike share: 68 bikes across 12 docks, counted at the top of every hour. Find a bike, walk to the dock, ride. The map below is live — tap a dock to read it.</p>
+      <button class="cta" type="button" id="heroFind">Find a bike</button>
+      <a class="cta ghost" href="#docks">Explore the map</a>
+    </div>
+    <div class="mapcard">
+      <svg viewBox="0 0 640 440" role="img" aria-label="Overview map of the city bike share scheme">
+        <rect width="640" height="440" fill="#e6ddc8"/>
+        <path d="M420,-10 C460,60 520,90 650,110 L650,-10 Z" fill="rgba(110,123,133,.3)"/>
+        <rect x="60" y="250" width="150" height="130" fill="rgba(74,107,58,.22)"/>
+        <g fill="rgba(74,107,58,.55)">
+          <circle cx="95" cy="285" r="9"/><circle cx="140" cy="320" r="11"/><circle cx="185" cy="280" r="8"/><circle cx="120" cy="355" r="9"/><circle cx="180" cy="350" r="10"/>
+        </g>
+        <g stroke="#4a4642" stroke-opacity=".14" stroke-width="7">
+          <line x1="80" y1="0" x2="80" y2="440"/><line x1="160" y1="0" x2="160" y2="440"/><line x1="240" y1="0" x2="240" y2="440"/><line x1="320" y1="0" x2="320" y2="440"/><line x1="400" y1="0" x2="400" y2="440"/><line x1="480" y1="0" x2="480" y2="440"/><line x1="560" y1="0" x2="560" y2="440"/>
+          <line x1="0" y1="60" x2="640" y2="60"/><line x1="0" y1="120" x2="640" y2="120"/><line x1="0" y1="180" x2="640" y2="180"/><line x1="0" y1="240" x2="640" y2="240"/><line x1="0" y1="300" x2="640" y2="300"/><line x1="0" y1="360" x2="640" y2="360"/><line x1="0" y1="420" x2="640" y2="420"/>
+        </g>
+        <g fill="#4a6b3a" stroke="#1a1a1a" stroke-width="1.5">
+          <circle cx="120" cy="90" r="9"/><circle cx="240" cy="110" r="9"/><circle cx="330" cy="150" r="9"/><circle cx="420" cy="180" r="9"/><circle cx="500" cy="220" r="9"/><circle cx="430" cy="300" r="9"/><circle cx="330" cy="340" r="9"/><circle cx="240" cy="300" r="9"/><circle cx="150" cy="330" r="9"/><circle cx="90" cy="180" r="9"/><circle cx="200" cy="60" r="9"/><circle cx="560" cy="120" r="9"/>
+        </g>
+        <path d="M300,216 L314,230 L300,244 L286,230 Z" fill="#1a1a1a"/>
+        <text x="300" y="262" text-anchor="middle" font-family="Courier New, monospace" font-size="10" font-weight="bold" fill="#1a1a1a">YOU</text>
+        <g stroke="#1a1a1a" stroke-width="1.5" fill="none"><line x1="40" y1="56" x2="40" y2="24"/><path d="M34,32 L40,22 L46,32"/></g>
+        <text x="40" y="70" text-anchor="middle" font-family="Courier New, monospace" font-size="10" font-weight="bold" fill="#1a1a1a">N</text>
+        <g stroke="#1a1a1a" stroke-width="1.5"><line x1="470" y1="414" x2="550" y2="414"/><line x1="470" y1="409" x2="470" y2="419"/><line x1="550" y1="409" x2="550" y2="419"/></g>
+        <text x="510" y="406" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#1a1a1a">0 — 250 M</text>
+        <text x="320" y="432" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#6e7b85">THE BOROUGH OF HOLBORN · SCHEME MAP · NOT TO SCALE</text>
+      </svg>
+      <p class="mapcap">SCHEME OVERVIEW — 12 DOCKS · 68 BIKES · COUNTED 09:00</p>
+    </div>
+  </div>
+</section>
+
+<section id="city">
+  <div class="wrap">
+    <div class="sechead"><span class="no">01</span><h2>The City</h2></div>
+    <p class="lede">The scheme, the year, and the Borough it serves.</p>
+    <div class="prose">
+      <p>The Grid opened on 14 April 2014 with six docks and thirty bikes, all of them painted the green of the old Borough arms. Today it runs twelve docks from Regent's Park to Borough Market, and the count is taken at the top of every hour by the dock computers themselves — no manual counts, no estimates.</p>
+      <p>The city is flat, which is why the scheme works: a ride from any dock to any other takes under fourteen minutes. The river is the only obstacle, and there are three bridges for it. The depot sits behind Borough Market, where the vans load at dawn and the bikes go out by six.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="v">2014</div><div class="k">Scheme opened</div></div>
+      <div class="fact"><div class="v">12</div><div class="k">Docks in service</div></div>
+      <div class="fact"><div class="v">68</div><div class="k">Bikes at docks</div></div>
+      <div class="fact"><div class="v">1,284</div><div class="k">Rides today</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="docks">
+  <div class="wrap">
+    <div class="sechead"><span class="no">02</span><h2>The Docks</h2></div>
+    <p class="lede">Tap a dock on the map — or a row in the ledger — to read its count, its last refill and its day. “Find a bike” walks you to the nearest dock that has one.</p>
+    <div class="dockgrid">
+      <div class="mapbox" id="mapbox"></div>
+      <div class="dockpanel" id="dockpanel"></div>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>No.</th><th>Dock</th><th style="text-align:right">Bikes</th><th style="text-align:right">Slots</th><th>Last refill</th><th>Status</th></tr></thead>
+        <tbody id="dockrows"></tbody>
+      </table>
+    </div>
+    <p class="tablenote">// Counts refresh at the top of every hour. Last count 09:00. Tap a row to read the dock.</p>
+  </div>
+</section>
+
+<section id="rides">
+  <div class="wrap">
+    <div class="sechead"><span class="no">03</span><h2>The Rides</h2></div>
+    <p class="lede">Today's rides, as the dock computers logged them. Fare is £1.50 for the first three minutes, then 20p a minute.</p>
+    <div class="tablewrap" style="margin-top:0">
+      <table>
+        <thead><tr><th>Time</th><th>From</th><th>To</th><th style="text-align:right">Min</th><th style="text-align:right">Fare</th></tr></thead>
+        <tbody>
+          <tr><td>06:12</td><td>King's Cross Gate</td><td>Russell Square</td><td class="num">6</td><td class="num">£1.80</td></tr>
+          <tr><td>06:47</td><td>Regent's Park</td><td>Paddington</td><td class="num">9</td><td class="num">£2.20</td></tr>
+          <tr><td>07:05</td><td>Temple</td><td>Fleet Street</td><td class="num">4</td><td class="num">£1.60</td></tr>
+          <tr><td>07:31</td><td>Waterloo</td><td>Borough Market</td><td class="num">7</td><td class="num">£2.00</td></tr>
+          <tr><td>07:58</td><td>Shoreditch</td><td>Holborn Circus</td><td class="num">11</td><td class="num">£2.60</td></tr>
+          <tr><td>08:14</td><td>Fleet Street</td><td>Temple</td><td class="num">3</td><td class="num">£1.50</td></tr>
+          <tr><td>08:22</td><td>Borough Market</td><td>Lambeth North</td><td class="num">8</td><td class="num">£2.10</td></tr>
+          <tr><td>08:39</td><td>Russell Square</td><td>King's Cross Gate</td><td class="num">5</td><td class="num">£1.80</td></tr>
+          <tr><td>08:51</td><td>Paddington</td><td>Regent's Park</td><td class="num">10</td><td class="num">£2.40</td></tr>
+          <tr><td>09:03</td><td>Holborn Circus</td><td>Waterloo</td><td class="num">6</td><td class="num">£1.90</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tablenote">// The full day's log holds 1,284 rides. The ten above are the morning's first.</p>
+  </div>
+</section>
+
+<section id="numbers">
+  <div class="wrap">
+    <div class="sechead"><span class="no">04</span><h2>The Numbers</h2></div>
+    <p class="lede">The scheme, counted. No estimates — every figure below is a dock computer's own arithmetic.</p>
+    <div class="numgrid">
+      <div class="numcard"><div class="v">12</div><div class="k">Docks</div><div class="d">Regent's Park to Borough Market</div></div>
+      <div class="numcard"><div class="v">68</div><div class="k">Bikes at docks</div><div class="d">Of 149 slots — 81 empty</div></div>
+      <div class="numcard"><div class="v">1,284</div><div class="k">Rides today</div><div class="d">Up 12% on yesterday</div></div>
+      <div class="numcard"><div class="v">14 min</div><div class="k">Average ride</div><div class="d">Dock to dock, door to door</div></div>
+      <div class="numcard"><div class="v">£2.10</div><div class="k">Average fare</div><div class="d">£1.50 base + 20p/min</div></div>
+      <div class="numcard"><div class="v">2014</div><div class="k">Scheme opened</div><div class="d">14 April, six docks, thirty bikes</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <h4>THE GRID</h4>
+        <p>3 Borough Yard<br>London SE1 9AP<br>020 7946 0777</p>
+      </div>
+      <div>
+        <h4>SERVICE DESK</h4>
+        <ul>
+          <li>Daily · 06:00–22:00</li>
+          <li>Depot loading · 04:00–06:00</li>
+          <li>Lost property · Dock 8</li>
+        </ul>
+      </div>
+      <div>
+        <h4>COLOPHON</h4>
+        <p>Set in Arial and Courier New. Counts taken by the dock computers at the top of every hour. No docks were harmed.</p>
+      </div>
+    </div>
+    <div class="footbar">
+      <span>© 2026 The Grid CIC. Ride flat.</span>
+      <span>Scheme map · Borough of Holborn · 1:12,000</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var DOCKS=[
+  {n:1,name:"King's Cross Gate",x:120,y:90,bikes:8,slots:14,refill:"07:40"},
+  {n:2,name:"Russell Square",x:240,y:110,bikes:3,slots:10,refill:"08:05"},
+  {n:3,name:"Holborn Circus",x:330,y:150,bikes:0,slots:12,refill:"07:15"},
+  {n:4,name:"Fleet Street",x:420,y:180,bikes:5,slots:8,refill:"08:20"},
+  {n:5,name:"Temple",x:500,y:220,bikes:11,slots:16,refill:"06:55"},
+  {n:6,name:"Southwark Bridge",x:430,y:300,bikes:2,slots:9,refill:"08:35"},
+  {n:7,name:"Borough Market",x:330,y:340,bikes:6,slots:12,refill:"07:50"},
+  {n:8,name:"Waterloo",x:240,y:300,bikes:9,slots:18,refill:"08:10"},
+  {n:9,name:"Lambeth North",x:150,y:330,bikes:4,slots:10,refill:"07:30"},
+  {n:10,name:"Paddington",x:90,y:180,bikes:7,slots:12,refill:"08:00"},
+  {n:11,name:"Regent's Park",x:200,y:60,bikes:12,slots:20,refill:"06:45"},
+  {n:12,name:"Shoreditch",x:560,y:120,bikes:1,slots:8,refill:"08:40"}
+];
+var YOU={x:300,y:230};
+var sel=7;
+function distM(d){return Math.round(Math.sqrt(Math.pow(d.x-YOU.x,2)+Math.pow(d.y-YOU.y,2))*2.5);}
+function status(d){return d.bikes===0?"empty":(d.bikes<=2?"low":"open");}
+function mapSVG(){
+  var s='<svg viewBox="0 0 640 440" role="img" aria-label="Interactive city map with twelve bike docks">';
+  s+='<rect width="640" height="440" fill="#e6ddc8"/>';
+  s+='<path d="M420,-10 C460,60 520,90 650,110 L650,-10 Z" fill="rgba(110,123,133,.3)"/>';
+  s+='<rect x="60" y="250" width="150" height="130" fill="rgba(74,107,58,.22)"/>';
+  s+='<g fill="rgba(74,107,58,.55)"><circle cx="95" cy="285" r="9"/><circle cx="140" cy="320" r="11"/><circle cx="185" cy="280" r="8"/><circle cx="120" cy="355" r="9"/><circle cx="180" cy="350" r="10"/></g>';
+  var x,y;
+  for(x=80;x<=560;x+=80){s+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="440" stroke="#4a4642" stroke-opacity=".14" stroke-width="7"/>';}
+  for(y=60;y<=420;y+=60){s+='<line x1="0" y1="'+y+'" x2="640" y2="'+y+'" stroke="#4a4642" stroke-opacity=".14" stroke-width="7"/>';}
+  s+='<g font-family="Courier New, monospace" font-size="9" fill="#6e7b85" letter-spacing="1">'
+    +'<text x="150" y="52">HOLBORN</text><text x="430" y="172">FLEET ST</text><text x="90" y="292">THE PARK</text><text x="470" y="40">RIVER</text></g>';
+  for(var i=0;i<DOCKS.length;i++){
+    var d=DOCKS[i],on=i===sel;
+    s+='<g class="dock" data-dock="'+i+'" style="cursor:pointer">'
+      +'<circle cx="'+d.x+'" cy="'+d.y+'" r="18" fill="transparent"/>'
+      +'<circle cx="'+d.x+'" cy="'+d.y+'" r="'+(on?14:11)+'" fill="'+(on?"#1a1a1a":"#4a6b3a")+'" stroke="#1a1a1a" stroke-width="1.5"/>'
+      +'<text x="'+d.x+'" y="'+(d.y+4)+'" text-anchor="middle" font-family="Courier New, monospace" font-size="11" font-weight="bold" fill="#f0e9d8">'+d.n+'</text>'
+      +'</g>';
+  }
+  s+='<g><path d="M300,216 L314,230 L300,244 L286,230 Z" fill="#1a1a1a"/><text x="300" y="262" text-anchor="middle" font-family="Courier New, monospace" font-size="10" font-weight="bold" fill="#1a1a1a">YOU</text></g>';
+  s+='<g stroke="#1a1a1a" stroke-width="1.5" fill="none"><line x1="40" y1="56" x2="40" y2="24"/><path d="M34,32 L40,22 L46,32"/></g><text x="40" y="70" text-anchor="middle" font-family="Courier New, monospace" font-size="10" font-weight="bold" fill="#1a1a1a">N</text>';
+  s+='<g stroke="#1a1a1a" stroke-width="1.5"><line x1="470" y1="414" x2="550" y2="414"/><line x1="470" y1="409" x2="470" y2="419"/><line x1="550" y1="409" x2="550" y2="419"/></g><text x="510" y="406" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#1a1a1a">0 — 250 M</text>';
+  s+='<g font-family="Courier New, monospace" font-size="9" fill="#1a1a1a"><circle cx="30" cy="396" r="7" fill="#4a6b3a" stroke="#1a1a1a"/><text x="44" y="400">DOCK</text><path d="M110,388 L118,396 L110,404 L102,396 Z" fill="#1a1a1a"/><text x="126" y="400">YOU</text></g>';
+  s+='</svg>';
+  return s;
+}
+function chartSVG(d){
+  var seed=d.n*7+3,vals=[],max=0,i;
+  for(i=0;i<12;i++){seed=(seed*9301+49297)%233280;var v=2+Math.round(seed/233280*14);vals.push(v);if(v>max)max=v;}
+  var labels=["06","08","10","12","14","16","18","20","22","00","02","04"];
+  var s='<svg viewBox="0 0 260 96" role="img" aria-label="Rentals per two hours">';
+  for(i=0;i<12;i++){
+    var bh=Math.round(vals[i]/max*56),bx=8+i*21;
+    s+='<rect x="'+bx+'" y="'+(64-bh)+'" width="14" height="'+bh+'" fill="#4a6b3a"/>';
+    if(i%2===0){s+='<text x="'+(bx+7)+'" y="78" text-anchor="middle" font-family="Courier New, monospace" font-size="8" fill="#6e7b85">'+labels[i]+'</text>';}
+  }
+  s+='<line x1="4" y1="64" x2="256" y2="64" stroke="#1a1a1a" stroke-width="1"/>';
+  s+='<text x="8" y="92" font-family="Courier New, monospace" font-size="8" fill="#6e7b85">RENTALS PER 2 HOURS · 06:00–06:00</text>';
+  s+='</svg>';
+  return s;
+}
+function renderPanel(){
+  var d=DOCKS[sel],st=status(d),m=distM(d);
+  var stv=st==="open"?"OPEN":(st==="low"?"LOW":"EMPTY");
+  var h='<div class="dphead"><span class="dpno">DOCK '+String(d.n).padStart(2,"0")+'</span><h3>'+d.name+'</h3><span class="dpstatus '+st+'">'+stv+'</span></div>'
+    +'<div class="dpstats">'
+    +'<div class="dpstat big"><div class="v">'+d.bikes+'</div><div class="k">Bikes available</div></div>'
+    +'<div class="dpstat"><div class="v">'+(d.slots-d.bikes)+'</div><div class="k">Empty slots</div></div>'
+    +'<div class="dpstat"><div class="v">'+d.refill+'</div><div class="k">Last refill</div></div>'
+    +'<div class="dpstat"><div class="v">'+m+' m</div><div class="k">From you</div></div>'
+    +'</div>'
+    +'<div class="dpchart">'+chartSVG(d)+'</div>'
+    +'<button class="dpnobtn" type="button" id="findBtn">Find a bike</button>'
+    +'<p class="dpnote" id="dpnote" aria-live="polite">Dock '+d.n+' · '+d.name+' · counted 09:00.</p>';
+  document.getElementById("dockpanel").innerHTML=h;
+  document.getElementById("findBtn").addEventListener("click",findBike);
+}
+function renderTable(){
+  var h="";
+  for(var i=0;i<DOCKS.length;i++){
+    var d=DOCKS[i],st=status(d);
+    var stv=st==="open"?"OPEN":(st==="low"?"LOW":"EMPTY");
+    h+='<tr data-dock="'+i+'" class="'+(i===sel?"sel":"")+'"><td>'+String(d.n).padStart(2,"0")+'</td><td>'+d.name+'</td><td class="num">'+d.bikes+'</td><td class="num">'+d.slots+'</td><td>'+d.refill+'</td><td><span class="chip '+st+'">'+stv+'</span></td></tr>';
+  }
+  document.getElementById("dockrows").innerHTML=h;
+}
+function select(i){
+  sel=i;
+  document.getElementById("mapbox").innerHTML=mapSVG();
+  renderPanel();renderTable();
+}
+function note(msg){
+  var n=document.getElementById("dpnote");
+  if(!n)return;
+  n.textContent=msg;n.className="dpnote show";
+}
+function findBike(){
+  var best=-1,bd=1e9;
+  for(var i=0;i<DOCKS.length;i++){
+    var d=DOCKS[i];
+    if(d.bikes>0){
+      var dist=Math.pow(d.x-YOU.x,2)+Math.pow(d.y-YOU.y,2);
+      if(dist<bd){bd=dist;best=i;}
+    }
+  }
+  if(best<0){note("No bikes at any dock — the depot restocks at 06:00.");return;}
+  select(best);
+  var d=DOCKS[best];
+  note("Nearest bike: Dock "+d.n+" — "+d.name+", "+d.bikes+" bike"+(d.bikes>1?"s":"")+", "+distM(d)+" m from you.");
+}
+document.getElementById("mapbox").addEventListener("click",function(e){
+  var g=e.target.closest(".dock");
+  if(!g)return;
+  select(parseInt(g.getAttribute("data-dock"),10));
+});
+document.getElementById("dockrows").addEventListener("click",function(e){
+  var tr=e.target.closest("tr");
+  if(!tr)return;
+  select(parseInt(tr.getAttribute("data-dock"),10));
+});
+document.getElementById("heroFind").addEventListener("click",function(){
+  findBike();
+  document.getElementById("docks").scrollIntoView({behavior:"smooth"});
+});
+select(sel);
+})();
+</script>
+</body>
+</html>

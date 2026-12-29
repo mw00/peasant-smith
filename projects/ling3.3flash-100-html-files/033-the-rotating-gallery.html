@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Rotating Gallery — Twelve Exhibitions a Year</title>
+<style>
+:root{
+  --white:#f5f5f2; --panel:#ececea; --ink:#1a1a1a; --muted:#6e7b85;
+  --accent:#b5342c; --accent2:#c9a227;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55}
+.serif{font-family:Georgia,'Times New Roman',serif}
+a{color:var(--accent)}
+svg{max-width:100%;height:auto;display:block}
+
+.masthead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;padding:16px 26px;background:var(--ink);color:var(--white)}
+.brand{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.brand em{font-style:normal;color:var(--accent)}
+.mast-meta{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#a8a8a2}
+nav{display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+nav a{color:var(--white);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+h1{font-size:clamp(34px,5vw,64px);line-height:1.0;font-weight:700;letter-spacing:-.03em}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);border-bottom:2px solid var(--ink);padding-bottom:8px;margin:0 0 18px}
+h3{font-family:Georgia,serif;font-size:20px;font-weight:400;line-height:1.25;margin-bottom:4px}
+p{margin-bottom:12px}
+.small{font-size:13px;color:var(--muted)}
+.cta{display:inline-block;background:var(--accent);color:#fff;padding:11px 20px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;margin:0 8px 8px 0;font-weight:700}
+.cta:hover{background:var(--ink)}
+.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.cta.ghost:hover{background:var(--ink);color:#fff}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(130px,auto);gap:14px}
+.cell{background:var(--panel);border:1px solid #dedcd8;padding:20px;position:relative;overflow:hidden;min-width:0}
+.cell.big{grid-column:span 2;grid-row:span 2}
+.cell.wide{grid-column:span 2}
+.cell.dark{background:var(--ink);color:var(--white)}
+.cell.dark h3{color:var(--white)}
+.cell.dark .small{color:#a8a8a2}
+.cell.art{padding:0;display:flex;align-items:center;justify-content:center}
+.cell.art svg{width:100%;height:100%;object-fit:cover}
+.hero{padding:34px 0 8px}
+.hero .kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-weight:700}
+.hero .standfirst{font-size:17px;color:var(--muted);max-width:38ch;margin:14px 0 20px}
+.hero .meta{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:2}
+.hero .meta b{color:var(--ink)}
+.room-swatch{position:absolute;top:14px;right:14px;width:22px;height:22px;border:1px solid rgba(0,0,0,.2)}
+
+/* month strip */
+.month-strip{display:flex;gap:6px;overflow-x:auto;padding:6px 0 12px;margin-bottom:18px;scrollbar-width:thin}
+.month-strip button{flex:0 0 auto;background:var(--white);border:1px solid #cfcfc9;padding:9px 12px;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;color:var(--ink);min-width:64px}
+.month-strip button:hover{border-color:var(--ink)}
+.month-strip button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.month-strip button .yr{display:block;font-size:9px;opacity:.6;letter-spacing:.04em;margin-top:2px}
+
+/* works */
+.works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.work{background:var(--panel);border:1px solid #dedcd8;padding:0;cursor:pointer;text-align:left;overflow:hidden;transition:transform .15s,border-color .15s}
+.work:hover{transform:translateY(-3px);border-color:var(--ink)}
+.work.active{border:2px solid var(--accent)}
+.work .art{aspect-ratio:4/3;background:var(--white)}
+.work .art svg{width:100%;height:100%;display:block}
+.work .cap{padding:12px 14px}
+.work .cap h3{font-size:17px;margin-bottom:2px}
+.work .cap .who{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.work .cap .yr{font-size:11px;color:var(--accent);font-weight:700}
+.detail{margin-top:16px;background:var(--ink);color:var(--white);padding:22px;display:none}
+.detail.show{display:block}
+.detail h3{font-size:24px;color:#fff;margin-bottom:6px}
+.detail .row{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a8a8a2;margin:10px 0 14px}
+.detail .row b{color:var(--accent2);font-weight:700}
+.detail p{color:#d8d8d2;max-width:70ch}
+
+/* calendar */
+.calendar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cal-cell{background:var(--panel);border:1px solid #dedcd8;padding:12px;cursor:pointer;text-align:left}
+.cal-cell:hover{border-color:var(--ink)}
+.cal-cell.active{border:2px solid var(--accent);background:#fff}
+.cal-cell .mo{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.cal-cell .ti{font-family:Georgia,serif;font-size:15px;line-height:1.2;margin:4px 0}
+.cal-cell .st{font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.cal-cell .st.past{color:var(--muted)}
+.cal-cell .st.now{color:var(--accent);font-weight:700}
+.cal-cell .st.next{color:var(--accent2)}
+
+/* visit */
+.visit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.visit-card{background:var(--panel);border:1px solid #dedcd8;padding:18px}
+.visit-card h3{font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;font-weight:700}
+.visit-card p{font-size:14px;margin:0 0 5px}
+.visit-card .big{font-size:24px;font-weight:700;color:var(--ink)}
+
+footer{background:var(--ink);color:#a8a8a2;padding:26px;display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;font-size:13px;margin-top:20px}
+footer .brand{color:#fff;font-size:19px;margin-bottom:6px}
+footer .colophon{font-size:10.5px;letter-spacing:.05em;max-width:46ch;line-height:1.8}
+
+@media (max-width:900px){
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .cell.big{grid-column:span 2;grid-row:span 1}
+  .works-grid{grid-template-columns:repeat(2,1fr)}
+  .calendar{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:560px){
+  .bento{grid-template-columns:1fr}
+  .cell.big,.cell.wide{grid-column:span 1}
+  .works-grid{grid-template-columns:1fr}
+  .calendar{grid-template-columns:repeat(2,1fr)}
+  .wrap{padding:0 16px}
+  .masthead{padding:14px 16px}
+  .brand{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brand">The <em>Rotating</em> Gallery</div>
+  <div class="mast-meta">12 exhibitions a year · No permanent collection · Room changes monthly</div>
+  <nav>
+    <a href="#now">The Now</a>
+    <a href="#works">The Works</a>
+    <a href="#calendar">The Calendar</a>
+    <a href="#visit">Visit</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="bento">
+      <div class="cell big dark">
+        <div class="kicker" id="heroKicker">Now showing · December 2026</div>
+        <h1 id="heroTitle">Twelve Rooms, <em>One Door.</em></h1>
+        <p class="standfirst" id="heroNote">The walls, the floor, the lights and the name of the room change on the first of every month. Nothing is kept. Nothing is hung twice.</p>
+        <a class="cta" href="#works">See the works</a>
+        <a class="cta ghost" href="#calendar">The calendar</a>
+        <div class="meta" id="heroMeta"></div>
+        <div class="room-swatch" id="heroSwatch" title="Room colour"></div>
+      </div>
+      <div class="cell art" id="heroArtA"></div>
+      <div class="cell">
+        <div class="kicker">The room</div>
+        <h3 id="roomName">Room One</h3>
+        <p class="small" id="roomSpec">North light · 14 m × 9 m · white oak floor</p>
+        <p class="small" id="roomColour">Painted in the colour of the month.</p>
+      </div>
+      <div class="cell wide" id="heroArtB"></div>
+    </div>
+  </section>
+
+  <section id="now" style="padding-top:34px">
+    <h2>The Now</h2>
+    <div class="month-strip" id="monthStrip"></div>
+    <div class="bento" id="nowGrid"></div>
+  </section>
+
+  <section id="works" style="padding-top:34px">
+    <h2>The Works</h2>
+    <p class="small" style="margin-bottom:14px">Three works from the current exhibition, plus three installation views. Select a cell to read the wall label.</p>
+    <div class="works-grid" id="worksGrid"></div>
+    <div class="detail" id="workDetail"></div>
+  </section>
+
+  <section id="calendar" style="padding-top:34px">
+    <h2>The Calendar — 2026</h2>
+    <p class="small" style="margin-bottom:14px">Every month is a new exhibition, a new room, a new name. Past shows are closed and will not return.</p>
+    <div class="calendar" id="calendarGrid"></div>
+  </section>
+
+  <section id="visit" style="padding-top:34px">
+    <h2>Visit</h2>
+    <div class="visit-grid">
+      <div class="visit-card">
+        <h3>Where</h3>
+        <p>14 Rua das Flores<br>Porto 4050-262<br>Portugal</p>
+        <p class="small">Second floor, above the bookshop. The lift is small; the stairs are not.</p>
+      </div>
+      <div class="visit-card">
+        <h3>When</h3>
+        <p>Tuesday–Sunday<br>11:00–19:00</p>
+        <p class="small">Closed Mondays for the changeover. The room is repainted in 48 hours.</p>
+      </div>
+      <div class="visit-card">
+        <h3>Admission</h3>
+        <p class="big">€6</p>
+        <p class="small">Under 18 free. First Sunday of the month free. Artists free, always.</p>
+      </div>
+      <div class="visit-card">
+        <h3>The rule</h3>
+        <p class="big">No returns</p>
+        <p class="small">A show is up for one month. When it closes, the works go into storage and the walls go back to white.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div>
+    <div class="brand">The <em>Rotating</em> Gallery</div>
+    <div>14 Rua das Flores, Porto 4050-262 · +351 222 014 887</div>
+    <div>Tue–Sun 11:00–19:00 · Closed Mondays</div>
+  </div>
+  <div class="colophon">
+    Set in Arial and Georgia. Room colour is the exhibition colour. Nothing is permanent, including this sentence.
+    © 2019–2026 The Rotating Gallery, Porto. All rooms reserved.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var MONTHS=[
+    {m:'January',n:'01',year:2026,title:'The Room Is a Verb',curator:'Ines Almeida',dates:'3 Jan – 1 Feb 2026',color:'#c1443c',status:'past',
+     note:'An exhibition about rooms that do things. The walls are painted the colour of a verb, and the floor is left bare so you can hear it.',
+     works:[
+      {t:'Instruction for a Wall',a:'Mireille Fontaine',y:2025,md:'Chalk on plaster',d:'240 × 180 cm'},
+      {t:'Door, Left Open',a:'Tomas Reyes',y:2024,md:'Oak, steel',d:'210 × 95 × 40 cm'},
+      {t:'Twelve Chairs, No Room',a:'Aiko Tanabe',y:2023,md:'Ash, linen',d:'Variable'}]},
+    {m:'February',n:'02',year:2026,title:'Cold Open',curator:'Tomas Reyes',dates:'2 – 28 Feb 2026',color:'#6b3a5c',status:'past',
+     note:'Nothing warms up. The heating is off for the month and the works are chosen for the sound they make at four degrees.',
+     works:[
+      {t:'Frost on the Inside',a:'Petra Lindqvist',y:2025,md:'Glass, fog',d:'180 × 120 cm'},
+      {t:'Six Seconds of Winter',a:'Dmitri Volkov',y:2024,md:'Video loop, 6 s, silent',d:'Single channel'},
+      {t:'The Unheated Room',a:'Marguerite Osei',y:2022,md:'Concrete',d:'300 × 300 × 300 cm'}]},
+    {m:'March',n:'03',year:2026,title:'Salt & Signal',curator:'Aiko Tanabe',dates:'2 – 31 Mar 2026',color:'#2d4a6b',status:'past',
+     note:'Salt keeps the signal. Two materials, one from the sea and one from the air, arranged so that neither wins.',
+     works:[
+      {t:'Tide Table, 1998',a:'Nils Berg',y:2025,md:'Letterpress',d:'60 × 90 cm'},
+      {t:'Aerial',a:'Sofia Marchetti',y:2024,md:'Salt',d:'400 × 250 cm'},
+      {t:'The Long Wave',a:'Kenji Sato',y:2023,md:'Copper wire',d:'180 × 60 cm'}]},
+    {m:'April',n:'04',year:2026,title:'Green Room',curator:'Marguerite Osei',dates:'1 – 30 Apr 2026',color:'#4a6b3a',status:'past',
+     note:'A room that photosynthesises, or tries to. The plants are on loan from a nursery in Matosinhos and are watered on Tuesdays.',
+     works:[
+      {t:'Chlorophyll, Measure for Measure',a:'Ada Nwosu',y:2025,md:'Plants, light',d:'Variable'},
+      {t:'The Gardener’s Hands',a:'Luis Ferreira',y:2024,md:'Bronze',d:'45 × 20 × 18 cm'},
+      {t:'Photosynthesis, Failed',a:'Hana Kim',y:2023,md:'Algae, glass',d:'120 × 80 cm'}]},
+    {m:'May',n:'05',year:2026,title:'Five Windows',curator:'Dmitri Volkov',dates:'2 – 31 May 2026',color:'#c9a227',status:'past',
+     note:'Five windows, five lights, five ways of not seeing. The room is painted gold so the glass has somewhere to look back at.',
+     works:[
+      {t:'Window, North',a:'Elena Petrova',y:2025,md:'Glass, oak',d:'150 × 100 cm'},
+      {t:'Five O’Clock Light',a:'James Whitfield',y:2024,md:'Oil on linen',d:'160 × 120 cm'},
+      {t:'The View From Here',a:'Ines Almeida',y:2022,md:'Mirror',d:'200 × 200 cm'}]},
+    {m:'June',n:'06',year:2026,title:'The Long Afternoon',curator:'Ines Almeida',dates:'1 – 30 Jun 2026',color:'#b56a2d',status:'past',
+     note:'The room is set to 4 p.m. and stays there. The light does not move; the visitors do.',
+     works:[
+      {t:'Three Hours, No News',a:'Clara Hsu',y:2025,md:'Tea, paper',d:'90 × 70 cm'},
+      {t:'The Nap',a:'Anders Holm',y:2024,md:'Wool',d:'200 × 150 cm'},
+      {t:'A Room at 4 p.m.',a:'Sofia Marchetti',y:2023,md:'Light, dust',d:'Variable'}]},
+    {m:'July',n:'07',year:2026,title:'Static Bloom',curator:'Tomas Reyes',dates:'1 – 31 Jul 2026',color:'#7a9a5c',status:'past',
+     note:'A summer exhibition with the sound off. The works bloom on a delay of eleven seconds.',
+     works:[
+      {t:'Signal, Interrupted',a:'Ravi Menon',y:2025,md:'Cathode ray',d:'100 × 80 cm'},
+      {t:'Bloom',a:'Yuki Endo',y:2024,md:'Steel wool',d:'60 × 60 × 60 cm'},
+      {t:'The Noise Floor',a:'Petra Lindqvist',y:2023,md:'Audio, 14 min',d:'Single channel'}]},
+    {m:'August',n:'08',year:2026,title:'Nocturne for Eleven',curator:'Aiko Tanabe',dates:'1 – 31 Aug 2026',color:'#141428',status:'past',
+     note:'Eleven lights, no daylight. The room is closed from noon and opens again at six, when the neighbours go home.',
+     works:[
+      {t:'Eleven Lights',a:'Nils Berg',y:2025,md:'Sodium vapour, 11 units',d:'Installation'},
+      {t:'The Dark Is a Room',a:'Kenji Sato',y:2024,md:'Black paint',d:'300 × 300 cm'},
+      {t:'Nocturne',a:'Hana Kim',y:2022,md:'Piano wire',d:'240 × 30 cm'}]},
+    {m:'September',n:'09',year:2026,title:'The Weight of Air',curator:'Marguerite Osei',dates:'1 – 30 Sep 2026',color:'#8a2f2b',status:'past',
+     note:'Air has mass, and so does a room full of it. The scale is in the floor, under the rug, and it is not for sale.',
+     works:[
+      {t:'One Cubic Metre of Air',a:'Ada Nwosu',y:2025,md:'Glass, air',d:'100 × 100 × 100 cm'},
+      {t:'Pressure',a:'Luis Ferreira',y:2024,md:'Lead',d:'80 × 40 × 12 cm'},
+      {t:'The Weight of a Breath',a:'Clara Hsu',y:2023,md:'Latex',d:'300 × 200 cm'}]},
+    {m:'October',n:'10',year:2026,title:'Paper Weather',curator:'Dmitri Volkov',dates:'1 – 31 Oct 2026',color:'#6e7b85',status:'past',
+     note:'A forecast you can fold. The works are made of paper and the room is painted the grey of an unpicked cloud.',
+     works:[
+      {t:'Forecast: Folded',a:'Elena Petrova',y:2025,md:'Paper',d:'200 × 150 cm'},
+      {t:'Rain, Unbroken',a:'James Whitfield',y:2024,md:'Ink',d:'120 × 90 cm'},
+      {t:'The Front',a:'Yuki Endo',y:2023,md:'Cardboard',d:'240 × 180 cm'}]},
+    {m:'November',n:'11',year:2026,title:'The Unlit Stair',curator:'Ines Almeida',dates:'2 – 30 Nov 2026',color:'#4a4642',status:'past',
+     note:'The stairwell is not lit for the month. You find the room by feel, which is the point.',
+     works:[
+      {t:'Stair, Eighteen',a:'Anders Holm',y:2025,md:'Oak, 18 steps',d:'Installation'},
+      {t:'The Landing',a:'Ravi Menon',y:2024,md:'Plaster',d:'200 × 200 cm'},
+      {t:'Down',a:'Ines Almeida',y:2022,md:'Chalk',d:'300 × 200 cm'}]},
+    {m:'December',n:'12',year:2026,title:'Twelve Rooms, One Door',curator:'All four curators',dates:'1 Dec 2026 – 4 Jan 2027',color:'#b5342c',status:'now',
+     note:'The year ends where it began: a door, twelve rooms behind it, and one key. The room is painted thread red.',
+     works:[
+      {t:'The Door',a:'Marguerite Osei',y:2025,md:'Oak, steel',d:'220 × 100 cm'},
+      {t:'Twelve Rooms',a:'Dmitri Volkov',y:2024,md:'Twelve speakers, 12 min',d:'Installation'},
+      {t:'One Door',a:'Aiko Tanabe',y:2023,md:'Washi, thread',d:'180 × 120 cm'}]}
+  ];
+  var NOW=11;
+  var selected=NOW;
+  var selectedWork=0;
+
+  function artSVG(i,color){
+    var bg='#f5f5f2',c=color;
+    var s='<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Installation view">';
+    s+='<rect width="400" height="300" fill="'+bg+'"/>';
+    if(i%6===0){
+      s+='<circle cx="200" cy="150" r="96" fill="none" stroke="'+c+'" stroke-width="26"/>';
+      s+='<path d="M60 250 A150 150 0 0 1 340 250" fill="none" stroke="'+c+'" stroke-width="4"/>';
+      s+='<circle cx="200" cy="150" r="18" fill="'+c+'"/>';
+    } else if(i%6===1){
+      s+='<g fill="'+c+'">';
+      for(var k=0;k<7;k++){s+='<rect x="'+(40+k*46)+'" y="'+(40+k*10)+'" width="26" height="'+(220-k*20)+'"/>';}
+      s+='</g>';
+    } else if(i%6===2){
+      for(var r=0;r<6;r++){s+='<rect x="'+(40+r*26)+'" y="'+(30+r*20)+'" width="'+(320-r*52)+'" height="'+(240-r*40)+'" fill="none" stroke="'+c+'" stroke-width="3"/>';}
+    } else if(i%6===3){
+      s+='<g fill="'+c+'">';
+      for(var x=0;x<8;x++){for(var y=0;y<6;y++){s+='<circle cx="'+(50+x*43)+'" cy="'+(50+y*40)+'" r="'+(3+((x+y)%3)*3)+'"/>';}}
+      s+='</g>';
+    } else if(i%6===4){
+      s+='<path d="M200 40 L360 260 L40 260 Z" fill="none" stroke="'+c+'" stroke-width="14"/>';
+      s+='<line x1="200" y1="40" x2="200" y2="260" stroke="'+c+'" stroke-width="3"/>';
+      s+='<circle cx="200" cy="40" r="12" fill="'+c+'"/>';
+    } else {
+      s+='<g fill="none" stroke="'+c+'" stroke-width="5">';
+      for(var w=0;w<5;w++){s+='<path d="M20 '+(70+w*40)+' Q100 '+(30+w*40)+' 200 '+(70+w*40)+' T380 '+(70+w*40)+'"/>';}
+      s+='</g>';
+    }
+    s+='</svg>';
+    return s;
+  }
+
+  function roomSVG(color){
+    return '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Room in one-point perspective">'+
+      '<rect width="400" height="300" fill="#ececea"/>'+
+      '<path d="M0 0 L400 0 L400 300 L0 300 Z" fill="#f5f5f2"/>'+
+      '<path d="M40 40 L360 40 L360 260 L40 260 Z" fill="'+color+'" opacity=".9"/>'+
+      '<path d="M40 40 L200 110 L360 40" fill="none" stroke="#1a1a1a" stroke-width="1.5" opacity=".35"/>'+
+      '<path d="M40 260 L200 190 L360 260" fill="none" stroke="#1a1a1a" stroke-width="1.5" opacity=".35"/>'+
+      '<path d="M200 110 L200 190" fill="none" stroke="#1a1a1a" stroke-width="1.5" opacity=".35"/>'+
+      '<rect x="150" y="130" width="100" height="70" fill="#f5f5f2" stroke="#1a1a1a" stroke-width="1.5"/>'+
+      '<rect x="160" y="140" width="80" height="50" fill="'+color+'"/>'+
+      '</svg>';
+  }
+
+  var strip=document.getElementById('monthStrip');
+  var heroKicker=document.getElementById('heroKicker');
+  var heroTitle=document.getElementById('heroTitle');
+  var heroNote=document.getElementById('heroNote');
+  var heroMeta=document.getElementById('heroMeta');
+  var heroSwatch=document.getElementById('heroSwatch');
+  var heroArtA=document.getElementById('heroArtA');
+  var heroArtB=document.getElementById('heroArtB');
+  var roomName=document.getElementById('roomName');
+  var roomSpec=document.getElementById('roomSpec');
+  var roomColour=document.getElementById('roomColour');
+  var nowGrid=document.getElementById('nowGrid');
+  var worksGrid=document.getElementById('worksGrid');
+  var workDetail=document.getElementById('workDetail');
+  var calendarGrid=document.getElementById('calendarGrid');
+
+  MONTHS.forEach(function(mo,i){
+    var b=document.createElement('button');
+    b.type='button';
+    b.innerHTML=mo.m+'<span class="yr">'+mo.year+'</span>';
+    b.addEventListener('click',function(){select(i);});
+    strip.appendChild(b);
+  });
+
+  function statusLabel(st){
+    if(st==='now'){return 'Now showing';}
+    if(st==='past'){return 'Closed';}
+    return 'Upcoming';
+  }
+
+  function select(i){
+    selected=i;
+    var mo=MONTHS[i];
+    document.documentElement.style.setProperty('--accent',mo.color);
+    var btns=strip.querySelectorAll('button');
+    for(var b=0;b<btns.length;b++){btns[b].classList.toggle('active',b===i);}
+    heroKicker.textContent=(i===NOW?'Now showing · ':'')+mo.m+' '+mo.year+' · '+statusLabel(mo.status);
+    heroTitle.innerHTML=mo.title.replace(/ & /g,' &amp;').replace(/^(.*)$/,'$1');
+    heroTitle.innerHTML=mo.title;
+    heroNote.textContent=mo.note;
+    heroMeta.innerHTML='<b>Curator</b> '+mo.curator+'<br><b>Dates</b> '+mo.dates+'<br><b>Room</b> One, north light';
+    heroSwatch.style.background=mo.color;
+    heroArtA.innerHTML=artSVG(i,mo.color);
+    heroArtB.innerHTML=roomSVG(mo.color);
+    roomName.textContent='Room One — '+mo.m;
+    roomSpec.textContent='North light · 14 m × 9 m · white oak floor';
+    roomColour.textContent='Painted '+mo.color+' for the month.';
+    renderNow(mo,i);
+    renderWorks(mo,i);
+    renderCalendar();
+  }
+
+  function renderNow(mo,i){
+    nowGrid.innerHTML='';
+    mo.works.forEach(function(w,k){
+      var d=document.createElement('div');
+      d.className='cell';
+      d.innerHTML='<div class="kicker" style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:8px">Work '+(k+1)+'</div>'+
+        '<h3>'+w.t+'</h3>'+
+        '<p class="small" style="margin:2px 0 6px">'+w.a+', '+w.y+'</p>'+
+        '<p class="small">'+w.md+' · '+w.d+'</p>';
+      nowGrid.appendChild(d);
+    });
+    var note=document.createElement('div');
+    note.className='cell wide dark';
+    note.innerHTML='<div class="kicker" style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);font-weight:700;margin-bottom:8px">Wall text</div><p style="color:#d8d8d2;margin:0">'+mo.note+'</p>';
+    nowGrid.appendChild(note);
+  }
+
+  function renderWorks(mo,i){
+    worksGrid.innerHTML='';
+    selectedWork=0;
+    mo.works.forEach(function(w,k){
+      var b=document.createElement('button');
+      b.type='button';
+      b.className='work';
+      b.innerHTML='<div class="art">'+artSVG(i+k,mo.color)+'</div><div class="cap"><div class="who">'+w.a+'</div><h3>'+w.t+'</h3><div class="yr">'+w.y+' · '+w.md+'</div></div>';
+      b.addEventListener('click',function(){showWork(mo,w,i+k,b);});
+      worksGrid.appendChild(b);
+    });
+    for(var v=0;v<3;v++){
+      (function(v){
+        var b=document.createElement('button');
+        b.type='button';
+        b.className='work';
+        b.innerHTML='<div class="art">'+roomSVG(mo.color)+'</div><div class="cap"><div class="who">Installation view</div><h3>Room One, '+mo.m+'</h3><div class="yr">View '+(v+1)+' · '+mo.color+'</div></div>';
+        b.addEventListener('click',function(){showWork(mo,{t:'Installation view, Room One',a:'The Rotating Gallery',y:2026,md:'Paint, light, floor',d:'14 m × 9 m'},i+v,b);});
+        worksGrid.appendChild(b);
+      })(v);
+    }
+    showWork(mo,mo.works[0],i,worksGrid.querySelector('.work'));
+  }
+
+  function showWork(mo,w,i,btn){
+    var all=worksGrid.querySelectorAll('.work');
+    for(var k=0;k<all.length;k++){all[k].classList.remove('active');}
+    if(btn){btn.classList.add('active');}
+    workDetail.innerHTML='<h3>'+w.t+'</h3>'+
+      '<div class="row"><span>Artist <b>'+w.a+'</b></span><span>Year <b>'+w.y+'</b></span><span>Medium <b>'+w.md+'</b></span><span>Dimensions <b>'+w.d+'</b></span></div>'+
+      '<p>From “'+mo.title+'”, curated by '+mo.curator+', '+mo.dates+'. The room is painted '+mo.color+' for the duration. '+mo.note+'</p>';
+    workDetail.classList.add('show');
+  }
+
+  function renderCalendar(){
+    calendarGrid.innerHTML='';
+    MONTHS.forEach(function(mo,i){
+      var c=document.createElement('button');
+      c.type='button';
+      c.className='cal-cell'+(i===selected?' active':'');
+      var st=mo.status==='now'?'now':(i<NOW?'past':'next');
+      c.innerHTML='<div class="mo">'+mo.m+' '+mo.year+'</div><div class="ti">'+mo.title+'</div><div class="st '+st+'">'+statusLabel(mo.status)+'</div>';
+      c.addEventListener('click',function(){select(i);document.getElementById('now').scrollIntoView({behavior:'smooth',block:'start'});});
+      calendarGrid.appendChild(c);
+    });
+  }
+
+  select(NOW);
+})();
+</script>
+</body>
+</html>

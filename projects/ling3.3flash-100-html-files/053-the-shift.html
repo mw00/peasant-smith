@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shift — 24-Hour Diner Rota</title>
+<style>
+:root{--base:#16181d;--panel:#1e2128;--ink:#f0e9d8;--muted:#6e7b85;--teal:#2ec4b6;--pink:#ff4f9a;--line:#2a2e38;--red:#c1443c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:'Courier New',Courier,monospace;font-size:14px;line-height:1.55}
+a{color:var(--teal)}
+.masthead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:2px solid var(--line);background:var(--base);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;border:2px solid var(--teal);display:flex;align-items:center;justify-content:center;color:var(--teal);font-weight:bold;font-size:20px;flex:none}
+.brand h1{font-family:Arial,Helvetica,sans-serif;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.brand .tagline{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{font-size:12px;text-decoration:none;padding:6px 9px;border:1px solid transparent;color:var(--ink)}
+nav a:hover{border-color:var(--teal);color:var(--teal)}
+.hero{max-width:1180px;margin:0 auto;padding:40px 20px 26px;display:grid;grid-template-columns:1fr 320px;gap:30px;align-items:center}
+.hero h2{font-family:Arial,Helvetica,sans-serif;font-size:clamp(30px,5vw,52px);line-height:1.02;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:14px}
+.hero h2 em{font-style:normal;color:var(--pink)}
+.hero p{color:#b8bfc9;max-width:54ch;margin-bottom:18px}
+.cta{display:inline-block;font-size:13px;font-weight:bold;background:var(--teal);color:var(--base);padding:12px 18px;text-decoration:none;border:2px solid var(--teal)}
+.cta:hover{background:var(--base);color:var(--teal)}
+.hero svg{width:100%;height:auto;display:block}
+.tonight{max-width:1180px;margin:0 auto 10px;padding:0 20px}
+.tonight .label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.daystrip{display:grid;grid-template-columns:repeat(24,1fr);gap:2px}
+.daystrip .dc{height:26px;border:1px solid var(--line);position:relative}
+.daystrip .dc.now{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}
+.daystrip .dc span{position:absolute;bottom:-16px;left:0;font-size:8px;color:var(--muted)}
+section{max-width:1180px;margin:0 auto;padding:34px 20px;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.sec-num{color:var(--pink);font-size:13px;font-weight:bold}
+section h3{font-family:Arial,Helvetica,sans-serif;font-size:24px;text-transform:uppercase;letter-spacing:.04em}
+section .sub{color:var(--muted);font-size:13px;margin-bottom:18px;max-width:76ch}
+.warnstrip{background:#2a1a1e;border:1px solid var(--red);color:#f0b8b4;padding:10px 12px;font-size:12px;margin-bottom:14px;display:none}
+.warnstrip.show{display:block}
+.okstrip{background:#12261f;border:1px solid var(--teal);color:#9fe3da;padding:10px 12px;font-size:12px;margin-bottom:14px;display:none}
+.okstrip.show{display:block}
+.board{border:2px solid var(--line);background:var(--panel);overflow-x:auto}
+.grid{display:grid;grid-template-columns:46px repeat(7,1fr);min-width:560px}
+.gh{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:8px 4px;text-align:center;border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
+.gh.today{color:var(--pink);font-weight:bold}
+.gl{font-size:10px;color:var(--muted);padding:0 6px;display:flex;align-items:center;justify-content:flex-end;border-bottom:1px solid #23262e}
+.gl.now{color:var(--pink);font-weight:bold}
+.cell{height:22px;border:none;border-bottom:1px solid #23262e;border-left:1px solid #23262e;background:transparent;cursor:pointer;position:relative;padding:0}
+.cell:hover{background:#262a33}
+.cell .chip{position:absolute;inset:2px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:bold;color:var(--base);letter-spacing:.02em}
+.cell.empty .dot{position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px;background:#3a3f4a;border-radius:50%}
+.cell.conflict .chip{background:var(--red)!important;color:var(--ink)}
+.hours{margin-top:18px;border:1px solid var(--line);background:var(--panel)}
+.hours .hrow{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;padding:7px 12px;border-bottom:1px solid #23262e;font-size:12px}
+.hours .hrow:last-child{border-bottom:none}
+.hours .bar{height:10px;background:#262a33;position:relative}
+.hours .bar i{position:absolute;left:0;top:0;bottom:0;display:block}
+.hours .bar .limit{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--pink)}
+.hours .hv{text-align:right;font-weight:bold}
+.hours .hv.over{color:var(--pink)}
+.staff{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.scard{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--teal);padding:14px}
+.scard h4{font-family:Arial,Helvetica,sans-serif;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+.scard .role{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:2px 0 8px}
+.scard p{font-size:12px;color:#b8bfc9}
+.scard .meta{margin-top:8px;font-size:11px;color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.rcard{background:var(--panel);border:1px solid var(--line);padding:14px;border-left:4px solid var(--pink)}
+.rcard h4{font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.rcard p{font-size:12px;color:#b8bfc9}
+.exportbox{border:2px dashed var(--line);padding:18px;background:var(--panel);display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.exportbox .confirm{font-size:12px;background:#12261f;border-left:4px solid var(--teal);color:#9fe3da;padding:10px 12px;flex:1;min-width:240px;display:none}
+.exportbox .confirm.show{display:block}
+.btn{font-family:'Courier New',monospace;font-size:13px;font-weight:bold;padding:9px 14px;border:2px solid var(--teal);background:var(--base);color:var(--teal);cursor:pointer}
+.btn:hover{background:var(--teal);color:var(--base)}
+.btn.pink{border-color:var(--pink);color:var(--pink)}
+.btn.pink:hover{background:var(--pink);color:var(--base)}
+.btn.ghost{border-color:var(--muted);color:var(--muted)}
+.sheet-backdrop{position:fixed;inset:0;background:rgba(8,10,14,.66);z-index:40;display:none}
+.sheet-backdrop.open{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:3px solid var(--teal);z-index:41;padding:16px 16px 22px;display:none;max-height:72vh;overflow-y:auto}
+.sheet.open{display:block}
+.sheet h4{font-family:Arial,Helvetica,sans-serif;font-size:16px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.sheet .hint{font-size:11px;color:var(--muted);margin-bottom:12px}
+.sheet .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.sheet .schip{border:2px solid var(--line);background:var(--base);color:var(--ink);padding:8px;font-size:11px;text-align:left;cursor:pointer;font-family:'Courier New',monospace}
+.sheet .schip:hover{border-color:var(--teal)}
+.sheet .schip.sel{border-color:var(--teal);background:#12261f}
+.sheet .schip .sw{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:middle}
+.sheet .schip .hrs{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.sheet .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sheet select{font-family:'Courier New',monospace;font-size:13px;padding:8px;background:var(--base);color:var(--ink);border:2px solid var(--line)}
+.sheet .msg{font-size:12px;margin-top:10px;min-height:18px;color:var(--pink)}
+footer{border-top:2px solid var(--line);margin-top:40px;padding:24px 20px 40px;max-width:1180px;margin-left:auto;margin-right:auto;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer .colophon{font-size:10px;letter-spacing:.06em}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.staff{grid-template-columns:1fr 1fr}.rules{grid-template-columns:1fr}}
+@media (max-width:560px){.staff{grid-template-columns:1fr}.sheet .chips{grid-template-columns:1fr 1fr}.hero{padding:28px 14px 20px}section{padding:26px 14px}.hours .hrow{grid-template-columns:110px 1fr 60px}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brand">
+    <div class="brand-mark">S</div>
+    <div>
+      <h1>The Shift</h1>
+      <div class="tagline">24-hour diner · Unit 7, Greyfriars Road</div>
+    </div>
+  </div>
+  <nav>
+    <a href="#week">The Week</a>
+    <a href="#staff">The Staff</a>
+    <a href="#rules">The Rules</a>
+    <a href="#export">Export</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <h2>Twenty-four hours. <em>Six names.</em> No overlaps.</h2>
+    <p>The Shift is the week board for a diner that never closes. Click any hour, pick a name, post a shift. The board keeps the hours honest and the warnings loud.</p>
+    <a class="cta" href="#week">Open the week</a>
+  </div>
+  <svg viewBox="0 0 320 300" role="img" aria-label="A coffee cup with a 24-hour clock">
+    <rect x="0" y="0" width="320" height="300" fill="#1e2128"/>
+    <circle cx="160" cy="150" r="104" fill="none" stroke="#2a2e38" stroke-width="2"/>
+    <g stroke="#6e7b85" stroke-width="2">
+      <line x1="160" y1="52" x2="160" y2="64"/><line x1="160" y1="236" x2="160" y2="248"/>
+      <line x1="62" y1="150" x2="74" y2="150"/><line x1="246" y1="150" x2="258" y2="150"/>
+    </g>
+    <g stroke="#2ec4b6" stroke-width="3">
+      <line x1="160" y1="150" x2="160" y2="86"/>
+      <line x1="160" y1="150" x2="206" y2="176"/>
+    </g>
+    <circle cx="160" cy="150" r="6" fill="#ff4f9a"/>
+    <g font-family="Courier New, monospace" font-size="11" fill="#6e7b85" text-anchor="middle">
+      <text x="160" y="44">00</text><text x="272" y="154">06</text><text x="160" y="272">12</text><text x="48" y="154">18</text>
+    </g>
+    <path d="M96 210 L224 210 L214 262 L106 262 Z" fill="#f0e9d8"/>
+    <path d="M224 218 Q252 220 248 240 Q244 258 216 254" fill="none" stroke="#f0e9d8" stroke-width="8"/>
+    <ellipse cx="160" cy="210" rx="64" ry="8" fill="#16181d"/>
+    <path d="M130 190 Q124 176 132 164 Q140 152 134 138" fill="none" stroke="#6e7b85" stroke-width="3" stroke-linecap="round"/>
+    <path d="M160 190 Q154 176 162 164 Q170 152 164 138" fill="none" stroke="#6e7b85" stroke-width="3" stroke-linecap="round"/>
+    <path d="M190 190 Q184 176 192 164 Q200 152 194 138" fill="none" stroke="#6e7b85" stroke-width="3" stroke-linecap="round"/>
+    <text x="160" y="240" text-anchor="middle" font-family="Courier New, monospace" font-size="12" fill="#16181d" font-weight="bold">OPEN ALL NIGHT</text>
+  </svg>
+</div>
+
+<div class="tonight">
+  <div class="label" id="tonightLabel">Tonight at The Shift</div>
+  <div class="daystrip" id="daystrip"></div>
+</div>
+
+<section id="week">
+  <div class="sec-head"><span class="sec-num">01</span><h3>The Week</h3></div>
+  <p class="sub">Seven days, twenty-four hours, six staff. Click an empty hour to post a shift; click a filled hour to clear or extend it. Shifts run forward from the hour you pick. The board refuses double-bookings and flags any week over 40 hours.</p>
+  <div class="warnstrip" id="warnStrip"></div>
+  <div class="okstrip" id="okStrip"></div>
+  <div class="board">
+    <div class="grid" id="grid"></div>
+  </div>
+  <div class="hours" id="hoursPanel"></div>
+</section>
+
+<section id="staff">
+  <div class="sec-head"><span class="sec-num">02</span><h3>The Staff</h3></div>
+  <p class="sub">Six names on the board. Hours and shift counts update live as the week is posted.</p>
+  <div class="staff" id="staffCards"></div>
+</section>
+
+<section id="rules">
+  <div class="sec-head"><span class="sec-num">03</span><h3>The Rules</h3></div>
+  <p class="sub">The labor rules, as posted by the counter and enforced by the rota.</p>
+  <div class="rules">
+    <div class="rcard"><h4>No overlaps</h4><p>One name per hour. The board will not post a shift onto hours another name already holds — clear them first or pick another window.</p></div>
+    <div class="rcard"><h4>Forty-hour week</h4><p>Anyone over 40 hours in the week is flagged in pink on the hours panel and on their card. Overtime is paid, but the flag is louder than the pay.</p></div>
+    <div class="rcard"><h4>Breaks</h4><p>Fifteen minutes every four hours, taken at the counter and logged on the board with a coffee ring. Unlogged breaks do not count.</p></div>
+    <div class="rcard"><h4>Changes by phone</h4><p>Same-day changes go through the duty manager, not the board. The board is the record; the phone is the argument.</p></div>
+  </div>
+</section>
+
+<section id="export">
+  <div class="sec-head"><span class="sec-num">04</span><h3>Export</h3></div>
+  <p class="sub">The week goes to the counter printer every Sunday night, before the first breakfast shift.</p>
+  <div class="exportbox">
+    <div>
+      <button class="btn" id="printBtn">Print the week</button>
+      <div class="confirm" id="printConfirm"></div>
+    </div>
+    <div style="font-size:11px;color:var(--muted);max-width:36ch">Format: one line per shift, day and hour, name, and the running weekly total. Pinned to the corkboard by the till.</div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <strong>The Shift</strong> · Unit 7, Greyfriars Road, Ashbury AB1 4QD<br>
+    Open 24 hours, every day · Duty manager: 01234 555 071
+  </div>
+  <div class="colophon">Set in Courier New and Arial · No overlaps were harmed · © 2026 The Shift Ltd</div>
+</footer>
+
+<div class="sheet-backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet">
+  <h4 id="sheetTitle">Assign shift</h4>
+  <div class="hint" id="sheetHint">Pick a name, then a length. The shift runs forward from the hour you clicked.</div>
+  <div class="chips" id="sheetChips"></div>
+  <div class="row">
+    <label for="lenSel" style="font-size:11px;color:var(--muted)">LENGTH</label>
+    <select id="lenSel"><option value="4">4 hours</option><option value="6" selected>6 hours</option><option value="8">8 hours</option></select>
+    <button class="btn" id="assignBtn">Assign</button>
+    <button class="btn pink" id="clearBtn">Clear hour</button>
+    <button class="btn ghost" id="cancelBtn">Cancel</button>
+  </div>
+  <div class="msg" id="sheetMsg"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+var STAFF=[
+ {id:0,name:'Marta Reyes',init:'MR',role:'Nights',color:'#2ec4b6',avail:'00:00–08:00 · Mon–Fri'},
+ {id:1,name:'Kofi Osei',init:'KO',role:'Breakfast',color:'#ff4f9a',avail:'06:00–14:00 · six days'},
+ {id:2,name:'June Park',init:'JP',role:'Swing',color:'#7fe3d9',avail:'12:00–20:00 · Mon–Sat'},
+ {id:3,name:'Iris Bell',init:'IB',role:'Close',color:'#ff8ec0',avail:'18:00–02:00 · Mon–Sat'},
+ {id:4,name:'Dev Chaudhary',init:'DC',role:'Relief',color:'#f0e9d8',avail:'Any · four days'},
+ {id:5,name:'Anna Sorensen',init:'AS',role:'Relief',color:'#9aa7b5',avail:'Any · four days'}
+];
+var grid=[];
+(function seed(){
+  for(var d=0;d<7;d++){grid.push(new Array(24).fill(null));}
+  function put(day,start,len,id){for(var h=start;h<start+len&&h<24;h++)grid[day][h]=id;}
+  put(0,0,6,0);put(0,6,6,1);put(0,12,6,2);put(0,18,6,3);
+  put(1,0,6,0);put(1,6,6,1);put(1,12,6,4);put(1,18,6,3);
+  put(2,0,6,5);put(2,6,6,1);put(2,12,6,2);put(2,18,6,3);
+  put(3,0,6,0);put(3,6,6,4);put(3,12,6,2);put(3,18,6,5);
+  put(4,0,6,0);put(4,6,6,1);put(4,12,6,4);put(4,18,6,3);
+  put(5,0,6,5);put(5,6,6,1);put(5,12,6,2);put(5,18,6,3);
+  put(6,0,6,0);put(6,6,6,1);
+})();
+var pending=null,selStaff=null;
+function $(id){return document.getElementById(id);}
+function pad(n){return String(n).padStart(2,'0');}
+function staffHours(id){var n=0;for(var d=0;d<7;d++)for(var h=0;h<24;h++)if(grid[d][h]===id)n++;return n;}
+function staffShifts(id){var n=0;for(var d=0;d<7;d++){var run=false;for(var h=0;h<24;h++){if(grid[d][h]===id&&!run){n++;run=true;}else if(grid[d][h]!==id)run=false;}}return n;}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function warn(msg){var w=$('warnStrip');w.textContent=msg;w.className='warnstrip show';}
+function ok(msg){var o=$('okStrip');o.textContent=msg;o.className='okstrip show';}
+function clearMsgs(){ $('warnStrip').className='warnstrip';$('okStrip').className='okstrip'; }
+function renderGrid(){
+  var g=$('grid');g.innerHTML='';
+  var now=new Date(),todayIdx=(now.getDay()+6)%7,nowH=now.getHours();
+  var corner=document.createElement('div');corner.className='gh';corner.textContent='HRS';g.appendChild(corner);
+  DAYS.forEach(function(d,i){var el=document.createElement('div');el.className='gh'+(i===todayIdx?' today':'');el.textContent=d;g.appendChild(el);});
+  for(var h=0;h<24;h++){
+    var lab=document.createElement('div');lab.className='gl'+(h===nowH&&todayIdx===todayIdx?' now':'');lab.textContent=pad(h)+':00';g.appendChild(lab);
+    for(var d=0;d<7;d++){
+      (function(d,h){
+        var c=document.createElement('button');c.className='cell';c.setAttribute('aria-label',DAYS[d]+' '+pad(h)+':00');
+        var id=grid[d][h];
+        if(id===null){c.classList.add('empty');c.innerHTML='<span class="dot"></span>';}
+        else{var s=STAFF[id];c.innerHTML='<span class="chip" style="background:'+s.color+'">'+s.init+'</span>';}
+        c.addEventListener('click',function(){openSheet(d,h);});
+        g.appendChild(c);
+      })(d,h);
+    }
+  }
+}
+function renderHours(){
+  var p=$('hoursPanel');p.innerHTML='';
+  STAFF.forEach(function(s){
+    var hrs=staffHours(s.id),pct=Math.min(100,hrs/48*100),over=hrs>40;
+    var row=document.createElement('div');row.className='hrow';
+    row.innerHTML='<span style="color:'+s.color+';font-weight:bold">'+esc(s.name)+'</span>'+
+      '<span class="bar"><i style="width:'+pct+'%;background:'+s.color+'"></i><span class="limit" style="left:'+(40/48*100)+'%"></span></span>'+
+      '<span class="hv'+(over?' over':'')+'">'+hrs+' h'+(over?' ⚠':'')+'</span>';
+    p.appendChild(row);
+  });
+}
+function renderStaff(){
+  var p=$('staffCards');p.innerHTML='';
+  STAFF.forEach(function(s){
+    var card=document.createElement('div');card.className='scard';card.style.borderTopColor=s.color;
+    card.innerHTML='<h4>'+esc(s.name)+'</h4><div class="role">'+esc(s.role)+'</div>'+
+      '<p>'+esc(s.avail)+'</p><div class="meta">This week: <b>'+staffHours(s.id)+' h</b> · '+staffShifts(s.id)+' shifts</div>';
+    p.appendChild(card);
+  });
+}
+function renderTonight(){
+  var now=new Date(),d=(now.getDay()+6)%7,h=now.getHours();
+  $('tonightLabel').textContent='Tonight at The Shift — '+DAYS[d]+' '+pad(h)+':00, week of 28 Dec 2026';
+  var p=$('daystrip');p.innerHTML='';
+  for(var i=0;i<24;i++){
+    var cell=document.createElement('div');cell.className='dc'+(i===h?' now':'');
+    var id=grid[d][i];
+    if(id!==null)cell.style.background=STAFF[id].color;
+    if(i%6===0){var t=document.createElement('span');t.textContent=pad(i);cell.appendChild(t);}
+    p.appendChild(cell);
+  }
+}
+function openSheet(d,h){
+  pending={d:d,h:h};selStaff=grid[d][h];
+  $('sheetTitle').textContent='Assign — '+DAYS[d]+' '+pad(h)+':00';
+  var cur=grid[d][h];
+  $('sheetHint').textContent=cur===null?'Empty hour. Pick a name and a length; the shift runs forward.':'Held by '+STAFF[cur].name+'. Assigning replaces nothing — clear the hour first, or pick a free window.';
+  $('sheetMsg').textContent='';
+  renderSheetChips();
+  $('backdrop').classList.add('open');$('sheet').classList.add('open');
+}
+function renderSheetChips(){
+  var p=$('sheetChips');p.innerHTML='';
+  STAFF.forEach(function(s){
+    var b=document.createElement('button');b.className='schip'+(selStaff===s.id?' sel':'');
+    b.innerHTML='<span class="sw" style="background:'+s.color+'"></span>'+esc(s.name)+'<span class="hrs">'+staffHours(s.id)+' h this week</span>';
+    b.addEventListener('click',function(){selStaff=s.id;renderSheetChips();});
+    p.appendChild(b);
+  });
+}
+function closeSheet(){$('backdrop').classList.remove('open');$('sheet').classList.remove('open');pending=null;}
+function assign(){
+  if(pending===null||selStaff===null)return;
+  var len=parseInt($('lenSel').value,10),d=pending.d,h0=pending.h,conf=[];
+  for(var k=0;k<len&&h0+k<24;k++){
+    var occ=grid[d][h0+k];
+    if(occ!==null&&occ!==selStaff)conf.push(pad(h0+k)+':00 ('+STAFF[occ].name+')');
+  }
+  if(conf.length){
+    warn('Double-booked — '+STAFF[selStaff].name+' cannot take '+DAYS[d]+' '+pad(h0)+':00–'+pad(Math.min(24,h0+len))+':00. Already on: '+conf.join(', ')+'. Clear those hours first.');
+    $('sheetMsg').textContent='Refused: '+conf.length+' hour'+(conf.length===1?'':'s')+' already covered. See the warning above the board.';
+    return;
+  }
+  for(var j=0;j<len&&h0+j<24;j++)grid[d][h0+j]=selStaff;
+  closeSheet();clearMsgs();
+  var hrs=staffHours(selStaff);
+  if(hrs>40)warn(STAFF[selStaff].name+' is at '+hrs+' h this week — over the 40-hour cap. Overtime logged, flag raised.');
+  else ok('Posted — '+STAFF[selStaff].name+' on '+DAYS[d]+' '+pad(h0)+':00 for '+len+' h. Week total '+hrs+' h.');
+  renderGrid();renderHours();renderStaff();renderTonight();
+}
+function clearHour(){
+  if(pending===null)return;
+  var d=pending.d,h=pending.h,occ=grid[d][h];
+  grid[d][h]=null;closeSheet();clearMsgs();
+  ok(occ===null?'That hour was already empty.':'Cleared '+DAYS[d]+' '+pad(h)+':00 ('+STAFF[occ].name+').');
+  renderGrid();renderHours();renderStaff();renderTonight();
+}
+function printWeek(){
+  var shifts=0;for(var d=0;d<7;d++){var run=false;for(var h=0;h<24;h++){if(grid[d][h]!==null&&!run){shifts++;run=true;}else if(grid[d][h]===null)run=false;}}
+  var over=STAFF.filter(function(s){return staffHours(s.id)>40;}).length;
+  var box=$('printConfirm');box.className='confirm show';
+  box.textContent='Week of 28 Dec 2026 – 3 Jan 2027 sent to the counter printer — 7 days, '+shifts+' shifts, 6 staff, '+over+' overtime flag'+(over===1?'':'s')+'. Pinned by the till at '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'.';
+}
+$('assignBtn').addEventListener('click',assign);
+$('clearBtn').addEventListener('click',clearHour);
+$('cancelBtn').addEventListener('click',closeSheet);
+$('backdrop').addEventListener('click',closeSheet);
+$('printBtn').addEventListener('click',printWeek);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet();});
+renderGrid();renderHours();renderStaff();renderTonight();
+})();
+</script>
+</body>
+</html>

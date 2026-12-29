@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Archive of Small Things — A Museum of Mundane Objects</title>
+<style>
+:root{
+  --tan:#b09a6a; --panel:#a08a5a; --ink:#1a1a1a; --muted:#6e6252;
+  --cream:#f2ecd9; --brass:#c9a227;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--tan);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.6}
+.mono{font-family:'Courier New',Courier,monospace}
+a{color:var(--ink)}
+svg{max-width:100%;height:auto;display:block}
+
+.masthead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;padding:16px 26px;background:var(--panel);border-bottom:3px double var(--ink)}
+.brand{font-size:24px;letter-spacing:.01em}
+.brand em{font-style:italic;color:var(--cream)}
+.mast-meta{font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);opacity:.85}
+nav{display:flex;flex-wrap:wrap;gap:14px;font-family:'Courier New',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+nav a{color:var(--cream);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+nav a:hover{border-bottom-color:var(--brass);color:var(--brass)}
+
+.hero{max-width:1180px;margin:0 auto;padding:54px 26px 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(32px,4.6vw,58px);line-height:1.03;font-weight:400;letter-spacing:-.015em;margin-bottom:18px}
+.hero h1 em{font-style:italic;color:var(--cream)}
+.standfirst{font-size:18px;color:var(--muted);max-width:40ch;margin-bottom:24px}
+.cta{display:inline-block;background:var(--ink);color:var(--cream);padding:11px 20px;font-family:'Courier New',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;margin:0 8px 8px 0}
+.cta:hover{background:var(--brass);color:var(--ink)}
+.cta.ghost{background:transparent;color:var(--cream);border:1px solid var(--cream)}
+.cta.ghost:hover{background:var(--cream);color:var(--ink)}
+.hero-figure{background:var(--panel);padding:18px;border:1px solid var(--muted)}
+.hero-figure figcaption{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.08em;color:var(--cream);margin-top:8px;text-align:center}
+
+section{max-width:1180px;margin:0 auto;padding:0 26px 46px}
+h2{font-size:12px;font-family:'Courier New',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);border-bottom:1px solid rgba(242,236,217,.4);padding-bottom:8px;margin:0 0 18px}
+h3{font-size:19px;font-weight:400;margin-bottom:6px}
+p{margin-bottom:13px}
+.small{font-size:14px;color:var(--muted)}
+
+.drawer-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.drawer{position:relative;overflow:hidden;min-height:214px;border:1px solid var(--muted);background:var(--panel);cursor:pointer}
+.drawer .object{position:absolute;inset:0;z-index:1;background:var(--cream);padding:16px 16px 44px;opacity:0;transition:opacity .3s}
+.drawer.open .object{opacity:1}
+.drawer .front{position:absolute;inset:0;z-index:2;background:var(--panel);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.drawer.open .front{transform:translateY(calc(100% - 36px))}
+.front-label{height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:var(--cream);border-bottom:1px solid var(--muted);font-family:'Courier New',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.front-label .num{color:var(--brass);font-weight:bold}
+.drawer svg{width:100%;margin-top:2px}
+.object .acc{font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.1em;color:var(--brass);margin-bottom:4px}
+.object h3{font-size:17px;line-height:1.2;margin-bottom:4px}
+.object .spec{font-family:'Courier New',monospace;font-size:10.5px;color:var(--muted);margin-bottom:8px}
+.object .story{font-size:13.5px;line-height:1.5;margin:0}
+.close-btn{position:absolute;top:8px;right:8px;z-index:3;width:26px;height:26px;border:1px solid var(--muted);background:var(--cream);color:var(--ink);font-size:15px;line-height:1;cursor:pointer;display:none}
+.drawer.open .close-btn{display:block}
+.close-btn:hover{background:var(--brass)}
+.grid-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.grid-tools .hint{font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.08em;color:var(--cream);text-transform:uppercase}
+
+.curator{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:start;background:var(--panel);padding:24px;border:1px solid var(--muted)}
+.curator .portrait{background:var(--cream);border:1px solid var(--muted);padding:8px}
+.curator blockquote{font-style:italic;font-size:19px;line-height:1.45;border-left:3px solid var(--brass);padding-left:16px;margin:0 0 14px}
+.curator .bio{font-size:15px;color:var(--muted)}
+
+table.collection{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--cream);border:1px solid var(--muted)}
+table.collection th{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:9px 10px;background:var(--panel);border-bottom:2px solid var(--muted)}
+table.collection td{padding:7px 10px;border-bottom:1px solid rgba(110,98,82,.25);vertical-align:top}
+table.collection td.acc{font-family:'Courier New',monospace;font-size:11.5px;color:var(--brass);white-space:nowrap}
+table.collection tr:nth-child(even) td{background:rgba(176,154,106,.12)}
+.table-wrap{overflow-x:auto}
+
+.visit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.visit-card{background:var(--panel);border:1px solid var(--muted);padding:18px}
+.visit-card h3{font-size:15px;font-family:'Courier New',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);margin-bottom:8px}
+.visit-card p{font-size:14px;margin:0 0 6px}
+.visit-card .price{font-size:22px;color:var(--brass);font-family:'Courier New',monospace}
+
+footer{background:var(--panel);border-top:3px double var(--ink);padding:26px;display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;font-size:13px;color:var(--muted)}
+footer .colophon{font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.05em;max-width:46ch;line-height:1.8;color:var(--cream)}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding:36px 20px 30px;gap:26px}
+  section{padding:0 20px 40px}
+  .curator{grid-template-columns:1fr}
+  .curator .portrait{max-width:200px}
+}
+@media (max-width:420px){
+  .masthead{padding:14px 16px}
+  .brand{font-size:20px}
+  .drawer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brand">The <em>Archive</em> of Small Things</div>
+  <div class="mast-meta">A museum of mundane objects · Est. 2011 · Accession 2026.041</div>
+  <nav>
+    <a href="#archive">The Archive</a>
+    <a href="#curator">The Curator</a>
+    <a href="#collection">The Collection</a>
+    <a href="#visit">Visit</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <p class="mast-meta" style="margin-bottom:16px;color:var(--muted)">Drawer 01 of 12 · Open by appointment or by accident</p>
+    <h1>A button. A ticket stub. <em>A key that opens nothing.</em></h1>
+    <p class="standfirst">We collect what everybody else throws away. Each object has an accession number, a drawer, and a story that somebody once told us. Twelve drawers are open today. The other twenty objects are in the flat file, waiting.</p>
+    <a class="cta" href="#archive">Open the drawers</a>
+    <a class="cta ghost" href="#collection">Read the catalogue</a>
+  </div>
+  <figure class="hero-figure">
+    <svg viewBox="0 0 320 220" role="img" aria-label="A specimen drawer with a brass label">
+      <rect x="10" y="10" width="300" height="200" fill="#a08a5a" stroke="#6e6252" stroke-width="2"/>
+      <rect x="10" y="10" width="300" height="200" fill="none" stroke="#c9a227" stroke-width="1" opacity=".4"/>
+      <rect x="90" y="60" width="140" height="52" fill="#f2ecd9" stroke="#6e6252" stroke-width="1.5"/>
+      <text x="160" y="82" text-anchor="middle" font-family="Courier New, monospace" font-size="12" letter-spacing="2" fill="#1a1a1a">DRAWER 01</text>
+      <text x="160" y="100" text-anchor="middle" font-family="Courier New, monospace" font-size="9" letter-spacing="1" fill="#6e6252">BUTTONS</text>
+      <circle cx="160" cy="150" r="13" fill="#c9a227" stroke="#6e6252" stroke-width="2"/>
+      <circle cx="160" cy="150" r="5" fill="#a08a5a"/>
+      <path d="M147 150 h26 M160 137 v26" stroke="#6e6252" stroke-width="1.2"/>
+      <rect x="24" y="24" width="40" height="6" fill="#6e6252" opacity=".5"/>
+      <rect x="256" y="24" width="40" height="6" fill="#6e6252" opacity=".5"/>
+    </svg>
+    <figcaption>FIG. 1 — SPECIMEN DRAWER, BRASS LABEL, 1962. THE KNOB IS ORIGINAL.</figcaption>
+  </figure>
+</section>
+
+<section id="archive">
+  <h2>The Archive — Twelve Open Drawers</h2>
+  <div class="grid-tools">
+    <span class="hint">Click a drawer to open it · Click the label to close</span>
+    <button class="cta ghost" id="closeAll" type="button" style="padding:7px 12px;font-size:10px">Close all</button>
+  </div>
+  <div class="drawer-grid" id="drawerGrid"></div>
+</section>
+
+<section id="curator">
+  <h2>The Curator</h2>
+  <div class="curator">
+    <div class="portrait">
+      <svg viewBox="0 0 160 180" role="img" aria-label="Portrait of the curator">
+        <rect width="160" height="180" fill="#f2ecd9"/>
+        <circle cx="80" cy="62" r="30" fill="#b09a6a"/>
+        <path d="M30 180 C30 128 130 128 130 180 Z" fill="#6e6252"/>
+        <path d="M50 52 C50 30 110 30 110 52" fill="none" stroke="#1a1a1a" stroke-width="4"/>
+        <circle cx="68" cy="60" r="3" fill="#1a1a1a"/><circle cx="92" cy="60" r="3" fill="#1a1a1a"/>
+        <path d="M70 76 q10 8 20 0" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <text x="80" y="172" text-anchor="middle" font-family="Courier New, monospace" font-size="8" fill="#f2ecd9">E.P.</text>
+      </svg>
+    </div>
+    <div>
+      <blockquote>“Nothing is too small to have been loved. That is the whole argument of this museum, and the whole of its funding.”</blockquote>
+      <p class="bio"><b>Edith Parlour</b> has been curator since 2011. She was a museum guard for nineteen years, first at the county history museum and then at the railway museum, where she began collecting the things people left in the lost-property office: umbrellas, false teeth, a bag of buttons. She opened the Archive in a former bellfoundry with a £400 grant and a promise to her sister that she would not buy any more ticket stubs. She has bought more ticket stubs.</p>
+      <p class="bio">The Archive acquires by donation only. If you bring in an object, we write down its story in your own words, give you a copy of the accession card, and let you go. We do not appraise. We do not insure. We do, occasionally, cry.</p>
+    </div>
+  </div>
+</section>
+
+<section id="collection">
+  <h2>The Collection — Twenty Objects</h2>
+  <div class="table-wrap">
+    <table class="collection">
+      <thead><tr><th>Accession</th><th>Object</th><th>Material</th><th>Date</th><th>Location</th></tr></thead>
+      <tbody>
+        <tr><td class="acc">1998.014</td><td>A single black coat button</td><td>Bakelite</td><td>1974</td><td>Drawer 01</td></tr>
+        <tr><td class="acc">1998.021</td><td>Train ticket, Kirkcaldy–Edinburgh</td><td>Cardboard</td><td>1983</td><td>Drawer 02</td></tr>
+        <tr><td class="acc">1999.003</td><td>A brass key that opens nothing</td><td>Brass</td><td>1961</td><td>Drawer 03</td></tr>
+        <tr><td class="acc">2001.007</td><td>A pencil stub, 11 mm</td><td>Cedar, graphite</td><td>1994</td><td>Drawer 04</td></tr>
+        <tr><td class="acc">2003.019</td><td>A green marble, swirled</td><td>Glass</td><td>1979</td><td>Drawer 05</td></tr>
+        <tr><td class="acc">2004.002</td><td>A red crown bottle cap</td><td>Steel, lacquer</td><td>1988</td><td>Drawer 06</td></tr>
+        <tr><td class="acc">2006.011</td><td>A bent paperclip</td><td>Steel, nickel</td><td>1996</td><td>Drawer 07</td></tr>
+        <tr><td class="acc">2008.025</td><td>A dented silver thimble</td><td>Silver plate</td><td>1953</td><td>Drawer 08</td></tr>
+        <tr><td class="acc">2010.006</td><td>A bus transfer, two cents</td><td>Paper</td><td>1971</td><td>Drawer 09</td></tr>
+        <tr><td class="acc">2012.030</td><td>A fifty-yen coin</td><td>Cupronickel</td><td>1990</td><td>Drawer 10</td></tr>
+        <tr><td class="acc">2015.009</td><td>A rubber band, stretched</td><td>Rubber</td><td>2001</td><td>Drawer 11</td></tr>
+        <tr><td class="acc">2019.017</td><td>A used eight-pence stamp</td><td>Paper, gum</td><td>1968</td><td>Drawer 12</td></tr>
+        <tr><td class="acc">2020.004</td><td>A marble pencil sharpener</td><td>Cast iron</td><td>1948</td><td>Flat file A</td></tr>
+        <tr><td class="acc">2021.012</td><td>A school photograph, cropped</td><td>Gelatin print</td><td>1963</td><td>Flat file A</td></tr>
+        <tr><td class="acc">2021.013</td><td>A plastic dinosaur, green</td><td>Polystyrene</td><td>1987</td><td>Flat file A</td></tr>
+        <tr><td class="acc">2022.001</td><td>A hotel key, room 14</td><td>Brass, leather</td><td>1976</td><td>Flat file B</td></tr>
+        <tr><td class="acc">2022.002</td><td>A single white sock</td><td>Cotton</td><td>1999</td><td>Flat file B</td></tr>
+        <tr><td class="acc">2023.008</td><td>A raffle ticket, second prize</td><td>Paper</td><td>1959</td><td>Flat file B</td></tr>
+        <tr><td class="acc">2024.005</td><td>A cassette tape, unlabelled</td><td>Magnetic tape</td><td>1991</td><td>Flat file C</td></tr>
+        <tr><td class="acc">2025.003</td><td>A stone from a garden path</td><td>Granite</td><td>unknown</td><td>Flat file C</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="visit">
+  <h2>Visit</h2>
+  <div class="visit-grid">
+    <div class="visit-card">
+      <h3>Where</h3>
+      <p>3 Bellfoundry Lane<br>Margate CT9 1DG<br>Kent, England</p>
+      <p class="small">Two doors down from the old bell foundry, opposite the chippy. Look for the brass drawer in the window.</p>
+    </div>
+    <div class="visit-card">
+      <h3>When</h3>
+      <p>Thursday–Sunday<br>11:00–17:00</p>
+      <p class="small">Closed Monday–Wednesday for accessioning. Last entry 16:30. Open late on the first Friday.</p>
+    </div>
+    <div class="visit-card">
+      <h3>Admission</h3>
+      <p class="price">£4</p>
+      <p class="small">Under 16 free. Thursdays free for everyone. Volunteers get in for the price of a story.</p>
+    </div>
+    <div class="visit-card">
+      <h3>Donations</h3>
+      <p class="price">By appointment</p>
+      <p class="small">Bring the object and its story. We will write the card in your words and give you a copy.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="brand" style="font-size:19px;margin-bottom:6px">The <em>Archive</em> of Small Things</div>
+    <div>3 Bellfoundry Lane, Margate CT9 1DG · 01843 221 077</div>
+    <div>Thu–Sun 11:00–17:00 · Donations by appointment</div>
+  </div>
+  <div class="colophon">
+    Accession numbers are assigned in order of arrival and never reused. Drawer labels set in Courier New.
+    Object stories recorded verbatim. © 2011–2026 The Archive of Small Things. All small things reserved.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var OBJECTS=[
+    {n:'01',cat:'Buttons',name:'A single black coat button',acc:'1998.014',mat:'Bakelite',date:'1974',
+     story:'Found in the gutter on Karasuma-dori, Kyoto, in the rain. It is one of four; the coat it belonged to was probably thrown away years ago. The donor, a retired tailor, says it was his mother’s button and that he has been carrying it in his left pocket since 1974. He was sixty-one. He had never once tried to find the other three.'},
+    {n:'02',cat:'Tickets',name:'A train ticket stub',acc:'1998.021',mat:'Cardboard',date:'1983',
+     story:'Kirkcaldy to Edinburgh, 14 June 1983, second class, return, 2 pounds 40. The donor was nineteen and going to a job interview she did not get. She kept the stub in a book for forty years, then gave it to us on the day she retired from the same company that had refused her. She says the interview was the best thing that ever happened to her.'},
+    {n:'03',cat:'Keys',name:'A brass key that opens nothing',acc:'1999.003',mat:'Brass',date:'1961',
+     story:'The key is stamped 1961 and fits no lock in the building. The door it once opened was demolished in 1979 to make room for a car park. The donor’s father was the locksmith who cut it, and he cut a copy for every neighbour on the street. When the street was cleared, everyone kept a key. None of them ever threw it away. Nobody could explain why.'},
+    {n:'04',cat:'Pencils',name:'A pencil stub, eleven millimetres',acc:'2001.007',mat:'Cedar, graphite',date:'1994',
+     story:'It was used to fill in a crossword every morning for eleven years. The donor, a retired postmistress, kept it in her apron pocket. The graphite is worn to a flat nub and the paint is gone from one side. She says she never sharpened it because sharpening it would have made it shorter, and it was already as short as it could be.'},
+    {n:'05',cat:'Marbles',name:'A green marble, swirled',acc:'2003.019',mat:'Glass',date:'1979',
+     story:'Won at the school fair in 1979 by a boy who was seven. He played forty games and lost thirty-nine. The marble is glass, green with a white swirl, and it is heavier than it looks. He kept it in a jar with three others until the jar broke; this was the only one he found. The other three are still in the carpet somewhere in Aberdeen.'},
+    {n:'06',cat:'Bottle caps',name:'A red crown bottle cap',acc:'2004.002',mat:'Steel, lacquer',date:'1988',
+     story:'From a bottle of something the donor can no longer remember, opened on a pier in 1988. The cap is dented on one side and the red lacquer is faded to pink. It was kept because it was the last thing two friends touched before one of them moved to Canada. Neither has been back. The cap has been in a drawer in Leeds since 1991.'},
+    {n:'07',cat:'Paperclips',name:'A bent paperclip',acc:'2006.011',mat:'Steel, nickel',date:'1996',
+     story:'It held together a letter that was never sent. The letter was written in 1996 to a brother who had stopped answering the telephone. The clip was bent twice: once to close the letter, once to open it again, in 2004. The letter was then folded back up and put in a box. The box came to us with eleven other boxes. This was the only one with a clip.'},
+    {n:'08',cat:'Thimbles',name:'A dented silver thimble',acc:'2008.025',mat:'Silver plate',date:'1953',
+     story:'It belongs to a seamstress who worked in a factory in Dundee for thirty-one years. The dent is on the left side, where her thumb pressed. The thimble is stamped with a maker’s mark and the year 1953. She was given it by her mother, who was given it by hers. Three generations, one thimble. The factory closed in 1989. The thimble never did.'},
+    {n:'09',cat:'Transfers',name:'A bus transfer, two cents',acc:'2010.006',mat:'Paper',date:'1971',
+     story:'Melbourne, 1971, two cents, valid for one transfer within an hour. The donor was a student who rode the 250 bus every morning to a course he would drop after six weeks. The transfer is punched with a single hole. He says he kept it because it was the only proof that he had ever been that young and that certain about anything.'},
+    {n:'10',cat:'Coins',name:'A fifty-yen coin',acc:'2012.030',mat:'Cupronickel',date:'1990',
+     story:'Tossed into the fountain at the Kyoto station concourse in 1990, along with a wish the donor has never repeated aloud. The coin was fished out by a cleaner in 2012 and given to us, because he thought a museum of small things would be the only place it could go. The wish, he says, was for his sister to come home. She did, in 1994.'},
+    {n:'11',cat:'Rubber bands',name:'A rubber band, stretched',acc:'2015.009',mat:'Rubber',date:'2001',
+     story:'It held a bundle of asparagus together in a supermarket in 2001. The donor was a chef who took it off the bundle and put it in his pocket instead of throwing it away, for no reason he can now give. It has been stretched to twice its length and has lost its elasticity. He says it is the most useful object in the museum, because it is the only one that ever did a job.'},
+    {n:'12',cat:'Stamps',name:'A used eight-pence stamp',acc:'2019.017',mat:'Paper, gum',date:'1968',
+     story:'Queen Elizabeth II, eight pence, posted from a village hall in 1968. The stamp is cancelled with a wavy line and the date is barely legible. It came to us inside a envelope addressed to a man who died in 1971, still unopened. His daughter found it in a drawer. She could not open it, so she gave us the whole envelope, stamp and all, and asked us to keep it closed.'}
+  ];
+  var grid=document.getElementById('drawerGrid');
+  var openCount=0;
+
+  function drawerSVG(o){
+    return '<svg viewBox="0 0 200 118" aria-hidden="true">'+
+      '<rect x="4" y="4" width="192" height="110" fill="#b09a6a" stroke="#6e6252" stroke-width="2"/>'+
+      '<rect x="4" y="4" width="192" height="110" fill="none" stroke="#c9a227" stroke-width="1" opacity=".45"/>'+
+      '<rect x="58" y="16" width="84" height="30" fill="#f2ecd9" stroke="#6e6252"/>'+
+      '<text x="100" y="29" text-anchor="middle" font-family="Courier New, monospace" font-size="8" letter-spacing="1" fill="#1a1a1a">DRAWER '+o.n+'</text>'+
+      '<text x="100" y="40" text-anchor="middle" font-family="Courier New, monospace" font-size="7" letter-spacing=".5" fill="#6e6252">'+o.cat.toUpperCase()+'</text>'+
+      '<circle cx="100" cy="76" r="11" fill="#c9a227" stroke="#6e6252" stroke-width="2"/>'+
+      '<circle cx="100" cy="76" r="4" fill="#b09a6a"/>'+
+      '<path d="M89 76 h22 M100 65 v22" stroke="#6e6252" stroke-width="1"/>'+
+      '<rect x="16" y="14" width="26" height="4" fill="#6e6252" opacity=".45"/>'+
+      '<rect x="158" y="14" width="26" height="4" fill="#6e6252" opacity=".45"/>'+
+      '</svg>';
+  }
+
+  OBJECTS.forEach(function(o){
+    var d=document.createElement('article');
+    d.className='drawer';
+    d.setAttribute('data-n',o.n);
+    d.innerHTML=
+      '<div class="object">'+
+        '<p class="acc">'+o.acc+'</p>'+
+        '<h3>'+o.name+'</h3>'+
+        '<p class="spec">'+o.mat+' · '+o.date+'</p>'+
+        '<p class="story">'+o.story+'</p>'+
+      '</div>'+
+      '<div class="front">'+
+        '<div class="front-label"><span>Drawer '+o.n+' — '+o.cat+'</span><span class="num">'+o.acc+'</span></div>'+
+        drawerSVG(o)+
+      '</div>'+
+      '<button class="close-btn" type="button" aria-label="Close drawer '+o.n+'">×</button>';
+    d.addEventListener('click',function(e){
+      if(e.target.closest('.close-btn')){return;}
+      if(!d.classList.contains('open')){
+        d.classList.add('open');openCount++;
+      }
+    });
+    d.querySelector('.close-btn').addEventListener('click',function(e){
+      e.stopPropagation();d.classList.remove('open');openCount=Math.max(0,openCount-1);
+    });
+    grid.appendChild(d);
+  });
+
+  document.getElementById('closeAll').addEventListener('click',function(){
+    var all=grid.querySelectorAll('.drawer.open');
+    for(var i=0;i<all.length;i++){all[i].classList.remove('open');}
+    openCount=0;
+  });
+})();
+</script>
+</body>
+</html>

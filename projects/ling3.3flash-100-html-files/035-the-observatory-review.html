@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Observatory Review — A Science Journal for Amateurs</title>
+<style>
+:root{
+  --night:#141428; --panel:#1e1e38; --cream:#f2ecd9; --muted:#8a8aa0;
+  --gold:#c9a227; --nebula:#6b3a5c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--cream);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65;
+  background-image:linear-gradient(rgba(201,162,39,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(201,162,39,.05) 1px,transparent 1px);
+  background-size:30px 30px}
+.mono{font-family:'Courier New',Courier,monospace}
+a{color:var(--gold)}
+svg{max-width:100%;height:auto;display:block}
+
+.masthead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;padding:16px 26px;background:var(--panel);border-bottom:1px solid var(--gold)}
+.brand{font-size:25px;letter-spacing:.01em}
+.brand em{font-style:italic;color:var(--gold)}
+.mast-meta{font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:14px;font-family:'Courier New',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+nav a{color:var(--cream);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+nav a:hover{color:var(--gold);border-bottom-color:var(--gold)}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+h1{font-size:clamp(34px,5vw,62px);line-height:1.02;font-weight:400;letter-spacing:-.015em}
+h1 em{font-style:italic;color:var(--gold)}
+h2{font-size:12px;font-family:'Courier New',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--gold);padding-bottom:8px;margin:0 0 18px}
+h3{font-size:20px;font-weight:400;margin-bottom:6px}
+p{margin-bottom:13px}
+.small{font-size:14px;color:var(--muted)}
+.cta{display:inline-block;background:var(--gold);color:var(--night);padding:11px 20px;font-family:'Courier New',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;margin:0 8px 8px 0;font-weight:700}
+.cta:hover{background:var(--cream)}
+.cta.ghost{background:transparent;color:var(--cream);border:1px solid var(--gold)}
+.cta.ghost:hover{background:var(--gold);color:var(--night)}
+
+.hero{padding:40px 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.hero .kicker{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.hero .standfirst{font-size:18px;color:var(--muted);max-width:40ch;margin:16px 0 22px}
+.hero .meta{font-family:'Courier New',monospace;font-size:11.5px;line-height:2;color:var(--muted);margin-top:20px}
+.hero .meta b{color:var(--cream)}
+.hero-figure{background:var(--panel);border:1px solid var(--gold);padding:14px}
+.hero-figure figcaption{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.08em;color:var(--muted);margin-top:8px;text-align:center}
+
+section{padding:34px 0 10px}
+.issue-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.article{background:var(--panel);border:1px solid var(--nebula);padding:20px;border-top:3px solid var(--gold)}
+.article .no{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.article h3{font-size:21px;margin:6px 0 8px}
+.article .standfirst{font-style:italic;color:var(--muted);font-size:15px;margin:0 0 10px}
+.article .byline{font-family:'Courier New',monospace;font-size:11px;color:var(--gold)}
+
+.controls{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;margin-bottom:18px;background:var(--panel);border:1px solid var(--gold);padding:16px}
+.controls .field{flex:1 1 180px;min-width:0}
+.controls label{display:block;font-family:'Courier New',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.controls select{width:100%;padding:9px 10px;background:var(--night);color:var(--cream);border:1px solid var(--gold);font-family:'Courier New',monospace;font-size:13px}
+.hemi{display:flex;gap:6px}
+.hemi button{flex:1;padding:10px 14px;background:var(--night);color:var(--cream);border:1px solid var(--gold);font-family:'Courier New',monospace;font-size:12px;letter-spacing:.1em;cursor:pointer}
+.hemi button.active{background:var(--gold);color:var(--night);font-weight:700}
+.chart-box{background:var(--panel);border:1px solid var(--gold);padding:14px}
+.chart-box svg{width:100%;max-height:640px;margin:0 auto}
+.chart-note{margin-top:16px;background:var(--panel);border-left:3px solid var(--gold);padding:16px 18px;font-style:italic;font-size:16px;color:var(--cream)}
+.chart-note b{color:var(--gold);font-style:normal;font-family:'Courier New',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:6px}
+.visible-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.visible-list span{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.08em;border:1px solid var(--gold);color:var(--gold);padding:5px 10px;text-transform:uppercase}
+
+.instruments{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.instrument{background:var(--panel);border:1px solid var(--nebula);padding:18px}
+.instrument h3{font-size:18px;color:var(--gold)}
+.instrument .spec{font-family:'Courier New',monospace;font-size:11px;color:var(--muted);line-height:1.9;margin:8px 0}
+.instrument p{font-size:14px;margin:0}
+
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.plan{background:var(--panel);border:1px solid var(--gold);padding:20px;position:relative}
+.plan .price{font-size:34px;color:var(--gold);font-family:'Courier New',monospace;margin:6px 0}
+.plan .price small{font-size:13px;color:var(--muted)}
+.plan ul{list-style:none;font-size:14px;line-height:2}
+.plan li:before{content:"— ";color:var(--gold)}
+.plan .cta{margin-top:12px}
+
+footer{background:var(--panel);border-top:1px solid var(--gold);padding:26px;display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:30px}
+footer .brand{color:var(--cream);font-size:19px;margin-bottom:6px}
+footer .colophon{font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.05em;max-width:46ch;line-height:1.8}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:26px;padding-top:30px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .masthead{padding:14px 16px}
+  .brand{font-size:20px}
+  .controls{padding:12px}
+  .chart-note{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brand">The <em>Observatory</em> Review</div>
+  <div class="mast-meta">Vol. 14 · No. 3 · March 2026 · A science journal for amateurs</div>
+  <nav>
+    <a href="#issue">The Issue</a>
+    <a href="#charts">The Charts</a>
+    <a href="#instruments">The Instruments</a>
+    <a href="#subscribe">Subscribe</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kicker">No equations. No paywall. Just the sky, explained by people who look at it.</p>
+      <h1>The sky is <em>not</em> a screensaver.</h1>
+      <p class="standfirst">The Observatory Review is written by amateurs who have been up late. We publish three times a year, in print, on paper that survives the dew. Every issue comes with a chart you can fold and take outside.</p>
+      <a class="cta" href="#charts">Find a constellation</a>
+      <a class="cta ghost" href="#subscribe">Subscribe from £12</a>
+      <div class="meta">
+        <b>Published at the New Moon</b><br>
+        March 2026 · 64 pages · 40 pence post<br>
+        editor@observatoryreview.example
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <svg viewBox="0 0 420 340" role="img" aria-label="A blueprint orbit diagram with dimension lines">
+        <rect width="420" height="340" fill="#1e1e38"/>
+        <g stroke="#2a2a4c" stroke-width=".6">
+          <line x1="0" y1="60" x2="420" y2="60"/><line x1="0" y1="120" x2="420" y2="120"/>
+          <line x1="0" y1="180" x2="420" y2="180"/><line x1="0" y1="240" x2="420" y2="240"/>
+          <line x1="0" y1="300" x2="420" y2="300"/>
+          <line x1="60" y1="0" x2="60" y2="340"/><line x1="120" y1="0" x2="120" y2="340"/>
+          <line x1="180" y1="0" x2="180" y2="340"/><line x1="240" y1="0" x2="240" y2="340"/>
+          <line x1="300" y1="0" x2="300" y2="340"/><line x1="360" y1="0" x2="360" y2="340"/>
+        </g>
+        <ellipse cx="210" cy="170" rx="150" ry="88" fill="none" stroke="#c9a227" stroke-width="1.5"/>
+        <ellipse cx="210" cy="170" rx="96" ry="56" fill="none" stroke="#6b3a5c" stroke-width="1" stroke-dasharray="5 4"/>
+        <circle cx="210" cy="170" r="14" fill="#c9a227"/>
+        <circle cx="330" cy="130" r="7" fill="#f2ecd9"/>
+        <circle cx="120" cy="210" r="5" fill="#f2ecd9"/>
+        <line x1="210" y1="170" x2="330" y2="130" stroke="#c9a227" stroke-width=".8" stroke-dasharray="3 3"/>
+        <g font-family="Courier New, monospace" font-size="8" fill="#8a8aa0">
+          <text x="218" y="160">SUN</text>
+          <text x="338" y="128">PLANET</text>
+          <text x="112" y="222">MOON</text>
+        </g>
+        <g stroke="#6b3a5c" stroke-width="1" font-family="Courier New, monospace" font-size="8" fill="#6b3a5c">
+          <line x1="60" y1="300" x2="360" y2="300"/>
+          <line x1="60" y1="295" x2="60" y2="305"/><line x1="360" y1="295" x2="360" y2="305"/>
+          <text x="210" y="292" text-anchor="middle">300,000 KM · 1.3 LIGHT-SECONDS</text>
+        </g>
+        <g stroke="#c9a227" stroke-width="1" font-family="Courier New, monospace" font-size="8" fill="#c9a227">
+          <line x1="40" y1="80" x2="40" y2="260"/>
+          <line x1="35" y1="80" x2="45" y2="80"/><line x1="35" y1="260" x2="45" y2="260"/>
+          <text x="32" y="170" text-anchor="middle" transform="rotate(-90 32 170)">ORBITAL PLANE</text>
+        </g>
+        <text x="368" y="320" font-family="Courier New, monospace" font-size="8" fill="#c9a227">FIG. 1 — NOT TO SCALE</text>
+      </svg>
+      <figcaption>FIG. 1 — A ORBIT, DRAWN WITH A RULER AND A CERTAINTY WE DO NOT HAVE.</figcaption>
+    </figure>
+  </section>
+
+  <section id="issue">
+    <h2>The Issue — March 2026</h2>
+    <div class="issue-grid">
+      <article class="article">
+        <div class="no">Article 01 · Essay</div>
+        <h3>The Case for Looking Badly</h3>
+        <p class="standfirst">Your eye is not a camera. It is a muscle, and it gets better with practice.</p>
+        <p>Nobody sees the Orion Nebula the first time. They see a smudge, and they are disappointed, and they go inside. The second time they see a cloud. The tenth time they see a structure. The eye learns the sky the way a hand learns a piano: slowly, and then all at once.</p>
+        <div class="byline">By Dr. Nell Hartley, who has been looking since 1974</div>
+      </article>
+      <article class="article">
+        <div class="no">Article 02 · Field Guide</div>
+        <h3>A Field Guide to the Southern Cross</h3>
+        <p class="standfirst">Four stars, two pointers, one dark cloud, and a thousand years of navigation.</p>
+        <p>The Cross is small, and it is not the only cross in the sky, and the sky is full of false friends. This guide tells you how to tell them apart, and why the dark patch beside it is the most important object in the southern sky.</p>
+        <div class="byline">By Tomas Reyes, sailor, Christchurch</div>
+      </article>
+      <article class="article">
+        <div class="no">Article 03 · Equipment</div>
+        <h3>The Telescope That Fits in a Coat Pocket</h3>
+        <p class="standfirst">Ten by fifty binoculars will show you more than Galileo ever saw. Here is why.</p>
+        <p>A small telescope is a compromise. A pair of binoculars is not. They are wide, they are bright, they are cheap, and they show you the Pleiades the way they actually are: a swarm, not a sprinkle.</p>
+        <div class="byline">By June Okonkwo, who owns four pairs</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="charts">
+    <h2>The Charts — Constellation Finder</h2>
+    <p class="small" style="margin-bottom:16px">Choose a month and a hemisphere. The chart draws the whole sky; the constellations visible that month are picked out in gold, and the note tells you what is worth staying up for.</p>
+    <div class="controls">
+      <div class="field">
+        <label for="monthSel">Month</label>
+        <select id="monthSel"></select>
+      </div>
+      <div class="field">
+        <label>Hemisphere</label>
+        <div class="hemi" id="hemiBtns">
+          <button type="button" data-hemi="N" class="active">North · N</button>
+          <button type="button" data-hemi="S">South · S</button>
+        </div>
+      </div>
+    </div>
+    <div class="chart-box" id="chartBox"></div>
+    <div class="chart-note" id="chartNote"></div>
+    <div class="visible-list" id="visibleList"></div>
+  </section>
+
+  <section id="instruments">
+    <h2>The Instruments — A Column on Amateur Telescopes</h2>
+    <div class="instruments">
+      <div class="instrument">
+        <h3>The 1962 Unitron</h3>
+        <div class="spec">APO 66 mm · f/10 · 660 mm focal<br>Mount: brass equatorial, 1962<br>Eyepieces: 25 mm, 12 mm, 6 mm<br>Weight: 4.1 kg</div>
+        <p>Bought at a jumble sale in Leeds for £14. The optics are better than they have any right to be. The mount is a sculpture that happens to hold a tube.</p>
+      </div>
+      <div class="instrument">
+        <h3>The 1978 Celestron</h3>
+        <div class="spec">Schmidt–Cassegrain 203 mm · f/10<br>Mount: motorised, single drive<br>Eyepieces: 32 mm, 18 mm, 9 mm<br>Weight: 11.3 kg</div>
+        <p>It has been in the family since 1978 and it has been repaired twice. The motor works, the clock does not, and the tube has a dent from a car park in 1994.</p>
+      </div>
+      <div class="instrument">
+        <h3>The 2019 Dobsonian</h3>
+        <div class="spec">Newtonian 305 mm · f/4.9<br>Mount: Dobsonian, no motor<br>Eyepieces: 30 mm, 14 mm, 7 mm<br>Weight: 24 kg</div>
+        <p>Too big to lift alone, too bright to be legal in the city, and the best thing we own. The neighbours have learned to ask before they use it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="subscribe">
+    <h2>Subscribe</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Print</h3>
+        <div class="price">£24 <small>/ year</small></div>
+        <ul>
+          <li>Three issues, post paid</li>
+          <li>Fold-out chart in every issue</li>
+          <li>Paper that survives the dew</li>
+          <li>No emails, ever</li>
+        </ul>
+        <a class="cta" href="#subscribe">Take the print</a>
+      </div>
+      <div class="plan">
+        <h3>Digital</h3>
+        <div class="price">£12 <small>/ year</small></div>
+        <ul>
+          <li>All three issues, as PDF</li>
+          <li>Charts at full size</li>
+          <li>Archive back to 2012</li>
+          <li>Read on a phone, outside</li>
+        </ul>
+        <a class="cta" href="#subscribe">Take the digital</a>
+      </div>
+      <div class="plan">
+        <h3>Patron</h3>
+        <div class="price">£60 <small>/ year</small></div>
+        <ul>
+          <li>Print and digital</li>
+          <li>Your name in the colophon</li>
+          <li>A hand-drawn chart, posted</li>
+          <li>The warm feeling</li>
+        </ul>
+        <a class="cta" href="#subscribe">Become a patron</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div>
+    <div class="brand">The <em>Observatory</em> Review</div>
+    <div>12 Meridian Walk, Edinburgh EH9 2BX · +44 131 555 0142</div>
+    <div>Published at the new moon, three times a year</div>
+  </div>
+  <div class="colophon">
+    Set in Georgia and Courier New. Charts are drawn to no scale and to a high standard of optimism.
+    © 2012–2026 The Observatory Review. All stars reserved.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var MONTHNAMES=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var CONSTELLATIONS=[
+    {name:'Taurus',hemi:'both',months:[10,11,12,1],cx:140,cy:120,s:1.3,
+     stars:[[50,40],[20,15],[80,20],[35,65],[60,75],[25,75]],lines:[[0,1],[0,2],[0,3],[3,4],[3,5]]},
+    {name:'Cygnus',hemi:'both',months:[6,7,8,9,10],cx:300,cy:100,s:1.3,
+     stars:[[50,5],[50,35],[50,65],[20,35],[80,35],[50,95]],lines:[[0,1],[1,2],[3,1],[1,4],[2,5]]},
+    {name:'Gemini',hemi:'both',months:[12,1,2,3],cx:460,cy:120,s:1.3,
+     stars:[[35,15],[65,20],[25,45],[75,50],[15,80],[85,85]],lines:[[0,1],[0,2],[1,3],[2,4],[3,5],[0,3]]},
+    {name:'Cassiopeia',hemi:'N',months:[1,2,3,4,5,6,7,8,9,10,11,12],cx:110,cy:280,s:1.3,
+     stars:[[10,30],[30,60],[50,25],[70,65],[90,35]],lines:[[0,1],[1,2],[2,3],[3,4]]},
+    {name:'Orion',hemi:'both',months:[11,12,1,2],cx:300,cy:280,s:1.5,
+     stars:[[30,10],[70,8],[42,42],[52,44],[62,46],[34,78],[76,80]],lines:[[0,1],[0,2],[1,4],[2,3],[3,4],[2,5],[4,6],[5,6]]},
+    {name:'Scorpius',hemi:'both',months:[6,7,8],cx:470,cy:280,s:1.3,
+     stars:[[20,10],[30,30],[40,50],[50,70],[65,80],[80,70],[85,50],[70,40],[50,35]],lines:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,2]]},
+    {name:'Crux',hemi:'S',months:[2,3,4,5,6,7,8],cx:170,cy:430,s:1.3,
+     stars:[[50,10],[50,90],[15,50],[85,50]],lines:[[0,1],[2,3]]},
+    {name:'Lyra',hemi:'both',months:[5,6,7,8,9],cx:320,cy:430,s:1.1,
+     stars:[[40,15],[55,40],[75,35],[65,70],[45,60]],lines:[[0,1],[1,2],[2,3],[3,4],[4,1]]},
+    {name:'Sagittarius',hemi:'both',months:[6,7,8,9],cx:470,cy:430,s:1.3,
+     stars:[[20,20],[50,10],[70,45],[45,75],[15,65],[85,80]],lines:[[0,1],[1,2],[2,3],[3,4],[4,0],[2,5]]},
+    {name:'Centaurus',hemi:'S',months:[3,4,5,6,7,8],cx:140,cy:520,s:1.1,
+     stars:[[20,20],[50,10],[70,45],[45,75],[15,65],[85,80]],lines:[[0,1],[1,2],[2,3],[3,4],[4,0],[2,5]]},
+    {name:'Ursa Major',hemi:'N',months:[2,3,4,5,6,7,8,9,10,11,12],cx:460,cy:520,s:1.2,
+     stars:[[10,20],[30,30],[50,40],[70,50],[65,80],[45,70],[25,60]],lines:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0],[6,3]]},
+    {name:'Carina',hemi:'S',months:[1,2,3,4,5],cx:300,cy:540,s:1.0,
+     stars:[[30,20],[55,35],[75,25],[65,60],[40,55]],lines:[[0,1],[1,2],[2,3],[3,4],[4,0]]}
+  ];
+  var NOTES={
+    N:['Orion is overhead by ten. The belt is the three stars in a row; the sword hangs below it, and the fuzzy middle of the sword is the Orion Nebula, a stellar nursery 1,344 light-years away. Look up, look long.',
+      'Gemini is high and Leo is rising in the east. The Twins are two bright stars side by side; Leo’s backwards question mark is the sickle, and the dot at its bottom is Regulus, the little king.',
+      'Leo is at its best. Find the sickle, then follow the curve of the tail to the east. The Lion is upside down in the sky, which is why nobody ever draws it right.',
+      'Leo is setting and the summer constellations are not yet up. This is the gap month. The best thing to see is the Beehive Cluster in Cancer, a faint smudge that is a thousand suns.',
+      'Lyra is rising in the east and Cygnus is following it. Vega is the fifth-brightest star in the night sky. Find it first, then the rest of the summer triangle will follow.',
+      'Cygnus is overhead and Lyra is beside it. The Milky Way runs between them. The best thing to see is the Double Cluster in Perseus, two star clouds side by side, visible in any binoculars.',
+      'The Summer Triangle — Vega, Deneb, Altair — is the whole sky now. Scorpius is low in the south and its brightest star, Antares, is red. The Scorpion’s tail curls up to the left.',
+      'Scorpius and Sagittarius are at their best in the south. The Teapot is the shape to find: a kettle with a handle, a spout, and a lid. The Milky Way pours out of the spout.',
+      'The Summer Triangle is west and the Pegasus Square is east. The Square is four stars that make a field. Below it, the Andromeda Galaxy is a smudge that is a thousand billion stars.',
+      'Pegasus is overhead and Cassiopeia is north. The Great Square is the anchor of the autumn sky. Andromeda is the furthest thing you can see with your eyes: 2.5 million light-years.',
+      'Orion is rising in the east and Taurus is above it. The Pleiades, the Seven Sisters, are the tiny cluster in Taurus’s shoulder. Count them. Most people see six; some see seven.',
+      'Orion is up and Gemini is following. The Geminid meteor shower peaks on the 14th, and the best time is after midnight. One a minute, if the sky is dark and you are patient.'],
+    S:['Crux is low in the south and Centaurus is beside it. The Pointers are the two bright stars that point at the Cross. The Coalsack is the dark patch beside it, a cloud of dust shaped like a bag.',
+      'Crux is rising and Carina is high. Canopus is the second-brightest star in the night sky and it is in Carina, low in the south-east. The False Cross is nearby and it is not the Cross.',
+      'Crux is at its best and Centaurus is high. Alpha Centauri is the closest star to the Sun, 4.37 light-years away. It is the third-brightest star in the sky and it is a double.',
+      'Crux is setting and the winter constellations are coming. Orion is in the north and he looks like a man standing on his head, which is how he looks from here. The sword is still the sword.',
+      'Scorpius is rising in the east and Sagittarius is behind it. The Teapot is the shape to find. The Milky Way runs through it, and the dark patch in the spout is the Pipe Nebula.',
+      'Scorpius is at its best and the Southern Cross is in the south-west. The Pointers are still pointing. The best thing to see is the Orion Nebula, a morning object that looks better before dawn.',
+      'The winter sky is the best sky. Orion is high in the north, Canopus is low in the south, and the Milky Way is a river across the middle. The Carina Nebula is a pink cloud 8,500 light-years away.',
+      'Orion is in the east before dawn and Taurus is behind him. The Pleiades are the tiny cluster in his shoulder. The best thing to see is the zodiacal light, a faint cone in the west after sunset.',
+      'The spring sky is here. Crux is low and Centaurus is setting. The best thing to see is the Large Magellanic Cloud, a small galaxy in the south, 160,000 light-years away.',
+      'Crux is gone and the Long Night is coming. The best thing to see is the Small Magellanic Cloud, a faint smudge in the south, and the globular cluster 47 Tucanae, a million stars in a ball.',
+      'The summer constellations are rising. Crux is in the south-east before dawn and the Pointers are pointing. The best thing to see is the zodiacal light, a faint cone in the east before sunrise.',
+      'The summer sky is here and the Geminids peak on the 14th. The best time is after midnight. One a minute, if the sky is dark and you are patient. The radiant is in Gemini, low in the north.']
+  };
+  var month=3,hemi='N';
+  var monthSel=document.getElementById('monthSel');
+  var chartBox=document.getElementById('chartBox');
+  var chartNote=document.getElementById('chartNote');
+  var visibleList=document.getElementById('visibleList');
+  var hemiBtns=document.getElementById('hemiBtns');
+
+  MONTHNAMES.forEach(function(n,i){
+    var o=document.createElement('option');
+    o.value=i+1;o.textContent=n;
+    monthSel.appendChild(o);
+  });
+  monthSel.value='3';
+  monthSel.addEventListener('change',function(){month=parseInt(this.value,10);draw();});
+  hemiBtns.addEventListener('click',function(e){
+    var b=e.target.closest('button');
+    if(!b){return;}
+    hemi=b.getAttribute('data-hemi');
+    var all=hemiBtns.querySelectorAll('button');
+    for(var i=0;i<all.length;i++){all[i].classList.toggle('active',all[i]===b);}
+    draw();
+  });
+
+  function isVisible(c){
+    return c.months.indexOf(month)>=0 && (c.hemi===hemi || c.hemi==='both');
+  }
+
+  function draw(){
+    var s='<svg viewBox="0 0 600 600" role="img" aria-label="Sky chart for '+MONTHNAMES[month-1]+', '+(hemi==='N'?'northern':'southern')+' hemisphere">';
+    var x,y;
+    for(x=0;x<=600;x+=30){s+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="600" stroke="#2a2a4c" stroke-width=".6"/>';}
+    for(y=0;y<=600;y+=30){s+='<line x1="0" y1="'+y+'" x2="600" y2="'+y+'" stroke="#2a2a4c" stroke-width=".6"/>';}
+    s+='<circle cx="300" cy="300" r="272" fill="none" stroke="#c9a227" stroke-width="1.5"/>';
+    s+='<circle cx="300" cy="300" r="180" fill="none" stroke="#3a3a5c" stroke-width="1" stroke-dasharray="4 4"/>';
+    s+='<circle cx="300" cy="300" r="90" fill="none" stroke="#3a3a5c" stroke-width="1" stroke-dasharray="4 4"/>';
+    s+='<line x1="300" y1="28" x2="300" y2="572" stroke="#3a3a5c" stroke-width="1" stroke-dasharray="4 4"/>';
+    s+='<line x1="28" y1="300" x2="572" y2="300" stroke="#3a3a5c" stroke-width="1" stroke-dasharray="4 4"/>';
+    s+='<g font-family="Courier New, monospace" font-size="11" fill="#8a8aa0">';
+    s+='<text x="300" y="20" text-anchor="middle">N</text>';
+    s+='<text x="300" y="594" text-anchor="middle">S</text>';
+    s+='<text x="12" y="304">E</text>';
+    s+='<text x="580" y="304">W</text>';
+    s+='</g>';
+    var visNames=[];
+    CONSTELLATIONS.forEach(function(c){
+      var vis=isVisible(c);
+      var col=vis?'#c9a227':'#4a4a6c';
+      var op=vis?1:.4;
+      var pts=c.stars.map(function(p){return [c.cx+(p[0]-50)*c.s,c.cy+(p[1]-50)*c.s];});
+      s+='<g opacity="'+op+'">';
+      c.lines.forEach(function(l){
+        s+='<line x1="'+pts[l[0]][0].toFixed(1)+'" y1="'+pts[l[0]][1].toFixed(1)+'" x2="'+pts[l[1]][0].toFixed(1)+'" y2="'+pts[l[1]][1].toFixed(1)+'" stroke="'+col+'" stroke-width="'+(vis?1.7:1)+'"/>';
+      });
+      pts.forEach(function(p){
+        s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(vis?3.4:2.1)+'" fill="'+col+'"/>';
+      });
+      if(vis){
+        visNames.push(c.name);
+        s+='<text x="'+c.cx+'" y="'+(c.cy+52*c.s).toFixed(1)+'" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#c9a227" letter-spacing="1">'+c.name.toUpperCase()+'</text>';
+      }
+      s+='</g>';
+    });
+    s+='<g font-family="Courier New, monospace">';
+    s+='<rect x="20" y="20" width="210" height="56" fill="#1e1e38" stroke="#c9a227" stroke-width="1"/>';
+    s+='<text x="30" y="37" font-size="8" fill="#8a8aa0">THE OBSERVATORY REVIEW</text>';
+    s+='<text x="30" y="51" font-size="9" fill="#c9a227">PLATE 07 · SKY CHART</text>';
+    s+='<text x="30" y="66" font-size="9" fill="#f2ecd9">'+MONTHNAMES[month-1].toUpperCase()+' · '+(hemi==='N'?'NORTH':'SOUTH')+' · SCALE 1:∞</text>';
+    s+='</g>';
+    s+='<g stroke="#6b3a5c" stroke-width="1" font-family="Courier New, monospace" font-size="8" fill="#6b3a5c">';
+    s+='<line x1="40" y1="590" x2="200" y2="590"/>';
+    s+='<line x1="40" y1="585" x2="40" y2="595"/><line x1="200" y1="585" x2="200" y2="595"/>';
+    s+='<text x="120" y="582" text-anchor="middle">160° OF SKY</text>';
+    s+='</g>';
+    s+='</svg>';
+    chartBox.innerHTML=s;
+    chartNote.innerHTML='<b>Best this month — '+MONTHNAMES[month-1]+', '+(hemi==='N'?'north':'south')+'</b>'+NOTES[hemi][month-1];
+    visibleList.innerHTML=visNames.length?visNames.map(function(n){return '<span>'+n+'</span>';}).join(''):'<span>No charted constellations this month</span>';
+  }
+
+  draw();
+})();
+</script>
+</body>
+</html>

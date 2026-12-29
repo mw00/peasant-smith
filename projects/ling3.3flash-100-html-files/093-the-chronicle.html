@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Chronicle of the Last Block</title>
+<style>
+:root{
+  --paper:#f0e9d8; --panel:#e6ddc8; --ink:#1a1a1a; --muted:#6e7b85;
+  --red:#b5342c; --dusk:#2d3e4a; --line:#c9bda4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.mono{font-family:'Courier New',Courier,monospace}
+#scrollbar{position:fixed;top:0;left:0;height:4px;background:var(--red);width:0;z-index:50}
+.masthead{border-bottom:3px double var(--ink);padding:16px 0 14px}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.brand{font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.brand small{display:block;font-size:10px;letter-spacing:.2em;color:var(--muted);margin-top:2px}
+nav a{font-family:'Courier New',monospace;font-size:13px;color:var(--dusk);text-decoration:none;margin-left:18px;border-bottom:1px solid transparent;padding-bottom:2px}
+nav a:hover{border-bottom-color:var(--red)}
+.hero{padding:44px 0 32px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.08;font-weight:normal;color:var(--ink)}
+.lede{font-size:19px;color:var(--muted);max-width:46ch;margin:16px 0 24px}
+.cta{display:inline-block;background:var(--red);color:var(--paper);font-family:'Courier New',monospace;font-size:13px;letter-spacing:.08em;padding:12px 22px;text-decoration:none;border:1px solid var(--red)}
+.cta:hover{background:var(--dusk);border-color:var(--dusk)}
+.cta.alt{background:transparent;color:var(--dusk);border-color:var(--dusk);margin-left:10px}
+.herofigure svg{width:100%;height:auto;display:block}
+section{border-top:1px solid var(--line);padding:42px 0}
+h2{font-size:30px;font-weight:normal;color:var(--ink);margin-bottom:6px}
+h2 .no{font-family:'Courier New',monospace;font-size:13px;color:var(--red);letter-spacing:.18em;display:block;margin-bottom:6px}
+.sub{color:var(--muted);max-width:70ch;margin-bottom:24px}
+.prose p{margin-bottom:16px;max-width:70ch}
+.prose p:first-of-type::first-letter{font-size:52px;line-height:1;float:left;padding:4px 8px 0 0;color:var(--red)}
+/* chapters */
+.chapters{display:grid;grid-template-columns:290px 1fr;gap:30px;align-items:start}
+.chapnav{position:sticky;top:16px}
+.chapprogress{font-family:'Courier New',monospace;font-size:12px;color:var(--muted);letter-spacing:.08em;margin-bottom:10px}
+.chapbar{height:4px;background:var(--panel);margin-bottom:16px}
+.chapbar i{display:block;height:100%;background:var(--red);width:8%}
+.chaplist{list-style:none;border-left:2px solid var(--line)}
+.chaplist li{border-left:2px solid transparent;margin-left:-2px}
+.chaplist button{display:block;width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:8px 12px;font-family:Georgia,serif;font-size:15px;color:var(--ink);border-left:2px solid transparent;margin-left:-2px;line-height:1.35}
+.chaplist button .cn{font-family:'Courier New',monospace;font-size:11px;color:var(--muted);display:block;letter-spacing:.08em}
+.chaplist button:hover{background:var(--panel)}
+.chaplist li.on button{border-left-color:var(--red);background:var(--panel);color:var(--red)}
+.chaplist li.on .cn{color:var(--red)}
+.chapter{background:var(--panel);border:1px solid var(--line);padding:34px 36px;min-height:420px}
+.chapter .chdate{font-family:'Courier New',monospace;font-size:13px;color:var(--red);letter-spacing:.14em;display:block;margin-bottom:8px}
+.chapter h3{font-size:32px;font-weight:normal;color:var(--ink);margin-bottom:18px;line-height:1.15}
+.chapter .chbody p{margin-bottom:16px}
+.chapter .chnote{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-style:italic;color:var(--muted);font-size:16px}
+.chapter .chnote b{font-style:normal;font-family:'Courier New',monospace;font-size:11px;letter-spacing:.12em;color:var(--dusk);display:block;margin-bottom:4px}
+/* people table */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.12em;text-align:left;color:var(--muted);border-bottom:2px solid var(--ink);padding:8px 10px;font-weight:normal}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.mono{font-size:13px;color:var(--dusk)}
+tr:hover td{background:var(--panel)}
+/* epilogue */
+.epilogue{background:var(--dusk);color:var(--paper);padding:44px 0}
+.epilogue h2{color:var(--paper)}
+.epilogue .no{color:#c9a227}
+.epilogue p{max-width:70ch;margin-bottom:14px;color:#d8dde0}
+.epilogue .sig{font-style:italic;color:#c9a227;margin-top:18px}
+footer{border-top:3px double var(--ink);margin-top:0;padding:26px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+footer .mono{font-size:12px}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .chapters{grid-template-columns:1fr}
+  .chapnav{position:static}
+  .chaplist{display:grid;grid-template-columns:1fr 1fr;border-left:none}
+  .chaplist li{margin:0}
+  .chaplist button{border-left:2px solid transparent;margin:0}
+  .chaplist li.on button{border-left-color:var(--red)}
+  .chapter{padding:24px 20px}
+  nav a{margin-left:0;margin-right:16px}
+}
+</style>
+</head>
+<body>
+<div id="scrollbar" aria-hidden="true"></div>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Chronicle<small>Of the last block · Kell Street · 2025</small></div>
+    <nav>
+      <a href="#block">The Block</a>
+      <a href="#chapters">The Chapters</a>
+      <a href="#people">The People</a>
+      <a href="#epilogue">The Epilogue</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>One block. Twelve months. Twelve chapters.</h1>
+      <p class="lede">The block bounded by Kell Street, Tanner's Row, and the old canal was built in 1889 and is to be demolished in January 2026. This is its final year, told in twelve chapters — one for each month it was still standing.</p>
+      <a class="cta" href="#chapters">Begin Chapter One</a>
+      <a class="cta alt" href="#block">The history first</a>
+    </div>
+    <div class="herofigure" aria-label="Map of the block">
+      <svg viewBox="0 0 520 360" role="img" aria-label="The last block">
+        <rect x="0" y="0" width="520" height="360" fill="#e6ddc8"/>
+        <rect x="20" y="20" width="480" height="320" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>
+        <g fill="#e6ddc8" stroke="#6e7b85">
+          <rect x="40" y="60" width="150" height="120"/>
+          <rect x="210" y="60" width="150" height="120"/>
+          <rect x="380" y="60" width="100" height="120"/>
+          <rect x="40" y="200" width="150" height="100"/>
+          <rect x="210" y="200" width="150" height="100"/>
+          <rect x="380" y="200" width="100" height="100"/>
+        </g>
+        <g font-family="Courier New, monospace" font-size="10" fill="#4a4642">
+          <text x="52" y="82">No. 1</text><text x="52" y="120">No. 3</text><text x="52" y="158">No. 5</text>
+          <text x="222" y="82">No. 7</text><text x="222" y="120">No. 9</text><text x="222" y="158">No. 11</text>
+          <text x="392" y="82">No. 13</text><text x="392" y="120">No. 15</text><text x="392" y="158">No. 17</text>
+          <text x="52" y="222">No. 2</text><text x="52" y="260">No. 4</text><text x="52" y="288">No. 6</text>
+          <text x="222" y="222">No. 8</text><text x="222" y="260">No. 10</text><text x="222" y="288">No. 12</text>
+          <text x="392" y="222">No. 14</text><text x="392" y="260">No. 16</text><text x="392" y="288">No. 18</text>
+        </g>
+        <line x1="200" y1="20" x2="200" y2="340" stroke="#b5342c" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="206" y="36" font-family="Courier New, monospace" font-size="10" fill="#b5342c">KELL STREET</text>
+        <line x1="20" y1="188" x2="500" y2="188" stroke="#2d4a6b" stroke-width="8" opacity="0.5"/>
+        <text x="30" y="196" font-family="Courier New, monospace" font-size="9" fill="#2d4a6b">THE OLD CANAL — FILLED 1954</text>
+        <circle cx="470" cy="320" r="10" fill="#4a6b3a"/>
+        <text x="348" y="334" font-family="Courier New, monospace" font-size="9" fill="#4a6b3a">THE FIG TREE · No. 20 &amp; 22</text>
+        <line x1="188" y1="338" x2="188" y2="324" stroke="#4a2d1d" stroke-width="3"/>
+        <circle cx="188" cy="320" r="6" fill="#c9a227"/>
+        <text x="176" y="334" text-anchor="end" font-family="Courier New, monospace" font-size="9" fill="#6e7b85">THE LAMP, GAS, STILL LIT</text>
+        <rect x="430" y="30" width="60" height="24" fill="#2d3e4a"/>
+        <text x="436" y="46" font-family="Courier New, monospace" font-size="9" fill="#f0e9d8">ST ALDHELM</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<section id="block">
+  <div class="wrap">
+    <h2><span class="no">01 — THE BLOCK</span>Built 1889. Condemned 2025.</h2>
+    <div class="prose">
+      <p>The block was built in 1889 by a builder named Josiah Kell, who named the street after himself and then went bankrupt before he could number the houses properly. That is why the numbers run odd on the north side and even on the south, and why No. 22 stands where a terrace should have been: it was a shop, then a chapel, then a piano shop, and it never did get a proper number.</p>
+      <p>For 136 years the block held a dairy, a key-cutting shop, a surgery, a school for infants, a church hall, and forty-one flats above them. It was not handsome. It was not listed. It was, by the measure that matters, alive: every door had a name on the bell, and every name had a person who answered it.</p>
+      <p>In March 2025 the city served the first notice. The block is to come down in January 2026 to make way for a bypass and a car park with a roof. The Chronicle is the record of the twelve months in between — written from the pavement, with the permission of everyone still living there, and of one person who no longer is.</p>
+    </div>
+  </div>
+</section>
+
+<section id="chapters">
+  <div class="wrap">
+    <h2><span class="no">02 — THE CHAPTERS</span>The twelve months</h2>
+    <p class="sub">Click a chapter to read it. The bar above the list tracks how far through the year you have read; the red bar at the very top of the page tracks where you are on the page itself.</p>
+    <div class="chapters">
+      <div class="chapnav">
+        <div class="chapprogress" id="chapProgress">CHAPTER 1 OF 12 · JANUARY</div>
+        <div class="chapbar"><i id="chapBar"></i></div>
+        <ul class="chaplist" id="chapList"></ul>
+      </div>
+      <article class="chapter" id="chapterBody">
+        <span class="chdate" id="chDate"></span>
+        <h3 id="chTitle"></h3>
+        <div class="chbody" id="chText"></div>
+        <div class="chnote"><b>EDITOR'S NOTE</b><span id="chNote"></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="people">
+  <div class="wrap">
+    <h2><span class="no">03 — THE PEOPLE</span>Eight of the forty-one</h2>
+    <p class="sub">The residents who agreed to be recorded, and the chapter in which each first appears. Forty-one names are in the full register, kept at the presbytery.</p>
+    <table>
+      <thead><tr><th>Name</th><th>Address</th><th>Occupation</th><th>First appears</th></tr></thead>
+      <tbody>
+        <tr><td>Edie Marsh</td><td class="mono">No. 14 Kell Street</td><td>Retired schoolteacher, 71</td><td class="mono">Ch. 2 — February</td></tr>
+        <tr><td>Tom Ackroyd</td><td class="mono">No. 22 Kell Street</td><td>Piano tuner, 58</td><td class="mono">Ch. 5 — May</td></tr>
+        <tr><td>Agnes Vo</td><td class="mono">No. 7 Kell Street</td><td>Key cutter, 64</td><td class="mono">Ch. 8 — August</td></tr>
+        <tr><td>Fr. Michael Byrne</td><td class="mono">St. Aldhelm's presbytery</td><td>Parish priest, 49</td><td class="mono">Ch. 6 — June</td></tr>
+        <tr><td>Rosa Iqbal</td><td class="mono">No. 3 Tanner's Row</td><td>Shopkeeper, 39</td><td class="mono">Ch. 3 — March</td></tr>
+        <tr><td>Harold "Nugget" Pye</td><td class="mono">No. 1 Kell Street</td><td>Milkman, retired, 82</td><td class="mono">Ch. 3 — March</td></tr>
+        <tr><td>Dr. Lena Farkas</td><td class="mono">No. 9 Kell Street</td><td>General practitioner, 44</td><td class="mono">Ch. 9 — September</td></tr>
+        <tr><td>Samuel Okafor</td><td class="mono">No. 11 Kell Street</td><td>Photographer, 31</td><td class="mono">Ch. 4 — April</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="epilogue" class="epilogue">
+  <div class="wrap">
+    <h2><span class="no">04 — THE EPILOGUE</span>What the block left behind</h2>
+    <p>The door of No. 14 came down on a Thursday in January 2026, wrapped in a blanket, carried by four men who had never met, and stored in the church hall at St. Aldhelm's. The brass plate still reads 14. The key still fits the lock, though there is nothing on the other side of it now but a bypass and a car park with a roof.</p>
+    <p>Edie Marsh keeps the door in her living room, standing upright against the wall where the piano used to be. She says a door is only a door if it opens onto something. She is wrong about that, or she is right about it in a way that the rest of us cannot manage yet. Every evening she takes down the plate, polishes it, and puts it back.</p>
+    <p class="sig">— The Chronicle, Vol. XII, completed 31 December 2025. Printed on the last sheet of the Tanner's Row press.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>The Chronicle of the Last Block · Printed at 3 Tanner's Row, Northhaven · Edition of 200</div>
+    <div class="mono">© 2025–2026 The Chronicle · Set in Georgia · All residents photographed with permission</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var CHAPTERS=[
+{n:1,title:'The Surveyor\u2019s Nail',date:'JANUARY 2025',text:[
+'The nail appeared on a Tuesday, in the gutter outside No. 14, and it was not the first one. Edie Marsh found it because she drops a coin every morning and bends down for it like a woman who has been bending down for seventy-one years. The nail was driven into the paving stone at an angle, and its head was stamped with a number: 4471.',
+'She showed it to Nugget Pye, who had delivered milk to that door for forty years and knew every stone in the gutter by its wobble. He said the council had been out with the theodolite the week before, and he said it the way other men say a diagnosis. By the end of the month there were nine nails in the gutter, each with a number, and the numbers, if you wrote them down, made a line.',
+'The Chronicle begins here, with a line of numbers in a gutter, because that is where the block\u2019s last year actually started. Not with the letter. Not with the notice. With a nail.'],
+note:'The nine nails are now in the church hall, in a glass case that used to hold the collection plate.'},
+{n:2,title:'The Letter with the Blue Border',date:'FEBRUARY 2025',text:[
+'The letter arrived at No. 14 on a Wednesday, addressed to the occupier, which is a phrase that has ruined more lives than any insult. It had a blue border, which is how the city says important things, and it said that the block bounded by Kell Street, Tanner\u2019s Row, and the old canal was to be acquired for a bypass and a car park with a roof.',
+'Edie read it twice, then read the blue border again, as if the border were the part that mattered. She had taught forty years at the infants\u2019 school two doors down, and she had seen the same blue border on the letters that went home with the children who were leaving. She put the letter in the drawer with the good cutlery, because that is where she put things she had not decided about yet.',
+'By the end of the week every door on the block had one. Forty-one letters, forty-one blue borders, one street. Rosa Iqbal read hers in the shop with the door open, so the street could read it too.'],
+note:'The blue border is the city\u2019s own. The Chronicle has reproduced it exactly, including the error in the block number.'},
+{n:3,title:'The Last Delivery',date:'MARCH 2025',text:[
+'The milk came at seven, as it had since 1911, and on the first of March it came in a bottle with a paper cap and a note tied round the neck with string. The note said: LAST ROUND. NUGGET. 40 YEARS. THANK YOU. It was signed, which Nugget Pye had never done in forty years, and the street noticed.',
+'He walked the round with the Chronicle\u2019s editor behind him, and at every door he did the thing he had always done: he put the bottle in the slot, he took the empties, he left a chalk mark on the step. At No. 22 he knocked, because Tom Ackroyd was awake at seven and had been since 1987, and he said, I am not going to be late for you again, and went home.',
+'The dairy closed the same week. The empty bottles went back on the truck with the others, and the truck went away, and the street stood in the morning light with no milk on any step, which is a thing you cannot photograph properly, because it is the absence of a thing you never knew was there.'],
+note:'Nugget Pye\u2019s float, a three-wheeled Model T, is in the transport museum. It still smells of milk. The museum says this is the paint.'},
+{n:4,title:'The Photograph',date:'APRIL 2025',text:[
+'Samuel Okafor, who had grown up at No. 11 and left at nineteen and come back at thirty, set up a camera on a tripod in the middle of Kell Street on the first Sunday of April, and asked everyone to stand where they stood. Not where they looked best. Where they stood.',
+'The photograph took four hours. Four hours, because every time he looked through the viewfinder someone\u2019s mother would call them in for tea, and someone would come out with the tea, and the tea would be drunk on the step, and the photograph would have to be made again. He made it again eleven times. The eleventh one is the one in the church hall.',
+'He printed it at a metre wide and pinned it in the shop window, and the street stood in front of it and pointed at itself. Agnes Vo said, I look taller in the winter. Rosa Iqbal said, I have grown into my mother\u2019s face. Edie Marsh said nothing, and looked at the door of No. 14 for a long time, and then she said, It is a good door. It has held.'],
+note:'The eleventh photograph is reproduced in the church hall at full size. The first ten are in the bin, and the bin is in the photograph, and Samuel left it there.'},
+{n:5,title:'The Piano in the Window',date:'MAY 2025',text:[
+'Tom Ackroyd had tuned pianos for forty-one years, and the piano in the window of No. 22 had been his. It was a 1924 upright, walnut, with a crack in the soundboard that he had never fixed because the crack was part of the note, and he had written FREE PIANO on a sheet of brown paper and pinned it to the closed lid.',
+'The street did not take it. For six weeks the piano stood in the window with its brown paper and its crack, and the street walked past it the way a congregation walks past an open grave. Tom said the piano was not for the street. The piano was for whoever came last.',
+'On the last Sunday of May a woman from the bypass contractor came to look at it, with a clipboard, and she said her mother had played a piano like it in a village she could not name. She took it. Tom tuned it in the living room of No. 22 for the last time, in the afternoon, with the window open, and the street heard the one note with the crack in it, and nobody who heard it has ever forgotten it.'],
+note:'The piano is in a village in the Trent valley. It is played every day. The crack is wider now, and the note is better.'},
+{n:6,title:'The Wedding on the Pavement',date:'JUNE 2025',text:[
+'The wedding was not planned for the pavement. It was planned for the register office, which is what register offices are for, but the register office was closed for a week for a funeral, and the bride\u2019s grandmother, who was 94 and had no time for a week, said, do it on the street, and so they did.',
+'Father Michael Byrne came out of St. Aldhelm\u2019s in his stole and read the banns to a street that had read its own banns for 136 years. Rosa Iqbal brought the pastelles from the shop. Edie Marsh brought the good cutlery out of the drawer with the blue letter in it, because the good cutlery was for occasions, and this was one. Nugget Pye, who was not asked but was never not asked, carried the ring in a thimble.',
+'They were married at four in the afternoon, in the middle of Kell Street, between No. 14 and No. 16, and the only thing that went wrong was the photograph, because Samuel Okafor was crying and he is a professional. The couple asked the street to sign the register. Forty-one people signed it. The street signed it.'],
+note:'The register is at the presbytery. The thimble is at the church hall. The pastelles were gone in nine minutes, which Rosa had predicted.'},
+{n:7,title:'The Heat',date:'JULY 2025',text:[
+'The heat came on the fourteenth of July and stayed for nine days, and the block did what blocks do in a heatwave, which is to become a single animal with forty-one mouths. The doors stood open. The steps became seats. The fig tree in the yard behind No. 20, which was older than the street and would outlive it, dropped its fruit in the night, and in the morning the street was eating figs off the paving stones like a country that had been waiting for this.',
+'Dr. Lena Farkas knocked on every door with a thermometer and a list, the way doctors do, and found that the block ran two degrees cooler than the street outside it, because of the fig tree and the thick walls and the fact that nobody in the block had ever heard of air conditioning and did not intend to start.',
+'The Chronicle has no photograph of the fig tree, because the fig tree does not photograph. It has a drawing, by Tom Ackroyd\u2019s daughter, who is a surveyor, and the drawing is accurate to the centimetre, which is the only way she knows how to draw.'],
+note:'The fig tree is to be transplanted, according to the bypass plans, to a roundabout. The street has a name for the roundabout. It is not printable.'},
+{n:8,title:'The Key Cutters',date:'AUGUST 2025',text:[
+'Agnes Vo had cut keys at No. 7 for thirty-eight years, and she had a drawer of keys that nobody had ever come back for, which is the same as a drawer of doors that nobody had ever opened. There were 412 of them. She knew what each one opened, or had opened, and she could tell you the street and the year and sometimes the argument.',
+'She closed the shop on the last Saturday of August. The street came to watch, because you do not watch a key cutter close without standing close, and she gave each of them a key from the drawer, and told them what it opened. Edie Marsh got the key to the church hall, which she had never needed, because she had the key to the church hall. Tom Ackroyd got a key to nothing, which he said was his favourite kind.',
+'She kept one key. She did not say what it opened. She said, I will tell you in the epilogue, and then she said, I will not, and the street laughed, because the epilogue was not written yet, and because Agnes Vo had been keeping that sentence for thirty-eight years.'],
+note:'The drawer of 412 keys is in the church hall, in a glass case with a label that says DO NOT ASK WHAT THEY OPEN. Agnes Vo cut the label herself.'},
+{n:9,title:'The School Run',date:'SEPTEMBER 2025',text:[
+'The infants\u2019 school had been at No. 5 since 1904, and it had taught every child on the block for as long as there had been children on the block, which was a way of saying that it had taught the street itself, one generation at a time, and that the street had passed the test.',
+'The last day of term was the first of September. Dr. Lena Farkas, who had been delivered by the school\u2019s last headmistress and had in turn delivered two of the children now in the school, stood at the gate with the other parents and watched the children come out with their books under their arms, and she counted them, and the number was eleven, and the number had been forty in 1985.',
+'Edie Marsh, who had taught forty years at that school and had retired from it in 2019 and had never once been back, stood at the gate too, on the wrong side of it, which is a thing that has no name. She said the school had taught her the only thing she knew how to teach, which was to stand at the gate and count them, and to be glad, and to be sorry, in that order.'],
+note:'The school bell is in the church hall. It is rung at the top of every hour, and the street has not yet got used to it, and does not want to.'},
+{n:10,title:'The Auction',date:'OCTOBER 2025',text:[
+'The contents of No. 7 were auctioned in the church hall on the third of October, because Agnes Vo had closed and because the city had a date for everything now, and the street came and sat in the pews and watched its own life go under the hammer in the order of the rooms: the kitchen, the parlour, the workshop, the drawer.',
+'The drawer of keys did not go under the hammer. Agnes Vo had left it out, and the auctioneer, who had been a choirboy at St. Aldhelm\u2019s, had the grace to pretend he had not noticed. The 1924 upright from No. 22 went to the woman from the bypass contractor for £1,400, and Tom Ackroyd stood up and said the number of the note, which was 4471, and everyone understood, because the nail in the gutter had been stamped with it too.',
+'Edie Marsh bought the blue letter. It was the last lot, and it had no reserve, and she paid £5 for it, which was what the good cutlery had cost in 1974. She put it back in the drawer with the good cutlery, and she closed the drawer, and the sale was over.'],
+note:'The auctioneer\u2019s book is at the presbytery. The blue letter is back in the drawer with the good cutlery. The drawer is empty now, except for the letter, and the cutlery, and one key.'},
+{n:11,title:'The Last Light',date:'NOVEMBER 2025',text:[
+'The gas lamp at the corner of Kell Street and Tanner\u2019s Row had been lit since 1889, by a man who came at dusk with a ladder and a taper, and he had been doing it for sixty years, and he came at dusk on the last day of November and lit it for the last time, and the street stood in the dark and watched the flame come up.',
+'He was 88. He said the lamp had never gone out, not once, not in the war, not in the flood of 1954, not in the winter of 1963 when the gas was off for three days and he had carried a paraffin lamp up the ladder and the flame had gone up the ladder with him. He said a lamp is a promise, and a promise is a thing you keep even when nobody is watching, and then he came down the ladder and put it away.',
+'The street stood in the dark for a moment, and then the door of No. 14 opened, and Edie Marsh came out with a candle, and the candle was the last light on the block that night, and it was the same flame, or it would have been, if a flame were a thing that could be the same.'],
+note:'The ladder is in the church hall. The taper is in the drawer with the good cutlery. The lamp is still lit. The city could not bear to be the one to put it out, and neither could the Chronicle.'},
+{n:12,title:'The Door',date:'DECEMBER 2025',text:[
+'The last day of the block was the thirty-first of December, and the street spent it the way it had spent every evening of its life, which was on the steps, in the cold, with the doors open and the kettle on and no plan at all. Edie Marsh brought the good cutlery out of the drawer, and the blue letter, and the one key that Agnes Vo had kept, and she put the key in the door of No. 14 and turned it, and the door opened onto nothing, because there was nothing left to open onto.',
+'She stood in the doorway for a long time. The street stood behind her. Samuel Okafor was there with the camera, and he did not take the photograph, because some photographs are not for the church hall. Tom Ackroyd was there, and he had brought the 1924 upright\u2019s soundboard, which he had taken off the piano before it went, and he held it up to the door like a shield, and the crack in it made a note in the wind, and it was the note with the crack in it, and it was the last note of the block.',
+'The door came down on a Thursday in January, wrapped in a blanket, carried by four men who had never met. The street was there, because the street was always there. And the Chronicle ends where it began, with a line of numbers in a gutter, and a door that opens onto nothing, and a street that is still standing, in the only way that matters.'],
+note:'The door is in Edie Marsh\u2019s living room, against the wall where the piano used to be. The key fits. She has never tried it. She is going to.'}
+];
+var current=0;
+function $(s){return document.querySelector(s)}
+function renderList(){
+  var host=$('#chapList');host.innerHTML='';
+  CHAPTERS.forEach(function(c,i){
+    var li=document.createElement('li');
+    if(i===current)li.className='on';
+    var b=document.createElement('button');
+    b.type='button';
+    b.innerHTML='<span class="cn">CHAPTER '+c.n+' · '+c.date.split(' ')[0]+'</span>'+c.title;
+    b.addEventListener('click',function(){load(i)});
+    li.appendChild(b);host.appendChild(li);
+  });
+}
+function load(i){
+  current=i;
+  var c=CHAPTERS[i];
+  $('#chDate').textContent='CHAPTER '+c.n+' OF 12 · '+c.date;
+  $('#chTitle').textContent=c.title;
+  var html='';
+  c.text.forEach(function(p){html+='<p>'+p+'</p>'});
+  $('#chText').innerHTML=html;
+  $('#chNote').textContent=c.note;
+  $('#chapProgress').textContent='CHAPTER '+c.n+' OF 12 · '+c.date.split(' ')[0];
+  $('#chapBar').style.width=((i+1)/CHAPTERS.length*100)+'%';
+  renderList();
+}
+window.addEventListener('scroll',function(){
+  var h=document.documentElement;
+  var max=h.scrollHeight-h.clientHeight;
+  var pct=max>0?(h.scrollTop/max*100):0;
+  $('#scrollbar').style.width=pct+'%';
+},{passive:true});
+load(0);
+})();
+</script>
+</body>
+</html>

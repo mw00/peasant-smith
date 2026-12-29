@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marginalia — The Review of Books Nobody Reads</title>
+<style>
+:root{
+  --base:#f2ecd9;--panel:#e8e0cc;--ink:#1a1a1a;--muted:#6e7b85;
+  --red:#b5342c;--pencil:#4a6b3a;--line:#c9c0a8;--dark:#1a1a1a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden}
+a{color:var(--red);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.masthead{border-bottom:3px double var(--ink);padding:22px 0 12px;text-align:center}
+.masthead .brand{font-size:clamp(42px,7vw,74px);font-weight:700;letter-spacing:-.01em;line-height:1}
+.masthead .meta{font-family:'Courier New',Courier,monospace;font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:.14em;text-transform:uppercase}
+.masthead .meta b{color:var(--red);font-weight:400}
+.masthead .tools{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin-top:12px}
+.nav{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font-family:'Courier New',Courier,monospace;font-size:12px;text-transform:uppercase;letter-spacing:.14em;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:8px 0;margin-top:12px}
+.nav a{color:var(--ink)}
+.nav a:hover{color:var(--red);text-decoration:none}
+.switch{display:inline-flex;align-items:center;gap:10px;font-family:'Courier New',Courier,monospace;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);cursor:pointer;user-select:none}
+.switch input{position:absolute;opacity:0;width:0;height:0}
+.switch .track{width:44px;height:22px;border:1px solid var(--ink);border-radius:12px;position:relative;background:var(--panel);transition:background .2s}
+.switch .track::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:transform .2s,background .2s}
+.switch input:checked+.track{background:var(--pencil)}
+.switch input:checked+.track::after{transform:translateX(22px);background:var(--base)}
+.switch input:focus-visible+.track{outline:2px solid var(--red);outline-offset:2px}
+.hero{padding:38px 0 28px;border-bottom:1px solid var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.05;max-width:16ch}
+.hero .standfirst{font-size:18px;color:var(--muted);margin-top:14px;max-width:60ch;font-style:italic}
+.hero .book svg{width:100%;max-width:360px;height:auto;display:block;margin:0 auto}
+section{padding:44px 0;border-bottom:1px solid var(--ink)}
+.kicker{font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+h2{font-size:clamp(26px,4vw,38px);line-height:1.1;margin-bottom:16px}
+h3{font-size:19px;margin-bottom:6px}
+.lede{color:var(--muted);max-width:68ch}
+.toc{width:100%;border-collapse:collapse;font-family:'Courier New',Courier,monospace;font-size:13.5px;margin-top:18px}
+.toc td{padding:8px 6px;border-bottom:1px dashed var(--line)}
+.toc td.pg{text-align:right;color:var(--red);width:60px}
+.toc td.pg::after{content:'';display:block}
+.review-grid{display:grid;grid-template-columns:1fr 196px;gap:26px;margin-top:22px;align-items:start}
+.reviews-main{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.review{border-top:2px solid var(--ink);padding-top:12px;break-inside:avoid}
+.review .r-title{font-size:20px;line-height:1.2;margin-bottom:4px}
+.review .r-by{font-family:'Courier New',Courier,monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
+.review .r-quote{border-left:3px solid var(--red);padding:4px 0 4px 12px;font-style:italic;font-size:15px;margin-bottom:10px;color:var(--ink)}
+.review p{font-size:13.5px;margin-bottom:10px;color:var(--ink)}
+.review p.dim{color:var(--muted)}
+.gutter{border-left:1px solid var(--line);padding-left:18px;display:flex;flex-direction:column;gap:14px}
+.gutter .g-head{font-family:'Courier New',Courier,monospace;font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--pencil);margin-bottom:2px}
+.note{border:0;background:var(--panel);text-align:left;padding:10px 12px;font-family:'Courier New',Courier,monospace;font-size:11.5px;line-height:1.65;color:var(--pencil);cursor:pointer;transform:rotate(-.6deg);border-left:2px solid var(--pencil);transition:transform .15s,box-shadow .15s}
+.note:nth-child(odd){transform:rotate(.5deg)}
+.note:hover,.note:focus,.note.open,.note.active{transform:rotate(0) scale(1.02);box-shadow:2px 3px 0 rgba(26,26,26,.12);outline:none}
+.note .full{display:none;margin-top:8px;color:var(--ink);border-top:1px dashed var(--pencil);padding-top:8px}
+.note:hover .full,.note:focus .full,.note.open .full,.note.active .full{display:block}
+.note .num{color:var(--red);font-weight:700}
+.margin-controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:20px}
+.btn{display:inline-block;background:var(--red);color:var(--base);border:0;font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:11px 20px;cursor:pointer}
+.btn:hover{background:var(--dark)}
+.btn:disabled{opacity:.5;cursor:wait}
+.margin-note-text{font-family:'Courier New',Courier,monospace;font-size:12px;color:var(--muted);max-width:52ch;line-height:1.8}
+.stockists{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;margin-top:18px;font-size:13px}
+.stockist{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed var(--line);padding:8px 0}
+.stockist .city{font-family:'Courier New',Courier,monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;white-space:nowrap}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.plan{border:1px solid var(--ink);background:var(--panel);padding:18px;text-align:center}
+.plan .p-name{font-weight:700;font-size:18px}
+.plan .p-price{font-family:'Courier New',Courier,monospace;font-size:26px;color:var(--red);margin:8px 0}
+.plan .p-desc{font-size:13px;color:var(--muted)}
+footer{border-top:3px double var(--ink);padding:28px 0 44px;margin-top:8px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-family:'Courier New',Courier,monospace;font-size:11px;color:var(--muted);letter-spacing:.06em}
+body.no-margin .review-grid{grid-template-columns:1fr}
+body.no-margin .gutter{display:none}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero .book svg{max-width:280px}
+  .reviews-main{grid-template-columns:1fr 1fr}
+  .review-grid{grid-template-columns:1fr}
+  .gutter{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:14px;flex-direction:row;flex-wrap:wrap}
+  .gutter .g-head{width:100%}
+  .note{flex:1 1 200px}
+}
+@media(max-width:560px){
+  .reviews-main,.plans,.stockists{grid-template-columns:1fr}
+  .wrap{padding:0 14px}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">Marginalia</div>
+    <div class="meta">Issue No. 7 · <b>Winter 2026</b> · The Review of Books Nobody Reads · €6 · Printed on the margin</div>
+    <div class="tools">
+      <label class="switch"><input type="checkbox" id="marginToggle" checked><span class="track"></span> Pencil margin</label>
+    </div>
+  </div>
+  <nav class="nav">
+    <a href="#issue">The Issue</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#margin">The Margin</a>
+    <a href="#stockists">Stockists</a>
+    <a href="#subscribe">Subscribe</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker">Editor's Letter</div>
+          <h1>The margin is the review.</h1>
+          <p class="standfirst">Every review in this issue was written in the margin of the book it reviews. What you read below is the book; what you read in the gutter is the review. The margins are not a supplement. They are the point.</p>
+        </div>
+        <div class="book">
+          <svg viewBox="0 0 340 240" role="img" aria-label="An open book with pencil marginalia in the outer margin">
+            <path d="M20 46 L160 22 L160 214 L20 226 Z" fill="#f7f2e2" stroke="#1a1a1a" stroke-width="2"/>
+            <path d="M160 22 L300 46 L300 226 L160 214 Z" fill="#f2ecd9" stroke="#1a1a1a" stroke-width="2"/>
+            <line x1="160" y1="22" x2="160" y2="214" stroke="#1a1a1a" stroke-width="2"/>
+            <g stroke="#6e7b85" stroke-width="2" opacity="0.7">
+              <line x1="34" y1="60" x2="146" y2="46"/><line x1="34" y1="80" x2="146" y2="66"/><line x1="34" y1="100" x2="146" y2="86"/><line x1="34" y1="120" x2="146" y2="106"/><line x1="34" y1="140" x2="146" y2="126"/><line x1="34" y1="160" x2="146" y2="146"/><line x1="34" y1="180" x2="146" y2="166"/><line x1="34" y1="200" x2="146" y2="186"/>
+              <line x1="174" y1="46" x2="286" y2="60"/><line x1="174" y1="66" x2="286" y2="80"/><line x1="174" y1="86" x2="286" y2="100"/><line x1="174" y1="106" x2="286" y2="120"/><line x1="174" y1="126" x2="286" y2="140"/><line x1="174" y1="146" x2="286" y2="160"/><line x1="174" y1="166" x2="286" y2="180"/><line x1="174" y1="186" x2="286" y2="200"/>
+            </g>
+            <ellipse cx="230" cy="100" rx="52" ry="14" fill="none" stroke="#b5342c" stroke-width="2.5" transform="rotate(-4 230 100)"/>
+            <g stroke="#4a6b3a" stroke-width="2" stroke-linecap="round">
+              <line x1="306" y1="70" x2="330" y2="66"/><line x1="306" y1="86" x2="330" y2="84"/><line x1="306" y1="102" x2="330" y2="104"/>
+              <line x1="306" y1="150" x2="330" y2="146"/><line x1="306" y1="166" x2="330" y2="168"/>
+            </g>
+            <path d="M306 118 q10 -6 18 2 q-8 8 -18 4" fill="none" stroke="#4a6b3a" stroke-width="2"/>
+            <path d="M300 132 l16 10" stroke="#b5342c" stroke-width="2"/>
+            <path d="M312 138 l6 2 l-2 -6" fill="none" stroke="#b5342c" stroke-width="2"/>
+            <text x="306" y="52" font-family="'Courier New',Courier,monospace" font-size="10" fill="#4a6b3a">p. 14</text>
+            <text x="306" y="222" font-family="'Courier New',Courier,monospace" font-size="10" fill="#b5342c">see also</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <section id="issue">
+      <div class="kicker">The Issue</div>
+      <h2>Table of contents, with page numbers, as promised.</h2>
+      <table class="toc">
+        <tr><td>The Margin Is the Review — editor's letter</td><td class="pg">2</td></tr>
+        <tr><td>The Cartographer's Daughter — H. Marchetti</td><td class="pg">6</td></tr>
+        <tr><td>A Field Guide to Forgetting — A. Okonkwo</td><td class="pg">14</td></tr>
+        <tr><td>The Quiet Alphabet — J. Lindqvist</td><td class="pg">22</td></tr>
+        <tr><td>Winter Accounts — P. Devi</td><td class="pg">30</td></tr>
+        <tr><td>The Stockists — where to find us</td><td class="pg">38</td></tr>
+        <tr><td>Subscribe — three plans, one margin</td><td class="pg">40</td></tr>
+      </table>
+    </section>
+
+    <section id="reviews">
+      <div class="kicker">Reviews · Four Books, Four Margins</div>
+      <h2>The books are on the left. The review is in the gutter.</h2>
+      <div class="review-grid">
+        <div class="reviews-main">
+          <article class="review">
+            <div class="r-title">The Cartographer's Daughter</div>
+            <div class="r-by">Ines Vollmer · reviewed by H. Marchetti</div>
+            <div class="r-quote">"A novel that reads like a map of somewhere that never was, drawn by someone who refused to be found."</div>
+            <p>Vollmer's daughter inherits her father's atlas and none of his certainty. The coast she draws from memory is wrong, and the novel is the wrongness, held up to the light.</p>
+            <p class="dim">412 pages. Translated from the Spanish by A. Reyes. Published by Editorial Norte, Buenos Aires, 2025.</p>
+          </article>
+          <article class="review">
+            <div class="r-title">A Field Guide to Forgetting</div>
+            <div class="r-by">Tomas Reeve · reviewed by A. Okonkwo</div>
+            <div class="r-quote">"Reeve has written a book about memory that cannot remember its own title, and it is the most honest thing of the year."</div>
+            <p>Each chapter is a species of forgetting, catalogued with the patience of a naturalist. The index, somehow, forgets the page numbers.</p>
+            <p class="dim">288 pages. Published by Harbour Books, Dublin, 2026. The index is 3 pages of see also.</p>
+          </article>
+          <article class="review">
+            <div class="r-title">The Quiet Alphabet</div>
+            <div class="r-by">Marguerite Sene · reviewed by J. Lindqvist</div>
+            <div class="r-quote">"Twenty-six letters, twenty-six small disasters, and not one of them shouts."</div>
+            <p>Sene gives each letter of the alphabet a chapter and a misfortune. Q gets four pages. The rest get one. It is the best allocation of space in recent fiction.</p>
+            <p class="dim">192 pages. Published by Les Éditions du Bord, Marseille, 2025. Translated by the author.</p>
+          </article>
+          <article class="review">
+            <div class="r-title">Winter Accounts</div>
+            <div class="r-by">Aldous Finch · reviewed by P. Devi</div>
+            <div class="r-quote">"Finch counts everything except the things that matter, which is the whole subject."</div>
+            <p>An accountant's ledger becomes a memoir when the entries stop balancing. The last page is blank. The second-to-last lists 1,400 items. That is the review.</p>
+            <p class="dim">336 pages. Published by The Northern Press, Edinburgh, 2026. Price £14.99, paperback.</p>
+          </article>
+        </div>
+        <aside class="gutter" id="gutter">
+          <div class="g-head">The Margin · Pencil</div>
+          <button class="note" id="note-1" type="button"><span class="num">p. 14</span> — the map is upside down. deliberate? I think yes.<span class="full">The cartographer's daughter draws the coast from memory. On page 14 the coast is upside down, and the novel never corrects it. I asked the author. She said the daughter would have known. That is the whole review, and it is a good one.</span></button>
+          <button class="note" id="note-2" type="button"><span class="num">the index</span> — 3 pages of "see also". see also: see also.<span class="full">Reeve's index has 212 entries and not one page number. Every entry is see also. I counted. It is the only index I have ever read twice, and the second reading was better.</span></button>
+          <button class="note" id="note-3" type="button"><span class="num">letter Q</span> — gets 4 pages. Q. Four. The others get one.<span class="full">Sene gives Q four pages because, she writes, "Q is the only letter that asks a question and refuses to wait for the answer." The book is better for it. The other letters are jealous, and the jealousy is also the book.</span></button>
+          <button class="note" id="note-4" type="button"><span class="num">last page</span> — blank. the second-to-last is not. that is the review.<span class="full">Winter Accounts ends on a blank page. The page before it lists 1,400 items. The blank page is the only honest one, and it is the one I will remember. I have underlined nothing. There is nothing to underline.</span></button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="margin">
+      <div class="kicker">The Margin · Interactive</div>
+      <h2>Read the margin, or hide it and read the books alone.</h2>
+      <p class="lede">The pencil column is the review. Toggle it off to read the four books as their publishers meant them to be read — which is to say, without a single honest sentence. Toggle it on, then press "read the margin" and we will walk you through every note in order.</p>
+      <div class="margin-controls">
+        <label class="switch"><input type="checkbox" id="marginToggle2" checked><span class="track"></span> Pencil margin</label>
+        <button class="btn" id="readMargin" type="button">Read the margin</button>
+      </div>
+      <p class="margin-note-text" style="margin-top:16px">Every annotation is hoverable and expands to a full note. On a phone, tap a note to open it. The margin is set in pencil green, Courier New, at a slight angle, because that is how it was written.</p>
+    </section>
+
+    <section id="stockists">
+      <div class="kicker">Stockists</div>
+      <h2>Six bookshops that carry it. The rest should.</h2>
+      <div class="stockists">
+        <div class="stockist"><span>The Last Chapter</span><span class="city">Lisbon</span></div>
+        <div class="stockist"><span>Press &amp; Paragraph</span><span class="city">Paris</span></div>
+        <div class="stockist"><span>The Marginalia Bookshop</span><span class="city">Norwich</span></div>
+        <div class="stockist"><span>Buick &amp; Bindery</span><span class="city">Melbourne</span></div>
+        <div class="stockist"><span>The Appendix</span><span class="city">Vancouver</span></div>
+        <div class="stockist"><span>Librería Margen</span><span class="city">Madrid</span></div>
+      </div>
+      <p class="lede" style="margin-top:16px">The Last Chapter, 14 Rua do Norte, Lisbon. Press &amp; Paragraph, 22 Rue des Écoles, Paris. The Marginalia Bookshop, 8 Elm Hill, Norwich. Buick &amp; Bindery, 101 Gertrude Street, Melbourne. The Appendix, 312 West Pender Street, Vancouver. Librería Margen, 7 Calle del Olmo, Madrid.</p>
+    </section>
+
+    <section id="subscribe">
+      <div class="kicker">Subscribe</div>
+      <h2>Three plans. One margin. No ads, ever.</h2>
+      <div class="plans">
+        <div class="plan"><div class="p-name">Single Issue</div><div class="p-price">€6</div><div class="p-desc">Issue No. 7, Winter 2026, posted flat, read in the margin.</div></div>
+        <div class="plan"><div class="p-name">Quarterly</div><div class="p-price">€22</div><div class="p-desc">Four issues, one per season, the pencil column included.</div></div>
+        <div class="plan"><div class="p-name">Annual</div><div class="p-price">€80</div><div class="p-desc">Twelve issues, the archive, and your name in the colophon.</div></div>
+      </div>
+      <p class="lede" style="margin-top:16px">Write to subscriptions@marginalia.example with your plan and your address. We reply by post, because we are a print review and we are not in a hurry.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Marginalia · Issue No. 7 · Winter 2026 · The Review of Books Nobody Reads</span>
+    <span>Set in Georgia and Courier New · Printed on the margin · €6</span>
+    <span>© 2026 Marginalia Review Ltd · All margins reserved</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var toggles=[document.getElementById('marginToggle'),document.getElementById('marginToggle2')];
+  var readBtn=document.getElementById('readMargin');
+  var notes=[document.getElementById('note-1'),document.getElementById('note-2'),document.getElementById('note-3'),document.getElementById('note-4')];
+  var touring=false;
+
+  function setMargin(on){
+    document.body.classList.toggle('no-margin',!on);
+    toggles.forEach(function(t){t.checked=on;});
+  }
+  toggles.forEach(function(t){
+    t.addEventListener('change',function(){setMargin(t.checked);});
+  });
+  notes.forEach(function(n){
+    n.addEventListener('click',function(){n.classList.toggle('open');});
+  });
+  readBtn.addEventListener('click',function(){
+    if(touring){return;}
+    touring=true;
+    readBtn.disabled=true;
+    readBtn.textContent='Reading the margin…';
+    setMargin(true);
+    var i=0;
+    function step(){
+      if(i>0){notes[i-1].classList.remove('active');notes[i-1].classList.remove('open');}
+      if(i>=notes.length){
+        touring=false;
+        readBtn.disabled=false;
+        readBtn.textContent='Read the margin';
+        document.getElementById('margin').scrollIntoView({behavior:'smooth'});
+        return;
+      }
+      var n=notes[i];
+      n.classList.add('active');
+      n.classList.add('open');
+      n.scrollIntoView({behavior:'smooth',block:'center'});
+      i++;
+      setTimeout(step,2000);
+    }
+    step();
+  });
+})();
+</script>
+</body>
+</html>

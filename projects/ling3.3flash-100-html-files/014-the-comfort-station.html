@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Comfort Station — Four Grilled-Cheese Trucks, Austin</title>
+<style>
+:root{
+  --base:#d9b98a; --panel:#c9a876; --panel2:#bfa06a; --line:#b08f5c; --deep:#a8895a;
+  --ink:#23201c; --muted:#5a4a34; --muted2:#8a7a60;
+  --ketchup:#c1443c; --ketchup2:#9c2f26; --mustard:#e0a458;
+  --paper:#faf6ec; --paperline:#d8cdb8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--base); color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif;
+  line-height:1.7; overflow-x:clip; overflow-wrap:break-word;
+}
+svg{display:block;max-width:100%;height:auto}
+svg text{font-family:'Courier New',Courier,monospace}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+a{color:var(--ketchup2)}
+.masthead{background:var(--ink);border-bottom:4px solid var(--ketchup)}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;padding-top:14px;padding-bottom:12px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:1.1rem;letter-spacing:.5px;text-transform:uppercase;color:var(--paper);text-decoration:none}
+.brand span{color:var(--mustard)}
+.brandMark{width:18px;height:24px;flex:none}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto}
+nav a{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:#c9a876;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover{color:var(--paper);border-bottom-color:var(--mustard)}
+.hero{padding:64px 0 56px;border-bottom:1px solid var(--line);
+  background-image:repeating-linear-gradient(0deg,rgba(193,68,60,0.05) 0 24px,transparent 24px 48px),repeating-linear-gradient(90deg,rgba(193,68,60,0.05) 0 24px,transparent 24px 48px);
+}
+.hero h1{font-family:Arial,Helvetica,sans-serif;font-weight:bold;text-transform:uppercase;font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.02;letter-spacing:-1px;max-width:20ch}
+.hl{background:var(--mustard);color:var(--ink);padding:0 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero .sub{margin-top:22px;max-width:54ch;color:var(--muted);font-size:1.05rem}
+.hero .cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font-family:'Courier New',Courier,monospace;font-size:.88rem;background:var(--ketchup);color:var(--paper);border:1px solid var(--ketchup);padding:12px 22px;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn:hover{background:var(--ketchup2);border-color:var(--ketchup2)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.ticketGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.ticket{background:var(--paper);position:relative;padding:18px 14px 16px;box-shadow:3px 3px 0 rgba(35,32,28,0.12)}
+.ticket .tNo{font-family:'Courier New',Courier,monospace;font-size:.66rem;color:var(--ketchup2);letter-spacing:1px}
+.ticket .tName{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:1.02rem;text-transform:uppercase;margin:6px 0 4px;line-height:1.15}
+.ticket .tTag{font-size:.8rem;color:var(--muted);font-style:italic;line-height:1.45}
+.perf{position:absolute;left:0;width:100%;height:10px;display:block}
+.perf.top{top:-9px}
+.perf.bottom{bottom:-9px}
+section{padding:78px 0;border-bottom:1px solid var(--line)}
+h2{font-family:Arial,Helvetica,sans-serif;font-weight:bold;text-transform:uppercase;letter-spacing:-.5px;font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.1;margin-bottom:14px}
+h2 .no{display:block;font-family:'Courier New',Courier,monospace;font-weight:normal;font-size:.78rem;color:var(--ketchup2);letter-spacing:1px;margin-bottom:8px}
+.lede{color:var(--muted);max-width:64ch;margin-bottom:32px}
+.truckGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.truckCard{background:var(--paper);position:relative;padding:24px 22px 20px;box-shadow:4px 4px 0 rgba(35,32,28,0.12)}
+.tHead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px dashed var(--paperline);padding-bottom:8px;margin-bottom:12px}
+.tNo{font-family:'Courier New',Courier,monospace;font-size:.7rem;color:var(--ketchup2);letter-spacing:1px}
+.tEst{font-family:'Courier New',Courier,monospace;font-size:.6rem;color:var(--muted2);letter-spacing:.5px}
+.truckCard h3{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:1.35rem;text-transform:uppercase;letter-spacing:-.3px;margin-bottom:4px}
+.tTag{font-style:italic;color:var(--muted);font-size:.9rem;margin-bottom:14px}
+.tMenu{list-style:none;margin-bottom:14px}
+.tMenu li{display:flex;align-items:baseline;gap:8px;padding:6px 0;font-family:'Courier New',Courier,monospace;font-size:.82rem}
+.mName{color:var(--ink)}
+.dots{flex:1;border-bottom:1px dotted var(--muted2)}
+.mPrice{color:var(--ketchup2);font-weight:bold}
+.tNote{font-size:.84rem;color:var(--muted);font-style:italic;border-top:1px dashed var(--paperline);padding-top:10px;margin-bottom:14px}
+.tOrder{display:inline-block;font-family:'Courier New',Courier,monospace;font-size:.74rem;color:var(--ketchup2);text-decoration:none;border:1px solid var(--ketchup2);padding:5px 10px;border-radius:2px}
+.tOrder:hover{background:var(--ketchup2);color:var(--paper)}
+.buildGrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.buildControls{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:24px}
+.field{margin-bottom:22px}
+.lbl{display:block;font-family:'Courier New',Courier,monospace;font-size:.74rem;color:var(--ink);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px;font-weight:bold}
+.lblNote{color:var(--muted);text-transform:none;letter-spacing:0;font-weight:normal}
+.optRow{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);padding:8px 12px;border-radius:2px;cursor:pointer;font-family:'Courier New',Courier,monospace;font-size:.78rem;color:var(--ink);user-select:none;transition:background .15s,color .15s,border-color .15s}
+.opt:hover{border-color:var(--ink)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt.sel{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sw{width:14px;height:14px;border-radius:50%;background:var(--c,#888);border:1px solid rgba(0,0,0,.3);flex:none}
+.sw.sq{border-radius:2px}
+.hint{font-family:'Courier New',Courier,monospace;font-size:.7rem;color:var(--muted);margin-top:8px;font-style:italic}
+.hint.warn{color:var(--ketchup2)}
+.buildActions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.buildTotal{margin-top:16px;font-family:'Courier New',Courier,monospace;font-size:.85rem;color:var(--ink);border-top:1px dashed var(--line);padding-top:12px}
+.buildTotal b{color:var(--ketchup2)}
+.receipt{background:var(--paper);position:relative;padding:22px 22px 18px;box-shadow:5px 5px 0 rgba(35,32,28,0.14);font-family:'Courier New',Courier,monospace;color:var(--ink);max-width:420px;margin:0 auto}
+.receipt.printed{animation:print .5s ease}
+@keyframes print{0%{transform:translateY(-6px);opacity:.55}100%{transform:none;opacity:1}}
+.rHead{text-align:center}
+.rTitle{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:1.02rem;letter-spacing:1px}
+.rSub{font-size:.62rem;color:var(--muted2);margin-top:3px;letter-spacing:.5px}
+.rSub2{font-size:.62rem;color:var(--ketchup2);margin-top:2px;letter-spacing:.5px}
+.rRule{border-top:1px dashed var(--paperline);margin:12px 0}
+.rRule.thick{border-top:2px solid var(--ink)}
+.rLine{display:flex;justify-content:space-between;gap:10px;font-size:.78rem;padding:2px 0;text-transform:uppercase}
+.rLine.wide{font-weight:bold;justify-content:flex-start;border-bottom:1px dotted var(--paperline);padding-bottom:4px;margin-bottom:4px}
+.rLine.total{font-weight:bold;font-size:.95rem;border-top:1px solid var(--ink);margin-top:4px;padding-top:4px}
+.rBig{text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:1rem;letter-spacing:1px;margin:6px 0}
+.rSmall{text-align:center;font-size:.6rem;color:var(--muted2);margin-top:6px;letter-spacing:.5px}
+.rFoot{text-align:center;font-size:.7rem;letter-spacing:.5px;padding:4px 0;text-transform:uppercase}
+.rBarcode{margin:10px auto 0;max-width:220px}
+.receiptNote{font-size:.8rem;color:var(--muted);font-style:italic;text-align:center;margin:16px auto 0;max-width:420px}
+.tableGrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.tableSide p{font-size:.94rem;color:var(--muted);max-width:54ch;margin-bottom:18px}
+.gigList{list-style:none;margin:14px 0 22px}
+.gigList li{display:grid;grid-template-columns:44px 52px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);align-items:baseline}
+.gDay{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:.8rem;color:var(--ketchup2)}
+.gTime{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--ink)}
+.gAct{font-size:.9rem;color:var(--ink)}
+.hoursBox{background:var(--ink);color:var(--paper);border-radius:3px;padding:16px 18px;font-family:'Courier New',Courier,monospace;font-size:.76rem;line-height:1.9}
+.hoursBox b{color:var(--mustard)}
+.mapCard{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:18px}
+.mapNote{font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--muted);text-align:center;margin-top:12px;line-height:1.6}
+.findGrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.findCol p{font-size:.94rem;color:var(--muted);max-width:52ch;margin-bottom:16px}
+.findCol h4{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:.95rem;text-transform:uppercase;letter-spacing:.5px;margin:0 0 10px}
+.findCol .addr{font-family:'Courier New',Courier,monospace;font-size:.9rem;color:var(--ink);line-height:1.9}
+footer{background:var(--ink);color:#c9a876;padding:46px 0 56px;font-size:.86rem}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:26px}
+footer h4{color:var(--mustard);font-weight:normal;margin-bottom:10px;font-size:.95rem}
+footer p{margin-bottom:10px;line-height:1.8}
+footer a{color:var(--mustard)}
+.colophon{font-family:'Courier New',Courier,monospace;font-size:.72rem;line-height:1.9}
+@media (max-width:900px){
+  .ticketGrid{grid-template-columns:repeat(2,1fr)}
+  .truckGrid,.buildGrid,.tableGrid,.findGrid{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  section{padding:58px 0}
+  .hero{padding:46px 0 44px}
+  footer .wrap{grid-template-columns:1fr}
+  .gigList li{grid-template-columns:40px 48px 1fr}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg class="brandMark" viewBox="0 0 18 24" aria-hidden="true"><path d="M2 1 h14 v20 l-2.3 -2 l-2.3 2 l-2.4 -2 l-2.3 2 l-2.3 -2 L2 21 Z" fill="none" stroke="#faf6ec" stroke-width="1.4"/><line x1="5" y1="6" x2="13" y2="6" stroke="#e0a458" stroke-width="1.2"/><line x1="5" y1="10" x2="13" y2="10" stroke="#c9a876" stroke-width="1.2"/><line x1="5" y1="14" x2="11" y2="14" stroke="#c9a876" stroke-width="1.2"/></svg>
+      The Comfort <span>Station</span>
+    </a>
+    <nav>
+      <a href="#trucks">The Trucks</a>
+      <a href="#builder">The Builder</a>
+      <a href="#table">The Table</a>
+      <a href="#find">Find Us</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Four trucks. <span class="hl">One window.</span> One long table.</h1>
+    <p class="sub">A park of grilled-cheese trucks on East 5th Street, Austin. Order at one window, eat at a 24-seat picnic table, stay for the string band. Butter is a food group.</p>
+    <div class="cta">
+      <a class="btn" href="#builder">Build a sandwich</a>
+      <a class="btn ghost" href="#trucks">See the trucks</a>
+    </div>
+    <div class="ticketGrid" id="heroTickets"></div>
+  </div>
+</section>
+
+<section id="trucks">
+  <div class="wrap">
+    <h2><span class="no">No. 01 — The Trucks</span>Four kitchens, one window</h2>
+    <p class="lede">Every truck presses its own sandwiches; the window takes the order and calls the number. Menus are short on purpose. Prices include the pickle spear.</p>
+    <div class="truckGrid" id="truckGrid"></div>
+  </div>
+</section>
+
+<section id="builder">
+  <div class="wrap">
+    <h2><span class="no">No. 02 — The Builder</span>Print your own ticket</h2>
+    <p class="lede">Pick a truck, a bread, a cheese, and up to three add-ons. The ticket prints live at $6.50 base plus a dollar an add-on. Send it to the window and we call your number.</p>
+    <div class="buildGrid">
+      <div class="buildControls">
+        <div class="field">
+          <span class="lbl">01 — Truck</span>
+          <div class="optRow" id="truckRow">
+            <label class="opt"><input type="radio" name="truck" value="melter" checked><span class="sw" style="--c:#f2d16b"></span>The Melter</label>
+            <label class="opt"><input type="radio" name="truck" value="brine"><span class="sw" style="--c:#8a9a5b"></span>The Brine</label>
+            <label class="opt"><input type="radio" name="truck" value="smoke"><span class="sw" style="--c:#8a5a3a"></span>The Smoke</label>
+            <label class="opt"><input type="radio" name="truck" value="honey"><span class="sw" style="--c:#e0a458"></span>The Hot Honey</label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lbl">02 — Bread</span>
+          <div class="optRow" id="breadRow">
+            <label class="opt"><input type="radio" name="bread" value="white" checked><span class="sw" style="--c:#faf6ec"></span>White</label>
+            <label class="opt"><input type="radio" name="bread" value="sourdough"><span class="sw" style="--c:#e8d9b0"></span>Sourdough</label>
+            <label class="opt"><input type="radio" name="bread" value="rye"><span class="sw" style="--c:#b08f5c"></span>Rye</label>
+            <label class="opt"><input type="radio" name="bread" value="texas"><span class="sw" style="--c:#e0a458"></span>Texas Toast</label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lbl">03 — Cheese</span>
+          <div class="optRow" id="cheeseRow">
+            <label class="opt"><input type="radio" name="cheese" value="american" checked><span class="sw" style="--c:#f2d16b"></span>American</label>
+            <label class="opt"><input type="radio" name="cheese" value="cheddar"><span class="sw" style="--c:#e08a2e"></span>Cheddar</label>
+            <label class="opt"><input type="radio" name="cheese" value="brie"><span class="sw" style="--c:#f5ecd8"></span>Brie</label>
+            <label class="opt"><input type="radio" name="cheese" value="jack"><span class="sw" style="--c:#f0e0a0"></span>Pepper Jack</label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lbl">04 — Add-ons <span class="lblNote">up to three · $1.00 each</span></span>
+          <div class="optRow" id="addonRow">
+            <label class="opt"><input type="checkbox" name="addon" value="onion"><span class="sw sq" style="--c:#a86a3a"></span>Caramelized onion</label>
+            <label class="opt"><input type="checkbox" name="addon" value="jalapeno"><span class="sw sq" style="--c:#4a6b2a"></span>Jalapeño</label>
+            <label class="opt"><input type="checkbox" name="addon" value="bacon"><span class="sw sq" style="--c:#9c4a3a"></span>Bacon</label>
+            <label class="opt"><input type="checkbox" name="addon" value="tomato"><span class="sw sq" style="--c:#c1443c"></span>Tomato</label>
+            <label class="opt"><input type="checkbox" name="addon" value="pickles"><span class="sw sq" style="--c:#6b7a3a"></span>Pickles</label>
+            <label class="opt"><input type="checkbox" name="addon" value="honey"><span class="sw sq" style="--c:#e0a458"></span>Hot honey</label>
+          </div>
+          <p class="hint" id="addonHint">Three add-ons maximum — the press only closes so far.</p>
+        </div>
+        <div class="buildActions">
+          <button class="btn" id="sendBtn" type="button">Send to window</button>
+          <button class="btn ghost" id="resetBtn" type="button">Start over</button>
+        </div>
+        <div class="buildTotal" id="buildTotal"></div>
+      </div>
+      <div>
+        <div class="receipt" id="receipt">
+          <div class="rPerfSlot" data-perf="top"></div>
+          <div class="rHead">
+            <div class="rTitle">THE COMFORT STATION</div>
+            <div class="rSub">1400 E 5TH ST · AUSTIN TX</div>
+            <div class="rSub2">ORDER TICKET · NO. <span id="rNo">—</span></div>
+          </div>
+          <div class="rRule"></div>
+          <div class="rBody" id="rBody"></div>
+          <div class="rRule"></div>
+          <div class="rTotals" id="rTotals"></div>
+          <div class="rRule thick"></div>
+          <div class="rFoot" id="rFoot">Thank you — come back hungry</div>
+          <div class="rBarcode" id="rBarcode"></div>
+          <div class="rPerfSlot" data-perf="bottom"></div>
+        </div>
+        <p class="receiptNote">The ticket prints live as you build. Sending it puts your number on the board at the window — we call it when the grill is ready.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="table">
+  <div class="wrap">
+    <h2><span class="no">No. 03 — The Table</span>Twenty-four seats, first come</h2>
+    <p class="lede">One long picnic table under the pecan trees. No reservations, no app, no loyalty card — the table is first come, and the music is free.</p>
+    <div class="tableGrid">
+      <div class="tableSide">
+        <h4 style="font-family:Arial,Helvetica,sans-serif;font-weight:bold;text-transform:uppercase;font-size:.95rem;letter-spacing:.5px;margin:0 0 10px">Live music</h4>
+        <ul class="gigList">
+          <li><span class="gDay">FRI</span><span class="gTime">19:00</span><span class="gAct">The Rear Window Trio — jazz, no cover</span></li>
+          <li><span class="gDay">SAT</span><span class="gTime">13:00</span><span class="gAct">Austin String Band — bluegrass, all ages</span></li>
+          <li><span class="gDay">SUN</span><span class="gTime">17:00</span><span class="gAct">Sunset Brass — brass band, bring a chair</span></li>
+        </ul>
+        <div class="hoursBox">
+          <b>THE PARK</b><br>
+          TUE–SUN 11:00–22:00<br>
+          MONDAY CLOSED — THE TRUCKS REST<br>
+          KITCHEN CLOSES 21:30 · LAST ORDER 21:15<br>
+          THE TABLE IS FIRST COME, FIRST SERVED
+        </div>
+        <p style="margin-top:18px">The window takes one order at a time and calls the number twice. The pickles are cut at the laundromat next door, which is either a supply chain or a cry for help.</p>
+      </div>
+      <div class="mapCard">
+        <svg viewBox="0 0 400 230" role="img" aria-label="Plan of the long picnic table: twenty-four seats, first come first served">
+          <text x="200" y="26" text-anchor="middle" font-size="10" font-weight="bold" fill="#23201c">THE LONG TABLE — 24 SEATS</text>
+          <rect x="40" y="65" width="320" height="18" fill="#b08f5c" stroke="#8a7a60" stroke-width="1"/>
+          <rect x="40" y="147" width="320" height="18" fill="#b08f5c" stroke="#8a7a60" stroke-width="1"/>
+          <rect x="40" y="95" width="320" height="40" fill="#c9a876" stroke="#8a7a60" stroke-width="1.5"/>
+          <line x1="40" y1="108" x2="360" y2="108" stroke="#8a7a60" stroke-width="0.8" opacity="0.6"/>
+          <line x1="40" y1="122" x2="360" y2="122" stroke="#8a7a60" stroke-width="0.8" opacity="0.6"/>
+          <rect x="60" y="103" width="8" height="24" fill="#c1443c"/>
+          <rect x="72" y="103" width="8" height="24" fill="#e0a458"/>
+          <rect x="330" y="100" width="22" height="30" fill="#8a7a60"/>
+          <text x="341" y="118" text-anchor="middle" font-size="6" fill="#faf6ec">CADDY</text>
+          <g fill="#faf6ec" stroke="#8a7a60" stroke-width="1">
+            <circle cx="60" cy="55" r="7"/><circle cx="91" cy="55" r="7"/><circle cx="122" cy="55" r="7"/><circle cx="153" cy="55" r="7"/><circle cx="184" cy="55" r="7"/><circle cx="215" cy="55" r="7"/><circle cx="246" cy="55" r="7"/><circle cx="277" cy="55" r="7"/><circle cx="308" cy="55" r="7"/><circle cx="339" cy="55" r="7"/>
+            <circle cx="60" cy="175" r="7"/><circle cx="91" cy="175" r="7"/><circle cx="122" cy="175" r="7"/><circle cx="153" cy="175" r="7"/><circle cx="184" cy="175" r="7"/><circle cx="215" cy="175" r="7"/><circle cx="246" cy="175" r="7"/><circle cx="277" cy="175" r="7"/><circle cx="308" cy="175" r="7"/><circle cx="339" cy="175" r="7"/>
+          </g>
+          <rect x="365" y="95" width="22" height="40" fill="#23201c"/>
+          <text x="376" y="88" text-anchor="middle" font-size="7" fill="#9c2f26">WINDOW</text>
+          <text x="200" y="212" text-anchor="middle" font-size="8" fill="#5a4a34">FIRST COME, FIRST SERVED · CONDIMENTS AT THE WINDOW · PECAN SHADE AFTER 15:00</text>
+        </svg>
+        <p class="mapNote">The table, drawn from above. Twenty seats on the benches, four at the ends, and one chair that is always someone's.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="find">
+  <div class="wrap">
+    <h2><span class="no">No. 04 — Find Us</span>East 5th, under the pecans</h2>
+    <p class="lede">There is no sign. The smell is the sign. Look for the mustard-yellow window between the laundromat and the tire shop.</p>
+    <div class="findGrid">
+      <div class="findCol">
+        <h4>The park</h4>
+        <p class="addr">The Comfort Station<br>1400 E 5th Street<br>Austin, TX 78702<br>+1 512 555 0142</p>
+        <h4>Parking &amp; getting here</h4>
+        <p>Street parking on E 5th, free after 18:00. The laundromat lot is free after 18:00 and guarded by one very opinionated cat. Bus 4 and 14 stop at the corner; bike racks sit right at the window.</p>
+        <h4>Good to know</h4>
+        <p>Dogs welcome at the end of the table. The window takes cards and cash. The table does not take reservations, and the pecans do not take prisoners.</p>
+      </div>
+      <div class="mapCard">
+        <svg viewBox="0 0 400 210" role="img" aria-label="Map: the Comfort Station on East 5th Street, next to the laundromat">
+          <rect x="0" y="80" width="400" height="36" fill="#a8895a"/>
+          <line x1="0" y1="98" x2="400" y2="98" stroke="#faf6ec" stroke-width="2" stroke-dasharray="14 10"/>
+          <text x="16" y="72" font-size="10" font-weight="bold" fill="#23201c">E 5TH STREET</text>
+          <text x="384" y="72" font-size="8" fill="#5a4a34" text-anchor="end">→ DOWNTOWN</text>
+          <rect x="30" y="130" width="200" height="60" fill="#d9b98a" stroke="#8a7a60" stroke-width="1.5"/>
+          <text x="130" y="150" text-anchor="middle" font-size="9" font-weight="bold" fill="#23201c">THE COMFORT STATION</text>
+          <text x="130" y="163" text-anchor="middle" font-size="7" fill="#5a4a34">FOUR TRUCKS · ONE WINDOW</text>
+          <g fill="#faf6ec" stroke="#8a7a60" stroke-width="0.8">
+            <rect x="45" y="172" width="26" height="12"/><rect x="85" y="172" width="26" height="12"/><rect x="125" y="172" width="26" height="12"/><rect x="165" y="172" width="26" height="12"/>
+          </g>
+          <rect x="250" y="130" width="120" height="60" fill="#c9a876" stroke="#8a7a60" stroke-width="1.5"/>
+          <text x="310" y="150" text-anchor="middle" font-size="8" fill="#23201c">LAUNDROMAT</text>
+          <text x="310" y="163" text-anchor="middle" font-size="7" fill="#5a4a34">LOT FREE AFTER 18:00</text>
+          <circle cx="300" cy="70" r="5" fill="#c1443c"/>
+          <text x="310" y="73" font-size="8" fill="#23201c">BUS 4 · 14</text>
+          <path d="M130 122 L130 130" stroke="#e0a458" stroke-width="3"/>
+          <text x="130" y="118" text-anchor="middle" font-size="7" fill="#9c2f26">MUSTARD WINDOW</text>
+          <text x="16" y="205" font-size="7" fill="#5a4a34">BIKE RACKS AT THE WINDOW · STREET PARKING ON E 5TH · NO SIGN, FOLLOW THE SMELL</text>
+        </svg>
+        <p class="mapNote">The block, drawn from memory. The cat in the laundromat lot is not to scale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>The Comfort Station</h4>
+      <p>1400 E 5th Street<br>Austin, TX 78702<br>+1 512 555 0142</p>
+    </div>
+    <div>
+      <h4>Hours</h4>
+      <p>Tue–Sun 11:00–22:00<br>Closed Monday — the trucks rest<br>Kitchen closes 21:30</p>
+    </div>
+    <div class="colophon">
+      <p>Set in Arial, Georgia, and Courier New. Receipts are printed live in your browser; no app, no loyalty card, no reservations.</p>
+      <p>© 2027 The Comfort Station. Butter is a food group.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var TRUCKS = {
+    melter:{id:'melter', no:'01', name:'The Melter', tag:'American cheese, done right.', est:'WINDOW 1 · GRILL 1 · EST. 2019',
+      note:'The classic is the whole point. Everything else is a variation on a promise.',
+      menu:[['The Classic','American, white bread, butter','6.50'],['Double Melter','two American, Texas toast','8.00'],['Tomato Soup Dip','a cup for dunking','3.50'],['Pickle Spear','house dill spear','1.50']]},
+    brine:{id:'brine', no:'02', name:'The Brine', tag:'Pickles, brine, and the cheese that loves them.', est:'WINDOW 1 · GRILL 2 · EST. 2020',
+      note:'The brine is house-made; the pickles are cut every morning at the laundromat next door.',
+      menu:[['The Brine','cheddar, rye, caramelized onion','7.00'],['Brine &amp; Barrel','pepper jack, jalapeño, pickles','7.50'],['Cornichon Side','three cornichons','2.50'],['Brine Shot','a shooter of dill brine','2.00']]},
+    smoke:{id:'smoke', no:'03', name:'The Smoke', tag:'Low and slow, then pressed.', est:'WINDOW 1 · GRILL 3 · EST. 2021',
+      note:'The smoker runs from 05:00. When the brisket is gone, it is gone.',
+      menu:[['The Smoke','cheddar, bacon, smoked onion','8.50'],['Texas Toast Double','smoked cheddar, bacon, Texas toast','9.50'],['Smoked Jalapeño','pepper jack, jalapeño, bacon','8.00'],['Side of Slaw','vinegar slaw','3.00']]},
+    honey:{id:'honey', no:'04', name:'The Hot Honey', tag:'Hot honey on everything. Yes, everything.', est:'WINDOW 1 · GRILL 4 · EST. 2022',
+      note:'The honey is fermented hot with chili and garlic. It is not a condiment; it is a policy.',
+      menu:[['The Hot Honey','American, white bread, hot honey','7.00'],['Honey Butter','brie, hot honey, Texas toast','8.50'],['The Whole Garden','brie, tomato, pickles, hot honey','9.00'],['Honey Side','hot honey for the sidewalk','2.00']]}
+  };
+  var TRUCK_ORDER = ['melter','brine','smoke','honey'];
+  var BREADS = {white:'White', sourdough:'Sourdough', rye:'Rye', texas:'Texas Toast'};
+  var CHEESES = {american:'American', cheddar:'Cheddar', brie:'Brie', jack:'Pepper Jack'};
+  var ADDONS = {onion:'Caramelized onion', jalapeno:'Jalapeño', bacon:'Bacon', tomato:'Tomato', pickles:'Pickles', honey:'Hot honey'};
+
+  function perf(dir){
+    var d, x;
+    if(dir === 'top'){
+      d = 'M0 10 ';
+      for(x=0;x<200;x+=10){ d += 'L'+(x+5)+' 0 L'+(x+10)+' 10 '; }
+    } else {
+      d = 'M0 0 ';
+      for(x=0;x<200;x+=10){ d += 'L'+(x+5)+' 10 L'+(x+10)+' 0 '; }
+    }
+    return '<svg class="perf '+dir+'" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="'+d+'Z" fill="#faf6ec"/></svg>';
+  }
+
+  function ticketHTML(id){
+    var t = TRUCKS[id];
+    return '<div class="ticket">' + perf('top') +
+      '<div class="tNo">TRUCK ' + t.no + '</div>' +
+      '<div class="tName">' + t.name + '</div>' +
+      '<div class="tTag">' + t.tag + '</div>' +
+      perf('bottom') + '</div>';
+  }
+  function truckCardHTML(id){
+    var t = TRUCKS[id];
+    var items = t.menu.map(function(m){
+      return '<li><span class="mName">' + m[0] + '</span><span class="dots"></span><span class="mPrice">$' + m[2] + '</span></li>';
+    }).join('');
+    return '<article class="truckCard">' + perf('top') +
+      '<div class="tHead"><span class="tNo">TRUCK ' + t.no + '</span><span class="tEst">' + t.est + '</span></div>' +
+      '<h3>' + t.name + '</h3>' +
+      '<p class="tTag">' + t.tag + '</p>' +
+      '<ul class="tMenu">' + items + '</ul>' +
+      '<p class="tNote">' + t.note + '</p>' +
+      '<a class="tOrder" href="#builder" data-truck="' + id + '">Build from this truck →</a>' +
+      perf('bottom') + '</article>';
+  }
+
+  document.getElementById('heroTickets').innerHTML = TRUCK_ORDER.map(ticketHTML).join('');
+  document.getElementById('truckGrid').innerHTML = TRUCK_ORDER.map(truckCardHTML).join('');
+  var perfSlots = document.querySelectorAll('.receipt .rPerfSlot');
+  for(var p=0;p<perfSlots.length;p++){
+    perfSlots[p].outerHTML = perf(perfSlots[p].getAttribute('data-perf'));
+  }
+
+  /* ---------- builder ---------- */
+  var state = {truck:'melter', bread:'white', cheese:'american', addons:[], orderNo:null, wait:0};
+  var receipt = document.getElementById('receipt');
+  var rNo = document.getElementById('rNo');
+  var rBody = document.getElementById('rBody');
+  var rTotals = document.getElementById('rTotals');
+  var rFoot = document.getElementById('rFoot');
+  var rBarcode = document.getElementById('rBarcode');
+  var buildTotal = document.getElementById('buildTotal');
+  var addonHint = document.getElementById('addonHint');
+  var truckRow = document.getElementById('truckRow');
+  var breadRow = document.getElementById('breadRow');
+  var cheeseRow = document.getElementById('cheeseRow');
+  var addonRow = document.getElementById('addonRow');
+
+  function rline(l, v){
+    return '<div class="rLine"><span>' + l + '</span><span>' + v + '</span></div>';
+  }
+  function barcode(seed){
+    var s = '<svg viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true">';
+    var x = 2, v = seed || 7;
+    for(var i=0;i<40;i++){
+      v = (v*9301 + 49297) % 233280;
+      var w = 1 + (v % 3);
+      if(i % 2 === 0){ s += '<rect x="' + x + '" y="2" width="' + w + '" height="30" fill="#23201c"/>'; }
+      x += w + 1 + (v % 2);
+      if(x > 196){ break; }
+    }
+    return s + '</svg>';
+  }
+  function renderReceipt(){
+    var t = TRUCKS[state.truck];
+    var addonNames = state.addons.map(function(a){ return ADDONS[a].toUpperCase(); });
+    var lines = '';
+    lines += '<div class="rLine wide">TRUCK ' + t.no + ' · ' + t.name.toUpperCase() + '</div>';
+    lines += rline('BREAD', BREADS[state.bread].toUpperCase());
+    lines += rline('CHEESE', CHEESES[state.cheese].toUpperCase());
+    lines += rline('ADD-ONS', addonNames.length ? addonNames.join(', ') : 'NONE');
+    rBody.innerHTML = lines;
+    var addCost = state.addons.length * 1.0;
+    var total = 6.5 + addCost;
+    rTotals.innerHTML =
+      rline('BASE', '$6.50') +
+      rline('ADD-ONS', '$' + addCost.toFixed(2)) +
+      '<div class="rLine total"><span>TOTAL</span><span>$' + total.toFixed(2) + '</span></div>';
+    rNo.textContent = state.orderNo || '—';
+    if(state.orderNo){
+      rFoot.innerHTML = '<div class="rBig">ORDER ' + state.orderNo + '</div>' +
+        rline('WINDOW 1', '~' + state.wait + ' MIN') +
+        '<div class="rSmall">WE CALL THE NUMBER — THE TABLE IS FIRST COME</div>';
+    } else {
+      rFoot.textContent = 'Thank you — come back hungry';
+    }
+    rBarcode.innerHTML = barcode(state.orderNo ? parseInt(state.orderNo.slice(3), 10) : 7);
+    buildTotal.innerHTML = 'TOTAL <b>$' + total.toFixed(2) + '</b> — base $6.50 + $1.00 per add-on';
+  }
+  function syncOpts(){
+    var labels = document.querySelectorAll('.opt');
+    for(var i=0;i<labels.length;i++){
+      var inp = labels[i].querySelector('input');
+      labels[i].classList.toggle('sel', inp.checked);
+    }
+  }
+  function readAddons(){
+    var boxes = addonRow.querySelectorAll('input[type=checkbox]');
+    var out = [];
+    for(var i=0;i<boxes.length;i++){ if(boxes[i].checked){ out.push(boxes[i].value); } }
+    return out;
+  }
+
+  truckRow.addEventListener('change', function(e){
+    if(e.target.name === 'truck'){ state.truck = e.target.value; state.orderNo = null; syncOpts(); renderReceipt(); }
+  });
+  breadRow.addEventListener('change', function(e){
+    if(e.target.name === 'bread'){ state.bread = e.target.value; state.orderNo = null; syncOpts(); renderReceipt(); }
+  });
+  cheeseRow.addEventListener('change', function(e){
+    if(e.target.name === 'cheese'){ state.cheese = e.target.value; state.orderNo = null; syncOpts(); renderReceipt(); }
+  });
+  addonRow.addEventListener('change', function(e){
+    var checked = readAddons();
+    if(checked.length > 3){
+      e.target.checked = false;
+      addonHint.textContent = 'Three add-ons maximum — the press only closes so far.';
+      addonHint.classList.add('warn');
+      setTimeout(function(){ addonHint.classList.remove('warn'); }, 1600);
+      return;
+    }
+    state.addons = checked;
+    state.orderNo = null;
+    addonHint.textContent = checked.length === 3 ? 'Three add-ons. The press is closed. Respect.' : 'Three add-ons maximum — the press only closes so far.';
+    syncOpts(); renderReceipt();
+  });
+  document.getElementById('sendBtn').addEventListener('click', function(){
+    state.orderNo = 'CS-' + Math.floor(1000 + Math.random()*9000);
+    state.wait = 4 + Math.floor(Math.random()*6);
+    renderReceipt();
+    receipt.classList.add('printed');
+    setTimeout(function(){ receipt.classList.remove('printed'); }, 600);
+  });
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    state = {truck:'melter', bread:'white', cheese:'american', addons:[], orderNo:null, wait:0};
+    var inputs = document.querySelectorAll('.buildControls input');
+    for(var i=0;i<inputs.length;i++){
+      inputs[i].checked = (inputs[i].value === 'melter' || inputs[i].value === 'white' || inputs[i].value === 'american');
+    }
+    addonHint.textContent = 'Three add-ons maximum — the press only closes so far.';
+    syncOpts(); renderReceipt();
+  });
+  var orderLinks = document.querySelectorAll('.tOrder');
+  for(var k=0;k<orderLinks.length;k++){
+    (function(a){
+      a.addEventListener('click', function(){
+        var id = a.getAttribute('data-truck');
+        state.truck = id;
+        state.orderNo = null;
+        var radio = truckRow.querySelector('input[value="' + id + '"]');
+        if(radio){ radio.checked = true; }
+        syncOpts(); renderReceipt();
+      });
+    })(orderLinks[k]);
+  }
+
+  syncOpts();
+  renderReceipt();
+})();
+</script>
+</body>
+</html>

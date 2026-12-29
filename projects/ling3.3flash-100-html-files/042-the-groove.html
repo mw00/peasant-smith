@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Groove — Field Recordings on 180g Vinyl</title>
+<style>
+:root{
+  --base:#141414; --panel:#1e1e1e; --panel2:#242424; --ink:#f0e9d8; --muted:#8a8578;
+  --accent:#b5342c; --accent2:#6e7b85; --line:#2c2c2c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.65;overflow-x:hidden}
+svg{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.mono{font-family:'Courier New',Courier,monospace}
+/* masthead */
+.masthead{border-bottom:2px solid var(--line);background:#101010}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 26px;padding-top:18px;padding-bottom:14px}
+.brand{font-family:Georgia,'Times New Roman',serif;font-weight:bold;font-size:clamp(24px,4vw,36px);letter-spacing:.5px;color:var(--ink)}
+.brand .dot{color:var(--accent)}
+.brand-sub{font-family:'Courier New',monospace;font-size:12px;color:var(--muted);letter-spacing:1px}
+nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+nav a{font-family:'Courier New',monospace;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+nav a:hover{color:var(--accent)}
+/* hero */
+.hero{padding:54px 0 42px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,50px);line-height:1.1;color:var(--ink);font-weight:bold}
+.hero h1 em{color:var(--accent);font-style:italic}
+.hero p{color:var(--muted);font-size:17px;margin:18px 0 26px;max-width:52ch}
+.cta{display:inline-block;background:var(--accent);color:#f0e9d8;font-family:'Courier New',monospace;font-weight:bold;font-size:14px;letter-spacing:1px;padding:13px 22px;border-radius:4px;border:1px solid var(--accent);cursor:pointer}
+.cta:hover{background:#c94438;border-color:#c94438;color:#f0e9d8}
+.cta.ghost{background:transparent;color:var(--muted);border-color:var(--line);margin-left:10px}
+.cta.ghost:hover{color:var(--accent);border-color:var(--accent)}
+.hero-art{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 70px rgba(181,52,44,.10)}
+.record{width:100%;max-width:340px;height:auto;animation:spin 28s linear infinite;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-cap{text-align:center;font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:1px;margin-top:14px}
+/* sections */
+section{padding:54px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(22px,3vw,30px);color:var(--ink);margin-bottom:10px;font-weight:bold}
+h2 .no{color:var(--accent);font-family:'Courier New',monospace;font-size:15px;display:block;letter-spacing:2px;margin-bottom:6px}
+.lede{color:var(--muted);max-width:66ch;margin-bottom:28px}
+/* two column */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.two h3{font-size:19px;color:var(--ink);margin-bottom:10px}
+.two p{color:var(--muted);font-size:15px;margin-bottom:14px}
+.two p b{color:var(--ink)}
+/* shelf */
+.shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.sleeve{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 8px 10px;cursor:pointer;text-align:left;transition:transform .15s,border-color .15s}
+.sleeve:hover{transform:translateY(-4px);border-color:var(--accent)}
+.sleeve.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.sleeve svg{border-radius:3px;display:block}
+.sleeve .cat{font-family:'Courier New',monospace;font-size:11px;color:var(--muted);margin-top:8px;letter-spacing:1px;display:flex;justify-content:space-between;gap:6px}
+.sleeve .cat b{color:var(--accent2);font-weight:normal}
+/* field */
+.field{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.field article{border-top:3px solid var(--accent);padding-top:14px}
+.field h3{font-size:17px;color:var(--ink);margin-bottom:8px}
+.field p{font-size:14px;color:var(--muted)}
+/* detail */
+.detail{display:grid;grid-template-columns:minmax(240px,380px) 1fr;gap:34px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;align-items:start}
+.detail-sleeve svg{border-radius:4px;display:block;width:100%;height:auto}
+.detail-cat{font-family:'Courier New',monospace;font-size:13px;color:var(--accent2);letter-spacing:2px;margin-bottom:8px}
+.detail-info h3{font-size:clamp(22px,3vw,30px);color:var(--ink);margin-bottom:14px;line-height:1.2}
+.detail-meta{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-family:'Courier New',monospace;font-size:13px;margin-bottom:16px}
+.detail-meta dt{color:var(--muted);letter-spacing:1px}
+.detail-meta dd{color:var(--ink)}
+.detail-note{font-size:15px;color:var(--muted);font-style:italic;border-left:3px solid var(--accent);padding-left:14px;margin-bottom:18px}
+.detail-price{font-family:'Courier New',monospace;font-size:20px;color:var(--accent2);margin-bottom:18px}
+.detail-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hint{font-family:'Courier New',monospace;font-size:12px;color:var(--muted)}
+/* crate */
+.crate{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.crate h3{font-family:'Courier New',monospace;font-size:14px;color:var(--accent2);letter-spacing:2px;margin-bottom:14px}
+.crate-row{display:flex;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.crate-row .cid{font-family:'Courier New',monospace;font-size:12px;color:var(--muted)}
+.crate-row .cprice{margin-left:auto;font-family:'Courier New',monospace;color:var(--ink)}
+.crate-row button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:3px;width:24px;height:24px;cursor:pointer;font-size:13px;line-height:1}
+.crate-row button:hover{color:var(--accent);border-color:var(--accent)}
+.crate-empty{color:var(--muted);font-style:italic;font-size:14px}
+.crate-total{display:flex;justify-content:space-between;font-family:'Courier New',monospace;font-size:16px;color:var(--ink);padding:14px 0 4px}
+.crate-total b{color:var(--accent2)}
+#crateMsg{font-family:'Courier New',monospace;font-size:13px;color:var(--accent);margin-top:12px;min-height:20px}
+/* stockists */
+.stockists{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stockists article{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.stockists h3{font-size:16px;color:var(--ink);margin-bottom:4px}
+.stockists p{font-family:'Courier New',monospace;font-size:12px;color:var(--muted);line-height:1.7}
+/* footer */
+footer{border-top:2px solid var(--line);background:#101010;padding:36px 0 44px;margin-top:20px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{font-family:'Courier New',monospace;font-size:12px;color:var(--accent);letter-spacing:2px;margin-bottom:10px}
+footer p,footer li{font-size:13px;color:var(--muted);line-height:1.8}
+footer ul{list-style:none}
+.colophon{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-family:'Courier New',monospace;font-size:11px;color:#55504a;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:30px}
+  .shelf{grid-template-columns:repeat(3,1fr)}
+  .field{grid-template-columns:1fr}
+  .stockists{grid-template-columns:repeat(2,1fr)}
+  .detail{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  nav{margin-left:0;gap:12px}
+  .shelf{grid-template-columns:repeat(2,1fr)}
+  .two{grid-template-columns:1fr}
+  .stockists{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div>
+      <div class="brand">The Groove<span class="dot">.</span></div>
+      <div class="brand-sub">FIELD RECORDINGS · 180g VINYL · EDITIONS OF 300 · EST. 2021</div>
+    </div>
+    <nav>
+      <a href="#label">The Label</a>
+      <a href="#catalog">Catalog</a>
+      <a href="#field">The Field</a>
+      <a href="#releases">Releases</a>
+      <a href="#stockists">Stockists</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>No songs. No musicians. <em>Just places, recorded properly.</em></h1>
+      <p>The Groove is a record label for field recordings. Rain on a tin roof. A market at six in the morning. The last tram home. Ten releases, each cut direct from the 96 kHz master to 180-gram vinyl. Nothing was written down; everything was listened to.</p>
+      <a class="cta" href="#catalog">Browse the shelf</a>
+      <a class="cta ghost" href="#releases">Open a sleeve</a>
+    </div>
+    <div class="hero-art">
+      <div>
+        <svg class="record" viewBox="0 0 400 400" role="img" aria-label="A vinyl record with a red label reading The Groove">
+          <circle cx="200" cy="200" r="196" fill="#111111"/>
+          <g stroke="#262626" fill="none">
+            <circle cx="200" cy="200" r="188" stroke-width="1"/><circle cx="200" cy="200" r="180" stroke-width="1"/>
+            <circle cx="200" cy="200" r="172" stroke-width="1"/><circle cx="200" cy="200" r="164" stroke-width="1"/>
+            <circle cx="200" cy="200" r="156" stroke-width="1"/><circle cx="200" cy="200" r="148" stroke-width="1"/>
+            <circle cx="200" cy="200" r="140" stroke-width="1"/><circle cx="200" cy="200" r="132" stroke-width="1"/>
+            <circle cx="200" cy="200" r="124" stroke-width="1"/><circle cx="200" cy="200" r="116" stroke-width="1"/>
+            <circle cx="200" cy="200" r="108" stroke-width="1"/><circle cx="200" cy="200" r="100" stroke-width="1"/>
+            <circle cx="200" cy="200" r="92" stroke-width="1"/><circle cx="200" cy="200" r="84" stroke-width="1"/>
+            <circle cx="200" cy="200" r="76" stroke-width="1"/><circle cx="200" cy="200" r="68" stroke-width="1"/>
+          </g>
+          <circle cx="200" cy="200" r="64" fill="#b5342c"/>
+          <circle cx="200" cy="200" r="64" fill="none" stroke="#8a2f2b" stroke-width="2"/>
+          <text x="200" y="182" text-anchor="middle" fill="#f0e9d8" font-family="Georgia,serif" font-size="17" font-weight="bold">THE GROOVE</text>
+          <text x="200" y="200" text-anchor="middle" fill="#f0e9d8" font-family="Courier New,monospace" font-size="8" letter-spacing="1">FIELD RECORDINGS</text>
+          <text x="200" y="216" text-anchor="middle" fill="#f0e9d8" font-family="Courier New,monospace" font-size="8" letter-spacing="1">EST. 2021 · 33 1/3</text>
+          <text x="200" y="242" text-anchor="middle" fill="#f0e9d8" font-family="Courier New,monospace" font-size="7">SIDE A</text>
+          <circle cx="200" cy="200" r="8" fill="#141414"/>
+          <circle cx="200" cy="200" r="8" fill="none" stroke="#3a3a3a" stroke-width="1"/>
+        </svg>
+        <div class="hero-cap">GRV-001 · RAIN ON THE TIN ROOF · SIDE A</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="label">
+  <div class="wrap">
+    <h2><span class="no">01 · THE LABEL</span>Two people, one fish market</h2>
+    <div class="two">
+      <div>
+        <h3>The idea</h3>
+        <p>The Groove exists because Ines Marchetti and Tomás Reyes could not agree on anything except this: that a place has a sound, and that sound is worth keeping. No songs, no musicians, no vocals. Just locations, recorded properly and pressed once a year.</p>
+        <p>Each release is cut direct from the 96 kHz master to 180-gram vinyl, in an edition of 300, with a hand-numbered card bearing the coordinates, the date, and the weather. When the edition is gone, it is gone. The masters stay in a drawer.</p>
+      </div>
+      <div>
+        <h3>The founders</h3>
+        <p><b>Ines Marchetti</b> spent twelve years as a sound engineer at the national broadcaster, cutting the night news and the shipping forecast. <b>Tomás Reyes</b> built cabinets for a shipyard before he built the studio.</p>
+        <p>They met in a former fish market on Harbour Road, where the acoustics are terrible and the rent is not. The label has been here since 2021. The smell of the market has not left. The acoustics are still terrible. It is the right room.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="catalog">
+  <div class="wrap">
+    <h2><span class="no">02 · THE CATALOG</span>The shelf, ten sleeves deep</h2>
+    <p class="lede">Every sleeve is drawn from the label's own artwork, pressed in black on one side and cream on the other. Click a sleeve to pull it off the shelf and read its card. Nothing here has a chorus.</p>
+    <div class="shelf" id="shelf"></div>
+  </div>
+</section>
+
+<section id="field">
+  <div class="wrap">
+    <h2><span class="no">03 · THE FIELD</span>Notes on recording</h2>
+    <div class="field">
+      <article>
+        <h3>The microphone</h3>
+        <p>A pair of small-diaphragm capsules in an ORTF rig, into a two-channel recorder, no tricks. If the place is quiet, the microphone hears the quiet. We have never added a reverb in our lives, and we never will.</p>
+      </article>
+      <article>
+        <h3>The place</h3>
+        <p>We record where the sound is already happening: a roof, a market, a ferry deck. The best recordings are made in the first twenty minutes, before we get clever. The worst are made after we get clever.</p>
+      </article>
+      <article>
+        <h3>The patience</h3>
+        <p>Some releases took a year. GRV-009 waited through three storms for the right silence. The tape does not care about your schedule, and neither do the weather, the ferries, or the sheep.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="releases">
+  <div class="wrap">
+    <h2><span class="no">04 · RELEASES</span>Pull a sleeve, build a crate</h2>
+    <p class="lede">Select a sleeve above, or from the shelf below, to read its card: where it was recorded, when, how long it runs, and what it is like to listen to. Add it to your crate; the crate keeps a running total.</p>
+    <div class="detail" id="detail">
+      <div class="detail-sleeve" id="detailSleeve"></div>
+      <div class="detail-info">
+        <div class="detail-cat" id="detailCat"></div>
+        <h3 id="detailTitle"></h3>
+        <dl class="detail-meta" id="detailMeta"></dl>
+        <p class="detail-note" id="detailNote"></p>
+        <div class="detail-price" id="detailPrice"></div>
+        <div class="detail-actions">
+          <button class="cta" id="addCrate">ADD TO CRATE</button>
+          <span class="hint" id="detailHint">Crate is empty.</span>
+        </div>
+      </div>
+    </div>
+    <div class="crate">
+      <h3>YOUR CRATE · FREE POSTAGE OVER £30</h3>
+      <div id="crateList"></div>
+      <div class="crate-total"><span>TOTAL</span><b id="crateTotal">£0</b></div>
+      <button class="cta" id="checkout">RESERVE CRATE</button>
+      <p id="crateMsg"></p>
+    </div>
+  </div>
+</section>
+
+<section id="stockists">
+  <div class="wrap">
+    <h2><span class="no">05 · STOCKISTS</span>Where to hold a record</h2>
+    <div class="stockists">
+      <article><h3>Rough Trade East</h3><p>1a Dray Walk, London E2 9RL<br>Thu–Sun, 11:00–19:00</p></article>
+      <article><h3>Resident Records</h3><p>28 Kensington Gardens, Brighton BN1 4AL<br>Mon–Sat, 10:00–18:00</p></article>
+      <article><h3>Sound Space</h3><p>17 Stokes Croft, Bristol BS1 3PR<br>Tue–Sun, 11:00–18:00</p></article>
+      <article><h3>The Record Shop</h3><p>60 West George Street, Glasgow G2 1BA<br>Mon–Sat, 09:30–17:30</p></article>
+      <article><h3>Diesel</h3><p>Frans Halsstraat 44, Amsterdam<br>Wed–Sun, 12:00–18:00</p></article>
+      <article><h3>Tambourine</h3><p>21 Thomas Street, Manchester M1 5ER<br>Mon–Sat, 10:00–18:00</p></article>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>THE GROOVE</h4>
+      <p>The Old Fish Market, Harbour Road<br>Unit 3, back door, up the stairs<br>Open studio: Thursdays 14:00–18:00<br>Listening bench, two chairs, no appointment</p>
+    </div>
+    <div>
+      <h4>CATALOGUE</h4>
+      <ul>
+        <li>GRV-001 to GRV-010 — in print</li>
+        <li>GRV-011 — Rain, Counting</li>
+        <li>GRV-012 — The Last Ferry</li>
+        <li>Editions of 300, hand-numbered</li>
+      </ul>
+    </div>
+    <div>
+      <h4>CONTACT</h4>
+      <ul>
+        <li>Post: PO Box 300, Harbour Road</li>
+        <li>Phone: 01632 960 300 (fictional)</li>
+        <li>Demo crate: no payment is taken</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="colophon">
+      <span>© 2026 The Groove. All recordings imagined, all sleeves drawn by hand in SVG.</span>
+      <span>SET IN GEORGIA &amp; COURIER NEW · NO SONGS WERE WRITTEN</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var releases=[
+  {id:"GRV-001",t1:"Rain on the",t2:"Tin Roof",title:"Rain on the Tin Roof",loc:"Mabey Farm, Upper Wold",date:"14 March 2024",len:"32:12",price:9,art:"rings",bg:"#2a2a2a",fg:"#b5342c",note:"Recorded under the eaves of a barn that has sheltered four generations of Mabey sheep. The rain arrives at 00:41 and never really leaves. Best played at night, at low volume, on a good system."},
+  {id:"GRV-002",t1:"The 6am",t2:"Market",title:"The 6am Market",loc:"Borough Market, Southwark",date:"2 February 2024",len:"41:05",price:9,art:"waves",bg:"#1e2a1e",fg:"#7a9a5c",note:"The market wakes in layers: shutters, crates, the first coffee machine, then the voices. We left the mic on the fish stall until the last customer at eleven."},
+  {id:"GRV-003",t1:"Last Tram",t2:"Home",title:"Last Tram Home",loc:"Route 3, Vellmar",date:"19 November 2023",len:"28:44",price:9,art:"diag",bg:"#2a2416",fg:"#c98a2d",note:"The 23:40 from the terminus. Rails, overhead wire, the bell at each stop, and the driver's radio playing something nobody requested."},
+  {id:"GRV-004",t1:"Ferry to",t2:"the Island",title:"Ferry to the Island",loc:"The Sound, Inner Hebrides",date:"8 July 2023",len:"35:18",price:10,art:"sun",bg:"#16202a",fg:"#6e7b85",note:"Bow to stern, one crossing. The engine below the waterline, gulls above it, and the island appearing in the last four minutes."},
+  {id:"GRV-005",t1:"The Tin",t2:"Shop",title:"The Tin Shop",loc:"Kirkwall, Orkney",date:"30 January 2024",len:"24:50",price:9,art:"bars",bg:"#262626",fg:"#c0c5cc",note:"A hardware shop at closing time. The owner locks the door, switches off the lights one by one, and the room tells you what it is made of."},
+  {id:"GRV-006",t1:"Night Bus,",t2:"11:40",title:"Night Bus, 11:40",loc:"The N9, outer ring",date:"5 October 2023",len:"38:22",price:9,art:"grid",bg:"#2a1a1a",fg:"#b5342c",note:"Forty minutes, eleven stops, one passenger who talks on his phone the whole way. We did not edit him out. He is the point."},
+  {id:"GRV-007",t1:"Sheep,",t2:"Counting",title:"Sheep, Counting",loc:"Fell side above Kendal",date:"17 April 2024",len:"22:08",price:8,art:"waves",bg:"#1a2416",fg:"#8a9a5b",note:"A shepherd counting sheep at dawn, out of earshot of the dog. The counting is not quite regular. The wind is."},
+  {id:"GRV-008",t1:"The",t2:"Swimming Pool",title:"The Swimming Pool",loc:"Leisure Centre, Lidice Street",date:"21 June 2023",len:"30:00",price:9,art:"rings",bg:"#16262a",fg:"#2d4a6b",note:"One length, then another. The lane ropes, the drain, the echo of a room built for shouting. Recorded from the balcony at closing."},
+  {id:"GRV-009",t1:"Dawn Chorus,",t2:"No Birds",title:"Dawn Chorus, No Birds",loc:"The Grove, after the storm",date:"12 May 2024",len:"26:33",price:8,art:"diag",bg:"#222016",fg:"#8a8578",note:"The storm took the trees and the birds with it. What is left is the loudest silence we have ever recorded: leaves, distant traffic, and one crow."},
+  {id:"GRV-010",t1:"The",t2:"Night Shift",title:"The Night Shift",loc:"Bakfabrikken, Ropery Lane",date:"3 December 2023",len:"33:47",price:10,art:"bars",bg:"#2a2216",fg:"#c9a227",note:"A bakery at four in the morning. The oven door, the belt, the proofing room, and the radio in the corner playing to nobody."}
+];
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function sleeveSVG(r){
+  var s='<svg viewBox="0 0 300 300" role="img" aria-label="'+esc(r.title)+' sleeve" style="width:100%;height:auto;display:block">';
+  s+='<rect width="300" height="300" fill="'+r.bg+'"/>';
+  var i,c,a;
+  if(r.art==='rings'){
+    for(i=1;i<=7;i++){s+='<circle cx="150" cy="150" r="'+(i*18)+'" fill="none" stroke="'+r.fg+'" stroke-width="'+(i===4?3:1)+'" opacity="'+(0.9-i*0.09).toFixed(2)+'"/>';}
+  }else if(r.art==='waves'){
+    for(i=0;i<9;i++){var y=40+i*26;s+='<path d="M0 '+y+' Q 75 '+(y-14)+' 150 '+y+' T 300 '+y+'" fill="none" stroke="'+r.fg+'" stroke-width="2" opacity="'+(0.85-i*0.07).toFixed(2)+'"/>';}
+  }else if(r.art==='grid'){
+    for(var gx=0;gx<10;gx++){for(var gy=0;gy<10;gy++){s+='<circle cx="'+(20+gx*29)+'" cy="'+(20+gy*29)+'" r="'+(2+((gx+gy)%3))+'" fill="'+r.fg+'" opacity="'+(0.35+((gx*gy)%5)*0.12).toFixed(2)+'"/>';}}
+  }else if(r.art==='diag'){
+    for(i=-6;i<12;i++){s+='<line x1="'+(i*30)+'" y1="300" x2="'+(i*30+120)+'" y2="0" stroke="'+r.fg+'" stroke-width="'+(i%3===0?10:2)+'" opacity="'+(i%3===0?0.5:0.35)+'"/>';}
+  }else if(r.art==='sun'){
+    s+='<circle cx="150" cy="120" r="52" fill="'+r.fg+'" opacity=".9"/>';
+    for(i=0;i<24;i++){a=i/24*Math.PI*2;s+='<line x1="'+(150+Math.cos(a)*62).toFixed(1)+'" y1="'+(120+Math.sin(a)*62).toFixed(1)+'" x2="'+(150+Math.cos(a)*86).toFixed(1)+'" y2="'+(120+Math.sin(a)*86).toFixed(1)+'" stroke="'+r.fg+'" stroke-width="3" opacity=".7"/>';}
+    s+='<rect x="0" y="200" width="300" height="100" fill="'+r.bg+'" opacity=".55"/>';
+  }else if(r.art==='bars'){
+    for(i=0;i<12;i++){var bh=30+((i*37)%120);s+='<rect x="'+(16+i*23)+'" y="'+(250-bh)+'" width="12" height="'+bh+'" fill="'+r.fg+'" opacity="'+(0.4+((i*13)%5)*0.12).toFixed(2)+'"/>';}
+  }
+  s+='<text x="18" y="36" fill="'+r.fg+'" font-family="Courier New,monospace" font-size="11" letter-spacing="2" opacity=".9">THE GROOVE</text>';
+  s+='<text x="18" y="252" fill="#f0e9d8" font-family="Georgia,serif" font-size="21" font-weight="bold">'+esc(r.t1)+'</text>';
+  s+='<text x="18" y="276" fill="#f0e9d8" font-family="Georgia,serif" font-size="21" font-weight="bold">'+esc(r.t2)+'</text>';
+  s+='<text x="18" y="294" fill="'+r.fg+'" font-family="Courier New,monospace" font-size="10" letter-spacing="1">'+r.id+' · '+r.len+' · 33 1/3 RPM</text>';
+  s+='<rect x="1" y="1" width="298" height="298" fill="none" stroke="#000" stroke-opacity=".4"/>';
+  s+='</svg>';
+  return s;
+}
+/* shelf */
+var shelf=$('#shelf'),selected=0;
+releases.forEach(function(r,i){
+  var b=document.createElement('button');
+  b.className='sleeve'+(i===0?' sel':'');
+  b.setAttribute('aria-label','Open '+r.title);
+  b.innerHTML=sleeveSVG(r)+'<span class="cat"><span>'+r.id+'</span><b>£'+r.price+'</b></span>';
+  b.addEventListener('click',function(){select(i);});
+  shelf.appendChild(b);
+});
+/* detail */
+function select(i){
+  selected=i;
+  var r=releases[i];
+  var sleeves=shelf.querySelectorAll('.sleeve');
+  for(var k=0;k<sleeves.length;k++){sleeves[k].classList.toggle('sel',k===i);}
+  $('#detailSleeve').innerHTML=sleeveSVG(r);
+  $('#detailCat').textContent=r.id+' · FIELD RECORDING · EDITION OF 300';
+  $('#detailTitle').textContent=r.title;
+  $('#detailMeta').innerHTML=
+    '<dt>LOCATION</dt><dd>'+esc(r.loc)+'</dd>'+
+    '<dt>RECORDED</dt><dd>'+esc(r.date)+'</dd>'+
+    '<dt>LENGTH</dt><dd>'+r.len+' · one side</dd>'+
+    '<dt>FORMAT</dt><dd>180g vinyl, 33 1/3 rpm, hand-numbered</dd>'+
+    '<dt>MASTER</dt><dd>96 kHz / 24-bit, cut direct, no editing</dd>';
+  $('#detailNote').textContent=r.note;
+  $('#detailPrice').textContent='£'+r.price+' · postage £2 · free over £30';
+  updateHint();
+}
+/* crate */
+var crate=[];
+var crateList=$('#crateList'),crateTotal=$('#crateTotal'),crateMsg=$('#crateMsg'),detailHint=$('#detailHint');
+function updateHint(){
+  detailHint.textContent=crate.length===0?'Crate is empty.':(crate.length+' in crate · £'+crate.reduce(function(a,id){return a+releases[id].price;},0));
+}
+function renderCrate(){
+  crateList.innerHTML='';
+  if(crate.length===0){
+    crateList.innerHTML='<p class="crate-empty">Your crate is empty. The shelf is waiting, and so is the listening bench.</p>';
+  }else{
+    crate.forEach(function(id){
+      var r=releases[id];
+      var row=document.createElement('div');row.className='crate-row';
+      row.innerHTML='<span class="cid">'+r.id+'</span><span>'+esc(r.title)+'</span><span class="cprice">£'+r.price+'</span>';
+      var x=document.createElement('button');x.textContent='×';x.setAttribute('aria-label','Remove '+r.title+' from crate');
+      x.addEventListener('click',function(){crate=crate.filter(function(c){return c!==id;});renderCrate();updateHint();crateMsg.textContent='';});
+      row.appendChild(x);
+      crateList.appendChild(row);
+    });
+  }
+  var total=crate.reduce(function(a,id){return a+releases[id].price;},0);
+  crateTotal.textContent='£'+total;
+  updateHint();
+}
+$('#addCrate').addEventListener('click',function(){
+  var r=releases[selected];
+  if(crate.indexOf(selected)===-1){
+    crate.push(selected);
+    crateMsg.textContent=r.id+' added — '+r.title+' is in the crate.';
+  }else{
+    crateMsg.textContent=r.id+' is already in the crate.';
+  }
+  renderCrate();
+});
+$('#checkout').addEventListener('click',function(){
+  if(crate.length===0){crateMsg.textContent='Nothing to reserve. Add a sleeve first.';return;}
+  var total=crate.reduce(function(a,id){return a+releases[id].price;},0);
+  crateMsg.textContent='Crate reserved: '+crate.length+' record'+(crate.length>1?'s':'')+', £'+total+'. Held at the fish market studio until Friday. No payment is taken on this page.';
+});
+select(0);
+renderCrate();
+})();
+</script>
+</body>
+</html>

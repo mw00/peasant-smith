@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Companion — A Guidebook for the City of Vellamar</title>
+<style>
+:root{
+  --base:#f0e9d8; --panel:#e6ddc8; --panel2:#e0d8c0; --ink:#1a1a1a; --muted:#6e7b85;
+  --accent:#2d4a6b; --accent2:#4a6b3a; --line:#c8c0a8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.7;overflow-x:hidden}
+svg{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.mono{font-family:'Courier New',Courier,monospace}
+/* masthead */
+.masthead{background:var(--base);border-bottom:4px double var(--ink)}
+.masthead .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0 8px;border-bottom:1px solid var(--ink);font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:1px}
+.masthead .name{text-align:center;padding:16px 0 10px}
+.masthead .name h1{font-size:clamp(34px,7vw,60px);letter-spacing:4px;color:var(--ink);font-weight:bold}
+.masthead .name p{font-family:Georgia,serif;font-style:italic;font-size:14px;color:var(--muted);margin-top:4px}
+.masthead nav{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;padding:10px 0 12px;border-top:1px solid var(--ink)}
+.masthead nav a{font-family:'Courier New',monospace;font-size:12px;color:var(--ink);text-transform:uppercase;letter-spacing:2px}
+.masthead nav a:hover{color:var(--accent)}
+/* hero */
+.hero{padding:44px 0 36px}
+.hero h2{font-size:clamp(28px,5vw,46px);line-height:1.12;color:var(--ink);max-width:24ch;margin-bottom:16px}
+.hero .standfirst{font-size:17px;color:var(--muted);max-width:64ch;margin-bottom:24px}
+.hero-cta{margin-bottom:26px}
+.btn{display:inline-block;font-family:'Courier New',monospace;font-weight:bold;font-size:13px;letter-spacing:1px;background:var(--accent);color:#f0e9d8;border:1px solid var(--accent);border-radius:4px;padding:12px 20px;cursor:pointer;text-decoration:none}
+.btn:hover{background:#3a5f80;border-color:#3a5f80;color:#f0e9d8}
+.btn.ghost{background:transparent;color:var(--accent);margin-left:10px}
+.btn.ghost:hover{background:var(--accent);color:#f0e9d8}
+/* map */
+.map-frame{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px;box-shadow:0 4px 0 rgba(26,26,26,.08)}
+.map-frame svg{display:block;width:100%;height:auto}
+.map-cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:1px;margin-top:10px}
+.district-path{cursor:pointer;transition:fill .2s,stroke .2s}
+.district-path:hover{stroke:#1a1a1a;stroke-width:2.5}
+.district-path.sel{stroke:#1a1a1a;stroke-width:3.5}
+.district-label{pointer-events:none}
+/* sections */
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(22px,3vw,30px);color:var(--ink);margin-bottom:10px;font-weight:bold}
+h2 .no{color:var(--accent);font-family:'Courier New',monospace;font-size:15px;display:block;letter-spacing:2px;margin-bottom:6px}
+.lede{color:var(--muted);max-width:66ch;margin-bottom:26px}
+/* city */
+.city{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.city h3{font-size:20px;color:var(--ink);margin-bottom:10px}
+.city p{color:var(--muted);font-size:15px;margin-bottom:14px}
+.city .stats{font-family:'Courier New',monospace;font-size:13px;color:var(--ink);line-height:2.1;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 20px}
+.city .stats b{color:var(--accent)}
+/* districts */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{font-family:'Courier New',monospace;font-size:12px;background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:8px 12px;cursor:pointer;letter-spacing:1px}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.sel{background:var(--accent);color:#f0e9d8;border-color:var(--accent)}
+.entry{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:26px;border-left:6px solid var(--accent2)}
+.entry-head{margin-bottom:16px}
+.entry-no{font-family:'Courier New',monospace;font-size:12px;color:var(--accent2);letter-spacing:2px;display:block;margin-bottom:4px}
+.entry-head h3{font-size:clamp(24px,3.5vw,34px);color:var(--ink);line-height:1.1}
+.entry-tag{font-family:Georgia,serif;font-style:italic;font-size:16px;color:var(--accent);margin-top:6px}
+.entry-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px}
+.entry-grid h4{font-family:'Courier New',monospace;font-size:11px;color:var(--accent);letter-spacing:2px;margin:18px 0 8px}
+.entry-grid h4:first-child{margin-top:0}
+.entry-grid p{font-size:15px;color:var(--ink)}
+.entry-grid .char{color:var(--muted)}
+.entry-grid ul{list-style:none}
+.entry-grid li{font-size:14px;color:var(--muted);padding:6px 0 6px 18px;border-bottom:1px dotted var(--line);position:relative}
+.entry-grid li::before{content:"—";position:absolute;left:0;color:var(--accent2)}
+.entry-grid li b{color:var(--ink);font-weight:normal}
+.warning{font-size:14px;color:var(--accent);font-style:italic;border-left:3px solid var(--accent);padding-left:12px;margin-top:6px}
+.entry-facts{font-family:'Courier New',monospace;font-size:12px;color:var(--muted);line-height:2;margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.entry-facts b{color:var(--ink);font-weight:normal}
+/* practicalities */
+.practical{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.practical article{border-top:3px solid var(--accent);padding-top:12px}
+.practical h3{font-size:17px;color:var(--ink);margin-bottom:8px}
+.practical p{font-size:14px;color:var(--muted)}
+/* order */
+.order{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.price-list{font-family:'Courier New',monospace;font-size:14px;color:var(--ink);line-height:2.1;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:18px 0}
+.price-list b{color:var(--accent2)}
+form{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px}
+label{display:block;font-family:'Courier New',monospace;font-size:11px;color:var(--accent);letter-spacing:2px;margin-bottom:6px}
+input,select{width:100%;background:var(--base);border:1px solid var(--line);border-radius:4px;color:var(--ink);font-family:'Courier New',monospace;font-size:14px;padding:11px 12px;margin-bottom:16px}
+input:focus,select:focus{outline:none;border-color:var(--accent)}
+.form-msg{font-family:'Courier New',monospace;font-size:13px;color:var(--accent);margin-top:14px;min-height:20px;line-height:1.6}
+/* footer */
+footer{border-top:4px double var(--ink);background:var(--panel);padding:36px 0 44px;margin-top:20px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{font-family:'Courier New',monospace;font-size:12px;color:var(--accent);letter-spacing:2px;margin-bottom:10px}
+footer p,footer li{font-size:13px;color:var(--muted);line-height:1.8}
+footer ul{list-style:none}
+.colophon{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-family:'Courier New',monospace;font-size:11px;color:#55504a;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media (max-width:900px){
+  .city{grid-template-columns:1fr}
+  .entry-grid{grid-template-columns:1fr}
+  .practical{grid-template-columns:1fr}
+  .order{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .masthead nav{gap:14px}
+  footer .wrap{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="top">
+      <span>THE COMPANION · VOL. IV</span>
+      <span>A GUIDEBOOK FOR THE CITY OF VELLAMAR</span>
+      <span>EVERY DISTRICT DRAWN · EVERY STREET NAMED</span>
+    </div>
+    <div class="name">
+      <h1>THE COMPANION</h1>
+      <p>A guidebook for a city that doesn't exist. Every district is drawn, every street is named, every café has a menu.</p>
+    </div>
+    <nav>
+      <a href="#map">The Map</a>
+      <a href="#city">The City</a>
+      <a href="#districts">The Districts</a>
+      <a href="#practical">Practicalities</a>
+      <a href="#order">Order</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <h2>The city that doesn't exist, drawn district by district.</h2>
+    <p class="standfirst">Vellamar is a port city of 84,000 people, eight districts, one river, and no railway station that anyone remembers. This is its guidebook. Click any district on the map to open its entry: the character, three places to eat, one place to stay, and a warning.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#districts">Open the districts</a>
+      <a class="btn ghost" href="#order">Order the guidebook</a>
+    </div>
+    <div class="map-frame" id="map">
+      <div id="mapContainer"></div>
+      <div class="map-cap"><span>THE CITY OF VELLAMAR · DRAWN BY THE COMPANION'S CARTOGRAPHER · SCALE 1:25,000</span><span>CLICK A DISTRICT TO OPEN ITS ENTRY</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="city">
+  <div class="wrap">
+    <h2><span class="no">01 · THE CITY</span>A history and a geography</h2>
+    <div class="city">
+      <div>
+        <h3>The history</h3>
+        <p>Vellamar began as a mud bank with a fish market on it, which is the correct way for a city to begin. The fish market is still there, at 5 am, and it is still the correct way for a city to begin. The harbour has been rebuilt four times and never finished, which is also correct.</p>
+        <p>The city grew up around the river, then around the rope walks, then around the gasworks, then around the tannery, and then, in 1968, around the artists who came for the gasworks and stayed for the view. The city has been growing in that order ever since, and it has no plans to stop.</p>
+        <p>The railway came in 1861 and left in 1963, and the station is four miles out, and the bus is the 7:40, and the ferry is on Saturdays, and the best way to see Vellamar is on foot, which is what the guidebook is for.</p>
+      </div>
+      <div>
+        <h3>The geography</h3>
+        <p>The city is a river, a sea, and eight districts. The river is 11 km long and is called the Vell, and it has 14 names in the local dialect, none of which are printable. The sea is 3 km wide at the mouth and is called the Sound, and it is cold, and it is the point of the city.</p>
+        <p>Gaslight Hill is the highest ground at 62 metres, and the Long Fields are the lowest at 4, and the difference between them is the whole of Vellamar in one walk, which takes about an hour, and which the guidebook recommends.</p>
+        <div class="stats">
+          <div><b>AREA</b> 14 km², of which 2 km² is the Long Fields</div>
+          <div><b>POPULATION</b> 84,000, of whom 214 are gulls</div>
+          <div><b>RIVER</b> The Vell, 11 km, 14 names</div>
+          <div><b>SEA</b> The Sound, 3 km at the mouth</div>
+          <div><b>HIGHEST POINT</b> Gaslight Hill, 62 m</div>
+          <div><b>DISTRICTS</b> 8, drawn below, in order</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="districts">
+  <div class="wrap">
+    <h2><span class="no">02 · THE DISTRICTS</span>Eight districts, eight entries</h2>
+    <p class="lede">Click a district on the map, or a chip below, to open its entry: the name, the character, three places to eat, one place to stay, and a warning. The warnings are true, which is the guidebook's whole reputation.</p>
+    <div class="chips" id="chips"></div>
+    <div class="entry" id="entry">
+      <div class="entry-head">
+        <span class="entry-no" id="eNo"></span>
+        <h3 id="eName"></h3>
+        <p class="entry-tag" id="eTag"></p>
+      </div>
+      <div class="entry-grid">
+        <div>
+          <p class="char" id="eChar"></p>
+          <h4>THREE PLACES TO EAT</h4>
+          <ul id="eEat"></ul>
+        </div>
+        <div>
+          <h4>ONE PLACE TO STAY</h4>
+          <p id="eStay"></p>
+          <h4>A WARNING</h4>
+          <p class="warning" id="eWarn"></p>
+          <div class="entry-facts" id="eFacts"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="practical">
+  <div class="wrap">
+    <h2><span class="no">03 · THE PRACTICALITIES</span>Transport, money, language</h2>
+    <div class="practical">
+      <article>
+        <h3>Transport</h3>
+        <p>The 7:40 bus runs every 20 minutes to the station, which is four miles out, and the station is a waiting room with a clock. The ferry, The Gull, is a room with a view, open Saturdays. The tram is not. The river is. The foot is the best way, and the guidebook is the best companion for it.</p>
+      </article>
+      <article>
+        <h3>Money</h3>
+        <p>The Vellamar pound is not a currency; it is a voucher, in £1, £5, and £10, accepted at 41 stalls in the Covered Hall, at the Lido Café, and nowhere else. The banks are on the north bank. The ATMs are everywhere and they are all the same, which is the point of an ATM.</p>
+      </article>
+      <article>
+        <h3>Language</h3>
+        <p>The Vellamar dialect has 14 words for the river, 3 for the fog, and one for the smell. 'Gull' is a greeting. 'Tide' is a time. 'The Green' is the Green. 'The City' is the city, and 'The City' is also the city. The dialect is not dying; it is just going home.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <h2><span class="no">04 · ORDER</span>The guidebook, in your hands</h2>
+    <div class="order">
+      <div>
+        <p>The Companion is 212 pages, bound in map-cream cloth with a river-blue spine, and it has a fold-out map of the city on the inside cover, drawn by the cartographer, who has drawn the city every year since 2019 and has never once been to it.</p>
+        <p>Every district entry has a map, a menu, and a warning. The warnings are true. The menus are true. The city is not, and that is the point of a guidebook for a city that doesn't exist.</p>
+        <div class="price-list">
+          <div>CLOTH · MAP-CREAM, RIVER-BLUE SPINE — <b>£22</b></div>
+          <div>DIGITAL · PDF, 212 PAGES — <b>£12</b></div>
+          <div>BOTH — <b>£28</b></div>
+          <div>POSTAGE — <b>FREE OVER £30</b></div>
+        </div>
+        <p style="font-size:13px;color:var(--muted);font-style:italic">This is a demonstration order form. No payment is taken, and no guidebooks are posted, but the total is real.</p>
+      </div>
+      <form id="orderForm" novalidate>
+        <label for="oname">FULL NAME</label>
+        <input id="oname" type="text" autocomplete="name">
+        <label for="oaddr">ADDRESS</label>
+        <input id="oaddr" type="text" autocomplete="street-address">
+        <label for="oformat">FORMAT</label>
+        <select id="oformat">
+          <option value="22">Cloth, map-cream — £22</option>
+          <option value="12">Digital, PDF — £12</option>
+          <option value="28">Both — £28</option>
+        </select>
+        <label for="oqty">QUANTITY</label>
+        <input id="oqty" type="number" min="1" max="10" value="1">
+        <button class="btn" type="submit">PLACE ORDER</button>
+        <p class="form-msg" id="orderMsg"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>THE COMPANION</h4>
+      <p>14 Bridge Street, Vellamar VL1 4QD<br>Printed by the Vellamar Press, Harbour Road<br>Vol. IV, 212 pages, map-cream cloth<br>Cartography by the Companion's cartographer</p>
+    </div>
+    <div>
+      <h4>THE CITY</h4>
+      <ul>
+        <li>Vellamar, population 84,000</li>
+        <li>8 districts, 1 river, 1 sea</li>
+        <li>14 names for the river</li>
+        <li>1 warning per district, all true</li>
+      </ul>
+    </div>
+    <div>
+      <h4>THE GUIDE</h4>
+      <ul>
+        <li>212 pages, 8 entries</li>
+        <li>Fold-out map, inside cover</li>
+        <li>Menus, maps, warnings</li>
+        <li>The city is not, and that is fine</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="colophon">
+      <span>© 2026 The Companion, Vellamar. Set in Georgia &amp; Courier New, drawn in SVG, warned in full.</span>
+      <span>THE COMPANION'S CARTOGRAPHER · SCALE 1:25,000</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector('#mapContainer '+s)};
+var districts=[
+ {id:"north-banks",no:"I",name:"North Banks",tag:"The river's north bank, where the gulls and the gentry live.",path:"M70,0 L330,0 L336,140 L330,330 L70,330 Z",label:[200,165],fill:"#dce4d2",bounds:[70,0,330,330],
+  char:"North Banks is the old gentry bank: wide lawns, narrow houses, and a view of the river that costs more than the houses. The gulls came first, in 1811, and they have never left. The gentry came second, and they have never left either, but they are fewer.",
+  eat:[["The Gull & Gable","roast gurnard, £18, on the bank"],["Bankside Bakery","the morning bun, £3.40, gone by ten"],["The Ferryman's Table","set lunch £22, two courses, river view"]],
+  stay:"The North Banks Hotel — £96 a night, gulls included, and the gulls are not sorry.",
+  warn:"The view is the point. The traffic is not. Do not drive the bank road at 8:30 am; the gulls are not the only ones who queue.",
+  facts:[["AREA","2.1 km²"],["POPULATION","11,400"],["FOUNDED","1811, as the gentry bank"],["HIGH POINT","The bank, 18 m"]]},
+ {id:"cathedral",no:"II",name:"Cathedral Quarter",tag:"The close, the choir, and the leaning church.",path:"M330,0 L580,0 L574,150 L580,330 L330,330 Z",label:[455,165],fill:"#e6ddc8",bounds:[330,0,580,330],
+  char:"The Cathedral Quarter is built around St. Aldhelm's, which has been leaning since 1642 and has been called 'charming' by every visitor since. The close is a loop of narrow lanes with three bookshops, one choir school, and a café that sells nothing but soup and silence.",
+  eat:[["The Close Café","soup £6, silence free"],["Choir School Tuck Shop","the jam tart, £1.80, Wednesdays only"],["The Chapter House","lunch £19, in the library, by candlelight on Thursdays"]],
+  stay:"The Deanery Rooms — £78 a night, in the old deanery, with the choir at 6 am.",
+  warn:"The choir sings at 6 am. It is beautiful. It is also 6 am. Bring earplugs or bring money for the café.",
+  facts:[["AREA","1.4 km²"],["POPULATION","6,200"],["FOUNDED","1290, around the church"],["HIGH POINT","The close, 12 m"]]},
+ {id:"gaslight",no:"III",name:"Gaslight Hill",tag:"The old gasworks, the view, and the artists.",path:"M580,0 L800,0 L806,160 L800,330 L580,330 Z",label:[690,165],fill:"#e0d8c0",bounds:[580,0,800,330],
+  char:"Gaslight Hill is the highest ground in Vellamar, and it was the lowest life for a hundred years: the gasworks, the works houses, and the smell. The gasworks closed in 1968, the artists arrived in 1971, and the smell is now a memory that the artists have made peace with.",
+  eat:[["The Gasometer","pizza £12, in the old holder"],["Hilltop Noodles","noodles £9, until 2 am"],["The Artist's Canteen","soup and bread £7, by donation"]],
+  stay:"The Gaslight House — £64 a night, four artists to a bathroom, and the view is shared.",
+  warn:"The hill is steep, the steps are older, and the view is worth both. Do not bring a suitcase with wheels; the cobbles eat them.",
+  facts:[["AREA","1.8 km²"],["POPULATION","8,900"],["FOUNDED","1820, as the gasworks"],["HIGH POINT","Gaslight Hill, 62 m"]]},
+ {id:"long-fields",no:"IV",name:"The Long Fields",tag:"Two hundred acres of grass, allotments, and the lido.",path:"M800,0 L1000,0 L1000,330 L800,330 Z",label:[900,165],fill:"#cdd9c0",bounds:[800,0,1000,330],
+  char:"The Long Fields are exactly what they say: two hundred acres of grass that the city bought in 1901 to keep it from being built on, and has been buying ever since. There are allotments, a lido, a cricket pitch, and one very old oak that the city has named, which is called The Oak.",
+  eat:[["The Lido Café","chips £5, ice cream £2.50, open May to September"],["The Pavilion","tea £3, on the lawn, in a hat if you have one"],["The Allotment Gate","vegetables by honesty box, £1 a bag"]],
+  stay:"The Fields Barn — £52 a night, camping in the old barn, sleeping bags provided.",
+  warn:"The lido is cold. It is also the best thing in the city. The cricket is on Saturdays. The oak is not to be climbed, and the city is serious about this.",
+  facts:[["AREA","2.0 km²"],["POPULATION","1,100, mostly in the barn"],["FOUNDED","1901, as a purchase"],["HIGH POINT","The Oak, 9 m"]]},
+ {id:"old-port",no:"V",name:"Old Port",tag:"The harbour, the fish market, and the ferry that is not a ferry.",path:"M70,390 L330,390 L336,560 L330,700 L70,700 Z",label:[200,545],fill:"#d4dde4",bounds:[70,390,330,700],
+  char:"The Old Port is where Vellamar began: a mud bank, a fish market, and a harbour that has been rebuilt four times and never finished. The fish market opens at 5 am and closes when the fish are gone, which is usually 11. The ferry — The Gull — is now a room with a view, and it is open on Saturdays.",
+  eat:[["The Fish Market","gurnard £14, at 5 am, cash only"],["The Harbour Master's Table","lunch £21, by the water"],["The Gull","tea £4, on the ferry, on Saturdays"]],
+  stay:"The Port Hotel — £72 a night, above the chandlery, with the bells.",
+  warn:"The market is at 5 am, and it is not for the faint. The bells are the harbour's. The Gull is not a ferry; it is a room with a view, and it is better than a ferry.",
+  facts:[["AREA","1.9 km²"],["POPULATION","12,600"],["FOUNDED","1640, as a mud bank"],["HIGH POINT","The harbour wall, 4 m"]]},
+ {id:"ropery",no:"VI",name:"The Ropery",tag:"The rope walks, the sail makers, and the narrowest lane in the city.",path:"M330,390 L580,390 L574,540 L580,700 L330,700 Z",label:[455,545],fill:"#e6ddc8",bounds:[330,390,580,700],
+  char:"The Ropery is a district of long, narrow buildings where rope was walked for two hundred years, and the lanes are narrow because the rope was long. The sail makers are still here, and so are the ropemakers, and so is the lane called Rope Walk, which is 1.2 metres wide and has no plans to get wider.",
+  eat:[["The Sail Loft","crab sandwich £8, on the workbench"],["Ropery Bakery","the rope loaf £3.20, shaped like a rope"],["The Long Room","dinner £24, in a rope walk, by candlelight"]],
+  stay:"The Ropery Loft — £58 a night, in a sail maker's loft, with the smell of hemp.",
+  warn:"The lane is 1.2 metres wide. Two people can pass if they like each other. The hemp is real, and it is everywhere, and it is in your hair by the end of the day.",
+  facts:[["AREA","1.3 km²"],["POPULATION","9,400"],["FOUNDED","1690, as the rope walks"],["HIGH POINT","The loft, 11 m"]]},
+ {id:"market-ward",no:"VII",name:"Market Ward",tag:"The covered hall, the butchers, and the Tuesday menagerie.",path:"M580,390 L800,390 L806,550 L800,700 L580,700 Z",label:[690,545],fill:"#e8e0cc",bounds:[580,390,800,700],
+  char:"Market Ward is the city's stomach: a covered hall with 41 stalls, three butchers, one fruit stall that is stall 14, and a menagerie that comes on Tuesdays. The hall was built in 1861 and has been called 'the belly of the city' by every mayor since, which is a compliment in this city.",
+  eat:[["The Covered Hall","the hall breakfast £7, at 9 am"],["Stall 14","the plum 40p, when the bear is not there"],["The Butcher's Counter","the sausage roll £3.50, and it is the best in the city"]],
+  stay:"The Market House — £66 a night, above the hall, with the bells at 6 am.",
+  warn:"The menagerie is on Tuesdays. The bear is called Barnaby. The fruit stall is stall 14. The hall opens at 6 am and the butchers are not patient.",
+  facts:[["AREA","1.5 km²"],["POPULATION","14,800"],["FOUNDED","1861, as the covered hall"],["HIGH POINT","The hall roof, 16 m"]]},
+ {id:"tannery",no:"VIII",name:"The Tannery",tag:"The tannery yards, the bookbinders, and the smell.",path:"M800,390 L1000,390 L1000,700 L800,700 Z",label:[900,545],fill:"#dcd0c0",bounds:[800,390,1000,700],
+  char:"The Tannery is the city's oldest industry and its most honest: the yards where leather was tanned for 400 years, and the smell that came with it. The tannery closed in 1974, and the bookbinders moved in, and the smell is now a memory, but the yards are still there, and the binders still work, and the books are still bound.",
+  eat:[["The Tannery Table","lunch £18, in the old yard"],["The Binder's Café","soup £5, and the bread is baked in the kiln"],["The Yard Gate","the ploughman's £12, on the wall"]],
+  stay:"The Tannery House — £60 a night, in the old tanner's house, with the courtyard.",
+  warn:"The smell is a memory, but the yards are real, and the binders are real, and the books are real. Do not ask about the smell. The binders will tell you about the smell.",
+  facts:[["AREA","1.6 km²"],["POPULATION","10,300"],["FOUNDED","1550, as the tannery"],["HIGH POINT","The yard wall, 7 m"]]}
+];
+/* ---------- map ---------- */
+var W=1000,H=700;
+var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Map of the city of Vellamar with eight districts, a river, and the sea" style="width:100%;height:auto;display:block">';
+s+='<rect width="'+W+'" height="'+H+'" fill="#f0e9d8"/>';
+/* sea */
+s+='<rect x="0" y="0" width="70" height="'+H+'" fill="#2d4a6b" opacity=".85"/>';
+for(var wv=0;wv<9;wv++){s+='<path d="M8 '+(60+wv*72)+' q14 -6 28 0 t28 0" stroke="#f0e9d8" stroke-width="1.5" fill="none" opacity=".5"/>';}
+s+='<path d="M20 300 l16 -8 4 10 -18 4z" fill="#f0e9d8" opacity=".8"/>';
+s+='<line x1="20" y1="300" x2="20" y2="270" stroke="#f0e9d8" stroke-width="1.5" opacity=".8"/>';
+/* districts */
+districts.forEach(function(d){
+  s+='<path class="district-path" data-id="'+d.id+'" d="'+d.path+'" fill="'+d.fill+'" stroke="#6e7b85" stroke-width="1.5" role="button" tabindex="0" aria-label="'+d.name+' district"/>';
+});
+/* streets */
+districts.forEach(function(d){
+  var b=d.bounds;
+  for(var i=1;i<=3;i++){
+    var y=b[1]+(b[3]-b[1])*i/4;
+    s+='<line x1="'+(b[0]+8)+'" y1="'+y+'" x2="'+(b[2]-8)+'" y2="'+y+'" stroke="#6e7b85" stroke-width="1" opacity=".35"/>';
+  }
+  for(var j=1;j<=3;j++){
+    var x=b[0]+(b[2]-b[0])*j/4;
+    s+='<line x1="'+x+'" y1="'+(b[1]+8)+'" x2="'+x+'" y2="'+(b[3]-8)+'" stroke="#6e7b85" stroke-width="1" opacity=".35"/>';
+  }
+});
+/* river */
+s+='<path d="M70,330 L1000,330 L1000,390 L70,390 Z" fill="#2d4a6b"/>';
+for(var rw=0;rw<7;rw++){s+='<path d="M'+(120+rw*130)+' 360 q30 -6 60 0 t60 0" stroke="#f0e9d8" stroke-width="1.5" fill="none" opacity=".35"/>';}
+/* bridges */
+s+='<rect x="240" y="322" width="22" height="76" fill="#8a6a4a" stroke="#1a1a1a" stroke-width="1.5"/>';
+s+='<rect x="690" y="322" width="22" height="76" fill="#8a6a4a" stroke="#1a1a1a" stroke-width="1.5"/>';
+/* parks and landmarks */
+s+='<rect x="820" y="40" width="160" height="260" fill="#4a6b3a" opacity=".3"/>';
+for(var t1=0;t1<10;t1++){s+='<circle cx="'+(835+(t1%5)*30)+'" cy="'+(70+Math.floor(t1/5)*120)+'" r="9" fill="#4a6b3a" opacity=".7"/>';}
+s+='<circle cx="150" cy="80" r="40" fill="#4a6b3a" opacity=".3"/>';
+for(var t2=0;t2<5;t2++){s+='<circle cx="'+(125+t2*12)+'" cy="'+(60+t2*10)+'" r="6" fill="#4a6b3a" opacity=".7"/>';}
+s+='<rect x="370" y="60" width="60" height="40" fill="#e0d8c0" stroke="#6e7b85" stroke-width="1"/>';
+s+='<path d="M370 60 L400 40 L430 60 Z" fill="#6e7b85" opacity=".6"/>';
+s+='<path d="M600 80 q40 -30 80 0 M600 120 q40 -30 80 0 M600 160 q40 -30 80 0" stroke="#6e7b85" stroke-width="1.5" fill="none" opacity=".5"/>';
+s+='<rect x="90" y="420" width="80" height="60" fill="#d4dde4" stroke="#6e7b85" stroke-width="1"/>';
+s+='<path d="M90 420 L130 400 L170 420 Z" fill="#6e7b85" opacity=".5"/>';
+s+='<rect x="360" y="430" width="30" height="240" fill="#e0d8c0" stroke="#6e7b85" stroke-width="1"/>';
+s+='<rect x="420" y="430" width="30" height="240" fill="#e0d8c0" stroke="#6e7b85" stroke-width="1"/>';
+s+='<rect x="620" y="430" width="120" height="80" fill="#e8e0cc" stroke="#6e7b85" stroke-width="1.5"/>';
+s+='<path d="M620 430 L680 410 L740 430 Z" fill="#6e7b85" opacity=".6"/>';
+s+='<rect x="840" y="430" width="70" height="70" fill="#dcd0c0" stroke="#6e7b85" stroke-width="1"/>';
+s+='<rect x="920" y="430" width="60" height="70" fill="#dcd0c0" stroke="#6e7b85" stroke-width="1"/>';
+/* labels */
+districts.forEach(function(d){
+  s+='<text class="district-label" x="'+d.label[0]+'" y="'+d.label[1]+'" text-anchor="middle" font-family="Courier New,monospace" font-size="13" font-weight="bold" fill="#1a1a1a">'+d.name.toUpperCase()+'</text>';
+  s+='<text class="district-label" x="'+d.label[0]+'" y="'+(d.label[1]+16)+'" text-anchor="middle" font-family="Courier New,monospace" font-size="9" fill="#6e7b85">DISTRICT '+d.no+'</text>';
+});
+/* cartouche on the river */
+s+='<rect x="330" y="344" width="340" height="32" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="1.5"/>';
+s+='<text x="500" y="358" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#1a1a1a" letter-spacing="1">THE CITY OF VELLAMAR</text>';
+s+='<text x="500" y="370" text-anchor="middle" font-family="Courier New,monospace" font-size="8" fill="#6e7b85" letter-spacing="1">A GUIDE IN EIGHT DISTRICTS · SCALE 1:25,000</text>';
+/* compass */
+s+='<g transform="translate(930,60)"><circle r="24" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="1.5"/><path d="M0 -18 L6 8 L0 4 L-6 8 Z" fill="#b5342c"/><text y="-28" text-anchor="middle" font-family="Courier New,monospace" font-size="10" fill="#1a1a1a">N</text></g>';
+/* scale */
+s+='<g transform="translate(90,660)"><line x1="0" y1="0" x2="100" y2="0" stroke="#1a1a1a" stroke-width="2"/><line x1="0" y1="-4" x2="0" y2="4" stroke="#1a1a1a" stroke-width="2"/><line x1="100" y1="-4" x2="100" y2="4" stroke="#1a1a1a" stroke-width="2"/><text x="0" y="16" font-family="Courier New,monospace" font-size="9" fill="#1a1a1a">0</text><text x="100" y="16" text-anchor="end" font-family="Courier New,monospace" font-size="9" fill="#1a1a1a">1 KM</text></g>';
+/* legend */
+s+='<g transform="translate(830,620)"><rect width="150" height="66" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="1.5"/>';
+s+='<rect x="8" y="8" width="14" height="10" fill="#dce4d2" stroke="#6e7b85"/><text x="30" y="17" font-family="Courier New,monospace" font-size="9" fill="#1a1a1a">DISTRICT</text>';
+s+='<rect x="8" y="24" width="14" height="10" fill="#2d4a6b"/><text x="30" y="33" font-family="Courier New,monospace" font-size="9" fill="#1a1a1a">RIVER / SEA</text>';
+s+='<rect x="8" y="40" width="14" height="10" fill="#4a6b3a" opacity=".5"/><text x="30" y="49" font-family="Courier New,monospace" font-size="9" fill="#1a1a1a">PARK</text>';
+s+='<rect x="8" y="56" width="14" height="6" fill="#8a6a4a"/><text x="30" y="63" font-family="Courier New,monospace" font-size="9" fill="#1a1a1a">BRIDGE</text></g>';
+s+='</svg>';
+$('#mapContainer').innerHTML=s;
+/* ---------- chips ---------- */
+var chipsEl=$('#chips');
+districts.forEach(function(d){
+  var b=document.createElement('button');b.className='chip';b.type='button';b.dataset.id=d.id;
+  b.textContent=d.no+' · '+d.name;
+  b.addEventListener('click',function(){select(d.id,true);});
+  chipsEl.appendChild(b);
+});
+/* ---------- select ---------- */
+var current=null;
+function select(id,scroll){
+  current=id;
+  var d=null;
+  districts.forEach(function(x){if(x.id===id)d=x;});
+  if(!d)return;
+  var paths=document.querySelectorAll('.district-path');
+  for(var i=0;i<paths.length;i++){paths[i].classList.toggle('sel',paths[i].dataset.id===id);}
+  var chipBtns=chipsEl.querySelectorAll('.chip');
+  for(var k=0;k<chipBtns.length;k++){chipBtns[k].classList.toggle('sel',chipBtns[k].dataset.id===id);}
+  $('#eNo').textContent='DISTRICT '+d.no+' · VELLAMAR';
+  $('#eName').textContent=d.name;
+  $('#eTag').textContent=d.tag;
+  $('#eChar').textContent=d.char;
+  var eat=$('#eEat');eat.innerHTML='';
+  d.eat.forEach(function(e){
+    var li=document.createElement('li');li.innerHTML='<b>'+e[0]+'</b> — '+e[1];eat.appendChild(li);
+  });
+  $('#eStay').textContent=d.stay;
+  $('#eWarn').textContent=d.warn;
+  var facts=$('#eFacts');facts.innerHTML='';
+  d.facts.forEach(function(f){facts.innerHTML+='<div><b>'+f[0]+'</b> '+f[1]+'</div>';});
+  if(scroll){document.getElementById('entry').scrollIntoView({behavior:'smooth',block:'nearest'});}
+}
+/* map interactions */
+var mapSvg=document.querySelector('#mapContainer svg');
+mapSvg.addEventListener('click',function(e){
+  var p=e.target.closest('.district-path');
+  if(p)select(p.dataset.id,true);
+});
+mapSvg.addEventListener('keydown',function(e){
+  var p=e.target.closest('.district-path');
+  if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(p.dataset.id,true);}
+});
+select('north-banks',false);
+/* order */
+$('#orderForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=$('#oname').value.trim(),addr=$('#oaddr').value.trim(),fmt=parseInt($('#oformat').value,10),qty=parseInt($('#oqty').value,10)||1,msg=$('#orderMsg');
+  if(name.length<2){msg.textContent='We need a name for the spine. Two letters at least.';return;}
+  if(addr.length<6){msg.textContent='We need an address to post the guidebook to. Or choose the digital edition.';return;}
+  qty=Math.max(1,Math.min(10,qty));
+  msg.textContent='Order received: '+qty+' × The Companion for '+name+'. Total £'+(fmt*qty)+'. Numbered, posted in a stiff envelope. No payment is taken on this page.';
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mycology Society</title>
+<style>
+:root{
+  --base:#1e2d1f; --panel:#273a29; --ink:#ece4cf; --muted:#9aa88c;
+  --accent:#c98a2d; --accent2:#f5f5f2;
+  --rule:rgba(236,228,207,.18); --rule2:rgba(154,168,140,.3);
+  --good:#7a9a5c; --warn:#c98a2d; --bad:#c1443c; --meh:#9aa88c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.65;background-image:radial-gradient(rgba(236,228,207,.04) 1px,transparent 1px);background-size:26px 26px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+a{color:var(--accent)}
+.masthead{border-bottom:1px solid var(--rule)}
+.masthead .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand b{display:block;font-size:17px;letter-spacing:.02em}
+.brand span{display:block;font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:.14em}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{font-family:'Courier New',monospace;font-size:13px;letter-spacing:.05em;color:var(--ink);text-decoration:none;padding:7px 11px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.hero{padding:52px 0 40px;border-bottom:1px solid var(--rule)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{font-family:'Courier New',monospace;font-size:12px;letter-spacing:.22em;color:var(--accent);margin-bottom:14px}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.1;font-weight:normal;margin-bottom:18px}
+h1 em{color:var(--accent);font-style:italic}
+.lede{color:var(--muted);font-size:17px;max-width:52ch;margin-bottom:26px}
+.btn{display:inline-block;font-family:'Courier New',monospace;font-size:13px;font-weight:bold;letter-spacing:.06em;padding:11px 20px;background:var(--accent);color:#1a1a1a;text-decoration:none;border:1px solid var(--accent);cursor:pointer}
+.btn:hover{background:var(--accent2);border-color:var(--accent2)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--muted)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap}
+.herofigure{background:var(--panel);border:1px solid var(--rule);padding:10px}
+.herofigure svg{display:block;width:100%;height:auto}
+.spore-fall{animation:fall 6s linear infinite}
+.spore-fall.s2{animation-delay:2s}
+.spore-fall.s3{animation-delay:4s}
+@keyframes fall{0%{opacity:0;transform:translateY(0)}12%{opacity:.8}100%{opacity:0;transform:translateY(90px)}}
+section{padding:54px 0;border-bottom:1px solid var(--rule)}
+h2{font-size:clamp(24px,3vw,34px);font-weight:normal;margin-bottom:10px}
+h2 .no{font-family:'Courier New',monospace;color:var(--accent);font-size:15px;letter-spacing:.15em;display:block;margin-bottom:8px}
+.sec-intro{color:var(--muted);max-width:64ch;margin-bottom:30px}
+.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start}
+.prose p{margin-bottom:14px}
+.prose b{color:var(--accent)}
+.prose i{color:var(--accent2)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.stat{background:var(--panel);padding:16px 14px}
+.stat b{display:block;font-family:'Courier New',monospace;font-size:24px;color:var(--accent);line-height:1.1}
+.stat span{font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.journal-note{margin-top:22px;border:1px solid var(--rule);background:var(--panel);padding:18px 20px}
+.journal-note h3{font-family:'Courier New',monospace;font-size:12px;letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
+.journal-note p{color:var(--muted);font-size:14px}
+.idbar{background:var(--panel);border:1px solid var(--rule);padding:18px 20px;margin-bottom:22px}
+.idbar h3{font-family:'Courier New',monospace;font-size:12px;letter-spacing:.2em;color:var(--accent);margin-bottom:14px}
+.idrow{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:14px;align-items:end}
+.idrow label{display:block;font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
+select{width:100%;background:var(--base);color:var(--ink);border:1px solid var(--muted);font-family:'Courier New',monospace;font-size:13px;padding:9px 10px;max-width:100%}
+select:focus{outline:none;border-color:var(--accent)}
+.idnote{margin-top:14px;font-family:'Courier New',monospace;font-size:12.5px;color:var(--accent);min-height:20px}
+.idnote .count{color:var(--accent2)}
+.spec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.spec-card{background:var(--panel);border:1px solid var(--rule);display:grid;grid-template-columns:1fr 86px;overflow:hidden;transition:transform .12s,border-color .12s}
+.spec-card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.spec-main{padding:12px}
+.spec-main svg{display:block;width:100%;height:auto;border:1px solid var(--rule)}
+.spec-name{font-size:16px;line-height:1.25;margin-top:10px}
+.spec-latin{font-style:italic;color:var(--accent2);font-size:13px;margin-bottom:6px}
+.spec-meta{font-family:'Courier New',monospace;font-size:10.5px;color:var(--muted);letter-spacing:.04em}
+.spec-side{border-left:1px solid var(--rule);padding:10px 8px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.spec-side svg{display:block;width:64px;height:64px;border:1px solid var(--rule)}
+.spec-side .plabel{font-family:'Courier New',monospace;font-size:9px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;text-align:center}
+.verdict{font-family:'Courier New',monospace;font-size:10px;font-weight:bold;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border:1px solid;text-align:center;width:100%}
+.v-choice,.v-edible{color:var(--good);border-color:var(--good);background:rgba(122,154,92,.12)}
+.v-poisonous{color:var(--warn);border-color:var(--warn);background:rgba(201,138,45,.12)}
+.v-deadly{color:#e07a72;border-color:var(--bad);background:rgba(193,68,60,.16)}
+.v-inedible{color:var(--meh);border-color:var(--meh);background:rgba(154,168,140,.12)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;font-family:'Courier New',monospace;font-size:11px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;display:inline-block;border:1px solid}
+.calwrap{overflow-x:auto;border:1px solid var(--rule);background:var(--panel);margin-top:26px}
+.cal{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-size:11px;min-width:720px}
+.cal th{padding:7px 6px;color:var(--accent);letter-spacing:.08em;font-size:10px;text-transform:uppercase;border-bottom:2px solid var(--accent)}
+.cal td{padding:5px 6px;border-bottom:1px solid var(--rule);text-align:center}
+.cal td.name{text-align:left;color:var(--ink);white-space:nowrap}
+.cal td.name i{color:var(--accent2)}
+.cal .cell{width:26px;height:16px;display:inline-block;border:1px solid var(--rule2)}
+.cal .on{background:var(--accent);border-color:var(--accent)}
+.cal .off{background:transparent}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);background:var(--panel)}
+.tbl{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-size:12.5px;min-width:640px}
+.tbl th{text-align:left;color:var(--accent);border-bottom:2px solid var(--accent);padding:9px 12px;letter-spacing:.05em;font-size:11px;text-transform:uppercase}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl tr:hover td{background:rgba(201,138,45,.06)}
+form.journal{background:var(--panel);border:1px solid var(--rule);padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+form.journal .full{grid-column:1/-1}
+form.journal label{display:block;font-family:'Courier New',monospace;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
+input[type=text],input[type=date],textarea{width:100%;background:var(--base);color:var(--ink);border:1px solid var(--muted);font-family:'Courier New',monospace;font-size:13px;padding:9px 10px;max-width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+.confirm{border:1px solid var(--accent);background:rgba(201,138,45,.12);padding:14px 16px;font-family:'Courier New',monospace;font-size:13px}
+.confirm b{color:var(--accent)}
+.j-list{margin-top:14px;font-family:'Courier New',monospace;font-size:12.5px;color:var(--muted)}
+.j-list div{padding:7px 0;border-bottom:1px dashed var(--rule2)}
+.j-list b{color:var(--ink)}
+.j-list i{color:var(--accent2)}
+footer{padding:44px 0 54px}
+.footgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+footer h4{font-family:'Courier New',monospace;font-size:11.5px;letter-spacing:.2em;color:var(--accent);margin-bottom:12px;text-transform:uppercase}
+footer p{color:var(--muted);font-size:13.5px;margin-bottom:6px}
+footer .colophon{font-size:12.5px;border-top:1px solid var(--rule);margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:900px){
+  .hero-grid,.cols{grid-template-columns:1fr}
+  .spec-grid{grid-template-columns:1fr 1fr}
+  .idrow{grid-template-columns:1fr 1fr}
+  .footgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  .hero{padding:34px 0 30px}
+  section{padding:38px 0}
+  .spec-grid{grid-template-columns:1fr}
+  .idrow{grid-template-columns:1fr}
+  form.journal{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M6,16 Q17,3 28,16 Q17,21 6,16 Z" fill="#c98a2d"/><path d="M14,18 L13,29 Q17,31 21,29 L20,18 Z" fill="#ece4cf"/><path d="M9,17 v3 M13,18 v3 M17,18 v3 M21,18 v3 M25,17 v3" stroke="#1e2d1f" stroke-width="1.2"/><circle cx="17" cy="16" r="1.6" fill="#1e2d1f"/></svg>
+      <span><b>The Mycology Society</b><span>Est. 1904 &middot; The Spore Print</span></span>
+    </a>
+    <nav>
+      <a href="#society">The Society</a>
+      <a href="#guide">The Guide</a>
+      <a href="#forays">The Forays</a>
+      <a href="#journal">The Journal</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">FIELD GUIDE No. 12 &middot; AUTUMN EDITION</div>
+      <h1>The kingdom <em>beneath the bark.</em></h1>
+      <p class="lede">We are a society of fungi people: we walk the forays, print the spores, and write the journal. Twelve species live in this guide. Three characters — cap, gills, spore print — will tell you which is which, and whether you should eat it.</p>
+      <div class="btnrow">
+        <a class="btn" href="#guide">Open the identifier</a>
+        <a class="btn ghost" href="#forays">Join a foray</a>
+      </div>
+    </div>
+    <figure class="herofigure">
+      <svg viewBox="0 0 460 340" role="img" aria-label="A mushroom dropping spores beside its spore print">
+        <rect width="460" height="340" fill="#273a29"/>
+        <g fill="#ece4cf" opacity=".5"><circle cx="40" cy="40" r="1.4"/><circle cx="420" cy="60" r="1.2"/><circle cx="60" cy="300" r="1.2"/><circle cx="400" cy="290" r="1.4"/></g>
+        <ellipse cx="180" cy="290" rx="120" ry="12" fill="#1e2d1f"/>
+        <path d="M150,180 L144,278 Q180,292 216,278 L210,180 Z" fill="#e8e0cc"/>
+        <path d="M144,200 q36,16 72,0" fill="none" stroke="#c9b896" stroke-width="3"/>
+        <path d="M60,180 Q180,60 300,180 Q180,214 60,180 Z" fill="#c98a2d" stroke="#1e2d1f" stroke-width="2"/>
+        <path d="M78,182 v14 M104,188 v14 M130,192 v14 M156,194 v14 M182,195 v14 M208,194 v14 M234,192 v14 M260,188 v14 M284,182 v14" stroke="#e8dcc0" stroke-width="1.6"/>
+        <g class="spore-fall" fill="#c98a2d" opacity=".8"><circle cx="120" cy="220" r="2.4"/><circle cx="160" cy="236" r="1.8"/><circle cx="200" cy="226" r="2.2"/><circle cx="240" cy="240" r="1.6"/></g>
+        <g class="spore-fall s2" fill="#c98a2d" opacity=".7"><circle cx="140" cy="250" r="1.8"/><circle cx="220" cy="256" r="2"/><circle cx="180" cy="262" r="1.5"/></g>
+        <g class="spore-fall s3" fill="#c98a2d" opacity=".6"><circle cx="100" cy="260" r="1.6"/><circle cx="260" cy="262" r="1.8"/></g>
+        <g>
+          <circle cx="370" cy="180" r="62" fill="#f5f5f2"/>
+          <circle cx="370" cy="180" r="62" fill="none" stroke="#1e2d1f" stroke-width="1.5"/>
+          <g stroke="#c98a2d" stroke-width="1.3" opacity=".85">
+            <path d="M370,124 v112 M314,180 h112 M330,140 l80,80 M410,140 l-80,80 M342,128 l56,104 M398,128 l-56,104 M322,152 l96,56 M418,152 l-96,56 M322,208 l96,-56 M418,208 l-96,-56"/>
+          </g>
+          <circle cx="370" cy="180" r="8" fill="#c98a2d"/>
+          <text x="370" y="262" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#9aa88c" letter-spacing="2">SPORE PRINT &middot; RUST</text>
+        </g>
+        <text x="20" y="30" font-family="Courier New, monospace" font-size="10" fill="#9aa88c" letter-spacing="3">FIG. 12 &middot; THE SPORE DROP</text>
+      </svg>
+    </figure>
+  </div>
+</div>
+
+<main>
+
+<section id="society">
+  <div class="wrap">
+    <h2><span class="no">I &middot; THE SOCIETY</span>Forays, journal, spore prints</h2>
+    <div class="cols">
+      <div class="prose">
+        <p>The Mycology Society was founded in <b>1904</b> at a table in the York museum, by six people who agreed that fungi were 'the most neglected kingdom in Britain'. The society's work is threefold: the <b>foray</b> (a walked survey, with baskets), the <b>journal</b> (<i>The Spore Print</i>, quarterly, 612 pages last year), and the <b>spore-print library</b> (1,204 prints on glass, filed by colour).</p>
+        <p>We do not eat what we cannot name. The society's rule is old and short: <b>three characters before a mouthful</b> — cap, gills, spore print. The identifier below uses exactly those three. It will not tell you a species is safe; it will tell you what the society's records say, and what the verdict is.</p>
+        <p>Members receive the journal, a key to the print library, and a place on every foray. Dues are &pound;18 a year, or one good print, whichever the treasurer prefers.</p>
+      </div>
+      <div>
+        <div class="stats">
+          <div class="stat"><b>612</b><span>Members</span></div>
+          <div class="stat"><b>1,204</b><span>Species recorded</span></div>
+          <div class="stat"><b>38</b><span>Forays a year</span></div>
+          <div class="stat"><b>1904</b><span>Founded</span></div>
+        </div>
+        <div class="journal-note">
+          <h3>THE JOURNAL &middot; THE SPORE PRINT</h3>
+          <p>Published quarterly at the society table. Current issue: No. 118, Autumn 2026 — 'The Rust Prints of the North', 84 pages, with 12 colour plates. Members may submit notes to the editor at any time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrap">
+    <h2><span class="no">II &middot; THE GUIDE</span>The species identifier</h2>
+    <p class="sec-intro">Three characters before a mouthful. Choose a cap shape, a gill colour and a spore print; the guide returns every species in the database that agrees, with a confidence note and the society's edibility verdict. 'Any' widens the search.</p>
+    <div class="idbar">
+      <h3>THE IDENTIFIER &middot; THREE CHARACTERS</h3>
+      <div class="idrow">
+        <div><label for="capSel">Cap shape</label>
+          <select id="capSel"><option value="any">Any cap</option><option value="convex">Convex</option><option value="flat">Flat</option><option value="funnel">Funnel</option><option value="bell">Bell</option></select>
+        </div>
+        <div><label for="gillSel">Gill colour</label>
+          <select id="gillSel"><option value="any">Any gills</option><option value="white">White</option><option value="cream">Cream</option><option value="pink">Pink</option><option value="brown">Brown</option><option value="black">Black</option></select>
+        </div>
+        <div><label for="sporeSel">Spore print</label>
+          <select id="sporeSel"><option value="any">Any print</option><option value="white">White</option><option value="brown">Brown</option><option value="black">Black</option><option value="rust">Rust</option></select>
+        </div>
+        <button class="btn" type="button" id="idReset">Reset</button>
+      </div>
+      <div class="idnote" id="idNote" aria-live="polite"></div>
+    </div>
+    <div class="spec-grid" id="specGrid"></div>
+    <div class="legend">
+      <span><i style="background:rgba(122,154,92,.4);border-color:var(--good)"></i> Choice / Edible</span>
+      <span><i style="background:rgba(201,138,45,.4);border-color:var(--warn)"></i> Poisonous</span>
+      <span><i style="background:rgba(193,68,60,.4);border-color:var(--bad)"></i> Deadly</span>
+      <span><i style="background:rgba(154,168,140,.3);border-color:var(--meh)"></i> Inedible</span>
+    </div>
+    <div class="calwrap">
+      <table class="cal" id="calTable">
+        <thead><tr><th style="text-align:left">Species</th><th>J</th><th>F</th><th>M</th><th>A</th><th>M</th><th>J</th><th>J</th><th>A</th><th>S</th><th>O</th><th>N</th><th>D</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p style="font-family:'Courier New',monospace;font-size:11px;color:var(--muted);margin-top:8px;letter-spacing:.06em">SEASON CALENDAR &middot; AMBER = FRUITING &middot; THE SOCIETY'S 12-YEAR MEAN</p>
+  </div>
+</section>
+
+<section id="forays">
+  <div class="wrap">
+    <h2><span class="no">III &middot; THE FORAYS</span>Spring and autumn, 2027</h2>
+    <p class="sec-intro">Forays leave at 10:00 sharp and return before dark. Baskets, knives and a glass print kit are provided; bring boots and a coat. Non-members are welcome on the two open forays.</p>
+    <div class="tablewrap">
+      <table class="tbl">
+        <thead><tr><th>Date</th><th>Place</th><th>Leader</th><th>Spots</th><th>Fee</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Sat 17 Jan 2027</td><td>Wicken Fen, Cambridgeshire</td><td>Dr. H. Merrick</td><td>12</td><td>&pound;8</td><td>Winter fungi; the frost cap</td></tr>
+          <tr><td>Sun 8 Feb 2027</td><td>Epping Forest, Essex</td><td>P. Sandoval</td><td>18</td><td>&pound;6</td><td>Open foray — non-members welcome</td></tr>
+          <tr><td>Sat 27 Feb 2027</td><td>Stanton Moor, Derbyshire</td><td>E. Blackwood</td><td>10</td><td>&pound;8</td><td>Woodland; bring a torch</td></tr>
+          <tr><td>Sun 14 Mar 2027</td><td>The New Forest, Hampshire</td><td>J. Okoro</td><td>20</td><td>&pound;10</td><td>Open foray — non-members welcome</td></tr>
+          <tr><td>Sat 3 Apr 2027</td><td>Kew Gardens, London</td><td>Miss A. Pengelly</td><td>24</td><td>&pound;12</td><td>Glasshouse; the print library on display</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="journal">
+  <div class="wrap">
+    <h2><span class="no">IV &middot; THE JOURNAL</span>Submit a field note</h2>
+    <p class="sec-intro">Notes are read by the editor and, if accepted, printed in the next issue of <i>The Spore Print</i>. Give the species if you know it, the place, and the date. A photograph is welcome but not required.</p>
+    <form class="journal" id="journalForm" novalidate>
+      <div><label for="jName">Your name</label><input type="text" id="jName" placeholder="E. Blackwood" required></div>
+      <div><label for="jSpecies">Species (if known)</label><input type="text" id="jSpecies" placeholder="Agaricus campestris"></div>
+      <div><label for="jPlace">Place</label><input type="text" id="jPlace" placeholder="Wicken Fen, Cambridgeshire" required></div>
+      <div><label for="jDate">Date</label><input type="date" id="jDate" value="2026-12-29"></div>
+      <div class="full"><label for="jNote">The note</label><textarea id="jNote" rows="4" placeholder="A ring of mushrooms at the foot of the birch, caps the size of a penny, gills white, print not yet taken." required></textarea></div>
+      <div class="full"><button class="btn" type="submit">Send to the editor</button></div>
+      <div class="full" id="journalMsg"></div>
+    </form>
+    <div class="j-list" id="jList"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <h4>The Society Table</h4>
+        <p>2 Museum Row, York YO1 7EY</p>
+        <p>Open Tue&ndash;Sat, 10:00&ndash;17:00</p>
+        <p>Print library: by appointment</p>
+      </div>
+      <div>
+        <h4>The Society</h4>
+        <p>Editor: Miss A. Pengelly</p>
+        <p>Foray secretary: P. Sandoval</p>
+        <p>Registered charity No. 220184</p>
+      </div>
+      <div>
+        <h4>Colophon</h4>
+        <p>Prose set in Georgia; prints and seasons in Courier New.</p>
+        <p>All fungi drawn from the society's glass prints.</p>
+        <p>&copy; 2026 The Mycology Society</p>
+      </div>
+    </div>
+    <div class="colophon">
+      <span>THREE CHARACTERS BEFORE A MOUTHFUL</span>
+      <span>EST. 1904</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var SPORE_COLORS={white:"#c9c9c0",brown:"#8a6f4d",black:"#1a1a1a",rust:"#a0522d"};
+var SPECIES=[
+ {name:"Meadow Mushroom",latin:"Agaricus campestris",cap:"convex",gills:"pink",spore:"brown",capColor:"#e8e0cc",gillColor:"#d8a0a0",stem:"#e8e0cc",spots:false,ring:false,season:[5,6,7,8,9],habitat:"Grass",verdict:"edible",vlabel:"Edible",note:"Good. The classic field mushroom; cook it well."},
+ {name:"Fly Agaric",latin:"Amanita muscaria",cap:"convex",gills:"white",spore:"white",capColor:"#c1443c",gillColor:"#f5f5f2",stem:"#e8e0cc",spots:true,ring:true,season:[9,10,11],habitat:"Birch",verdict:"poisonous",vlabel:"Poisonous",note:"Deliriant. The fly agaric is not a food."},
+ {name:"Death Cap",latin:"Amanita phalloides",cap:"convex",gills:"white",spore:"white",capColor:"#8a9a5c",gillColor:"#f5f5f2",stem:"#e8e0cc",spots:false,ring:true,season:[8,9,10,11],habitat:"Oak",verdict:"deadly",vlabel:"Deadly",note:"Half a cap is enough. Do not touch, do not taste."},
+ {name:"Golden Chanterelle",latin:"Cantharellus cibarius",cap:"funnel",gills:"cream",spore:"white",capColor:"#c98a2d",gillColor:"#e8dcc0",stem:"#e8dcc0",spots:false,ring:false,season:[5,6,7,8,9],habitat:"Moss",verdict:"choice",vlabel:"Choice",note:"The false gills run down the stem; the smell is apricot."},
+ {name:"Shaggy Mane",latin:"Coprinus comatus",cap:"bell",gills:"white",spore:"black",capColor:"#e8e0cc",gillColor:"#f5f5f2",stem:"#e8e0cc",spots:false,ring:false,season:[3,4,5,8,9],habitat:"Lawns",verdict:"edible",vlabel:"Edible",note:"Edible young, before the ink runs. Old specimens are inky."},
+ {name:"Deadly Webcap",latin:"Cortinarius rubellus",cap:"convex",gills:"brown",spore:"rust",capColor:"#8a5a2d",gillColor:"#6e4a2d",stem:"#d8c8a8",spots:false,ring:false,season:[8,9,10,11],habitat:"Moss",verdict:"deadly",vlabel:"Deadly",note:"The webcaps kill. The rust spore print is the tell."},
+ {name:"Sulphur Tuft",latin:"Hypholoma fasciculare",cap:"convex",gills:"cream",spore:"brown",capColor:"#c9a227",gillColor:"#e8dcc0",stem:"#c9a227",spots:false,ring:false,season:[0,1,2,10,11],habitat:"Stumps",verdict:"poisonous",vlabel:"Poisonous",note:"Bitter, then sickening. Grows in tufts on stumps."},
+ {name:"Common Bonnet",latin:"Mycena galericulata",cap:"bell",gills:"white",spore:"white",capColor:"#8a7a60",gillColor:"#f5f5f2",stem:"#d8c8a8",spots:false,ring:false,season:[2,3,4,8,9,10],habitat:"Wood",verdict:"inedible",vlabel:"Inedible",note:"Tough as a shoelace; a tanner's mushroom."},
+ {name:"Bitter Oyster",latin:"Panellus stipticus",cap:"funnel",gills:"white",spore:"white",capColor:"#8a6f4d",gillColor:"#f5f5f2",stem:"#8a6f4d",spots:false,ring:false,season:[9,10,11],habitat:"Wood",verdict:"inedible",vlabel:"Inedible",note:"Bitter beyond remedy; it glows faintly in the dark."},
+ {name:"Oyster Mushroom",latin:"Pleurotus ostreatus",cap:"flat",gills:"white",spore:"white",capColor:"#6e7b85",gillColor:"#f5f5f2",stem:"#d8c8a8",spots:false,ring:false,season:[0,1,2,10,11],habitat:"Wood",verdict:"choice",vlabel:"Choice",note:"The shelves of the wood; the gills run down the stem."},
+ {name:"Wine Cap",latin:"Stropharia rugosoannulata",cap:"convex",gills:"cream",spore:"brown",capColor:"#6e3a5c",gillColor:"#e8dcc0",stem:"#e8e0cc",spots:false,ring:true,season:[3,4,5,8,9,10],habitat:"Chips",verdict:"edible",vlabel:"Edible",note:"The ring is a good field mark; the cap is the colour of wine."},
+ {name:"Fool's Funnel",latin:"Clitocybe rivulosa",cap:"funnel",gills:"white",spore:"white",capColor:"#e8e0cc",gillColor:"#f5f5f2",stem:"#e8e0cc",spots:false,ring:false,season:[5,6,7,8,9],habitat:"Grass",verdict:"poisonous",vlabel:"Poisonous",note:"Muscarine. It looks like a button, and it is not one."}
+];
+var MONTHS=["J","F","M","A","M","J","J","A","S","O","N","D"];
+function mushroomSVG(s){
+  var cap=s.cap,cc=s.capColor,gc=s.gillColor,sc=s.stem;
+  var capPath;
+  if(cap==="convex")capPath="M16,60 Q60,6 104,60 Q60,72 16,60 Z";
+  else if(cap==="flat")capPath="M10,56 Q60,26 110,56 Q60,68 10,56 Z";
+  else if(cap==="funnel")capPath="M12,38 Q60,30 108,38 L68,72 Q60,76 52,72 Z";
+  else capPath="M28,66 Q26,12 60,8 Q94,12 92,66 Q60,76 28,66 Z";
+  var gx0=cap==="funnel"?46:24,gx1=cap==="funnel"?74:96,gy=cap==="funnel"?70:64;
+  var gills="";
+  for(var i=0;i<=12;i++){
+    var x=(gx0+(gx1-gx0)*i/12).toFixed(1);
+    gills+='<line x1="'+x+'" y1="'+gy+'" x2="'+x+'" y2="'+(gy+7)+'" stroke="'+gc+'" stroke-width="1.1"/>';
+  }
+  var spots="";
+  if(s.spots){for(var k=0;k<6;k++){var sx=30+k*12,sy=44-(k%2)*8;spots+='<circle cx="'+sx+'" cy="'+sy+'" r="3" fill="#f5f5f2" opacity=".9"/>';}}
+  var ring=s.ring?'<path d="M46,82 q14,8 28,0" fill="none" stroke="'+sc+'" stroke-width="3"/>':"";
+  return '<svg viewBox="0 0 120 120" role="img" aria-label="'+s.name+'">'+
+    '<rect width="120" height="120" fill="#1e2d1f"/>'+
+    '<ellipse cx="60" cy="108" rx="34" ry="5" fill="#16211a"/>'+
+    '<path d="M52,62 L50,102 Q60,107 70,102 L68,62 Z" fill="'+sc+'"/>'+
+    ring+
+    '<path d="'+capPath+'" fill="'+cc+'" stroke="#16211a" stroke-width="1.5"/>'+
+    gills+spots+'</svg>';
+}
+function sporeSVG(color){
+  var lines="";
+  for(var i=0;i<24;i++){
+    var a=i*Math.PI/12;
+    var x1=(60+Math.cos(a)*10).toFixed(1),y1=(60+Math.sin(a)*10).toFixed(1);
+    var x2=(60+Math.cos(a)*44).toFixed(1),y2=(60+Math.sin(a)*44).toFixed(1);
+    lines+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="1.4" opacity=".85"/>';
+  }
+  return '<svg viewBox="0 0 120 120" role="img" aria-label="Spore print"><rect width="120" height="120" fill="#f5f5f2"/>'+
+    '<circle cx="60" cy="60" r="46" fill="none" stroke="'+color+'" stroke-width="1" opacity=".5"/>'+lines+
+    '<circle cx="60" cy="60" r="6" fill="'+color+'"/></svg>';
+}
+var capSel=document.getElementById("capSel"),gillSel=document.getElementById("gillSel"),sporeSel=document.getElementById("sporeSel");
+var grid=document.getElementById("specGrid"),note=document.getElementById("idNote");
+function matches(s){
+  var c=capSel.value,g=gillSel.value,p=sporeSel.value;
+  return (c==="any"||s.cap===c)&&(g==="any"||s.gills===g)&&(p==="any"||s.spore===p);
+}
+function fixedCount(){
+  var n=0;
+  if(capSel.value!=="any")n++;
+  if(gillSel.value!=="any")n++;
+  if(sporeSel.value!=="any")n++;
+  return n;
+}
+function render(){
+  var list=SPECIES.filter(matches);
+  var n=fixedCount();
+  var conf=n===3?"High confidence — all three characters agree.":n===2?"Moderate — two of three characters fixed; narrow further to confirm.":n===1?"Low — one character fixed; the guide is guessing. Fix two more.":"No characters fixed — showing the whole database.";
+  var html=list.map(function(s){
+    return '<article class="spec-card">'+
+      '<div class="spec-main">'+mushroomSVG(s)+
+        '<div class="spec-name">'+s.name+'</div>'+
+        '<div class="spec-latin">'+s.latin+'</div>'+
+        '<div class="spec-meta">'+s.cap.toUpperCase()+' CAP &middot; '+s.gills.toUpperCase()+' GILLS &middot; '+s.habitat.toUpperCase()+'</div>'+
+      '</div>'+
+      '<div class="spec-side">'+
+        sporeSVG(SPORE_COLORS[s.spore])+
+        '<span class="plabel">'+s.spore+' print</span>'+
+        '<span class="verdict v-'+s.verdict+'">'+s.vlabel+'</span>'+
+      '</div>'+
+    '</article>';
+  }).join("");
+  grid.innerHTML=html||'<div class="empty" style="grid-column:1/-1;padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--muted)">No species agrees with all three characters. The society suggests checking the print — and checking your cap.</div>';
+  note.innerHTML='<span class="count">'+list.length+'</span> of 12 species match &middot; '+conf;
+  renderCal();
+}
+function renderCal(){
+  var tbody=document.querySelector("#calTable tbody");
+  var html=SPECIES.map(function(s){
+    var cells=MONTHS.map(function(m,i){
+      var on=s.season.indexOf(i)!==-1;
+      return '<td><span class="cell '+(on?"on":"off")+'" title="'+m+(on?" — fruiting":"")+'"></span></td>';
+    }).join("");
+    return '<tr><td class="name">'+s.name+' <i>'+s.latin+'</i></td>'+cells+'</tr>';
+  }).join("");
+  tbody.innerHTML=html;
+}
+[capSel,gillSel,sporeSel].forEach(function(sel){sel.addEventListener("change",render);});
+document.getElementById("idReset").addEventListener("click",function(){
+  capSel.value="any";gillSel.value="any";sporeSel.value="any";render();
+});
+
+/* journal form */
+var jCount=0;
+document.getElementById("journalForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=document.getElementById("jName").value.trim();
+  var place=document.getElementById("jPlace").value.trim();
+  var noteTxt=document.getElementById("jNote").value.trim();
+  var msg=document.getElementById("journalMsg");
+  if(!name||!place||!noteTxt){msg.innerHTML='<div class="confirm">A note needs a name, a place and the note itself.</div>';return;}
+  jCount++;
+  var num="NOTE-2027-"+String(jCount).padStart(3,"0");
+  var sp=document.getElementById("jSpecies").value.trim()||"unidentified";
+  var d=document.getElementById("jDate").value;
+  msg.innerHTML='<div class="confirm">Note filed as <b>'+num+'</b>. The editor reads on the first Monday of the month.</div>';
+  var list=document.getElementById("jList");
+  var row=document.createElement("div");
+  row.innerHTML='<b>'+num+'</b> &middot; '+d+' &middot; <i>'+sp+'</i> &middot; '+place+' &middot; by '+name;
+  list.insertBefore(row,list.firstChild);
+  this.reset();
+  document.getElementById("jDate").value="2026-12-29";
+});
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Guild — The Guild of Urban Foragers</title>
+<style>
+:root{--base:#f0e9d8;--panel:#e6ddc8;--ink:#1a1a1a;--muted:#6e7b85;--accent:#2d4a3e;--accent2:#b5342c;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px;}
+.mono{font-family:'Courier New',Courier,monospace;}
+.masthead{border-bottom:4px double var(--accent);}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;padding-top:14px;padding-bottom:12px;}
+.brand{font-size:1.3rem;letter-spacing:.14em;text-transform:uppercase;}
+.brand em{color:var(--accent);font-style:italic;}
+nav{display:flex;flex-wrap:wrap;gap:14px;margin-left:auto;font-family:'Courier New',Courier,monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;}
+nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px;}
+nav a:hover{border-bottom-color:var(--accent);color:var(--accent);}
+.hero{padding:40px 0 34px;border-bottom:2px solid var(--ink);}
+.heroGrid{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;}
+h1{font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.15;}
+h1 .green{color:var(--accent);}
+.lede{margin-top:14px;font-size:1.02rem;max-width:58ch;color:#33302c;}
+.heroArt svg{width:100%;height:auto;display:block;border:2px solid var(--ink);background:var(--panel);}
+section{padding:42px 0;border-bottom:1px solid #cfc4a8;}
+.secHead{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;border-bottom:2px solid var(--ink);padding-bottom:10px;}
+.secHead h2{font-size:1.45rem;}
+.secHead .num{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--accent);letter-spacing:.1em;}
+.secHead .tag{margin-left:auto;font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start;}
+.card{border:2px solid var(--ink);background:var(--panel);padding:16px;}
+.card h3{font-size:1.1rem;margin-bottom:8px;}
+.card p{font-size:.92rem;}
+.rules{list-style:none;counter-reset:rule;}
+.rules li{counter-increment:rule;border-bottom:1px dotted var(--muted);padding:7px 0;font-size:.92rem;display:flex;gap:10px;}
+.rules li::before{content:counter(rule,decimal-leading-zero);font-family:'Courier New',Courier,monospace;color:var(--accent);font-size:.8rem;padding-top:2px;}
+.filters{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;align-items:flex-start;}
+.filterGroup{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.filterGroup .flabel{font-family:'Courier New',Courier,monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-right:4px;}
+.fbtn{font-family:'Courier New',Courier,monospace;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;padding:6px 12px;border:2px solid var(--ink);background:var(--base);color:var(--ink);cursor:pointer;}
+.fbtn:hover{border-color:var(--accent);color:var(--accent);}
+.fbtn.on{background:var(--accent);border-color:var(--accent);color:var(--base);}
+.checkBar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:2px solid var(--accent);background:var(--panel);padding:10px 14px;margin-bottom:18px;font-family:'Courier New',Courier,monospace;font-size:.8rem;}
+.checkBar b{color:var(--accent);font-size:1rem;}
+.specGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.specCard{border:2px solid var(--ink);background:var(--panel);display:flex;flex-direction:column;}
+.specCard.pickedCard{border-color:var(--accent);box-shadow:4px 4px 0 var(--accent);}
+.specArt{border-bottom:2px solid var(--ink);background:#f7f3e6;}
+.specArt svg{width:100%;height:auto;display:block;}
+.specBody{padding:10px;display:flex;flex-direction:column;flex:1;}
+.specNo{font-family:'Courier New',Courier,monospace;font-size:.68rem;color:var(--accent);letter-spacing:.1em;}
+.specBody h3{font-size:1rem;margin:2px 0;}
+.latin{font-style:italic;font-size:.82rem;color:var(--muted);margin-bottom:6px;}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;}
+.chip{font-family:'Courier New',Courier,monospace;font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--muted);padding:1px 6px;color:var(--muted);}
+.specNote{font-size:.82rem;color:#33302c;flex:1;}
+.specFoot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px;}
+.edible{font-family:'Courier New',Courier,monospace;font-size:.64rem;text-transform:uppercase;letter-spacing:.08em;padding:2px 8px;border:1px solid var(--ink);}
+.edible.good{background:var(--accent);color:var(--base);border-color:var(--accent);}
+.edible.caution{background:#c9a227;color:var(--ink);border-color:#c9a227;}
+.edible.avoid{background:var(--accent2);color:var(--base);border-color:var(--accent2);}
+.pick{display:flex;align-items:center;gap:5px;font-family:'Courier New',Courier,monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;color:var(--ink);}
+.pick input{accent-color:var(--accent);width:16px;height:16px;cursor:pointer;}
+.seasonsGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.monthCell{border:2px solid var(--ink);background:var(--panel);padding:10px;min-height:110px;}
+.monthCell h4{font-family:'Courier New',Courier,monospace;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:4px;}
+.monthCell .mseason{font-family:'Courier New',Courier,monospace;font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
+.monthCell ul{list-style:none;}
+.monthCell li{font-size:.78rem;border-bottom:1px dotted var(--muted);padding:2px 0;}
+.tableWrap{overflow-x:auto;border:2px solid var(--ink);}
+table{width:100%;border-collapse:collapse;font-size:.88rem;}
+th{background:var(--accent);color:var(--base);font-family:'Courier New',Courier,monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;text-align:left;padding:8px 10px;white-space:nowrap;}
+td{padding:7px 10px;border-bottom:1px solid #cfc4a8;}
+td.mono{font-family:'Courier New',Courier,monospace;}
+tr:nth-child(even) td{background:var(--panel);}
+footer{padding:28px 0 40px;font-size:.85rem;color:#4a463f;}
+footer .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+footer h4{font-family:'Courier New',Courier,monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px;}
+@media(max-width:960px){.specGrid{grid-template-columns:repeat(3,1fr);}.seasonsGrid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:860px){
+  .grid2{grid-template-columns:1fr;}
+  .specGrid{grid-template-columns:repeat(2,1fr);}
+  .seasonsGrid{grid-template-columns:repeat(2,1fr);}
+  footer .wrap{grid-template-columns:1fr;}
+  nav{margin-left:0;}
+}
+@media(max-width:480px){.specGrid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The <em>Guild</em></div>
+    <nav>
+      <a href="#guild">The Guild</a>
+      <a href="#guide">The Guide</a>
+      <a href="#seasons">The Seasons</a>
+      <a href="#walks">The Walks</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap heroGrid">
+    <div>
+      <h1>The city is a forest <span class="green">if you know where to look.</span></h1>
+      <p class="lede">The Guild of Urban Foragers walks the parks, the verges, the woodland edges, and the walls. Sixteen specimens are in the guide this season. Filter by season and habitat, and tick what you have picked — the checklist is kept on your own device.</p>
+    </div>
+    <div class="heroArt">
+      <svg viewBox="0 0 600 400" role="img" aria-label="A nettle specimen, drawn for the field guide">
+        <rect width="600" height="400" fill="#e6ddc8"/>
+        <text x="300" y="34" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="13" letter-spacing="4" fill="#1a1a1a">SPECIMEN G-001 · URTICA DIOICA · THE NETTLE</text>
+        <line x1="300" y1="360" x2="300" y2="70" stroke="#2d4a3e" stroke-width="5"/>
+        <g stroke="#2d4a3e" stroke-width="3" fill="none">
+          <path d="M300 330 Q 230 316 200 286"/><path d="M300 300 Q 370 286 400 256"/>
+          <path d="M300 270 Q 230 256 200 226"/><path d="M300 240 Q 370 226 400 196"/>
+          <path d="M300 210 Q 230 196 200 166"/><path d="M300 180 Q 370 166 400 136"/>
+          <path d="M300 150 Q 240 136 214 108"/><path d="M300 120 Q 360 106 386 78"/>
+        </g>
+        <g fill="#4a6b3a">
+          <polygon points="200,286 176,278 190,262 206,272"/><polygon points="400,256 424,248 410,232 394,242"/>
+          <polygon points="200,226 176,218 190,202 206,212"/><polygon points="400,196 424,188 410,172 394,182"/>
+          <polygon points="200,166 176,158 190,142 206,152"/><polygon points="400,136 424,128 410,112 394,122"/>
+          <polygon points="214,108 192,100 204,86 218,94"/><polygon points="386,78 408,70 396,56 382,64"/>
+        </g>
+        <g fill="#2d4a3e">
+          <circle cx="300" cy="66" r="7"/><circle cx="288" cy="76" r="4"/><circle cx="312" cy="76" r="4"/>
+          <circle cx="282" cy="60" r="3"/><circle cx="318" cy="60" r="3"/>
+        </g>
+        <text x="300" y="384" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="12" fill="#4a463f">Pick the top four leaves with gloves, in the spring, before the flowers.</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="guild">
+  <div class="wrap">
+    <div class="secHead"><span class="num">01</span><h2>The Guild</h2><span class="tag">The rules · The ethics</span></div>
+    <div class="grid2">
+      <div>
+        <p style="font-size:1rem;">The Guild was founded in 2019 by six people who could name more trees than neighbours. We walk the city on the first Sunday of the month, we keep a specimen guide, and we teach anyone who asks. The guide is the Guild's product: sixteen specimens, drawn and described, with the season and the habitat of each.</p>
+        <p style="margin-top:12px;font-size:1rem;">The Guild is not a club for experts. It is a club for people who walk. The only requirement is that you leave the patch better than you found it, and that you can name what you picked before you eat it.</p>
+        <p style="margin-top:12px;font-size:1rem;">The annual subscription is £12 and includes the printed guide, the winter lecture, and the first Sunday walks. The guide is free to read on this page; the print edition is sold at the walks for £6.</p>
+      </div>
+      <div class="card">
+        <h3>The ten rules</h3>
+        <ol class="rules">
+          <li>Name it before you pick it. If you cannot name it, leave it.</li>
+          <li>Never pick a plant you cannot identify with a friend present.</li>
+          <li>Take a tenth of what you find, never more.</li>
+          <li>Leave the roots. The patch is not yours.</li>
+          <li>Do not pick in the road, the rail line, or the dog run.</li>
+          <li>Wash everything. The city is not a garden.</li>
+          <li>Cook the nettles. Raw nettles sting, and so does pride.</li>
+          <li>Share what you pick. The walk is the point.</li>
+          <li>Write it down. The checklist is the Guild's memory.</li>
+          <li>When in doubt, the answer is no.</li>
+        </ol>
+        <p style="margin-top:10px;font-size:.85rem;color:#4a463f;">The ethics are simple: the city is a commons, the forager is a guest, and the patch is the host. The Guild has expelled two members in six years, both for picking in the dog run.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrap">
+    <div class="secHead"><span class="num">02</span><h2>The Guide</h2><span class="tag">The forager's checklist</span></div>
+    <div class="filters">
+      <div class="filterGroup" id="seasonFilters">
+        <span class="flabel">Season</span>
+        <button class="fbtn on" type="button" data-season="all">All</button>
+        <button class="fbtn" type="button" data-season="spring">Spring</button>
+        <button class="fbtn" type="button" data-season="summer">Summer</button>
+        <button class="fbtn" type="button" data-season="autumn">Autumn</button>
+        <button class="fbtn" type="button" data-season="winter">Winter</button>
+      </div>
+      <div class="filterGroup" id="habitatFilters">
+        <span class="flabel">Habitat</span>
+        <button class="fbtn on" type="button" data-habitat="all">All</button>
+        <button class="fbtn" type="button" data-habitat="park">Park</button>
+        <button class="fbtn" type="button" data-habitat="verge">Verge</button>
+        <button class="fbtn" type="button" data-habitat="woodland">Woodland</button>
+        <button class="fbtn" type="button" data-habitat="wall">Wall</button>
+      </div>
+    </div>
+    <div class="checkBar">
+      <span>Showing <b id="shownCount">16</b> of 16 specimens</span>
+      <span>·</span>
+      <span>Checklist: <b id="pickedCount">0</b> picked</span>
+      <button class="fbtn" type="button" id="clearPicked" style="margin-left:auto;">Clear checklist</button>
+    </div>
+    <div class="specGrid" id="specGrid"></div>
+  </div>
+</section>
+
+<section id="seasons">
+  <div class="wrap">
+    <div class="secHead"><span class="num">03</span><h2>The Seasons</h2><span class="tag">What is up, month by month</span></div>
+    <div class="seasonsGrid" id="seasonsGrid"></div>
+  </div>
+</section>
+
+<section id="walks">
+  <div class="wrap">
+    <div class="secHead"><span class="num">04</span><h2>The Walks</h2><span class="tag">First Sunday, every month</span></div>
+    <div class="tableWrap">
+      <table>
+        <thead><tr><th>Date</th><th>Meet</th><th>Leader</th><th>Theme</th><th>Distance</th><th>Places</th></tr></thead>
+        <tbody id="walkRows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>The Guild</h4>
+      <p>The Bothy, Ravenshall Park, Ashcombe CO10 8RP<br>First Sunday walks, 10:00, by the oak gate<br>Annual subscription £12.</p>
+    </div>
+    <div>
+      <h4>Enquiries</h4>
+      <p>walks@urbanforagers.example<br>+44 1473 555 028<br>The printed guide is £6 at the walks.</p>
+    </div>
+    <div>
+      <h4>Colophon</h4>
+      <p>Set in Georgia and Courier New. Specimens are drawn as SVG. The checklist is kept in your browser and nowhere else.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var SPECIES=[
+ {no:'G-001',name:'Nettle',latin:'Urtica dioica',seasons:['spring','summer','autumn'],habitats:['park','verge','woodland'],note:'The first green thing of the spring. Pick the top four leaves with gloves; cook them like spinach.',edible:'Good',kind:'nettle',seed:1},
+ {no:'G-002',name:'Dandelion',latin:'Taraxacum officinale',seasons:['spring','summer','autumn','winter'],habitats:['park','verge','wall'],note:'Every part is edible; the root is the best part and the most forgotten. The leaves are bitter and good.',edible:'Good',kind:'rosette',seed:2},
+ {no:'G-003',name:'Elderflower',latin:'Sambucus nigra',seasons:['spring','summer'],habitats:['woodland','park'],note:'The head of the elder, picked in June before it goes brown. The syrup is the Guild\'s most argued-about recipe.',edible:'Good',kind:'umbel',seed:3},
+ {no:'G-004',name:'Blackberry',latin:'Rubus fruticosus',seasons:['summer','autumn'],habitats:['verge','woodland','park'],note:'The first berries of September are the best. The second are for the gin. The third are for no one.',edible:'Good',kind:'berry',seed:4},
+ {no:'G-005',name:'Hazel',latin:'Corylus avellana',seasons:['autumn'],habitats:['woodland','park'],note:'The cob nut of September, green and sweet. The shell is the hard part; the kernel is worth it.',edible:'Good',kind:'shrub',seed:5},
+ {no:'G-006',name:'Rowan',latin:'Sorbus aucuparia',seasons:['autumn'],habitats:['park','verge'],note:'The berries are too astringent to eat raw. The jelly is the Guild\'s winter project and the reason for the second walk of October.',edible:'Good',kind:'berry',seed:6},
+ {no:'G-007',name:'Rosehip',latin:'Rosa canina',seasons:['autumn','winter'],habitats:['verge','park'],note:'The hips are at their best after the first frost. The seeds are the problem; the tea is the answer.',edible:'Good',kind:'berry',seed:7},
+ {no:'G-008',name:'Plantain',latin:'Plantago major',seasons:['spring','summer','autumn'],habitats:['park','verge','wall'],note:'The ribwort of every path. The leaves are good cooked; the seeds are good for the birds.',edible:'Good',kind:'rosette',seed:8},
+ {no:'G-009',name:'Chickweed',latin:'Stellaria media',seasons:['spring','summer','autumn'],habitats:['park','verge','wall'],note:'The first salad of the spring. The stem has a single line of hairs; that is how you know it.',edible:'Good',kind:'flower',seed:9},
+ {no:'G-010',name:'Cleavers',latin:'Galium aparine',seasons:['spring','summer'],habitats:['woodland','verge'],note:'The sticky willy of the hedge. It is good cooked and terrible raw, and it sticks to everything.',edible:'Good',kind:'vine',seed:10},
+ {no:'G-011',name:'Mugwort',latin:'Artemisia vulgaris',seasons:['summer','autumn'],habitats:['verge','wall'],note:'The bitter herb of the wall. A little in the soup, a lot in the argument. Caution: it is a emmenagogue.',edible:'Caution',kind:'grass',seed:11},
+ {no:'G-012',name:'Yarrow',latin:'Achillea millefolium',seasons:['summer','autumn'],habitats:['park','verge'],note:'The thousand-leaf of the dry grass. The flowers are for the tea; the leaves are for the stopping of the blood.',edible:'Good',kind:'umbel',seed:12},
+ {no:'G-013',name:'Hawthorn',latin:'Crataegus monogyna',seasons:['spring','autumn'],habitats:['park','woodland'],note:'The may of May and the haws of October. The flowers are the best thing in the hedgerow; the haws are for the gin.',edible:'Good',kind:'shrub',seed:13},
+ {no:'G-014',name:'Sorrel',latin:'Rumex acetosa',seasons:['spring','summer'],habitats:['park','verge','woodland'],note:'The sour grass of the damp field. The leaves are good in the soup and better in the omelette.',edible:'Good',kind:'rosette',seed:14},
+ {no:'G-015',name:'Ground ivy',latin:'Glechoma hederacea',seasons:['spring','summer'],habitats:['park','wall'],note:'The alehoof of the wall. The leaves are for the tea and the beer; the Guild has strong opinions about both.',edible:'Good',kind:'vine',seed:15},
+ {no:'G-016',name:'Foxglove',latin:'Digitalis purpurea',seasons:['summer'],habitats:['woodland','verge'],note:'Beautiful and poisonous. The whole plant is a medicine and a poison. Leave it where it grows.',edible:'Avoid',kind:'flower',seed:16}
+];
+var WALKS=[
+ ['2027-01-03','Ravenshall Park, oak gate','M. Okafor','The winter list','4 km','12'],
+ ['2027-02-07','The common, bandstand','D. Whitfield','The hedgerow in winter','5 km','18'],
+ ['2027-03-07','Fenn End, the mill','H. Aldington','The first green things','6 km','22'],
+ ['2027-04-04','Ravenshall Park, oak gate','P. Raman','The spring salad','4 km','26'],
+ ['2027-05-02','The common, bandstand','E. Grant','The may and the flowers','5 km','30'],
+ ['2027-06-06','Fenn End, the mill','T. Nowak','The elderflower walk','6 km','34']
+];
+function prng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function plantSVG(kind,seed){
+  var r=prng(seed);
+  var green='#2d4a3e',light='#4a6b3a',red='#b5342c',gold='#c9a227',brown='#8a6f4d';
+  var out='<svg viewBox="0 0 100 120" role="img" aria-label="Specimen drawing">';
+  out+='<rect width="100" height="120" fill="#f7f3e6"/>';
+  if(kind==='nettle'){
+    out+='<line x1="50" y1="112" x2="50" y2="22" stroke="'+green+'" stroke-width="2.5"/>';
+    for(var i=0;i<6;i++){var y=102-i*14,dir=i%2?1:-1;
+      out+='<path d="M50 '+y+' Q '+(50+dir*22)+' '+(y-6)+' '+(50+dir*26)+' '+(y-14)+'" fill="none" stroke="'+green+'" stroke-width="2"/>';
+      out+='<polygon points="'+(50+dir*26)+','+(y-14)+' '+(50+dir*16)+','+(y-16)+' '+(50+dir*22)+','+(y-24)+'" fill="'+light+'"/>';}
+    out+='<circle cx="50" cy="18" r="4" fill="'+green+'"/>';
+  }else if(kind==='rosette'){
+    for(var k=0;k<8;k++){var a=k/8*Math.PI*2,ex=50+Math.cos(a)*30,ey=95+Math.sin(a)*22;
+      out+='<line x1="50" y1="95" x2="'+ex.toFixed(0)+'" y2="'+ey.toFixed(0)+'" stroke="'+light+'" stroke-width="2"/>';
+      out+='<ellipse cx="'+ex.toFixed(0)+'" cy="'+ey.toFixed(0)+'" rx="7" ry="3.5" fill="'+green+'" transform="rotate('+(a*180/Math.PI).toFixed(0)+' '+ex.toFixed(0)+' '+ey.toFixed(0)+')"/>';}
+    out+='<line x1="50" y1="95" x2="50" y2="32" stroke="'+green+'" stroke-width="2"/>';
+    out+='<circle cx="50" cy="28" r="7" fill="'+gold+'"/>';
+    for(var p=0;p<8;p++){var pa=p/8*Math.PI*2;out+='<circle cx="'+(50+Math.cos(pa)*7).toFixed(0)+'" cy="'+(28+Math.sin(pa)*7).toFixed(0)+'" r="3" fill="'+gold+'"/>';}
+  }else if(kind==='umbel'){
+    out+='<line x1="50" y1="112" x2="50" y2="42" stroke="'+green+'" stroke-width="2.5"/>';
+    out+='<line x1="50" y1="42" x2="30" y2="28" stroke="'+green+'" stroke-width="1.5"/>';
+    out+='<line x1="50" y1="42" x2="70" y2="28" stroke="'+green+'" stroke-width="1.5"/>';
+    out+='<line x1="50" y1="42" x2="50" y2="24" stroke="'+green+'" stroke-width="1.5"/>';
+    for(var u=0;u<12;u++){var ua=u/12*Math.PI*2,ux=50+Math.cos(ua)*22,uy=32+Math.sin(ua)*12;
+      out+='<circle cx="'+ux.toFixed(0)+'" cy="'+uy.toFixed(0)+'" r="2.5" fill="'+(u%3?'#f0e9d8':gold)+'" stroke="'+green+'" stroke-width="0.8"/>';}
+    out+='<path d="M50 82 Q 38 78 34 70" fill="none" stroke="'+green+'" stroke-width="1.5"/>';
+    out+='<path d="M50 92 Q 62 88 66 80" fill="none" stroke="'+green+'" stroke-width="1.5"/>';
+  }else if(kind==='berry'){
+    out+='<path d="M30 112 Q 40 72 50 42 Q 60 72 70 112" fill="none" stroke="'+brown+'" stroke-width="2.5"/>';
+    for(var b=0;b<10;b++){var bx=34+r()*32,by=52+r()*40;
+      out+='<circle cx="'+bx.toFixed(0)+'" cy="'+by.toFixed(0)+'" r="4" fill="'+(b%3===0?red:(b%3===1?'#1a1a1a':gold))+'"/>';}
+    for(var l=0;l<5;l++){var lx=32+r()*36,ly=62+r()*40;
+      out+='<ellipse cx="'+lx.toFixed(0)+'" cy="'+ly.toFixed(0)+'" rx="6" ry="3" fill="'+light+'" transform="rotate('+(r()*180).toFixed(0)+' '+lx.toFixed(0)+' '+ly.toFixed(0)+')"/>';}
+  }else if(kind==='shrub'){
+    out+='<line x1="50" y1="112" x2="50" y2="32" stroke="'+brown+'" stroke-width="3"/>';
+    out+='<line x1="50" y1="72" x2="28" y2="48" stroke="'+brown+'" stroke-width="2"/>';
+    out+='<line x1="50" y1="62" x2="72" y2="38" stroke="'+brown+'" stroke-width="2"/>';
+    for(var s=0;s<10;s++){var sx=24+r()*52,sy=32+r()*40;
+      out+='<ellipse cx="'+sx.toFixed(0)+'" cy="'+sy.toFixed(0)+'" rx="5" ry="2.5" fill="'+light+'" transform="rotate('+(r()*180).toFixed(0)+' '+sx.toFixed(0)+' '+sy.toFixed(0)+')"/>';}
+    for(var n=0;n<5;n++){var nx=30+r()*40,ny=36+r()*30;
+      out+='<circle cx="'+nx.toFixed(0)+'" cy="'+ny.toFixed(0)+'" r="4.5" fill="'+brown+'" stroke="'+green+'" stroke-width="1"/>';}
+  }else if(kind==='grass'){
+    for(var g=0;g<7;g++){var gx=20+g*10,top=22+r()*20;
+      out+='<path d="M'+gx+' 112 Q '+(gx+(r()*10-5)).toFixed(0)+' 70 '+gx+' '+top.toFixed(0)+'" fill="none" stroke="'+light+'" stroke-width="1.8"/>';
+      out+='<ellipse cx="'+gx+'" cy="'+(top-4).toFixed(0)+'" rx="3" ry="8" fill="'+brown+'" transform="rotate('+(r()*20-10).toFixed(0)+' '+gx+' '+(top-4).toFixed(0)+')"/>';}
+  }else if(kind==='vine'){
+    out+='<path d="M15 104 Q 35 82 50 62 Q 65 42 85 22" fill="none" stroke="'+green+'" stroke-width="2"/>';
+    for(var v=0;v<7;v++){var vx=18+v*10,vy=100-v*11;
+      out+='<ellipse cx="'+vx+'" cy="'+vy+'" rx="5" ry="3" fill="'+light+'" transform="rotate('+(v%2?40:-40)+' '+vx+' '+vy+')"/>';
+      out+='<circle cx="'+(vx+4)+'" cy="'+(vy-4)+'" r="2" fill="'+gold+'"/>';}
+  }else if(kind==='tree'){
+    out+='<rect x="46" y="72" width="8" height="40" fill="'+brown+'"/>';
+    out+='<circle cx="50" cy="54" r="26" fill="'+light+'"/>';
+    out+='<circle cx="36" cy="62" r="16" fill="'+green+'"/>';
+    out+='<circle cx="64" cy="62" r="16" fill="'+green+'"/>';
+    for(var f=0;f<7;f++){var fx=30+r()*40,fy=42+r()*24;
+      out+='<circle cx="'+fx.toFixed(0)+'" cy="'+fy.toFixed(0)+'" r="3" fill="'+red+'"/>';}
+  }else{
+    for(var fl=0;fl<5;fl++){var fx2=20+fl*15,fy2=100-r()*20;
+      out+='<line x1="'+fx2+'" y1="112" x2="'+fx2+'" y2="'+fy2.toFixed(0)+'" stroke="'+green+'" stroke-width="1.8"/>';
+      for(var pp=0;pp<5;pp++){var pa2=pp/5*Math.PI*2;
+        out+='<ellipse cx="'+(fx2+Math.cos(pa2)*5).toFixed(0)+'" cy="'+(fy2-6+Math.sin(pa2)*5).toFixed(0)+'" rx="3" ry="2" fill="'+(fl%2?red:gold)+'"/>';}
+      out+='<circle cx="'+fx2+'" cy="'+(fy2-6).toFixed(0)+'" r="2.5" fill="'+green+'"/>';}
+  }
+  out+='</svg>';
+  return out;
+}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+var picked={};
+try{var raw=localStorage.getItem('guild-checklist');if(raw){picked=JSON.parse(raw)||{};}}catch(e){picked={};}
+function savePicked(){try{localStorage.setItem('guild-checklist',JSON.stringify(picked));}catch(e){}}
+var season='all',habitat='all';
+var specGrid=document.getElementById('specGrid'),
+    shownCount=document.getElementById('shownCount'),
+    pickedCount=document.getElementById('pickedCount');
+function filtered(){
+  return SPECIES.filter(function(sp){
+    var okS=(season==='all')||sp.seasons.indexOf(season)!==-1;
+    var okH=(habitat==='all')||sp.habitats.indexOf(habitat)!==-1;
+    return okS&&okH;
+  });
+}
+function renderCards(){
+  var list=filtered(),html='';
+  for(var i=0;i<list.length;i++){
+    var sp=list[i];
+    var chips='';
+    for(var a=0;a<sp.seasons.length;a++){chips+='<span class="chip">'+sp.seasons[a]+'</span>';}
+    for(var b=0;b<sp.habitats.length;b++){chips+='<span class="chip">'+sp.habitats[b]+'</span>';}
+    var isPicked=!!picked[sp.no];
+    var edibleClass=sp.edible==='Good'?'good':(sp.edible==='Caution'?'caution':'avoid');
+    html+='<div class="specCard'+(isPicked?' pickedCard':'')+'">'+
+      '<div class="specArt">'+plantSVG(sp.kind,sp.seed)+'</div>'+
+      '<div class="specBody">'+
+      '<div class="specNo">'+sp.no+'</div><h3>'+esc(sp.name)+'</h3><div class="latin">'+esc(sp.latin)+'</div>'+
+      '<div class="chips">'+chips+'</div>'+
+      '<p class="specNote">'+esc(sp.note)+'</p>'+
+      '<div class="specFoot"><span class="edible '+edibleClass+'">'+sp.edible+'</span>'+
+      '<label class="pick"><input type="checkbox" data-no="'+sp.no+'"'+(isPicked?' checked':'')+'> Picked</label></div>'+
+      '</div></div>';
+  }
+  specGrid.innerHTML=html;
+  shownCount.textContent=list.length;
+  var n=0;
+  for(var key in picked){if(picked[key]){n++;}}
+  pickedCount.textContent=n;
+}
+specGrid.addEventListener('change',function(ev){
+  var cb=ev.target.closest('input[type=checkbox]');
+  if(!cb){return;}
+  var no=cb.getAttribute('data-no');
+  if(cb.checked){picked[no]=true;}else{delete picked[no];}
+  savePicked();
+  renderCards();
+});
+document.getElementById('seasonFilters').addEventListener('click',function(ev){
+  var btn=ev.target.closest('.fbtn');
+  if(!btn){return;}
+  season=btn.getAttribute('data-season');
+  var btns=this.querySelectorAll('.fbtn');
+  for(var i=0;i<btns.length;i++){btns[i].classList.toggle('on',btns[i]===btn);}
+  renderCards();
+});
+document.getElementById('habitatFilters').addEventListener('click',function(ev){
+  var btn=ev.target.closest('.fbtn');
+  if(!btn){return;}
+  habitat=btn.getAttribute('data-habitat');
+  var btns=this.querySelectorAll('.fbtn');
+  for(var i=0;i<btns.length;i++){btns[i].classList.toggle('on',btns[i]===btn);}
+  renderCards();
+});
+document.getElementById('clearPicked').addEventListener('click',function(){
+  picked={};
+  savePicked();
+  renderCards();
+});
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var SEASON_OF_MONTH=['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'];
+function renderSeasons(){
+  var html='';
+  for(var m=0;m<12;m++){
+    var se=SEASON_OF_MONTH[m],names=[];
+    for(var i=0;i<SPECIES.length;i++){
+      if(SPECIES[i].seasons.indexOf(se)!==-1){names.push(SPECIES[i].name);}
+    }
+    var shown=names.slice(0,4).map(function(nm){return '<li>'+esc(nm)+'</li>';}).join('');
+    if(names.length>4){shown+='<li style="color:var(--muted);font-style:italic;">+'+(names.length-4)+' more</li>';}
+    html+='<div class="monthCell"><h4>'+MONTHS[m]+'</h4><div class="mseason">'+se+'</div><ul>'+shown+'</ul></div>';
+  }
+  document.getElementById('seasonsGrid').innerHTML=html;
+}
+function renderWalks(){
+  var rows='';
+  for(var i=0;i<WALKS.length;i++){
+    var w=WALKS[i];
+    rows+='<tr><td class="mono">'+w[0]+'</td><td>'+esc(w[1])+'</td><td>'+esc(w[2])+'</td><td>'+esc(w[3])+'</td><td class="mono">'+w[4]+'</td><td class="mono">'+w[5]+'</td></tr>';
+  }
+  document.getElementById('walkRows').innerHTML=rows;
+}
+renderCards();
+renderSeasons();
+renderWalks();
+})();
+</script>
+</body>
+</html>

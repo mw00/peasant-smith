@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Competitive Eating League — Season 2026</title>
+<style>
+:root{
+  --paper:#f0e9d8; --panel:#e6ddc8; --ink:#1a1a1a; --muted:#6e7b85;
+  --red:#b5342c; --gold:#c9a227; --line:#c9bda4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.mono{font-family:'Courier New',Courier,monospace}
+.masthead{border-bottom:3px double var(--ink);padding:16px 0 14px}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.brand{font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);font-weight:bold}
+.brand small{display:block;font-size:10px;letter-spacing:.2em;color:var(--muted);margin-top:2px;font-weight:normal}
+nav a{font-family:'Courier New',monospace;font-size:13px;color:var(--red);text-decoration:none;margin-left:18px;border-bottom:1px solid transparent;padding-bottom:2px}
+nav a:hover{border-bottom-color:var(--gold)}
+.hero{padding:44px 0 32px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.05;font-weight:900;color:var(--ink);letter-spacing:-.01em}
+.lede{font-size:18px;color:var(--muted);max-width:46ch;margin:16px 0 24px}
+.cta{display:inline-block;background:var(--red);color:var(--paper);font-family:'Courier New',monospace;font-size:13px;letter-spacing:.08em;padding:12px 22px;text-decoration:none;border:1px solid var(--red);cursor:pointer}
+.cta:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.cta.alt{background:transparent;color:var(--ink);border-color:var(--ink);margin-left:10px}
+.herofigure svg{width:100%;height:auto;display:block}
+section{border-top:1px solid var(--line);padding:42px 0}
+h2{font-size:30px;font-weight:900;color:var(--ink);margin-bottom:6px}
+h2 .no{font-family:'Courier New',monospace;font-size:13px;color:var(--red);letter-spacing:.18em;display:block;margin-bottom:6px;font-weight:normal}
+.sub{color:var(--muted);max-width:72ch;margin-bottom:24px}
+.prose p{margin-bottom:14px;max-width:72ch}
+/* standings */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.12em;text-align:left;color:var(--muted);border-bottom:2px solid var(--ink);padding:8px 10px;font-weight:normal;cursor:pointer;user-select:none;white-space:nowrap}
+th:hover{color:var(--red)}
+th .arr{color:var(--red)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.mono{font-size:13px}
+td.name{font-weight:bold}
+td.name small{display:block;font-weight:normal;color:var(--muted);font-size:12px}
+tr:hover td{background:var(--panel)}
+.formbox{display:inline-block;width:14px;height:14px;margin-right:3px;text-align:center;line-height:14px;font-family:'Courier New',monospace;font-size:9px;color:#f0e9d8}
+.formbox.W{background:var(--red)}
+.formbox.L{background:var(--muted)}
+.pts{font-family:'Courier New',monospace;font-size:17px;font-weight:bold;color:var(--red)}
+/* bracket */
+.bracketbox{background:var(--panel);border:1px solid var(--line);padding:18px;overflow-x:auto}
+.bracketbox svg{width:100%;min-width:760px;height:auto;display:block}
+.match{cursor:pointer}
+.match:hover rect.card{fill:#efe2c8}
+.match.done{cursor:default}
+.match.done:hover rect.card{fill:#f0e9d8}
+.mname{font-family:'Courier New',monospace;font-size:12px;fill:#1a1a1a}
+.mname.win{font-weight:bold;fill:#b5342c}
+.mscore{font-family:'Courier New',monospace;font-size:12px;fill:#1a1a1a;text-anchor:end}
+.mscore.win{font-weight:bold;fill:#b5342c}
+.mlabel{font-family:'Courier New',monospace;font-size:9px;fill:#6e7b85;letter-spacing:.08em}
+.mstatus{font-family:'Courier New',monospace;font-size:9px;fill:#b5342c;letter-spacing:.06em}
+.btools{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.champ{display:none;margin-top:22px;background:var(--ink);color:var(--paper);padding:26px 30px;align-items:center;gap:22px;flex-wrap:wrap}
+.champ.show{display:flex}
+.champ svg{width:90px;height:auto;flex:none}
+.champ .ct{font-size:13px;letter-spacing:.2em;color:var(--gold);font-family:'Courier New',monospace}
+.champ .cn{font-size:28px;font-weight:900;margin:4px 0}
+.champ .cs{font-family:'Courier New',monospace;font-size:13px;color:#c9c2b0}
+.log{margin-top:22px}
+.log h3{font-size:19px;font-weight:900;margin-bottom:8px}
+.log ul{list-style:none;max-height:220px;overflow-y:auto;border:1px solid var(--line);background:var(--panel)}
+.log li{font-family:'Courier New',monospace;font-size:13px;padding:8px 12px;border-bottom:1px dashed var(--line)}
+.log li b{color:var(--red)}
+/* rules */
+.rules{counter-reset:r;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.rule{counter-increment:r;background:var(--panel);border:1px solid var(--line);padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.rule::before{content:counter(r,decimal-leading-zero);font-family:'Courier New',monospace;font-size:22px;color:var(--red);font-weight:bold;line-height:1.1}
+.rule p{font-size:14px;color:#3a3a3a}
+.rule p b{color:var(--ink)}
+footer{border-top:3px double var(--ink);margin-top:20px;padding:26px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+footer .mono{font-size:12px}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  nav a{margin-left:0;margin-right:16px}
+  .champ{padding:20px}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Competitive Eating League<small>Season 2026 · Eight eaters · One belt</small></div>
+    <nav>
+      <a href="#league">The League</a>
+      <a href="#standings">The Standings</a>
+      <a href="#bracket">The Bracket</a>
+      <a href="#rules">The Rules</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Eight eaters.<br>One belt.</h1>
+      <p class="lede">The Competitive Eating League has run one season a year since 2019. Fourteen rounds, eight eaters, one belt that weighs 4.2 kilos and is mostly brass. The season ends in a bracket. Run it yourself — the league's own simulator is below, weighted by the standings.</p>
+      <a class="cta" href="#bracket">Run the bracket</a>
+      <a class="cta alt" href="#standings">The standings</a>
+    </div>
+    <div class="herofigure" aria-label="League scoreboard">
+      <svg viewBox="0 0 460 400" role="img" aria-label="The scoreboard">
+        <rect x="20" y="20" width="420" height="360" fill="#1a1a1a"/>
+        <rect x="20" y="20" width="420" height="46" fill="#b5342c"/>
+        <text x="40" y="50" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#f0e9d8">LEAGUE STANDINGS · 2026</text>
+        <text x="400" y="50" text-anchor="end" font-family="Courier New, monospace" font-size="14" fill="#f0e9d8">PTS</text>
+        <g font-family="Courier New, monospace" font-size="14" fill="#f0e9d8">
+          <text x="40" y="92">1  MAGGIE OSEI</text><text x="400" y="92" text-anchor="end">33</text>
+          <text x="40" y="126">2  RAVI PIKE</text><text x="400" y="126" text-anchor="end">30</text>
+          <text x="40" y="160">3  DAG LINDQVIST</text><text x="400" y="160" text-anchor="end">27</text>
+          <text x="40" y="194">4  SOFIA REYES</text><text x="400" y="194" text-anchor="end">27</text>
+          <text x="40" y="228">5  TOM GALLAGHER</text><text x="400" y="228" text-anchor="end">24</text>
+          <text x="40" y="262">6  YUKI TANAKA</text><text x="400" y="262" text-anchor="end">21</text>
+          <text x="40" y="296">7  BRUNO KELLER</text><text x="400" y="296" text-anchor="end">18</text>
+          <text x="40" y="330">8  NESSA O'CALLAGHAN</text><text x="400" y="330" text-anchor="end">15</text>
+        </g>
+        <line x1="40" y1="348" x2="420" y2="348" stroke="#c9a227" stroke-width="2"/>
+        <text x="40" y="370" font-family="Courier New, monospace" font-size="11" fill="#c9a227">THE BELT: 4.2 KG · BRASS · EST. 2019</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<section id="league">
+  <div class="wrap">
+    <h2><span class="no">01 — THE LEAGUE</span>The season, the belt, the rules</h2>
+    <div class="prose">
+      <p>The League was founded in 2019 in a back room of a diner in Leeds by three people who had eaten too much and argued about it. The first season was four eaters and a belt made from a curtain rod. The belt is now 4.2 kilos of brass, engraved with the names of every champion, and it is insured for £40,000, which is more than the League's entire annual budget.</p>
+      <p>The season is fourteen rounds: each eater faces each other eater twice, once at home and once away, in the League's travelling kitchen. The top eight go into a bracket at the end of the season, and the bracket is single elimination, and the bracket is the only part of the season that matters, which is why the League has built a simulator for it and why the simulator is weighted by the standings and why the standings are below.</p>
+      <p>Everything the League does is governed by the ten rules. The ten rules are printed on the wall of the travelling kitchen, on the belt, and on the back of every ticket. They are reproduced in the last section of this page, in full, in the order they were written.</p>
+    </div>
+  </div>
+</section>
+
+<section id="standings">
+  <div class="wrap">
+    <h2><span class="no">02 — THE STANDINGS</span>The interactive table</h2>
+    <p class="sub">Click a column header to sort. The form column shows the last five rounds. The bracket below is weighted by these points.</p>
+    <table id="standingsTable">
+      <thead><tr>
+        <th data-sort="rank">#</th>
+        <th data-sort="name">Eater <span class="arr"></span></th>
+        <th data-sort="town">Hometown</th>
+        <th data-sort="w">W <span class="arr"></span></th>
+        <th data-sort="l">L <span class="arr"></span></th>
+        <th data-sort="pts">Pts <span class="arr"></span></th>
+        <th data-sort="form">Form (last 5)</th>
+      </tr></thead>
+      <tbody id="standingsBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="bracket">
+  <div class="wrap">
+    <h2><span class="no">03 — THE BRACKET</span>The simulator</h2>
+    <p class="sub">Click any match to simulate it — the winner is drawn weighted by the standings, and the score is hot dogs in ten minutes. The bracket advances. Run to the final simulates the rest.</p>
+    <div class="btools">
+      <button type="button" class="cta" id="runAll">Run to the final</button>
+      <button type="button" class="cta alt" id="resetBtn">Reset the season</button>
+      <span class="mono" id="bracketStatus" style="font-size:13px;color:var(--muted);align-self:center"></span>
+    </div>
+    <div class="bracketbox">
+      <svg id="bracketSvg" viewBox="0 0 900 560" role="img" aria-label="The bracket"></svg>
+    </div>
+    <div class="champ" id="champ">
+      <svg viewBox="0 0 100 110" aria-hidden="true">
+        <path d="M20 10 L80 10 L74 44 Q50 62 26 44 Z" fill="#c9a227" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M20 14 Q4 18 8 32 Q12 42 24 40" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+        <path d="M80 14 Q96 18 92 32 Q88 42 76 40" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+        <path d="M78 12 Q98 2 100 20 Q100 34 84 36" fill="#c9a227" stroke="#1a1a1a" stroke-width="2" opacity="0.85"/>
+        <rect x="44" y="58" width="12" height="16" fill="#c9a227" stroke="#1a1a1a" stroke-width="2"/>
+        <rect x="30" y="74" width="40" height="10" fill="#c9a227" stroke="#1a1a1a" stroke-width="2"/>
+        <rect x="22" y="84" width="56" height="12" fill="#c9a227" stroke="#1a1a1a" stroke-width="2"/>
+        <text x="50" y="94" text-anchor="middle" font-family="Courier New, monospace" font-size="8" fill="#1a1a1a">2026</text>
+      </svg>
+      <div>
+        <div class="ct">CHAMPION OF THE LEAGUE · SEASON 2026</div>
+        <div class="cn" id="champName">—</div>
+        <div class="cs" id="champScore">—</div>
+      </div>
+    </div>
+    <div class="log">
+      <h3>Round log</h3>
+      <ul id="roundLog"><li>The bracket is empty. Click a match to begin.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="wrap">
+    <h2><span class="no">04 — THE RULES</span>The ten rules</h2>
+    <p class="sub">Printed on the wall of the travelling kitchen, on the belt, and on the back of every ticket. In the order they were written, 2019–2026.</p>
+    <div class="rules">
+      <div class="rule"><p><b>Ten minutes, one stomach.</b> The clock is the clock. The food is the food. The stomach is the stomach.</p></div>
+      <div class="rule"><p><b>No drinking the food.</b> Soup is food. A milkshake is a drink. A milkshake made of soup is a soup.</p></div>
+      <div class="rule"><p><b>No doping.</b> No caffeine, no water loading, no expansion training. The stomach is a muscle and the muscle is not a cheat.</p></div>
+      <div class="rule"><p><b>The belt is the belt.</b> The belt is not a trophy, not a prop, not a hat. The belt is the belt.</p></div>
+      <div class="rule"><p><b>The kitchen travels.</b> Home and away means the kitchen is in your town, and the food is your town's food, and the eater is on their own.</p></div>
+      <div class="rule"><p><b>No complaints about the food.</b> The food is the food. If the food is wrong, the eater is wrong, and the eater should have read the menu.</p></div>
+      <div class="rule"><p><b>The referee's count is final.</b> The referee's count is the count. The referee's count is never wrong, and the referee is never the eater.</p></div>
+      <div class="rule"><p><b>No eating the belt.</b> This rule was written in 2021, after the 2020 final.</p></div>
+      <div class="rule"><p><b>The bracket is single elimination.</b> There is no second place. There is no consolation. There is the belt, and there is not the belt.</p></div>
+      <div class="rule"><p><b>The last rule is the first rule.</b> Ten minutes, one stomach. Everything else is a footnote.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>The Competitive Eating League · The Travelling Kitchen · Leeds, UK</div>
+    <div class="mono">© 2026 The Competitive Eating League · Season 2026 · The belt is insured for £40,000</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var EATERS=[
+{name:'Maggie Osei',nick:'The Mill',town:'Leeds',w:11,l:3,pts:33,form:['W','W','L','W','W']},
+{name:'Ravi Pike',nick:'The Rival',town:'Birmingham',w:10,l:4,pts:30,form:['W','L','W','W','W']},
+{name:'Dag Lindqvist',nick:'The Dragon',town:'Malmö',w:9,l:5,pts:27,form:['W','W','W','L','W']},
+{name:'Sofia Reyes',nick:'The Sinaloa',town:'Mexico City',w:9,l:5,pts:27,form:['L','W','W','W','W']},
+{name:'Tom Gallagher',nick:'The Tank',town:'Chicago',w:8,l:6,pts:24,form:['W','L','W','L','W']},
+{name:'Yuki Tanaka',nick:'The Yakitori',town:'Osaka',w:7,l:7,pts:21,form:['L','W','L','W','W']},
+{name:'Bruno Keller',nick:'The Bratwurst',town:'Munich',w:6,l:8,pts:18,form:['L','L','W','L','W']},
+{name:"Nessa O'Callaghan",nick:'The Noodle',town:'Dublin',w:5,l:9,pts:15,form:['L','W','L','L','W']}
+];
+var SEEDS=[0,7,3,4,2,5,1,6];
+var QF_Y=[20,150,280,410],SF_Y=[85,345],F_Y=[215];
+var QF_X=20,SF_X=360,F_X=660,CW=220,CH=96;
+var bracket,log,champion;
+function $(s){return document.querySelector(s)}
+function initBracket(){
+  bracket={
+    qf:[0,1,2,3].map(function(i){return {p1:SEEDS[i*2],p2:SEEDS[i*2+1],w:null,s1:null,s2:null}}),
+    sf:[0,1].map(function(){return {p1:null,p2:null,w:null,s1:null,s2:null}}),
+    f:{p1:null,p2:null,w:null,s1:null,s2:null}
+  };
+  log=[];champion=null;
+}
+function simulate(m){
+  var a=EATERS[m.p1],b=EATERS[m.p2];
+  var wa=a.pts+Math.random()*14,wb=b.pts+Math.random()*14;
+  var winner=wa>=wb?m.p1:m.p2;
+  var loser=winner===m.p1?m.p2:m.p1;
+  var ws=38+Math.floor(Math.random()*15);
+  var ls=ws-1-Math.floor(Math.random()*6);
+  m.s1=m.p1===winner?ws:ls;
+  m.s2=m.p2===winner?ws:ls;
+  m.w=winner;
+  return {winner:winner,loser:loser,ws:ws,ls:ls};
+}
+function matchLabel(m,round,idx){
+  var r=round==='qf'?'QUARTERFINAL '+(idx+1):round==='sf'?'SEMIFINAL '+(idx+1):'THE FINAL';
+  return r;
+}
+function renderBracket(){
+  var svg=$('#bracketSvg'),out='',i;
+  out+='<text x="20" y="14" font-family="Courier New, monospace" font-size="11" fill="#6e7b85" letter-spacing="2">QUARTERFINALS</text>';
+  out+='<text x="360" y="14" font-family="Courier New, monospace" font-size="11" fill="#6e7b85" letter-spacing="2">SEMIFINALS</text>';
+  out+='<text x="660" y="14" font-family="Courier New, monospace" font-size="11" fill="#6e7b85" letter-spacing="2">THE FINAL</text>';
+  for(i=0;i<4;i++){
+    var qy=QF_Y[i]+CH/2, sy=SF_Y[Math.floor(i/2)]+CH/2;
+    out+='<path d="M'+(QF_X+CW)+' '+qy+' C '+(QF_X+CW+60)+' '+qy+' '+(SF_X-60)+' '+sy+' '+SF_X+' '+sy+'" fill="none" stroke="#c9bda4" stroke-width="2"/>';
+  }
+  for(i=0;i<2;i++){
+    var sy2=SF_Y[i]+CH/2, fy=F_Y+CH/2;
+    out+='<path d="M'+(SF_X+CW)+' '+sy2+' C '+(SF_X+CW+40)+' '+sy2+' '+(F_X-40)+' '+fy+' '+F_X+' '+fy+'" fill="none" stroke="#c9bda4" stroke-width="2"/>';
+  }
+  for(i=0;i<4;i++)out+=matchSVG(bracket.qf[i],QF_X,QF_Y[i],'qf',i);
+  for(i=0;i<2;i++)out+=matchSVG(bracket.sf[i],SF_X,SF_Y[i],'sf',i);
+  out+=matchSVG(bracket.f,F_X,F_Y,'f',0);
+  svg.innerHTML=out;
+  $('#bracketStatus').textContent=champion?('Champion: '+EATERS[champion].name):('Matches simulated: '+countDone()+' of 7');
+}
+function matchSVG(m,x,y,round,idx){
+  var done=m.w!==null;
+  var p1=m.p1!==null?EATERS[m.p1]:null,p2=m.p2!==null?EATERS[m.p2]:null;
+  var s='<g class="match'+(done?' done':'')+'" data-round="'+round+'" data-idx="'+idx+'" transform="translate('+x+','+y+')">';
+  s+='<rect class="card" width="'+CW+'" height="'+CH+'" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>';
+  s+='<text class="mlabel" x="12" y="16">'+matchLabel(m,round,idx)+'</text>';
+  if(p1&&p2){
+    var w1=done&&m.w===m.p1,w2=done&&m.w===m.p2;
+    s+='<text class="mname'+(w1?' win':'')+'" x="12" y="40">'+(m.p1+1)+' · '+p1.name+'</text>';
+    s+='<text class="mscore'+(w1?' win':'')+'" x="'+(CW-12)+'" y="40">'+(m.s1!==null?m.s1:'—')+'</text>';
+    s+='<text class="mname'+(w2?' win':'')+'" x="12" y="60">'+(m.p2+1)+' · '+p2.name+'</text>';
+    s+='<text class="mscore'+(w2?' win':'')+'" x="'+(CW-12)+'" y="60">'+(m.s2!==null?m.s2:'—')+'</text>';
+    s+='<text class="mstatus" x="12" y="82">'+(done?'FINAL · '+EATERS[m.w].name.toUpperCase()+' WINS':'CLICK TO SIMULATE')+'</text>';
+  }else{
+    var a1=round==='f'?'Awaiting semifinal 1':'Awaiting quarterfinal '+(idx*2+1);
+    var a2=round==='f'?'Awaiting semifinal 2':'Awaiting quarterfinal '+(idx*2+2);
+    s+='<text class="mname" x="12" y="40">'+a1+'</text>';
+    s+='<text class="mname" x="12" y="60">'+a2+'</text>';
+    s+='<text class="mstatus" x="12" y="82">—</text>';
+  }
+  s+='</g>';
+  return s;
+}
+function countDone(){
+  var n=0,i;
+  for(i=0;i<4;i++)if(bracket.qf[i].w!==null)n++;
+  for(i=0;i<2;i++)if(bracket.sf[i].w!==null)n++;
+  if(bracket.f.w!==null)n++;
+  return n;
+}
+function advance(){
+  for(var i=0;i<2;i++){
+    var qa=bracket.qf[i*2],qb=bracket.qf[i*2+1];
+    if(qa.w!==null&&qb.w!==null&&bracket.sf[i].p1===null){
+      bracket.sf[i].p1=qa.w;bracket.sf[i].p2=qb.w;
+    }
+  }
+  var sa=bracket.sf[0],sb=bracket.sf[1];
+  if(sa.w!==null&&sb.w!==null&&bracket.f.p1===null){
+    bracket.f.p1=sa.w;bracket.f.p2=sb.w;
+  }
+}
+function playMatch(round,idx){
+  var m=round==='qf'?bracket.qf[idx]:round==='sf'?bracket.sf[idx]:bracket.f;
+  if(m.w!==null)return;
+  if(m.p1===null||m.p2===null)return;
+  var r=simulate(m);
+  var label=round==='qf'?'Quarterfinal '+(idx+1):round==='sf'?'Semifinal '+(idx+1):'The Final';
+  log.push('<b>'+label+':</b> '+EATERS[r.winner].name+' def. '+EATERS[r.loser].name+', '+r.ws+'–'+r.ls);
+  advance();
+  if(round==='f')champion=r.winner;
+  renderBracket();renderLog();renderChamp();
+}
+function renderLog(){
+  var host=$('#roundLog');
+  if(!log.length){host.innerHTML='<li>The bracket is empty. Click a match to begin.</li>';return}
+  host.innerHTML=log.map(function(l){return '<li>'+l+'</li>'}).join('');
+}
+function renderChamp(){
+  var c=$('#champ');
+  if(champion===null){c.classList.remove('show');return}
+  c.classList.add('show');
+  $('#champName').textContent=EATERS[champion].name+' — '+EATERS[champion].nick;
+  $('#champScore').textContent='Won the final '+bracket.f.s1+'–'+bracket.f.s2+' · '+EATERS[champion].town+' · The belt goes home to '+EATERS[champion].town+'.';
+}
+/* standings */
+var sortKey='pts',sortDir=-1;
+function renderStandings(){
+  var rows=EATERS.map(function(e,i){e.rank=i+1;return e});
+  rows.sort(function(a,b){
+    var va,vb;
+    if(sortKey==='name'){va=a.name;vb=b.name;return sortDir*va.localeCompare(vb)}
+    if(sortKey==='town'){va=a.town;vb=b.town;return sortDir*va.localeCompare(vb)}
+    if(sortKey==='form'){va=a.w;vb=b.w}
+    else{va=a[sortKey];vb=b[sortKey]}
+    return sortDir*(va-vb);
+  });
+  var html='';
+  rows.forEach(function(e,i){
+    var form='';
+    e.form.forEach(function(f){form+='<span class="formbox '+f+'">'+f+'</span>'});
+    html+='<tr><td class="mono">'+(i+1)+'</td><td class="name">'+e.name+'<small>'+e.nick+'</small></td><td class="mono">'+e.town+'</td><td class="mono">'+e.w+'</td><td class="mono">'+e.l+'</td><td class="pts">'+e.pts+'</td><td>'+form+'</td></tr>';
+  });
+  $('#standingsBody').innerHTML=html;
+  var ths=document.querySelectorAll('#standingsTable th');
+  for(var i=0;i<ths.length;i++){
+    var arr=ths[i].querySelector('.arr');
+    if(arr)arr.textContent=ths[i].getAttribute('data-sort')===sortKey?(sortDir===1?'▲':'▼'):'';
+  }
+}
+document.querySelectorAll('#standingsTable th').forEach(function(th){
+  th.addEventListener('click',function(){
+    var k=this.getAttribute('data-sort');
+    if(k==='rank'){sortKey='pts';sortDir=-1}
+    else if(sortKey===k)sortDir*=-1;
+    else{sortKey=k;sortDir=(k==='name'||k==='town')?1:-1}
+    renderStandings();
+  });
+});
+/* bracket clicks */
+$('#bracketSvg').addEventListener('click',function(e){
+  var g=e.target.closest?e.target.closest('.match'):null;
+  if(!g)return;
+  playMatch(g.getAttribute('data-round'),+g.getAttribute('data-idx'));
+});
+$('#runAll').addEventListener('click',function(){
+  var queue=[];
+  var i;
+  for(i=0;i<4;i++)queue.push(['qf',i]);
+  for(i=0;i<2;i++)queue.push(['sf',i]);
+  queue.push(['f',0]);
+  var k=0;
+  var btn=this;btn.disabled=true;
+  function step(){
+    while(k<queue.length){
+      var r=queue[k][0],idx=queue[k][1];k++;
+      var m=r==='qf'?bracket.qf[idx]:r==='sf'?bracket.sf[idx]:bracket.f;
+      if(m.w===null&&m.p1!==null&&m.p2!==null){playMatch(r,idx);break}
+    }
+    if(k<queue.length)setTimeout(step,380);
+    else{btn.disabled=false}
+  }
+  step();
+});
+$('#resetBtn').addEventListener('click',function(){
+  initBracket();renderBracket();renderLog();renderChamp();
+});
+initBracket();renderBracket();renderLog();renderChamp();renderStandings();
+})();
+</script>
+</body>
+</html>

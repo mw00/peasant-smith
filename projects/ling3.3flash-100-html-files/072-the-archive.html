@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Archive — The Whitfield Family Photograph Archive</title>
+<style>
+:root{--base:#f0e9d8;--panel:#e6ddc8;--ink:#1a1a1a;--muted:#6e7b85;--accent:#6e7b85;--accent2:#8a6f4d;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
+.mono{font-family:'Courier New',Courier,monospace;}
+.masthead{border-bottom:1px solid var(--ink);}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;padding-top:14px;padding-bottom:12px;}
+.brand{font-size:1.3rem;letter-spacing:.18em;text-transform:uppercase;}
+.brand em{color:var(--accent2);font-style:italic;}
+nav{display:flex;flex-wrap:wrap;gap:14px;margin-left:auto;font-family:'Courier New',Courier,monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;}
+nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px;}
+nav a:hover{border-bottom-color:var(--accent2);color:var(--accent2);}
+.hero{padding:40px 0 36px;border-bottom:1px solid var(--ink);}
+.heroGrid{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;}
+h1{font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.15;}
+.lede{margin-top:14px;font-size:1.02rem;max-width:56ch;color:#33302c;}
+.heroArt svg{width:100%;height:auto;display:block;border:1px solid var(--ink);}
+section{padding:42px 0;border-bottom:1px solid #cfc4a8;}
+.secHead{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;border-bottom:2px solid var(--ink);padding-bottom:10px;}
+.secHead h2{font-size:1.45rem;}
+.secHead .num{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--accent2);letter-spacing:.1em;}
+.secHead .tag{margin-left:auto;font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.viewerTop{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-bottom:18px;}
+.yearBig{font-family:'Courier New',Courier,monospace;font-size:clamp(2.6rem,7vw,4.2rem);font-weight:bold;line-height:1;color:var(--accent2);border-right:2px solid var(--ink);padding-right:20px;}
+.albumMeta h3{font-size:1.3rem;}
+.albumMeta .event{font-style:italic;color:#4a463f;}
+.albumMeta .names{font-family:'Courier New',Courier,monospace;font-size:.78rem;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.06em;}
+.sliderRow{display:flex;align-items:center;gap:14px;margin:16px 0 20px;font-family:'Courier New',Courier,monospace;font-size:.78rem;color:var(--muted);}
+input[type=range]{flex:1;accent-color:var(--accent2);height:28px;}
+.frames{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.frame{background:#f7f1e1;border:1px solid var(--accent2);padding:8px;position:relative;}
+.frame svg{width:100%;height:auto;display:block;}
+.frame figcaption{padding:8px 2px 4px;}
+.fdate{display:block;font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--accent2);letter-spacing:.06em;}
+.fcap{display:block;font-size:.92rem;margin-top:2px;}
+.fnames{display:block;font-style:italic;font-size:.8rem;color:var(--muted);margin-top:2px;}
+.enlarge{margin-top:8px;font-family:'Courier New',Courier,monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;padding:5px 10px;border:1px solid var(--ink);background:var(--base);color:var(--ink);cursor:pointer;}
+.enlarge:hover{background:var(--ink);color:var(--base);}
+.albums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.albumCard{border:1px solid var(--ink);background:var(--panel);padding:10px;cursor:pointer;text-align:left;font-family:inherit;}
+.albumCard:hover,.albumCard.active{border-color:var(--accent2);box-shadow:4px 4px 0 var(--accent2);}
+.albumCard svg{width:100%;height:auto;display:block;margin-bottom:8px;}
+.albumCard h3{font-size:.95rem;}
+.albumCard .yrs{font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--accent2);}
+.albumCard .ev{font-size:.8rem;color:#4a463f;margin-top:4px;}
+#timelineBox svg{width:100%;height:auto;display:block;}
+.tlMark:hover circle{fill:var(--accent);}
+.familyBox svg{width:100%;height:auto;display:block;border:1px solid var(--ink);}
+.lightbox{position:fixed;inset:0;background:rgba(26,26,26,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;}
+.lightbox.show{display:flex;}
+.lbInner{background:var(--base);border:2px solid var(--accent2);max-width:720px;width:100%;max-height:92vh;overflow:auto;padding:16px;}
+.lbArt svg{width:100%;height:auto;display:block;}
+.lbCap{padding:12px 4px 4px;}
+.lbCap .mono{font-size:.78rem;color:var(--accent2);}
+.lbCap h3{font-size:1.2rem;margin:4px 0;}
+.lbCap p{font-style:italic;color:#4a463f;}
+#lbClose{margin-top:12px;}
+footer{padding:28px 0 40px;font-size:.85rem;color:#4a463f;}
+footer .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+footer h4{font-family:'Courier New',Courier,monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px;}
+@media(max-width:860px){
+  .albums{grid-template-columns:repeat(2,1fr);}
+  footer .wrap{grid-template-columns:1fr;}
+  nav{margin-left:0;}
+}
+@media(max-width:620px){
+  .frames{grid-template-columns:1fr;}
+  .viewerTop{grid-template-columns:1fr;}
+  .yearBig{border-right:0;border-bottom:2px solid var(--ink);padding:0 0 10px;}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The <em>Archive</em></div>
+    <nav>
+      <a href="#archive">Archive</a>
+      <a href="#albums">Albums</a>
+      <a href="#years">Years</a>
+      <a href="#family">Family</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap heroGrid">
+    <div>
+      <h1>Seventy-six years, one family, forty-one thousand frames.</h1>
+      <p class="lede">The Whitfield Archive is kept at 14 Harbour Lane, Aldeburgh, in a chest that smells of naphtha and sea air. Every negative was numbered by hand. Move the year slider and open the album for any year from 1950 to 2026.</p>
+    </div>
+    <div class="heroArt">
+      <svg viewBox="0 0 1000 430" role="img" aria-label="A contact sheet of family photographs">
+        <defs>
+          <pattern id="sprocket" width="24" height="12" patternUnits="userSpaceOnUse">
+            <rect x="8" y="3" width="10" height="6" rx="2" fill="#2e2a26"/>
+          </pattern>
+        </defs>
+        <rect width="1000" height="430" fill="#e6ddc8"/>
+        <rect x="0" y="0" width="1000" height="12" fill="url(#sprocket)"/>
+        <rect x="0" y="418" width="1000" height="12" fill="url(#sprocket)"/>
+        <text x="500" y="34" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="15" letter-spacing="4" fill="#1a1a1a">CONTACT SHEET No. 12 · ROLL 88 · KODAK SAFETY FILM · 1962</text>
+        <g>
+          <rect x="40" y="60" width="280" height="150" fill="#f7f1e1" stroke="#8a6f4d" stroke-width="2"/>
+          <rect x="50" y="70" width="260" height="110" fill="#efe6d2"/>
+          <rect x="50" y="150" width="260" height="30" fill="#b09a6a"/>
+          <rect x="140" y="100" width="80" height="50" fill="#d9c9a3" stroke="#5a4632" stroke-width="2"/>
+          <polygon points="130,100 180,72 230,100" fill="#8a2f2b"/>
+          <rect x="170" y="122" width="18" height="28" fill="#5a4632"/>
+          <circle cx="270" cy="86" r="12" fill="#c9a227" opacity=".6"/>
+          <text x="180" y="196" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="10" fill="#5a4632">THE MILL GATE, JUNE 1950</text>
+          <polygon points="40,60 62,60 40,82" fill="#5a4632"/><polygon points="320,60 320,82 298,60" fill="#5a4632"/>
+          <polygon points="40,210 40,188 62,210" fill="#5a4632"/><polygon points="320,210 298,210 320,188" fill="#5a4632"/>
+        </g>
+        <g>
+          <rect x="360" y="60" width="280" height="150" fill="#f7f1e1" stroke="#8a6f4d" stroke-width="2"/>
+          <rect x="370" y="70" width="260" height="110" fill="#efe6d2"/>
+          <rect x="370" y="150" width="260" height="30" fill="#b09a6a"/>
+          <circle cx="440" cy="120" r="11" fill="#5a4632"/><rect x="432" y="131" width="16" height="34" fill="#2d4a6b"/>
+          <circle cx="500" cy="118" r="11" fill="#5a4632"/><rect x="492" y="129" width="16" height="36" fill="#8a6f4d"/>
+          <circle cx="560" cy="122" r="9" fill="#5a4632"/><rect x="553" y="131" width="14" height="34" fill="#8a2f2b"/>
+          <text x="500" y="196" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="10" fill="#5a4632">THE HARVEST CREW, JULY 1954</text>
+          <polygon points="360,60 382,60 360,82" fill="#5a4632"/><polygon points="640,60 640,82 618,60" fill="#5a4632"/>
+          <polygon points="360,210 360,188 382,210" fill="#5a4632"/><polygon points="640,210 618,210 640,188" fill="#5a4632"/>
+        </g>
+        <g>
+          <rect x="680" y="60" width="280" height="150" fill="#f7f1e1" stroke="#8a6f4d" stroke-width="2"/>
+          <rect x="690" y="70" width="260" height="110" fill="#efe6d2"/>
+          <rect x="690" y="150" width="260" height="30" fill="#b09a6a"/>
+          <rect x="760" y="120" width="120" height="30" rx="6" fill="#8a2f2b"/>
+          <rect x="790" y="100" width="60" height="22" rx="4" fill="#8a2f2b"/>
+          <circle cx="790" cy="152" r="11" fill="#5a4632"/><circle cx="850" cy="152" r="11" fill="#5a4632"/>
+          <text x="820" y="196" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="10" fill="#5a4632">FRANK AND THE NEW TRACTOR, 1958</text>
+          <polygon points="680,60 702,60 680,82" fill="#5a4632"/><polygon points="960,60 960,82 938,60" fill="#5a4632"/>
+          <polygon points="680,210 680,188 702,210" fill="#5a4632"/><polygon points="960,210 938,210 960,188" fill="#5a4632"/>
+        </g>
+        <g>
+          <rect x="40" y="230" width="280" height="150" fill="#f7f1e1" stroke="#8a6f4d" stroke-width="2"/>
+          <rect x="50" y="240" width="260" height="110" fill="#efe6d2"/>
+          <rect x="50" y="320" width="260" height="30" fill="#7a9aa8"/>
+          <polygon points="130,290 230,290 214,320 146,320" fill="#5a4632"/>
+          <line x1="180" y1="290" x2="180" y2="240" stroke="#5a4632" stroke-width="2"/>
+          <polygon points="180,240 180,290 216,290" fill="#f0e9d8" stroke="#5a4632" stroke-width="1"/>
+          <text x="180" y="366" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="10" fill="#5a4632">THE BOAT, EDITH MAY, AUGUST 1963</text>
+          <polygon points="40,230 62,230 40,252" fill="#5a4632"/><polygon points="320,230 320,252 298,230" fill="#5a4632"/>
+          <polygon points="40,380 40,358 62,380" fill="#5a4632"/><polygon points="320,380 298,380 320,358" fill="#5a4632"/>
+        </g>
+        <g>
+          <rect x="360" y="230" width="280" height="150" fill="#f7f1e1" stroke="#8a6f4d" stroke-width="2"/>
+          <rect x="370" y="240" width="260" height="110" fill="#efe6d2"/>
+          <rect x="370" y="320" width="260" height="30" fill="#b09a6a"/>
+          <rect x="470" y="270" width="60" height="50" fill="#d9c9a3" stroke="#5a4632" stroke-width="2"/>
+          <circle cx="500" cy="262" r="26" fill="#4a6b3a"/>
+          <circle cx="450" cy="300" r="7" fill="#8a2f2b"/><circle cx="550" cy="302" r="7" fill="#c9a227"/>
+          <text x="500" y="366" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="10" fill="#5a4632">THE GARDEN, FULL SUMMER, 1972</text>
+          <polygon points="360,230 382,230 360,252" fill="#5a4632"/><polygon points="640,230 640,252 618,230" fill="#5a4632"/>
+          <polygon points="360,380 360,358 382,380" fill="#5a4632"/><polygon points="640,380 618,380 640,358" fill="#5a4632"/>
+        </g>
+        <g>
+          <rect x="680" y="230" width="280" height="150" fill="#f7f1e1" stroke="#8a6f4d" stroke-width="2"/>
+          <rect x="690" y="240" width="260" height="110" fill="#efe6d2"/>
+          <rect x="690" y="320" width="260" height="30" fill="#b09a6a"/>
+          <rect x="720" y="260" width="200" height="60" fill="#d9c9a3" stroke="#5a4632" stroke-width="2"/>
+          <rect x="740" y="272" width="40" height="48" fill="#5a4632"/>
+          <rect x="800" y="276" width="50" height="30" fill="#8a6f4d"/>
+          <circle cx="890" cy="272" r="12" fill="#c9a227"/>
+          <text x="820" y="366" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="10" fill="#5a4632">CHRISTMAS EVE, THE NEW PIANO, 1973</text>
+          <polygon points="680,230 702,230 680,252" fill="#5a4632"/><polygon points="960,230 960,252 938,230" fill="#5a4632"/>
+          <polygon points="680,380 680,358 702,380" fill="#5a4632"/><polygon points="960,380 938,380 960,358" fill="#5a4632"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="archive">
+  <div class="wrap">
+    <div class="secHead"><span class="num">01</span><h2>The Archive</h2><span class="tag">Year slider · 1950–2026</span></div>
+    <div class="viewerTop">
+      <div class="yearBig" id="yearLabel">1970</div>
+      <div class="albumMeta">
+        <h3 id="albumTitle">The New House</h3>
+        <div class="event" id="albumEvent">14 Harbour Lane, a house with a blue door</div>
+        <div class="names" id="albumNames">Frank · Rose · James · Susan</div>
+      </div>
+    </div>
+    <div class="sliderRow">
+      <span>1950</span>
+      <input type="range" id="yearSlider" min="1950" max="2026" value="1970" step="1" aria-label="Select a year">
+      <span>2026</span>
+    </div>
+    <div class="frames" id="framesBox"></div>
+  </div>
+</section>
+
+<section id="albums">
+  <div class="wrap">
+    <div class="secHead"><span class="num">02</span><h2>The Albums</h2><span class="tag">Eight albums · 48 frames</span></div>
+    <div class="albums" id="albumsBox"></div>
+  </div>
+</section>
+
+<section id="years">
+  <div class="wrap">
+    <div class="secHead"><span class="num">03</span><h2>The Years</h2><span class="tag">Click a marker to open the album</span></div>
+    <div id="timelineBox"></div>
+  </div>
+</section>
+
+<section id="family">
+  <div class="wrap">
+    <div class="secHead"><span class="num">04</span><h2>The Family</h2><span class="tag">Four generations</span></div>
+    <div class="familyBox">
+      <svg viewBox="0 0 900 470" role="img" aria-label="Whitfield family tree, four generations">
+        <rect width="900" height="470" fill="#e6ddc8"/>
+        <text x="20" y="40" font-family="'Courier New',Courier,monospace" font-size="10" fill="#6e7b85">GEN 1</text>
+        <text x="20" y="140" font-family="'Courier New',Courier,monospace" font-size="10" fill="#6e7b85">GEN 2</text>
+        <text x="20" y="240" font-family="'Courier New',Courier,monospace" font-size="10" fill="#6e7b85">GEN 3</text>
+        <text x="20" y="330" font-family="'Courier New',Courier,monospace" font-size="10" fill="#6e7b85">GEN 4</text>
+        <g stroke="#1a1a1a" stroke-width="2" fill="none">
+          <line x1="450" y1="70" x2="450" y2="95"/>
+          <line x1="170" y1="95" x2="730" y2="95"/>
+          <line x1="170" y1="95" x2="170" y2="114"/>
+          <line x1="450" y1="95" x2="450" y2="114"/>
+          <line x1="730" y1="95" x2="730" y2="114"/>
+          <path d="M170 160 V185 H100 V210"/>
+          <path d="M450 160 V185"/>
+          <line x1="305" y1="185" x2="665" y2="185"/>
+          <line x1="305" y1="185" x2="305" y2="210"/>
+          <line x1="425" y1="185" x2="425" y2="210"/>
+          <line x1="545" y1="185" x2="545" y2="210"/>
+          <line x1="665" y1="185" x2="665" y2="210"/>
+          <path d="M730 160 V185 H800 V210"/>
+          <line x1="305" y1="254" x2="305" y2="300"/>
+          <line x1="425" y1="254" x2="425" y2="300"/>
+          <line x1="545" y1="254" x2="545" y2="300"/>
+          <line x1="665" y1="254" x2="665" y2="300"/>
+        </g>
+        <g>
+          <rect x="300" y="20" width="300" height="50" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>
+          <text x="450" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="13">Arthur Whitfield (1898–1971)</text>
+          <text x="450" y="58" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#6e7b85">m. Edith Clarke (1902–1988)</text>
+        </g>
+        <g>
+          <rect x="40" y="114" width="260" height="46" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>
+          <text x="170" y="134" text-anchor="middle" font-family="Georgia,serif" font-size="12">Margaret Whitfield (1926–2019)</text>
+          <text x="170" y="150" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#6e7b85">m. George Salt (1924–2001)</text>
+        </g>
+        <g>
+          <rect x="320" y="114" width="260" height="46" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>
+          <text x="450" y="134" text-anchor="middle" font-family="Georgia,serif" font-size="12">Frank Whitfield (1929–2003)</text>
+          <text x="450" y="150" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#6e7b85">m. Rose Aldington (1933–2020)</text>
+        </g>
+        <g>
+          <rect x="600" y="114" width="260" height="46" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>
+          <text x="730" y="134" text-anchor="middle" font-family="Georgia,serif" font-size="12">Rose Whitfield (1933–)</text>
+          <text x="730" y="150" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#6e7b85">m. Alan Vane (1931–2015)</text>
+        </g>
+        <g>
+          <rect x="40" y="210" width="120" height="44" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>
+          <text x="100" y="230" text-anchor="middle" font-family="Georgia,serif" font-size="12">Colin Salt</text>
+          <text x="100" y="246" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#6e7b85">b. 1952</text>
+        </g>
+        <g>
+          <rect x="250" y="210" width="110" height="44" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>
+          <text x="305" y="230" text-anchor="middle" font-family="Georgia,serif" font-size="12">James</text>
+          <text x="305" y="246" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#6e7b85">b. 1958</text>
+        </g>
+        <g>
+          <rect x="370" y="210" width="110" height="44" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>
+          <text x="425" y="230" text-anchor="middle" font-family="Georgia,serif" font-size="12">Susan</text>
+          <text x="425" y="246" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#6e7b85">b. 1961</text>
+        </g>
+        <g>
+          <rect x="490" y="210" width="110" height="44" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>
+          <text x="545" y="230" text-anchor="middle" font-family="Georgia,serif" font-size="12">David</text>
+          <text x="545" y="246" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#6e7b85">b. 1963</text>
+        </g>
+        <g>
+          <rect x="610" y="210" width="110" height="44" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>
+          <text x="665" y="230" text-anchor="middle" font-family="Georgia,serif" font-size="12">Helen</text>
+          <text x="665" y="246" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#6e7b85">b. 1966</text>
+        </g>
+        <g>
+          <rect x="740" y="210" width="120" height="44" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>
+          <text x="800" y="230" text-anchor="middle" font-family="Georgia,serif" font-size="12">Sarah Vane</text>
+          <text x="800" y="246" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#6e7b85">b. 1960</text>
+        </g>
+        <g>
+          <rect x="250" y="300" width="110" height="44" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>
+          <text x="305" y="320" text-anchor="middle" font-family="Georgia,serif" font-size="12">Thomas</text>
+          <text x="305" y="336" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#6e7b85">b. 1994</text>
+        </g>
+        <g>
+          <rect x="370" y="300" width="110" height="44" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>
+          <text x="425" y="320" text-anchor="middle" font-family="Georgia,serif" font-size="12">The twins</text>
+          <text x="425" y="336" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#6e7b85">b. 1996</text>
+        </g>
+        <g>
+          <rect x="490" y="300" width="110" height="44" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>
+          <text x="545" y="320" text-anchor="middle" font-family="Georgia,serif" font-size="12">Sophie</text>
+          <text x="545" y="336" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#6e7b85">b. 1999</text>
+        </g>
+        <g>
+          <rect x="610" y="300" width="110" height="44" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>
+          <text x="665" y="320" text-anchor="middle" font-family="Georgia,serif" font-size="12">Oliver</text>
+          <text x="665" y="336" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#6e7b85">b. 1997</text>
+        </g>
+        <text x="450" y="400" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="13" fill="#4a463f">"We numbered every negative by hand, so that no one would ever have to guess."</text>
+        <text x="450" y="420" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#6e7b85">— FRANK WHITFIELD, ON THE OCCASION OF HIS SILVER WEDDING, 1977</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>The Archive</h4>
+      <p>14 Harbour Lane, Aldeburgh, Suffolk IP15 5AA<br>Open by appointment, Tuesdays 10:00–16:00<br>Ring the bell with the blue handle.</p>
+    </div>
+    <div>
+      <h4>Enquiries</h4>
+      <p>archive@whitfield.example<br>+44 1728 555 018<br>Scans and prints from £12.</p>
+    </div>
+    <div>
+      <h4>Colophon</h4>
+      <p>Set in Georgia and Courier New. Frames drawn as SVG; no photograph was harmed. The negatives remain in the chest.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photograph">
+  <div class="lbInner">
+    <div class="lbArt" id="lightboxBox"></div>
+    <div class="lbCap" id="lightboxCap"></div>
+    <button class="enlarge" id="lbClose" type="button">Close the frame</button>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var ALBUMS=[
+ {title:'The Valley Years',short:'Valley',from:1950,to:1961,event:'The last harvest at Lower Mill',names:'Arthur · Edith · Margaret',frames:[
+  ['1950-06-14','Arthur and Edith at the mill gate','Arthur & Edith','house',11],
+  ['1952-09-02',"Margaret's first day at school",'Margaret','school',22],
+  ['1954-07-19','The harvest crew, Lower Mill','The crew','people',33],
+  ['1956-12-25','Christmas morning, the front room','The family','interior',44],
+  ['1958-05-30','Frank with the new tractor','Frank','car',55],
+  ['1961-08-12','The last day of the mill','The mill','hill',66]]},
+ {title:'Harbour Summer',short:'Harbour',from:1962,to:1969,event:'The move to the coast',names:'The Whitfields · the Clarke family',frames:[
+  ['1962-07-21','First swim at Thorpeness','Margaret & Frank','seaside',77],
+  ['1963-08-04',"The boat, 'Edith May'",'Frank & Rose','boat',88],
+  ['1964-06-13','Crabbing off the pier','The children','seaside',99],
+  ['1965-12-26','Boxing Day walk, the Ness','The family','hill',110],
+  ['1967-07-09',"Rose's wedding, the register office",'Rose & Alan','wedding',121],
+  ['1969-05-17','The house at 14 Harbour Lane','Frank & Rose','house',132]]},
+ {title:'The New House',short:'House',from:1970,to:1977,event:'14 Harbour Lane, a house with a blue door',names:'Frank · Rose · James · Susan',frames:[
+  ['1970-03-28','The blue door, first morning','Frank & Rose','house',143],
+  ['1971-10-05','James starts at Woodbridge School','James','school',154],
+  ['1972-07-14','The garden, in full summer','The family','garden',165],
+  ['1973-12-24','Christmas Eve, the new piano','The family','interior',176],
+  ['1975-06-21',"Susan's bike, no stabilisers",'Susan','garden',187],
+  ['1977-09-03','The silver wedding, the back room','Frank & Rose','interior',198]]},
+ {title:'School Days',short:'School',from:1978,to:1985,event:'Sixth form and the leaving exams',names:'James · Susan · David · Helen',frames:[
+  ['1978-09-06','James, first day of sixth form','James','school',209],
+  ['1979-05-22',"The school play, 'The Ladybird'",'The cast','people',220],
+  ['1980-07-11',"David's cricket eleven",'David','people',231],
+  ['1981-12-19',"The nativity, St. Mary's",'The infants','interior',242],
+  ['1983-06-30',"Helen's piano grade five",'Helen','interior',253],
+  ['1985-08-16','A-level results, the kitchen table','The four','interior',264]]},
+ {title:'The Grand Tour',short:'Tour',from:1986,to:1993,event:'Three weeks in Europe, one rented Renault',names:'Frank · Rose · David',frames:[
+  ['1986-07-02','Calais, the first ferry','Frank & Rose','seaside',275],
+  ['1987-08-19','The campsite, Provence','The family','garden',286],
+  ['1988-09-14','David at the Université de Lyon','David','school',297],
+  ['1989-11-09','The Wall, the first night','David & Frank','people',308],
+  ['1991-05-27','Venice, the long walk','Rose & David','boat',319],
+  ['1993-06-30','Home again, the blue door','The family','house',330]]},
+ {title:'New Faces',short:'New Faces',from:1994,to:2001,event:'The next generation arrives',names:'James · Susan · David · Helen · the babies',frames:[
+  ['1994-04-12','Thomas, first outing','Thomas','people',341],
+  ['1995-10-08',"The christening, St. Mary's",'The family','interior',352],
+  ['1996-07-23','Susan and the twins, the garden','Susan & the twins','garden',363],
+  ['1998-12-25','Four generations, one sofa','Everyone','interior',374],
+  ['1999-08-31','The millennium camp, the common','The family','hill',385],
+  ['2001-06-16','The wedding, the marquee','David & Laura','wedding',396]]},
+ {title:'Digital Dawn',short:'Digital',from:2002,to:2013,event:'The first digital camera, and the last film',names:'Everyone',frames:[
+  ['2002-01-13','The first digital photo, badly lit','Thomas','interior',407],
+  ['2004-07-08','The lake, the new kayak','David','seaside',418],
+  ['2006-12-26','The frost, the field','The family','snow',429],
+  ['2008-08-22','The Beijing Olympics, the living room','Everyone','interior',440],
+  ['2010-05-15','The garden party, the diamond','The family','garden',451],
+  ['2013-11-11','The last roll of film, developed','Everyone','interior',462]]},
+ {title:'The Present Tense',short:'Present',from:2014,to:2026,event:'The archive itself, and the family around it',names:'Thomas · the twins · the grandchildren',frames:[
+  ['2014-06-07','The scan day, the dining room','The family','interior',473],
+  ['2016-09-04','The twins at university','The twins','school',484],
+  ['2018-04-29','The great-grandson, weight 3.4 kg','Thomas & Anna','people',495],
+  ['2020-03-25','The lockdown garden','Everyone','garden',506],
+  ['2022-12-24','The tree, the new bauble','The family','interior',517],
+  ['2026-06-21','The solstice, the whole family','Everyone','people',528]]}
+];
+function prng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function scene(type,seed,big){
+  var W=big?600:300,H=big?420:210,r=prng(seed),s='',k;
+  var sky='#efe6d2',ground='#b09a6a',dark='#5a4632',mid='#8a6f4d',light='#d9c9a3',red='#8a2f2b';
+  function n(x){return Math.round(x);}
+  s+='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Archival photograph">';
+  s+='<rect width="'+W+'" height="'+H+'" fill="'+sky+'"/>';
+  s+='<circle cx="'+n(W*(0.15+r()*0.7))+'" cy="'+n(H*(0.12+r()*0.18))+'" r="'+n(W*0.05)+'" fill="#c9a227" opacity=".55"/>';
+  var gy=H*0.7;
+  s+='<rect y="'+n(gy)+'" width="'+W+'" height="'+n(H*0.3)+'" fill="'+ground+'"/>';
+  if(type==='house'){
+    s+='<rect x="'+n(W*0.32)+'" y="'+n(gy-H*0.34)+'" width="'+n(W*0.36)+'" height="'+n(H*0.34)+'" fill="'+light+'" stroke="'+dark+'" stroke-width="2"/>';
+    s+='<polygon points="'+n(W*0.28)+','+n(gy-H*0.34)+' '+n(W*0.5)+','+n(gy-H*0.48)+' '+n(W*0.72)+','+n(gy-H*0.34)+'" fill="'+red+'"/>';
+    s+='<rect x="'+n(W*0.46)+'" y="'+n(gy-H*0.2)+'" width="'+n(W*0.08)+'" height="'+n(H*0.2)+'" fill="'+dark+'"/>';
+    s+='<rect x="'+n(W*0.36)+'" y="'+n(gy-H*0.26)+'" width="'+n(W*0.07)+'" height="'+n(H*0.09)+'" fill="'+dark+'"/>';
+    s+='<rect x="'+n(W*0.57)+'" y="'+n(gy-H*0.26)+'" width="'+n(W*0.07)+'" height="'+n(H*0.09)+'" fill="'+dark+'"/>';
+  }else if(type==='seaside'||type==='boat'){
+    s+='<rect y="'+n(gy-H*0.06)+'" width="'+W+'" height="'+n(H*0.06)+'" fill="#7a9aa8"/>';
+    s+='<polygon points="'+n(W*0.3)+','+n(gy-H*0.16)+' '+n(W*0.7)+','+n(gy-H*0.16)+' '+n(W*0.62)+','+n(gy-H*0.02)+' '+n(W*0.38)+','+n(gy-H*0.02)+'" fill="'+dark+'"/>';
+    s+='<line x1="'+n(W*0.5)+'" y1="'+n(gy-H*0.16)+'" x2="'+n(W*0.5)+'" y2="'+n(gy-H*0.42)+'" stroke="'+dark+'" stroke-width="2"/>';
+    s+='<polygon points="'+n(W*0.5)+','+n(gy-H*0.42)+' '+n(W*0.5)+','+n(gy-H*0.16)+' '+n(W*0.66)+','+n(gy-H*0.16)+'" fill="#f0e9d8" stroke="'+dark+'" stroke-width="1"/>';
+  }else if(type==='car'){
+    s+='<rect x="'+n(W*0.2)+'" y="'+n(gy-H*0.16)+'" width="'+n(W*0.6)+'" height="'+n(H*0.1)+'" rx="6" fill="'+red+'"/>';
+    s+='<rect x="'+n(W*0.32)+'" y="'+n(gy-H*0.24)+'" width="'+n(W*0.34)+'" height="'+n(H*0.1)+'" rx="4" fill="'+red+'"/>';
+    s+='<circle cx="'+n(W*0.32)+'" cy="'+n(gy-H*0.06)+'" r="'+n(H*0.05)+'" fill="'+dark+'"/>';
+    s+='<circle cx="'+n(W*0.68)+'" cy="'+n(gy-H*0.06)+'" r="'+n(H*0.05)+'" fill="'+dark+'"/>';
+  }else if(type==='people'){
+    for(k=0;k<3;k++){var px=W*(0.3+k*0.2);
+      s+='<circle cx="'+n(px)+'" cy="'+n(gy-H*0.34)+'" r="'+n(H*0.05)+'" fill="'+dark+'"/>';
+      s+='<rect x="'+n(px-H*0.035)+'" y="'+n(gy-H*0.29)+'" width="'+n(H*0.07)+'" height="'+n(H*0.22)+'" fill="'+(k===1?'#2d4a6b':(k===2?'#8a2f2b':'#8a6f4d'))+'"/>';}
+  }else if(type==='interior'){
+    s+='<rect x="'+n(W*0.1)+'" y="'+n(gy-H*0.4)+'" width="'+n(W*0.8)+'" height="'+n(H*0.4)+'" fill="'+light+'" stroke="'+dark+'" stroke-width="2"/>';
+    s+='<rect x="'+n(W*0.16)+'" y="'+n(gy-H*0.3)+'" width="'+n(W*0.2)+'" height="'+n(H*0.3)+'" fill="'+dark+'"/>';
+    s+='<rect x="'+n(W*0.44)+'" y="'+n(gy-H*0.24)+'" width="'+n(W*0.24)+'" height="'+n(H*0.24)+'" fill="'+mid+'"/>';
+    s+='<circle cx="'+n(W*0.8)+'" cy="'+n(gy-H*0.3)+'" r="'+n(H*0.06)+'" fill="#c9a227"/>';
+  }else if(type==='hill'){
+    s+='<polygon points="0,'+n(gy)+' '+n(W*0.3)+','+n(gy-H*0.3)+' '+n(W*0.6)+','+n(gy)+'" fill="'+mid+'"/>';
+    s+='<polygon points="'+n(W*0.4)+','+n(gy)+' '+n(W*0.7)+','+n(gy-H*0.24)+' '+W+','+n(gy)+'" fill="'+dark+'" opacity=".8"/>';
+  }else if(type==='school'){
+    s+='<rect x="'+n(W*0.2)+'" y="'+n(gy-H*0.36)+'" width="'+n(W*0.6)+'" height="'+n(H*0.36)+'" fill="'+light+'" stroke="'+dark+'" stroke-width="2"/>';
+    s+='<rect x="'+n(W*0.44)+'" y="'+n(gy-H*0.44)+'" width="'+n(W*0.12)+'" height="'+n(H*0.08)+'" fill="'+red+'"/>';
+    s+='<rect x="'+n(W*0.46)+'" y="'+n(gy-H*0.2)+'" width="'+n(W*0.08)+'" height="'+n(H*0.2)+'" fill="'+dark+'"/>';
+  }else if(type==='wedding'){
+    s+='<polygon points="'+n(W*0.5)+','+n(gy-H*0.5)+' '+n(W*0.72)+','+n(gy)+' '+n(W*0.28)+','+n(gy)+'" fill="#f0e9d8" stroke="'+mid+'" stroke-width="2"/>';
+    s+='<circle cx="'+n(W*0.5)+'" cy="'+n(gy-H*0.5)+'" r="'+n(H*0.03)+'" fill="#c9a227"/>';
+    s+='<circle cx="'+n(W*0.3)+'" cy="'+n(gy-H*0.1)+'" r="'+n(H*0.05)+'" fill="'+dark+'"/>';
+    s+='<circle cx="'+n(W*0.7)+'" cy="'+n(gy-H*0.1)+'" r="'+n(H*0.05)+'" fill="'+dark+'"/>';
+  }else if(type==='snow'){
+    s+='<rect y="'+n(gy-H*0.1)+'" width="'+W+'" height="'+n(H*0.1)+'" fill="#ffffff"/>';
+    for(k=0;k<14;k++){s+='<circle cx="'+n(r()*W)+'" cy="'+n(r()*gy)+'" r="2" fill="#ffffff" opacity=".85"/>';}
+    s+='<rect x="'+n(W*0.4)+'" y="'+n(gy-H*0.3)+'" width="'+n(W*0.2)+'" height="'+n(H*0.3)+'" fill="'+dark+'"/>';
+  }else if(type==='market'){
+    s+='<rect x="'+n(W*0.15)+'" y="'+n(gy-H*0.26)+'" width="'+n(W*0.7)+'" height="'+n(H*0.26)+'" fill="'+light+'"/>';
+    for(k=0;k<5;k++){s+='<rect x="'+n(W*0.15+k*W*0.14)+'" y="'+n(gy-H*0.34)+'" width="'+n(W*0.1)+'" height="'+n(H*0.08)+'" fill="'+(k%2?red:mid)+'"/>';}
+  }else{
+    s+='<rect x="'+n(W*0.44)+'" y="'+n(gy-H*0.3)+'" width="'+n(W*0.12)+'" height="'+n(H*0.3)+'" fill="'+dark+'"/>';
+    s+='<circle cx="'+n(W*0.5)+'" cy="'+n(gy-H*0.36)+'" r="'+n(H*0.12)+'" fill="#4a6b3a"/>';
+    s+='<circle cx="'+n(W*0.36)+'" cy="'+n(gy-H*0.2)+'" r="'+n(H*0.05)+'" fill="'+red+'"/>';
+    s+='<circle cx="'+n(W*0.64)+'" cy="'+n(gy-H*0.22)+'" r="'+n(H*0.05)+'" fill="#c9a227"/>';
+  }
+  s+='<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="none" stroke="'+mid+'" stroke-width="'+(big?10:6)+'"/>';
+  var cm=big?22:12;
+  s+='<polygon points="0,0 '+cm+',0 0,'+cm+'" fill="'+dark+'"/>';
+  s+='<polygon points="'+W+',0 '+W+','+cm+' '+(W-cm)+',0" fill="'+dark+'"/>';
+  s+='<polygon points="0,'+H+' 0,'+(H-cm)+' '+cm+','+H+'" fill="'+dark+'"/>';
+  s+='<polygon points="'+W+','+H+' '+(W-cm)+','+H+' '+W+','+(H-cm)+'" fill="'+dark+'"/>';
+  s+='</svg>';
+  return s;
+}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function albumForYear(y){for(var i=0;i<ALBUMS.length;i++){var a=ALBUMS[i];if(y>=a.from&&y<=a.to){return a;}}return ALBUMS[0];}
+var yearLabel=document.getElementById('yearLabel'),
+    albumTitle=document.getElementById('albumTitle'),
+    albumEvent=document.getElementById('albumEvent'),
+    albumNames=document.getElementById('albumNames'),
+    framesBox=document.getElementById('framesBox'),
+    albumsBox=document.getElementById('albumsBox'),
+    timelineBox=document.getElementById('timelineBox'),
+    slider=document.getElementById('yearSlider');
+function renderViewer(y){
+  yearLabel.textContent=y;
+  var a=albumForYear(y);
+  albumTitle.textContent=a.title;
+  albumEvent.textContent=a.event;
+  albumNames.textContent=a.names;
+  var html='';
+  for(var i=0;i<a.frames.length;i++){
+    var f=a.frames[i];
+    html+='<figure class="frame">'+scene(f[3],f[4],false)+
+      '<figcaption><span class="fdate">'+f[0]+'</span><span class="fcap">'+esc(f[1])+'</span><span class="fnames">'+esc(f[2])+'</span></figcaption>'+
+      '<button class="enlarge" type="button" data-i="'+i+'">Enlarge</button></figure>';
+  }
+  framesBox.innerHTML=html;
+}
+framesBox.addEventListener('click',function(ev){
+  var btn=ev.target.closest('.enlarge');
+  if(!btn){return;}
+  var a=albumForYear(+slider.value);
+  var f=a.frames[+btn.getAttribute('data-i')];
+  document.getElementById('lightboxBox').innerHTML=scene(f[3],f[4],true);
+  document.getElementById('lightboxCap').innerHTML='<span class="mono">'+f[0]+'</span><h3>'+esc(f[1])+'</h3><p>'+esc(f[2])+' · '+esc(a.title)+'</p>';
+  document.getElementById('lightbox').className='lightbox show';
+});
+var lightbox=document.getElementById('lightbox');
+lightbox.addEventListener('click',function(ev){if(ev.target===lightbox||ev.target.id==='lbClose'){lightbox.className='lightbox';}});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){lightbox.className='lightbox';}});
+function selectYear(y){slider.value=y;renderViewer(y);markAlbum();}
+slider.addEventListener('input',function(){renderViewer(+this.value);markAlbum();});
+function markAlbum(){
+  var a=albumForYear(+slider.value);
+  var cards=albumsBox.querySelectorAll('.albumCard');
+  for(var i=0;i<cards.length;i++){cards[i].className='albumCard'+(cards[i].getAttribute('data-i')==String(ALBUMS.indexOf(a))?' active':'');}
+}
+function renderAlbums(){
+  var html='';
+  for(var i=0;i<ALBUMS.length;i++){
+    var a=ALBUMS[i];
+    html+='<button class="albumCard" type="button" data-i="'+i+'">'+
+      '<svg viewBox="0 0 200 130" aria-hidden="true"><rect width="200" height="130" fill="#f7f1e1"/>'+
+      scene(a.frames[0][3],a.frames[0][4],false).replace('viewBox="0 0 300 210"','x="4" y="4" width="92" height="62" viewBox="0 0 300 210"')+
+      scene(a.frames[1][3],a.frames[1][4],false).replace('viewBox="0 0 300 210"','x="104" y="4" width="92" height="62" viewBox="0 0 300 210"')+
+      scene(a.frames[2][3],a.frames[2][4],false).replace('viewBox="0 0 300 210"','x="4" y="68" width="92" height="62" viewBox="0 0 300 210"')+
+      scene(a.frames[3][3],a.frames[3][4],false).replace('viewBox="0 0 300 210"','x="104" y="68" width="92" height="62" viewBox="0 0 300 210"')+
+      '</svg><h3>'+esc(a.title)+'</h3><span class="yrs">'+a.from+'–'+a.to+'</span><div class="ev">'+esc(a.event)+'</div></button>';
+  }
+  albumsBox.innerHTML=html;
+}
+albumsBox.addEventListener('click',function(ev){
+  var card=ev.target.closest('.albumCard');
+  if(!card){return;}
+  var a=ALBUMS[+card.getAttribute('data-i')];
+  selectYear(a.from);
+  document.getElementById('archive').scrollIntoView({behavior:'smooth'});
+});
+function renderTimeline(){
+  var W=1000,H=150,x0=50,x1=950,y=80;
+  var out='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Timeline of albums, 1950 to 2026">';
+  out+='<line x1="'+x0+'" y1="'+y+'" x2="'+x1+'" y2="'+y+'" stroke="#1a1a1a" stroke-width="2"/>';
+  for(var yr=1950;yr<=2026;yr+=10){
+    var x=x0+(yr-1950)/(2026-1950)*(x1-x0);
+    out+='<line x1="'+x+'" y1="'+(y-6)+'" x2="'+x+'" y2="'+(y+6)+'" stroke="#1a1a1a" stroke-width="1"/>';
+    out+='<text x="'+x+'" y="'+(y+24)+'" text-anchor="middle" font-family="\'Courier New\',monospace" font-size="11" fill="#6e7b85">'+yr+'</text>';
+  }
+  for(var i=0;i<ALBUMS.length;i++){
+    var a=ALBUMS[i];
+    var ax=x0+(a.from-1950)/(2026-1950)*(x1-x0);
+    var ly=(i%2===0)?(y-16):(y+44);
+    out+='<g class="tlMark" data-year="'+a.from+'" style="cursor:pointer">'+
+      '<circle cx="'+ax+'" cy="'+y+'" r="7" fill="#b5342c" stroke="#1a1a1a" stroke-width="2"/>'+
+      '<text x="'+ax+'" y="'+ly+'" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#1a1a1a">'+esc(a.short)+'</text></g>';
+  }
+  out+='</svg>';
+  timelineBox.innerHTML=out;
+}
+timelineBox.addEventListener('click',function(ev){
+  var g=ev.target.closest('.tlMark');
+  if(!g){return;}
+  selectYear(+g.getAttribute('data-year'));
+});
+renderAlbums();
+renderTimeline();
+renderViewer(+slider.value);
+markAlbum();
+})();
+</script>
+</body>
+</html>

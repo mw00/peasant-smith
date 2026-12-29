@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Night Ferry Supper Club</title>
+<style>
+:root{
+  --base:#0b1d2a; --panel:#12293a; --ink:#f2ead8; --muted:#8fa3ad;
+  --accent:#e63946; --brass:#c9a227; --line:rgba(242,234,216,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.masthead{border-bottom:1px solid var(--line);padding:18px 0}
+.masthead .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-size:1.25rem;letter-spacing:.01em}
+.brand em{font-style:normal;color:var(--brass)}
+.brand small{display:block;font-family:'Courier New',Courier,monospace;font-size:.6rem;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;margin-top:3px}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-family:'Courier New',Courier,monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+nav a{padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--brass);color:var(--brass)}
+.hero{padding:52px 0 26px}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.04;font-weight:normal;max-width:18ch}
+.hero h1 span{color:var(--accent)}
+.hero .sub{max-width:54ch;color:var(--muted);margin:18px 0 24px;font-size:1.05rem}
+.cta{display:inline-block;background:var(--accent);color:#fff;font-family:'Courier New',Courier,monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:14px 26px;border:0;cursor:pointer}
+.cta:hover{background:#c92f3c}
+.chart{margin:36px 0 0;border:1px solid var(--line);background:var(--panel)}
+.chart svg{display:block;width:100%;height:auto}
+.chart figcaption{font-family:'Courier New',Courier,monospace;font-size:.66rem;letter-spacing:.12em;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);text-transform:uppercase}
+section{padding:62px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:normal;margin-bottom:8px}
+.kicker{font-family:'Courier New',Courier,monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);margin-bottom:14px}
+.lede{color:var(--muted);max-width:64ch;margin-bottom:28px}
+.boat-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+.boat-grid p{margin-bottom:16px;color:#d9d2c2}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.fact{background:var(--panel);padding:18px}
+.fact b{display:block;font-family:'Courier New',Courier,monospace;font-size:1.5rem;color:var(--brass);font-weight:normal}
+.fact span{font-size:.8rem;color:var(--muted)}
+.deck-layout{display:grid;grid-template-columns:1.6fr 1fr;gap:26px;align-items:start}
+.deckplan{border:1px solid var(--line);background:var(--panel)}
+.deckplan svg{display:block;width:100%;height:auto}
+.table-node{cursor:pointer}
+.table-node circle{fill:#0b1d2a;stroke:var(--brass);stroke-width:1.5;transition:fill .18s,stroke .18s}
+.table-node text{fill:var(--ink);font-family:'Courier New',Courier,monospace;font-size:14px;text-anchor:middle;pointer-events:none}
+.table-node:hover circle{stroke:var(--accent)}
+.table-node.selected circle{fill:var(--accent);stroke:var(--ink)}
+.table-node.selected text{fill:#fff}
+.readout{border:1px solid var(--line);background:var(--panel);padding:22px;min-height:150px}
+.readout h3{font-family:'Courier New',Courier,monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:12px;font-weight:normal}
+.readout .big{font-size:1.35rem;margin-bottom:8px}
+.readout .big strong{color:var(--accent);font-weight:normal}
+.readout p{color:var(--muted);font-size:.92rem}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-family:'Courier New',Courier,monospace;font-size:.66rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.legend i{display:inline-block;width:10px;height:10px;border:1px solid var(--brass);margin-right:6px;vertical-align:-1px}
+.menus{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.course{border:1px solid var(--line);background:var(--panel);padding:22px}
+.course h3{font-family:'Courier New',Courier,monospace;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);font-weight:normal;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.dish{margin-bottom:16px}
+.dish .row{display:flex;justify-content:space-between;gap:12px;font-size:.98rem}
+.dish .row b{font-weight:normal}
+.dish .price{font-family:'Courier New',Courier,monospace;color:var(--accent);white-space:nowrap}
+.dish .desc{font-size:.82rem;color:var(--muted);margin-top:3px}
+.timetable{width:100%;border-collapse:collapse;font-family:'Courier New',Courier,monospace;font-size:.86rem}
+.timetable th,.timetable td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line)}
+.timetable th{color:var(--brass);font-weight:normal;letter-spacing:.12em;font-size:.68rem;text-transform:uppercase}
+.timetable td:last-child,.timetable th:last-child{text-align:right}
+.timetable .off{color:var(--muted)}
+.timetable .note{color:var(--accent)}
+.note-box{border-left:2px solid var(--brass);padding:6px 0 6px 18px;margin-top:22px;color:var(--muted);font-size:.92rem;max-width:62ch}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+form{border:1px solid var(--line);background:var(--panel);padding:26px}
+.field{margin-bottom:16px}
+label{display:block;font-family:'Courier New',Courier,monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+input,select,textarea{width:100%;background:var(--base);border:1px solid var(--line);color:var(--ink);font-family:'Courier New',Courier,monospace;font-size:.92rem;padding:11px 12px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brass)}
+button.cta{width:100%;margin-top:6px}
+.confirm{margin-top:18px;border:1px solid var(--line);padding:18px;font-size:.92rem;display:none}
+.confirm.ok{display:block;border-color:var(--brass)}
+.confirm.error{display:block;border-color:var(--accent);color:var(--accent)}
+.confirm h3{font-weight:normal;margin-bottom:6px}
+.confirm .ref{font-family:'Courier New',Courier,monospace;font-size:1.3rem;color:var(--accent);letter-spacing:.08em;margin:6px 0}
+footer{border-top:1px solid var(--line);padding:36px 0 46px;color:var(--muted);font-size:.85rem}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:26px}
+footer h4{font-family:'Courier New',Courier,monospace;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);font-weight:normal;margin-bottom:10px}
+footer p{margin-bottom:6px}
+footer .colophon{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-family:'Courier New',Courier,monospace;font-size:.68rem;letter-spacing:.08em}
+@media (max-width:820px){
+  .boat-grid,.deck-layout,.book-grid{grid-template-columns:1fr}
+  .menus{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .facts{grid-template-columns:1fr 1fr}
+  footer .wrap{grid-template-columns:1fr}
+  .hero{padding-top:36px}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Night Ferry <em>Supper Club</em>
+      <small>Moored · Cumberland Basin · Bristol</small>
+    </div>
+    <nav>
+      <a href="#boat">The Boat</a>
+      <a href="#deck">Deck Plan</a>
+      <a href="#menus">Menus</a>
+      <a href="#crossings">Crossings</a>
+      <a href="#book">Book</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Twelve seats. One crossing. <span>Mid-river.</span></h1>
+    <p class="sub">A retired ferry, a single long table, and a kitchen that cooks while the boat idles in the middle of the Floating Harbour. Dinner is served between the banks. Nobody gets off until the last plate is cleared.</p>
+    <a class="cta" href="#book">Book a crossing</a>
+
+    <figure class="chart">
+      <svg viewBox="0 0 900 470" role="img" aria-label="Navigation chart of the Floating Harbour route with the ferry marked">
+        <defs>
+          <pattern id="grid" width="45" height="45" patternUnits="userSpaceOnUse">
+            <path d="M45 0H0V45" fill="none" stroke="rgba(242,234,216,.07)" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="900" height="470" fill="#0e2433"/>
+        <rect width="900" height="470" fill="url(#grid)"/>
+        <!-- water band -->
+        <rect x="0" y="170" width="900" height="150" fill="#0b1d2a" opacity=".55"/>
+        <line x1="0" y1="170" x2="900" y2="170" stroke="rgba(201,162,39,.35)" stroke-width="1"/>
+        <line x1="0" y1="320" x2="900" y2="320" stroke="rgba(201,162,39,.35)" stroke-width="1"/>
+        <!-- soundings -->
+        <g font-family="Courier New, monospace" font-size="11" fill="#8fa3ad">
+          <text x="120" y="212">12</text><text x="210" y="278">7</text>
+          <text x="300" y="208">23</text><text x="382" y="282">4</text>
+          <text x="520" y="212">18</text><text x="610" y="278">9</text>
+          <text x="700" y="208">31</text><text x="782" y="280">6</text>
+          <text x="160" y="248">15</text><text x="640" y="248">11</text>
+          <text x="452" y="205">2</text>
+        </g>
+        <!-- route -->
+        <path d="M40 245 C200 222 300 268 450 245 C600 222 700 268 860 245" fill="none" stroke="#c9a227" stroke-width="1.6" stroke-dasharray="9 7"/>
+        <!-- ferry -->
+        <g transform="translate(450,245)">
+          <path d="M-40 8 L40 8 L30 22 L-30 22 Z" fill="#e63946"/>
+          <rect x="-20" y="-6" width="40" height="14" fill="#f2ead8"/>
+          <rect x="-6" y="-20" width="12" height="14" fill="#c9a227"/>
+          <circle cx="0" cy="-25" r="3.5" fill="#e63946"/>
+          <path d="M-52 14 L-40 8 M-58 20 L-46 14" stroke="#e63946" stroke-width="1.4" opacity=".6"/>
+        </g>
+        <!-- place labels -->
+        <g font-family="Courier New, monospace" fill="#8fa3ad" letter-spacing="2">
+          <text x="46" y="150" font-size="12">CUMBERLAND BASIN</text>
+          <text x="450" y="150" font-size="13" text-anchor="middle" fill="#f2ead8">THE FLOATING HARBOUR</text>
+          <text x="854" y="150" font-size="12" text-anchor="end">NETHAM LOCK</text>
+          <text x="120" y="352" font-size="12">TEMPLE MEADS</text>
+          <text x="780" y="352" font-size="12" text-anchor="end">THE CUT</text>
+        </g>
+        <!-- compass rose -->
+        <g transform="translate(810,92)">
+          <circle r="42" fill="none" stroke="#c9a227" stroke-width="1"/>
+          <circle r="33" fill="none" stroke="rgba(201,162,39,.4)" stroke-width="1"/>
+          <path d="M0 -40 L6 -8 L0 -14 L-6 -8 Z" fill="#e63946"/>
+          <path d="M0 40 L6 8 L0 14 L-6 8 Z" fill="#c9a227"/>
+          <path d="M-40 0 L-8 -6 L-14 0 L-8 6 Z" fill="#c9a227"/>
+          <path d="M40 0 L8 -6 L14 0 L8 6 Z" fill="#c9a227"/>
+          <text y="-50" text-anchor="middle" fill="#f2ead8" font-family="Courier New, monospace" font-size="13">N</text>
+          <text y="64" text-anchor="middle" fill="#8fa3ad" font-family="Courier New, monospace" font-size="11">S</text>
+          <text x="54" y="4" text-anchor="middle" fill="#8fa3ad" font-family="Courier New, monospace" font-size="11">E</text>
+          <text x="-54" y="4" text-anchor="middle" fill="#8fa3ad" font-family="Courier New, monospace" font-size="11">W</text>
+        </g>
+        <!-- cartouche -->
+        <g transform="translate(34,30)">
+          <rect width="252" height="56" fill="none" stroke="#c9a227" stroke-width="1"/>
+          <text x="14" y="24" font-family="Courier New, monospace" font-size="14" fill="#f2ead8" letter-spacing="3">CHART No. 3</text>
+          <text x="14" y="43" font-family="Courier New, monospace" font-size="9" fill="#8fa3ad" letter-spacing="2">THE NIGHT FERRY · BRISTOL · 1:2400</text>
+        </g>
+        <!-- scale bar -->
+        <g transform="translate(40,420)" font-family="Courier New, monospace" font-size="9" fill="#8fa3ad">
+          <rect width="60" height="6" fill="#c9a227"/><rect x="60" width="60" height="6" fill="none" stroke="#c9a227" stroke-width="1"/>
+          <text x="0" y="20">0</text><text x="112" y="20">100m</text>
+        </g>
+      </svg>
+      <figcaption>The route. We leave the basin at 19:30 sharp and idle mid-river for the first course.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="boat">
+  <div class="wrap">
+    <p class="kicker">The Boat</p>
+    <h2>Forty-seven years on the water, then a second life.</h2>
+    <div class="boat-grid">
+      <div>
+        <p>The Night Ferry was built in 1962 at a small yard on the Cumberland Basin, one of a pair of twin-screw ferries that carried dock workers across the Floating Harbour. Her hull is riveted steel, three-eighths of an inch thick, and she still rides the water the way she always has: low, flat, and unhurried.</p>
+        <p>She worked the crossing until 2019, when the last of the dock traffic moved to road. For a while she sat at the mud berth with her engines drained and her wheelhouse windows taped over. A restaurant group bought her that winter, towed her to a dry dock in Welsh Back, and spent eleven months stripping her down to the steel.</p>
+        <p>What you sit in now is not a restoration so much as a reconciliation. The engine room is a dining room with the original gauges still on the bulkhead. The saloon keeps its oak benches and its low brass rails. The foredeck, where the crew once stood in all weathers, is now the best table on the boat, and it costs the same as every other.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>1962</b><span>Launched, Cumberland Basin</span></div>
+        <div class="fact"><b>2019</b><span>Retired from the crossing</span></div>
+        <div class="fact"><b>12</b><span>Seats, one sitting</span></div>
+        <div class="fact"><b>2h 15</b><span>Duration, doors to shore</span></div>
+        <div class="fact"><b>40 ft</b><span>Length overall</span></div>
+        <div class="fact"><b>£68</b><span>Per head, five courses</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="deck">
+  <div class="wrap">
+    <p class="kicker">Deck Plan</p>
+    <h2>Choose your table before you choose your date.</h2>
+    <p class="lede">Twelve tables, twelve views. The foredeck is open to the weather and the best sunset in Bristol. The saloon sits on the starboard rail with the river sliding past at walking pace. The engine room is warm, low, and close to the generators — the table for people who like their dinner with a pulse.</p>
+    <div class="deck-layout">
+      <figure class="deckplan">
+        <svg viewBox="0 0 760 320" role="img" aria-label="Deck plan of the Night Ferry with twelve clickable tables">
+          <rect width="760" height="320" fill="#12293a"/>
+          <path d="M40 160 C40 92 120 62 260 62 L600 62 C680 62 730 112 730 160 C730 208 680 258 600 258 L260 258 C120 258 40 228 40 160 Z" fill="none" stroke="#c9a227" stroke-width="1.5"/>
+          <line x1="62" y1="160" x2="718" y2="160" stroke="rgba(242,234,216,.12)" stroke-width="1"/>
+          <g font-family="Courier New, monospace" font-size="10" fill="#8fa3ad" letter-spacing="2">
+            <text x="160" y="44" text-anchor="middle">ENGINE ROOM</text>
+            <text x="425" y="44" text-anchor="middle">SALOON</text>
+            <text x="640" y="44" text-anchor="middle">FOREDECK</text>
+            <text x="742" y="164" text-anchor="end" fill="#c9a227">BOW</text>
+            <text x="18" y="164">STERN</text>
+          </g>
+          <rect x="70" y="120" width="46" height="80" fill="none" stroke="rgba(201,162,39,.4)" stroke-width="1"/>
+          <text x="93" y="216" font-family="Courier New, monospace" font-size="8" fill="#8fa3ad" text-anchor="middle">ENGINE</text>
+          <rect x="640" y="120" width="52" height="80" fill="none" stroke="rgba(201,162,39,.4)" stroke-width="1"/>
+          <text x="666" y="216" font-family="Courier New, monospace" font-size="8" fill="#8fa3ad" text-anchor="middle">WHEELHOUSE</text>
+          <g class="table-node" data-num="1" data-view="foredeck" data-note="Open to the sky. The bow cuts the current and the whole river is in front of you.">
+            <circle cx="600" cy="110" r="17"/><text x="600" y="115">1</text>
+          </g>
+          <g class="table-node" data-num="2" data-view="foredeck" data-note="Open to the sky. The bow cuts the current and the whole river is in front of you.">
+            <circle cx="665" cy="110" r="17"/><text x="665" y="115">2</text>
+          </g>
+          <g class="table-node" data-num="3" data-view="foredeck" data-note="Open to the sky. The bow cuts the current and the whole river is in front of you.">
+            <circle cx="600" cy="210" r="17"/><text x="600" y="215">3</text>
+          </g>
+          <g class="table-node" data-num="4" data-view="foredeck" data-note="Open to the sky. The bow cuts the current and the whole river is in front of you.">
+            <circle cx="665" cy="210" r="17"/><text x="665" y="215">4</text>
+          </g>
+          <g class="table-node" data-num="5" data-view="river" data-note="Starboard rail, mid-river. The water slides past at walking pace and the city lights do the rest.">
+            <circle cx="360" cy="110" r="17"/><text x="360" y="115">5</text>
+          </g>
+          <g class="table-node" data-num="6" data-view="river" data-note="Starboard rail, mid-river. The water slides past at walking pace and the city lights do the rest.">
+            <circle cx="430" cy="110" r="17"/><text x="430" y="115">6</text>
+          </g>
+          <g class="table-node" data-num="7" data-view="river" data-note="Starboard rail, mid-river. The water slides past at walking pace and the city lights do the rest.">
+            <circle cx="360" cy="210" r="17"/><text x="360" y="215">7</text>
+          </g>
+          <g class="table-node" data-num="8" data-view="river" data-note="Starboard rail, mid-river. The water slides past at walking pace and the city lights do the rest.">
+            <circle cx="430" cy="210" r="17"/><text x="430" y="215">8</text>
+          </g>
+          <g class="table-node" data-num="9" data-view="engine" data-note="Aft deck, warm air and the low thrum of the generators. The closest table to the kitchen.">
+            <circle cx="120" cy="110" r="17"/><text x="120" y="115">9</text>
+          </g>
+          <g class="table-node" data-num="10" data-view="engine" data-note="Aft deck, warm air and the low thrum of the generators. The closest table to the kitchen.">
+            <circle cx="200" cy="110" r="17"/><text x="200" y="115">10</text>
+          </g>
+          <g class="table-node" data-num="11" data-view="engine" data-note="Aft deck, warm air and the low thrum of the generators. The closest table to the kitchen.">
+            <circle cx="120" cy="210" r="17"/><text x="120" y="215">11</text>
+          </g>
+          <g class="table-node" data-num="12" data-view="engine" data-note="Aft deck, warm air and the low thrum of the generators. The closest table to the kitchen.">
+            <circle cx="200" cy="210" r="17"/><text x="200" y="215">12</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <div class="readout" id="tableReadout">
+          <h3>Selected table</h3>
+          <p class="big">No table selected</p>
+          <p>Tap any numbered table on the plan to see its view and reserve it.</p>
+        </div>
+        <div class="legend">
+          <span><i></i>Foredeck · 1–4</span>
+          <span><i></i>River · 5–8</span>
+          <span><i></i>Engine · 9–12</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menus">
+  <div class="wrap">
+    <p class="kicker">Menus</p>
+    <h2>Five courses, cooked at anchor.</h2>
+    <p class="lede">The menu changes with the boats that come into the harbour. This is tonight's. Everything is cooked in the galley aft and carried forward while the boat is moving — the kitchen never stops, and neither do we.</p>
+    <div class="menus">
+      <div class="course">
+        <h3>First</h3>
+        <div class="dish"><div class="row"><b>Cure of sea trout</b><span class="price">£14</span></div><div class="desc">Brown butter, sorrel, rye crisp</div></div>
+        <div class="dish"><div class="row"><b>Smoked eel</b><span class="price">£13</span></div><div class="desc">Apple, horseradish, dill oil</div></div>
+        <div class="dish"><div class="row"><b>Mussels</b><span class="price">£12</span></div><div class="desc">Cider, shallot, hot bread</div></div>
+      </div>
+      <div class="course">
+        <h3>Main</h3>
+        <div class="dish"><div class="row"><b>River pollack</b><span class="price">£26</span></div><div class="desc">Mussels, cider butter, sea vegetables</div></div>
+        <div class="dish"><div class="row"><b>Salt beef</b><span class="price">£24</span></div><div class="desc">Beetroot, horseradish cream, potato</div></div>
+        <div class="dish"><div class="row"><b>Roasted celeriac</b><span class="price">£19</span></div><div class="desc">Hazelnut, sage, brown butter</div></div>
+      </div>
+      <div class="course">
+        <h3>Pudding</h3>
+        <div class="dish"><div class="row"><b>Treacle tart</b><span class="price">£9</span></div><div class="desc">Crème fraîche, lemon zest</div></div>
+        <div class="dish"><div class="row"><b>Pear</b><span class="price">£8</span></div><div class="desc">Almond, brown sugar, cream</div></div>
+        <div class="dish"><div class="row"><b>British cheese</b><span class="price">£11</span></div><div class="desc">Three, with oatcakes and quince</div></div>
+      </div>
+    </div>
+    <p class="note-box">The full five-course sitting is £68 per head. A short menu of three courses is £48. Both include bread, butter, and as much filter coffee as you can drink on the crossing.</p>
+  </div>
+</section>
+
+<section id="crossings">
+  <div class="wrap">
+    <p class="kicker">Crossings</p>
+    <h2>Tuesday to Sunday, two seatings a night.</h2>
+    <p class="lede">Boarding is twenty minutes before departure. The boat leaves on the half hour and returns two hours and fifteen minutes later, having gone nowhere in particular and seen everything.</p>
+    <table class="timetable">
+      <thead><tr><th>Day</th><th>First crossing</th><th>Second crossing</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Tuesday</td><td>19:30</td><td>21:45</td><td>Both seatings</td></tr>
+        <tr><td>Wednesday</td><td>19:30</td><td>21:45</td><td>Both seatings</td></tr>
+        <tr><td>Thursday</td><td>19:30</td><td>21:45</td><td>Both seatings</td></tr>
+        <tr><td>Friday</td><td>19:30</td><td>21:45</td><td class="note">23:00 moon crossing, last Friday</td></tr>
+        <tr><td>Saturday</td><td>19:30</td><td>21:45</td><td>Both seatings</td></tr>
+        <tr><td>Sunday</td><td>19:30</td><td class="off">—</td><td>One sitting only</td></tr>
+        <tr><td>Monday</td><td class="off">Moored</td><td class="off">Moored</td><td class="off">The boat rests</td></tr>
+      </tbody>
+    </table>
+    <p class="note-box">Duration 2h 15. The boat idles mid-river for the first and second courses, then makes a slow circuit of the basin before returning to the Cumberland Basin landing. Wear something warm; the foredeck is open.</p>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <p class="kicker">Book</p>
+    <h2>Request a crossing.</h2>
+    <p class="lede">We confirm every booking by hand within a day. The boat holds twelve seats and no more, so a request is not a confirmation until you hear from us.</p>
+    <div class="book-grid">
+      <form id="bookForm" novalidate>
+        <div class="field">
+          <label for="bDate">Date</label>
+          <input type="date" id="bDate" name="date" value="2026-12-31">
+        </div>
+        <div class="field">
+          <label for="seating">Seating</label>
+          <select id="seating" name="seating">
+            <option>Any table</option>
+            <option>Table 1</option><option>Table 2</option><option>Table 3</option><option>Table 4</option>
+            <option>Table 5</option><option>Table 6</option><option>Table 7</option><option>Table 8</option>
+            <option>Table 9</option><option>Table 10</option><option>Table 11</option><option>Table 12</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bName">Name</label>
+          <input type="text" id="bName" name="name" placeholder="Who is crossing?" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="bParty">Party size</label>
+          <select id="bParty" name="party">
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+          </select>
+        </div>
+        <button class="cta" type="submit">Request a crossing</button>
+      </form>
+      <div>
+        <div class="confirm" id="bookConfirm" role="status" aria-live="polite"></div>
+        <div class="note-box">Cancellations are free up to 48 hours before the crossing. After that we charge £20 a head, because the fish was already bought. The boat runs in most weather; if the harbour master closes the basin we move you to the next night or return your deposit in full.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>The Night Ferry Supper Club</h4>
+      <p>Moored at the Cumberland Basin</p>
+      <p>Bristol BS1 6XG, England</p>
+      <p>Boarding from 19:10 and 21:25</p>
+    </div>
+    <div>
+      <h4>Crossings</h4>
+      <p>Tuesday – Sunday</p>
+      <p>19:30 and 21:45</p>
+      <p>Closed Mondays</p>
+    </div>
+    <div>
+      <h4>Write to us</h4>
+      <p>table@nightferry.club</p>
+      <p>+44 117 496 0028</p>
+      <p>No sign. Look for the red funnel.</p>
+    </div>
+    <p class="colophon">© 2026 The Night Ferry Supper Club. Chart drawn from Admiralty soundings, 1931. Set in Georgia and Courier New. No part of this crossing may be reproduced without the captain's leave.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tables = Array.prototype.slice.call(document.querySelectorAll('.table-node'));
+  var readout = document.getElementById('tableReadout');
+  var seating = document.getElementById('seating');
+  var form = document.getElementById('bookForm');
+  var conf = document.getElementById('bookConfirm');
+
+  tables.forEach(function(t){
+    t.addEventListener('click', function(){
+      tables.forEach(function(o){ o.classList.remove('selected'); });
+      t.classList.add('selected');
+      var num = t.getAttribute('data-num');
+      var view = t.getAttribute('data-view');
+      var note = t.getAttribute('data-note');
+      readout.innerHTML = '<h3>Selected table</h3><p class="big"><strong>Table '+num+'</strong> · '+view+'</p><p>'+note+'</p>';
+      seating.value = 'Table '+num;
+    });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var date = document.getElementById('bDate').value;
+    var name = document.getElementById('bName').value.trim();
+    var party = document.getElementById('bParty').value;
+    var seat = seating.value;
+    if(!date || !name){
+      conf.className = 'confirm error';
+      conf.textContent = 'Please give a date and a name for the crossing.';
+      return;
+    }
+    var ref = 'NF-2026-' + String(Math.floor(1000 + Math.random()*9000));
+    conf.className = 'confirm ok';
+    conf.innerHTML = '<h3>Crossing requested</h3><p class="ref">'+ref+'</p><p>'+name+', party of '+party+', '+seat+', '+date+'. We will write within a day to confirm. The boat leaves on the half hour; boarding is twenty minutes before.</p>';
+    conf.scrollIntoView({block:'nearest', behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>

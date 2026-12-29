@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Repair Café — St. Saviour's Church Hall, Ashcombe</title>
+<style>
+:root{--base:#f0e9d8;--panel:#e6ddc8;--ink:#1a1a1a;--muted:#6e7b85;--accent:#e25822;--accent2:#6e7b85;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--base);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55;overflow-x:hidden;}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px;}
+.mono{font-family:'Courier New',Courier,monospace;}
+.masthead{border-bottom:4px solid var(--accent);}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;padding-top:14px;padding-bottom:12px;}
+.brand{font-weight:bold;font-size:1.3rem;letter-spacing:.06em;text-transform:uppercase;}
+.brand em{color:var(--accent);font-style:normal;}
+nav{display:flex;flex-wrap:wrap;gap:14px;margin-left:auto;font-family:'Courier New',Courier,monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;}
+nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:1px;}
+nav a:hover{border-bottom-color:var(--accent);color:var(--accent);}
+.hero{padding:38px 0 32px;border-bottom:2px solid var(--ink);}
+h1{font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.12;}
+h1 .orange{color:var(--accent);}
+.lede{margin-top:14px;font-size:1.02rem;max-width:58ch;color:#33302c;}
+.heroArt svg{width:100%;height:auto;display:block;border:2px solid var(--ink);margin-top:22px;}
+section{padding:42px 0;border-bottom:1px solid #cfc4a8;}
+.secHead{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;border-bottom:2px solid var(--ink);padding-bottom:10px;}
+.secHead h2{font-size:1.45rem;}
+.secHead .num{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--accent);letter-spacing:.1em;}
+.secHead .tag{margin-left:auto;font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start;}
+.card{border:2px solid var(--ink);background:var(--panel);padding:16px;}
+.card h3{font-size:1.1rem;margin-bottom:8px;}
+.card p{font-size:.92rem;}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px;}
+.stat{border:2px solid var(--ink);background:var(--panel);padding:8px;text-align:center;}
+.stat dt{font-family:'Courier New',Courier,monospace;font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);}
+.stat dd{font-family:'Courier New',Courier,monospace;font-size:1.25rem;font-weight:bold;color:var(--accent);}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.col{border:2px solid var(--ink);background:var(--panel);min-height:220px;display:flex;flex-direction:column;}
+.colHead{padding:8px 10px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;background:var(--ink);color:var(--base);}
+.colHead h3{font-family:'Courier New',Courier,monospace;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;}
+.colHead .cnt{font-family:'Courier New',Courier,monospace;font-size:.9rem;font-weight:bold;color:var(--accent);}
+.colBody{padding:10px;flex:1;}
+.ticket{border:2px dashed var(--ink);background:var(--base);padding:10px;margin-bottom:10px;position:relative;}
+.ticket::before{content:'';position:absolute;left:-8px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--panel);border:2px dashed var(--ink);}
+.ticket .tno{font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--accent);letter-spacing:.08em;font-weight:bold;}
+.ticket .titem{font-weight:bold;font-size:.92rem;margin:2px 0;}
+.ticket .tfault{font-size:.82rem;color:#33302c;}
+.ticket .towner{font-family:'Courier New',Courier,monospace;font-size:.7rem;color:var(--muted);margin-top:4px;}
+.ticket .tactions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.tbtn{font-family:'Courier New',Courier,monospace;font-size:.64rem;text-transform:uppercase;letter-spacing:.06em;padding:4px 8px;border:1.5px solid var(--ink);background:var(--base);color:var(--ink);cursor:pointer;}
+.tbtn:hover{background:var(--ink);color:var(--base);}
+.tbtn.go{border-color:var(--accent);color:var(--accent);}
+.tbtn.go:hover{background:var(--accent);color:var(--base);}
+.empty{font-size:.8rem;color:var(--muted);font-style:italic;padding:8px 2px;}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;align-items:center;}
+.btn{font-family:'Courier New',Courier,monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;padding:9px 16px;border:2px solid var(--ink);background:var(--base);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block;}
+.btn:hover{background:var(--ink);color:var(--base);}
+.btn.orange{border-color:var(--accent);background:var(--accent);color:var(--base);}
+.btn.orange:hover{background:var(--ink);border-color:var(--ink);}
+.hint{font-family:'Courier New',Courier,monospace;font-size:.74rem;color:var(--muted);}
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.field{display:flex;flex-direction:column;gap:4px;}
+.field.full{grid-column:1/-1;}
+.field label{font-family:'Courier New',Courier,monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+.field input,.field textarea{font-family:'Courier New',Courier,monospace;font-size:.9rem;padding:8px;border:1px solid var(--ink);background:var(--base);color:var(--ink);}
+.field textarea{resize:vertical;min-height:60px;}
+.out{margin-top:14px;border:2px solid var(--accent);background:var(--base);padding:12px;font-size:.92rem;display:none;}
+.out.show{display:block;}
+.fixers{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.fixer{border:2px solid var(--ink);background:var(--panel);padding:12px;}
+.fixer h4{font-size:.95rem;}
+.fixer .skills{font-family:'Courier New',Courier,monospace;font-size:.7rem;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin:4px 0;}
+.fixer p{font-size:.8rem;color:#33302c;}
+.fixer .meta{font-family:'Courier New',Courier,monospace;font-size:.68rem;color:var(--muted);margin-top:6px;}
+.eventGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.eventBox{border:2px solid var(--ink);background:var(--panel);padding:14px;}
+.eventBox h4{font-family:'Courier New',Courier,monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:4px;}
+.eventBox p{font-size:.9rem;}
+footer{padding:28px 0 40px;font-size:.85rem;color:#4a463f;}
+footer .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+footer h4{font-family:'Courier New',Courier,monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px;}
+@media(max-width:960px){.board{grid-template-columns:repeat(2,1fr);}.fixers{grid-template-columns:repeat(2,1fr);}.stats{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:860px){
+  .grid2{grid-template-columns:1fr;}
+  .eventGrid{grid-template-columns:1fr;}
+  footer .wrap{grid-template-columns:1fr;}
+  nav{margin-left:0;}
+}
+@media(max-width:560px){
+  .board{grid-template-columns:1fr;}
+  .fixers{grid-template-columns:1fr;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .formGrid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The <em>Repair Café</em></div>
+    <nav>
+      <a href="#cafe">The Café</a>
+      <a href="#queue">The Queue</a>
+      <a href="#fixers">The Fixers</a>
+      <a href="#event">The Next Event</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Bring a broken thing. <span class="orange">Leave with it fixed, or with a new skill.</span></h1>
+    <p class="lede">The Repair Café meets on the second Saturday of the month at St. Saviour's Church Hall. Eight fixers, one kettle, and a queue of things that should not have been thrown away. Add your item to the queue and a fixer will call it to the bench.</p>
+    <div class="heroArt">
+      <svg viewBox="0 0 1000 400" role="img" aria-label="A workbench with a gear, a screwdriver, and a wrench">
+        <rect width="1000" height="400" fill="#e6ddc8"/>
+        <rect x="0" y="290" width="1000" height="110" fill="#b09a6a"/>
+        <rect x="0" y="286" width="1000" height="8" fill="#8a6f4d"/>
+        <g transform="translate(250,190)">
+          <g fill="#6e7b85" stroke="#1a1a1a" stroke-width="2">
+            <circle cx="0" cy="0" r="62"/>
+            <g>
+              <rect x="-10" y="-92" width="20" height="30" rx="3"/>
+              <rect x="-10" y="62" width="20" height="30" rx="3"/>
+              <rect x="-92" y="-10" width="30" height="20" rx="3"/>
+              <rect x="62" y="-10" width="30" height="20" rx="3"/>
+              <rect x="-10" y="-92" width="20" height="30" rx="3" transform="rotate(45)"/>
+              <rect x="-10" y="62" width="20" height="30" rx="3" transform="rotate(45)"/>
+              <rect x="-92" y="-10" width="30" height="20" rx="3" transform="rotate(45)"/>
+              <rect x="62" y="-10" width="30" height="20" rx="3" transform="rotate(45)"/>
+            </g>
+          </g>
+          <circle cx="0" cy="0" r="26" fill="#e6ddc8" stroke="#1a1a1a" stroke-width="2"/>
+          <circle cx="0" cy="0" r="10" fill="#6e7b85" stroke="#1a1a1a" stroke-width="2"/>
+        </g>
+        <g transform="translate(560,120) rotate(-24)">
+          <rect x="-16" y="-70" width="32" height="80" rx="10" fill="#e25822" stroke="#1a1a1a" stroke-width="2"/>
+          <rect x="-7" y="10" width="14" height="120" fill="#6e7b85" stroke="#1a1a1a" stroke-width="2"/>
+          <polygon points="-7,130 7,130 0,150" fill="#6e7b85" stroke="#1a1a1a" stroke-width="2"/>
+          <line x1="-10" y1="-50" x2="10" y2="-50" stroke="#1a1a1a" stroke-width="2"/>
+          <line x1="-10" y1="-34" x2="10" y2="-34" stroke="#1a1a1a" stroke-width="2"/>
+        </g>
+        <g transform="translate(800,180)">
+          <path d="M-40 -60 Q -70 -60 -70 -30 Q -70 -6 -44 -6 L -20 -6 L -20 60 Q -20 84 4 84 Q 28 84 28 60 L 28 -6 L 52 -6 Q 78 -6 78 -30 Q 78 -60 48 -60 Z" fill="#6e7b85" stroke="#1a1a1a" stroke-width="2"/>
+          <circle cx="4" cy="6" r="16" fill="#e6ddc8" stroke="#1a1a1a" stroke-width="2"/>
+        </g>
+        <g transform="translate(120,250)">
+          <rect x="-30" y="-40" width="60" height="52" rx="6" fill="#b5342c" stroke="#1a1a1a" stroke-width="2"/>
+          <path d="M30 -26 Q 52 -26 52 -6 Q 52 12 30 12" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <path d="M-16 -46 Q -12 -58 -4 -46" fill="none" stroke="#6e7b85" stroke-width="2"/>
+        </g>
+        <text x="500" y="360" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="14" letter-spacing="4" fill="#1a1a1a">THE REPAIR CAFÉ · SATURDAY 16 JANUARY 2027 · ST. SAVIOUR'S HALL</text>
+        <text x="500" y="384" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="12" fill="#4a463f">Nothing here is beyond repair. Some things are beyond us.</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="cafe">
+  <div class="wrap">
+    <div class="secHead"><span class="num">01</span><h2>The Café</h2><span class="tag">The idea · The next event</span></div>
+    <div class="grid2">
+      <div>
+        <p style="font-size:1rem;">The Repair Café began in Amsterdam in 2009 and reached Ashcombe in 2019, when three neighbours and a retired watchmaker decided that the church hall was too good a room to use only for jumble sales. The idea is simple: bring a broken thing, sit down with a fixer, and either fix it or learn why it broke.</p>
+        <p style="margin-top:12px;font-size:1rem;">There is no charge for the repair and no charge for the tea. The hall is donated by the parish, the fixers volunteer their Saturday, and the only bill is the kettle. If a thing cannot be fixed, the fixer will tell you honestly, and the item goes home with a note explaining why.</p>
+        <p style="margin-top:12px;font-size:1rem;">The next event is Saturday 16 January 2027, 10:00–14:00, at St. Saviour's Church Hall, 22 Rope Walk. The queue opens at 9:45. The last item is called at 13:30.</p>
+      </div>
+      <div class="card">
+        <h3>The rules of the hall</h3>
+        <ul style="list-style:none;">
+          <li style="border-bottom:1px dotted var(--muted);padding:5px 0;font-size:.9rem;"><b>One item per person.</b> The queue is the queue.</li>
+          <li style="border-bottom:1px dotted var(--muted);padding:5px 0;font-size:.9rem;"><b>Bring the manual.</b> If you have it, the fixer wants it.</li>
+          <li style="border-bottom:1px dotted var(--muted);padding:5px 0;font-size:.9rem;"><b>No mains voltage without a fixer.</b> The kettle is the exception.</li>
+          <li style="border-bottom:1px dotted var(--muted);padding:5px 0;font-size:.9rem;"><b>Unfixable is a result.</b> It is written in the log and it is an honour.</li>
+          <li style="padding:5px 0;font-size:.9rem;"><b>The tea is free.</b> The biscuits are not, and they are £1.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="queue">
+  <div class="wrap">
+    <div class="secHead"><span class="num">02</span><h2>The Queue</h2><span class="tag">The bench board</span></div>
+    <dl class="stats">
+      <div class="stat"><dt>Waiting</dt><dd id="statWaiting">0</dd></div>
+      <div class="stat"><dt>On the bench</dt><dd id="statBench">0</dd></div>
+      <div class="stat"><dt>Fixed</dt><dd id="statFixed">0</dd></div>
+      <div class="stat"><dt>Unfixable</dt><dd id="statUnfixable">0</dd></div>
+      <div class="stat"><dt>Fixed rate</dt><dd id="statRate">0%</dd></div>
+    </dl>
+    <div class="controls">
+      <button class="btn orange" id="btnCallNext" type="button">Call next to the bench</button>
+      <span class="hint" id="callHint">The first waiting ticket is called next.</span>
+    </div>
+    <div class="board" id="board"></div>
+    <div class="grid2" style="margin-top:22px;">
+      <div class="card">
+        <h3>Add an item to the queue</h3>
+        <form id="queueForm" novalidate>
+          <div class="formGrid">
+            <div class="field"><label for="qItem">Item</label><input id="qItem" type="text" placeholder="1978 Braun kettle" required></div>
+            <div class="field"><label for="qOwner">Owner</label><input id="qOwner" type="text" placeholder="A. Whitfield" required></div>
+            <div class="field full"><label for="qFault">The fault</label><textarea id="qFault" placeholder="The element has given up, and the switch smells of hot dust." required></textarea></div>
+          </div>
+          <div class="controls"><button class="btn" type="submit">Take a ticket</button><span class="hint">The ticket number is written on the stub.</span></div>
+        </form>
+        <div class="out" id="queueOut"></div>
+      </div>
+      <div class="card">
+        <h3>How the board works</h3>
+        <p style="font-size:.92rem;">Every item gets a ticket: a number, an item, a fault, and an owner. Waiting tickets sit in the first column. <b>Call next</b> moves the first waiting ticket to the bench, where a fixer works it. When the work is done, the fixer marks it <b>fixed</b> or <b>unfixable</b>. The fixed rate is the café's report card.</p>
+        <p style="margin-top:10px;font-size:.92rem;">The board is reset each month; the log of the day is pinned to the door of the hall. Last month: 23 items, 19 fixed, 2 unfixable, 2 still waiting for parts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fixers">
+  <div class="wrap">
+    <div class="secHead"><span class="num">03</span><h2>The Fixers</h2><span class="tag">Eight pairs of hands</span></div>
+    <div class="fixers" id="fixersGrid"></div>
+  </div>
+</section>
+
+<section id="event">
+  <div class="wrap">
+    <div class="secHead"><span class="num">04</span><h2>The Next Event</h2><span class="tag">Saturday 16 January 2027</span></div>
+    <div class="grid2">
+      <div>
+        <div class="eventGrid">
+          <div class="eventBox"><h4>Date</h4><p>Saturday 16 January 2027<br>10:00–14:00<br>Queue opens 9:45</p></div>
+          <div class="eventBox"><h4>Place</h4><p>St. Saviour's Church Hall<br>22 Rope Walk, Ashcombe CO10 8RE<br>The hall with the blue door</p></div>
+          <div class="eventBox"><h4>What to bring</h4><p>The broken thing, its manual if you have it, and a plug if it needs one. One item per person.</p></div>
+          <div class="eventBox"><h4>What to expect</h4><p>Tea, a bench, a fixer, and an honest answer. The biscuits are £1 and worth it.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Reserve a bench</h3>
+        <form id="rsvpForm" novalidate>
+          <div class="formGrid">
+            <div class="field"><label for="rName">Name</label><input id="rName" type="text" placeholder="A. Whitfield" required></div>
+            <div class="field"><label for="rEmail">Email</label><input id="rEmail" type="email" placeholder="you@example.co.uk" required></div>
+            <div class="field full"><label for="rItem">The item you are bringing</label><input id="rItem" type="text" placeholder="A 1962 toaster that will not stay down" required></div>
+          </div>
+          <div class="controls"><button class="btn" type="submit">Reserve</button><span class="hint">A ticket is written in the queue.</span></div>
+        </form>
+        <div class="out" id="rsvpOut"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>The Repair Café</h4>
+      <p>St. Saviour's Church Hall, 22 Rope Walk, Ashcombe CO10 8RE<br>Second Saturday, 10:00–14:00<br>Tea free, biscuits £1.</p>
+    </div>
+    <div>
+      <h4>Enquiries</h4>
+      <p>hello@repaircafe.example<br>+44 1473 555 039<br>The log of the day is pinned to the door.</p>
+    </div>
+    <div>
+      <h4>Colophon</h4>
+      <p>Set in Arial and Courier New. The gear is drawn as SVG; the screwdriver is drawn to no particular standard. The queue is real.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var FIXERS=[
+ {name:'Priya Nair',skills:'Electrical & lamps',tools:'Multimeter, soldering iron, heat shrink',years:12,day:'Saturdays'},
+ {name:'Tomasz Nowak',skills:'Wood & furniture',tools:'Clamps, chisels, glue',years:9,day:'Saturdays'},
+ {name:'Rosa Delgado',skills:'Textiles & zips',tools:'Sewing machine, needles, bias tape',years:7,day:'Wednesdays'},
+ {name:'Sam Kowalski',skills:'Bicycles',tools:'Spoke tensioner, grease, pump',years:15,day:'Saturdays'},
+ {name:'Ida Bergström',skills:'Small appliances',tools:'Spanners, elements, a kettle',years:6,day:'Wednesdays'},
+ {name:'Ray Tutt',skills:'Clocks & mechanisms',tools:'Oil, tweezers, a loupe',years:20,day:'Saturdays'},
+ {name:'Junie Park',skills:'Ceramics & glues',tools:'Epoxy, a kiln, patience',years:4,day:'Saturdays'},
+ {name:'Winnie Moore',skills:'Books & paper',tools:'Bone folder, thread, wax',years:30,day:'Wednesdays'}
+];
+var TICKETS=[
+ {no:'R-1042',item:'1978 Braun kettle',fault:'The element has given up',owner:'A. Whitfield',status:'waiting'},
+ {no:'R-1043',item:'Sony Walkman',fault:'The belt is perished',owner:'J. Hartley',status:'bench'},
+ {no:'R-1044',item:'Kitchen chair',fault:'The joint is loose',owner:'M. Okafor',status:'fixed'},
+ {no:'R-1045',item:'Valve radio',fault:'The dial light is out',owner:'E. Grant',status:'waiting'},
+ {no:'R-1046',item:'Bicycle, 3-speed',fault:'The back brake sticks',owner:'T. Nowak',status:'waiting'},
+ {no:'R-1047',item:'Toaster, 1962',fault:'The lever will not stay down',owner:'P. Raman',status:'unfixable'}
+];
+var nextNo=1048;
+var STATUSES=[
+ {key:'waiting',label:'Waiting'},
+ {key:'bench',label:'On the bench'},
+ {key:'fixed',label:'Fixed'},
+ {key:'unfixable',label:'Unfixable'}
+];
+var boardEl=document.getElementById('board');
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function renderBoard(){
+  var html='';
+  for(var s=0;s<STATUSES.length;s++){
+    var st=STATUSES[s];
+    var list=TICKETS.filter(function(t){return t.status===st.key;});
+    html+='<div class="col"><div class="colHead"><h3>'+st.label+'</h3><span class="cnt">'+list.length+'</span></div><div class="colBody">';
+    if(!list.length){html+='<div class="empty">Nothing here.</div>';}
+    for(var i=0;i<list.length;i++){
+      var t=list[i];
+      html+='<div class="ticket"><div class="tno">'+t.no+'</div><div class="titem">'+esc(t.item)+'</div><div class="tfault">'+esc(t.fault)+'</div><div class="towner">Owner: '+esc(t.owner)+'</div><div class="tactions">';
+      if(t.status==='waiting'){html+='<button class="tbtn go" type="button" data-act="bench" data-no="'+t.no+'">Call to bench</button>';}
+      if(t.status==='bench'){html+='<button class="tbtn go" type="button" data-act="fixed" data-no="'+t.no+'">Mark fixed</button><button class="tbtn" type="button" data-act="unfixable" data-no="'+t.no+'">Mark unfixable</button>';}
+      if(t.status==='fixed'||t.status==='unfixable'){html+='<button class="tbtn" type="button" data-act="waiting" data-no="'+t.no+'">Reopen</button>';}
+      html+='</div></div>';
+    }
+    html+='</div></div>';
+  }
+  boardEl.innerHTML=html;
+  renderStats();
+}
+function renderStats(){
+  var c={waiting:0,bench:0,fixed:0,unfixable:0};
+  for(var i=0;i<TICKETS.length;i++){c[TICKETS[i].status]++;}
+  document.getElementById('statWaiting').textContent=c.waiting;
+  document.getElementById('statBench').textContent=c.bench;
+  document.getElementById('statFixed').textContent=c.fixed;
+  document.getElementById('statUnfixable').textContent=c.unfixable;
+  var done=c.fixed+c.unfixable;
+  document.getElementById('statRate').textContent=(done?Math.round(c.fixed/done*100):0)+'%';
+  var hint=document.getElementById('callHint');
+  if(c.waiting===0){hint.textContent='The queue is empty. The bench is free.';}
+  else{hint.textContent='The first waiting ticket is called next.';}
+}
+boardEl.addEventListener('click',function(ev){
+  var btn=ev.target.closest('.tbtn');
+  if(!btn){return;}
+  var no=btn.getAttribute('data-no'),act=btn.getAttribute('data-act');
+  for(var i=0;i<TICKETS.length;i++){
+    if(TICKETS[i].no===no){TICKETS[i].status=act;break;}
+  }
+  renderBoard();
+});
+document.getElementById('btnCallNext').addEventListener('click',function(){
+  var first=null;
+  for(var i=0;i<TICKETS.length;i++){
+    if(TICKETS[i].status==='waiting'){first=TICKETS[i];break;}
+  }
+  if(!first){return;}
+  first.status='bench';
+  renderBoard();
+});
+function addTicket(item,fault,owner){
+  var no='R-'+(nextNo++);
+  TICKETS.unshift({no:no,item:item,fault:fault,owner:owner,status:'waiting'});
+  renderBoard();
+  return no;
+}
+document.getElementById('queueForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var item=document.getElementById('qItem').value.trim();
+  var owner=document.getElementById('qOwner').value.trim();
+  var fault=document.getElementById('qFault').value.trim();
+  if(!item||!owner||!fault){return;}
+  var no=addTicket(item,fault,owner);
+  var out=document.getElementById('queueOut');
+  out.innerHTML='<p><strong>Ticket written.</strong> '+esc(no)+' — '+esc(item)+', owner '+esc(owner)+'. The stub is on the board in the waiting column. A fixer will call it when the bench is free.</p>';
+  out.className='out show';
+  this.reset();
+});
+document.getElementById('rsvpForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var name=document.getElementById('rName').value.trim();
+  var email=document.getElementById('rEmail').value.trim();
+  var item=document.getElementById('rItem').value.trim();
+  if(!name||!email||!item){return;}
+  var no=addTicket(item,'Reserved at the RSVP desk — fault to be assessed',name);
+  var out=document.getElementById('rsvpOut');
+  out.innerHTML='<p><strong>Bench reserved.</strong> '+esc(name)+', your ticket is '+esc(no)+' and your item is on the board. A confirmation will reach '+esc(email)+' by the Friday. Bring the item, and the manual if you have it.</p>';
+  out.className='out show';
+  this.reset();
+});
+function renderFixers(){
+  var html='';
+  for(var i=0;i<FIXERS.length;i++){
+    var f=FIXERS[i];
+    html+='<div class="fixer"><h4>'+esc(f.name)+'</h4><div class="skills">'+esc(f.skills)+'</div><p>'+esc(f.tools)+'</p><div class="meta">'+f.years+' years · '+f.day+'</div></div>';
+  }
+  document.getElementById('fixersGrid').innerHTML=html;
+}
+renderBoard();
+renderFixers();
+})();
+</script>
+</body>
+</html>

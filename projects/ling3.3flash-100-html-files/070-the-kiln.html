@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Kiln — Pottery Studio</title>
+<style>
+:root{
+  --base:#f0e9d8; --panel:#e6ddc8; --ink:#1a1a1a; --muted:#6e7b85;
+  --orange:#e25822; --clay:#b09a6a; --card:#f7f1e3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,"Times New Roman",serif;background:var(--base);color:var(--ink);line-height:1.6}
+.mono{font-family:"Courier New",Courier,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* masthead */
+.masthead{background:var(--ink);color:var(--base);border-bottom:4px solid var(--orange)}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-top:14px;padding-bottom:14px}
+.brand{font-family:Georgia,serif;font-weight:700;font-size:23px}
+.brand .tag{display:inline-block;background:var(--orange);color:var(--base);font:700 10.5px "Courier New",monospace;padding:2px 7px;margin-left:10px;vertical-align:3px;letter-spacing:1px}
+.masthead nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-left:auto}
+.masthead nav a{color:var(--base);text-decoration:none;font:700 12px "Courier New",monospace;letter-spacing:1px;padding:4px 0;border-bottom:2px solid transparent}
+.masthead nav a:hover{color:var(--orange);border-bottom-color:var(--orange)}
+
+/* hero */
+.hero{padding:56px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-.5px;font-weight:700}
+.hero h1 em{font-style:italic;color:var(--orange)}
+.hero p.sub{margin:18px 0 26px;max-width:48ch;font-size:16.5px;color:#3d3a35}
+.cta{display:inline-block;background:var(--orange);color:var(--base);text-decoration:none;font:700 13px "Courier New",monospace;letter-spacing:1px;padding:13px 22px;border:2px solid var(--orange)}
+.cta:hover{background:var(--ink);border-color:var(--ink)}
+.cta.ghost{background:transparent;color:var(--ink);border-color:var(--ink);margin-left:10px}
+.cta.ghost:hover{background:var(--ink);color:var(--base)}
+.kilnart svg{display:block;width:100%;height:auto;max-width:360px;margin:0 auto}
+
+/* sections */
+section{padding:52px 0;border-top:1px solid var(--muted)}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sechead .no{font:700 13px "Courier New",monospace;color:var(--orange)}
+.sechead h2{font-size:clamp(25px,3vw,33px);letter-spacing:-.5px;font-weight:700}
+.lede{max-width:66ch;color:#3d3a35;margin-bottom:26px;font-size:16px}
+.prose p{margin-bottom:14px;max-width:70ch}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}
+.fact{background:var(--card);border:1px solid var(--muted);border-top:4px solid var(--orange);padding:16px}
+.fact .v{font:700 22px "Courier New",monospace;color:var(--orange)}
+.fact .k{font:700 10.5px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-top:4px}
+
+/* firings */
+.firingbox{background:var(--card);border:1px solid var(--muted);border-top:4px solid var(--orange);padding:18px}
+.firingbox h3{font:700 16px Georgia,serif;margin-bottom:14px}
+.seghead,.segrow{display:grid;grid-template-columns:1fr 1fr 1fr 34px;gap:10px;align-items:end}
+.seghead{margin-bottom:6px}
+.seghead span{font:700 9.5px "Courier New",monospace;letter-spacing:1px;color:var(--muted)}
+.segrow{margin-bottom:10px}
+.segrow input{font:14px "Courier New",monospace;padding:9px;border:1px solid var(--muted);background:var(--base);color:var(--ink);width:100%}
+.segrow input:focus{outline:2px solid var(--orange);outline-offset:1px}
+.segdel{font:700 16px "Courier New",monospace;padding:8px 0;border:1px solid var(--muted);background:transparent;color:var(--muted);cursor:pointer}
+.segdel:hover{background:var(--ink);color:var(--base);border-color:var(--ink)}
+.segadd,.preset{font:700 12px "Courier New",monospace;letter-spacing:1px;padding:10px 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.segadd:hover,.preset:hover{background:var(--ink);color:var(--base)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.firsum{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px;padding-top:14px;border-top:1px solid var(--muted);font:12.5px "Courier New",monospace}
+.firsum b{color:var(--orange)}
+.firsum .fs{display:flex;flex-direction:column}
+.firsum .fs .fv{font:700 20px "Courier New",monospace;color:var(--ink)}
+.firsum .fs .fk{font-size:9.5px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+
+/* curve */
+.curvegrid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
+.curvebox{background:var(--card);border:1px solid var(--muted);padding:16px}
+.curvebox svg{display:block;width:100%;height:auto}
+.control{background:var(--card);border:1px solid var(--muted);border-top:4px solid var(--orange);padding:18px}
+.control h3{font:700 16px Georgia,serif;margin-bottom:12px}
+.control select{font:13px "Courier New",monospace;padding:8px;border:1px solid var(--muted);background:var(--base);color:var(--ink);width:100%;margin-bottom:12px}
+.livegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.livestat{background:var(--base);border:1px solid var(--muted);padding:8px 10px}
+.livestat .v{font:700 20px "Courier New",monospace;color:var(--ink)}
+.livestat .k{font:700 9px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.livestat.big .v{color:var(--orange);font-size:26px}
+.progress{height:10px;background:var(--base);border:1px solid var(--muted);margin-bottom:12px}
+.progress div{height:100%;width:0;background:var(--orange);transition:width .1s linear}
+.cbtn{width:100%;font:700 13px "Courier New",monospace;letter-spacing:1px;padding:12px;border:2px solid var(--orange);background:var(--orange);color:var(--base);cursor:pointer;margin-bottom:8px}
+.cbtn:hover{background:var(--ink);border-color:var(--ink)}
+.cbtn:disabled{opacity:.4;cursor:not-allowed}
+.cbtn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.cbtn.ghost:hover{background:var(--ink);color:var(--base)}
+.cnote{font:11.5px "Courier New",monospace;color:var(--muted);min-height:32px;line-height:1.8}
+.cnote.ok{color:var(--orange);font-weight:700}
+
+/* log */
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--muted)}
+table{width:100%;border-collapse:collapse;font-family:"Courier New",monospace;font-size:12.5px;min-width:640px}
+th{font:700 10.5px Arial,Helvetica,sans-serif;letter-spacing:1px;text-align:left;color:var(--muted);padding:10px 14px;border-bottom:2px solid var(--ink);background:var(--panel);text-transform:uppercase}
+td{padding:8px 14px;border-bottom:1px solid var(--muted)}
+tr:last-child td{border-bottom:0}
+td.num{text-align:right;font-weight:700}
+.chip{display:inline-block;font:700 10px "Courier New",monospace;letter-spacing:1px;padding:2px 8px;color:var(--base)}
+.chip.ok{background:#4a6b3a}
+.chip.bad{background:var(--orange)}
+.tablenote{font:11.5px "Courier New",monospace;color:var(--muted);margin-top:10px}
+
+/* footer */
+footer{background:var(--ink);color:var(--base);margin-top:56px;padding:40px 0 0}
+.footgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;padding-bottom:32px}
+footer h4{font:700 12px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--orange);margin-bottom:10px}
+footer p,footer li{font:12.5px/1.7 "Courier New",monospace;color:#b9b2a4}
+footer ul{list-style:none}
+.footbar{border-top:1px solid #3d3a35;padding:14px 0;font:11px "Courier New",monospace;color:#6e7b85;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:30px}
+  .curvegrid{grid-template-columns:1fr}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .footgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .masthead nav{margin-left:0}
+  .cta.ghost{margin-left:0;margin-top:10px}
+  .seghead,.segrow{grid-template-columns:1fr 1fr 1fr 30px;gap:6px}
+  .facts{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Kiln<span class="tag">POTTERY STUDIO · EST. 1998</span></div>
+    <nav>
+      <a href="#studio">The Studio</a>
+      <a href="#firings">The Firings</a>
+      <a href="#curve">The Curve</a>
+      <a href="#log">The Log</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="border-top:0">
+  <div class="wrap">
+    <div>
+      <h1>Ramps, holds, and the <em>cone</em> that tells.</h1>
+      <p class="sub">The Kiln is a pottery studio on Pottery Lane, St Ives: three wheels, two kilns, and a firing schedule you can build yourself. Set the ramps and holds, read the curve, start the firing, and log it when the cone bends.</p>
+      <a class="cta" href="#firings">Build a firing</a>
+      <a class="cta ghost" href="#curve">Read the curve</a>
+    </div>
+    <div class="kilnart">
+      <svg viewBox="0 0 360 340" role="img" aria-label="A bottle kiln with a bending pyrometric cone">
+        <rect width="360" height="340" fill="#f7f1e3" stroke="#6e7b85"/>
+        <line x1="20" y1="300" x2="340" y2="300" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M110,300 L110,170 C110,108 250,108 250,170 L250,300 Z" fill="#e6ddc8" stroke="#1a1a1a" stroke-width="3"/>
+        <g stroke="#1a1a1a" stroke-width="1.5" opacity=".45"><line x1="110" y1="190" x2="250" y2="190"/><line x1="110" y1="220" x2="250" y2="220"/><line x1="110" y1="250" x2="250" y2="250"/></g>
+        <rect x="155" y="225" width="50" height="75" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="167" cy="242" r="4" fill="#1a1a1a"/><circle cx="193" cy="242" r="4" fill="#1a1a1a"/>
+        <circle cx="195" cy="268" r="3.5" fill="#1a1a1a"/>
+        <rect x="165" y="70" width="30" height="42" fill="#e6ddc8" stroke="#1a1a1a" stroke-width="2"/>
+        <rect x="158" y="60" width="44" height="10" fill="#1a1a1a"/>
+        <g fill="none" stroke="#e25822" stroke-width="2.5" stroke-linecap="round">
+          <path d="M150,48 C156,38 146,28 152,18"/>
+          <path d="M180,44 C186,34 176,24 182,14"/>
+          <path d="M210,48 C216,38 206,28 212,18"/>
+        </g>
+        <rect x="272" y="292" width="66" height="8" fill="#b09a6a" stroke="#1a1a1a" stroke-width="1.5"/>
+        <path d="M286,292 L293,252 C297,243 306,248 301,259 L297,292 Z" fill="#e25822" stroke="#1a1a1a" stroke-width="1.5"/>
+        <text x="180" y="326" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#6e7b85" letter-spacing="2">CONE 6 · 1222°C · OXIDATION</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="studio">
+  <div class="wrap">
+    <div class="sechead"><span class="no">01</span><h2>The Studio</h2></div>
+    <p class="lede">The wheels, the kilns, and the cones that keep everyone honest.</p>
+    <div class="prose">
+      <p>The studio runs three wheels and two kilns. Bess is the gas bottle kiln of 1998, fired on natural gas in oxidation or reduction, and she holds twelve cubic feet. Ada is the electric of 2019, programmable to the minute, and she is the one the schedule below drives. Between them they fire everything from a bisque at cone 04 to a reduction porcelain at cone 10.</p>
+      <p>The cones are the truth. A pyrometric cone bends when it has felt the heat work — time and temperature together — and no controller can argue with a bent cone. The scheduler below computes the curve from your ramps and holds, names the cone the peak will reach, and lets you fire it in eight seconds of animation.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="v">1998</div><div class="k">Studio established</div></div>
+      <div class="fact"><div class="v">2</div><div class="k">Kilns · Bess &amp; Ada</div></div>
+      <div class="fact"><div class="v">13</div><div class="k">Cones on the shelf</div></div>
+      <div class="fact"><div class="v">1222°C</div><div class="k">Cone 6, the house standard</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="firings">
+  <div class="wrap">
+    <div class="sechead"><span class="no">02</span><h2>The Firings</h2></div>
+    <p class="lede">The schedule, segment by segment. Each segment is a ramp — degrees per hour to a target — and a hold in minutes at the top. Edit anything; the curve below follows.</p>
+    <div class="firingbox">
+      <h3>Firing schedule</h3>
+      <div class="presets">
+        <button class="preset" type="button" data-preset="bisque">Bisque · Cone 04</button>
+        <button class="preset" type="button" data-preset="cone6">Cone 6 · Oxidation</button>
+        <button class="preset" type="button" data-preset="cone10">Cone 10 · Reduction</button>
+      </div>
+      <div class="seghead"><span>RATE °C/H</span><span>TARGET °C</span><span>HOLD MIN</span><span></span></div>
+      <div id="seglist"></div>
+      <button class="segadd" type="button" id="segadd">+ Add segment</button>
+      <div class="firsum">
+        <div class="fs"><span class="fv" id="sumtotal">—</span><span class="fk">Total time</span></div>
+        <div class="fs"><span class="fv" id="sumpeak">—</span><span class="fk">Peak temp</span></div>
+        <div class="fs"><span class="fv" id="sumcone">—</span><span class="fk">Cone reached</span></div>
+        <div class="fs"><span class="fv" id="sumsegs">—</span><span class="fk">Segments</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="curve">
+  <div class="wrap">
+    <div class="sechead"><span class="no">03</span><h2>The Curve</h2></div>
+    <p class="lede">The firing, drawn. Start it and the curve draws itself in eight seconds of studio time, with the cone named at the peak. When it lands, log it.</p>
+    <div class="curvegrid">
+      <div class="curvebox" id="curvebox"></div>
+      <div class="control">
+        <h3>Firing control</h3>
+        <select id="kilnsel" aria-label="Kiln">
+          <option value="Bess · gas">Bess · gas bottle kiln</option>
+          <option value="Ada · electric" selected>Ada · electric</option>
+        </select>
+        <div class="livegrid">
+          <div class="livestat big"><div class="v" id="livetemp">20°C</div><div class="k">Temperature</div></div>
+          <div class="livestat"><div class="v" id="livetime">00:00</div><div class="k">Elapsed</div></div>
+          <div class="livestat"><div class="v" id="liveseg">—</div><div class="k">Segment</div></div>
+          <div class="livestat"><div class="v" id="livecone">—</div><div class="k">Cone</div></div>
+        </div>
+        <div class="progress"><div id="progbar"></div></div>
+        <button class="cbtn" type="button" id="startbtn">Start firing</button>
+        <button class="cbtn ghost" type="button" id="resetbtn">Reset</button>
+        <button class="cbtn ghost" type="button" id="logbtn" disabled>Log this firing</button>
+        <p class="cnote" id="cnote">Eight seconds of animation stands in for a whole firing. The curve, the cone and the total are computed from the schedule.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="log">
+  <div class="wrap">
+    <div class="sechead"><span class="no">04</span><h2>The Log</h2></div>
+    <p class="lede">Every firing the studio has run this season, with its cone, its peak and its verdict. Finished firings are logged here with one click.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Date</th><th>Kiln</th><th>Cone</th><th style="text-align:right">Peak</th><th style="text-align:right">Duration</th><th>Result</th></tr></thead>
+        <tbody id="logrows"></tbody>
+      </table>
+    </div>
+    <p class="tablenote">// A cone bends when it has felt the heat work. The verdict is written by the person who opens the lid.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <h4>THE KILN</h4>
+        <p>3 Pottery Lane<br>St Ives TR26 1JU<br>01736 796 221</p>
+      </div>
+      <div>
+        <h4>STUDIO HOURS</h4>
+        <ul>
+          <li>Tue–Sat · 09:00–17:00</li>
+          <li>Firing days · Tue &amp; Fri</li>
+          <li>Open kiln · first Sun monthly</li>
+        </ul>
+      </div>
+      <div>
+        <h4>COLOPHON</h4>
+        <p>Set in Georgia and Courier New. Curves computed from the schedule; cones from the Orton table. No lid opened early.</p>
+      </div>
+    </div>
+    <div class="footbar">
+      <span>© 2026 The Kiln Studio. All cones reserved.</span>
+      <span>Bess 1998 · Ada 2019 · Cone shelf 022–12</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var CONES=[
+  {c:"022",t:600},{c:"020",t:626},{c:"018",t:678},{c:"016",t:716},{c:"014",t:746},{c:"012",t:776},
+  {c:"010",t:800},{c:"08",t:850},{c:"06",t:999},{c:"04",t:1060},{c:"03",t:1086},{c:"02",t:1101},
+  {c:"01",t:1117},{c:"1",t:1136},{c:"2",t:1142},{c:"3",t:1152},{c:"4",t:1162},{c:"5",t:1186},
+  {c:"6",t:1222},{c:"7",t:1239},{c:"8",t:1249},{c:"9",t:1260},{c:"10",t:1285},{c:"11",t:1305},{c:"12",t:1326}
+];
+var PRESETS={
+  bisque:{name:"Bisque · Cone 04",segs:[{rate:100,target:600,hold:0},{rate:150,target:1060,hold:10}]},
+  cone6:{name:"Cone 6 · Oxidation",segs:[{rate:100,target:600,hold:0},{rate:150,target:1000,hold:10},{rate:60,target:1222,hold:15}]},
+  cone10:{name:"Cone 10 · Reduction",segs:[{rate:80,target:600,hold:0},{rate:120,target:1000,hold:10},{rate:50,target:1285,hold:20}]}
+};
+var segs=JSON.parse(JSON.stringify(PRESETS.cone6.segs));
+var firingLog=[
+  {date:"21 Dec 2026",kiln:"Bess · gas",cone:"6",peak:1222,dur:"11h 40m",ok:true,res:"Success"},
+  {date:"14 Dec 2026",kiln:"Ada · electric",cone:"04",peak:1060,dur:"9h 05m",ok:true,res:"Success"},
+  {date:"07 Dec 2026",kiln:"Bess · gas",cone:"10",peak:1285,dur:"13h 20m",ok:false,res:"Cracked — cooled too fast"},
+  {date:"30 Nov 2026",kiln:"Ada · electric",cone:"6",peak:1222,dur:"12h 10m",ok:true,res:"Success"},
+  {date:"23 Nov 2026",kiln:"Bess · gas",cone:"04",peak:1060,dur:"8h 45m",ok:false,res:"Dunted — lid opened early"},
+  {date:"16 Nov 2026",kiln:"Ada · electric",cone:"6",peak:1222,dur:"11h 55m",ok:true,res:"Success"}
+];
+var TL=null,anim={playing:false,start:0,raf:0,done:false};
+var DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function pad(n){return (n<10?"0":"")+n;}
+function coneReached(peak){var best=null;for(var i=0;i<CONES.length;i++){if(CONES[i].t<=peak)best=CONES[i];}return best;}
+function computeTL(){
+  var t=0,temp=20,pts=[{t:0,temp:20}],out=[];
+  for(var i=0;i<segs.length;i++){
+    var s=segs[i];
+    var rate=s.rate>0?s.rate:1;
+    var rampMin=Math.max(0,(s.target-temp)/rate*60);
+    var start=t;
+    pts.push({t:t+rampMin,temp:s.target});
+    t+=rampMin;
+    if(s.hold>0){pts.push({t:t+s.hold,temp:s.target});t+=s.hold;}
+    out.push({start:start,rampMin:rampMin,hold:s.hold,target:s.target,rate:rate});
+    temp=s.target;
+  }
+  return {pts:pts,total:Math.max(1,t),segs:out};
+}
+function tempAt(t){
+  var prev=20;
+  for(var i=0;i<TL.segs.length;i++){
+    var s=TL.segs[i];
+    if(t<=s.start+s.rampMin){
+      var f=s.rampMin>0?(t-s.start)/s.rampMin:1;
+      return prev+(s.target-prev)*Math.max(0,Math.min(1,f));
+    }
+    prev=s.target;
+    if(t<=s.start+s.rampMin+s.hold)return prev;
+  }
+  return prev;
+}
+function fmtDur(min){var h=Math.floor(min/60),m=Math.round(min%60);return h+"h "+pad(m)+"m";}
+function fmtClock(min){var h=Math.floor(min/60),m=Math.floor(min%60);return pad(h)+":"+pad(m);}
+
+function renderSegments(){
+  var h="";
+  for(var i=0;i<segs.length;i++){
+    var s=segs[i];
+    h+='<div class="segrow">'
+      +'<input type="number" min="1" max="999" step="1" value="'+s.rate+'" data-idx="'+i+'" data-f="rate" aria-label="Segment '+(i+1)+' rate, degrees per hour">'
+      +'<input type="number" min="20" max="1400" step="1" value="'+s.target+'" data-idx="'+i+'" data-f="target" aria-label="Segment '+(i+1)+' target, degrees Celsius">'
+      +'<input type="number" min="0" max="480" step="1" value="'+s.hold+'" data-idx="'+i+'" data-f="hold" aria-label="Segment '+(i+1)+' hold, minutes">'
+      +'<button class="segdel" type="button" data-del="'+i+'" aria-label="Delete segment '+(i+1)+'">×</button>'
+      +'</div>';
+  }
+  if(!segs.length){h='<p class="mono" style="color:#6e7b85;font-size:12px;padding:8px 0">No segments. Add one, or load a preset.</p>';}
+  document.getElementById("seglist").innerHTML=h;
+  TL=computeTL();
+  var peak=0;
+  for(i=0;i<segs.length;i++){if(segs[i].target>peak)peak=segs[i].target;}
+  var cone=coneReached(peak);
+  document.getElementById("sumtotal").textContent=fmtDur(TL.total);
+  document.getElementById("sumpeak").textContent=peak+"°C";
+  document.getElementById("sumcone").textContent=cone?("Cone "+cone.c):"—";
+  document.getElementById("sumsegs").textContent=segs.length;
+  renderCurve();
+}
+function curveSVG(){
+  var W=720,H=420,x0=60,x1=690,y0=30,y1=360;
+  var peak=0;
+  for(var i=0;i<segs.length;i++){if(segs[i].target>peak)peak=segs[i].target;}
+  var maxT=Math.max(300,Math.ceil((peak+100)/300)*300);
+  function X(t){return x0+t/TL.total*(x1-x0);}
+  function Y(v){return y1-v/maxT*(y1-y0);}
+  var s='<svg viewBox="0 0 720 420" role="img" aria-label="Firing temperature curve">';
+  s+='<rect width="720" height="420" fill="#f0e9d8"/>';
+  var g;
+  for(g=0;g<=maxT;g+=300){
+    var gy=Y(g);
+    s+='<line x1="'+x0+'" y1="'+gy.toFixed(1)+'" x2="'+x1+'" y2="'+gy.toFixed(1)+'" stroke="#6e7b85" stroke-width=".6" stroke-dasharray="2 4"/>';
+    s+='<text x="'+(x0-8)+'" y="'+(gy+3).toFixed(1)+'" text-anchor="end" font-family="Courier New, monospace" font-size="10" fill="#6e7b85">'+g+'</text>';
+  }
+  var step=TL.total>900?180:(TL.total>360?120:60);
+  for(var t=0;t<=TL.total;t+=step){
+    var gx=X(t);
+    s+='<line x1="'+gx.toFixed(1)+'" y1="'+y1+'" x2="'+gx.toFixed(1)+'" y2="'+(y1+5)+'" stroke="#1a1a1a" stroke-width="1"/>';
+    s+='<text x="'+gx.toFixed(1)+'" y="'+(y1+18)+'" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#6e7b85">'+(t/60)+'h</text>';
+  }
+  var cone=coneReached(peak);
+  if(cone&&cone.t<=maxT){
+    s+='<line x1="'+x0+'" y1="'+Y(cone.t).toFixed(1)+'" x2="'+x1+'" y2="'+Y(cone.t).toFixed(1)+'" stroke="#e25822" stroke-width="1" stroke-dasharray="6 4"/>';
+    s+='<text x="'+(x1-4)+'" y="'+(Y(cone.t)-5).toFixed(1)+'" text-anchor="end" font-family="Courier New, monospace" font-size="10" font-weight="bold" fill="#e25822">CONE '+cone.c+' · '+cone.t+'°C</text>';
+  }
+  var path="",area="";
+  for(i=0;i<TL.pts.length;i++){
+    var px=X(TL.pts[i].t).toFixed(1),py=Y(TL.pts[i].temp).toFixed(1);
+    path+=(i?"L":"M")+px+","+py;
+  }
+  area=path+"L"+X(TL.pts[TL.pts.length-1].t).toFixed(1)+","+y1+"L"+x0+","+y1+"Z";
+  s+='<defs><clipPath id="kclip"><rect id="kcliprect" x="'+x0+'" y="0" width="0" height="'+H+'"/></clipPath></defs>';
+  s+='<g clip-path="url(#kclip)"><path d="'+area+'" fill="rgba(226,88,34,.14)"/><path d="'+path+'" fill="none" stroke="#e25822" stroke-width="2.5"/></g>';
+  for(i=0;i<TL.segs.length;i++){
+    var sg=TL.segs[i];
+    var midT=sg.start+sg.rampMin/2;
+    var midTemp=tempAt(midT);
+    s+='<text x="'+X(midT).toFixed(1)+'" y="'+(Y(midTemp)-8).toFixed(1)+'" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#6e7b85">'+sg.rate+'°C/H</text>';
+    if(sg.hold>0){
+      var holdT=sg.start+sg.rampMin+sg.hold/2;
+      s+='<text x="'+X(holdT).toFixed(1)+'" y="'+(Y(sg.target)-8).toFixed(1)+'" text-anchor="middle" font-family="Courier New, monospace" font-size="9" font-weight="bold" fill="#e25822">HOLD '+sg.hold+' MIN</text>';
+    }
+  }
+  s+='<line x1="'+x0+'" y1="'+y1+'" x2="'+x1+'" y2="'+y1+'" stroke="#1a1a1a" stroke-width="1.5"/>';
+  s+='<line x1="'+x0+'" y1="'+y0+'" x2="'+x0+'" y2="'+y1+'" stroke="#1a1a1a" stroke-width="1.5"/>';
+  s+='<text x="'+(x0+4)+'" y="'+(y0+12)+'" font-family="Courier New, monospace" font-size="10" fill="#6e7b85">°C</text>';
+  s+='<g id="kmarker" style="display:none">'
+    +'<line id="kvline" x1="0" y1="0" x2="0" y2="'+y1+'" stroke="#1a1a1a" stroke-width="1" stroke-dasharray="3 3"/>'
+    +'<line id="khline" x1="'+x0+'" y1="0" x2="0" y2="0" stroke="#1a1a1a" stroke-width="1" stroke-dasharray="3 3"/>'
+    +'<circle id="kdot" cx="0" cy="0" r="5" fill="#1a1a1a" stroke="#f0e9d8" stroke-width="2"/></g>';
+  s+='</svg>';
+  return s;
+}
+function renderCurve(){
+  stopAnim();
+  document.getElementById("curvebox").innerHTML=curveSVG();
+  document.getElementById("livetemp").textContent="20°C";
+  document.getElementById("livetime").textContent="00:00";
+  document.getElementById("liveseg").textContent="—";
+  var peak=0;
+  for(var i=0;i<segs.length;i++){if(segs[i].target>peak)peak=segs[i].target;}
+  var cone=coneReached(peak);
+  document.getElementById("livecone").textContent=cone?cone.c:"—";
+  document.getElementById("progbar").style.width="0";
+  document.getElementById("logbtn").disabled=true;
+  anim.done=false;
+}
+function stopAnim(){
+  if(anim.raf)cancelAnimationFrame(anim.raf);
+  anim.playing=false;anim.raf=0;
+  var b=document.getElementById("startbtn");
+  if(b){b.textContent="Start firing";b.disabled=false;}
+}
+function drawProgress(p){
+  var rect=document.getElementById("kcliprect");
+  var mk=document.getElementById("kmarker");
+  if(!rect||!mk)return;
+  var tMin=p*TL.total;
+  var temp=tempAt(tMin);
+  var peak=0;
+  for(var i=0;i<segs.length;i++){if(segs[i].target>peak)peak=segs[i].target;}
+  var maxT=Math.max(300,Math.ceil((peak+100)/300)*300);
+  var x=60+tMin/TL.total*630;
+  var y=360-temp/maxT*330;
+  rect.setAttribute("width",Math.max(0,x-60));
+  mk.style.display="";
+  document.getElementById("kvline").setAttribute("x1",x);document.getElementById("kvline").setAttribute("x2",x);document.getElementById("kvline").setAttribute("y1",y);
+  document.getElementById("khline").setAttribute("x2",x);document.getElementById("khline").setAttribute("y1",y);document.getElementById("khline").setAttribute("y2",y);
+  document.getElementById("kdot").setAttribute("cx",x);document.getElementById("kdot").setAttribute("cy",y);
+  document.getElementById("livetemp").textContent=Math.round(temp)+"°C";
+  document.getElementById("livetime").textContent=fmtClock(tMin);
+  var si=0;
+  for(i=0;i<TL.segs.length;i++){if(tMin>=TL.segs[i].start)si=i;}
+  document.getElementById("liveseg").textContent=(si+1)+" / "+TL.segs.length;
+  document.getElementById("progbar").style.width=(p*100).toFixed(1)+"%";
+}
+function startFiring(){
+  if(anim.playing||!TL)return;
+  anim.playing=true;anim.done=false;
+  var b=document.getElementById("startbtn");
+  b.textContent="Firing…";b.disabled=true;
+  document.getElementById("logbtn").disabled=true;
+  document.getElementById("cnote").className="cnote";
+  document.getElementById("cnote").textContent="The kiln is climbing. Watch the cone line.";
+  var dur=Math.max(4000,Math.min(14000,TL.total*8));
+  anim.start=performance.now();
+  function frame(now){
+    var p=Math.min(1,(now-anim.start)/dur);
+    drawProgress(p);
+    if(p<1){anim.raf=requestAnimationFrame(frame);}
+    else{
+      anim.playing=false;anim.done=true;
+      b.textContent="Start firing";b.disabled=false;
+      document.getElementById("logbtn").disabled=false;
+      var peak=0;
+      for(var i=0;i<segs.length;i++){if(segs[i].target>peak)peak=segs[i].target;}
+      var cone=coneReached(peak);
+      document.getElementById("cnote").className="cnote ok";
+      document.getElementById("cnote").textContent="Firing complete — "+fmtDur(TL.total)+", peak "+peak+"°C"+(cone?", cone "+cone.c:"")+". Log it while the kiln is warm.";
+    }
+  }
+  anim.raf=requestAnimationFrame(frame);
+}
+function renderLog(){
+  var h="";
+  for(var i=0;i<firingLog.length;i++){
+    var f=firingLog[i];
+    h+="<tr><td>"+f.date+"</td><td>"+esc(f.kiln)+"</td><td>Cone "+esc(f.cone)+"</td><td class='num'>"+f.peak+"°C</td><td class='num'>"+f.dur+"</td><td><span class='chip "+(f.ok?"ok":"bad")+"'>"+esc(f.res)+"</span></td></tr>";
+  }
+  document.getElementById("logrows").innerHTML=h;
+}
+document.getElementById("seglist").addEventListener("input",function(e){
+  var t=e.target;
+  if(t.tagName!=="INPUT")return;
+  var idx=parseInt(t.getAttribute("data-idx"),10),f=t.getAttribute("data-f");
+  var v=parseFloat(t.value);
+  if(isNaN(v))return;
+  segs[idx][f]=v;
+  TL=computeTL();
+  var peak=0;
+  for(var i=0;i<segs.length;i++){if(segs[i].target>peak)peak=segs[i].target;}
+  var cone=coneReached(peak);
+  document.getElementById("sumtotal").textContent=fmtDur(TL.total);
+  document.getElementById("sumpeak").textContent=peak+"°C";
+  document.getElementById("sumcone").textContent=cone?("Cone "+cone.c):"—";
+  document.getElementById("sumsegs").textContent=segs.length;
+  renderCurve();
+});
+document.getElementById("seglist").addEventListener("click",function(e){
+  var b=e.target.closest(".segdel");
+  if(!b)return;
+  segs.splice(parseInt(b.getAttribute("data-del"),10),1);
+  renderSegments();
+});
+document.getElementById("segadd").addEventListener("click",function(){
+  var peak=0;
+  for(var i=0;i<segs.length;i++){if(segs[i].target>peak)peak=segs[i].target;}
+  segs.push({rate:100,target:Math.min(1400,peak+50),hold:0});
+  renderSegments();
+});
+document.querySelector(".presets").addEventListener("click",function(e){
+  var b=e.target.closest(".preset");
+  if(!b)return;
+  var p=PRESETS[b.getAttribute("data-preset")];
+  segs=JSON.parse(JSON.stringify(p.segs));
+  renderSegments();
+  document.getElementById("cnote").className="cnote";
+  document.getElementById("cnote").textContent="Preset loaded — "+p.name+". Press Start firing to run it.";
+});
+document.getElementById("startbtn").addEventListener("click",startFiring);
+document.getElementById("resetbtn").addEventListener("click",function(){
+  renderCurve();
+  document.getElementById("cnote").className="cnote";
+  document.getElementById("cnote").textContent="Reset. The schedule is unchanged; the curve is ready to fire again.";
+});
+document.getElementById("logbtn").addEventListener("click",function(){
+  if(!anim.done)return;
+  var peak=0;
+  for(var i=0;i<segs.length;i++){if(segs[i].target>peak)peak=segs[i].target;}
+  var cone=coneReached(peak);
+  var d=new Date();
+  firingLog.unshift({date:d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear(),kiln:document.getElementById("kilnsel").value,cone:cone?cone.c:"—",peak:peak,dur:fmtDur(TL.total),ok:true,res:"Success"});
+  renderLog();
+  document.getElementById("logbtn").disabled=true;
+  document.getElementById("cnote").className="cnote ok";
+  document.getElementById("cnote").textContent="Logged — cone "+(cone?cone.c:"—")+", "+fmtDur(TL.total)+", "+peak+"°C. Filed in the season's log.";
+});
+renderSegments();renderLog();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Press Room — Vienna Coffee Roastery &amp; Letterpress</title>
+<style>
+:root{
+  --base:#f2ecd9;--panel:#e8e0cc;--ink:#1a1a1a;--muted:#6e7b85;
+  --roast:#6b4a2d;--red:#b5342c;--line:#c9c0a8;--dark:#1a1a1a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden}
+a{color:var(--red);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.masthead{border-bottom:3px double var(--ink);padding:26px 0 14px;text-align:center}
+.masthead .brand{font-size:clamp(40px,7vw,72px);font-weight:700;letter-spacing:-.01em;line-height:1}
+.masthead .meta{font-family:'Courier New',Courier,monospace;font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:.14em;text-transform:uppercase}
+.masthead .meta b{color:var(--red);font-weight:400}
+.nav{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;font-family:'Courier New',Courier,monospace;font-size:12px;text-transform:uppercase;letter-spacing:.14em;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:8px 0;margin-top:14px}
+.nav a{color:var(--ink)}
+.nav a:hover{color:var(--red);text-decoration:none}
+.hero{padding:40px 0 30px;border-bottom:1px solid var(--ink)}
+.hero h1{font-size:clamp(30px,4.6vw,50px);line-height:1.08;max-width:22ch}
+.hero .standfirst{font-size:19px;color:var(--muted);margin-top:14px;max-width:70ch;font-style:italic}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid var(--line);margin-top:24px}
+.cols p{margin-bottom:12px;font-size:14.5px;break-inside:avoid}
+.cols p:first-child::first-letter{float:left;font-size:58px;line-height:.78;padding:5px 8px 0 0;color:var(--red)}
+section{padding:48px 0;border-bottom:1px solid var(--ink)}
+.kicker{font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+h2{font-size:clamp(26px,4vw,38px);line-height:1.1;margin-bottom:18px}
+h3{font-size:19px;margin-bottom:8px}
+.lede{color:var(--muted);max-width:68ch}
+.roast-panel{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;margin-top:24px;align-items:start}
+.curve-box{border:1px solid var(--ink);background:var(--panel);padding:16px}
+.curve-box svg{display:block;width:100%;height:auto}
+.slider-row{display:flex;align-items:center;gap:14px;margin-top:14px}
+input[type=range]{flex:1;accent-color:var(--roast);height:24px}
+.slider-val{font-family:'Courier New',Courier,monospace;font-size:15px;color:var(--roast);min-width:74px;text-align:right}
+.notes{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
+.note-row{display:grid;grid-template-columns:86px 1fr 44px;gap:12px;align-items:center;margin-bottom:9px;font-family:'Courier New',Courier,monospace;font-size:12px}
+.note-row .bar{height:12px;background:var(--base);border:1px solid var(--line);position:relative}
+.note-row .fill{position:absolute;left:0;top:0;bottom:0;background:var(--roast)}
+.note-row .v{text-align:right;color:var(--ink)}
+.brew{margin-top:14px;font-family:'Courier New',Courier,monospace;font-size:13px;line-height:1.9;border-top:1px dashed var(--line);padding-top:12px}
+.brew b{color:var(--red);font-weight:400}
+.roast-table{width:100%;border-collapse:collapse;font-family:'Courier New',Courier,monospace;font-size:12.5px;margin-top:22px}
+.roast-table th{text-align:left;border-bottom:2px solid var(--ink);padding:7px 8px;text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+.roast-table td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+.roast-table tr.active td{background:var(--roast);color:var(--base)}
+.roast-table tr.active td .p{color:var(--base)}
+.roast-table .p{color:var(--roast);white-space:nowrap}
+.roast-table tr{cursor:pointer}
+.roast-table tr:hover td{background:var(--panel)}
+.bag-btn{font-family:'Courier New',Courier,monospace;font-size:11px;border:1px solid currentColor;background:transparent;color:inherit;padding:3px 8px;cursor:pointer;text-transform:uppercase;letter-spacing:.08em}
+.bag-btn:hover{background:var(--red);color:var(--base);border-color:var(--red)}
+.subscribe{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:24px;align-items:start}
+form .field{margin-bottom:14px}
+label{display:block;font-family:'Courier New',Courier,monospace;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:5px}
+input,select,textarea{width:100%;background:var(--base);border:1px solid var(--line);color:var(--ink);font-family:Georgia,serif;font-size:15px;padding:9px 11px}
+input:focus,select:focus{outline:2px solid var(--roast);outline-offset:1px}
+.btn{display:inline-block;background:var(--red);color:var(--base);border:0;font-family:'Courier New',Courier,monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:12px 22px;cursor:pointer}
+.btn:hover{background:var(--roast)}
+.confirm{background:var(--panel);border:1px solid var(--red);padding:20px;display:none}
+.confirm.show{display:block}
+.confirm h3{color:var(--red)}
+.confirm .ref{font-family:'Courier New',Courier,monospace;font-size:20px;margin:8px 0}
+.confirm p{font-size:14px;color:var(--muted)}
+.bag-note{font-family:'Courier New',Courier,monospace;font-size:12px;color:var(--red);margin-top:10px;min-height:18px}
+.plans{display:grid;gap:10px;margin-top:18px}
+.plan{border:1px solid var(--line);background:var(--panel);padding:12px 16px;display:flex;justify-content:space-between;gap:14px;font-family:'Courier New',Courier,monospace;font-size:13px}
+.plan b{color:var(--roast);font-weight:400}
+footer{border-top:3px double var(--ink);padding:30px 0 44px;margin-top:10px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-family:'Courier New',Courier,monospace;font-size:11px;color:var(--muted);letter-spacing:.06em}
+@media(max-width:820px){
+  .cols{column-count:1}
+  .roast-panel,.subscribe{grid-template-columns:1fr}
+}
+@media(max-width:400px){
+  .wrap{padding:0 14px}
+  .roast-table{font-size:11px}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Press Room</div>
+    <div class="meta">Vol. 12, No. 3 · <b>Tuesday 29 December 2026</b> · Vienna · Roastery &amp; Letterpress · 40c</div>
+  </div>
+  <nav class="nav">
+    <a href="#press">The Press</a>
+    <a href="#roasts">The Roasts</a>
+    <a href="#printshop">The Print Shop</a>
+    <a href="#subscribe">Subscribe</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div class="kicker">Lead Story</div>
+      <h1>The Roasts Are Named for Typefaces. The Presses Are Older Than Both.</h1>
+      <p class="standfirst">In a courtyard building on Lerchenfelder Straße, six kilos of green coffee go in at dawn and come out named after the letters we print. Garamond is light. Grotesque is dark. The curve is the same one the pressmen drew in 1962.</p>
+      <div class="cols">
+        <p>The Press Room began in 2014 as a letterpress shop with a coffee habit and a broken kettle. The roaster arrived in 2016, a second-hand Probat from Graz, and the first roast was named after the only face in the case that morning: Garamond. It is still our lightest.</p>
+        <p>Every roast is cupped at 24 hours and again at seven days. The curve is logged by hand on the same graph paper the pressmen used for ink coverage, and the log is pinned above the roaster where everyone can argue with it.</p>
+        <p>We print what we sell and sell what we print. The coffee bags are letterpressed on the 1953 Heidelberg, one at a time, in runs of five hundred. The type is older than the building's electricity.</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="press">
+    <div class="wrap">
+      <div class="kicker">The Press</div>
+      <h2>Two presses, one roaster, no shortcuts.</h2>
+      <div class="cols">
+        <p><strong>The Vandercook No. 4, 1962.</strong> A proof press that has printed every bag label, every broadside, and every wedding suite since the day it was craned through the courtyard window. It is heavy, honest, and slightly out of square, which the printmen call character.</p>
+        <p><strong>The Heidelberg Platen, 1953.</strong> The treadle-driven workhorse. It prints the coffee bags at four an hour, and the smell of ink and fresh coffee is the whole point of the building.</p>
+        <p><strong>The Type.</strong> Two cases of foundry type, a few wood letters, and a set of 19th-century ornaments that nobody has fully catalogued. The case is alphabetised by whoever was last angry.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="roasts">
+    <div class="wrap">
+      <div class="kicker">The Roasts · Interactive</div>
+      <h2>Move the roast. Watch the cup change.</h2>
+      <p class="lede">The slider runs from 200°C to 240°C. The marker rides the roasting curve; the cupping notes and the recommended brew follow. Click any row of the ledger to jump to that roast, or press "bag" to put it in your subscription.</p>
+      <div class="roast-panel">
+        <div class="curve-box">
+          <div id="curveSvg"></div>
+          <div class="slider-row">
+            <span class="slider-val" style="text-align:left;min-width:auto">Light</span>
+            <input type="range" id="roastLevel" min="200" max="240" step="1" value="205" aria-label="Roast level in degrees Celsius">
+            <span class="slider-val" style="text-align:right;min-width:auto">Dark</span>
+          </div>
+          <div class="slider-row">
+            <span class="slider-val" id="tempRead">205°C</span>
+            <span class="slider-val" id="roastRead" style="flex:1;text-align:left;color:var(--muted)">Garamond · light</span>
+          </div>
+          <div class="notes">
+            <div class="note-row"><span>Acid</span><div class="bar"><div class="fill" id="acidBar"></div></div><span class="v" id="acidVal">100</span></div>
+            <div class="note-row"><span>Body</span><div class="bar"><div class="fill" id="bodyBar"></div></div><span class="v" id="bodyVal">15</span></div>
+            <div class="note-row"><span>Sweet</span><div class="bar"><div class="fill" id="sweetBar"></div></div><span class="v" id="sweetVal">60</span></div>
+          </div>
+          <div class="brew">Recommended brew: <b id="brewMethod">V60 pour-over</b><br>First crack at 224°C · drop at 240°C · cupped at 24 hours</div>
+        </div>
+        <div>
+          <table class="roast-table" id="roastTable">
+            <thead><tr><th>Roast</th><th>Origin</th><th>Notes</th><th>Bag</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="bag-note" id="bagNote"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="printshop">
+    <div class="wrap">
+      <div class="kicker">The Print Shop</div>
+      <h2>What's on the presses this week.</h2>
+      <div class="cols">
+        <p><strong>On the Vandercook:</strong> a broadside for the reading at the Literaturhaus on 14 January, and the winter menu for the Weinbar around the corner. Both in 14pt Caslon, both due Thursday.</p>
+        <p><strong>On the Heidelberg:</strong> five hundred bags of Garamond, five hundred of Baskerville, and a run of wine labels for a Wachau grower who wants the harvest date set by hand.</p>
+        <p><strong>Commissions:</strong> business cards €180, wedding suites €640, posters €95, coffee bags €0.40 each in runs of five hundred. We keep the plates, the ink, and the arguments.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="subscribe">
+    <div class="wrap">
+      <div class="kicker">Subscribe</div>
+      <h2>A monthly roast, named for a face you already love.</h2>
+      <div class="subscribe">
+        <form id="subForm" novalidate>
+          <div class="field">
+            <label for="plan">Plan</label>
+            <select id="plan">
+              <option value="16" data-note="monthly">The Monthly — €16 / month, one bag</option>
+              <option value="44" data-note="quarterly">The Quarterly — €44 / 3 months, three bags</option>
+              <option value="160" data-note="annual">The Annual — €160 / year, twelve bags</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bag">Your bag</label>
+            <select id="bag"></select>
+          </div>
+          <div class="field">
+            <label for="bags">Bags per delivery</label>
+            <select id="bags">
+              <option value="1">1 bag</option>
+              <option value="2">2 bags (+€8)</option>
+              <option value="3">3 bags (+€16)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="subName">Name</label>
+            <input type="text" id="subName" placeholder="Who the bag is addressed to" required>
+          </div>
+          <div class="field">
+            <label for="subEmail">Email</label>
+            <input type="email" id="subEmail" placeholder="you@example.com" required>
+          </div>
+          <button class="btn" type="submit">Subscribe</button>
+          <div class="bag-note" id="subTotal"></div>
+        </form>
+        <div>
+          <div class="plans">
+            <div class="plan"><span>The Monthly</span><b>€16 / month</b></div>
+            <div class="plan"><span>The Quarterly</span><b>€44 / 3 months</b></div>
+            <div class="plan"><span>The Annual</span><b>€160 / year</b></div>
+          </div>
+          <div class="confirm" id="subConfirm" role="status">
+            <h3>Subscribed.</h3>
+            <div class="ref" id="subRef">PR-2026-0000</div>
+            <p id="subSummary">Details appear here.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>The Press Room · Lerchenfelder Straße 42, 1070 Vienna</span>
+    <span>Mon–Fri 07:00–17:00 · Sat 08:00–14:00 · Sun the roaster rests</span>
+    <span>+43 1 555 012 34 · post@pressroom.example · © 2026 The Press Room GmbH</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ROASTS=[
+    {name:'Garamond',temp:205,origin:'Huila, Colombia',process:'Washed',notes:'Apricot, bergamot, white peach',price:11.50},
+    {name:'Baskerville',temp:212,origin:'Nyeri, Kenya',process:'Washed',notes:'Blackcurrant, grapefruit, brown sugar',price:12.00},
+    {name:'Caslon',temp:218,origin:'Yirgacheffe, Ethiopia',process:'Natural',notes:'Jasmine, blueberry, cacao nib',price:12.50},
+    {name:'Didot',temp:224,origin:'Antigua, Guatemala',process:'Washed',notes:'Toffee, orange peel, almond',price:12.00},
+    {name:'Bodoni',temp:230,origin:'Cerrado, Brazil',process:'Natural',notes:'Hazelnut, dark chocolate, molasses',price:11.00},
+    {name:'Clarendon',temp:236,origin:'Sumatra, Indonesia',process:'Wet-hulled',notes:'Cedar, tobacco, baking spice',price:11.50},
+    {name:'Grotesque',temp:240,origin:'Blend — three origins',process:'Blend',notes:'Smoke, bittersweet, roast',price:10.50}
+  ];
+  var slider=document.getElementById('roastLevel');
+  var tempRead=document.getElementById('tempRead');
+  var roastRead=document.getElementById('roastRead');
+  var acidBar=document.getElementById('acidBar'),bodyBar=document.getElementById('bodyBar'),sweetBar=document.getElementById('sweetBar');
+  var acidVal=document.getElementById('acidVal'),bodyVal=document.getElementById('bodyVal'),sweetVal=document.getElementById('sweetVal');
+  var brewMethod=document.getElementById('brewMethod');
+  var tbody=document.querySelector('#roastTable tbody');
+  var bagNote=document.getElementById('bagNote');
+  var bagSelect=document.getElementById('bag');
+  var current=ROASTS[0];
+
+  /* ---- curve ---- */
+  var W=640,H=300,L=64,R=600,T=40,B=260;
+  function xOf(min){return L+(min/14)*(R-L);}
+  function yOf(t){return B-((t-200)/40)*(B-T);}
+  function tempAt(min){return 200+40*Math.pow(min/14,0.8);}
+  function minAt(t){return 14*Math.pow((t-200)/40,1.25);}
+  function buildCurve(){
+    var s='<svg viewBox="0 0 640 300" role="img" aria-label="Roasting curve from 200 to 240 degrees">';
+    s+='<rect x="0" y="0" width="640" height="300" fill="#e8e0cc"/>';
+    var i,v;
+    for(i=0;i<=14;i+=2){
+      s+='<line x1="'+xOf(i)+'" y1="'+T+'" x2="'+xOf(i)+'" y2="'+B+'" stroke="#c9c0a8" stroke-width="1"/>';
+      s+='<text x="'+xOf(i)+'" y="'+(B+16)+'" text-anchor="middle" font-family="\'Courier New\',Courier,monospace" font-size="11" fill="#6e7b85">'+i+'m</text>';
+    }
+    for(v=200;v<=240;v+=10){
+      s+='<line x1="'+L+'" y1="'+yOf(v)+'" x2="'+R+'" y2="'+yOf(v)+'" stroke="#c9c0a8" stroke-width="1"/>';
+      s+='<text x="'+(L-8)+'" y="'+(yOf(v)+4)+'" text-anchor="end" font-family="\'Courier New\',Courier,monospace" font-size="11" fill="#6e7b85">'+v+'°</text>';
+    }
+    s+='<text x="470" y="240" font-family="Georgia,serif" font-size="96" fill="#6b4a2d" opacity="0.14">Aa</text>';
+    s+='<text x="470" y="262" font-family="\'Courier New\',Courier,monospace" font-size="11" fill="#6b4a2d" opacity="0.6">Garamond · 205°C · the first face</text>';
+    var d='';
+    for(var m=0;m<=14.001;m+=0.2){
+      d+=(d?' L':'M')+xOf(m).toFixed(1)+' '+yOf(tempAt(m)).toFixed(1);
+    }
+    s+='<path d="'+d+'" fill="none" stroke="#6b4a2d" stroke-width="3"/>';
+    var fc=minAt(224);
+    s+='<line x1="'+xOf(fc)+'" y1="'+yOf(224)+'" x2="'+xOf(fc)+'" y2="'+B+'" stroke="#b5342c" stroke-width="1.5" stroke-dasharray="4 4"/>';
+    s+='<text x="'+(xOf(fc)+6)+'" y="'+(yOf(224)-8)+'" font-family="\'Courier New\',Courier,monospace" font-size="11" fill="#b5342c">first crack · 224°C</text>';
+    s+='<text x="'+(R-4)+'" y="'+(T+14)+'" text-anchor="end" font-family="\'Courier New\',Courier,monospace" font-size="11" fill="#6e7b85">drop · 240°C · 14:00</text>';
+    s+='<g id="curveMarker"><line id="mkLine" x1="0" y1="0" x2="0" y2="'+B+'" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="3 3"/><circle id="mkDot" cx="0" cy="0" r="7" fill="#b5342c" stroke="#f2ecd9" stroke-width="2"/><text id="mkText" x="0" y="0" font-family="\'Courier New\',Courier,monospace" font-size="12" fill="#1a1a1a">205°C</text></g>';
+    s+='</svg>';
+    document.getElementById('curveSvg').innerHTML=s;
+  }
+  buildCurve();
+
+  function clamp(n,a,b){return Math.max(a,Math.min(b,n));}
+  function nearest(t){
+    var best=ROASTS[0],bd=1e9;
+    ROASTS.forEach(function(r){var d=Math.abs(r.temp-t);if(d<bd){bd=d;best=r;}});
+    return best;
+  }
+  function buildTable(){
+    tbody.innerHTML=ROASTS.map(function(r,i){
+      return '<tr data-i="'+i+'" data-temp="'+r.temp+'"><td><strong>'+r.name+'</strong><br><span style="color:var(--muted)">'+r.temp+'°C · '+r.process+'</span></td><td>'+r.origin+'</td><td>'+r.notes+'</td><td><span class="p">€'+r.price.toFixed(2)+'</span><br><button class="bag-btn" data-i="'+i+'" type="button">bag</button></td></tr>';
+    }).join('');
+  }
+  buildTable();
+  ROASTS.forEach(function(r){
+    var o=document.createElement('option');o.value=r.name;o.textContent=r.name+' — '+r.temp+'°C · €'+r.price.toFixed(2);bagSelect.appendChild(o);
+  });
+
+  function render(){
+    var t=parseInt(slider.value,10);
+    current=nearest(t);
+    tempRead.textContent=t+'°C';
+    roastRead.textContent=current.name+' · '+(t<212?'light':t<224?'medium':'dark');
+    var acid=clamp(Math.round(100-(t-200)*2.2),8,100);
+    var body=clamp(Math.round(15+(t-200)*2.0),10,96);
+    var sweet=clamp(Math.round(100-Math.abs(t-218)*2.2),10,100);
+    acidBar.style.width=acid+'%';acidVal.textContent=acid;
+    bodyBar.style.width=body+'%';bodyVal.textContent=body;
+    sweetBar.style.width=sweet+'%';sweetVal.textContent=sweet;
+    brewMethod.textContent=t<210?'V60 pour-over':t<222?'Batch filter':t<232?'Espresso':'Moka pot, dark';
+    var mx=xOf(minAt(t)),my=yOf(t);
+    var line=document.getElementById('mkLine');
+    line.setAttribute('x1',mx);line.setAttribute('x2',mx);line.setAttribute('y1',my);
+    var dot=document.getElementById('mkDot');dot.setAttribute('cx',mx);dot.setAttribute('cy',my);
+    var tx=document.getElementById('mkText');
+    tx.setAttribute('x',Math.min(mx+10,540));tx.setAttribute('y',my-12);tx.textContent=t+'°C';
+    Array.prototype.forEach.call(tbody.rows,function(row){
+      row.classList.toggle('active',row.getAttribute('data-temp')==String(current.temp));
+    });
+  }
+  slider.addEventListener('input',render);
+  tbody.addEventListener('click',function(e){
+    var btn=e.target.closest('.bag-btn');
+    if(btn){
+      var i=parseInt(btn.getAttribute('data-i'),10);
+      bagSelect.value=ROASTS[i].name;
+      bagNote.textContent=ROASTS[i].name+' added to your subscription — scroll to Subscribe to finish.';
+      document.getElementById('subscribe').scrollIntoView({behavior:'smooth'});
+      return;
+    }
+    var row=e.target.closest('tr');
+    if(row){
+      var temp=parseInt(row.getAttribute('data-temp'),10);
+      slider.value=temp;render();
+    }
+  });
+
+  /* ---- subscription ---- */
+  var plan=document.getElementById('plan'),bags=document.getElementById('bags');
+  var subTotal=document.getElementById('subTotal');
+  var subForm=document.getElementById('subForm');
+  var subConfirm=document.getElementById('subConfirm');
+  var subRef=document.getElementById('subRef'),subSummary=document.getElementById('subSummary');
+  function total(){
+    var p=parseInt(plan.value,10),b=parseInt(bags.value,10);
+    var extra=(b-1)*(p===16?8:p===44?24:96);
+    return p+extra;
+  }
+  function updateTotal(){
+    var p=plan.options[plan.selectedIndex].text;
+    subTotal.textContent='Total: €'+total()+' · '+p+' · '+bags.value+' bag'+(bags.value==='1'?'':'s')+' per delivery';
+  }
+  plan.addEventListener('change',updateTotal);
+  bags.addEventListener('change',updateTotal);
+  updateTotal();
+  subForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('subName').value.trim();
+    var email=document.getElementById('subEmail').value.trim();
+    if(!name||!email){subTotal.textContent='A name and an email, or the bag goes to nobody.';return;}
+    subRef.textContent='PR-2026-'+String(Math.floor(1000+Math.random()*9000));
+    subSummary.textContent=name+' · '+bagSelect.value+' · '+plan.options[plan.selectedIndex].text+' · €'+total()+'. The first bag ships on the next roast day, Tuesday, and the label is already on the press.';
+    subConfirm.classList.add('show');
+    subConfirm.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  render();
+})();
+</script>
+</body>
+</html>

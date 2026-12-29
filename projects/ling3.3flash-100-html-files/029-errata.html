@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Errata — The Journal of Corrections and Retractions</title>
+<style>
+:root{
+  --base:#f2ecd9;--panel:#e8e0cc;--ink:#1a1a1a;--muted:#6e7b85;
+  --blue:#2d4a6b;--red:#b5342c;--line:#c9c0a8;--dark:#1a1a1a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.masthead{border-bottom:3px double var(--ink);padding:24px 0 12px;text-align:center}
+.masthead .brand{font-size:clamp(42px,7vw,76px);font-weight:700;letter-spacing:.06em;line-height:1}
+.masthead .meta{font-family:'Courier New',Courier,monospace;font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:.14em;text-transform:uppercase}
+.masthead .meta b{color:var(--red);font-weight:400}
+.nav{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;font-family:'Courier New',Courier,monospace;font-size:12px;text-transform:uppercase;letter-spacing:.14em;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:8px 0;margin-top:12px}
+.nav a{color:var(--ink)}
+.nav a:hover{color:var(--red);text-decoration:none}
+.hero{padding:40px 0 28px;border-bottom:1px solid var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.04;max-width:16ch}
+.hero .dek{font-size:18px;color:var(--muted);margin-top:16px;max-width:56ch}
+.hero .dek strong{color:var(--ink)}
+.stamp-box{display:flex;justify-content:center}
+.stamp-box svg{width:100%;max-width:320px;height:auto;transform:rotate(-6deg)}
+section{padding:46px 0;border-bottom:1px solid var(--ink)}
+.kicker{font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+h2{font-size:clamp(26px,4vw,38px);line-height:1.1;margin-bottom:16px}
+h3{font-size:19px;margin-bottom:8px}
+.lede{color:var(--muted);max-width:68ch}
+.ledger-wrap{margin-top:22px;border:1px solid var(--ink);background:var(--panel)}
+table.ledger{width:100%;border-collapse:collapse;font-family:'Courier New',Courier,monospace;font-size:12.5px}
+.ledger th{text-align:left;background:var(--dark);color:var(--base);padding:9px 10px;text-transform:uppercase;letter-spacing:.1em;font-size:11px;border-bottom:2px solid var(--ink)}
+.ledger td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;line-height:1.55}
+.ledger tr:last-child td{border-bottom:0}
+.ledger td.err{color:var(--red)}
+.ledger td.cor{color:var(--blue)}
+.ledger td.dat{white-space:nowrap;color:var(--muted)}
+.ledger tr.fresh td{background:#f7f2df}
+.stamp{display:inline-block;font-family:'Courier New',Courier,monospace;font-size:10px;font-weight:700;letter-spacing:.1em;border:2px solid var(--red);color:var(--red);padding:2px 7px;transform:rotate(-4deg);white-space:nowrap}
+.stamp.retracted{border-style:double;border-width:3px}
+.stamp.pending{border-color:var(--blue);color:var(--blue);border-style:dashed}
+.retracted-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.retraction{border-top:2px solid var(--red);padding-top:12px}
+.retraction .r-meta{font-family:'Courier New',Courier,monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.retraction h3{font-size:19px;line-height:1.2}
+.retraction p{font-size:13.5px;color:var(--ink);margin-bottom:8px}
+.retraction p.dim{color:var(--muted);font-size:12.5px}
+.consequences{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.consequence{border-left:2px solid var(--blue);padding-left:16px}
+.consequence h3{color:var(--blue)}
+.consequence p{font-size:13.5px;color:var(--muted)}
+.submit-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:22px;align-items:start}
+form .field{margin-bottom:14px}
+label{display:block;font-family:'Courier New',Courier,monospace;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:5px}
+input,select,textarea{width:100%;background:var(--base);border:1px solid var(--line);color:var(--ink);font-family:Georgia,serif;font-size:15px;padding:9px 11px}
+textarea{resize:vertical;min-height:80px}
+input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.btn{display:inline-block;background:var(--red);color:var(--base);border:0;font-family:'Courier New',Courier,monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:12px 22px;cursor:pointer}
+.btn:hover{background:var(--dark)}
+.confirm{background:var(--panel);border:1px solid var(--red);padding:20px;display:none}
+.confirm.show{display:block}
+.confirm h3{color:var(--red)}
+.confirm .ref{font-family:'Courier New',Courier,monospace;font-size:20px;margin:8px 0}
+.confirm p{font-size:14px;color:var(--muted)}
+.form-note{font-family:'Courier New',Courier,monospace;font-size:12px;color:var(--muted);line-height:1.8;margin-top:12px}
+footer{border-top:3px double var(--ink);padding:28px 0 44px;margin-top:8px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-family:'Courier New',Courier,monospace;font-size:11px;color:var(--muted);letter-spacing:.06em}
+@media(max-width:860px){
+  .hero-grid,.submit-grid{grid-template-columns:1fr}
+  .retracted-grid,.consequences{grid-template-columns:1fr}
+  .stamp-box svg{max-width:240px}
+}
+@media(max-width:700px){
+  .ledger thead{display:none}
+  .ledger tr{display:block;border:1px solid var(--line);margin-bottom:12px;background:var(--base)}
+  .ledger td{display:block;border-bottom:1px dashed var(--line);padding:8px 12px}
+  .ledger td::before{content:attr(data-label);display:block;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:3px}
+}
+@media(max-width:400px){
+  .wrap{padding:0 14px}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">ERRATA</div>
+    <div class="meta">Vol. 9, No. 2 · <b>Winter 2026</b> · The Journal of Corrections and Retractions · £8</div>
+  </div>
+  <nav class="nav">
+    <a href="#issue">The Issue</a>
+    <a href="#retracted">The Retracted</a>
+    <a href="#consequences">The Consequences</a>
+    <a href="#submit">Submit</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker">Editor's Statement</div>
+          <h1>We print only what was wrong.</h1>
+          <p class="dek">Errata is a journal of corrections and retractions. Every entry is an error, the correction, and the consequence. <strong>We do not print the news. We print what the news got wrong, and why it matters.</strong> Submit a correction and it joins the ledger at the top, stamped pending verification.</p>
+        </div>
+        <div class="stamp-box">
+          <svg viewBox="0 0 340 220" role="img" aria-label="A red rubber stamp reading CORRECTED">
+            <g transform="rotate(-6 170 110)">
+              <rect x="30" y="50" width="280" height="120" rx="10" fill="none" stroke="#b5342c" stroke-width="8"/>
+              <rect x="42" y="62" width="256" height="96" rx="6" fill="none" stroke="#b5342c" stroke-width="2"/>
+              <text x="170" y="112" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="44" font-weight="700" fill="#b5342c" letter-spacing="4">CORRECTED</text>
+              <text x="170" y="140" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="14" fill="#b5342c" letter-spacing="3">VOL. 9 · NO. 2 · WINTER 2026</text>
+              <g fill="#b5342c" opacity="0.5">
+                <circle cx="70" cy="70" r="2"/><circle cx="260" cy="150" r="2.5"/><circle cx="300" cy="80" r="1.8"/><circle cx="50" cy="140" r="2.2"/><circle cx="200" cy="66" r="1.6"/>
+              </g>
+            </g>
+            <g transform="rotate(8 280 180)" opacity="0.75">
+              <rect x="230" y="160" width="100" height="34" rx="4" fill="none" stroke="#2d4a6b" stroke-width="3"/>
+              <text x="280" y="182" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="14" font-weight="700" fill="#2d4a6b" letter-spacing="2">VERIFIED</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <section id="issue">
+      <div class="kicker">The Issue · The Ledger</div>
+      <h2>Every correction we have printed this volume.</h2>
+      <p class="lede">The ledger is the issue. Date, publication, the error, the correction, the consequence, and the stamp. New submissions join at the top, stamped pending verification until a second reader confirms them.</p>
+      <div class="ledger-wrap">
+        <table class="ledger" id="ledger">
+          <thead>
+            <tr><th>Date</th><th>Publication</th><th>The Error</th><th>The Correction</th><th>Consequence</th><th>Stamp</th></tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="retracted">
+      <div class="kicker">The Retracted · Long Form</div>
+      <h2>Three corrections, told at length.</h2>
+      <div class="retracted-grid">
+        <article class="retraction">
+          <div class="r-meta">The Botanical Gazette · Retracted in full · 18 August 2026</div>
+          <h3>The Fern That Flowered</h3>
+          <p>For forty years, a sentence in the Gazette's popular supplement told readers that a certain fern flowered once a decade. Ferns do not flower. They have never flowered. The sentence was beautiful, and it was wrong, and it was reprinted in four languages.</p>
+          <p class="dim">We retracted the sentence, the supplement, and the translation. The fern, which had been flowering in silence the whole time, declined to comment.</p>
+        </article>
+        <article class="retraction">
+          <div class="r-meta">The Journal of Coastal Engineering · Corrected · 11 July 2026</div>
+          <h3>The Breakwater of 1954</h3>
+          <p>The breakwater at Humber Mouth was described as completed in 1954. It was completed in 1956. The 1954 date is the survey, not the wall. Two years is a long time to be wrong about a wall that has been holding back the sea since before most of our readers were born.</p>
+          <p class="dim">The heritage listing was amended. The wall was not. The wall was always going to be fine.</p>
+        </article>
+        <article class="retraction">
+          <div class="r-meta">The Astronomical Register · Corrected · 9 May 2026</div>
+          <h3>The Comet, the Calendar, and the Patient Man</h3>
+          <p>The comet returns every 76 years, said the Register. It returns every 76.4 years. The difference is 146 days, which is nothing until you have spent 30 years waiting on a hill with a telescope and a flask.</p>
+          <p class="dim">The observing schedule was revised. The patient man, Mr. A. Oyelaran of Lagos, was credited by name for the first time.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="consequences">
+      <div class="kicker">The Consequences</div>
+      <h2>What changed, and who noticed.</h2>
+      <div class="consequences">
+        <div class="consequence">
+          <h3>What a correction costs</h3>
+          <p>A correction takes, on average, 11 hours of one person's life: the letter, the phone call, the archive search, the second opinion. We have printed 214 of them. We would do it again. The 11 hours are the cheapest thing in publishing.</p>
+        </div>
+        <div class="consequence">
+          <h3>The museum that did not update</h3>
+          <p>Two museums updated their Vasa labels after our November correction. One did not, and tells its visitors the ship was built in 1628 to this day. We have written to them twice. They have not replied. The ship, which is the actual subject, has no opinion.</p>
+        </div>
+        <div class="consequence">
+          <h3>Why we print the error first</h3>
+          <p>Because the error is the story. A correction that begins with the correction is a press release. A correction that begins with the error is a history of being wrong, which is the only history that is ever true.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="submit">
+      <div class="kicker">Submit · Interactive</div>
+      <h2>Send us a correction. It joins the ledger tonight.</h2>
+      <div class="submit-grid">
+        <form id="subForm" novalidate>
+          <div class="field">
+            <label for="fPub">Publication</label>
+            <input type="text" id="fPub" placeholder="The name of the publication that got it wrong" required>
+          </div>
+          <div class="field">
+            <label for="fDate">Date of the error</label>
+            <input type="date" id="fDate">
+          </div>
+          <div class="field">
+            <label for="fError">The error — what was printed</label>
+            <textarea id="fError" placeholder="Quote the sentence, exactly, with the date and the page if you can." required></textarea>
+          </div>
+          <div class="field">
+            <label for="fCor">The correction — what is true</label>
+            <textarea id="fCor" placeholder="The true sentence, and where it comes from." required></textarea>
+          </div>
+          <div class="field">
+            <label for="fWhy">Why it matters</label>
+            <textarea id="fWhy" placeholder="One or two sentences. The consequence is the point." required></textarea>
+          </div>
+          <button class="btn" type="submit">Submit the correction</button>
+          <div class="form-note">We read every submission with a second reader. If it joins the ledger, it is stamped pending verification until they agree. We do not correct ourselves; we correct everyone, including us.</div>
+        </form>
+        <div class="confirm" id="confirm" role="status">
+          <h3>Received. It is at the top of the ledger.</h3>
+          <div class="ref" id="ref">ERR-2026-0000</div>
+          <p id="summary">Details appear here.</p>
+          <p style="margin-top:10px">A second reader will verify it within 48 hours. If they disagree, it comes out, and we print that too.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Errata · Vol. 9, No. 2 · Winter 2026 · The Journal of Corrections and Retractions</span>
+    <span>Printed on paper that admits its mistakes · £8</span>
+    <span>© 2026 Errata Review Ltd · All corrections reserved</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var LEDGER=[
+    {date:'2026-11-14',pub:'The Maritime Quarterly',err:'"The Vasa was built in 1628."',cor:'The Vasa was built in 1626 and launched in 1628; the date on the keel is 1626.',cons:'Two museums updated their labels; one did not.',stamp:'CORRECTED',cls:''},
+    {date:'2026-10-02',pub:'The Annual of Applied Statistics',err:'"The mean of the sample was 42.6."',cor:'The mean was 42.6 only after the outlier was removed; with the outlier it is 47.1.',cons:'The paper\'s conclusion survives; the table does not.',stamp:'CORRECTED',cls:''},
+    {date:'2026-09-18',pub:'The Review of Early Music',err:'"The manuscript is French, c. 1420."',cor:'The manuscript is Italian, c. 1410; the French provenance was a 19th-century forgery.',cons:'The recording was re-dated; the concert was not.',stamp:'CORRECTED',cls:''},
+    {date:'2026-08-18',pub:'The Botanical Gazette',err:'"The fern flowers once a decade."',cor:'The fern does not flower; it reproduces by spores. It never has.',cons:'The sentence was removed from every edition.',stamp:'RETRACTED',cls:'retracted'},
+    {date:'2026-07-11',pub:'The Journal of Coastal Engineering',err:'"The breakwater was completed in 1954."',cor:'The breakwater was completed in 1956; the 1954 date is the survey, not the wall.',cons:'The heritage listing was amended.',stamp:'CORRECTED',cls:''},
+    {date:'2026-06-25',pub:'The Quarterly of Public Health',err:'"The vaccine was 95% effective."',cor:'The vaccine was 95% effective against the 2019 strain; against the 2024 strain it is 71%.',cons:'The dashboard was updated; the press release was not.',stamp:'CORRECTED',cls:''},
+    {date:'2026-05-09',pub:'The Astronomical Register',err:'"The comet returns every 76 years."',cor:'The comet returns every 76.4 years; the difference is 146 days and one very patient astronomer.',cons:'The observing schedule was revised.',stamp:'CORRECTED',cls:''},
+    {date:'2026-04-17',pub:'The Ledger of Small Mercies',err:'"The shop closed in 2019."',cor:'The shop closed in 2021; the owner kept the lights on for two years for no reason anyone could find.',cons:'The obituary was rewritten with the correct year and a better ending.',stamp:'CORRECTED',cls:''}
+  ];
+  var body=document.getElementById('ledgerBody');
+  var confirmBox=document.getElementById('confirm');
+  var refEl=document.getElementById('ref');
+  var sumEl=document.getElementById('summary');
+  var form=document.getElementById('subForm');
+  var dateInput=document.getElementById('fDate');
+  var d=new Date();
+  dateInput.value=d.toISOString().slice(0,10);
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function rowHTML(e,fresh){
+    return '<tr'+(fresh?' class="fresh"':'')+'>'+
+      '<td class="dat" data-label="Date">'+esc(e.date)+'</td>'+
+      '<td data-label="Publication">'+esc(e.pub)+'</td>'+
+      '<td class="err" data-label="The Error">'+esc(e.err)+'</td>'+
+      '<td class="cor" data-label="The Correction">'+esc(e.cor)+'</td>'+
+      '<td data-label="Consequence">'+esc(e.cons)+'</td>'+
+      '<td data-label="Stamp"><span class="stamp '+esc(e.cls)+'">'+esc(e.stamp)+'</span></td>'+
+    '</tr>';
+  }
+  function render(){
+    body.innerHTML=LEDGER.map(function(e){return rowHTML(e,false);}).join('');
+  }
+  render();
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var pub=document.getElementById('fPub').value.trim();
+    var date=dateInput.value||d.toISOString().slice(0,10);
+    var err=document.getElementById('fError').value.trim();
+    var cor=document.getElementById('fCor').value.trim();
+    var why=document.getElementById('fWhy').value.trim();
+    if(!pub||!err||!cor||!why){
+      document.getElementById('fPub').focus();
+      return;
+    }
+    var entry={date:date,pub:pub,err:'"'+err+'"',cor:cor,cons:why,stamp:'PENDING',cls:'pending'};
+    LEDGER.unshift(entry);
+    render();
+    body.firstElementChild.classList.add('fresh');
+    var ref='ERR-2026-'+String(Math.floor(1000+Math.random()*9000));
+    refEl.textContent=ref;
+    sumEl.textContent=pub+' · '+date+' · "'+err+'" — pending verification. A second reader has it now.';
+    confirmBox.classList.add('show');
+    document.getElementById('issue').scrollIntoView({behavior:'smooth'});
+    form.reset();
+    dateInput.value=d.toISOString().slice(0,10);
+  });
+})();
+</script>
+</body>
+</html>

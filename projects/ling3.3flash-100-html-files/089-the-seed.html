@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Seed Library</title>
+<style>
+:root{
+  --base:#f0e9d8; --panel:#e6ddc8; --ink:#1a1a1a; --muted:#6e7b85;
+  --accent:#c9a227; --accent2:#4a6b3a;
+  --rule:rgba(26,26,26,.22); --rule2:rgba(110,123,133,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.65;background-image:radial-gradient(rgba(26,26,26,.04) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+a{color:var(--accent2)}
+.masthead{border-bottom:3px double var(--ink)}
+.masthead .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand b{display:block;font-size:17px;letter-spacing:.02em}
+.brand span{display:block;font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:.14em}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{font-family:'Courier New',monospace;font-size:13px;letter-spacing:.05em;color:var(--ink);text-decoration:none;padding:7px 11px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--accent2);border-bottom-color:var(--accent2)}
+.hero{padding:52px 0 40px;border-bottom:1px solid var(--rule)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{font-family:'Courier New',monospace;font-size:12px;letter-spacing:.22em;color:var(--accent2);margin-bottom:14px}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.1;font-weight:normal;margin-bottom:18px}
+h1 em{color:var(--accent2);font-style:italic}
+.lede{color:var(--muted);font-size:17px;max-width:52ch;margin-bottom:26px}
+.btn{display:inline-block;font-family:'Courier New',monospace;font-size:13px;font-weight:bold;letter-spacing:.06em;padding:11px 20px;background:var(--accent2);color:var(--base);text-decoration:none;border:1px solid var(--accent2);cursor:pointer}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--muted)}
+.btn.ghost:hover{border-color:var(--accent2);color:var(--accent2)}
+.btn.gold{background:var(--accent);border-color:var(--accent);color:#1a1a1a}
+.btn.gold:hover{background:var(--ink);border-color:var(--ink);color:var(--base)}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap}
+.herofigure{background:var(--panel);border:1px solid var(--rule);padding:10px;position:relative}
+.herofigure svg{display:block;width:100%;height:auto}
+section{padding:54px 0;border-bottom:1px solid var(--rule)}
+h2{font-size:clamp(24px,3vw,34px);font-weight:normal;margin-bottom:10px}
+h2 .no{font-family:'Courier New',monospace;color:var(--accent2);font-size:15px;letter-spacing:.15em;display:block;margin-bottom:8px}
+.sec-intro{color:var(--muted);max-width:64ch;margin-bottom:30px}
+.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start}
+.prose p{margin-bottom:14px}
+.prose b{color:var(--accent2)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.stat{background:var(--panel);padding:16px 14px}
+.stat b{display:block;font-family:'Courier New',monospace;font-size:24px;color:var(--accent2);line-height:1.1}
+.stat span{font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.rules{margin-top:22px;border:1px solid var(--rule);background:var(--panel);padding:18px 20px}
+.rules h3{font-family:'Courier New',monospace;font-size:12px;letter-spacing:.2em;color:var(--accent2);margin-bottom:12px}
+.rules ol{margin-left:20px;color:var(--muted)}
+.rules li{margin-bottom:6px}
+.filterbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.filterbar .lbl{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.fbtn{font-family:'Courier New',monospace;font-size:12px;padding:8px 14px;background:var(--panel);color:var(--ink);border:1px solid var(--muted);cursor:pointer}
+.fbtn:hover{border-color:var(--accent2);color:var(--accent2)}
+.fbtn.active{background:var(--accent2);color:var(--base);border-color:var(--accent2)}
+.packets{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.packet{background:var(--panel);border:1px solid var(--rule);padding:10px;display:flex;flex-direction:column;gap:8px;transition:transform .12s,border-color .12s}
+.packet:hover{transform:translateY(-3px);border-color:var(--accent)}
+.packet svg{display:block;width:100%;height:auto}
+.packet .pnote{font-family:'Courier New',monospace;font-size:10.5px;color:var(--muted);line-height:1.6;flex:1}
+.packet .pbtn{font-family:'Courier New',monospace;font-size:11.5px;font-weight:bold;letter-spacing:.06em;padding:7px 10px;background:var(--accent2);color:var(--base);border:1px solid var(--accent2);cursor:pointer;text-align:center}
+.packet .pbtn:hover{background:var(--ink);border-color:var(--ink)}
+.packet .pbtn.out{background:var(--panel);color:var(--muted);border-color:var(--muted)}
+.packet .pbtn.out:hover{color:var(--ink);border-color:var(--ink)}
+.empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--muted);font-family:'Courier New',monospace;font-size:13px}
+.calwrap{overflow-x:auto;border:1px solid var(--rule);background:var(--panel);margin-top:26px}
+.cal{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-size:11px;min-width:760px}
+.cal th{padding:7px 6px;color:var(--accent2);letter-spacing:.08em;font-size:10px;text-transform:uppercase;border-bottom:2px solid var(--accent2)}
+.cal td{padding:5px 6px;border-bottom:1px solid var(--rule);text-align:center}
+.cal td.name{text-align:left;color:var(--ink);white-space:nowrap}
+.cal td.name i{color:var(--muted)}
+.cal .cell{width:24px;height:15px;display:inline-block;border:1px solid var(--rule2)}
+.cal .sow{background:var(--accent);border-color:var(--accent)}
+.cal .har{background:var(--accent2);border-color:var(--accent2)}
+.cal .off{background:transparent}
+.cal-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-family:'Courier New',monospace;font-size:11px;color:var(--muted)}
+.cal-legend i{display:inline-block;width:12px;height:10px;margin-right:5px;vertical-align:-1px;border:1px solid}
+.checkout{background:var(--panel);border:1px solid var(--rule);padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.checkout .full{grid-column:1/-1}
+.checkout label{display:block;font-family:'Courier New',monospace;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
+select,input[type=text],input[type=email],input[type=date]{width:100%;background:var(--base);color:var(--ink);border:1px solid var(--muted);font-family:'Courier New',monospace;font-size:13px;padding:9px 10px;max-width:100%}
+select:focus,input:focus{outline:none;border-color:var(--accent2)}
+.basket{border:1px solid var(--rule2);background:var(--base);padding:12px 14px;min-height:60px}
+.basket .bhead{font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.14em;color:var(--muted);margin-bottom:8px}
+.basket .brow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:'Courier New',monospace;font-size:12px;padding:5px 0;border-bottom:1px dashed var(--rule2)}
+.basket .brow:last-child{border-bottom:none}
+.basket .rm{background:none;border:1px solid var(--muted);color:var(--muted);font-family:'Courier New',monospace;font-size:10px;padding:2px 7px;cursor:pointer}
+.basket .rm:hover{border-color:var(--ink);color:var(--ink)}
+.basket .none{color:var(--muted);font-size:12px;font-style:italic}
+.confirm{border:1px solid var(--accent2);background:rgba(74,107,58,.1);padding:14px 16px;font-family:'Courier New',monospace;font-size:13px}
+.confirm b{color:var(--accent2)}
+.out-list{margin-top:16px;font-family:'Courier New',monospace;font-size:12px;color:var(--muted)}
+.out-list div{padding:6px 0;border-bottom:1px dashed var(--rule2)}
+.out-list b{color:var(--ink)}
+footer{padding:44px 0 54px}
+.footgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+footer h4{font-family:'Courier New',monospace;font-size:11.5px;letter-spacing:.2em;color:var(--accent2);margin-bottom:12px;text-transform:uppercase}
+footer p{color:var(--muted);font-size:13.5px;margin-bottom:6px}
+footer .colophon{font-size:12.5px;border-top:1px solid var(--rule);margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:900px){
+  .hero-grid,.cols{grid-template-columns:1fr}
+  .packets{grid-template-columns:1fr 1fr}
+  .footgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  .hero{padding:34px 0 30px}
+  section{padding:38px 0}
+  .packets{grid-template-columns:1fr}
+  .checkout{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="6" y="9" width="22" height="20" fill="none" stroke="#4a6b3a" stroke-width="1.6"/><path d="M6,9 L17,17 L28,9" fill="none" stroke="#4a6b3a" stroke-width="1.6"/><path d="M6,29 L14,21 M28,29 L20,21" stroke="#4a6b3a" stroke-width="1.4"/><circle cx="17" cy="17" r="2" fill="#c9a227"/></svg>
+      <span><b>The Seed Library</b><span>Est. 1979 &middot; 4 Drawers</span></span>
+    </a>
+    <nav>
+      <a href="#library">The Library</a>
+      <a href="#drawers">The Drawers</a>
+      <a href="#seasons">The Seasons</a>
+      <a href="#checkout">The Checkout</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">THE CABINET &middot; 14 VARIETIES &middot; TAKE WHAT YOU NEED</div>
+      <h1>Take what you need. <em>Return what you don't.</em></h1>
+      <p class="lede">We are a community seed library: four drawers, fourteen varieties, one rule — the seeds go out and the seeds come back. Browse the drawers by season and light, check a packet out, and sow something the neighbourhood has grown before.</p>
+      <div class="btnrow">
+        <a class="btn" href="#drawers">Open the drawers</a>
+        <a class="btn ghost" href="#library">Read the rules</a>
+      </div>
+    </div>
+    <figure class="herofigure">
+      <svg viewBox="0 0 460 340" role="img" aria-label="A seed packet with an envelope flap, seeds spilling out">
+        <rect width="460" height="340" fill="#e6ddc8"/>
+        <g stroke="#6e7b85" stroke-width="1" opacity=".3"><path d="M0,80 h460 M0,160 h460 M0,240 h460 M0,320 h460"/></g>
+        <g transform="rotate(-4 200 170)">
+          <rect x="110" y="60" width="180" height="230" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>
+          <path d="M110,60 L290,60 L200,104 Z" fill="#e6ddc8" stroke="#1a1a1a" stroke-width="2"/>
+          <rect x="132" y="122" width="136" height="86" fill="#e6ddc8" stroke="#1a1a1a" stroke-width="1.4"/>
+          <g stroke="#4a6b3a" stroke-width="2" fill="none">
+            <path d="M200,196 v-40"/>
+            <path d="M200,170 q-18,-4 -24,-20 q18,-2 24,14"/>
+            <path d="M200,160 q18,-4 24,-20 q-18,-2 -24,14"/>
+          </g>
+          <circle cx="200" cy="146" r="9" fill="#c9a227"/>
+          <circle cx="200" cy="146" r="4" fill="#1a1a1a"/>
+          <text x="200" y="228" text-anchor="middle" font-family="Courier New, monospace" font-size="13" font-weight="bold" fill="#1a1a1a" letter-spacing="1">BROAD BEAN</text>
+          <text x="200" y="244" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="10" fill="#6e7b85">Vicia faba 'Aquadulce'</text>
+          <text x="132" y="272" font-family="Courier New, monospace" font-size="9" fill="#4a6b3a" letter-spacing="1">SPRING &middot; SUN &middot; DRAWER A1</text>
+          <text x="288" y="272" text-anchor="end" font-family="Courier New, monospace" font-size="10" fill="#1a1a1a">&pound;2.40</text>
+        </g>
+        <g fill="#c9a227" stroke="#1a1a1a" stroke-width="1">
+          <ellipse cx="330" cy="250" rx="7" ry="5" transform="rotate(20 330 250)"/>
+          <ellipse cx="352" cy="268" rx="7" ry="5" transform="rotate(-15 352 268)"/>
+          <ellipse cx="318" cy="278" rx="6" ry="4.5" transform="rotate(40 318 278)"/>
+          <ellipse cx="368" cy="242" rx="6" ry="4.5" transform="rotate(-30 368 242)"/>
+        </g>
+        <g stroke="#6e7b85" stroke-width="1.2" fill="none" opacity=".7">
+          <path d="M330,236 q4,-10 12,-14 M352,256 q6,-8 14,-10"/>
+        </g>
+        <text x="20" y="30" font-family="Courier New, monospace" font-size="10" fill="#4a6b3a" letter-spacing="3">THE SEED LIBRARY &middot; EST. 1979</text>
+        <text x="20" y="326" font-family="Courier New, monospace" font-size="9" fill="#6e7b85" letter-spacing="1">PACKET No. 001 &middot; 20 SEEDS &middot; 10 DAYS TO GERMINATION</text>
+      </svg>
+    </figure>
+  </div>
+</div>
+
+<main>
+
+<section id="library">
+  <div class="wrap">
+    <h2><span class="no">I &middot; THE LIBRARY</span>The drawers, the rules</h2>
+    <div class="cols">
+      <div class="prose">
+        <p>The Seed Library began in <b>1979</b> with a single drawer in the back of the garden centre, a tin of broad beans and a notebook. Today it is four drawers deep: <b>A</b> the beans and the flowers, <b>B</b> the roots and the leaves, <b>C</b> the autumn sowing, <b>D</b> the shade and the oddities. Every packet is home-saved, every variety is one the neighbourhood has grown before.</p>
+        <p>The rules are short. <b>Take what you need</b> — one packet per variety per household, no more. <b>Return what you don't</b> — the seeds you did not sow go back in the drawer. <b>Label everything</b> — the notebook by the door is for your name, the drawer and the date. And <b>save some seed</b> from what you grow, so the library keeps its promise to the next gardener.</p>
+        <p>Last year the library lent <b>1,204 packets</b> and got back 862. The difference is the garden, which is the point.</p>
+      </div>
+      <div>
+        <div class="stats">
+          <div class="stat"><b>14</b><span>Varieties</span></div>
+          <div class="stat"><b>4</b><span>Drawers</span></div>
+          <div class="stat"><b>1,204</b><span>Packets lent</span></div>
+          <div class="stat"><b>1979</b><span>Founded</span></div>
+        </div>
+        <div class="rules">
+          <h3>THE FOUR RULES</h3>
+          <ol>
+            <li>Take what you need — one packet per variety.</li>
+            <li>Return what you don't — the seeds go back in the drawer.</li>
+            <li>Label everything — name, drawer, date, in the notebook.</li>
+            <li>Save some seed from what you grow.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="drawers">
+  <div class="wrap">
+    <h2><span class="no">II &middot; THE DRAWERS</span>The seed browser</h2>
+    <p class="sec-intro">Filter by season and by light. Every packet is drawn from the library's own collection. A checkout button adds the packet to the checkout form below and marks it as out; an out packet can be returned.</p>
+    <div class="filterbar">
+      <span class="lbl">Season</span>
+      <button class="fbtn active" type="button" data-season="all">All</button>
+      <button class="fbtn" type="button" data-season="spring">Spring</button>
+      <button class="fbtn" type="button" data-season="summer">Summer</button>
+      <button class="fbtn" type="button" data-season="autumn">Autumn</button>
+      <button class="fbtn" type="button" data-season="winter">Winter</button>
+      <span class="lbl" style="margin-left:14px">Light</span>
+      <button class="fbtn active" type="button" data-light="all">All</button>
+      <button class="fbtn" type="button" data-light="sun">Sun</button>
+      <button class="fbtn" type="button" data-light="part">Part</button>
+      <button class="fbtn" type="button" data-light="shade">Shade</button>
+    </div>
+    <div class="packets" id="packets"></div>
+  </div>
+</section>
+
+<section id="seasons">
+  <div class="wrap">
+    <h2><span class="no">III &middot; THE SEASONS</span>The sowing calendar</h2>
+    <p class="sec-intro">When to sow and when to harvest, from the library's own notebook. Gold is sowing; green is harvest. The calendar is the library's second drawer — the one that never closes.</p>
+    <div class="calwrap">
+      <table class="cal" id="calTable">
+        <thead><tr><th style="text-align:left">Variety</th><th>J</th><th>F</th><th>M</th><th>A</th><th>M</th><th>J</th><th>J</th><th>A</th><th>S</th><th>O</th><th>N</th><th>D</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="cal-legend">
+      <span><i style="background:var(--accent);border-color:var(--accent)"></i> SOW</span>
+      <span><i style="background:var(--accent2);border-color:var(--accent2)"></i> HARVEST</span>
+      <span><i style="background:transparent;border-color:var(--rule2)"></i> REST</span>
+    </div>
+  </div>
+</section>
+
+<section id="checkout">
+  <div class="wrap">
+    <h2><span class="no">IV &middot; THE CHECKOUT</span>Check out a packet</h2>
+    <p class="sec-intro">The notebook by the door, in packet form. Add packets from the drawers above, then give your name, the drawer and the date. The library writes the checkout number in the notebook and you take the seeds.</p>
+    <form class="checkout" id="checkoutForm" novalidate>
+      <div><label for="cName">Your name</label><input type="text" id="cName" placeholder="E. Hartley" required></div>
+      <div><label for="cDrawer">Drawer</label>
+        <select id="cDrawer">
+          <option>A1 &middot; Beans &amp; Flowers</option><option>A2 &middot; Beans &amp; Flowers</option><option>A3 &middot; Beans &amp; Flowers</option><option>A4 &middot; Beans &amp; Flowers</option><option>B1 &middot; Roots &amp; Leaves</option><option>B2 &middot; Roots &amp; Leaves</option><option>B3 &middot; Roots &amp; Leaves</option><option>B4 &middot; Roots &amp; Leaves</option><option>C1 &middot; Autumn Sowing</option><option>C2 &middot; Autumn Sowing</option><option>C3 &middot; Autumn Sowing</option><option>C4 &middot; Autumn Sowing</option><option>D1 &middot; Shade &amp; Oddities</option><option>D2 &middot; Shade &amp; Oddities</option>
+        </select>
+      </div>
+      <div><label for="cDate">Date</label><input type="date" id="cDate" value="2026-12-29"></div>
+      <div class="full"><label>The basket &middot; <span id="basketCount">0</span> packet(s)</label>
+        <div class="basket" id="basket"></div>
+      </div>
+      <div class="full"><button class="btn gold" type="submit">Write it in the notebook</button></div>
+      <div class="full" id="checkoutMsg"></div>
+    </form>
+    <div class="out-list" id="outList"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <h4>The Library</h4>
+        <p>3 Garden Row, York YO24 1AE</p>
+        <p>Open Wed&ndash;Sun, 10:00&ndash;16:00</p>
+        <p>The notebook is by the door</p>
+      </div>
+      <div>
+        <h4>The Library</h4>
+        <p>Librarian: Miss A. Pengelly</p>
+        <p>Assistant: E. Blackwood</p>
+        <p>Registered community No. 1979/03</p>
+      </div>
+      <div>
+        <h4>Colophon</h4>
+        <p>Prose set in Georgia; packets and checkouts in Courier New.</p>
+        <p>All packets drawn from the library's collection.</p>
+        <p>&copy; 2026 The Seed Library</p>
+      </div>
+    </div>
+    <div class="colophon">
+      <span>TAKE WHAT YOU NEED &middot; RETURN WHAT YOU DON'T</span>
+      <span>EST. 1979</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var SEEDS=[
+ {id:"s1",name:"Broad Bean 'Aquadulce'",latin:"Vicia faba",season:"spring",light:"sun",drawer:"A1",price:"\u00a32.40",days:10,count:"20 seeds",kind:"fruit",sow:[2,3,4],har:[7,8,9],note:"The first sowing of the year. Aquadulce stands the cold and rewards it."},
+ {id:"s2",name:"French Marigold 'Naughty Marietta'",latin:"Tagetes patula",season:"spring",light:"sun",drawer:"A2",price:"\u00a31.80",days:7,count:"100 seeds",kind:"flower",sow:[2,3,4],har:[6,7,8,9],note:"Sow thinly, thin again, and let the bees sort it out."},
+ {id:"s3",name:"Basil 'Genovese'",latin:"Ocimum basilicum",season:"summer",light:"sun",drawer:"A3",price:"\u00a31.90",days:10,count:"200 seeds",kind:"leaf",sow:[3,4,5],har:[6,7,8,9],note:"The pesto basil. Needs warmth and a window that faces south."},
+ {id:"s4",name:"Summer Squash 'Black Beauty'",latin:"Cucurbita pepo",season:"summer",light:"sun",drawer:"A4",price:"\u00a32.10",days:7,count:"15 seeds",kind:"fruit",sow:[4,5],har:[8,9,10],note:"One plant is too many; two is a neighbourhood. Plan accordingly."},
+ {id:"s5",name:"Carrot 'Nantes 2'",latin:"Daucus carota",season:"spring",light:"sun",drawer:"B1",price:"\u00a31.60",days:14,count:"500 seeds",kind:"root",sow:[2,3,4,5],har:[6,7,8,9,10],note:"Sow in a shallow drill, keep the row moist, and thin to a finger's width."},
+ {id:"s6",name:"Lettuce 'All the Year Round'",latin:"Lactuca sativa",season:"spring",light:"part",drawer:"B2",price:"\u00a31.40",days:7,count:"1000 seeds",kind:"rosette",sow:[2,3,4,7,8],har:[4,5,6,9,10],note:"The name is a promise. Sow a short row every fortnight and it keeps it."},
+ {id:"s7",name:"Sunflower 'Mammoth'",latin:"Helianthus annuus",season:"spring",light:"sun",drawer:"B3",price:"\u00a32.20",days:7,count:"25 seeds",kind:"flower",sow:[3,4,5],har:[8,9],note:"Sow where it is to stand. It does not like being moved and neither do the birds."},
+ {id:"s8",name:"Hosta 'Blue Angel'",latin:"Hosta sieboldiana",season:"spring",light:"shade",drawer:"B4",price:"\u00a33.80",days:21,count:"10 seeds",kind:"leaf",sow:[0,1,2],har:[5,6,7,8,9],note:"Cold-stratify for a month. The blue is a wax, not a colour, and it washes off in a hard rain."},
+ {id:"s9",name:"Autumn Onion 'Bedfordshire Champion'",latin:"Allium cepa",season:"autumn",light:"sun",drawer:"C1",price:"\u00a32.00",days:10,count:"100 seeds",kind:"bulb",sow:[0,1],har:[7,8],note:"The sets go in in October and the sun ripens them by July. The champion of its county."},
+ {id:"s10",name:"Winter Rye 'Ace'",latin:"Secale cereale",season:"winter",light:"sun",drawer:"C2",price:"\u00a31.50",days:5,count:"1000 seeds",kind:"grass",sow:[9,10,11],har:[6,7],note:"The green manure that sows itself in the cold and feeds the soil all winter."},
+ {id:"s11",name:"Winter Spinach 'Giant Winter'",latin:"Spinacia oleracea",season:"winter",light:"part",drawer:"C3",price:"\u00a31.70",days:10,count:"300 seeds",kind:"leaf",sow:[8,9,10],har:[10,11,0,1,2],note:"The leaves that stand the frost and get sweeter for it."},
+ {id:"s12",name:"Wood Anemone",latin:"Anemone nemorosa",season:"autumn",light:"shade",drawer:"C4",price:"\u00a32.50",days:60,count:"30 seeds",kind:"flower",sow:[8,9],har:[3,4,5],note:"Sow fresh and be patient. Sixty days is nothing; the root does the waiting."},
+ {id:"s13",name:"Maidenhair Fern",latin:"Adiantum capillus-veneris",season:"spring",light:"shade",drawer:"D1",price:"\u00a32.90",days:30,count:"50 spores",kind:"frond",sow:[2,3],har:[5,6,7,8,9],note:"Spores, not seeds. Keep them damp and out of the sun and they will do the rest."},
+ {id:"s14",name:"Radish 'Cherry Belle'",latin:"Raphanus sativus",season:"spring",light:"sun",drawer:"D2",price:"\u00a31.20",days:4,count:"300 seeds",kind:"root",sow:[2,3,4,5,7,8],har:[3,4,5,6,9,10],note:"Four days from sowing to the first pull. The quickest thing in the drawer."}
+];
+var MONTHS=["J","F","M","A","M","J","J","A","S","O","N","D"];
+var out={},basket=[];
+var seasonF="all",lightF="all";
+var packetsEl=document.getElementById("packets");
+var basketEl=document.getElementById("basket");
+var basketCount=document.getElementById("basketCount");
+var outList=document.getElementById("outList");
+
+function plantGlyph(kind){
+  var g="";
+  if(kind==="flower"){
+    g='<g stroke="#4a6b3a" stroke-width="1.6" fill="none"><path d="M80,140 v-24"/><path d="M80,126 q-10,-2 -14,-10 M80,120 q10,-2 14,-10"/></g><circle cx="80" cy="104" r="9" fill="#c9a227"/><g fill="#c9a227"><circle cx="80" cy="92" r="5"/><circle cx="91" cy="98" r="5"/><circle cx="87" cy="110" r="5"/><circle cx="73" cy="110" r="5"/><circle cx="69" cy="98" r="5"/></g><circle cx="80" cy="101" r="4" fill="#1a1a1a"/>';
+  }else if(kind==="leaf"){
+    g='<g stroke="#4a6b3a" stroke-width="1.6" fill="none"><path d="M80,142 v-30"/><path d="M80,126 q-14,-4 -18,-16 q14,-2 18,10"/><path d="M80,118 q14,-4 18,-16 q-14,-2 -18,10"/><path d="M80,110 q-10,-4 -12,-12 q10,-2 12,8"/></g>';
+  }else if(kind==="root"){
+    g='<g stroke="#4a6b3a" stroke-width="1.6" fill="none"><path d="M80,140 q-6,-10 -6,-22 q0,-8 6,-8 q6,0 6,8 q0,12 -6,22 Z" fill="#c9a227"/><path d="M80,110 q-8,-10 -14,-12 M80,110 q8,-10 14,-12 M80,108 q0,-10 0,-14"/></g>';
+  }else if(kind==="bulb"){
+    g='<g stroke="#4a6b3a" stroke-width="1.6" fill="none"><path d="M80,140 q-12,-4 -12,-16 q0,-10 12,-14 q12,4 12,14 q0,12 -12,16 Z" fill="#e6ddc8"/><path d="M80,110 q-4,-10 -2,-18 M80,110 q4,-10 2,-18 M80,110 q0,-12 0,-20"/></g>';
+  }else if(kind==="grass"){
+    g='<g stroke="#4a6b3a" stroke-width="1.5" fill="none"><path d="M70,142 v-34 M80,142 v-40 M90,142 v-30"/><path d="M70,108 l-4,-6 M70,114 l-4,-6 M80,102 l-4,-6 M80,110 l-4,-6 M90,112 l-4,-6"/></g><g fill="#c9a227"><ellipse cx="70" cy="104" rx="3" ry="5"/><ellipse cx="80" cy="98" rx="3" ry="5"/><ellipse cx="90" cy="108" rx="3" ry="5"/></g>';
+  }else if(kind==="frond"){
+    g='<g stroke="#4a6b3a" stroke-width="1.5" fill="none"><path d="M80,142 q-2,-30 6,-44"/><path d="M82,132 l-8,-4 M82,124 l-9,-5 M83,116 l-9,-6 M84,108 l-8,-7 M85,100 l-7,-8 M86,100 l8,-6 M85,110 l8,-6 M84,118 l9,-6 M83,126 l9,-5"/></g>';
+  }else if(kind==="fruit"){
+    g='<g stroke="#4a6b3a" stroke-width="1.6" fill="none"><path d="M60,140 q20,-6 40,0"/><circle cx="80" cy="124" r="12" fill="#c9a227"/><path d="M80,112 q0,-8 6,-12 M80,112 q0,-8 -6,-12"/><path d="M66,124 q-8,-2 -10,-10 M94,124 q8,-2 10,-10"/></g>';
+  }else{
+    g='<g stroke="#4a6b3a" stroke-width="1.5" fill="none"><path d="M80,140 q-16,-2 -18,-16 q2,-12 18,-14 q16,2 18,14 q-2,14 -18,16 Z"/><path d="M80,140 q-8,-6 -8,-16 q0,-8 8,-10 q8,2 8,10 q0,10 -8,16"/></g>';
+  }
+  return g;
+}
+function packetSVG(s,isOut){
+  return '<svg viewBox="0 0 160 220" role="img" aria-label="Seed packet: '+s.name+'">'+
+    '<rect x="10" y="30" width="140" height="180" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="1.6"/>'+
+    '<path d="M10,30 L150,30 L80,64 Z" fill="#e6ddc8" stroke="#1a1a1a" stroke-width="1.6"/>'+
+    '<rect x="24" y="76" width="112" height="70" fill="#e6ddc8" stroke="#1a1a1a" stroke-width="1"/>'+
+    plantGlyph(s.kind)+
+    '<text x="80" y="162" text-anchor="middle" font-family="Courier New, monospace" font-size="10.5" font-weight="bold" fill="#1a1a1a">'+s.name+'</text>'+
+    '<text x="80" y="176" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="9" fill="#6e7b85">'+s.latin+'</text>'+
+    '<text x="24" y="196" font-family="Courier New, monospace" font-size="8.5" fill="#4a6b3a" letter-spacing="1">'+s.season.toUpperCase()+' &middot; '+s.light.toUpperCase()+'</text>'+
+    '<text x="136" y="196" text-anchor="end" font-family="Courier New, monospace" font-size="9" fill="#1a1a1a">'+s.price+'</text>'+
+    '<text x="24" y="206" font-family="Courier New, monospace" font-size="7.5" fill="#6e7b85">DRAWER '+s.drawer+' &middot; '+s.count.toUpperCase()+' &middot; '+s.days+' DAYS</text>'+
+    (isOut?'<g transform="rotate(-12 80 120)"><rect x="40" y="106" width="80" height="26" fill="none" stroke="#1a1a1a" stroke-width="2.5"/><text x="80" y="124" text-anchor="middle" font-family="Courier New, monospace" font-size="15" font-weight="bold" fill="#1a1a1a" letter-spacing="3">OUT</text></g>':'')+
+  '</svg>';
+}
+function filtered(){
+  return SEEDS.filter(function(s){
+    return (seasonF==="all"||s.season===seasonF)&&(lightF==="all"||s.light===lightF);
+  });
+}
+function renderPackets(){
+  var list=filtered();
+  packetsEl.innerHTML=list.map(function(s){
+    var isOut=!!out[s.id];
+    var btn=isOut
+      ?'<button class="pbtn out" type="button" data-id="'+s.id+'" data-act="return">OUT &middot; RETURN</button>'
+      :'<button class="pbtn" type="button" data-id="'+s.id+'" data-act="checkout">CHECKOUT</button>';
+    return '<article class="packet">'+packetSVG(s,isOut)+
+      '<div class="pnote">'+s.note+'</div>'+btn+'</article>';
+  }).join("")||'<div class="empty">No packets match this season and light. The library suggests widening the search.</div>';
+  packetsEl.querySelectorAll(".pbtn").forEach(function(b){
+    b.addEventListener("click",function(){
+      var id=b.getAttribute("data-id");
+      if(b.getAttribute("data-act")==="checkout"){addToBasket(id);}else{returnPacket(id);}
+    });
+  });
+}
+function addToBasket(id){
+  if(out[id]||basket.indexOf(id)!==-1)return;
+  basket.push(id);
+  out[id]={pending:true};
+  renderPackets();renderBasket();renderOut();
+}
+function returnPacket(id){
+  delete out[id];
+  var i=basket.indexOf(id);if(i!==-1)basket.splice(i,1);
+  renderPackets();renderBasket();renderOut();
+}
+function renderBasket(){
+  basketCount.textContent=basket.length;
+  if(!basket.length){
+    basketEl.innerHTML='<div class="none">The basket is empty. Add a packet from the drawers above.</div>';
+    return;
+  }
+  basketEl.innerHTML=basket.map(function(id){
+    var s=SEEDS.filter(function(x){return x.id===id;})[0];
+    return '<div class="brow"><span>DRAWER '+s.drawer+' &middot; '+s.name+' &middot; '+s.price+'</span><button class="rm" type="button" data-id="'+id+'">REMOVE</button></div>';
+  }).join("");
+  basketEl.querySelectorAll(".rm").forEach(function(b){
+    b.addEventListener("click",function(){returnPacket(b.getAttribute("data-id"));});
+  });
+}
+function renderOut(){
+  var keys=Object.keys(out).filter(function(k){return !out[k].pending;});
+  if(!keys.length){outList.innerHTML='<div style="color:var(--muted);font-style:italic">Nothing is out at the moment. The drawers are full.</div>';return;}
+  outList.innerHTML='<div style="letter-spacing:.14em;margin-bottom:4px">CURRENTLY OUT &middot; '+keys.length+' PACKET(S)</div>'+keys.map(function(k){
+    var s=SEEDS.filter(function(x){return x.id===k;})[0];
+    return '<div><b>DRAWER '+s.drawer+'</b> &middot; '+s.name+' &middot; out to '+out[k].name+' &middot; '+out[k].date+'</div>';
+  }).join("");
+}
+document.querySelectorAll("[data-season]").forEach(function(b){
+  b.addEventListener("click",function(){
+    seasonF=b.getAttribute("data-season");
+    document.querySelectorAll("[data-season]").forEach(function(x){x.classList.toggle("active",x===b);});
+    renderPackets();
+  });
+});
+document.querySelectorAll("[data-light]").forEach(function(b){
+  b.addEventListener("click",function(){
+    lightF=b.getAttribute("data-light");
+    document.querySelectorAll("[data-light]").forEach(function(x){x.classList.toggle("active",x===b);});
+    renderPackets();
+  });
+});
+document.getElementById("checkoutForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=document.getElementById("cName").value.trim();
+  var drawer=document.getElementById("cDrawer").value;
+  var date=document.getElementById("cDate").value;
+  var msg=document.getElementById("checkoutMsg");
+  if(!name){msg.innerHTML='<div class="confirm">The notebook needs a name.</div>';return;}
+  if(!basket.length){msg.innerHTML='<div class="confirm">The basket is empty. Add a packet from the drawers above first.</div>';return;}
+  var num="SL-2027-"+String(Math.floor(100+Math.random()*900));
+  var names=basket.map(function(id){
+    var s=SEEDS.filter(function(x){return x.id===id;})[0];
+    out[id]={name:name,date:date};
+    return s.name;
+  });
+  basket=[];
+  msg.innerHTML='<div class="confirm">Checkout <b>'+num+'</b> written in the notebook. '+basketCount.textContent+' packet(s) to '+name+', drawer '+drawer+', '+date+'. Return what you don\'t sow.</div>';
+  renderPackets();renderBasket();renderOut();
+  this.reset();
+  document.getElementById("cDate").value="2026-12-29";
+});
+
+/* season calendar */
+function renderCal(){
+  var tbody=document.querySelector("#calTable tbody");
+  tbody.innerHTML=SEEDS.map(function(s){
+    var cells=MONTHS.map(function(m,i){
+      var cls=s.sow.indexOf(i)!==-1?"sow":s.har.indexOf(i)!==-1?"har":"off";
+      return '<td><span class="cell '+cls+'" title="'+m+(cls==="sow"?" — sow":cls==="har"?" — harvest":"")+'"></span></td>';
+    }).join("");
+    return '<tr><td class="name">'+s.name+' <i>'+s.latin+'</i></td>'+cells+'</tr>';
+  }).join("");
+}
+renderPackets();renderBasket();renderOut();renderCal();
+})();
+</script>
+</body>
+</html>

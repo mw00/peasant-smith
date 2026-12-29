@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Darkroom — A Photography Collective</title>
+<style>
+:root{
+  --base:#141414; --panel:#1e1e1e; --panel2:#242424; --ink:#f0e9d8; --muted:#8a8578;
+  --accent:#8a2f2b; --accent2:#c0c5cc; --line:#2c2c2c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.65;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(138,47,43,.22),transparent 60%)}
+svg{max-width:100%}
+a{color:var(--accent2);text-decoration:none}
+a:hover{color:var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+.mono{font-family:'Courier New',Courier,monospace}
+/* masthead */
+.masthead{border-bottom:2px solid var(--line);background:rgba(16,16,16,.9);position:relative;z-index:2}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 26px;padding-top:18px;padding-bottom:14px}
+.brand{font-family:Georgia,'Times New Roman',serif;font-weight:bold;font-size:clamp(24px,4vw,36px);letter-spacing:.5px;color:var(--ink)}
+.brand .dot{color:var(--accent)}
+.brand-sub{font-family:'Courier New',monospace;font-size:12px;color:var(--muted);letter-spacing:1px}
+nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+nav a{font-family:'Courier New',monospace;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+nav a:hover{color:var(--accent2)}
+/* hero */
+.hero{padding:54px 0 42px}
+.hero h1{font-size:clamp(30px,5vw,50px);line-height:1.1;color:var(--ink);font-weight:bold;max-width:20ch}
+.hero h1 em{color:var(--accent2);font-style:italic}
+.hero p{color:var(--muted);font-size:17px;margin:18px 0 26px;max-width:56ch}
+.cta{display:inline-block;background:var(--accent);color:#f0e9d8;font-family:'Courier New',monospace;font-weight:bold;font-size:14px;letter-spacing:1px;padding:13px 22px;border-radius:4px;border:1px solid var(--accent);cursor:pointer}
+.cta:hover{background:#a03a34;border-color:#a03a34;color:#f0e9d8}
+.cta.ghost{background:transparent;color:var(--muted);border-color:var(--line);margin-left:10px}
+.cta.ghost:hover{color:var(--accent2);border-color:var(--accent2)}
+.hero-strip{margin-top:34px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 0 80px rgba(138,47,43,.14)}
+.hero-cap{display:flex;justify-content:space-between;font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:1px;margin-top:10px;flex-wrap:wrap;gap:6px}
+/* sections */
+section{padding:54px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(22px,3vw,30px);color:var(--ink);margin-bottom:10px;font-weight:bold}
+h2 .no{color:var(--accent);font-family:'Courier New',monospace;font-size:15px;display:block;letter-spacing:2px;margin-bottom:6px}
+.lede{color:var(--muted);max-width:66ch;margin-bottom:28px}
+/* collective */
+.members{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.member{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
+.member b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.member span{font-family:'Courier New',monospace;font-size:11px;color:var(--accent2);letter-spacing:1px}
+.member p{font-size:12px;color:var(--muted);margin-top:6px}
+/* sheet */
+.sheet-bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.switch{display:flex;align-items:center;gap:10px;font-family:'Courier New',monospace;font-size:12px;color:var(--muted);letter-spacing:1px;cursor:pointer;user-select:none}
+.switch input{position:absolute;opacity:0;width:0;height:0}
+.track{width:52px;height:26px;background:#0d0d0d;border:1px solid var(--line);border-radius:13px;position:relative;transition:background .2s}
+.track::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--accent2);transition:transform .2s,background .2s}
+.switch input:checked + .track{background:#2a1414;border-color:var(--accent)}
+.switch input:checked + .track::after{transform:translateX(26px);background:var(--accent)}
+.sheet-state{font-family:'Courier New',monospace;font-size:12px;color:var(--accent2);letter-spacing:1px}
+.sheet{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 30px}
+.sheet::before,.sheet::after{content:"";position:absolute;top:0;bottom:0;width:18px;border-radius:4px;
+  background-color:#0d0d0d;
+  background-image:radial-gradient(circle at 9px 13px,#141414 4.5px,transparent 5px);
+  background-size:18px 26px;border:1px solid var(--line)}
+.sheet::before{left:0}
+.sheet::after{right:0}
+.frame{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 6px 0;cursor:pointer;transition:transform .15s,border-color .15s}
+.frame:hover{transform:translateY(-3px);border-color:var(--accent)}
+.frame .art{border-radius:2px;overflow:hidden;line-height:0;background:#0d0d0d}
+.frame .art svg{width:100%;height:auto;display:block;transition:filter .35s}
+.sheet.neg .frame .art svg{filter:invert(1) hue-rotate(180deg)}
+.frame .cap{display:flex;justify-content:space-between;gap:8px;padding:7px 4px 8px;font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:1px}
+.frame .cap b{color:var(--accent2);font-weight:normal}
+.frame .cap span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* tray */
+.tray{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.tray h3{font-family:'Courier New',monospace;font-size:13px;color:var(--accent2);letter-spacing:2px;margin-bottom:12px}
+.tray-list{display:flex;flex-wrap:wrap;gap:10px;min-height:34px}
+.tray-chip{display:flex;align-items:center;gap:8px;background:#0d0d0d;border:1px solid var(--line);border-radius:4px;padding:7px 10px;font-family:'Courier New',monospace;font-size:12px;color:var(--ink)}
+.tray-chip b{color:var(--accent2);font-weight:normal}
+.tray-chip button{background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px;line-height:1;padding:0}
+.tray-chip button:hover{color:var(--accent)}
+.tray-empty{font-family:'Courier New',monospace;font-size:12px;color:var(--muted);font-style:italic}
+.tray-foot{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.tray-count{font-family:'Courier New',monospace;font-size:12px;color:var(--muted);letter-spacing:1px}
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(8,8,8,.88)}
+.modal.open{display:flex}
+.modal-panel{background:var(--panel);border:1px solid var(--accent);border-radius:12px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:22px;box-shadow:0 0 90px rgba(138,47,43,.35)}
+.modal-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.modal-head .fnum{font-family:'Courier New',monospace;font-size:13px;color:var(--accent2);letter-spacing:2px}
+.modal-head .fclose{background:none;border:1px solid var(--line);color:var(--muted);border-radius:4px;font-family:'Courier New',monospace;font-size:12px;padding:6px 12px;cursor:pointer}
+.modal-head .fclose:hover{color:var(--ink);border-color:var(--accent)}
+.modal-art{border-radius:4px;overflow:hidden;line-height:0;background:#0d0d0d;border:1px solid var(--line)}
+.modal-art svg{width:100%;height:auto;display:block;transition:filter .35s}
+.modal.neg .modal-art svg{filter:invert(1) hue-rotate(180deg)}
+.modal-cap{font-family:'Courier New',monospace;font-size:13px;color:var(--muted);margin:14px 0 4px;line-height:1.7}
+.modal-member{font-family:'Courier New',monospace;font-size:12px;color:var(--accent2);letter-spacing:1px;margin-bottom:16px}
+.modal-actions{display:flex;gap:12px;flex-wrap:wrap}
+/* process */
+.process{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;border-top:3px solid var(--accent)}
+.step b{display:block;font-family:'Courier New',monospace;font-size:12px;color:var(--accent2);letter-spacing:2px;margin-bottom:6px}
+.step h3{font-size:16px;color:var(--ink);margin-bottom:6px}
+.step p{font-size:13px;color:var(--muted)}
+.room{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.room h3{font-size:18px;color:var(--ink);margin-bottom:10px}
+.room p{font-size:14px;color:var(--muted)}
+/* form */
+form{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px;max-width:640px}
+label{display:block;font-family:'Courier New',monospace;font-size:11px;color:var(--accent2);letter-spacing:2px;margin-bottom:6px}
+input,select{width:100%;background:#0d0d0d;border:1px solid var(--line);border-radius:4px;color:var(--ink);font-family:'Courier New',monospace;font-size:14px;padding:11px 12px;margin-bottom:18px}
+input:focus,select:focus{outline:none;border-color:var(--accent)}
+.form-msg{font-family:'Courier New',monospace;font-size:13px;color:var(--accent2);margin-top:14px;min-height:20px}
+/* footer */
+footer{border-top:2px solid var(--line);background:#101010;padding:36px 0 44px;margin-top:20px;position:relative;z-index:1}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{font-family:'Courier New',monospace;font-size:12px;color:var(--accent);letter-spacing:2px;margin-bottom:10px}
+footer p,footer li{font-size:13px;color:var(--muted);line-height:1.8}
+footer ul{list-style:none}
+.colophon{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-family:'Courier New',monospace;font-size:11px;color:#55504a;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media (max-width:900px){
+  .members{grid-template-columns:repeat(3,1fr)}
+  .sheet{grid-template-columns:repeat(3,1fr)}
+  .process{grid-template-columns:repeat(3,1fr)}
+  .room{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  nav{margin-left:0;gap:12px}
+  .members{grid-template-columns:repeat(2,1fr)}
+  .sheet{grid-template-columns:repeat(2,1fr);padding:0 26px}
+  .process{grid-template-columns:repeat(2,1fr)}
+  footer .wrap{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="vig" cx="50%" cy="45%" r="75%">
+      <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity=".55"/>
+    </radialGradient>
+    <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".6" fill="#fff" opacity=".05"/>
+      <circle cx="4" cy="4" r=".5" fill="#000" opacity=".12"/>
+    </pattern>
+  </defs>
+</svg>
+
+<header class="masthead">
+  <div class="wrap">
+    <div>
+      <div class="brand">The Darkroom<span class="dot">.</span></div>
+      <div class="brand-sub">TWELVE MEMBERS · ONE ROOM · ONE SHARED CONTACT SHEET · EST. 2016</div>
+    </div>
+    <nav>
+      <a href="#collective">Collective</a>
+      <a href="#sheet">Contact Sheet</a>
+      <a href="#darkroom">The Darkroom</a>
+      <a href="#join">Join</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Twelve members. One darkroom. <em>One shared contact sheet.</em></h1>
+    <p>The Darkroom is a photography collective in the old print works on Kiln Street. We share an enlarger, a timer, a red lamp, and a contact sheet that every member adds to. This is that sheet: twelve frames from the last month, printed exactly as they came off the film.</p>
+    <a class="cta" href="#sheet">Open the contact sheet</a>
+    <a class="cta ghost" href="#join">Join the collective</a>
+    <div class="hero-strip">
+      <div id="heroStrip"></div>
+      <div class="hero-cap"><span>CONTACT SHEET 24-C · DECEMBER 2026</span><span>ILFORD HP5 PLUS · D-76 1+1 · 20°C</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="collective">
+  <div class="wrap">
+    <h2><span class="no">01 · THE COLLECTIVE</span>Twelve pairs of hands</h2>
+    <p class="lede">The collective has run since 2016. Dues are £12 a month, which pays for chemistry, paper, and the rent on a room that smells permanently of acetic acid. Nobody is asked to be good. Everybody is asked to clean up.</p>
+    <div class="members" id="members"></div>
+  </div>
+</section>
+
+<section id="sheet">
+  <div class="wrap">
+    <h2><span class="no">02 · THE CONTACT SHEET</span>Twelve frames, one month</h2>
+    <p class="lede">Flip the sheet between positive and negative, open any frame to read its caption and the name of the member who shot it, and print the frames you want to keep. The tray at the bottom counts what you print.</p>
+    <div class="sheet-bar">
+      <label class="switch">
+        <input type="checkbox" id="negToggle" aria-label="Toggle negative view">
+        <span class="track"></span>
+        NEGATIVE
+      </label>
+      <span class="sheet-state" id="sheetState">VIEWING: POSITIVE · 12 FRAMES · HP5 PLUS</span>
+    </div>
+    <div class="sheet" id="sheet"></div>
+    <div class="tray">
+      <h3>THE PRINT TRAY · WHAT YOU ARE KEEPING</h3>
+      <div class="tray-list" id="trayList"></div>
+      <div class="tray-foot">
+        <span class="tray-count" id="trayCount">0 frames printed</span>
+        <button class="cta ghost" id="clearTray" style="margin-left:0">CLEAR TRAY</button>
+        <span class="tray-count" id="trayMsg"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="darkroom">
+  <div class="wrap">
+    <h2><span class="no">03 · THE DARKROOM</span>The process, honestly</h2>
+    <p class="lede">Everything below happens in the same order, every time, in a room lit by one red lamp. The chemistry is not precious. The timing is.</p>
+    <div class="process">
+      <article class="step"><b>STEP 1</b><h3>Develop</h3><p>D-76, one to one, nine minutes at 20°C. Agitate for the first thirty seconds, then five seconds every sixty.</p></article>
+      <article class="step"><b>STEP 2</b><h3>Stop</h3><p>Acetic acid, thirty seconds. The room goes from quiet to loud; the film stops being a film and becomes a negative.</p></article>
+      <article class="step"><b>STEP 3</b><h3>Fix</h3><p>Rapid fixer, two minutes, with agitation. This is the step people rush. Do not rush this step.</p></article>
+      <article class="step"><b>STEP 4</b><h3>Wash</h3><p>Ten minutes in running water, then a drop of Photo-Flo. The water does most of the work. You do the waiting.</p></article>
+      <article class="step"><b>STEP 5</b><h3>Dry</h3><p>Hung in the drying cabinet overnight. The prints you see on this page were dry by breakfast.</p></article>
+    </div>
+    <div class="room">
+      <div>
+        <h3>The room itself</h3>
+        <p>One enlarger, a 1962 Durst M605 with a condenser head and a cold light that hums. One timer with a mechanical bell. One red lamp, one safelight filter, and a developing tank older than most of the members. The floor is concrete and slopes, slightly, toward the drain. Everything is wet all the time. Nobody minds.</p>
+      </div>
+      <div>
+        <h3>The shared sheet</h3>
+        <p>Every member pins one contact sheet a month to the wall by the door. When the wall is full, the oldest sheets are boxed and archived in the cellar, where the collective's records live next to a shelf of back issues of the local paper. The sheet on this page is December's. It will be boxed in January.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <h2><span class="no">04 · JOIN</span>Put your name on the door</h2>
+    <p class="lede">Dues are £12 a month. You get a key, a shelf for your chemistry, and a turn on the enlarger. Tell us a little about yourself; the collective reads every application on Thursday night.</p>
+    <form id="joinForm" novalidate>
+      <label for="jname">FULL NAME</label>
+      <input id="jname" type="text" autocomplete="name">
+      <label for="jemail">EMAIL</label>
+      <input id="jemail" type="email" autocomplete="email">
+      <label for="jexp">EXPERIENCE</label>
+      <select id="jexp">
+        <option>First darkroom — I have never developed film</option>
+        <option>Some experience — I have shot and scanned</option>
+        <option>I have my own enlarger and opinions</option>
+      </select>
+      <label for="jsession">PREFERRED SESSION</label>
+      <select id="jsession">
+        <option>Thursday night, 19:00–22:00</option>
+        <option>Saturday morning, 10:00–13:00</option>
+        <option>Sunday afternoon, 14:00–17:00</option>
+      </select>
+      <button class="cta" type="submit">SUBMIT APPLICATION</button>
+      <p class="form-msg" id="formMsg"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>THE DARKROOM</h4>
+      <p>The Old Print Works, 4 Kiln Street<br>Open: Thu 19:00–22:00 · Sat 10:00–13:00 · Sun 14:00–17:00<br>Dues: £12/month · Chemistry included<br>Red lamp on at all times</p>
+    </div>
+    <div>
+      <h4>THE SHEET</h4>
+      <ul>
+        <li>Sheet 24-C — December 2026</li>
+        <li>12 frames · HP5 Plus · D-76 1+1</li>
+        <li>Printed 8×10, fiber paper</li>
+        <li>Archived: January, in the cellar</li>
+      </ul>
+    </div>
+    <div>
+      <h4>HOUSE RULES</h4>
+      <ul>
+        <li>Agitate. Do not rush the fixer.</li>
+        <li>Wipe the wet bench.</li>
+        <li>Label your prints before you hang them.</li>
+        <li>Nobody touches the Durst without asking.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="colophon">
+      <span>© 2026 The Darkroom Collective. All frames are drawn in SVG; no film was harmed.</span>
+      <span>SET IN GEORGIA &amp; COURIER NEW · SAFE LIGHT: RED</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Frame viewer">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <span class="fnum" id="mNum"></span>
+      <button class="fclose" id="mClose">CLOSE ✕</button>
+    </div>
+    <div class="modal-art" id="mArt"></div>
+    <p class="modal-cap" id="mCap"></p>
+    <p class="modal-member" id="mMember"></p>
+    <div class="modal-actions">
+      <button class="cta" id="mPrint">PRINT THIS FRAME</button>
+      <button class="cta ghost" id="mClose2" style="margin-left:0">BACK TO SHEET</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var members=[
+  {n:"Vera Lindqvist",r:"THE PRINTER",d:"Thirty years at the enlarger. She can read a negative by its smell."},
+  {n:"Marcus Adeyemi",r:"NIGHT STREETS",d:"Shoots the city between midnight and four, on foot, in the rain."},
+  {n:"Ingrid Halvorsen",r:"PORTRAITS",d:"One lens, one window, one hour per sitter. Nobody looks away."},
+  {n:"Joseph Okonkwo",r:"THE ROOM",d:"Keeps the chemistry, the timer, and the temper of the Durst."},
+  {n:"Mireille Fontaine",r:"STILL LIFE",d:"Pears, hands, tablecloths, and the light at four in the afternoon."},
+  {n:"Dmitri Sokolov",r:"ARCHITECTURE",d:"Buildings as portraits. He has photographed the same bridge eleven times."},
+  {n:"Aoife Brennan",r:"THE COAST",d:"Tide tables and a waterproof coat. The sea does the rest."},
+  {n:"Samuel Whitaker",r:"DOCUMENTARY",d:"The market, the yard, the last shift. He stays until the story is tired."},
+  {n:"Nadia Rahim",r:"HANDS",d:"A study of hands at work: dough, rope, wire, and one piano."},
+  {n:"Peter Zawadzki",r:"THE POOL",d:"The leisure centre on Lidice Street, every Monday at closing."},
+  {n:"Hana Kobayashi",r:"PLANTS",d:"Windowsills and allotments. She waits for the light, not the other way round."},
+  {n:"Ellis Morgan",r:"APPRENTICE",d:"Here since March. Has not yet touched the fixer without supervision."}
+];
+var frames=[
+  {num:"01A",title:"The Lamplight",scene:0,member:"Marcus Adeyemi",cap:"Ropery Lane, 01:12. The lamp has been out since October; the one behind it has not. HP5 Plus, 1/15, f/2."},
+  {num:"02A",title:"Kitchen Window, 6am",scene:1,member:"Hana Kobayashi",cap:"The allotment hut before the light. Steam on the inside of the glass; the kettle is already on. 1/60, f/2.8."},
+  {num:"03A",title:"The Cat on the Wall",scene:2,member:"Samuel Whitaker",cap:"The wall on Kiln Street, eleven past midnight. He was counting the same thing as me. 1/30, f/2."},
+  {num:"04A",title:"Bicycle Against the Wall",scene:3,member:"Dmitri Sokolov",cap:"Outside the print works, Tuesday. The lock is older than the bicycle, which is older than the wall. 1/125, f/8."},
+  {num:"05A",title:"The Piano, Rehearsal",scene:4,member:"Nadia Rahim",cap:"The school hall on Bridge Street, 17:40. Practice, not a performance; the hands are the point. 1/60, f/2.8."},
+  {num:"06A",title:"The Cup",scene:5,member:"Mireille Fontaine",cap:"The counter at Bakfabrikken, four in the morning. The cup is the only thing that has decided to be still. 1/15, f/2."},
+  {num:"07A",title:"Stairs to the Pool",scene:6,member:"Peter Zawadzki",cap:"The leisure centre on Lidice Street, closing time. The light at the bottom is the only light. 1/30, f/4."},
+  {num:"08A",title:"The Boat, Empty",scene:7,member:"Aoife Brennan",cap:"The harbour at low water. The tide is out and the boat is telling you so. 1/125, f/8."},
+  {num:"09A",title:"The Tree in Winter",scene:8,member:"Ingrid Halvorsen",cap:"The grove after the storm, eleven in the morning. The birds came back before the leaves did. 1/250, f/8."},
+  {num:"10A",title:"Telephone Box",scene:9,member:"Ellis Morgan",cap:"The last box on Harbour Road. It has not had a phone in it since 2019; it is still doing its job. 1/60, f/5.6."},
+  {num:"11A",title:"The Market Stall",scene:10,member:"Samuel Whitaker",cap:"Borough Market, six in the morning, the hour the stall belongs to. 1/60, f/2.8."},
+  {num:"12A",title:"Moon over the Estuary",scene:11,member:"Aoife Brennan",cap:"The Sound, three in the morning, from the ferry deck. The reflection is longer than the moon. 1/15, f/2."}
+];
+/* ---------- scene drawing ---------- */
+function scene(i){
+  var s='';
+  if(i===0){ /* lamplight */
+    s+='<rect width="300" height="220" fill="#1e1e1e"/>';
+    s+='<circle cx="210" cy="66" r="30" fill="#f0e9d8" opacity=".85"/>';
+    s+='<circle cx="210" cy="66" r="14" fill="#fff" opacity=".9"/>';
+    s+='<rect x="206" y="76" width="8" height="112" fill="#3a3a3a"/>';
+    s+='<rect x="196" y="186" width="28" height="6" fill="#3a3a3a"/>';
+    s+='<path d="M0 196 h300" stroke="#4a4a4a" stroke-width="2"/>';
+    s+='<ellipse cx="92" cy="168" rx="13" ry="25" fill="#0d0d0d"/>';
+    s+='<circle cx="92" cy="136" r="9" fill="#0d0d0d"/>';
+  }else if(i===1){ /* window */
+    s+='<rect width="300" height="220" fill="#1a1a1a"/>';
+    s+='<rect x="60" y="28" width="180" height="142" fill="#c0c5cc" opacity=".85"/>';
+    s+='<path d="M90 120 q10 -24 0 -46 M150 128 q12 -30 0 -58 M210 120 q10 -24 0 -46" stroke="#8a8578" stroke-width="3" fill="none" opacity=".5"/>';
+    s+='<rect x="60" y="28" width="180" height="142" fill="none" stroke="#0d0d0d" stroke-width="8"/>';
+    s+='<line x1="150" y1="28" x2="150" y2="170" stroke="#0d0d0d" stroke-width="6"/>';
+    s+='<line x1="60" y1="99" x2="240" y2="99" stroke="#0d0d0d" stroke-width="6"/>';
+    s+='<rect x="0" y="170" width="300" height="50" fill="#2a2a2a"/>';
+    s+='<ellipse cx="150" cy="164" rx="46" ry="7" fill="#3a3a3a"/>';
+  }else if(i===2){ /* cat */
+    s+='<rect width="300" height="220" fill="#1c1c1c"/>';
+    s+='<circle cx="244" cy="48" r="22" fill="#e8e0cc" opacity=".8"/>';
+    s+='<rect x="0" y="150" width="300" height="70" fill="#2a2a2a"/>';
+    s+='<rect x="0" y="145" width="300" height="6" fill="#3a3a3a"/>';
+    s+='<ellipse cx="150" cy="118" rx="46" ry="24" fill="#0d0d0d"/>';
+    s+='<circle cx="196" cy="102" r="16" fill="#0d0d0d"/>';
+    s+='<path d="M186 90 l-6 -14 12 6z" fill="#0d0d0d"/>';
+    s+='<path d="M206 90 l6 -14 -12 6z" fill="#0d0d0d"/>';
+    s+='<path d="M106 118 q-32 -10 -28 -42" stroke="#0d0d0d" stroke-width="8" fill="none"/>';
+    s+='<circle cx="192" cy="100" r="2.5" fill="#e8d8a8"/>';
+  }else if(i===3){ /* bicycle */
+    s+='<rect width="300" height="220" fill="#202020"/>';
+    s+='<path d="M0 60 h300 M0 100 h300 M0 140 h300 M60 20 v40 M160 20 v40 M260 20 v40 M110 60 v40 M210 60 v40 M60 100 v40 M160 100 v40 M260 100 v40" stroke="#2e2e2e" stroke-width="2"/>';
+    s+='<rect x="0" y="170" width="300" height="50" fill="#2a2a2a"/>';
+    s+='<circle cx="90" cy="148" r="34" fill="none" stroke="#c0c5cc" stroke-width="4"/>';
+    s+='<circle cx="210" cy="148" r="34" fill="none" stroke="#c0c5cc" stroke-width="4"/>';
+    s+='<path d="M90 148 L140 88 L210 148 M140 88 L118 148 M118 148 L90 148 M140 88 L162 88" stroke="#c0c5cc" stroke-width="4" fill="none"/>';
+    s+='<circle cx="140" cy="88" r="6" fill="#c0c5cc"/>';
+    s+='<line x1="210" y1="148" x2="198" y2="78" stroke="#c0c5cc" stroke-width="4"/>';
+    s+='<line x1="190" y1="78" x2="212" y2="78" stroke="#c0c5cc" stroke-width="4"/>';
+  }else if(i===4){ /* piano */
+    s+='<rect width="300" height="220" fill="#1a1a1a"/>';
+    s+='<rect x="40" y="112" width="220" height="76" fill="#2a2a2a"/>';
+    s+='<rect x="40" y="102" width="220" height="12" fill="#3a3a3a"/>';
+    for(var k=0;k<16;k++){s+='<rect x="'+(50+k*13.4)+'" y="124" width="12" height="42" fill="#e8e0cc" stroke="#0d0d0d" stroke-width="1"/>';}
+    var blacks=[1,2,4,5,6,8,9,11,12,13,15];
+    for(var b2=0;b2<blacks.length;b2++){var bx=50+blacks[b2]*13.4;s+='<rect x="'+(bx-3)+'" y="124" width="7" height="26" fill="#0d0d0d"/>';}
+    s+='<rect x="40" y="166" width="220" height="22" fill="#202020"/>';
+  }else if(i===5){ /* cup */
+    s+='<rect width="300" height="220" fill="#222222"/>';
+    s+='<rect x="0" y="150" width="300" height="70" fill="#2a2a2a"/>';
+    s+='<ellipse cx="150" cy="150" rx="72" ry="10" fill="#3a3a3a"/>';
+    s+='<path d="M112 92 L188 92 L182 132 Q150 152 118 132 Z" fill="#e8e0cc"/>';
+    s+='<path d="M188 98 q32 6 0 32" stroke="#e8e0cc" stroke-width="6" fill="none"/>';
+    s+='<path d="M136 84 q-8 -16 2 -30 M162 84 q8 -16 -2 -30" stroke="#c0c5cc" stroke-width="3" fill="none" opacity=".45"/>';
+  }else if(i===6){ /* stairs */
+    s+='<rect width="300" height="220" fill="#181818"/>';
+    for(var st=0;st<6;st++){s+='<rect x="'+(14+st*46)+'" y="'+(36+st*25)+'" width="46" height="25" fill="#2e2e2e" stroke="#444" stroke-width="1"/>';}
+    s+='<line x1="20" y1="28" x2="300" y2="172" stroke="#c0c5cc" stroke-width="3"/>';
+    for(var v=0;v<6;v++){s+='<line x1="'+(30+v*46)+'" y1="'+(36+v*25)+'" x2="'+(30+v*46)+'" y2="'+(12+v*25)+'" stroke="#8a8578" stroke-width="2"/>';}
+    s+='<circle cx="262" cy="192" r="16" fill="#f0e9d8" opacity=".7"/>';
+  }else if(i===7){ /* boat */
+    s+='<rect width="300" height="220" fill="#1a1a1a"/>';
+    s+='<rect x="0" y="130" width="300" height="90" fill="#20262a"/>';
+    for(var w=0;w<5;w++){s+='<path d="M0 '+(142+w*16)+' q30 -6 60 0 t60 0 t60 0 t60 0 t60 0" stroke="#3a464e" stroke-width="1.5" fill="none" opacity=".7"/>';}
+    s+='<path d="M60 130 L240 130 L210 166 L90 166 Z" fill="#2a2a2a" stroke="#c0c5cc" stroke-width="3"/>';
+    s+='<line x1="150" y1="130" x2="150" y2="58" stroke="#c0c5cc" stroke-width="3"/>';
+    s+='<path d="M150 62 L150 122 L104 122 Z" fill="#3a3a3a"/>';
+    s+='<line x1="96" y1="150" x2="60" y2="112" stroke="#8a8578" stroke-width="3"/>';
+    s+='<line x1="204" y1="150" x2="240" y2="112" stroke="#8a8578" stroke-width="3"/>';
+  }else if(i===8){ /* tree */
+    s+='<rect width="300" height="220" fill="#1c1c1c"/>';
+    s+='<rect x="0" y="170" width="300" height="50" fill="#262626"/>';
+    s+='<path d="M146 170 L150 84 L154 170 Z" fill="#0d0d0d"/>';
+    s+='<path d="M150 84 L150 60 M150 66 L120 44 M150 66 L182 42 M150 78 L112 66 M150 78 L190 64 M120 44 L104 30 M182 42 L200 28 M112 66 L96 58 M190 64 L208 56" stroke="#0d0d0d" stroke-width="4" fill="none"/>';
+    s+='<path d="M70 120 q4 -6 8 0 M230 100 q4 -6 8 0 M210 130 q4 -6 8 0" stroke="#c0c5cc" stroke-width="2" fill="none"/>';
+    s+='<path d="M0 170 h300" stroke="#3a3a3a" stroke-width="2"/>';
+  }else if(i===9){ /* telephone box */
+    s+='<rect width="300" height="220" fill="#1a1a1a"/>';
+    s+='<rect x="90" y="26" width="120" height="166" fill="#2a2a2a" stroke="#c0c5cc" stroke-width="3"/>';
+    s+='<rect x="100" y="36" width="100" height="22" fill="#8a2f2b"/>';
+    s+='<text x="150" y="52" text-anchor="middle" font-size="11" fill="#f0e9d8" font-family="Courier New,monospace" letter-spacing="1">TELEPHONE</text>';
+    s+='<line x1="100" y1="70" x2="200" y2="70" stroke="#c0c5cc" stroke-width="2"/>';
+    s+='<line x1="100" y1="110" x2="200" y2="110" stroke="#c0c5cc" stroke-width="2"/>';
+    s+='<line x1="100" y1="150" x2="200" y2="150" stroke="#c0c5cc" stroke-width="2"/>';
+    s+='<line x1="133" y1="70" x2="133" y2="192" stroke="#c0c5cc" stroke-width="2"/>';
+    s+='<line x1="167" y1="70" x2="167" y2="192" stroke="#c0c5cc" stroke-width="2"/>';
+    s+='<rect x="0" y="192" width="300" height="28" fill="#262626"/>';
+  }else if(i===10){ /* market stall */
+    s+='<rect width="300" height="220" fill="#202020"/>';
+    for(var a=0;a<8;a++){s+='<rect x="'+(a*37.5)+'" y="24" width="37.5" height="34" fill="'+(a%2?'#e8e0cc':'#8a2f2b')+'"/>';}
+    s+='<path d="M0 58 q18 14 37.5 0 q18 14 37.5 0 q18 14 37.5 0 q18 14 37.5 0 q18 14 37.5 0 q18 14 37.5 0 q18 14 37.5 0 q18 14 37.5 0" fill="#2a2a2a"/>';
+    s+='<rect x="30" y="120" width="240" height="60" fill="#2a2a2a" stroke="#3a3a3a" stroke-width="2"/>';
+    s+='<rect x="46" y="96" width="60" height="26" fill="#3a3a3a"/>';
+    s+='<rect x="120" y="96" width="60" height="26" fill="#3a3a3a"/>';
+    s+='<rect x="194" y="96" width="60" height="26" fill="#3a3a3a"/>';
+    var fruit=['#b5342c','#c98a2d','#7a9a5c'];
+    for(var fr=0;fr<3;fr++){for(var fc=0;fc<4;fc++){s+='<circle cx="'+(60+fr*74+fc*12)+'" cy="'+(104-(fc%2)*6)+'" r="7" fill="'+fruit[fr]+'"/>';}}
+    s+='<rect x="0" y="180" width="300" height="40" fill="#262626"/>';
+  }else{ /* moon estuary */
+    s+='<rect width="300" height="220" fill="#161616"/>';
+    s+='<circle cx="220" cy="58" r="26" fill="#e8e0cc" opacity=".9"/>';
+    s+='<circle cx="212" cy="52" r="5" fill="#c0c5cc" opacity=".5"/>';
+    s+='<circle cx="228" cy="66" r="3" fill="#c0c5cc" opacity=".5"/>';
+    s+='<rect x="0" y="140" width="300" height="80" fill="#1e2226"/>';
+    s+='<line x1="0" y1="140" x2="300" y2="140" stroke="#3a464e" stroke-width="2"/>';
+    for(var ml=0;ml<6;ml++){s+='<line x1="'+(200+ml*8)+'" y1="'+(150+ml*12)+'" x2="'+(240-ml*8)+'" y2="'+(150+ml*12)+'" stroke="#e8e0cc" stroke-width="2" opacity="'+(0.5-ml*0.07).toFixed(2)+'"/>';}
+    s+='<path d="M0 170 q40 -5 80 0 t80 0 t80 0 t80 0" stroke="#2e363c" stroke-width="1.5" fill="none"/>';
+  }
+  return s;
+}
+function frameSVG(f){
+  return '<svg viewBox="0 0 300 220" role="img" aria-label="'+f.title+'" style="width:100%;height:auto;display:block">'+
+    scene(f.scene)+
+    '<rect width="300" height="220" fill="url(#vig)"/>'+
+    '<rect width="300" height="220" fill="url(#grain)"/>'+
+    '<rect x="1" y="1" width="298" height="218" fill="none" stroke="#000" stroke-opacity=".5"/>'+
+    '</svg>';
+}
+/* ---------- hero strip ---------- */
+(function(){
+  var W=900,H=150,fw=196,fh=112,gap=12,y=19;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="Contact sheet film strip">';
+  s+='<rect width="'+W+'" height="'+H+'" fill="#0d0d0d"/>';
+  for(var hx=10;hx<W-10;hx+=26){s+='<rect x="'+hx+'" y="6" width="14" height="9" rx="2" fill="#141414"/>'+'<rect x="'+hx+'" y="'+(H-15)+'" width="14" height="9" rx="2" fill="#141414"/>';}
+  for(var i=0;i<4;i++){
+    var x=14+i*(fw+gap);
+    s+='<rect x="'+x+'" y="'+y+'" width="'+fw+'" height="'+fh+'" fill="#1e1e1e" stroke="#2c2c2c"/>';
+    s+='<svg x="'+(x+4)+'" y="'+(y+4)+'" width="'+(fw-8)+'" height="'+(fh-8)+'" viewBox="0 0 300 220">'+scene(i)+'<rect width="300" height="220" fill="url(#vig)"/></svg>';
+    s+='<text x="'+(x+6)+'" y="'+(y+fh+16)+'" fill="#8a8578" font-family="Courier New,monospace" font-size="11" letter-spacing="1">'+frames[i].num+' · '+frames[i].title.toUpperCase()+'</text>';
+  }
+  s+='</svg>';
+  $('#heroStrip').innerHTML=s;
+})();
+/* ---------- members ---------- */
+var mem=$('#members');
+members.forEach(function(m){
+  var d=document.createElement('article');d.className='member';
+  d.innerHTML='<b>'+m.n+'</b><span>'+m.r+'</span><p>'+m.d+'</p>';
+  mem.appendChild(d);
+});
+/* ---------- sheet ---------- */
+var sheet=$('#sheet'),negToggle=$('#negToggle'),sheetState=$('#sheetState'),modal=$('#modal');
+frames.forEach(function(f,i){
+  var d=document.createElement('button');d.className='frame';d.setAttribute('aria-label','Open frame '+f.num+', '+f.title);
+  d.innerHTML='<span class="art">'+frameSVG(f)+'</span><span class="cap"><b>'+f.num+'</b><span>'+f.title+'</span></span>';
+  d.addEventListener('click',function(){openFrame(i);});
+  sheet.appendChild(d);
+});
+negToggle.addEventListener('change',function(){
+  sheet.classList.toggle('neg',this.checked);
+  modal.classList.toggle('neg',this.checked);
+  sheetState.textContent='VIEWING: '+(this.checked?'NEGATIVE':'POSITIVE')+' · 12 FRAMES · HP5 PLUS';
+});
+/* ---------- modal ---------- */
+var current=0;
+function openFrame(i){
+  current=i;var f=frames[i];
+  $('#mNum').textContent='FRAME '+f.num+' · SHEET 24-C';
+  $('#mArt').innerHTML=frameSVG(f);
+  $('#mCap').textContent=f.cap;
+  $('#mMember').textContent='SHOT BY '+f.member.toUpperCase();
+  modal.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){modal.classList.remove('open');document.body.style.overflow='';}
+$('#mClose').addEventListener('click',closeModal);
+$('#mClose2').addEventListener('click',closeModal);
+modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+/* ---------- tray ---------- */
+var tray=[],trayList=$('#trayList'),trayCount=$('#trayCount'),trayMsg=$('#trayMsg');
+function renderTray(){
+  trayList.innerHTML='';
+  if(tray.length===0){
+    trayList.innerHTML='<span class="tray-empty">Nothing printed yet. Open a frame and press PRINT.</span>';
+  }else{
+    tray.forEach(function(idx){
+      var f=frames[idx];
+      var c=document.createElement('span');c.className='tray-chip';
+      c.innerHTML='<b>'+f.num+'</b> '+f.title;
+      var x=document.createElement('button');x.textContent='×';x.setAttribute('aria-label','Remove '+f.title+' from tray');
+      x.addEventListener('click',function(){tray=tray.filter(function(t){return t!==idx;});renderTray();trayMsg.textContent='';});
+      c.appendChild(x);trayList.appendChild(c);
+    });
+  }
+  trayCount.textContent=tray.length+' frame'+(tray.length===1?'':'s')+' printed';
+}
+$('#mPrint').addEventListener('click',function(){
+  if(tray.indexOf(current)===-1){tray.push(current);trayMsg.textContent=frames[current].num+' added to the tray.';}
+  else{trayMsg.textContent=frames[current].num+' is already in the tray.';}
+  renderTray();
+});
+$('#clearTray').addEventListener('click',function(){tray=[];renderTray();trayMsg.textContent='Tray cleared.';});
+/* ---------- join form ---------- */
+$('#joinForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=$('#jname').value.trim(),email=$('#jemail').value.trim(),exp=$('#jexp').value,sess=$('#jsession').value,msg=$('#formMsg');
+  if(name.length<2){msg.textContent='We need a name for the door. Two letters at least.';return;}
+  if(email.indexOf('@')<1){msg.textContent='That email will not reach you. Check it and try again.';return;}
+  msg.textContent='Application received, '+name+'. '+sess+', '+exp.toLowerCase()+' — the collective reads applications on Thursday. Watch your inbox.';
+  this.reset();
+});
+renderTray();
+})();
+</script>
+</body>
+</html>

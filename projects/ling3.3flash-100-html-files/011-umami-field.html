@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umami Field — Forage &amp; Feast in the Black Forest</title>
+<style>
+:root{
+  --base:#1e2d1f; --panel:#273a29; --panel2:#2f4531; --ink:#ece4cf; --muted:#9aa88c;
+  --accent:#c98a2d; --moss:#5a6b4f; --line:#3a5240; --bad:#b5482c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--base); color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif;
+  line-height:1.7; overflow-x:clip;
+}
+svg{display:block;max-width:100%;height:auto}
+svg text{font-family:'Courier New',Courier,monospace}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+a{color:var(--accent)}
+.masthead{border-bottom:1px solid var(--line);background:var(--base)}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 26px;padding-top:18px;padding-bottom:14px}
+.brand{font-size:1.5rem;font-weight:bold;letter-spacing:.5px;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--accent)}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-left:auto}
+nav a{font-family:'Courier New',Courier,monospace;font-size:.82rem;color:var(--muted);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+.hero{padding:74px 0 60px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,6vw,4.1rem);line-height:1.04;font-weight:normal;letter-spacing:-.5px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero .sub{margin-top:22px;max-width:46ch;color:var(--muted);font-size:1.06rem}
+.hero .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-block;font-family:'Courier New',Courier,monospace;font-size:.9rem;
+  background:var(--accent);color:#1e2d1f;border:1px solid var(--accent);
+  padding:12px 22px;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn:hover{background:#daa04a}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.heroFig{position:relative}
+.heroFig .cap{font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--muted);margin-top:10px;text-align:center}
+.spin{transform-origin:180px 180px;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+section{padding:84px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:normal;line-height:1.15;margin-bottom:14px}
+h2 .no{font-family:'Courier New',Courier,monospace;font-size:.85rem;color:var(--accent);display:block;margin-bottom:8px}
+.lede{color:var(--muted);max-width:62ch;margin-bottom:34px}
+.prose p{margin-bottom:18px;max-width:66ch}
+.prose p:last-child{margin-bottom:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:34px}
+.facts div{background:var(--panel);padding:14px 16px}
+.facts dt{font-family:'Courier New',Courier,monospace;font-size:.7rem;color:var(--accent);margin-bottom:4px}
+.facts dd{font-size:.92rem;color:var(--ink)}
+.menuList{list-style:none;max-width:640px}
+.menuList li{display:flex;align-items:baseline;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.menuList .dish{font-size:1.02rem}
+.menuList .dots{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-4px)}
+.menuList .price{font-family:'Courier New',Courier,monospace;color:var(--accent);white-space:nowrap}
+.menuNote{margin-top:22px;font-family:'Courier New',Courier,monospace;font-size:.82rem;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card .plate{background:var(--base);border:1px solid var(--line);border-radius:2px;padding:10px}
+.card h3{font-size:1.12rem;font-weight:normal}
+.card .latin{font-style:italic;color:var(--muted);font-size:.92rem}
+.card .meta{font-family:'Courier New',Courier,monospace;font-size:.74rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card .note{font-size:.88rem;color:var(--muted);flex:1}
+.tag{font-family:'Courier New',Courier,monospace;font-size:.68rem;padding:3px 8px;border-radius:2px;align-self:flex-start;border:1px solid}
+.tag.edible{color:#b8c9a0;border-color:var(--moss);background:rgba(90,107,79,.25)}
+.tag.lookalike{color:var(--accent);border-color:var(--accent);background:rgba(201,138,45,.14)}
+.tag.inedible{color:#e0a090;border-color:var(--bad);background:rgba(181,72,44,.18)}
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.guide form{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:22px}
+.field{margin-bottom:16px}
+.field label{display:block;font-family:'Courier New',Courier,monospace;font-size:.74rem;color:var(--accent);margin-bottom:6px}
+select,input[type=text],input[type=date],input[type=number],textarea{
+  width:100%;background:var(--base);color:var(--ink);border:1px solid var(--line);
+  border-radius:2px;padding:10px 12px;font-family:'Courier New',Courier,monospace;font-size:.9rem}
+select:focus,input:focus,textarea:focus{outline:1px solid var(--accent);border-color:var(--accent)}
+#idOut{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:22px;min-height:220px}
+#idOut .empty{color:var(--muted);font-style:italic}
+.match{border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--base);padding:14px 16px;margin-bottom:12px;border-radius:2px}
+.match .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.match h4{font-size:1.05rem;font-weight:normal}
+.match .lat{font-style:italic;color:var(--muted);font-size:.86rem}
+.match .conf{font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--accent)}
+.bar{height:5px;background:var(--line);border-radius:3px;margin:8px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.match p{font-size:.86rem;color:var(--muted)}
+.match .tag{margin-top:8px}
+.idSummary{font-family:'Courier New',Courier,monospace;font-size:.74rem;color:var(--muted);margin-bottom:14px}
+.seasonGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.month{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:12px 12px 14px}
+.month .m{font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--accent);margin-bottom:8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.month ul{list-style:none}
+.month li{font-size:.78rem;color:var(--muted);padding:2px 0;line-height:1.35}
+form.book{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:26px;max-width:560px}
+form.book .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.formNote{font-size:.8rem;color:var(--muted);margin-top:14px;font-style:italic}
+.confirm{margin-top:18px;background:var(--base);border:1px solid var(--accent);border-radius:3px;padding:18px;display:none}
+.confirm.show{display:block}
+.confirm h4{color:var(--accent);font-weight:normal;margin-bottom:8px}
+.confirm p{font-size:.9rem;color:var(--muted)}
+.confirm .ref{font-family:'Courier New',Courier,monospace;color:var(--ink);font-size:1.05rem}
+footer{padding:44px 0 60px;font-size:.85rem;color:var(--muted)}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr;gap:26px}
+footer .colophon{font-family:'Courier New',Courier,monospace;font-size:.72rem;line-height:1.8}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .heroFig{max-width:340px;margin:0 auto}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .guide{grid-template-columns:1fr}
+  .seasonGrid{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:560px){
+  section{padding:60px 0}
+  .cards{grid-template-columns:1fr}
+  .seasonGrid{grid-template-columns:repeat(3,1fr)}
+  form.book .row{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr}
+  nav{margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top">Umami <span>Field</span></a>
+    <nav>
+      <a href="#forage">The Forage</a>
+      <a href="#table">The Table</a>
+      <a href="#guide">The Guide</a>
+      <a href="#season">The Season</a>
+      <a href="#book">Book</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>The forest is <em>the pantry.</em></h1>
+      <p class="sub">A morning forage and an evening table in the Black Forest. We walk the ridge above Bernau at first light, identify everything on site, and cook what we carry back at dusk.</p>
+      <div class="cta">
+        <a class="btn" href="#book">Book a forage</a>
+        <a class="btn ghost" href="#guide">Name a mushroom</a>
+      </div>
+    </div>
+    <figure class="heroFig">
+      <svg viewBox="0 0 360 360" role="img" aria-label="A porcini drawn in field-guide style inside a spore print ring">
+        <defs>
+          <radialGradient id="sporeGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#c98a2d" stop-opacity=".16"/>
+            <stop offset="100%" stop-color="#c98a2d" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="180" cy="180" r="158" fill="url(#sporeGlow)"/>
+        <g class="spin" fill="none" stroke="#c98a2d" stroke-opacity=".55">
+          <circle cx="180" cy="180" r="150" stroke-dasharray="2 7"/>
+          <circle cx="180" cy="180" r="128" stroke-dasharray="1 9"/>
+          <circle cx="180" cy="180" r="106" stroke-dasharray="3 8"/>
+        </g>
+        <g>
+          <path d="M70 192 Q180 62 290 192 Q180 238 70 192 Z" fill="#8a5a2d"/>
+          <path d="M70 192 Q180 62 290 192" fill="none" stroke="#c98a2d" stroke-width="2"/>
+          <g stroke="#4a2f16" stroke-width="1.3" opacity=".75">
+            <line x1="96" y1="200" x2="264" y2="200"/>
+            <line x1="112" y1="208" x2="248" y2="208"/>
+            <line x1="132" y1="215" x2="228" y2="215"/>
+            <line x1="156" y1="221" x2="204" y2="221"/>
+          </g>
+          <path d="M158 206 Q150 282 163 302 L197 302 Q210 282 202 206 Z" fill="#e8dcc0"/>
+          <path d="M163 302 Q180 314 197 302 Z" fill="#d8c8a8"/>
+          <path d="M170 214 Q166 260 172 292" fill="none" stroke="#c9b890" stroke-width="2"/>
+        </g>
+        <text x="180" y="345" text-anchor="middle" font-size="10" fill="#9aa88c">spore print 1:1 · plate 07</text>
+      </svg>
+      <figcaption class="cap">Field plate 07 — Boletus edulis, drawn at the basket's edge, 08:20.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="forage">
+  <div class="wrap">
+    <h2><span class="no">01 / The morning</span>The Forage</h2>
+    <p class="lede">Four hours, six kilometres, twelve baskets. The walk is slow on purpose.</p>
+    <div class="prose">
+      <p>We meet at the Waldgasthaus at 07:45 — twelve guests, one guide, and a stack of wicker baskets by the door. Mara Kessler has walked this ridge above Bernau for nineteen years, first as a cook in Freiburg, now as a certified Waldpfadführerin. She reads the forest in layers: beech leaf litter for porcini, moss lines for chanterelles, fallen spruce for oyster clusters.</p>
+      <p>Every specimen is cut, never pulled, and every cut is logged in the day's ledger with a time, a grid reference and a name. If you cannot name it, you do not pick it. If you are unsure, you carry it back to the table and the guide decides. Nothing is guessed at.</p>
+      <p>Back at the house, what we cannot identify goes to the forest floor. What we can identify goes to the kitchen. In four hours the morning's walk becomes the evening's first course — the same basket, the same hands, one short road between the moss and the plate.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Meet</dt><dd>07:45, Waldgasthaus Bernau</dd></div>
+      <div><dt>Walk</dt><dd>4 hours · 6 km · easy pace</dd></div>
+      <div><dt>Kit</dt><dd>Baskets, knives, field plates</dd></div>
+      <div><dt>Price</dt><dd>€120 per guest, table included</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="table">
+  <div class="wrap">
+    <h2><span class="no">02 / The evening</span>The Table</h2>
+    <p class="lede">Five courses from the morning's basket. The full table is €58; the wine pairing from Baden is €24.</p>
+    <ul class="menuList">
+      <li><span class="dish">Sourdough, whipped lard, porcini salt</span><span class="dots"></span><span class="price">€6</span></li>
+      <li><span class="dish">Chanterelle velouté, thyme oil, rye crumb</span><span class="dots"></span><span class="price">€14</span></li>
+      <li><span class="dish">Ember-roasted celeriac, hazelnut, sage</span><span class="dots"></span><span class="price">€18</span></li>
+      <li><span class="dish">Pan-fried trout, brown butter, sorrel</span><span class="dots"></span><span class="price">€24</span></li>
+      <li><span class="dish">Meadow honey ice, buckwheat tuile</span><span class="dots"></span><span class="price">€9</span></li>
+    </ul>
+    <p class="menuNote">Full table €58 · pairing €24 · vegetarian table €48 · served 19:00, Thursday to Sunday. Nothing is added that the forest did not grow.</p>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrap">
+    <h2><span class="no">03 / The identification</span>The Guide</h2>
+    <p class="lede">Twelve species from the ridge, in the database. Choose what you see; the guide names it and tells you whether it goes in the basket.</p>
+    <div class="guide">
+      <form id="idForm">
+        <div class="field">
+          <label for="capSel">Cap shape</label>
+          <select id="capSel">
+            <option value="convex">Convex — a dome, like a bun</option>
+            <option value="flat">Flat — level, like a shelf</option>
+            <option value="funnel">Funnel — dipped, like a trumpet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="gillSel">Gill colour</label>
+          <select id="gillSel">
+            <option value="white">White</option>
+            <option value="cream">Cream</option>
+            <option value="pink">Pink</option>
+            <option value="brown">Brown</option>
+            <option value="black">Black</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sporeSel">Spore print</label>
+          <select id="sporeSel">
+            <option value="white">White</option>
+            <option value="brown">Brown</option>
+            <option value="black">Black</option>
+            <option value="rust">Rust</option>
+          </select>
+        </div>
+        <button class="btn" type="submit">Identify</button>
+        <p class="formNote">The guide is a teaching tool, not a guarantee. When in doubt, leave it on the forest floor.</p>
+      </form>
+      <div id="idOut" aria-live="polite">
+        <p class="empty">Choose three traits and press Identify. The guide reads the cap, the gills and the spore print against twelve species from the ridge.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="season">
+  <div class="wrap">
+    <h2><span class="no">04 / The year</span>The Season</h2>
+    <p class="lede">What fruits when, on the ridge above Bernau. The ledger is updated every morning of the forage.</p>
+    <div class="seasonGrid">
+      <div class="month"><div class="m">Jan</div><ul><li>Oyster, on beech</li></ul></div>
+      <div class="month"><div class="m">Feb</div><ul><li>Oyster</li><li>Wood ear</li></ul></div>
+      <div class="month"><div class="m">Mar</div><ul><li>Oyster</li><li>Shiitake, logs</li></ul></div>
+      <div class="month"><div class="m">Apr</div><ul><li>Oyster</li><li>Shiitake</li></ul></div>
+      <div class="month"><div class="m">May</div><ul><li>Shiitake</li><li>Oyster</li><li>Chanterelle, first</li></ul></div>
+      <div class="month"><div class="m">Jun</div><ul><li>Chanterelle</li><li>Shiitake</li><li>Oyster</li></ul></div>
+      <div class="month"><div class="m">Jul</div><ul><li>Porcini</li><li>Chanterelle</li><li>Shiitake</li></ul></div>
+      <div class="month"><div class="m">Aug</div><ul><li>Porcini</li><li>Fly agaric</li><li>Destroying angel</li></ul></div>
+      <div class="month"><div class="m">Sep</div><ul><li>Porcini</li><li>Hedgehog</li><li>Birch bolete</li></ul></div>
+      <div class="month"><div class="m">Oct</div><ul><li>Porcini</li><li>Oyster</li><li>Field mushroom</li></ul></div>
+      <div class="month"><div class="m">Nov</div><ul><li>Oyster</li><li>Hedgehog</li><li>Field mushroom</li></ul></div>
+      <div class="month"><div class="m">Dec</div><ul><li>Oyster, sheltered</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <h2><span class="no">05 / The reservation</span>Book</h2>
+    <p class="lede">Twelve places a morning, Thursday to Sunday. The table is part of the walk.</p>
+    <form class="book" id="bookForm">
+      <div class="row">
+        <div class="field">
+          <label for="bDate">Date</label>
+          <input type="date" id="bDate" required>
+        </div>
+        <div class="field">
+          <label for="bParty">Party size</label>
+          <select id="bParty">
+            <option>1 guest</option><option>2 guests</option><option>3 guests</option>
+            <option>4 guests</option><option>5 guests</option><option>6 guests</option>
+            <option>7 guests</option><option>8 guests</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="bName">Name</label>
+        <input type="text" id="bName" placeholder="Friedrich Baumann" required>
+      </div>
+      <div class="field">
+        <label for="bNotes">Notes for the guide (optional)</label>
+        <textarea id="bNotes" rows="3" placeholder="Allergies, pace, a birthday at the table."></textarea>
+      </div>
+      <button class="btn" type="submit">Request a place</button>
+      <div class="confirm" id="bookConfirm">
+        <h4>Place requested</h4>
+        <p class="ref" id="bookRef"></p>
+        <p id="bookEcho"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <strong>Umami Field</strong><br>
+      Waldgasthaus Bernau, Bernauer Strasse 12, 78098 Schiltach, Germany<br>
+      Forage 07:45 · Table 19:00 · Thursday to Sunday<br>
+      Ledger: hello@umamifield.example
+    </div>
+    <div class="colophon">
+      Field plates drawn by hand.<br>
+      Set in Georgia and Courier New.<br>
+      No trackers, no cookies, no mushrooms photographed.<br>
+      © 2026 Umami Field.
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var SPECIES = [
+    {n:"Porcini", l:"Boletus edulis", cap:"convex", gills:"cream", spore:"brown", v:"edible", note:"Summer to autumn under spruce and beech. Sweet, nutty, the pride of the forest. Cut with a knife; the pore surface bruises green."},
+    {n:"Chanterelle", l:"Cantharellus cibarius", cap:"funnel", gills:"cream", spore:"white", v:"edible", note:"Apricot scent, ridged false gills that run down the stem. Grows in moss lines, never in clusters on wood."},
+    {n:"Hedgehog", l:"Hydnum repandum", cap:"flat", gills:"cream", spore:"white", v:"edible", note:"Amber teeth instead of gills — the only fungus with them. Pale, patient, delicious in butter."},
+    {n:"Oyster", l:"Pleurotus ostreatus", cap:"flat", gills:"white", spore:"white", v:"edible", note:"Shelf-like shelves on beech and spruce. A gentle anise flavour; the first mushroom of the cold months."},
+    {n:"Shiitake", l:"Lentinula edodes", cap:"convex", gills:"cream", spore:"white", v:"edible", note:"Cultivated on oak logs at the garden edge. Smoky, meaty, the umami workhorse of the kitchen."},
+    {n:"Field Mushroom", l:"Agaricus campestris", cap:"convex", gills:"brown", spore:"brown", v:"lookalike", note:"The meadow button. Edible at maturity — the gills turn chocolate. The young white button is mistaken for the destroying angel, so check twice."},
+    {n:"Destroying Angel", l:"Amanita virosa", cap:"convex", gills:"white", spore:"white", v:"inedible", note:"Pure white, a ring and a volva at the base. One cap is enough. Never taste, never cook, never argue."},
+    {n:"Fly Agaric", l:"Amanita muscaria", cap:"convex", gills:"white", spore:"white", v:"inedible", note:"The red-and-white postcard. Iridescent warts, a skirt and a bulb. Beautiful, poisonous, and everywhere in the storybooks."},
+    {n:"Jack O'Lantern", l:"Omphalotus olearius", cap:"funnel", gills:"cream", spore:"white", v:"inedible", note:"Glows faintly in the dark at the base of oaks. The chanterelle's twin — but it grows on wood, never in moss, and it is not edible."},
+    {n:"Shaggy Ink Cap", l:"Coprinus comatus", cap:"convex", gills:"white", spore:"black", v:"lookalike", note:"Edible only while the cap is still white and closed; by noon it dissolves to black ink. The common inkcap shares the silhouette."},
+    {n:"Birch Bolete", l:"Leccinum scabrum", cap:"convex", gills:"cream", spore:"brown", v:"edible", note:"Grey-brown cap, scabrous stem, pores that bruise black. The bolete's poor cousin, and excellent in a fry."},
+    {n:"Rustgill", l:"Gymnopilus penetrans", cap:"convex", gills:"brown", spore:"rust", v:"inedible", note:"Bitter beyond reason. Dense tufts on buried conifer wood. The rust spore print gives it away; the bitterness confirms it."}
+  ];
+  var VERDICT = {
+    edible:["EDIBLE — in the basket","edible"],
+    lookalike:["LOOKALIKE — check twice","lookalike"],
+    inedible:["INEDIBLE — leave it","inedible"]
+  };
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  var out = $("idOut");
+  $("idForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var cap = $("capSel").value, gills = $("gillSel").value, spore = $("sporeSel").value;
+    var scored = SPECIES.map(function(s){
+      var m = 0;
+      if(s.cap === cap) m++;
+      if(s.gills === gills) m++;
+      if(s.spore === spore) m++;
+      return {s:s, m:m};
+    }).filter(function(x){ return x.m > 0; })
+      .sort(function(a,b){ return b.m - a.m; });
+    var html = "";
+    if(scored.length === 0){
+      html = '<p class="empty">No species on the ridge carries that combination. The guide gives up — take it to the table and let Mara look.</p>';
+    } else {
+      var best = scored[0].m;
+      var top = scored.filter(function(x){ return x.m === best; }).slice(0,3);
+      var conf = best === 3 ? 96 : (best === 2 ? 74 : 52);
+      var verdictNote = best === 3 ? "Three traits match. This is as sure as a photograph gets." :
+                        best === 2 ? "Two traits match; one is off. Check the spore print before you pick." :
+                        "One trait matches. The guide is guessing — leave it on the forest floor.";
+      html += '<p class="idSummary">' + top.length + ' of 12 species · ' + best + ' of 3 traits matched · confidence ' + conf + '%</p>';
+      html += '<p class="idSummary">' + esc(verdictNote) + '</p>';
+      top.forEach(function(x){
+        var s = x.s, v = VERDICT[s.v];
+        html += '<div class="match">' +
+          '<div class="top"><h4>' + esc(s.n) + ' <span class="lat">' + esc(s.l) + '</span></h4>' +
+          '<span class="conf">' + conf + '%</span></div>' +
+          '<div class="bar"><i style="width:' + conf + '%"></i></div>' +
+          '<p>' + esc(s.note) + '</p>' +
+          '<span class="tag ' + v[1] + '">' + v[0] + '</span></div>';
+      });
+      if(scored.length > top.length){
+        html += '<p class="idSummary">Also close: ' + scored.slice(top.length).map(function(x){return esc(x.s.n);}).join(", ") + '.</p>';
+      }
+    }
+    out.innerHTML = html;
+  });
+
+  var bookForm = $("bookForm");
+  bookForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = $("bName").value.trim() || "a guest";
+    var date = $("bDate").value || "a morning soon";
+    var party = $("bParty").value;
+    var ref = "UF-2026-" + String(Math.floor(1000 + Math.random()*9000));
+    $("bookRef").textContent = "Reference " + ref;
+    $("bookEcho").textContent = name + " · " + party + " · " + date + ". The guide writes back within a day; the basket waits at the Waldgasthaus.";
+    $("bookConfirm").classList.add("show");
+  });
+})();
+</script>
+</body>
+</html>

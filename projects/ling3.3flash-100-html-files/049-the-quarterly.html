@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Quarterly — What the River Kept</title>
+<style>
+:root{
+  --base:#f2ecd9; --panel:#e8e0cc; --panel2:#e0d8c0; --ink:#1a1a1a; --muted:#6e7b85;
+  --accent:#2a9d8f; --accent2:#4a4642; --line:#c8c0a8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.7;overflow-x:hidden}
+svg{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.mono{font-family:'Courier New',Courier,monospace}
+/* progress bar */
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:100;box-shadow:0 0 8px rgba(42,157,143,.5)}
+/* masthead */
+.masthead{background:var(--base);border-bottom:4px double var(--ink)}
+.masthead .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0 8px;border-bottom:1px solid var(--ink);font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:1px}
+.masthead .name{text-align:center;padding:16px 0 10px}
+.masthead .name h1{font-size:clamp(34px,7vw,60px);letter-spacing:6px;color:var(--ink);font-weight:bold}
+.masthead .name p{font-family:Georgia,serif;font-style:italic;font-size:14px;color:var(--muted);margin-top:4px}
+.masthead nav{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;padding:10px 0 12px;border-top:1px solid var(--ink)}
+.masthead nav a{font-family:'Courier New',monospace;font-size:12px;color:var(--ink);text-transform:uppercase;letter-spacing:2px}
+.masthead nav a:hover{color:var(--accent)}
+/* hero */
+.hero{padding:52px 0 44px;text-align:center}
+.hero .issue-meta{font-family:'Courier New',monospace;font-size:12px;color:var(--accent);letter-spacing:2px;margin-bottom:18px}
+.hero h2{font-size:clamp(34px,6vw,64px);line-height:1.06;color:var(--ink);font-weight:bold;max-width:20ch;margin:0 auto 18px}
+.hero .standfirst{font-size:19px;font-style:italic;color:var(--accent2);max-width:56ch;margin:0 auto 20px}
+.hero .byline{font-family:'Courier New',monospace;font-size:13px;color:var(--muted);letter-spacing:1px;margin-bottom:26px}
+.hero .byline b{color:var(--ink);font-weight:normal}
+.hourglass{margin:0 auto 22px;width:120px}
+.estimate{display:inline-block;font-family:'Courier New',monospace;font-size:12px;color:var(--accent2);letter-spacing:1px;border:1px solid var(--line);border-radius:4px;padding:10px 16px;background:var(--panel)}
+/* sections */
+section{padding:52px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(22px,3vw,30px);color:var(--ink);margin-bottom:10px;font-weight:bold}
+h2 .no{color:var(--accent);font-family:'Courier New',monospace;font-size:15px;display:block;letter-spacing:2px;margin-bottom:6px}
+.lede{color:var(--muted);max-width:66ch;margin-bottom:26px}
+/* issue toc */
+.issue-toc{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:start}
+.issue-toc h3{font-size:20px;color:var(--ink);margin-bottom:14px}
+.toc-list{list-style:none}
+.toc-list li{border-bottom:1px dotted var(--line)}
+.toc-list a{display:flex;align-items:baseline;gap:12px;padding:12px 2px;color:var(--ink);font-size:17px}
+.toc-list a:hover{color:var(--accent)}
+.toc-list .tno{font-family:'Courier New',monospace;font-size:12px;color:var(--accent2);min-width:28px}
+.toc-list .tt{flex:1}
+.toc-list .tw{font-family:'Courier New',monospace;font-size:11px;color:var(--muted)}
+.also{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px}
+.also h3{font-size:18px;color:var(--ink);margin-bottom:12px}
+.also p{font-size:14px;color:var(--muted);margin-bottom:12px}
+.also .item{border-left:3px solid var(--accent);padding-left:12px;margin-bottom:14px}
+.also .item b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+/* essay layout */
+.essay-layout{display:grid;grid-template-columns:1fr 250px;gap:44px;align-items:start}
+.essay{max-width:680px}
+.essay .section{margin-bottom:44px}
+.essay h3{font-size:24px;color:var(--ink);margin-bottom:14px;line-height:1.25}
+.essay h3 .sno{font-family:'Courier New',monospace;font-size:12px;color:var(--accent);letter-spacing:2px;display:block;margin-bottom:6px}
+.essay p{margin-bottom:18px;color:var(--ink)}
+.essay p:first-of-type::first-letter{font-size:3.4em;float:left;line-height:.82;padding:4px 10px 0 0;color:var(--accent);font-weight:bold}
+.essay .pull{font-size:22px;font-style:italic;color:var(--accent2);border-left:4px solid var(--accent);padding:8px 0 8px 20px;margin:26px 0}
+/* sticky toc */
+.essay-toc{position:sticky;top:20px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px}
+.essay-toc h4{font-family:'Courier New',monospace;font-size:11px;color:var(--accent);letter-spacing:2px;margin-bottom:12px}
+.essay-toc ul{list-style:none}
+.essay-toc a{display:block;padding:7px 10px;border-left:3px solid transparent;color:var(--muted);font-size:14px;border-radius:0 3px 3px 0}
+.essay-toc a:hover{color:var(--ink)}
+.essay-toc a.active{border-left-color:var(--accent);color:var(--ink);background:var(--panel2)}
+.essay-toc .pct{font-family:'Courier New',monospace;font-size:11px;color:var(--accent2);letter-spacing:1px;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.essay-toc .pct b{color:var(--accent);font-weight:normal}
+/* reading room */
+.room-note{max-width:680px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:30px;border-left:6px solid var(--accent)}
+.room-note p{font-size:17px;color:var(--ink);margin-bottom:16px}
+.room-note .sig{font-family:'Courier New',monospace;font-size:12px;color:var(--muted);letter-spacing:1px}
+/* subscribe */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px;border-top:4px solid var(--accent)}
+.plan.hot{border-top-color:var(--accent2);background:#efe4cc}
+.plan h3{font-size:18px;color:var(--ink);margin-bottom:4px}
+.plan .price{font-size:30px;font-weight:bold;color:var(--ink);margin:8px 0 2px}
+.plan .price span{font-size:14px;font-weight:normal;color:var(--muted)}
+.plan p{font-size:14px;color:var(--muted);margin:10px 0 16px}
+.plan ul{list-style:none;margin-bottom:18px}
+.plan li{font-size:13px;color:var(--muted);padding:4px 0 4px 18px;position:relative}
+.plan li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+.plan button{font-family:'Courier New',monospace;font-weight:bold;font-size:13px;letter-spacing:1px;background:var(--accent);color:#f0e9d8;border:1px solid var(--accent);border-radius:4px;padding:11px 18px;cursor:pointer}
+.plan button:hover{background:#218578;border-color:#218578}
+#subMsg{font-family:'Courier New',monospace;font-size:13px;color:var(--accent);margin-top:18px;min-height:20px}
+/* footer */
+footer{border-top:4px double var(--ink);background:var(--panel);padding:36px 0 44px;margin-top:20px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{font-family:'Courier New',monospace;font-size:12px;color:var(--accent);letter-spacing:2px;margin-bottom:10px}
+footer p,footer li{font-size:13px;color:var(--muted);line-height:1.8}
+footer ul{list-style:none}
+.colophon{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-family:'Courier New',monospace;font-size:11px;color:#55504a;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media (max-width:900px){
+  .issue-toc{grid-template-columns:1fr}
+  .essay-layout{grid-template-columns:1fr}
+  .essay-toc{position:static;order:-1}
+  .plans{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  body{font-size:17px}
+  .masthead nav{gap:14px}
+  footer .wrap{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="top">
+      <span>NO. 12 · SPRING 2026</span>
+      <span>A JOURNAL OF SLOW JOURNALISM</span>
+      <span>FOUR ISSUES A YEAR · ONE ESSAY EACH · NO NEWS</span>
+    </div>
+    <div class="name">
+      <h1>THE QUARTERLY</h1>
+      <p>Four issues a year, one essay each, no news. The rest of the time, the river.</p>
+    </div>
+    <nav>
+      <a href="#issue">The Issue</a>
+      <a href="#essays">The Essay</a>
+      <a href="#room">Reading Room</a>
+      <a href="#subscribe">Subscribe</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="issue-meta">NO. 12 · SPRING 2026 · £9 A COPY · POSTED IN A STIFF ENVELOPE</div>
+    <h2>What the River Kept</h2>
+    <p class="standfirst">Notes on attention, on the slow web, and on the difference between looking at a river and watching it. An essay in six sections, to be read at the speed of the reader.</p>
+    <p class="byline">BY <b>HELEN VOSS</b> · PHOTOGRAPHS BY THE RIVER · SET IN GEORGIA, 18 PX, 1.7 LEADING</p>
+    <div class="hourglass">
+      <svg viewBox="0 0 120 160" role="img" aria-label="An hourglass with sand running through" style="width:100%;height:auto;display:block">
+        <rect x="10" y="4" width="100" height="8" rx="3" fill="#4a4642"/>
+        <rect x="10" y="148" width="100" height="8" rx="3" fill="#4a4642"/>
+        <line x1="20" y1="12" x2="20" y2="148" stroke="#4a4642" stroke-width="4"/>
+        <line x1="100" y1="12" x2="100" y2="148" stroke="#4a4642" stroke-width="4"/>
+        <path d="M28 16 L92 16 L64 76 L56 76 Z" fill="#e8e0cc" stroke="#4a4642" stroke-width="2"/>
+        <path d="M28 144 L92 144 L64 84 L56 84 Z" fill="#e8e0cc" stroke="#4a4642" stroke-width="2"/>
+        <path d="M34 22 L86 22 L62 66 L58 66 Z" fill="#c9a227"/>
+        <path d="M34 138 L86 138 L64 96 L56 96 Z" fill="#c9a227"/>
+        <line x1="60" y1="70" x2="60" y2="92" stroke="#c9a227" stroke-width="2" stroke-dasharray="2 4">
+          <animate attributeName="stroke-dashoffset" from="0" to="12" dur="1s" repeatCount="indefinite"/>
+        </line>
+        <circle cx="60" cy="140" r="6" fill="#c9a227"/>
+        <text x="60" y="158" text-anchor="middle" font-family="Courier New,monospace" font-size="7" fill="#6e7b85" letter-spacing="1">ONE YEAR PER TICK</text>
+      </svg>
+    </div>
+    <div class="estimate" id="estimate">ESTIMATE: THIS ESSAY TAKES ABOUT 6 MINUTES AT 200 WORDS A MINUTE. THE RIVER TAKES 30 YEARS.</div>
+  </div>
+</div>
+
+<section id="issue">
+  <div class="wrap">
+    <h2><span class="no">01 · THE ISSUE</span>No. 12, Spring 2026 — the table of contents</h2>
+    <div class="issue-toc">
+      <div>
+        <h3>In this issue</h3>
+        <ul class="toc-list" id="issueToc"></ul>
+      </div>
+      <div class="also">
+        <h3>Also in this issue</h3>
+        <div class="item"><b>A Quiet Note from the Editor</b>On publishing four times a year, and why the gaps are the point.</div>
+        <div class="item"><b>The Column: The Hourglass</b>On machines that make time, by the editor's father, who has one on his desk.</div>
+        <div class="item"><b>The Reading Room</b>A note on the slowest room in Marlow Bridge, and the 14 chairs in it.</div>
+        <div class="item"><b>Colophon</b>Set in Georgia, 18 px, 1.7 leading. Printed on 90-gram paper, in an edition of 2,000.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="essays">
+  <div class="wrap">
+    <h2><span class="no">02 · THE ESSAY</span>What the River Kept — the full text</h2>
+    <p class="lede">The essay is below, in full, in six sections. The table of contents on the right highlights the section you are reading and scrolls to it when you click. The bar at the very top of the page fills as you go. Read it at the speed of the reader.</p>
+    <div class="essay-layout">
+      <div class="essay" id="essayBody"></div>
+      <aside class="essay-toc" id="essayToc">
+        <h4>CONTENTS</h4>
+        <ul id="tocList"></ul>
+        <div class="pct">READ <b id="pctText">0%</b> · <span id="timeText">—</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="room">
+  <div class="wrap">
+    <h2><span class="no">03 · THE READING ROOM</span>A quiet note</h2>
+    <div class="room-note">
+      <p>There is a reading room in the library at Marlow Bridge, and it has 14 chairs, and it is quiet, and it has a sign that says PLEASE DO NOT RUSH. I have never seen anyone rush in there. I have seen people read for four hours without moving, and I have seen a man read the same page for an hour, and I have seen a child read a book about a bear, and the bear was real, and the child was not surprised.</p>
+      <p>The reading room is the slowest room I know. It has no wifi, which is not a policy but a fact, because the walls are 140 years old and they do not carry it. The reading room is a machine for making time, and it runs at the speed of the page, and the page runs at the speed of the reader, and the reader is the slowest thing I know.</p>
+      <p class="sig">— FROM THE READING ROOM, MARLOW BRIDGE LIBRARY, TUESDAY, 14:00. THE CHAIRS ARE WARM. THE KETTLE IS ON.</p>
+    </div>
+  </div>
+</section>
+
+<section id="subscribe">
+  <div class="wrap">
+    <h2><span class="no">04 · SUBSCRIBE</span>Four issues a year, one essay each</h2>
+    <p class="lede">The Quarterly publishes four times a year: Spring, Summer, Autumn, Winter. One essay each, no news, no supplements, no deadlines that matter. The gaps are the point.</p>
+    <div class="plans">
+      <article class="plan">
+        <h3>Print</h3>
+        <div class="price">£36<span> / year</span></div>
+        <p>Four issues, posted in a stiff envelope, on 90-gram paper, in an edition of 2,000.</p>
+        <ul><li>4 essays, 4 issues</li><li>90-gram paper, green cloth spine</li><li>Posted within a week of the equinox</li></ul>
+        <button type="button" data-plan="Print">CHOOSE PRINT — £36</button>
+      </article>
+      <article class="plan hot">
+        <h3>Digital</h3>
+        <div class="price">£24<span> / year</span></div>
+        <p>Four issues, as PDF and web page, with the photographs at full resolution.</p>
+        <ul><li>4 essays, PDF and web</li><li>Full-resolution photographs</li><li>The archive of all 11 back issues</li></ul>
+        <button type="button" data-plan="Digital">CHOOSE DIGITAL — £24</button>
+      </article>
+      <article class="plan">
+        <h3>Single Issue</h3>
+        <div class="price">£10<span> / copy</span></div>
+        <p>One issue, one essay, one season. No. 12, Spring 2026, is available now.</p>
+        <ul><li>One essay, one season</li><li>No. 12, Spring 2026, in print</li><li>Posted in a stiff envelope</li></ul>
+        <button type="button" data-plan="Single Issue">CHOOSE NO. 12 — £10</button>
+      </article>
+    </div>
+    <p id="subMsg"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>THE QUARTERLY</h4>
+      <p>14 Bridge Street, Marlow Bridge MB1 2AA<br>Edited by the editor, who has the keys<br>Printed by the Marlow Bridge Press, Mill Road<br>Four issues a year, on the equinoxes and the solstices</p>
+    </div>
+    <div>
+      <h4>THE JOURNAL</h4>
+      <ul>
+        <li>No. 12, Spring 2026 — out now</li>
+        <li>No. 13, Summer 2026 — the sea</li>
+        <li>No. 14, Autumn 2026 — the orchard</li>
+        <li>No. 15, Winter 2026 — the snow</li>
+      </ul>
+    </div>
+    <div>
+      <h4>THE ESSAY</h4>
+      <ul>
+        <li>What the River Kept, by Helen Voss</li>
+        <li>Six sections, 18 px, 1.7 leading</li>
+        <li>Read at the speed of the reader</li>
+        <li>The river takes 30 years</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="colophon">
+      <span>© 2026 The Quarterly, Marlow Bridge. Set in Georgia, 18 px, 1.7 leading, printed on no paper at all.</span>
+      <span>FOUR ISSUES A YEAR · NO NEWS · THE GAPS ARE THE POINT</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+/* ---------- the essay ---------- */
+var sections=[
+ {id:"s1",no:"I",title:"The River",paras:[
+  "The river outside my window is called the Vell, and it is 11 kilometres long, and it has 14 names in the local dialect, none of which are printable in a journal of slow journalism. I have lived beside it for 30 years, and I have never once watched it. I have looked at it, which is not the same thing. Looking is what the eye does. Watching is what attention does, and attention is the slowest thing I know.",
+  "The Vell rises in the hills above the town, where the rain has been falling for as long as anyone has been keeping notes, and it ends in the Sound, where the gulls have been keeping their own notes for longer. Between the hills and the Sound it does almost nothing, and it does it beautifully. It meanders. It floods. It keeps things. A river is a thing that keeps things, which is why we build our towns beside them, and why we are always surprised by what they give back."]},
+ {id:"s2",no:"II",title:"The Fast Web",paras:[
+  "The web, which I am writing this on, is a river that has been taught to run uphill. It moves at the speed of the cable, which is the speed of light, which is the speed of nothing you can watch. I open a page and it is gone before I have read it. I read a headline and I have already shared it. I share it and I have already forgotten it. The web is a river that keeps nothing, and it is the fastest river I know.",
+  "I am not writing this as a complaint. The web has given me 30 years of friends, of work, of cats I have never met. I am writing this as a description of a speed, because speed is a choice, and the web has chosen fast, and I am choosing slow, and this journal is the place where I choose it."]},
+ {id:"s3",no:"III",title:"The Long Now",paras:[
+  "There is a clock in a library in Texas that is designed to run for 10,000 years. It is called the Long Now, and it ticks once a year, and it has a pendulum that you can push, and it is the slowest machine I know. I think about it when I think about attention, because attention is a machine for making time, and it runs at the speed you set it.",
+  "The Long Now does not tick because it needs to. It ticks because it was built to. Attention is the same. You can build it to tick once a year, or once a second. The web ticks once a second. The river ticks once a season. The difference between them is the difference between a headline and a river, and I am writing this essay to try to tell you which one I would keep."]},
+ {id:"s4",no:"IV",title:"The Reading Room",paras:[
+  "There is a reading room in the library at Marlow Bridge, and it has 14 chairs, and it is quiet, and it has a sign that says PLEASE DO NOT RUSH. I have never seen anyone rush in there. I have seen people read for four hours without moving, and I have seen a man read the same page for an hour, and I have seen a child read a book about a bear, and the bear was real, and the child was not surprised.",
+  "The reading room is the slowest room I know. It has no wifi, which is not a policy but a fact, because the walls are 140 years old and they do not carry it. The reading room is a machine for making time, and it runs at the speed of the page, and the page runs at the speed of the reader, and the reader is the slowest thing I know."]},
+ {id:"s5",no:"V",title:"The Slow Web",paras:[
+  "There is a slow web, and it is not a place. It is a speed. It is a journal that publishes four times a year. It is a letter that takes a week. It is a comment that is written in pencil. It is a page that does not have a share button, because it has nothing to share that is not already shared.",
+  "I am not asking you to leave the web. I am asking you to build a room in it. A room with 14 chairs, and a sign that says PLEASE DO NOT RUSH, and a page that is 1,300 words long, and a river outside the window, and a clock that ticks once a year. The slow web is the room. The room is the speed. The speed is the point."]},
+ {id:"s6",no:"VI",title:"What the River Kept",paras:[
+  "The Vell keeps things. It kept a ferry that is now a room with a view. It kept a toll that is now a jar. It kept a bear that bought a plum. It kept a library cat that slept on 1,412 books. It kept a town of 2,014 people who have decided not to make a fuss, which is a fuss, and who have been keeping notes since 1100.",
+  "What the river kept is what attention keeps: not the fast thing, but the true thing, and not the true thing all at once, but the true thing slowly, over 30 years, beside the window, without watching, which is the same as watching, which is the slowest thing I know. I am choosing it. I am choosing the river. I am choosing the room, and the page, and the clock, and the 14 chairs, and the sign, and the speed. This is the slow web. This is the point. Thank you for reading slowly."]}
+];
+/* render essay */
+var essayBody=$('#essayBody'),html='';
+sections.forEach(function(sec,i){
+  html+='<div class="section" id="'+sec.id+'"><h3><span class="sno">SECTION '+sec.no+'</span>'+sec.title+'</h3>';
+  sec.paras.forEach(function(p,j){
+    if(i===2&&j===0){html+='<p class="pull">'+p+'</p>';}
+    else{html+='<p>'+p+'</p>';}
+  });
+  html+='</div>';
+});
+essayBody.innerHTML=html;
+/* issue toc */
+var issueToc=$('#issueToc');
+sections.forEach(function(sec){
+  var li=document.createElement('li');
+  li.innerHTML='<a href="#'+sec.id+'"><span class="tno">'+sec.no+'</span><span class="tt">'+sec.title+'</span><span class="tw">'+sec.paras.join(' ').split(' ').length+' WORDS</span></a>';
+  issueToc.appendChild(li);
+});
+/* essay toc */
+var tocList=$('#tocList');
+sections.forEach(function(sec){
+  var li=document.createElement('li');
+  li.innerHTML='<a href="#'+sec.id+'" data-id="'+sec.id+'">'+sec.no+' · '+sec.title+'</a>';
+  tocList.appendChild(li);
+});
+/* reading time */
+var words=sections.reduce(function(a,s){return a+s.paras.join(' ').split(' ').length;},0);
+var mins=Math.max(1,Math.round(words/200));
+$('#estimate').textContent='ESTIMATE: THIS ESSAY TAKES ABOUT '+mins+' MINUTE'+(mins>1?'S':'')+' AT 200 WORDS A MINUTE. THE RIVER TAKES 30 YEARS.';
+$('#timeText').textContent='~'+mins+' MIN';
+/* progress + toc highlight */
+var progress=$('#progress'),pctText=$('#pctText');
+var tocLinks=tocList.querySelectorAll('a');
+function onScroll(){
+  var doc=document.documentElement;
+  var max=doc.scrollHeight-window.innerHeight;
+  var pct=max>0?Math.min(100,Math.round(window.scrollY/max*100)):0;
+  progress.style.width=pct+'%';
+  pctText.textContent=pct+'%';
+  var current=null;
+  for(var i=0;i<sections.length;i++){
+    var el=document.getElementById(sections[i].id);
+    if(el&&el.getBoundingClientRect().top<=140){current=sections[i].id;}
+  }
+  if(current===null)current=sections[0].id;
+  for(var k=0;k<tocLinks.length;k++){tocLinks[k].classList.toggle('active',tocLinks[k].dataset.id===current);}
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',onScroll);
+onScroll();
+/* subscribe */
+var subMsg=$('#subMsg');
+document.querySelectorAll('.plan button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var plan=b.dataset.plan;
+    subMsg.textContent=plan+' reserved. Four issues a year, one essay each, no news. No payment is taken on this page.';
+  });
+});
+})();
+</script>
+</body>
+</html>

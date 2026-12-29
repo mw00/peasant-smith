@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cellar — A Wine Inventory for Keeping and Drinking</title>
+<style>
+:root{--base:#1d2a1d;--panel:#273a27;--ink:#f0e9d8;--muted:#9ab0a0;--green:#1d3a2a;--red:#8a2f2b;--line:#33473a;--amber:#c98a2d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.6}
+.mono{font-family:'Courier New',Courier,monospace}
+a{color:var(--muted)}
+.masthead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:2px solid var(--line);background:var(--base);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;background:var(--green);color:var(--ink);flex:none}
+.brand h1{font-size:20px;line-height:1.1}
+.brand .tagline{font-size:11px;color:var(--muted);font-family:'Courier New',monospace;letter-spacing:.04em}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{font-family:'Courier New',monospace;font-size:12px;text-decoration:none;padding:6px 9px;border:1px solid transparent;color:var(--ink)}
+nav a:hover{border-color:var(--ink);background:var(--panel)}
+.hero{max-width:1180px;margin:0 auto;padding:40px 20px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.hero .rule{width:64px;height:4px;background:var(--red);margin:0 0 16px}
+.hero h2{font-size:clamp(28px,4.6vw,46px);line-height:1.08;margin-bottom:14px}
+.hero p{color:#c9d4c9;max-width:52ch;margin-bottom:18px}
+.cta{display:inline-block;font-family:'Courier New',monospace;font-size:13px;font-weight:bold;background:var(--ink);color:var(--base);padding:12px 18px;text-decoration:none;border:2px solid var(--ink)}
+.cta:hover{background:var(--green);color:var(--ink);border-color:var(--ink)}
+.hero svg{width:100%;height:auto;display:block}
+section{max-width:1180px;margin:0 auto;padding:36px 20px;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.sec-num{font-family:'Courier New',monospace;color:var(--red);font-size:13px;font-weight:bold}
+section h3{font-size:25px}
+section .sub{color:var(--muted);font-size:14px;margin-bottom:20px;max-width:74ch}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bcard{background:var(--panel);border:1px solid var(--line);padding:14px;cursor:pointer;position:relative;transition:border-color .15s}
+.bcard:hover{border-color:var(--ink)}
+.bcard.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.bcard svg{width:100%;height:auto;display:block}
+.bcard .bn{font-size:16px;margin-top:8px;line-height:1.25}
+.bcard .bv{font-family:'Courier New',monospace;font-size:12px;color:var(--muted);margin-top:2px}
+.bcard .bp{font-family:'Courier New',monospace;font-size:14px;font-weight:bold;margin-top:6px}
+.badge{display:inline-block;font-family:'Courier New',monospace;font-size:10px;letter-spacing:.1em;padding:3px 7px;border:1px solid;margin-top:8px}
+.badge.ready{color:#9fe3da;border-color:#2ec4b6;background:rgba(46,196,182,.08)}
+.badge.young{color:#e8c987;border-color:var(--amber);background:rgba(201,138,45,.08)}
+.badge.past{color:#f0b8b4;border-color:var(--red);background:rgba(138,47,43,.12)}
+.tablewrap{overflow-x:auto;border:1.5px solid var(--line);background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-size:13px}
+thead th{background:var(--green);color:var(--ink);text-align:left;padding:8px 10px;font-size:11px;letter-spacing:.08em;border-bottom:2px solid var(--ink)}
+tbody td{padding:7px 10px;border-bottom:1px solid var(--line)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#2d4230}
+tbody tr.sel{background:#31473a;box-shadow:inset 3px 0 0 var(--ink)}
+td.num,th.num{text-align:right;white-space:nowrap}
+.tracker{background:var(--panel);border:1.5px solid var(--line);padding:18px}
+.tracker .thead{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.tracker .tname{font-size:20px}
+.tracker .tstatus{font-family:'Courier New',monospace;font-size:12px;font-weight:bold;letter-spacing:.1em}
+.tracker svg{width:100%;height:auto;display:block}
+.tracker .tnote{font-size:14px;color:#c9d4c9;margin-top:10px;font-style:italic}
+.addform{background:var(--panel);border:1.5px solid var(--ink);padding:18px;position:relative}
+.addform:before{content:"CELLAR INTAKE";position:absolute;top:-9px;left:14px;background:var(--base);padding:0 8px;font-family:'Courier New',monospace;font-size:10px;letter-spacing:.14em;color:var(--red);font-weight:bold}
+.addform form{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select,.field textarea{font-family:'Courier New',monospace;font-size:13px;padding:8px;border:1.5px solid var(--ink);background:var(--base);color:var(--ink);width:100%}
+.field textarea{resize:vertical;min-height:38px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--muted);outline-offset:1px}
+.field.wide{grid-column:span 2}
+.btn{font-family:'Courier New',monospace;font-size:13px;font-weight:bold;padding:9px 14px;border:2px solid var(--ink);background:var(--base);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--base)}
+.btn.primary{background:var(--ink);color:var(--base)}
+.btn.primary:hover{background:var(--green);color:var(--ink)}
+.status{font-family:'Courier New',monospace;font-size:12px;padding:8px 10px;border-left:4px solid #2ec4b6;background:rgba(46,196,182,.08);color:#9fe3da;grid-column:1/-1}
+.status.bad{border-color:var(--red);background:rgba(138,47,43,.12);color:#f0b8b4}
+footer{border-top:2px solid var(--line);margin-top:40px;padding:24px 20px 40px;max-width:1180px;margin-left:auto;margin-right:auto;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer .colophon{font-family:'Courier New',monospace;font-size:11px}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.shelf{grid-template-columns:repeat(2,1fr)}.addform form{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.shelf{grid-template-columns:1fr 1fr;gap:10px}.bcard .bn{font-size:13px}table{font-size:11px}thead th,tbody td{padding:5px 6px}section{padding:28px 14px}.hero{padding:28px 14px}.addform form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brand">
+    <div class="brand-mark">
+      <svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M8 1 h6 v8 q0 2 2 3 q3 2 3 5 v7 q0 2 -2 2 H5 q-2 0 -2 -2 v-7 q0 -3 3 -5 q2 -1 2 -3 z" fill="#f0e9d8"/><rect x="7" y="0" width="8" height="4" fill="#8a2f2b"/></svg>
+    </div>
+    <div>
+      <h1>The Cellar</h1>
+      <div class="tagline">A wine inventory for keeping and drinking · Est. 1998</div>
+    </div>
+  </div>
+  <nav>
+    <a href="#shelf">The Cellar</a>
+    <a href="#inventory">The Inventory</a>
+    <a href="#window">Drink Window</a>
+    <a href="#add">Add a Bottle</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="rule"></div>
+    <h2>Know what's ready, and what's waiting.</h2>
+    <p>Every bottle in the cellar has a drink window, a price, and a note from whoever put it away. The shelf shows the bottles; the tracker shows the window; the intake form adds to both. Nothing here is a dashboard.</p>
+    <a class="cta" href="#shelf">Walk the shelf</a>
+  </div>
+  <svg viewBox="0 0 640 420" role="img" aria-label="A stone cellar with racks of bottles and a candle">
+    <rect x="0" y="0" width="640" height="420" fill="#1d2a1d"/>
+    <path d="M60 420 L60 160 Q60 60 320 60 Q580 60 580 160 L580 420 Z" fill="#273a27" stroke="#33473a" stroke-width="3"/>
+    <path d="M84 420 L84 170 Q84 84 320 84 Q556 84 556 170 L556 420" fill="none" stroke="#1d2a1d" stroke-width="2"/>
+    <g stroke="#33473a" stroke-width="4">
+      <line x1="96" y1="180" x2="544" y2="180"/>
+      <line x1="96" y1="260" x2="544" y2="260"/>
+      <line x1="96" y1="340" x2="544" y2="340"/>
+    </g>
+    <g>
+      <g transform="translate(120,120)"><rect x="0" y="10" width="16" height="50" rx="3" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="5" y="0" width="6" height="14" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="4" y="0" width="8" height="6" fill="#8a2f2b"/></g>
+      <g transform="translate(160,120)"><rect x="0" y="10" width="16" height="50" rx="3" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="5" y="0" width="6" height="14" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="4" y="0" width="8" height="6" fill="#8a2f2b"/></g>
+      <g transform="translate(200,120)"><rect x="0" y="10" width="16" height="50" rx="3" fill="#2a3a1d" stroke="#0f1a0f"/><rect x="5" y="0" width="6" height="14" fill="#2a3a1d" stroke="#0f1a0f"/><rect x="4" y="0" width="8" height="6" fill="#c98a2d"/></g>
+      <g transform="translate(240,120)"><rect x="0" y="10" width="16" height="50" rx="3" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="5" y="0" width="6" height="14" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="4" y="0" width="8" height="6" fill="#8a2f2b"/></g>
+      <g transform="translate(420,120)"><rect x="0" y="10" width="16" height="50" rx="3" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="5" y="0" width="6" height="14" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="4" y="0" width="8" height="6" fill="#8a2f2b"/></g>
+      <g transform="translate(460,120)"><rect x="0" y="10" width="16" height="50" rx="3" fill="#2a3a1d" stroke="#0f1a0f"/><rect x="5" y="0" width="6" height="14" fill="#2a3a1d" stroke="#0f1a0f"/><rect x="4" y="0" width="8" height="6" fill="#c98a2d"/></g>
+      <g transform="translate(500,120)"><rect x="0" y="10" width="16" height="50" rx="3" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="5" y="0" width="6" height="14" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="4" y="0" width="8" height="6" fill="#8a2f2b"/></g>
+    </g>
+    <g>
+      <g transform="translate(120,200)"><rect x="0" y="10" width="16" height="50" rx="3" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="5" y="0" width="6" height="14" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="4" y="0" width="8" height="6" fill="#8a2f2b"/></g>
+      <g transform="translate(160,200)"><rect x="0" y="10" width="16" height="50" rx="3" fill="#2a3a1d" stroke="#0f1a0f"/><rect x="5" y="0" width="6" height="14" fill="#2a3a1d" stroke="#0f1a0f"/><rect x="4" y="0" width="8" height="6" fill="#c98a2d"/></g>
+      <g transform="translate(200,200)"><rect x="0" y="10" width="16" height="50" rx="3" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="5" y="0" width="6" height="14" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="4" y="0" width="8" height="6" fill="#8a2f2b"/></g>
+      <g transform="translate(240,200)"><rect x="0" y="10" width="16" height="50" rx="3" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="5" y="0" width="6" height="14" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="4" y="0" width="8" height="6" fill="#8a2f2b"/></g>
+      <g transform="translate(280,200)"><rect x="0" y="10" width="16" height="50" rx="3" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="5" y="0" width="6" height="14" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="4" y="0" width="8" height="6" fill="#8a2f2b"/></g>
+      <g transform="translate(420,200)"><rect x="0" y="10" width="16" height="50" rx="3" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="5" y="0" width="6" height="14" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="4" y="0" width="8" height="6" fill="#8a2f2b"/></g>
+      <g transform="translate(460,200)"><rect x="0" y="10" width="16" height="50" rx="3" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="5" y="0" width="6" height="14" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="4" y="0" width="8" height="6" fill="#8a2f2b"/></g>
+      <g transform="translate(500,200)"><rect x="0" y="10" width="16" height="50" rx="3" fill="#2a3a1d" stroke="#0f1a0f"/><rect x="5" y="0" width="6" height="14" fill="#2a3a1d" stroke="#0f1a0f"/><rect x="4" y="0" width="8" height="6" fill="#c98a2d"/></g>
+    </g>
+    <g>
+      <g transform="translate(120,280)"><rect x="0" y="10" width="16" height="50" rx="3" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="5" y="0" width="6" height="14" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="4" y="0" width="8" height="6" fill="#8a2f2b"/></g>
+      <g transform="translate(160,280)"><rect x="0" y="10" width="16" height="50" rx="3" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="5" y="0" width="6" height="14" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="4" y="0" width="8" height="6" fill="#8a2f2b"/></g>
+      <g transform="translate(200,280)"><rect x="0" y="10" width="16" height="50" rx="3" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="5" y="0" width="6" height="14" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="4" y="0" width="8" height="6" fill="#8a2f2b"/></g>
+      <g transform="translate(460,280)"><rect x="0" y="10" width="16" height="50" rx="3" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="5" y="0" width="6" height="14" fill="#1d3a2a" stroke="#0f1a0f"/><rect x="4" y="0" width="8" height="6" fill="#8a2f2b"/></g>
+      <g transform="translate(500,280)"><rect x="0" y="10" width="16" height="50" rx="3" fill="#2a3a1d" stroke="#0f1a0f"/><rect x="5" y="0" width="6" height="14" fill="#2a3a1d" stroke="#0f1a0f"/><rect x="4" y="0" width="8" height="6" fill="#c98a2d"/></g>
+    </g>
+    <g transform="translate(330,290)">
+      <rect x="0" y="20" width="14" height="34" fill="#f0e9d8"/>
+      <path d="M7 20 Q2 8 7 0 Q12 8 7 20" fill="#c98a2d"/>
+      <ellipse cx="7" cy="56" rx="26" ry="5" fill="#1d2a1d"/>
+    </g>
+    <text x="320" y="404" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#9ab0a0" font-style="italic">Deep cellar, north wall — keep at 12°C, dark, still.</text>
+  </svg>
+</div>
+
+<section id="shelf">
+  <div class="sec-head"><span class="sec-num">01</span><h3>The Cellar</h3></div>
+  <p class="sub">The shelf, bottle by bottle. Click a bottle to load it into the drink-window tracker below. Status is computed against today's date.</p>
+  <div class="shelf" id="shelfGrid"></div>
+</section>
+
+<section id="inventory">
+  <div class="sec-head"><span class="sec-num">02</span><h3>The Inventory</h3></div>
+  <p class="sub">The same bottles as a table, for counting. Click a row to load it into the tracker.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Bottle</th><th class="num">Vintage</th><th>Variety</th><th class="num">Price</th><th>Drink window</th><th>Status</th><th class="num">Bottles</th></tr></thead>
+      <tbody id="invBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="window">
+  <div class="sec-head"><span class="sec-num">03</span><h3>The Drink Window</h3></div>
+  <p class="sub">One bottle, one band of years. The green band is the window; the red line is now. Too young is patience, past is a lesson.</p>
+  <div class="tracker" id="tracker"></div>
+</section>
+
+<section id="add">
+  <div class="sec-head"><span class="sec-num">04</span><h3>Add a Bottle</h3></div>
+  <p class="sub">Intake from the shop, the vineyard, or the back of a taxi. The bottle joins the shelf, the inventory, and the tracker.</p>
+  <div class="addform">
+    <form id="addForm" novalidate>
+      <div class="field wide"><label for="bName">Name</label><input type="text" id="bName" placeholder="Château Veyrines" maxlength="48"></div>
+      <div class="field"><label for="bVintage">Vintage</label><input type="text" id="bVintage" placeholder="2019 or NV" maxlength="4"></div>
+      <div class="field"><label for="bVariety">Variety</label><select id="bVariety"><option>Bordeaux blend</option><option>Riesling</option><option>Nebbiolo</option><option>Chardonnay</option><option>Sauvignon Blanc</option><option>Pinot Noir</option><option>Gamay</option><option>Corvina</option><option>Tawny Port</option><option>Champagne</option><option>Other</option></select></div>
+      <div class="field"><label for="bPrice">Price £</label><input type="number" id="bPrice" min="1" step="0.50" placeholder="34.00"></div>
+      <div class="field"><label for="bFrom">Drink from</label><input type="number" id="bFrom" min="1950" max="2040" placeholder="2024"></div>
+      <div class="field"><label for="bTo">Drink to</label><input type="number" id="bTo" min="1950" max="2060" placeholder="2036"></div>
+      <div class="field wide"><label for="bNote">Note</label><input type="text" id="bNote" placeholder="Cedar, blackcurrant; decant an hour." maxlength="90"></div>
+      <div class="field" style="grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button type="submit" class="btn primary">Add to the cellar</button>
+        <div class="status" id="addStatus" style="flex:1;min-width:220px">Ready. The cellar holds 9 bottles.</div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <strong>The Cellar</strong> · 3 Kettle Yard, Marlow, Ashbury AB2 7LP<br>
+    Tasting room Thu–Sat 14:00–21:00 · Cellar master: H. Veyrines
+  </div>
+  <div class="colophon">Set in Georgia and Courier New · Bottles drawn in SVG · © 2026 The Cellar</div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var LIQUID={red:'#3a1418',white:'#d8c98a',rose:'#c97a6a',port:'#6a3a1a',champagne:'#e2d49a'};
+var BOTTLES=[
+ {name:"Château Veyrines",vintage:'2019',variety:'Bordeaux blend',price:34.00,from:2024,to:2036,note:'Cedar, blackcurrant; decant an hour.',type:'red',count:6},
+ {name:"Riesling Kabinett 'Slate Bank'",vintage:'2022',variety:'Riesling',price:18.50,from:2023,to:2029,note:'Lime, slate, a whisper of petrol.',type:'white',count:4},
+ {name:"Barolo 'Cascina Bruma'",vintage:'2016',variety:'Nebbiolo',price:58.00,from:2020,to:2040,note:'Rose, tar, dried cherry. Hold.',type:'red',count:3},
+ {name:"Champagne 'Les Côtes' Brut",vintage:'NV',variety:'Champagne',price:46.00,from:2024,to:2028,note:'Brioche and green apple; serve at 9°C.',type:'champagne',count:2},
+ {name:"Sancerre 'Les Monts'",vintage:'2023',variety:'Sauvignon Blanc',price:22.00,from:2024,to:2027,note:'Gooseberry, flint, cut grass.',type:'white',count:5},
+ {name:"Amarone 'Vigna Vecchia'",vintage:'2015',variety:'Corvina',price:72.00,from:2018,to:2032,note:'Fig, leather, dark chocolate.',type:'red',count:2},
+ {name:"Tawny Port 'Quinta do Vale'",vintage:'2001',variety:'Tawny Port',price:38.00,from:2005,to:2030,note:'Walnut, caramel, orange peel.',type:'port',count:3},
+ {name:"Beaujolais 'Morgon Coteau'",vintage:'2018',variety:'Gamay',price:16.00,from:2019,to:2025,note:'Peacock blue, kirsch. Drink cold.',type:'red',count:1},
+ {name:"Barolo 'Cascina Bruma' Riserva",vintage:'2021',variety:'Nebbiolo',price:84.00,from:2028,to:2045,note:'Too young; the cellar says wait.',type:'red',count:1}
+];
+var sel=0;
+function $(id){return document.getElementById(id);}
+function nowYear(){var d=new Date();return d.getFullYear()+(d.getMonth())/12+d.getDate()/365;}
+function statusOf(b){var n=nowYear();if(n<b.from)return'young';if(n>b.to)return'past';return'ready';}
+function statusLabel(s){return s==='ready'?'READY':s==='young'?'TOO YOUNG':'PAST';}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function bottleSVG(b,big){
+  var liquid=LIQUID[b.type]||LIQUID.red;
+  var wax=b.type==='port'?'#c98a2d':b.type==='champagne'?'#8a2f2b':b.type==='white'?'#4a6b3a':'#8a2f2b';
+  var s='<svg viewBox="0 0 90 224" role="img" aria-label="'+esc(b.name)+' bottle">';
+  s+='<rect x="0" y="0" width="90" height="224" fill="none"/>';
+  s+='<path d="M38 8 h14 v48 q0 10 10 16 q12 8 12 24 v108 q0 8 -8 8 h-42 q-8 0 -8 -8 v-108 q0 -16 12 -24 q10 -6 10 -16 z" fill="#1d3a2a" stroke="#0f1a0f" stroke-width="2"/>';
+  s+='<path d="M20 150 h50 v60 q0 6 -6 6 h-38 q-6 0 -6 -6 z" fill="'+liquid+'" opacity="0.9"/>';
+  s+='<rect x="34" y="2" width="22" height="18" rx="3" fill="'+wax+'" stroke="#0f1a0f" stroke-width="1.5"/>';
+  s+='<path d="M34 16 q-4 8 0 14 q4 -4 0 -14" fill="'+wax+'"/>';
+  s+='<rect x="26" y="118" width="38" height="58" fill="#f0e9d8" stroke="#0f1a0f" stroke-width="1"/>';
+  s+='<line x1="30" y1="128" x2="60" y2="128" stroke="#8a2f2b" stroke-width="1.5"/>';
+  s+='<text x="45" y="141" text-anchor="middle" font-family="Georgia, serif" font-size="7" fill="#1a1a1a">'+esc(b.name.split(' ')[0])+'</text>';
+  s+='<text x="45" y="150" text-anchor="middle" font-family="Georgia, serif" font-size="7" fill="#1a1a1a">'+esc(b.name.split(' ').slice(1,3).join(' '))+'</text>';
+  s+='<text x="45" y="164" text-anchor="middle" font-family="Courier New, monospace" font-size="8" font-weight="bold" fill="#1a1a1a">'+esc(b.vintage)+'</text>';
+  s+='<text x="45" y="188" text-anchor="middle" font-family="Courier New, monospace" font-size="6" fill="#6e7b85">'+b.from+'–'+b.to+'</text>';
+  s+='</svg>';
+  return s;
+}
+function renderShelf(){
+  var p=$('shelfGrid');p.innerHTML='';
+  BOTTLES.forEach(function(b,i){
+    var st=statusOf(b);
+    var card=document.createElement('div');card.className='bcard'+(i===sel?' sel':'');
+    card.innerHTML=bottleSVG(b)+'<div class="bn">'+esc(b.name)+'</div><div class="bv">'+esc(b.vintage)+' · '+esc(b.variety)+'</div><div class="bp">£'+b.price.toFixed(2)+'</div><div class="badge '+st+'">'+statusLabel(st)+'</div>';
+    card.addEventListener('click',function(){sel=i;renderShelf();renderInv();renderTracker();});
+    p.appendChild(card);
+  });
+}
+function renderInv(){
+  var html='';
+  BOTTLES.forEach(function(b,i){
+    var st=statusOf(b);
+    html+='<tr data-i="'+i+'" class="'+(i===sel?'sel':'')+'"><td>'+esc(b.name)+'</td><td class="num">'+esc(b.vintage)+'</td><td>'+esc(b.variety)+'</td><td class="num">£'+b.price.toFixed(2)+'</td><td class="num">'+b.from+'–'+b.to+'</td><td><span class="badge '+st+'">'+statusLabel(st)+'</span></td><td class="num">'+b.count+'</td></tr>';
+  });
+  $('invBody').innerHTML=html;
+  var trs=$('invBody').querySelectorAll('tr');
+  trs.forEach(function(tr){tr.addEventListener('click',function(){sel=parseInt(tr.getAttribute('data-i'),10);renderShelf();renderInv();renderTracker();});});
+}
+function renderTracker(){
+  var b=BOTTLES[sel],st=statusOf(b),n=nowYear();
+  var lo=Math.min(b.from,parseInt(b.vintage,10)||b.from)-2;
+  var hi=Math.max(b.to,2027)+2;
+  var W=800,H=170,L=30,R=30,T=40,B=50;
+  var pw=W-L-R;
+  function X(y){return L+(y-lo)/(hi-lo)*pw;}
+  var s='<div class="thead"><div class="tname">'+esc(b.name)+' <span class="mono" style="font-size:13px;color:var(--muted)">'+esc(b.vintage)+' · '+esc(b.variety)+'</span></div>';
+  s+='<div class="tstatus badge '+st+'">'+statusLabel(st)+'</div></div>';
+  s+='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Drink window for '+esc(b.name)+'">';
+  s+='<line x1="'+L+'" y1="90" x2="'+(W-R)+'" y2="90" stroke="#33473a" stroke-width="2"/>';
+  for(var y=lo;y<=hi;y++){
+    var x=X(y);
+    s+='<line x1="'+x+'" y1="84" x2="'+x+'" y2="96" stroke="#33473a" stroke-width="1"/>';
+    if((y-lo)%2===0){s+='<text x="'+x+'" y="118" text-anchor="middle" font-family="Courier New, monospace" font-size="11" fill="#9ab0a0">'+y+'</text>';}
+  }
+  s+='<rect x="'+X(b.from)+'" y="70" width="'+(X(b.to)-X(b.from))+'" height="40" fill="#2ec4b6" opacity="0.18" stroke="#2ec4b6" stroke-width="1.5"/>';
+  s+='<text x="'+X(b.from)+'" y="62" font-family="Courier New, monospace" font-size="11" fill="#2ec4b6">'+b.from+'</text>';
+  s+='<text x="'+X(b.to)+'" y="62" text-anchor="end" font-family="Courier New, monospace" font-size="11" fill="#2ec4b6">'+b.to+'</text>';
+  var nx=X(n);
+  s+='<line x1="'+nx+'" y1="30" x2="'+nx+'" y2="130" stroke="#c1443c" stroke-width="2.5"/>';
+  s+='<text x="'+(nx+6)+'" y="42" font-family="Courier New, monospace" font-size="11" font-weight="bold" fill="#c1443c">NOW '+Math.floor(n)+'</text>';
+  s+='<text x="'+L+'" y="150" font-family="Courier New, monospace" font-size="11" fill="#9ab0a0">Vintage '+esc(b.vintage)+' · window '+b.from+'–'+b.to+' · '+(b.to-b.from)+' years</text>';
+  s+='</svg>';
+  var msg;
+  if(st==='ready'){msg='Ready to drink. '+(b.to-Math.floor(n))+' year'+(b.to-Math.floor(n)===1?'':'s')+' of window remain. '+b.note;}
+  else if(st==='young'){msg='Too young by '+(b.from-Math.floor(n))+' year'+((b.from-Math.floor(n))===1?'':'s')+'. The cellar says wait. '+b.note;}
+  else{msg='Past its window by '+(Math.floor(n)-b.to)+' year'+((Math.floor(n)-b.to)===1?'':'s')+'. Drink it tonight or pour it out. '+b.note;}
+  s+='<div class="tnote">'+esc(msg)+'</div>';
+  $('tracker').innerHTML=s;
+}
+function addBottle(){
+  var name=$('bName').value.trim(),v=$('bVintage').value.trim(),variety=$('bVariety').value;
+  var price=parseFloat($('bPrice').value),from=parseInt($('bFrom').value,10),to=parseInt($('bTo').value,10);
+  var note=$('bNote').value.trim();
+  var st=$('addStatus');
+  if(!name){st.className='status bad';st.textContent='A name is required — the shelf has no room for blanks.';return;}
+  if(!v){st.className='status bad';st.textContent='A vintage is required — NV is allowed for the patient ones.';return;}
+  if(isNaN(price)||price<=0){st.className='status bad';st.textContent='A price above zero is required.';return;}
+  if(isNaN(from)||isNaN(to)||from>to){st.className='status bad';st.textContent='The drink window must run from an earlier year to a later one.';return;}
+  var type='red';
+  if(/riesling|sauvignon|chardonnay/i.test(variety))type='white';
+  else if(/port/i.test(variety))type='port';
+  else if(/champagne/i.test(variety))type='champagne';
+  BOTTLES.push({name:name,vintage:v,variety:variety,price:price,from:from,to:to,note:note||'No note yet.',type:type,count:1});
+  sel=BOTTLES.length-1;
+  renderShelf();renderInv();renderTracker();
+  st.className='status';st.textContent='Added — '+name+' ('+v+') is on the shelf, in the inventory, and in the tracker. Status: '+statusLabel(statusOf(BOTTLES[sel]))+'.';
+  $('bName').value='';$('bVintage').value='';$('bPrice').value='';$('bFrom').value='';$('bTo').value='';$('bNote').value='';
+}
+$('addForm').addEventListener('submit',function(e){e.preventDefault();addBottle();});
+renderShelf();renderInv();renderTracker();
+})();
+</script>
+</body>
+</html>

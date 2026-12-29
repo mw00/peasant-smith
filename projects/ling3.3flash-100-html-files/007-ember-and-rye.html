@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Rye — Whiskey Bar</title>
+<style>
+:root{
+  --base:#12100e; --panel:#1c1916; --ink:#e8e0d0; --muted:#8a8078;
+  --accent:#e25822; --gold:#c9a24b; --steel:#6e7b85; --line:rgba(232,224,208,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.masthead{border-bottom:1px solid var(--line);padding:18px 0}
+.masthead .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:1.4rem;letter-spacing:.02em;text-transform:uppercase}
+.brand em{font-style:normal;color:var(--accent)}
+.brand small{display:block;font-family:'Courier New',Courier,monospace;font-size:.6rem;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;margin-top:3px;font-weight:normal}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-family:'Courier New',Courier,monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+nav a{padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--accent);color:var(--accent)}
+.hero{padding:46px 0 30px}
+.gauges{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.gauges svg{width:160px;height:auto;display:block}
+.hero h1{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:clamp(2rem,5.5vw,3.6rem);line-height:1.02;text-transform:uppercase;text-align:center;letter-spacing:-.01em}
+.hero h1 span{color:var(--accent)}
+.hero .sub{max-width:56ch;color:var(--muted);margin:18px auto 24px;font-size:1.05rem;text-align:center}
+.hero .cta-wrap{text-align:center}
+.cta{display:inline-block;background:var(--accent);color:#fff;font-family:'Courier New',Courier,monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:14px 28px;border:0;cursor:pointer}
+.cta:hover{background:#c74a1a}
+section{padding:58px 0;border-top:1px solid var(--line)}
+h2{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:clamp(1.5rem,3.2vw,2.1rem);text-transform:uppercase;letter-spacing:.01em;margin-bottom:8px}
+.kicker{font-family:'Courier New',Courier,monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.lede{color:var(--muted);max-width:64ch;margin-bottom:26px}
+.boiler-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:38px;align-items:start}
+.boiler-grid p{margin-bottom:16px;color:#d4cdc0}
+.boiler-facts{border:1px solid var(--line);background:var(--panel);padding:20px;font-family:'Courier New',Courier,monospace;font-size:.84rem}
+.boiler-facts h3{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:normal;margin-bottom:14px}
+.boiler-facts div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.boiler-facts div:last-child{border-bottom:0}
+.boiler-facts b{color:var(--accent);font-weight:normal}
+.shelves{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.shelf-card{border:1px solid var(--line);background:var(--panel);padding:18px}
+.sc-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:4px}
+.sc-top h3{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:.98rem;text-transform:uppercase;letter-spacing:.01em}
+.sc-price{font-family:'Courier New',Courier,monospace;color:var(--gold);white-space:nowrap}
+.sc-meta{font-family:'Courier New',Courier,monospace;font-size:.7rem;color:var(--steel);letter-spacing:.08em;margin-bottom:10px}
+.sc-note{font-family:'Courier New',Courier,monospace;font-size:.78rem;color:var(--muted);margin-bottom:14px;min-height:3.4em}
+.sc-bars{display:grid;gap:5px}
+.sc-bar{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:8px;font-family:'Courier New',Courier,monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sc-bar i{display:block;height:6px;background:var(--line);position:relative}
+.sc-bar i::after{content:'';position:absolute;left:0;top:0;height:6px;width:var(--w);background:var(--accent)}
+.dial{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.dial-controls{border:1px solid var(--line);background:var(--panel);padding:26px}
+.field{margin-bottom:20px}
+label{display:block;font-family:'Courier New',Courier,monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.range-row{display:flex;align-items:center;gap:12px}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:6px;background:var(--base);border:1px solid var(--line);border-radius:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;background:var(--accent);border:0;cursor:pointer}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;background:var(--accent);border:0;cursor:pointer;border-radius:0}
+.range-val{font-family:'Courier New',Courier,monospace;font-size:1.1rem;color:var(--accent);min-width:2ch;text-align:center}
+.matches{display:grid;gap:14px}
+.match{border:1px solid var(--line);background:var(--panel);padding:18px}
+.match.top{border-color:var(--accent)}
+.m-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:4px}
+.m-top h3{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:1rem;text-transform:uppercase}
+.pct{font-family:'Courier New',Courier,monospace;font-size:1.3rem;color:var(--accent)}
+.m-meta{font-family:'Courier New',Courier,monospace;font-size:.7rem;color:var(--steel);letter-spacing:.08em;margin-bottom:8px}
+.m-note{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--muted);margin-bottom:12px}
+.pour{background:var(--accent);color:#fff;border:0;font-family:'Courier New',Courier,monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:9px 16px;cursor:pointer}
+.pour:hover{background:#c74a1a}
+.slip{border:1px solid var(--gold);background:var(--panel);padding:22px;margin-top:26px;font-family:'Courier New',Courier,monospace}
+.slip h3{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:normal;margin-bottom:14px}
+.slip ul{list-style:none;margin:0 0 12px;padding:0}
+.slip li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.84rem}
+.slip .total{display:flex;justify-content:space-between;padding-top:10px;border-top:2px solid var(--gold);font-size:1rem;color:var(--gold)}
+.slip .empty{color:var(--muted);font-style:italic;font-size:.84rem}
+.slip button{margin-top:14px;width:100%;background:transparent;border:1px solid var(--line);color:var(--muted);font-family:'Courier New',Courier,monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:10px;cursor:pointer}
+.slip button:hover{border-color:var(--accent);color:var(--accent)}
+.hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.hours-grid p{margin-bottom:14px;color:#d4cdc0}
+.hours-box{border:1px solid var(--line);background:var(--panel);padding:20px;font-family:'Courier New',Courier,monospace;font-size:.84rem}
+.hours-box h3{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:normal;margin-bottom:14px}
+.hours-box div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.hours-box div:last-child{border-bottom:0}
+.hours-box .music{color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:.85rem}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:26px}
+footer h4{font-family:'Courier New',Courier,monospace;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:normal;margin-bottom:10px}
+footer p{margin-bottom:6px}
+footer .colophon{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-family:'Courier New',Courier,monospace;font-size:.68rem;letter-spacing:.06em}
+@media (max-width:880px){.shelves{grid-template-columns:repeat(2,1fr)}.boiler-grid,.dial,.hours-grid{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){body{font-size:16px}.shelves{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr}.gauges svg{width:130px}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">Ember <em>&amp;</em> Rye
+      <small>Whiskey bar · Former boiler room · Chicago</small>
+    </div>
+    <nav>
+      <a href="#boiler">The Boiler Room</a>
+      <a href="#shelves">The Shelves</a>
+      <a href="#dial">The Dial</a>
+      <a href="#hours">Hours</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="gauges">
+      <svg viewBox="0 0 160 140" role="img" aria-label="Pressure gauge reading 42 psi">
+        <path d="M20 100 A60 60 0 0 1 140 100" fill="none" stroke="#1c1916" stroke-width="12"/>
+        <path d="M20 100 A60 60 0 0 1 140 100" fill="none" stroke="#e25822" stroke-width="12" stroke-dasharray="79.2 188.5"/>
+        <g fill="#8a8078"><circle cx="20" cy="100" r="1.6"/><circle cx="31.5" cy="64.7" r="1.6"/><circle cx="61.5" cy="42.9" r="1.6"/><circle cx="98.5" cy="42.9" r="1.6"/><circle cx="128.5" cy="64.7" r="1.6"/><circle cx="140" cy="100" r="1.6"/></g>
+        <line x1="80" y1="100" x2="80" y2="48" stroke="#e8e0d0" stroke-width="2.5" transform="rotate(-14.4 80 100)"/>
+        <circle cx="80" cy="100" r="5" fill="#c9a24b"/>
+        <text x="80" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="20" fill="#e8e0d0">42</text>
+        <text x="80" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#8a8078" letter-spacing="2">PSI</text>
+      </svg>
+      <svg viewBox="0 0 160 140" role="img" aria-label="Temperature gauge reading 186 degrees Fahrenheit">
+        <path d="M20 100 A60 60 0 0 1 140 100" fill="none" stroke="#1c1916" stroke-width="12"/>
+        <path d="M20 100 A60 60 0 0 1 140 100" fill="none" stroke="#c9a24b" stroke-width="12" stroke-dasharray="140.3 188.5"/>
+        <g fill="#8a8078"><circle cx="20" cy="100" r="1.6"/><circle cx="31.5" cy="64.7" r="1.6"/><circle cx="61.5" cy="42.9" r="1.6"/><circle cx="98.5" cy="42.9" r="1.6"/><circle cx="128.5" cy="64.7" r="1.6"/><circle cx="140" cy="100" r="1.6"/></g>
+        <line x1="80" y1="100" x2="80" y2="48" stroke="#e8e0d0" stroke-width="2.5" transform="rotate(43.9 80 100)"/>
+        <circle cx="80" cy="100" r="5" fill="#c9a24b"/>
+        <text x="80" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="20" fill="#e8e0d0">186</text>
+        <text x="80" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#8a8078" letter-spacing="2">°F</text>
+      </svg>
+      <svg viewBox="0 0 160 140" role="img" aria-label="Rye level gauge reading 78 percent">
+        <path d="M20 100 A60 60 0 0 1 140 100" fill="none" stroke="#1c1916" stroke-width="12"/>
+        <path d="M20 100 A60 60 0 0 1 140 100" fill="none" stroke="#6e7b85" stroke-width="12" stroke-dasharray="147 188.5"/>
+        <g fill="#8a8078"><circle cx="20" cy="100" r="1.6"/><circle cx="31.5" cy="64.7" r="1.6"/><circle cx="61.5" cy="42.9" r="1.6"/><circle cx="98.5" cy="42.9" r="1.6"/><circle cx="128.5" cy="64.7" r="1.6"/><circle cx="140" cy="100" r="1.6"/></g>
+        <line x1="80" y1="100" x2="80" y2="48" stroke="#e8e0d0" stroke-width="2.5" transform="rotate(50.4 80 100)"/>
+        <circle cx="80" cy="100" r="5" fill="#c9a24b"/>
+        <text x="80" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="20" fill="#e8e0d0">78%</text>
+        <text x="80" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#8a8078" letter-spacing="2">RYE LEVEL</text>
+      </svg>
+    </div>
+    <h1>Pouring since <span>the boiler cooled.</span></h1>
+    <p class="sub">A whiskey bar in the boiler room of a 1911 factory on the near west side. The shelves are the old pipework. The gauges still work. Twelve whiskeys, one dial, and no pretence that we know better than the rye.</p>
+    <div class="cta-wrap"><a class="cta" href="#dial">Find your pour</a></div>
+  </div>
+</section>
+
+<section id="boiler">
+  <div class="wrap">
+    <p class="kicker">The Boiler Room</p>
+    <h2>1911. The pipes are the shelves.</h2>
+    <div class="boiler-grid">
+      <div>
+        <p>The building was a valve factory until 1974, and the boiler room in the basement kept it running. When the factory moved out, the pipes stayed — four inches of black iron, running along the ceiling and down the walls, with valves every few feet. The owner of the bar is a plumber by training, and he kept them. The shelves are the pipework; the bottles sit on the ledges where the valves used to be.</p>
+        <p>The gauges on the wall are the original ones, and they still work. The pressure gauge reads the air in the room. The temperature gauge reads the boiler, which has been cold since 1974 and will never be lit again. The third gauge is the rye level — a joke the owner made in the first week, and it has stayed.</p>
+        <p>We pour twelve whiskeys, all American, all bought from small distilleries. The bar is six stools around a cask. There is no music before nine, and after nine there is a piano that nobody is allowed to play until they have had two pours.</p>
+      </div>
+      <aside class="boiler-facts">
+        <h3>The room</h3>
+        <div><span>Built</span><b>1911</b></div>
+        <div><span>Boiler cold since</span><b>1974</b></div>
+        <div><span>Pipework</span><b>4 in iron</b></div>
+        <div><span>Gauges</span><b>3, working</b></div>
+        <div><span>Stools</span><b>6</b></div>
+        <div><span>Whiskeys</span><b>12</b></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="shelves">
+  <div class="wrap">
+    <p class="kicker">The Shelves</p>
+    <h2>Twelve whiskeys, three axes.</h2>
+    <p class="lede">Every bottle is scored on three axes — smoke, rye, and sweet — from 0 to 10. The dial below uses those scores to find the bottle closest to what you are asking for.</p>
+    <div class="shelves" id="shelves"></div>
+  </div>
+</section>
+
+<section id="dial">
+  <div class="wrap">
+    <p class="kicker">The Dial</p>
+    <h2>Tell us what you want.</h2>
+    <p class="lede">Move the three sliders. The engine scores all twelve whiskeys by how close they are to your settings and shows the top three. Pour the top match into your slip.</p>
+    <div class="dial">
+      <div class="dial-controls">
+        <div class="field">
+          <label for="smoke">Smoke</label>
+          <div class="range-row"><input type="range" id="smoke" min="0" max="10" step="1" value="6"><span class="range-val" id="smokeVal">6</span></div>
+        </div>
+        <div class="field">
+          <label for="rye">Rye</label>
+          <div class="range-row"><input type="range" id="rye" min="0" max="10" step="1" value="8"><span class="range-val" id="ryeVal">8</span></div>
+        </div>
+        <div class="field">
+          <label for="sweet">Sweet</label>
+          <div class="range-row"><input type="range" id="sweet" min="0" max="10" step="1" value="3"><span class="range-val" id="sweetVal">3</span></div>
+        </div>
+        <p style="font-family:'Courier New',monospace;font-size:.78rem;color:var(--muted);font-style:italic">Smoke is peat and fire. Rye is the dry, spicy grain. Sweet is the caramel and vanilla. The closer the bottle, the higher the match.</p>
+      </div>
+      <div>
+        <div class="matches" id="matches"></div>
+      </div>
+    </div>
+    <div class="slip">
+      <h3>Order slip</h3>
+      <ul id="slipList"></ul>
+      <div class="total"><span>Total</span><span id="slipTotal">$0.00</span></div>
+      <button id="clearSlip" type="button">Clear slip</button>
+    </div>
+  </div>
+</section>
+
+<section id="hours">
+  <div class="wrap">
+    <p class="kicker">Hours</p>
+    <h2>Bar and kitchen.</h2>
+    <div class="hours-grid">
+      <div>
+        <p>The bar opens at four and pours until two. The kitchen opens at five and serves until midnight — a short menu of sandwiches, pickles, and one soup, because a boiler room is not a restaurant.</p>
+        <p>Live music is on Thursdays and Fridays from nine, when the piano gets played. Saturday is the rye night: every bottle on the shelf is half price from ten until close, and the room is standing room only.</p>
+        <p>We are at 1447 W Fulton Market, Chicago, IL 60607. The door is black iron with a brass gauge beside it. If the gauge is moving, we are open.</p>
+      </div>
+      <aside class="hours-box">
+        <h3>Opening hours</h3>
+        <div><span>Tuesday</span><span>16:00 – 02:00</span></div>
+        <div><span>Wednesday</span><span>16:00 – 02:00</span></div>
+        <div><span>Thursday</span><span>16:00 – 02:00 · piano</span></div>
+        <div><span>Friday</span><span>16:00 – 03:00 · piano</span></div>
+        <div><span>Saturday</span><span>14:00 – 03:00 · rye night</span></div>
+        <div><span>Sunday</span><span>14:00 – 22:00</span></div>
+        <div><span>Monday</span><span class="music">Closed</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>Ember &amp; Rye</h4>
+      <p>1447 W Fulton Market</p>
+      <p>Chicago, IL 60607</p>
+      <p>pour@emberandrye.com</p>
+    </div>
+    <div>
+      <h4>The bar</h4>
+      <p>Tue – Sun, from 16:00</p>
+      <p>Six stools, one cask</p>
+      <p>No music before nine</p>
+    </div>
+    <div>
+      <h4>The room</h4>
+      <p>Built 1911, boiler cold 1974</p>
+      <p>Three working gauges</p>
+      <p>Twelve whiskeys</p>
+    </div>
+    <p class="colophon">© 2026 Ember &amp; Rye. Set in Arial, Courier New, and Georgia. The gauges are original and still work; the boiler is not coming back.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var whiskeys = [
+    {n:'Old Boiler Rye',          a:4,  pr:100, p:14, s:6,  r:8,  w:3, note:'Charred oak, black pepper, boiler-room smoke'},
+    {n:'Chicago Stockyard',       a:6,  pr:110, p:18, s:4,  r:7,  w:4, note:'Grain, tobacco, a little leather'},
+    {n:'Ember & Rye Small Batch', a:5,  pr:94,  p:16, s:7,  r:9,  w:2, note:'The house pour: smoke first, then rye'},
+    {n:'Copper Still',            a:8,  pr:100, p:22, s:3,  r:6,  w:5, note:'Vanilla, orange peel, warm copper'},
+    {n:'Soot & Honey',            a:3,  pr:80,  p:12, s:5,  r:4,  w:7, note:'Honey, burnt sugar, a whisper of smoke'},
+    {n:'River North Bourbon',     a:7,  pr:90,  p:19, s:2,  r:3,  w:8, note:'Caramel, cherry, sweet corn'},
+    {n:'The 1911',                a:12, pr:100, p:38, s:6,  r:7,  w:5, note:'The original recipe, bottled at 100'},
+    {n:'Prairie Wheat',           a:4,  pr:92,  p:15, s:1,  r:2,  w:6, note:'Soft wheat, hay, a little sweetness'},
+    {n:'Iron Pipe Rye',           a:6,  pr:104, p:20, s:8,  r:10, w:1, note:'The driest pour on the shelf, all rye and iron'},
+    {n:'Sweet Briar',             a:5,  pr:86,  p:17, s:2,  r:3,  w:9, note:'Maple, baking spice, brown sugar'},
+    {n:'Furnace Smoke',           a:9,  pr:116, p:28, s:10, r:8,  w:2, note:'Peat, ember, and nothing else'},
+    {n:'Night Shift',             a:3,  pr:88,  p:13, s:4,  r:5,  w:6, note:'The night bus home in a glass'}
+  ];
+
+  var shelvesEl = document.getElementById('shelves');
+  var matchesEl = document.getElementById('matches');
+  var slipList = document.getElementById('slipList');
+  var slipTotal = document.getElementById('slipTotal');
+  var clearBtn = document.getElementById('clearSlip');
+  var sliders = {
+    smoke: document.getElementById('smoke'),
+    rye: document.getElementById('rye'),
+    sweet: document.getElementById('sweet')
+  };
+  var vals = {
+    smoke: document.getElementById('smokeVal'),
+    rye: document.getElementById('ryeVal'),
+    sweet: document.getElementById('sweetVal')
+  };
+  var order = [];
+
+  function renderShelves(){
+    var html = '';
+    whiskeys.forEach(function(d){
+      html += '<div class="shelf-card">'
+        + '<div class="sc-top"><h3>' + d.n + '</h3><span class="sc-price">$' + d.p + '</span></div>'
+        + '<div class="sc-meta">' + d.a + ' yr · ' + d.pr + ' proof</div>'
+        + '<p class="sc-note">' + d.note + '</p>'
+        + '<div class="sc-bars">'
+        + '<div class="sc-bar"><span>Smoke</span><i style="--w:' + (d.s*10) + '%"></i></div>'
+        + '<div class="sc-bar"><span>Rye</span><i style="--w:' + (d.r*10) + '%"></i></div>'
+        + '<div class="sc-bar"><span>Sweet</span><i style="--w:' + (d.w*10) + '%"></i></div>'
+        + '</div></div>';
+    });
+    shelvesEl.innerHTML = html;
+  }
+
+  function score(d){
+    var s = +sliders.smoke.value, r = +sliders.rye.value, w = +sliders.sweet.value;
+    var dist = Math.sqrt(Math.pow(d.s - s, 2) + Math.pow(d.r - r, 2) + Math.pow(d.w - w, 2));
+    return Math.max(0, Math.round((1 - dist/17.32) * 100));
+  }
+
+  function renderMatches(){
+    var scored = whiskeys.map(function(d, i){ return {d:d, i:i, m:score(d)}; });
+    scored.sort(function(a, b){ return b.m - a.m; });
+    var top = scored.slice(0, 3);
+    var html = '';
+    top.forEach(function(x, idx){
+      html += '<div class="match' + (idx === 0 ? ' top' : '') + '">'
+        + '<div class="m-top"><h3>' + x.d.n + '</h3><span class="pct">' + x.m + '%</span></div>'
+        + '<div class="m-meta">' + x.d.a + ' yr · ' + x.d.pr + ' proof · $' + x.d.p + '</div>'
+        + '<p class="m-note">' + x.d.note + '</p>'
+        + (idx === 0 ? '<button class="pour" type="button" data-i="' + x.i + '">Pour this</button>' : '')
+        + '</div>';
+    });
+    matchesEl.innerHTML = html;
+  }
+
+  function renderSlip(){
+    if(order.length === 0){
+      slipList.innerHTML = '<li class="empty">Nothing poured yet. Move the dial and pour the top match.</li>';
+      slipTotal.textContent = '$0.00';
+      return;
+    }
+    var html = '', total = 0;
+    order.forEach(function(d){
+      total += d.p;
+      html += '<li><span>' + d.n + ' · ' + d.pr + ' pf</span><span>$' + d.p.toFixed(2) + '</span></li>';
+    });
+    slipList.innerHTML = html;
+    slipTotal.textContent = '$' + total.toFixed(2);
+  }
+
+  matchesEl.addEventListener('click', function(e){
+    if(e.target.classList.contains('pour')){
+      var i = +e.target.getAttribute('data-i');
+      order.push(whiskeys[i]);
+      renderSlip();
+    }
+  });
+
+  clearBtn.addEventListener('click', function(){
+    order = [];
+    renderSlip();
+  });
+
+  Object.keys(sliders).forEach(function(k){
+    sliders[k].addEventListener('input', function(){
+      vals[k].textContent = sliders[k].value;
+      renderMatches();
+    });
+  });
+
+  renderShelves();
+  renderMatches();
+  renderSlip();
+})();
+</script>
+</body>
+</html>

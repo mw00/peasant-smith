@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Playhouse — A Community Theater With 80 Seats</title>
+<style>
+:root{
+  --velvet:#4a1520; --panel:#5a1c28; --cream:#f0e9d8; --muted:#b8a08e;
+  --gold:#c9a227; --ink:#1a1a1a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--velvet);color:var(--cream);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65}
+.mono{font-family:'Courier New',Courier,monospace}
+a{color:var(--gold)}
+svg{max-width:100%;height:auto;display:block}
+
+.masthead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;padding:16px 26px;background:var(--ink);border-bottom:3px double var(--gold)}
+.brand{font-size:26px;letter-spacing:.01em}
+.brand em{font-style:italic;color:var(--gold)}
+.mast-meta{font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:14px;font-family:'Courier New',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+nav a{color:var(--cream);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+nav a:hover{color:var(--gold);border-bottom-color:var(--gold)}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+h1{font-size:clamp(34px,5.4vw,66px);line-height:1.0;font-weight:400;letter-spacing:-.015em}
+h1 em{font-style:italic;color:var(--gold)}
+h2{font-size:12px;font-family:'Courier New',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--gold);padding-bottom:8px;margin:0 0 18px}
+h3{font-size:20px;font-weight:400;margin-bottom:6px}
+p{margin-bottom:13px}
+.small{font-size:14px;color:var(--muted)}
+.cta{display:inline-block;background:var(--gold);color:var(--ink);padding:11px 20px;font-family:'Courier New',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;margin:0 8px 8px 0;font-weight:700}
+.cta:hover{background:var(--cream)}
+.cta.ghost{background:transparent;color:var(--cream);border:1px solid var(--gold)}
+.cta.ghost:hover{background:var(--gold);color:var(--ink)}
+
+.hero{padding:38px 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.hero .kicker{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.hero .standfirst{font-size:18px;color:var(--muted);max-width:40ch;margin:16px 0 22px}
+.hero .meta{font-family:'Courier New',monospace;font-size:11.5px;line-height:2;color:var(--muted);margin-top:18px}
+.hero .meta b{color:var(--cream)}
+.hero-figure{background:var(--panel);border:1px solid var(--gold);padding:14px}
+.hero-figure figcaption{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.08em;color:var(--muted);margin-top:8px;text-align:center}
+
+section{padding:34px 0 10px}
+.season{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.play{background:var(--panel);border:1px solid var(--gold);padding:20px;position:relative}
+.play .q{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.play h3{font-size:22px;margin:4px 0 6px}
+.play .dates{font-family:'Courier New',monospace;font-size:11px;color:var(--muted);margin-bottom:10px}
+.play p{font-size:14.5px;margin:0}
+.play .syn{font-style:italic;color:var(--muted);margin-top:8px}
+
+.seat-wrap{background:var(--panel);border:1px solid var(--gold);padding:14px}
+.seat-wrap svg{width:100%;max-height:560px;margin:0 auto}
+.seat-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.seat-tools .lbl{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.seat-tools button{background:var(--ink);color:var(--cream);border:1px solid var(--gold);padding:6px 10px;font-family:'Courier New',monospace;font-size:11px;cursor:pointer}
+.seat-tools button:hover{background:var(--gold);color:var(--ink)}
+.seat-summary{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;font-family:'Courier New',monospace;font-size:12px;background:var(--ink);border:1px solid var(--gold);padding:12px 14px;margin-top:12px}
+.seat-summary .big{color:var(--gold);font-size:16px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-family:'Courier New',monospace;font-size:10.5px;color:var(--muted);margin-top:10px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:14px;height:12px;border-radius:2px}
+
+.book{display:grid;grid-template-columns:1fr 1fr;gap:26px;background:var(--panel);border:1px solid var(--gold);padding:24px}
+.book .info{font-size:14.5px}
+.book .info h3{color:var(--gold)}
+.book .info .prices{font-family:'Courier New',monospace;font-size:12px;line-height:2.1;margin-top:10px}
+.book .info .prices b{color:var(--gold)}
+form label{display:block;font-family:'Courier New',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+form input,form select{width:100%;padding:9px 10px;border:1px solid var(--ink);background:var(--cream);color:var(--ink);font-family:'Courier New',monospace;font-size:13px}
+form input:focus,form select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.form-note{font-family:'Courier New',monospace;font-size:11px;color:var(--gold);margin-top:10px;min-height:16px}
+.confirm{border:1px solid var(--gold);background:var(--ink);padding:16px;margin-top:14px;font-size:14px;display:none}
+.confirm.show{display:block}
+.confirm b{color:var(--gold)}
+.confirm .ref{font-family:'Courier New',monospace;font-size:16px;letter-spacing:.1em;color:var(--gold)}
+
+.company{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.person{background:var(--panel);border:1px solid var(--gold);padding:18px}
+.person h3{font-size:17px;color:var(--gold);margin-bottom:2px}
+.person .role{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.person p{font-size:13.5px;margin:0}
+
+footer{background:var(--ink);border-top:3px double var(--gold);padding:26px;display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:30px}
+footer .brand{color:var(--cream);font-size:19px;margin-bottom:6px}
+footer .colophon{font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.05em;max-width:46ch;line-height:1.8}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:26px;padding-top:30px}
+  .book{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .masthead{padding:14px 16px}
+  .brand{font-size:20px}
+  .seat-wrap{padding:8px}
+  .seat-tools button{padding:5px 7px;font-size:10px}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brand">The <em>Playhouse</em></div>
+  <div class="mast-meta">A community theater · 80 seats · Est. 1968 · One neighborhood</div>
+  <nav>
+    <a href="#season">The Season</a>
+    <a href="#seats">The Seats</a>
+    <a href="#company">The Company</a>
+    <a href="#book">Book</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kicker">Four plays a year. Eighty seats. All cast from the neighborhood.</p>
+      <h1>Eighty seats, <em>and every one is taken.</em></h1>
+      <p class="standfirst">The Playhouse is a community theater with eighty seats and a rule: the season is four plays, one per quarter, and every part is cast from the neighborhood. If you have ever lived here, you are in it. If you have not, you are in the audience.</p>
+      <a class="cta" href="#seats">Pick a seat</a>
+      <a class="cta ghost" href="#book">Book the season</a>
+      <div class="meta">
+        <b>3 Bellfoundry Row, Edinburgh EH8 9PL</b><br>
+        Box office Tue–Sat, 12:00–18:00<br>
+        0131 555 0168 · boxoffice@playhouse.example
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <div id="heroMap"></div>
+      <figcaption>FIG. 1 — THE HOUSE, 80 SEATS IN TEN ROWS. THE STAGE IS AT THE TOP, AS IT SHOULD BE.</figcaption>
+    </figure>
+  </section>
+
+  <section id="season">
+    <h2>The Season — Four Plays</h2>
+    <div class="season">
+      <div class="play">
+        <div class="q">Quarter 1 · Winter</div>
+        <h3>The Lantern</h3>
+        <div class="dates">8 January – 14 February 2027 · 24 performances</div>
+        <p>A lamplighter in a town that has run out of oil decides to light the lamps anyway, with whatever he can find.</p>
+        <p class="syn">Cast from the neighborhood. The lamplighter is played by a retired electrician who has never acted before, and who is, the director says, exactly right.</p>
+      </div>
+      <div class="play">
+        <div class="q">Quarter 2 · Spring</div>
+        <h3>The Orchard</h3>
+        <div class="dates">5 March – 18 April 2027 · 26 performances</div>
+        <p>Three sisters, one orchard, and a horse that knows the way home. The horse is a real horse, and it is called The Orchard.</p>
+        <p class="syn">Cast from the neighborhood. The horse is not from the neighborhood, but it lives here now, and it has a contract.</p>
+      </div>
+      <div class="play">
+        <div class="q">Quarter 3 · Summer</div>
+        <h3>The Bell</h3>
+        <div class="dates">9 July – 22 August 2027 · 28 performances</div>
+        <p>A bellfounder's apprentice casts a bell that rings only for the honest, and the town has to decide whether it wants to be that honest.</p>
+        <p class="syn">Cast from the neighborhood. The bell is real, it was cast in the courtyard, and it is the loudest thing in the season.</p>
+      </div>
+      <div class="play">
+        <div class="q">Quarter 4 · Autumn</div>
+        <h3>The Snow</h3>
+        <div class="dates">1 October – 14 November 2027 · 24 performances</div>
+        <p>A village waits for a snow that never comes, and the snow comes anyway, and it is not the snow they waited for.</p>
+        <p class="syn">Cast from the neighborhood. The snow is paper, and it falls from the fly gallery, and it is the best thing in the show.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="seats">
+    <h2>The Seats — Pick Your Seat</h2>
+    <p class="small" style="margin-bottom:16px">Ten rows of eight. Front three rows £18, middle four £14, back three £10. Click a seat to select it; use a row button to take the whole row. The booking form below fills itself in.</p>
+    <div class="seat-wrap" id="seatWrap"></div>
+    <div class="seat-tools">
+      <span class="lbl">Select row</span>
+      <div id="rowBtns" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+      <button type="button" id="clearAll">Clear all</button>
+    </div>
+    <div class="seat-summary">
+      <span>Selected: <b class="big" id="selCount">0</b> seats</span>
+      <span>Seats: <b class="big" id="selList">—</b></span>
+      <span>Total: <b class="big" id="selTotal">£0</b></span>
+    </div>
+    <div class="legend">
+      <span><i style="background:#5a1c28;border:1px solid #b8a08e"></i> Available</span>
+      <span><i style="background:#c9a227"></i> Selected</span>
+      <span>Front A–C £18 · Middle D–G £14 · Back H–J £10</span>
+    </div>
+  </section>
+
+  <section id="company">
+    <h2>The Company</h2>
+    <div class="company">
+      <div class="person">
+        <h3>Margaret Achebe</h3>
+        <div class="role">Director · All four plays</div>
+        <p>Has directed the season since 2011. Trained as a teacher. Believes the neighborhood is the best conservatoire in the country, and that the corridor is the best audition room.</p>
+      </div>
+      <div class="person">
+        <h3>Duncan Reid</h3>
+        <div class="role">Stage manager · The Lantern, The Snow</div>
+        <p>Has run the stage since 1998. Keeps a notebook of every cue since the beginning. The notebook is in the shape of a book, because he is that kind of person.</p>
+      </div>
+      <div class="person">
+        <h3>Priya Nair</h3>
+        <div class="role">Designer · The Orchard, The Bell</div>
+        <p>Builds the sets in the courtyard. The orchard is real, the bell is real, and the snow is paper. She has never bought a prop in her life.</p>
+      </div>
+      <div class="person">
+        <h3>The Neighborhood</h3>
+        <div class="role">Cast · All 80 parts</div>
+        <p>A retired electrician, three sisters, a horse, an apprentice, and a village. All cast from within a mile of the theater. Two of them are under twelve.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <h2>Book — The Form</h2>
+    <div class="book">
+      <div class="info">
+        <h3>The Playhouse Box Office</h3>
+        <p>Choose a play, a date, and your seats. The seats you pick on the plan above are carried into the form automatically. Pay at the door, or by post, or in person, which is the best way.</p>
+        <div class="prices">
+          <b>Front A–C</b> — £18<br>
+          <b>Middle D–G</b> — £14<br>
+          <b>Back H–J</b> — £10<br>
+          <b>Under 12</b> — half price<br>
+          <b>Under 5</b> — free, on a lap<br>
+          <b>Members</b> — one free seat, every play
+        </div>
+      </div>
+      <div>
+        <form id="bookForm" novalidate>
+          <label for="fPlay">Play</label>
+          <select id="fPlay">
+            <option value="0">Q1 · The Lantern — 8 Jan – 14 Feb 2027</option>
+            <option value="1">Q2 · The Orchard — 5 Mar – 18 Apr 2027</option>
+            <option value="2">Q3 · The Bell — 9 Jul – 22 Aug 2027</option>
+            <option value="3">Q4 · The Snow — 1 Oct – 14 Nov 2027</option>
+          </select>
+          <label for="fDate">Date</label>
+          <select id="fDate"></select>
+          <label for="fName">Name</label>
+          <input type="text" id="fName" placeholder="Nellie Kowalski">
+          <label for="fEmail">Email</label>
+          <input type="email" id="fEmail" placeholder="you@example.com">
+          <label>Seats (from the plan)</label>
+          <input type="text" id="fSeats" readonly placeholder="Select seats on the plan above">
+          <div class="form-note" id="bookNote"></div>
+          <button class="cta" type="submit">Book these seats</button>
+          <div class="confirm" id="bookConfirm"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div>
+    <div class="brand">The <em>Playhouse</em></div>
+    <div>3 Bellfoundry Row, Edinburgh EH8 9PL · 0131 555 0168</div>
+    <div>Box office Tue–Sat, 12:00–18:00 · 80 seats · Four plays a year</div>
+  </div>
+  <div class="colophon">
+    Set in Georgia and Courier New. The plan is drawn to the scale of the room, which is 80 seats.
+    © 1968–2027 The Playhouse, Edinburgh. All seats reserved.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ROWS=['A','B','C','D','E','F','G','H','I','J'];
+  var PRICE=[18,18,18,14,14,14,14,10,10,10];
+  var selected={};
+  var count=0;
+
+  function priceFor(r){return PRICE[r];}
+
+  function mapSVG(interactive){
+    var s='<svg viewBox="0 0 560 450" role="img" aria-label="Seating plan, ten rows of eight seats">';
+    s+='<rect x="0" y="0" width="24" height="450" fill="#5a1c28"/>';
+    s+='<rect x="536" y="0" width="24" height="450" fill="#5a1c28"/>';
+    var f;
+    for(f=0;f<3;f++){
+      s+='<line x1="'+(6+f*7)+'" y1="0" x2="'+(6+f*7)+'" y2="450" stroke="#4a1520" stroke-width="2"/>';
+      s+='<line x1="'+(542+f*7)+'" y1="0" x2="'+(542+f*7)+'" y2="450" stroke="#4a1520" stroke-width="2"/>';
+    }
+    s+='<rect x="64" y="10" width="424" height="34" fill="#1a1a1a" stroke="#c9a227" stroke-width="1.5"/>';
+    s+='<text x="276" y="32" text-anchor="middle" font-family="Courier New, monospace" font-size="11" letter-spacing="3" fill="#c9a227">STAGE</text>';
+    var c,r,x,y,key,sel,fill,stroke;
+    for(c=0;c<8;c++){
+      s+='<text x="'+(64+c*54+23)+'" y="60" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#b8a08e">'+(c+1)+'</text>';
+    }
+    for(r=0;r<10;r++){
+      y=70+r*36;
+      s+='<text x="44" y="'+(y+19)+'" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#c9a227">'+String.fromCharCode(65+r)+'</text>';
+      for(c=0;c<8;c++){
+        x=64+c*54;
+        key=String.fromCharCode(65+r)+(c+1);
+        sel=!!selected[key];
+        fill=sel?'#c9a227':'#5a1c28';
+        stroke=sel?'#c9a227':'#b8a08e';
+        s+='<rect class="seat" data-seat="'+key+'" data-price="'+priceFor(r)+'" x="'+x+'" y="'+y+'" width="46" height="28" rx="3" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.2"'+(interactive?' style="cursor:pointer"':'')+'/>';
+        s+='<text x="'+(x+23)+'" y="'+(y+19)+'" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="'+(sel?'#1a1a1a':'#f0e9d8')+'" pointer-events="none">'+(c+1)+'</text>';
+      }
+    }
+    s+='</svg>';
+    return s;
+  }
+
+  var heroMap=document.getElementById('heroMap');
+  var seatWrap=document.getElementById('seatWrap');
+  var selCount=document.getElementById('selCount');
+  var selList=document.getElementById('selList');
+  var selTotal=document.getElementById('selTotal');
+  var fSeats=document.getElementById('fSeats');
+  var rowBtns=document.getElementById('rowBtns');
+
+  function renderMaps(){
+    heroMap.innerHTML=mapSVG(false);
+    seatWrap.innerHTML=mapSVG(true);
+  }
+
+  function summary(){
+    var keys=Object.keys(selected);
+    count=keys.length;
+    var total=0;
+    keys.forEach(function(k){total+=priceFor(ROWS.indexOf(k.charAt(0)));});
+    selCount.textContent=count;
+    selList.textContent=count?keys.join(', '):'—';
+    selTotal.textContent='£'+total;
+    fSeats.value=count?keys.join(', ')+' — £'+total:'';
+  }
+
+  seatWrap.addEventListener('click',function(e){
+    var t=e.target.closest('.seat');
+    if(!t){return;}
+    var key=t.getAttribute('data-seat');
+    if(selected[key]){delete selected[key];}else{selected[key]=true;}
+    renderMaps();
+    summary();
+  });
+
+  ROWS.forEach(function(r){
+    var b=document.createElement('button');
+    b.type='button';b.textContent=r;
+    b.addEventListener('click',function(){
+      for(var c=1;c<=8;c++){selected[r+c]=true;}
+      renderMaps();summary();
+    });
+    rowBtns.appendChild(b);
+  });
+  document.getElementById('clearAll').addEventListener('click',function(){
+    selected={};
+    renderMaps();summary();
+  });
+
+  var PLAYS=[
+    {name:'The Lantern',start:[2027,0,8],n:24},
+    {name:'The Orchard',start:[2027,2,5],n:26},
+    {name:'The Bell',start:[2027,6,9],n:28},
+    {name:'The Snow',start:[2027,9,1],n:24}
+  ];
+  var DOW=['Thu','Fri','Sat','Sun','Mon','Tue','Wed'];
+  function fillDates(pi){
+    var sel=document.getElementById('fDate');
+    sel.innerHTML='';
+    var p=PLAYS[pi];
+    var base=new Date(p.start[0],p.start[1],p.start[2]);
+    for(var i=0;i<10;i++){
+      var d=new Date(base.getTime()+i*7*86400000);
+      var label=DOW[d.getDay()]+' '+d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' 2027';
+      var o=document.createElement('option');
+      o.value=label;o.textContent=label;
+      sel.appendChild(o);
+    }
+  }
+  document.getElementById('fPlay').addEventListener('change',function(){fillDates(parseInt(this.value,10));});
+  fillDates(0);
+
+  document.getElementById('bookForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var note=document.getElementById('bookNote');
+    var confirm=document.getElementById('bookConfirm');
+    var name=document.getElementById('fName').value.trim();
+    var email=document.getElementById('fEmail').value.trim();
+    if(!name||!email||email.indexOf('@')<0){
+      note.textContent='A name and a working email, please. The box office reads every one.';
+      return;
+    }
+    if(count===0){
+      note.textContent='Pick at least one seat on the plan above. The form will carry them in.';
+      return;
+    }
+    var pi=parseInt(document.getElementById('fPlay').value,10);
+    var dt=document.getElementById('fDate').value;
+    var keys=Object.keys(selected);
+    var total=0;
+    keys.forEach(function(k){total+=priceFor(ROWS.indexOf(k.charAt(0)));});
+    var ref='PH-2027-'+String(1000+Math.floor(Math.random()*9000))+'-'+String.fromCharCode(65+Math.floor(Math.random()*26))+String.fromCharCode(65+Math.floor(Math.random()*26));
+    confirm.innerHTML='<b>Booked.</b> Reference <span class="ref">'+ref+'</span>.<br>'+name+', '+keys.length+' seat'+(keys.length>1?'s':'')+' for '+PLAYS[pi].name+' on '+dt+', '+keys.join(', ')+'. Total £'+total+'. A confirmation is on its way to '+email+'. The house lights go down at 7:30.';
+    confirm.classList.add('show');
+    note.textContent='';
+  });
+
+  renderMaps();
+  summary();
+})();
+</script>
+</body>
+</html>

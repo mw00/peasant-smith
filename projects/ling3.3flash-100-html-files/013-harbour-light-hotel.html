@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour Light — A Hotel in the Old Light, Nova Scotia</title>
+<style>
+:root{
+  --base:#2d3e4a; --panel:#3a4f5c; --panel2:#445b69; --line:#4a6270; --deep:#22303a;
+  --ink:#d8dde0; --muted:#8fa0a8; --red:#b5342c; --red2:#c94038; --brass:#c9a227; --cream:#f2ecd9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--base); color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif;
+  line-height:1.7; overflow-x:clip; overflow-wrap:break-word;
+}
+svg{display:block;max-width:100%;height:auto}
+svg text{font-family:'Courier New',Courier,monospace}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+a{color:var(--brass)}
+.masthead{border-bottom:1px solid var(--line);background:var(--base)}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;padding-top:16px;padding-bottom:14px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:1.4rem;font-weight:bold;text-decoration:none;color:var(--ink);letter-spacing:.3px}
+.brand span{color:var(--brass)}
+.brandMark{width:20px;height:26px;flex:none}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto}
+nav a{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--muted);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover{color:var(--ink);border-bottom-color:var(--brass)}
+.hero{padding:70px 0 64px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.kicker{font-family:'Courier New',Courier,monospace;font-size:.76rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-size:clamp(2.3rem,5.6vw,3.8rem);line-height:1.06;font-weight:normal;letter-spacing:-.5px}
+.hero h1 em{font-style:italic;color:var(--brass)}
+.hero .sub{margin-top:20px;max-width:50ch;color:var(--muted);font-size:1.05rem}
+.hero .cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font-family:'Courier New',Courier,monospace;font-size:.88rem;background:var(--red);color:var(--cream);border:1px solid var(--red);padding:12px 22px;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn:hover{background:var(--red2);border-color:var(--red2)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--brass);color:var(--brass)}
+.heroFig{max-width:340px;margin-left:auto}
+.heroFig svg{width:100%}
+.heroFig .cap{font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--muted);text-align:center;margin-top:12px;line-height:1.6}
+.beamSpin{animation:sweep 10s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.lanternGlow{animation:flash 10s infinite}
+@keyframes flash{0%,3%{opacity:1}7%,100%{opacity:.25}}
+.seaDrift{animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(-14px)}}
+@media (prefers-reduced-motion:reduce){
+  .beamSpin,.lanternGlow,.seaDrift{animation:none}
+}
+section{padding:80px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:normal;line-height:1.15;margin-bottom:14px}
+h2 .no{display:block;font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--brass);margin-bottom:8px}
+.lede{color:var(--muted);max-width:64ch;margin-bottom:30px}
+.lightStrip{display:flex;flex-wrap:wrap;gap:8px 28px;border:1px solid var(--brass);background:var(--panel);padding:12px 18px;font-family:'Courier New',Courier,monospace;font-size:.76rem;color:var(--muted);margin-bottom:36px;border-radius:2px}
+.lightStrip b{color:var(--brass);font-weight:bold}
+.lightStrip .lsChar{color:var(--ink);letter-spacing:1px}
+.lightNote{font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--muted);margin:-24px 0 34px;font-style:italic}
+.lightGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
+.timeline{position:relative;padding-left:36px}
+.timeline:before{content:'';position:absolute;left:9px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.tlItem{position:relative;padding-bottom:36px}
+.tlItem:last-child{padding-bottom:0}
+.tlItem:before{content:'';position:absolute;left:-32px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--base);border:2px solid var(--brass)}
+.tlDate{font-family:'Courier New',Courier,monospace;color:var(--brass);font-size:.92rem;letter-spacing:1px}
+.tlTitle{font-size:1.15rem;margin:4px 0 6px;font-weight:normal}
+.tlText{color:var(--muted);font-size:.92rem;max-width:52ch}
+.planCol{position:sticky;top:24px}
+.planFig{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:18px}
+.planFig figcaption{font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--muted);text-align:center;margin-top:12px;line-height:1.6}
+.roomFill{fill:rgba(216,221,224,0.06);stroke:#5a7280;stroke-width:1.2;transition:fill .2s,stroke .2s}
+.roomHit{cursor:pointer;outline:none}
+.roomHit:hover .roomFill{fill:rgba(201,162,39,0.14);stroke:var(--brass)}
+.roomHit.active .roomFill{fill:rgba(201,162,39,0.22);stroke:var(--brass);stroke-width:2}
+.roomHit:focus-visible .roomFill{stroke:var(--cream);stroke-width:2}
+.roomDetail{background:var(--deep);border:1px solid var(--line);border-left:3px solid var(--brass);border-radius:2px;padding:16px 18px;margin-top:14px}
+.rdHead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.rdName{font-size:1.15rem;font-weight:normal}
+.rdRate{font-family:'Courier New',Courier,monospace;color:var(--brass);font-size:1.1rem;font-weight:bold}
+.rdRate .rdPer{font-size:.68rem;color:var(--muted);font-weight:normal}
+.rdMeta{font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--muted);margin:4px 0 10px}
+.rdView{font-size:.9rem;color:var(--ink)}
+.rdView b{display:block;font-family:'Courier New',Courier,monospace;font-size:.66rem;color:var(--brass);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.rdNote{font-size:.86rem;color:var(--muted);margin-top:8px;font-style:italic}
+.roomGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.roomCard{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:20px;cursor:pointer;transition:border-color .18s,transform .18s;position:relative}
+.roomCard:hover{border-color:var(--brass);transform:translateY(-2px)}
+.roomCard.selected{border-color:var(--brass);box-shadow:inset 0 0 0 1px var(--brass)}
+.roomCard:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.rcTop{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rcName{font-size:1.2rem;font-weight:normal}
+.rcRate{font-family:'Courier New',Courier,monospace;color:var(--brass);font-weight:bold;font-size:1.05rem}
+.rcMeta{font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--muted);margin:4px 0 10px}
+.rcView{font-size:.88rem;color:var(--ink);margin-bottom:8px}
+.rcViewTag{display:block;font-family:'Courier New',Courier,monospace;font-size:.64rem;color:var(--brass);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.rcNote{font-size:.86rem;color:var(--muted)}
+.rcSelect{position:absolute;top:14px;right:16px;font-family:'Courier New',Courier,monospace;font-size:.6rem;color:var(--muted);border:1px solid var(--line);padding:2px 7px;border-radius:2px;text-transform:uppercase;letter-spacing:.5px}
+.roomCard.selected .rcSelect{color:var(--brass);border-color:var(--brass)}
+.tableGrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.menuCard{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:26px}
+.menuCard h3{font-size:1.4rem;font-weight:normal;margin-bottom:4px}
+.menuSub{font-family:'Courier New',Courier,monospace;font-size:.76rem;color:var(--brass);margin-bottom:18px}
+.courseList{list-style:none}
+.courseList li{padding:12px 0;border-bottom:1px dashed var(--line)}
+.courseList .cNo{font-family:'Courier New',Courier,monospace;font-size:.68rem;color:var(--brass);display:block;margin-bottom:3px}
+.courseList .cName{font-size:1rem}
+.courseList .cDesc{font-size:.86rem;color:var(--muted)}
+.menuPrice{margin-top:18px;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:14px}
+.menuPrice .big{font-family:'Courier New',Courier,monospace;font-size:1.4rem;color:var(--brass);font-weight:bold}
+.menuPrice .per{font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--muted)}
+.tableSide p{font-size:.94rem;color:var(--muted);max-width:54ch;margin-bottom:18px}
+.tableSide h4{font-size:1.05rem;font-weight:normal;color:var(--brass);margin:0 0 10px}
+.wineBox{background:var(--deep);border:1px solid var(--line);border-radius:3px;padding:16px 18px;font-family:'Courier New',Courier,monospace;font-size:.76rem;color:var(--muted);line-height:1.9}
+.wineBox b{color:var(--ink)}
+form.book{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:26px;max-width:640px}
+form.book .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:16px}
+.field label{display:block;font-family:'Courier New',Courier,monospace;font-size:.7rem;color:var(--brass);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+select,input[type=text],input[type=email],input[type=date],textarea{
+  width:100%;background:var(--deep);color:var(--ink);border:1px solid var(--line);
+  border-radius:2px;padding:10px 12px;font-family:'Courier New',Courier,monospace;font-size:.88rem;
+}
+select:focus,input:focus,textarea:focus{outline:1px solid var(--brass);border-color:var(--brass)}
+.formNote{font-size:.8rem;color:var(--muted);margin-top:14px;font-style:italic}
+.confirm{margin-top:18px;background:var(--deep);border:1px solid var(--brass);border-radius:3px;padding:18px;display:none}
+.confirm.show{display:block}
+.confirm h4{color:var(--brass);font-weight:normal;margin-bottom:8px}
+.confirm p{font-size:.9rem;color:var(--muted);margin-bottom:6px}
+.confirm .ref{font-family:'Courier New',Courier,monospace;color:var(--ink);font-size:1.1rem}
+footer{padding:46px 0 56px;font-size:.86rem;color:var(--muted)}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:26px}
+footer h4{color:var(--brass);font-weight:normal;margin-bottom:10px;font-size:.95rem}
+footer p{margin-bottom:10px;line-height:1.8}
+.colophon{font-family:'Courier New',Courier,monospace;font-size:.72rem;line-height:1.9}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .heroFig{margin:0 auto}
+  .lightGrid{grid-template-columns:1fr}
+  .planCol{position:static}
+  .tableGrid{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  section{padding:58px 0}
+  .hero{padding:46px 0 44px}
+  .roomGrid{grid-template-columns:1fr}
+  form.book .row{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg class="brandMark" viewBox="0 0 20 26" aria-hidden="true"><path d="M7 24 L9 8 L11 8 L13 24 Z" fill="#d8dde0"/><rect x="8" y="4" width="4" height="4" fill="#c9a227"/><path d="M6 4 L10 1 L14 4 Z" fill="#b5342c"/><line x1="10" y1="1" x2="10" y2="0" stroke="#c9a227" stroke-width="1"/></svg>
+      Harbour <span>Light</span>
+    </a>
+    <nav>
+      <a href="#light">The Light</a>
+      <a href="#rooms">The Rooms</a>
+      <a href="#table">The Table</a>
+      <a href="#book">Book</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Little River, Nova Scotia · est. 1842 · still turning</p>
+      <h1>The light still turns.<br><em>The keepers' rooms are yours.</em></h1>
+      <p class="sub">A four-room hotel in a working lighthouse on the Nova Scotia coast. Granite walls, a first-order Fresnel lens, and the Atlantic for a next-door neighbour.</p>
+      <div class="cta">
+        <a class="btn" href="#book">Book a room</a>
+        <a class="btn ghost" href="#light">Walk the tower</a>
+      </div>
+    </div>
+    <figure class="heroFig">
+      <svg viewBox="0 0 320 440" role="img" aria-label="The lighthouse at Little River, its beam turning over the sea">
+        <defs>
+          <linearGradient id="beamR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9a227" stop-opacity="0.4"/><stop offset="1" stop-color="#c9a227" stop-opacity="0"/></linearGradient>
+          <linearGradient id="beamL" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#c9a227" stop-opacity="0.4"/><stop offset="1" stop-color="#c9a227" stop-opacity="0"/></linearGradient>
+          <clipPath id="towerClip"><path d="M95 360 L105 150 L155 150 L165 360 Z"/></clipPath>
+        </defs>
+        <g fill="#d8dde0" opacity="0.5">
+          <circle cx="30" cy="40" r="1.2"/><circle cx="70" cy="80" r="1"/><circle cx="250" cy="50" r="1.3"/><circle cx="290" cy="100" r="1"/><circle cx="210" cy="30" r="1"/><circle cx="40" cy="150" r="1"/><circle cx="280" cy="170" r="1.2"/><circle cx="120" cy="60" r="0.9"/><circle cx="300" cy="220" r="1"/><circle cx="20" cy="230" r="1.1"/>
+        </g>
+        <circle cx="262" cy="64" r="14" fill="#d8dde0" opacity="0.85"/>
+        <circle cx="256" cy="60" r="12" fill="#2d3e4a" opacity="0.92"/>
+        <g class="seaDrift" opacity="0.5" stroke="#8fa0a8" fill="none" stroke-width="1.2">
+          <path d="M10 380 q14 -6 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0"/>
+          <path d="M30 396 q14 -6 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0"/>
+          <path d="M10 412 q14 -6 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0"/>
+        </g>
+        <path d="M60 440 L80 360 L150 344 L210 360 L230 440 Z" fill="#22303a"/>
+        <path d="M95 360 L105 150 L155 150 L165 360 Z" fill="#d8dde0"/>
+        <g clip-path="url(#towerClip)">
+          <rect x="90" y="196" width="80" height="34" fill="#b5342c"/>
+          <rect x="90" y="282" width="80" height="34" fill="#b5342c"/>
+        </g>
+        <path d="M95 360 L105 150 L155 150 L165 360 Z" fill="none" stroke="#8fa0a8" stroke-width="1.5"/>
+        <rect x="120" y="240" width="12" height="18" rx="1" fill="#1a2730"/>
+        <rect x="116" y="324" width="28" height="36" rx="1" fill="#b5342c"/>
+        <rect x="96" y="140" width="68" height="12" fill="#b5342c"/>
+        <path d="M100 140 v-9 M114 140 v-9 M128 140 v-9 M142 140 v-9 M156 140 v-9 M96 131 h68" stroke="#8fa0a8" stroke-width="1" fill="none"/>
+        <rect x="108" y="88" width="44" height="52" fill="#1a2730" stroke="#5a7280" stroke-width="1.5"/>
+        <line x1="122" y1="88" x2="122" y2="140" stroke="#5a7280"/>
+        <line x1="138" y1="88" x2="138" y2="140" stroke="#5a7280"/>
+        <g transform="translate(130,114)"><g class="beamSpin">
+          <polygon points="0,0 190,-30 190,30" fill="url(#beamR)"/>
+          <polygon points="0,0 -190,-30 -190,30" fill="url(#beamL)"/>
+        </g></g>
+        <circle class="lanternGlow" cx="130" cy="114" r="18" fill="#c9a227" opacity="0.25"/>
+        <circle class="lanternGlow" cx="130" cy="114" r="8" fill="#c9a227"/>
+        <path d="M108 88 Q130 52 152 88 Z" fill="#b5342c"/>
+        <line x1="130" y1="52" x2="130" y2="40" stroke="#c9a227" stroke-width="1.5"/>
+        <circle cx="130" cy="38" r="3" fill="#c9a227"/>
+        <g opacity="0.85">
+          <path d="M240 372 l20 0 l-5 7 l-12 0 Z" fill="#8fa0a8"/>
+          <line x1="250" y1="372" x2="250" y2="356" stroke="#8fa0a8" stroke-width="1.2"/>
+          <path d="M250 356 l11 12 l-11 0 Z" fill="#8fa0a8"/>
+        </g>
+      </svg>
+      <figcaption class="cap">The light at Little River — Fl W 10s. The beam turns every ten seconds, all night, all year.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="light">
+  <div class="wrap">
+    <h2><span class="no">No. 01 — The Light</span>One hundred and eighty-five years of turning</h2>
+    <p class="lede">The tower has been rebuilt once, automated once, and abandoned once. It has never stopped turning. The dates below are cut into the brass plate by the front door.</p>
+    <div class="lightStrip" id="lightStrip">
+      <span class="lsChar">CHARACTER — Fl W 10s</span>
+      <span>Next flashes: <b id="flashTimes">—</b></span>
+      <span>Next flash in <b id="flashCount">—</b></span>
+    </div>
+    <p class="lightNote">Fl W 10s — a white flash every ten seconds. The character has not changed since 1968, and neither has the mechanism's patience.</p>
+    <div class="lightGrid">
+      <div class="timeline">
+        <div class="tlItem">
+          <div class="tlDate">1842</div>
+          <h3 class="tlTitle">First lit</h3>
+          <p class="tlText">Lit on 12 October 1842 with whale oil and a clockwork turn. The keeper's log opens with one line: "The light answers the dark."</p>
+        </div>
+        <div class="tlItem">
+          <div class="tlDate">1901</div>
+          <h3 class="tlTitle">Rebuilt in granite</h3>
+          <p class="tlText">The gale of 1899 took the gallery and the oil room. The tower was rebuilt four metres taller in local granite, and a first-order Fresnel lens was installed — the one still turning today.</p>
+        </div>
+        <div class="tlItem">
+          <div class="tlDate">1938</div>
+          <h3 class="tlTitle">The fog bell</h3>
+          <p class="tlText">A fog bell was hung at the narrows: one stroke every thirty seconds, ten seconds of silence, repeat. Fishermen still set their watches by it in a thick fog.</p>
+        </div>
+        <div class="tlItem">
+          <div class="tlDate">1968</div>
+          <h3 class="tlTitle">Automated</h3>
+          <p class="tlText">The last keeper, A. MacLeod, wound the clockwork for the final time on a Friday. The light went electric on the Monday. The tower went quiet; the beam did not.</p>
+        </div>
+        <div class="tlItem">
+          <div class="tlDate">1994</div>
+          <h3 class="tlTitle">Heritage, and twenty years of dust</h3>
+          <p class="tlText">Declared a heritage lighthouse. The lens was kept, the keeper's house was boarded up, and the headland path grew over. The light kept its appointment every ten seconds regardless.</p>
+        </div>
+        <div class="tlItem">
+          <div class="tlDate">2019</div>
+          <h3 class="tlTitle">The hotel</h3>
+          <p class="tlText">The house and the tower opened as a four-room hotel. The light still turns — it is now the only night-light the rooms need, and the reason nobody here sleeps with a lamp.</p>
+        </div>
+      </div>
+      <div class="planCol">
+        <figure class="planFig">
+          <div id="planFig"></div>
+          <figcaption>Section through the tower and the keeper's house. Click a room — here or on a card below — to select it.</figcaption>
+        </figure>
+        <div class="roomDetail" id="roomDetail"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rooms">
+  <div class="wrap">
+    <h2><span class="no">No. 02 — The Rooms</span>Four rooms, one light</h2>
+    <p class="lede">Three floors of the tower and the keeper's house. Every rate includes breakfast, the headland path, and the light. No two rooms share a wall with the sea in the same way.</p>
+    <div class="roomGrid" id="roomGrid"></div>
+    <p class="lightNote" style="margin:26px 0 0">Rates in Canadian dollars, per night, two guests. The house sleeps four; the tower rooms sleep two and do not apologize for it.</p>
+  </div>
+</section>
+
+<section id="table">
+  <div class="wrap">
+    <h2><span class="no">No. 03 — The Keepers' Table</span>One stove, one sitting, no rush</h2>
+    <p class="lede">Dinner is a set menu, cooked on one wood stove in the old oil room. The kitchen buys what the boats land at Petit-de-Grat and Little River, and nothing else.</p>
+    <div class="tableGrid">
+      <div class="menuCard">
+        <h3>The Keepers' Table</h3>
+        <div class="menuSub">Set menu · Tue–Sun · seatings 18:30 &amp; 20:30</div>
+        <ul class="courseList">
+          <li>
+            <span class="cNo">TO BEGIN</span>
+            <span class="cName">Lobster stew, chives, soda bread</span>
+            <span class="cDesc">From the traps at Petit-de-Grat; the bread is baked at 16:00, the stew at 17:00, the argument about both at 18:00.</span>
+          </li>
+          <li>
+            <span class="cNo">THE MAIN</span>
+            <span class="cName">Pan-seared halibut, brown butter, capers, roasted carrots</span>
+            <span class="cDesc">Or the roast chicken with root vegetables and sea greens, if the boats say so. One main a night; the house does not pretend otherwise.</span>
+          </li>
+          <li>
+            <span class="cNo">TO END</span>
+            <span class="cName">Blueberry grunt, hard sauce, black tea</span>
+            <span class="cDesc">A Nova Scotia pudding steamed in the same pot as the stew's stock. Grandmother's recipe; the grandmother is dead, the recipe is not.</span>
+          </li>
+        </ul>
+        <div class="menuPrice">
+          <span class="big">$85</span>
+          <span class="per">per person · wine pairings $24 · children under 10 half price</span>
+        </div>
+      </div>
+      <div class="tableSide">
+        <h4>The room</h4>
+        <p>The table sits in the old oil room at the foot of the tower: stone walls a metre thick, six long benches, one wood stove, and a window that frames the light itself. You can watch the beam sweep the ceiling while you eat. Nobody who sees it forgets it.</p>
+        <h4>What the house asks</h4>
+        <p>Come at your seating time — the stove has one temperament. Phones stay in pockets. The fog bell does the talking on thick nights. Dietary notes are welcome at booking; the kitchen will happily argue with them.</p>
+        <div class="wineBox">
+          <b>From the cellar</b><br>
+          Tidal Bay white, Nova Scotia — $12 / glass<br>
+          Farmhouse cider, Annapolis Valley — $9 / glass<br>
+          House coffee, roasted in Halifax — $4, bottomless at breakfast
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <h2><span class="no">No. 04 — Book</span>Request a room</h2>
+    <p class="lede">We hold rooms for 24 hours pending a reply. No card is taken here; the house phone is +1 902 555 0164, and somebody always answers.</p>
+    <form class="book" id="bookForm" novalidate>
+      <div class="row">
+        <div class="field">
+          <label for="bName">Name</label>
+          <input type="text" id="bName" autocomplete="name" placeholder="Eilidh MacLeod">
+        </div>
+        <div class="field">
+          <label for="bEmail">Email</label>
+          <input type="email" id="bEmail" autocomplete="email" placeholder="eilidh@example.ca">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="bDate">Arrival</label>
+          <input type="date" id="bDate">
+        </div>
+        <div class="field">
+          <label for="bNights">Nights</label>
+          <select id="bNights">
+            <option value="1">1 night</option>
+            <option value="2" selected>2 nights</option>
+            <option value="3">3 nights</option>
+            <option value="4">4 nights</option>
+            <option value="5">5 nights</option>
+            <option value="6">6 nights</option>
+            <option value="7">7 nights</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="bRoom">Room</label>
+          <select id="bRoom"></select>
+        </div>
+        <div class="field">
+          <label for="bGuests">Guests</label>
+          <select id="bGuests">
+            <option value="1">1 guest</option>
+            <option value="2" selected>2 guests</option>
+            <option value="3">3 guests</option>
+            <option value="4">4 guests</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="bNotes">Notes for the house</label>
+        <textarea id="bNotes" rows="3" placeholder="Allergies, a birthday, a fear of heights — we will sort it."></textarea>
+      </div>
+      <button class="btn" type="submit">Request the room</button>
+      <p class="formNote">The Beam Room is under the lantern; the beam turns all night and is, the house insists, the point.</p>
+      <div class="confirm" id="bookConfirm"></div>
+    </form>
+  </div>
+</section>
+
+<footer id="visit">
+  <div class="wrap">
+    <div>
+      <h4>Harbour Light</h4>
+      <p>14 Lightstation Road<br>Little River, Nova Scotia B0J 2C0<br>From Highway 333, follow the fog bell signs.</p>
+    </div>
+    <div>
+      <h4>Hours</h4>
+      <p>Check-in 15:00–21:00 · Check-out 11:00<br>Dinner Tue–Sun, 18:30 &amp; 20:30<br>The light: every ten seconds, all night</p>
+      <p>+1 902 555 0164<br>stay@harbourlight.ca</p>
+    </div>
+    <div class="colophon">
+      <p>Set in Georgia and Courier New. The lighthouse is drawn in inline SVG and flashes on a ten-second clock, as it has since 1968.</p>
+      <p>© 2027 Harbour Light. The beam turns whether you are here or not.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var ROOMS = {
+    beam:{id:'beam', name:'The Beam Room', level:'Tower · 3rd floor', size:'22 m²', sleeps:2, rate:240, view:'beam',
+      viewText:'the lantern turns ten metres above the pillow',
+      note:'Directly under the lantern. You fall asleep to the turn of the light and wake to the whole Atlantic. The lens room is two steps up; the tourists are three floors down.'},
+    watch:{id:'watch', name:'The Watch Room', level:'Tower · 2nd floor', size:'19 m²', sleeps:2, rate:195, view:'sea',
+      viewText:'open water from the writing desk to the rain window',
+      note:'Where the keeper kept watch. A writing desk, a rain window, and the Fresnel lens turning two floors up. The best sunset seat in the house.'},
+    oil:{id:'oil', name:'The Oil Room', level:'Tower · 1st floor', size:'16 m²', sleeps:2, rate:165, view:'harbour',
+      viewText:'the harbour mouth, the boat yard, and the fog bell beyond',
+      note:'The old oil store, stone walls a metre thick. The quietest room in the house — you will hear the fog bell before you hear the traffic.'},
+    house:{id:'house', name:"The Keeper's House", level:"Keeper's house · ground floor", size:'34 m²', sleeps:4, rate:210, view:'garden',
+      viewText:'the headland path, the kitchen garden, and the sea beyond',
+      note:'A whole cottage: the keeper\'s parlour, a kitchen with a wood stove, and a door that opens straight onto the headland path. Families or friends.'}
+  };
+  var ORDER = ['beam','watch','oil','house'];
+
+  /* ---------- floor plan ---------- */
+  function planSVG(){
+    var s = '<svg viewBox="0 0 420 560" role="img" aria-label="Section through the tower and the keeper\'s house. Click a room to select it.">';
+    s += '<defs>';
+    s += '<linearGradient id="planBeamR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9a227" stop-opacity="0.4"/><stop offset="1" stop-color="#c9a227" stop-opacity="0"/></linearGradient>';
+    s += '<linearGradient id="planBeamL" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#c9a227" stop-opacity="0.4"/><stop offset="1" stop-color="#c9a227" stop-opacity="0"/></linearGradient>';
+    s += '</defs>';
+    s += '<text x="210" y="26" text-anchor="middle" font-size="11" letter-spacing="1.5" fill="#c9a227">SECTION — TOWER &amp; KEEPER\'S HOUSE</text>';
+    s += '<text x="24" y="26" font-size="8" fill="#8fa0a8">LITTLE RIVER, NS</text>';
+    s += '<line x1="20" y1="520" x2="400" y2="520" stroke="#4a6270" stroke-width="2"/>';
+    for(var h=0;h<19;h++){ s += '<line x1="'+(30+h*20)+'" y1="520" x2="'+(22+h*20)+'" y2="530" stroke="#4a6270" stroke-width="1" opacity="0.5"/>'; }
+    s += '<rect x="20" y="534" width="380" height="22" fill="#22303a" opacity="0.7"/>';
+    var waves = '';
+    [540,547,554].forEach(function(y){
+      var d = 'M28 '+y+' ';
+      for(var i=0;i<11;i++){ d += 'q8 -4 16 0 t16 0 '; }
+      waves += '<path d="'+d+'" fill="none" stroke="#8fa0a8" stroke-width="1"/>';
+    });
+    s += '<g class="seaDrift" opacity="0.5">'+waves+'</g>';
+    s += '<g opacity="0.85"><path d="M330 536 l16 0 l-4 6 l-9 0 Z" fill="#8fa0a8"/><line x1="338" y1="536" x2="338" y2="526" stroke="#8fa0a8" stroke-width="1"/><path d="M338 526 l8 8 l-8 0 Z" fill="#8fa0a8"/></g>';
+    s += '<path d="M80 150 L64 520 L196 520 L180 150 Z" fill="#3a4f5c" stroke="#4a6270" stroke-width="1.5"/>';
+    s += '<line x1="76" y1="262" x2="184" y2="262" stroke="#2d3e4a" stroke-width="2"/>';
+    s += '<line x1="72" y1="356" x2="188" y2="356" stroke="#2d3e4a" stroke-width="2"/>';
+    s += '<line x1="68" y1="450" x2="192" y2="450" stroke="#2d3e4a" stroke-width="2"/>';
+    s += roomGroup('beam', 90, 172, 80, 84, 'THE BEAM ROOM', '$240 / NIGHT', '3RD FLOOR');
+    s += roomGroup('watch', 86, 266, 88, 84, 'THE WATCH ROOM', '$195 / NIGHT', '2ND FLOOR');
+    s += roomGroup('oil', 82, 360, 96, 84, 'THE OIL ROOM', '$165 / NIGHT', '1ST FLOOR');
+    s += '<rect x="118" y="472" width="26" height="48" fill="#1a2730" stroke="#c9a227" stroke-width="1"/>';
+    s += '<rect x="150" y="478" width="14" height="18" fill="#1a2730" stroke="#5a7280" stroke-width="1"/>';
+    s += '<rect x="72" y="138" width="116" height="12" fill="#b5342c"/>';
+    s += '<path d="M76 138 v-10 M96 138 v-10 M116 138 v-10 M136 138 v-10 M156 138 v-10 M176 138 v-10 M72 128 h116" stroke="#8fa0a8" stroke-width="1" fill="none"/>';
+    s += '<rect x="96" y="78" width="68" height="60" fill="#1a2730" stroke="#5a7280" stroke-width="1.5"/>';
+    s += '<line x1="113" y1="78" x2="113" y2="138" stroke="#5a7280"/><line x1="130" y1="78" x2="130" y2="138" stroke="#5a7280"/><line x1="147" y1="78" x2="147" y2="138" stroke="#5a7280"/>';
+    s += '<g transform="translate(130,108)"><g class="beamSpin"><polygon points="0,0 120,-16 120,16" fill="url(#planBeamR)"/><polygon points="0,0 -120,-16 -120,16" fill="url(#planBeamL)"/></g></g>';
+    s += '<circle class="lanternGlow" cx="130" cy="108" r="18" fill="#c9a227" opacity="0.25"/>';
+    s += '<circle class="lanternGlow" cx="130" cy="108" r="9" fill="#c9a227"/>';
+    s += '<path d="M96 78 Q130 40 164 78 Z" fill="#b5342c"/>';
+    s += '<line x1="130" y1="40" x2="130" y2="28" stroke="#c9a227" stroke-width="1.5"/><circle cx="130" cy="26" r="3" fill="#c9a227"/>';
+    s += '<rect x="240" y="400" width="152" height="120" fill="#3a4f5c" stroke="#4a6270" stroke-width="1.5"/>';
+    s += '<polygon points="230,400 316,338 402,400" fill="#8a2a24" stroke="#4a6270" stroke-width="1.5"/>';
+    s += '<rect x="352" y="346" width="16" height="34" fill="#3a4f5c" stroke="#4a6270" stroke-width="1"/>';
+    s += roomGroup('house', 254, 420, 124, 80, "THE KEEPER'S HOUSE", '$210 / NIGHT', 'GROUND FLOOR · SLEEPS 4');
+    s += '<rect x="262" y="430" width="20" height="16" fill="#1a2730" stroke="#5a7280" stroke-width="1"/>';
+    s += '<rect x="306" y="478" width="22" height="42" fill="#1a2730" stroke="#c9a227" stroke-width="1"/>';
+    s += '<path d="M144 520 C190 540 260 540 306 520" fill="none" stroke="#c9a227" stroke-width="1" stroke-dasharray="3 4" opacity="0.5"/>';
+    s += '<g><line x1="215" y1="520" x2="215" y2="500" stroke="#6b5a3a" stroke-width="2"/><polygon points="215,470 200,500 230,500" fill="#4a6b3a"/><polygon points="215,480 196,512 234,512" fill="#3f5c31"/></g>';
+    s += '<g transform="translate(382,60)"><circle r="16" fill="none" stroke="#5a7280"/><path d="M0 -12 L4 4 L0 1 L-4 4 Z" fill="#c9a227"/><text y="-21" text-anchor="middle" font-size="8" fill="#8fa0a8">N</text></g>';
+    s += '</svg>';
+    return s;
+  }
+  function roomGroup(id,x,y,w,h,name,rate,floor){
+    return '<g class="roomHit" data-room="'+id+'" tabindex="0" role="button" aria-label="Select '+name+', '+rate+'">' +
+      '<rect class="roomFill" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2"/>' +
+      '<text x="'+(x+w/2)+'" y="'+(y+h/2-8)+'" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#d8dde0">'+name+'</text>' +
+      '<text x="'+(x+w/2)+'" y="'+(y+h/2+6)+'" text-anchor="middle" font-size="7" fill="#c9a227">'+rate+'</text>' +
+      '<text x="'+(x+w/2)+'" y="'+(y+h/2+20)+'" text-anchor="middle" font-size="6" fill="#8fa0a8">'+floor+'</text>' +
+    '</g>';
+  }
+
+  document.getElementById('planFig').innerHTML = planSVG();
+
+  /* ---------- room cards ---------- */
+  function cardHTML(id){
+    var r = ROOMS[id];
+    return '<article class="roomCard" data-room="'+r.id+'" tabindex="0" role="button" aria-label="Select '+r.name+'">' +
+      '<div class="rcTop"><span class="rcName">'+r.name+'</span><span class="rcRate">$'+r.rate+'</span></div>' +
+      '<div class="rcMeta">'+r.level+' · '+r.size+' · sleeps '+r.sleeps+'</div>' +
+      '<div class="rcView"><span class="rcViewTag">View — '+r.view+'</span>'+r.viewText+'</div>' +
+      '<p class="rcNote">'+r.note+'</p>' +
+      '<span class="rcSelect">Select</span>' +
+    '</article>';
+  }
+  document.getElementById('roomGrid').innerHTML = ORDER.map(cardHTML).join('');
+
+  /* ---------- selection ---------- */
+  var selected = 'beam';
+  var roomDetail = document.getElementById('roomDetail');
+  var bRoom = document.getElementById('bRoom');
+  bRoom.innerHTML = ORDER.map(function(id){
+    return '<option value="'+id+'">'+ROOMS[id].name+' — $'+ROOMS[id].rate+'/night</option>';
+  }).join('');
+
+  function updateDetail(){
+    var r = ROOMS[selected];
+    roomDetail.innerHTML =
+      '<div class="rdHead"><span class="rdName">'+r.name+'</span><span class="rdRate">$'+r.rate+'<span class="rdPer"> / night</span></span></div>' +
+      '<div class="rdMeta">'+r.level+' · '+r.size+' · sleeps '+r.sleeps+'</div>' +
+      '<div class="rdView"><b>View — '+r.view+'</b>'+r.viewText+'</div>' +
+      '<p class="rdNote">'+r.note+'</p>';
+  }
+  function selectRoom(id){
+    if(!ROOMS[id]) return;
+    selected = id;
+    var hits = document.querySelectorAll('.roomHit');
+    for(var i=0;i<hits.length;i++){
+      hits[i].classList.toggle('active', hits[i].getAttribute('data-room') === id);
+    }
+    var cards = document.querySelectorAll('.roomCard');
+    for(var c=0;c<cards.length;c++){
+      var on = cards[c].getAttribute('data-room') === id;
+      cards[c].classList.toggle('selected', on);
+      cards[c].querySelector('.rcSelect').textContent = on ? 'Selected' : 'Select';
+    }
+    bRoom.value = id;
+    updateDetail();
+  }
+  var hits = document.querySelectorAll('.roomHit');
+  for(var i=0;i<hits.length;i++){
+    (function(h){
+      h.addEventListener('click', function(){ selectRoom(h.getAttribute('data-room')); });
+      h.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); selectRoom(h.getAttribute('data-room')); }
+      });
+    })(hits[i]);
+  }
+  var cards = document.querySelectorAll('.roomCard');
+  for(var c=0;c<cards.length;c++){
+    (function(cd){
+      cd.addEventListener('click', function(){ selectRoom(cd.getAttribute('data-room')); });
+      cd.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); selectRoom(cd.getAttribute('data-room')); }
+      });
+    })(cards[c]);
+  }
+  bRoom.addEventListener('change', function(){ selectRoom(bRoom.value); });
+  selectRoom('beam');
+
+  /* ---------- booking form ---------- */
+  var form = document.getElementById('bookForm');
+  var bName = document.getElementById('bName');
+  var bEmail = document.getElementById('bEmail');
+  var bDate = document.getElementById('bDate');
+  var bNights = document.getElementById('bNights');
+  var bookConfirm = document.getElementById('bookConfirm');
+  var today = new Date();
+  var def = new Date(today.getTime() + 7*86400000);
+  bDate.min = today.toISOString().slice(0,10);
+  bDate.value = def.toISOString().slice(0,10);
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = bName.value.trim(), email = bEmail.value.trim(), date = bDate.value;
+    if(!name || !email || !date){
+      bookConfirm.innerHTML = '<h4>Almost</h4><p>A name, an email, and an arrival date — the house needs all three.</p>';
+      bookConfirm.classList.add('show');
+      return;
+    }
+    var r = ROOMS[bRoom.value] || ROOMS.beam;
+    var nights = parseInt(bNights.value, 10) || 1;
+    var total = r.rate * nights;
+    var ref = 'HL-2027-' + Math.floor(1000 + Math.random()*9000);
+    var d = new Date(date + 'T12:00:00');
+    var dateStr = d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', year:'numeric'});
+    bookConfirm.innerHTML =
+      '<h4>Request received</h4>' +
+      '<p class="ref">'+ref+'</p>' +
+      '<p>'+r.name+' — '+nights+' night'+(nights>1?'s':'')+', from '+dateStr+'. $'+total+' all in, breakfast and the headland path included.</p>' +
+      '<p>We reply within a day, by email or the house phone: +1 902 555 0164.</p>';
+    bookConfirm.classList.add('show');
+  });
+
+  /* ---------- light schedule ---------- */
+  var flashTimes = document.getElementById('flashTimes');
+  var flashCount = document.getElementById('flashCount');
+  function tick(){
+    var sec = Math.floor(Date.now()/1000);
+    var next = (Math.floor(sec/10)+1)*10;
+    var times = [next, next+10, next+20].map(function(t){
+      return new Date(t*1000).toTimeString().slice(0,8);
+    });
+    flashTimes.textContent = times.join(' · ');
+    flashCount.textContent = (next - sec) + 's';
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>

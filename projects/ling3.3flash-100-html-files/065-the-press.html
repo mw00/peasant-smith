@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Press — Jobbers' Print Shop</title>
+<style>
+:root{
+  --base:#f0e9d8; --panel:#e6ddc8; --ink:#1a1a1a; --muted:#6e7b85;
+  --red:#b5342c; --rule:#4a4642; --card:#f7f1e3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,"Times New Roman",serif;background:var(--base);color:var(--ink);line-height:1.6}
+.mono{font-family:"Courier New",Courier,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* masthead */
+.masthead{background:var(--ink);color:var(--base);border-bottom:4px solid var(--red)}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-top:14px;padding-bottom:14px}
+.brand{font-family:Georgia,serif;font-weight:700;font-size:23px}
+.brand .tag{display:inline-block;background:var(--red);color:var(--base);font:700 10.5px "Courier New",monospace;padding:2px 7px;margin-left:10px;vertical-align:3px;letter-spacing:1px}
+.masthead nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-left:auto}
+.masthead nav a{color:var(--base);text-decoration:none;font:700 12px "Courier New",monospace;letter-spacing:1px;padding:4px 0;border-bottom:2px solid transparent}
+.masthead nav a:hover{color:var(--red);border-bottom-color:var(--red)}
+
+/* hero */
+.hero{padding:56px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-.5px;font-weight:700}
+.hero h1 em{font-style:italic;color:var(--red)}
+.hero p.sub{margin:18px 0 26px;max-width:48ch;font-size:16.5px;color:#3d3a35}
+.cta{display:inline-block;background:var(--red);color:var(--base);text-decoration:none;font:700 13px "Courier New",monospace;letter-spacing:1px;padding:13px 22px;border:2px solid var(--red)}
+.cta:hover{background:var(--ink);border-color:var(--ink)}
+.cta.ghost{background:transparent;color:var(--ink);border-color:var(--ink);margin-left:10px}
+.cta.ghost:hover{background:var(--ink);color:var(--base)}
+.boardcard svg{display:block;width:100%;height:auto;border:1px solid var(--rule);background:var(--panel)}
+.boardcap{font:10.5px "Courier New",monospace;color:var(--muted);margin-top:8px;letter-spacing:1px;text-align:center}
+
+/* sections */
+section{padding:52px 0;border-top:1px solid var(--rule)}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sechead .no{font:700 13px "Courier New",monospace;color:var(--red)}
+.sechead h2{font-size:clamp(25px,3vw,33px);letter-spacing:-.5px;font-weight:700}
+.lede{max-width:66ch;color:#3d3a35;margin-bottom:26px;font-size:16px}
+.prose p{margin-bottom:14px;max-width:70ch}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}
+.fact{background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--red);padding:16px}
+.fact .v{font:700 22px "Courier New",monospace;color:var(--red)}
+.fact .k{font:700 10.5px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-top:4px}
+.pressgrid{display:grid;grid-template-columns:1fr 320px;gap:32px;align-items:center}
+.pressart svg{display:block;width:100%;height:auto}
+
+/* kanban */
+.kboard{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kcol{background:var(--panel);border:1px solid var(--rule);display:flex;flex-direction:column;min-height:280px}
+.khead{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:var(--base);padding:9px 12px}
+.kname{font:700 12px "Courier New",monospace;letter-spacing:2px}
+.kcount{font:700 12px "Courier New",monospace;background:var(--red);color:var(--base);padding:1px 8px}
+.kcards{padding:10px;display:flex;flex-direction:column;gap:8px;flex:1}
+.kcard{display:flex;flex-direction:column;gap:3px;text-align:left;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--muted);padding:10px 12px;cursor:pointer;font-family:"Courier New",monospace;color:var(--ink);transition:transform .12s}
+.kcard:hover{transform:translateY(-2px)}
+.kcard.c2{border-left-color:var(--red)}
+.kcard.c3{border-left-color:var(--ink)}
+.kno{font-weight:700;font-size:13px;color:var(--red)}
+.kcard.c3 .kno{color:var(--ink)}
+.kclient{font-weight:700;font-size:13px}
+.kmeta{font-size:11px;color:var(--muted)}
+.kink{font-size:10px;letter-spacing:1px;color:var(--red);text-transform:uppercase}
+.kcard.c3 .kink{color:var(--muted)}
+.kempty{font:11px "Courier New",monospace;color:var(--muted);padding:8px 4px;font-style:italic}
+.kbdnote{font:11.5px "Courier New",monospace;color:var(--muted);margin-top:12px}
+
+/* forms */
+.formbox{background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--red);padding:18px;margin-top:24px}
+.formbox h3{font:700 16px Georgia,serif;margin-bottom:14px}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font:700 10px "Courier New",monospace;letter-spacing:1px;color:var(--red)}
+.field input,.field select{font:13px "Courier New",monospace;padding:9px;border:1px solid var(--rule);background:var(--base);color:var(--ink)}
+.field input:focus,.field select:focus{outline:2px solid var(--red);outline-offset:1px}
+.btn{font:700 13px "Courier New",monospace;letter-spacing:1px;padding:11px 20px;cursor:pointer;border:2px solid var(--red);background:var(--red);color:var(--base);margin-top:14px}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.formnote{font:12px "Courier New",monospace;color:var(--muted);margin-top:10px;min-height:16px}
+.formnote.err{color:var(--red);font-weight:700}
+.formnote.ok{color:var(--red);font-weight:700}
+
+/* ledger */
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;font-family:"Courier New",monospace;font-size:12.5px;min-width:600px}
+th{font:700 10.5px Arial,Helvetica,sans-serif;letter-spacing:1px;text-align:left;color:var(--muted);padding:10px 14px;border-bottom:2px solid var(--ink);background:var(--panel);text-transform:uppercase}
+td{padding:8px 14px;border-bottom:1px solid var(--rule)}
+tr:last-child td{border-bottom:0}
+td.num{text-align:right;font-weight:700}
+.chip{display:inline-block;font:700 10px "Courier New",monospace;letter-spacing:1px;padding:2px 8px;color:var(--base)}
+.chip.press{background:var(--red)}
+.chip.done{background:var(--ink)}
+.tablenote{font:11.5px "Courier New",monospace;color:var(--muted);margin-top:10px}
+
+/* quote */
+.quotebox{background:var(--card);border:1px solid var(--rule);border-left:5px solid var(--red);padding:18px 20px;margin-top:20px;font:13px "Courier New",monospace}
+.quotebox h3{font:700 17px Georgia,serif;margin-bottom:4px}
+.quotebox .qno{font-weight:700;color:var(--red);letter-spacing:1px;margin-bottom:10px}
+.quotebox .qrow{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px dotted var(--rule)}
+.quotebox .qrow.total{border-bottom:0;border-top:2px solid var(--ink);margin-top:6px;padding-top:8px;font-weight:700;font-size:18px;color:var(--red)}
+.quotebox .qvalid{margin-top:10px;font-size:11px;color:var(--muted)}
+
+/* footer */
+footer{background:var(--ink);color:var(--base);margin-top:56px;padding:40px 0 0}
+.footgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;padding-bottom:32px}
+footer h4{font:700 12px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--red);margin-bottom:10px}
+footer p,footer li{font:12.5px/1.7 "Courier New",monospace;color:#b9b2a4}
+footer ul{list-style:none}
+.footbar{border-top:1px solid #3d3a35;padding:14px 0;font:11px "Courier New",monospace;color:#6e7b85;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:30px}
+  .pressgrid{grid-template-columns:1fr}
+  .pressart{max-width:340px}
+  .kboard{grid-template-columns:repeat(2,1fr)}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .fgrid{grid-template-columns:repeat(2,1fr)}
+  .footgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .kboard{grid-template-columns:1fr}
+  .masthead nav{margin-left:0}
+  .cta.ghost{margin-left:0;margin-top:10px}
+  .fgrid{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Press<span class="tag">PRINTERS · EST. 1948</span></div>
+    <nav>
+      <a href="#press">The Press</a>
+      <a href="#board">The Board</a>
+      <a href="#schedule">The Schedule</a>
+      <a href="#quote">The Quote</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="border-top:0">
+  <div class="wrap">
+    <div>
+      <h1>Ink, paper, and a board that <em>tells</em> the truth.</h1>
+      <p class="sub">The Press is a jobbers' shop on Bermondsey Street: two platen presses, a Vandercook, and a board that moves every job from quote to proof to press to done. Click a job to move it. The ledger keeps the day.</p>
+      <a class="cta" href="#board">Open the board</a>
+      <a class="cta ghost" href="#quote">Get a quote</a>
+    </div>
+    <div class="boardcard">
+      <svg viewBox="0 0 480 300" role="img" aria-label="The job board: four columns from quote to done">
+        <rect width="480" height="300" fill="#e6ddc8"/>
+        <g font-family="Courier New, monospace">
+          <rect x="10" y="20" width="100" height="24" fill="#1a1a1a"/><text x="60" y="36" text-anchor="middle" font-size="10" font-weight="bold" fill="#f0e9d8">QUOTE</text>
+          <rect x="130" y="20" width="100" height="24" fill="#1a1a1a"/><text x="180" y="36" text-anchor="middle" font-size="10" font-weight="bold" fill="#f0e9d8">PROOF</text>
+          <rect x="250" y="20" width="100" height="24" fill="#1a1a1a"/><text x="300" y="36" text-anchor="middle" font-size="10" font-weight="bold" fill="#f0e9d8">PRESS</text>
+          <rect x="370" y="20" width="100" height="24" fill="#1a1a1a"/><text x="420" y="36" text-anchor="middle" font-size="10" font-weight="bold" fill="#f0e9d8">DONE</text>
+          <g stroke="#4a4642" fill="#f7f1e3">
+            <rect x="18" y="56" width="84" height="40"/><rect x="18" y="104" width="84" height="40"/><rect x="18" y="152" width="84" height="40"/>
+            <rect x="138" y="56" width="84" height="40"/><rect x="138" y="104" width="84" height="40"/>
+            <rect x="258" y="56" width="84" height="40"/><rect x="258" y="104" width="84" height="40"/>
+            <rect x="378" y="56" width="84" height="40"/>
+          </g>
+          <g stroke-width="3">
+            <line x1="18" y1="56" x2="18" y2="96" stroke="#6e7b85"/><line x1="18" y1="104" x2="18" y2="144" stroke="#6e7b85"/><line x1="18" y1="152" x2="18" y2="192" stroke="#6e7b85"/>
+            <line x1="138" y1="56" x2="138" y2="96" stroke="#6e7b85"/><line x1="138" y1="104" x2="138" y2="144" stroke="#6e7b85"/>
+            <line x1="258" y1="56" x2="258" y2="96" stroke="#b5342c"/><line x1="258" y1="104" x2="258" y2="144" stroke="#b5342c"/>
+            <line x1="378" y1="56" x2="378" y2="96" stroke="#1a1a1a"/>
+          </g>
+          <g font-size="8" fill="#b5342c" font-weight="bold">
+            <text x="26" y="70">J-1042</text><text x="26" y="118">J-1043</text><text x="26" y="166">J-1049</text>
+            <text x="146" y="70">J-1044</text><text x="146" y="118">J-1045</text>
+            <text x="266" y="70">J-1046</text><text x="266" y="118">J-1047</text>
+            <text x="386" y="70" fill="#1a1a1a">J-1048</text>
+          </g>
+          <g stroke="#6e7b85" stroke-width="1" opacity=".6">
+            <line x1="26" y1="80" x2="94" y2="80"/><line x1="26" y1="86" x2="80" y2="86"/>
+            <line x1="26" y1="128" x2="94" y2="128"/><line x1="26" y1="134" x2="80" y2="134"/>
+            <line x1="26" y1="176" x2="94" y2="176"/><line x1="26" y1="182" x2="80" y2="182"/>
+            <line x1="146" y1="80" x2="214" y2="80"/><line x1="146" y1="86" x2="200" y2="86"/>
+            <line x1="146" y1="128" x2="214" y2="128"/><line x1="146" y1="134" x2="200" y2="134"/>
+            <line x1="266" y1="80" x2="334" y2="80"/><line x1="266" y1="86" x2="320" y2="86"/>
+            <line x1="266" y1="128" x2="334" y2="128"/><line x1="266" y1="134" x2="320" y2="134"/>
+            <line x1="386" y1="80" x2="454" y2="80"/><line x1="386" y1="86" x2="440" y2="86"/>
+          </g>
+          <text x="240" y="220" text-anchor="middle" font-size="9" fill="#6e7b85" letter-spacing="2">CLICK A JOB TO MOVE IT — QUOTE → PROOF → PRESS → DONE</text>
+          <text x="240" y="240" text-anchor="middle" font-size="9" fill="#b5342c" font-weight="bold" letter-spacing="2">THE BOARD · 08:00 · 8 JOBS</text>
+        </g>
+      </svg>
+      <p class="boardcap">THE BOARD AT 08:00 — 8 JOBS, 2 ON PRESS, 1 DONE</p>
+    </div>
+  </div>
+</section>
+
+<section id="press">
+  <div class="wrap">
+    <div class="sechead"><span class="no">01</span><h2>The Press</h2></div>
+    <p class="lede">The machines, the inks, and the room they stand in.</p>
+    <div class="pressgrid">
+      <div class="prose">
+        <p>The shop runs three presses and a digital finisher. The Heidelberg Windmill of 1962 takes the long runs — invitations, menus, anything over five hundred. The Vandercook No. 4 proof press pulls the proofs and the short runs. The Arab platen of 1952, No. 4 on its frame, does the business cards and the wedding work, because a platen impression is a thing you can feel through the paper.</p>
+        <p>Four inks stand in the cabinet: rubine red, navy, black, and a gold that is really two golds mixed to order. Every job on the board names its press and its ink, and the ledger below records the day each job went on press. The makeready is at 07:30; the first impression is at 08:00 sharp.</p>
+      </div>
+      <div class="pressart">
+        <svg viewBox="0 0 360 300" role="img" aria-label="An Arab platen printing press with a printed sheet">
+          <rect width="360" height="300" fill="#f7f1e3" stroke="#4a4642"/>
+          <g stroke="#1a1a1a" stroke-width="3" fill="none">
+            <rect x="40" y="240" width="280" height="18" fill="#1a1a1a"/>
+            <line x1="90" y1="240" x2="90" y2="110"/><line x1="270" y1="240" x2="270" y2="110"/>
+            <line x1="90" y1="110" x2="270" y2="110"/>
+          </g>
+          <circle cx="90" cy="170" r="52" fill="none" stroke="#1a1a1a" stroke-width="8"/>
+          <g stroke="#1a1a1a" stroke-width="5">
+            <line x1="90" y1="118" x2="90" y2="222"/><line x1="38" y1="170" x2="142" y2="170"/>
+            <line x1="53" y1="133" x2="127" y2="207"/><line x1="127" y1="133" x2="53" y2="207"/>
+          </g>
+          <circle cx="90" cy="170" r="9" fill="#1a1a1a"/>
+          <circle cx="195" cy="108" r="26" fill="#1a1a1a"/>
+          <circle cx="195" cy="108" r="10" fill="#f7f1e3"/>
+          <rect x="150" y="140" width="90" height="70" fill="#e6ddc8" stroke="#1a1a1a" stroke-width="3"/>
+          <rect x="150" y="216" width="90" height="26" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>
+          <g stroke="#b5342c" stroke-width="2"><line x1="158" y1="224" x2="232" y2="224"/><line x1="158" y1="230" x2="220" y2="230"/><line x1="158" y1="236" x2="228" y2="236"/></g>
+          <text x="180" y="284" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#6e7b85" letter-spacing="2">ARAB PLATEN · No. 4 · 1952</text>
+        </svg>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="v">1962</div><div class="k">Heidelberg Windmill</div></div>
+      <div class="fact"><div class="v">1952</div><div class="k">Arab platen, No. 4</div></div>
+      <div class="fact"><div class="v">4</div><div class="k">Inks in the cabinet</div></div>
+      <div class="fact"><div class="v">07:30</div><div class="k">Makeready, daily</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="board">
+  <div class="wrap">
+    <div class="sechead"><span class="no">02</span><h2>The Board</h2></div>
+    <p class="lede">Click a job to move it forward — Quote → Proof → Press → Done, and around again. Jobs that reach Press are written into the schedule ledger with their press, ink and day.</p>
+    <div class="kboard" id="kboard"></div>
+    <p class="kbdnote">// A job on Press is on press; a job in Done is off the ledger. Move a job back to Quote and the ledger forgets it.</p>
+    <div class="formbox">
+      <h3>New job</h3>
+      <form id="jobform" novalidate>
+        <div class="fgrid">
+          <div class="field"><label for="jclient">Client</label><input id="jclient" type="text" placeholder="Marlowe &amp; Sons"></div>
+          <div class="field"><label for="jsize">Size</label><select id="jsize"><option>A6</option><option>A5</option><option>A4</option><option>A3</option><option>Poster 50×70</option></select></div>
+          <div class="field"><label for="jqty">Quantity</label><input id="jqty" type="number" min="1" max="20000" value="500"></div>
+          <div class="field"><label for="jpress">Press</label><select id="jpress"><option>Windmill</option><option>Vandercook</option><option>Arab</option><option>Digital</option></select></div>
+          <div class="field" style="grid-column:1/-1"><label for="jink">Ink</label><select id="jink"><option>Rubine</option><option>Navy</option><option>Black</option><option>Gold</option></select></div>
+        </div>
+        <button class="btn" type="submit">Add to the board</button>
+        <p class="formnote" id="jobnote">New jobs land in Quote with the next number on the wall.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="wrap">
+    <div class="sechead"><span class="no">03</span><h2>The Schedule</h2></div>
+    <p class="lede">The press ledger — every job on press or done today, with its press, its ink and its day. The ledger is written by the board: move a job and the ledger follows.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Press</th><th>Job</th><th>Client</th><th>Day</th><th>Ink</th><th>Status</th></tr></thead>
+        <tbody id="ledgerrows"></tbody>
+      </table>
+    </div>
+    <p class="tablenote">// Press day 08:00–18:00 · makeready 07:30 · ink-up 20 minutes per change.</p>
+  </div>
+</section>
+
+<section id="quote">
+  <div class="wrap">
+    <div class="sechead"><span class="no">04</span><h2>The Quote</h2></div>
+    <p class="lede">Price a job before it touches the board. Setup £45, plates £12 an ink, paper and binding by the sheet, press time at 3p a copy.</p>
+    <div class="formbox" style="margin-top:0">
+      <h3>Quote desk</h3>
+      <form id="quoteform" novalidate>
+        <div class="fgrid">
+          <div class="field"><label for="qclient">Client</label><input id="qclient" type="text" placeholder="The Atelier"></div>
+          <div class="field"><label for="qpaper">Paper</label><select id="qpaper"><option value="bond">Bond 90g</option><option value="laid">Cream Laid 120g</option><option value="wove">White Wove 100g</option><option value="news">Newsprint 45g</option></select></div>
+          <div class="field"><label for="qqty">Quantity</label><input id="qqty" type="number" min="1" max="50000" value="500"></div>
+          <div class="field"><label for="qinks">Inks</label><select id="qinks"><option value="1">1 ink</option><option value="2">2 inks</option><option value="3">3 inks</option></select></div>
+          <div class="field" style="grid-column:1/-1"><label for="qbind">Binding</label><select id="qbind"><option value="none">None — loose sheets</option><option value="saddle">Saddle-stitch</option><option value="perfect">Perfect bound</option></select></div>
+        </div>
+        <button class="btn" type="submit">Price the job</button>
+        <p class="formnote" id="quotenote">Quotes are valid for fourteen days and hold the paper price.</p>
+      </form>
+      <div id="quotebox"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <h4>THE PRESS</h4>
+        <p>Unit 3, 44 Bermondsey Street<br>London SE1 3UD<br>020 7946 0555</p>
+      </div>
+      <div>
+        <h4>SHOP HOURS</h4>
+        <ul>
+          <li>Mon–Fri · 08:00–18:00</li>
+          <li>Saturday · 09:00–13:00</li>
+          <li>Makeready · 07:30 daily</li>
+        </ul>
+      </div>
+      <div>
+        <h4>COLOPHON</h4>
+        <p>Set in Courier New and Georgia. Printed on the premises on the Arab platen. Ink is rubine, navy, black and gold.</p>
+      </div>
+    </div>
+    <div class="footbar">
+      <span>© 2026 The Press Ltd. All impressions reserved.</span>
+      <span>Job numbers from J-1050 · Quotes from Q-2214</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var COLS=["QUOTE","PROOF","PRESS","DONE"];
+var jobs=[
+  {id:"J-1042",client:"Marlowe & Sons",size:"A6",qty:500,press:"Windmill",ink:"Rubine",col:0,day:null},
+  {id:"J-1043",client:"The Atelier",size:"A5",qty:200,press:"Vandercook",ink:"Black",col:0,day:null},
+  {id:"J-1044",client:"Borough Market",size:"A3",qty:80,press:"Arab",ink:"Navy",col:1,day:null},
+  {id:"J-1045",client:"Fournier St. Library",size:"A4",qty:300,press:"Windmill",ink:"Black",col:1,day:null},
+  {id:"J-1046",client:"The Counter",size:"A6",qty:1000,press:"Digital",ink:"Rubine",col:2,day:"Tue 29 Dec"},
+  {id:"J-1047",client:"Holborn Grammar",size:"A4",qty:500,press:"Vandercook",ink:"2 inks",col:2,day:"Tue 29 Dec"},
+  {id:"J-1048",client:"The Foundry",size:"A5",qty:150,press:"Arab",ink:"Black",col:3,day:"Mon 28 Dec"},
+  {id:"J-1049",client:"Savile Row W1",size:"A6",qty:400,press:"Windmill",ink:"Gold",col:3,day:"Mon 28 Dec"}
+];
+var nextJob=1050,nextQuote=2214;
+var DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function todayStr(){var d=new Date();return DAYS[d.getDay()]+" "+d.getDate()+" "+MON[d.getMonth()];}
+function longDate(d){return d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear();}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function findJob(id){for(var i=0;i<jobs.length;i++){if(jobs[i].id===id)return jobs[i];}return null;}
+function note(id,msg,cls){var n=document.getElementById(id);n.textContent=msg;n.className="formnote"+(cls?" "+cls:"");}
+
+function renderBoard(){
+  var h="";
+  for(var c=0;c<4;c++){
+    var list=[];
+    for(var i=0;i<jobs.length;i++){if(jobs[i].col===c)list.push(jobs[i]);}
+    h+='<div class="kcol"><div class="khead"><span class="kname">'+COLS[c]+'</span><span class="kcount">'+list.length+'</span></div><div class="kcards">';
+    if(!list.length){h+='<div class="kempty">No jobs here.</div>';}
+    for(var j=0;j<list.length;j++){
+      var job=list[j];
+      h+='<button class="kcard c'+c+'" type="button" data-job="'+job.id+'" title="Click to move to '+COLS[(c+1)%4]+'">'
+        +'<span class="kno">'+job.id+'</span>'
+        +'<span class="kclient">'+esc(job.client)+'</span>'
+        +'<span class="kmeta">'+job.size+' · '+job.qty+' · '+job.press+'</span>'
+        +'<span class="kink">'+esc(job.ink)+'</span>'
+        +'</button>';
+    }
+    h+='</div></div>';
+  }
+  document.getElementById("kboard").innerHTML=h;
+}
+function renderLedger(){
+  var h="";
+  for(var i=0;i<jobs.length;i++){
+    var job=jobs[i];
+    if(job.col<2)continue;
+    var st=job.col===2?"On press":"Done";
+    h+="<tr><td>"+job.press+"</td><td><b>"+job.id+"</b></td><td>"+esc(job.client)+"</td><td>"+job.day+"</td><td>"+esc(job.ink)+"</td><td><span class='chip "+(job.col===2?"press":"done")+"'>"+st+"</span></td></tr>";
+  }
+  document.getElementById("ledgerrows").innerHTML=h||"<tr><td colspan='6'>Nothing on press. The ink is dry.</td></tr>";
+}
+function moveJob(id){
+  var job=findJob(id);
+  if(!job)return;
+  job.col=(job.col+1)%4;
+  if(job.col===2&&!job.day){job.day=todayStr();}
+  if(job.col<2){job.day=null;}
+  renderBoard();renderLedger();
+}
+document.getElementById("kboard").addEventListener("click",function(e){
+  var b=e.target.closest(".kcard");
+  if(!b)return;
+  moveJob(b.getAttribute("data-job"));
+});
+document.getElementById("jobform").addEventListener("submit",function(e){
+  e.preventDefault();
+  var client=document.getElementById("jclient").value.trim();
+  var qty=parseInt(document.getElementById("jqty").value,10);
+  if(!client||!(qty>0)){note("jobnote","A job needs a client and a quantity of at least one.","err");return;}
+  var id="J-"+nextJob++;
+  jobs.push({id:id,client:client,size:document.getElementById("jsize").value,qty:qty,press:document.getElementById("jpress").value,ink:document.getElementById("jink").value,col:0,day:null});
+  renderBoard();renderLedger();
+  note("jobnote",id+" added to Quote — "+client+", "+qty+" copies.","ok");
+  document.getElementById("jclient").value="";
+});
+var PAPER={bond:{name:"Bond 90g",rate:0.04},laid:{name:"Cream Laid 120g",rate:0.07},wove:{name:"White Wove 100g",rate:0.06},news:{name:"Newsprint 45g",rate:0.02}};
+var BIND={none:{name:"None — loose sheets",rate:0},saddle:{name:"Saddle-stitch",rate:0.08},perfect:{name:"Perfect bound",rate:0.35}};
+document.getElementById("quoteform").addEventListener("submit",function(e){
+  e.preventDefault();
+  var client=document.getElementById("qclient").value.trim();
+  var qty=parseInt(document.getElementById("qqty").value,10);
+  if(!client||!(qty>0)){note("quotenote","The quote desk needs a client and a quantity.","err");return;}
+  var p=PAPER[document.getElementById("qpaper").value];
+  var b=BIND[document.getElementById("qbind").value];
+  var inks=parseInt(document.getElementById("qinks").value,10);
+  var setup=45,plates=inks*12,paper=qty*p.rate,bind=qty*b.rate,time=qty*0.03;
+  var total=setup+plates+paper+bind+time;
+  var qno="Q-"+nextQuote++;
+  var valid=new Date(Date.now()+14*86400000);
+  function r(v){return "£"+v.toFixed(2);}
+  var h='<div class="quotebox"><h3>Quote</h3><div class="qno">'+qno+' · '+esc(client.toUpperCase())+'</div>'
+    +'<div class="qrow"><span>PAPER — '+p.name.toUpperCase()+' × '+qty+'</span><span>'+r(paper)+'</span></div>'
+    +'<div class="qrow"><span>PLATES — '+inks+' INK'+(inks>1?"S":"")+' × £12</span><span>'+r(plates)+'</span></div>'
+    +'<div class="qrow"><span>BINDING — '+b.name.toUpperCase()+'</span><span>'+r(bind)+'</span></div>'
+    +'<div class="qrow"><span>PRESS TIME — '+qty+' × 3P</span><span>'+r(time)+'</span></div>'
+    +'<div class="qrow"><span>SETUP &amp; MAKEREADY</span><span>'+r(setup)+'</span></div>'
+    +'<div class="qrow total"><span>TOTAL</span><span>'+r(total)+'</span></div>'
+    +'<div class="qvalid">Valid until '+longDate(valid)+' · paper price held · press day to be booked.</div></div>';
+  document.getElementById("quotebox").innerHTML=h;
+  note("quotenote",qno+" priced — £"+total.toFixed(2)+" for "+qty+" copies.","ok");
+});
+renderBoard();renderLedger();
+})();
+</script>
+</body>
+</html>

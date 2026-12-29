@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Tide Table — A Seafood Shack That Opens at Low Water</title>
+<style>
+:root{
+  --base:#2d4a3e;--panel:#3a5c4c;--ink:#e0d5b8;--muted:#9aa88c;
+  --tide:#3a6b8a;--buoy:#c1443c;--line:#4a6b58;--dark:#243d33;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden}
+a{color:var(--tide);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.masthead{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:var(--base)}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{font-weight:700;font-size:20px;letter-spacing:.02em}
+.brand em{color:var(--ink);font-style:normal;border-bottom:2px solid var(--buoy)}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-family:'Courier New',Courier,monospace;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+.nav a{color:var(--muted)}
+.nav a:hover{color:var(--ink);text-decoration:none}
+.hero{padding:46px 0 30px}
+.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.05;margin-bottom:14px}
+.hero .dek{color:var(--muted);max-width:64ch;font-size:17px}
+.chart-box{border:1px solid var(--line);background:var(--dark);margin-top:26px;padding:10px}
+.chart-box svg{display:block;width:100%;height:auto}
+.window-strip{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:14px;font-family:'Courier New',Courier,monospace;font-size:12px;color:var(--muted);letter-spacing:.06em}
+.window-strip strong{color:var(--buoy);font-weight:400}
+section{padding:52px 0;border-top:1px solid var(--line)}
+.kicker{font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--tide);margin-bottom:10px}
+h2{font-size:clamp(26px,4vw,38px);line-height:1.1;margin-bottom:18px}
+h3{font-size:19px;margin-bottom:8px}
+.lede{color:var(--muted);max-width:68ch}
+.prose p{margin-bottom:14px;max-width:70ch}
+.prose p strong{color:var(--ink)}
+.broadside{font-family:'Courier New',Courier,monospace;font-size:14px;border:1px solid var(--line);background:var(--panel);margin-top:22px}
+.broadside .row{display:flex;justify-content:space-between;gap:16px;padding:9px 16px;border-bottom:1px dashed var(--line)}
+.broadside .row:last-child{border-bottom:0}
+.broadside .row.head{background:var(--dark);color:var(--ink);text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+.broadside .price{color:var(--buoy);white-space:nowrap}
+.broadside .note{color:var(--muted);font-size:12px;padding:8px 16px;border-top:1px solid var(--line)}
+.landing{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.land{border:1px solid var(--line);background:var(--panel);padding:14px;text-align:center}
+.land .n{font-family:'Courier New',Courier,monospace;font-size:26px;color:var(--ink)}
+.land .f{font-family:'Courier New',Courier,monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
+.clock{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin-top:24px;align-items:start}
+.status-card{border:1px solid var(--line);background:var(--panel);padding:24px}
+.status-big{font-family:'Courier New',Courier,monospace;font-size:clamp(22px,3.4vw,32px);letter-spacing:.06em;line-height:1.25}
+.status-big.open{color:var(--ink)}
+.status-big.soon{color:var(--buoy)}
+.status-big.closed{color:var(--muted)}
+.status-sub{font-family:'Courier New',Courier,monospace;font-size:13px;color:var(--muted);margin-top:10px;line-height:1.8}
+.count{margin-top:18px;border-top:1px dashed var(--line);padding-top:16px}
+.count .lab{font-family:'Courier New',Courier,monospace;font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--tide)}
+.count .val{font-family:'Courier New',Courier,monospace;font-size:clamp(26px,4vw,40px);color:var(--buoy);margin-top:4px}
+.events{border:1px solid var(--line);background:var(--panel);padding:24px}
+.events h3{font-family:'Courier New',Courier,monospace;font-size:13px;text-transform:uppercase;letter-spacing:.16em;color:var(--tide);margin-bottom:14px}
+.events .ev{display:flex;justify-content:space-between;gap:14px;font-family:'Courier New',Courier,monospace;font-size:14px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.events .ev:last-child{border-bottom:0}
+.events .ev .t{color:var(--ink)}
+.events .ev .h{color:var(--muted)}
+.events .note{font-size:12px;color:var(--muted);margin-top:14px;font-family:'Courier New',Courier,monospace;line-height:1.8}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:20px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;font-family:'Courier New',Courier,monospace;font-size:11px;color:var(--muted);letter-spacing:.06em}
+@media(max-width:820px){
+  .clock{grid-template-columns:1fr}
+  .landing{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:400px){
+  .wrap{padding:0 14px}
+  .landing{grid-template-columns:1fr 1fr;gap:8px}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The <em>Tide</em> Table</div>
+    <nav class="nav">
+      <a href="#tide">The Tide</a>
+      <a href="#shack">The Shack</a>
+      <a href="#catch">The Catch</a>
+      <a href="#hours">Hours</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div class="kicker">Morfa Bychan · Porthmadog · Gwynedd</div>
+      <h1>We open when the water goes out.</h1>
+      <p class="dek">The Tide Table is a seafood shack on the sand at Morfa Bychan. When the sea is in, the shutters are down and the kettle is off. When the sea is out, the shutters go up and the fryers start. The moon keeps our hours; we just keep the chips.</p>
+      <div class="chart-box">
+        <div id="tideChart"></div>
+      </div>
+      <div class="window-strip" id="windowStrip"></div>
+    </div>
+  </div>
+
+  <section id="tide">
+    <div class="wrap">
+      <div class="kicker">The Tide</div>
+      <h2>Twelve hours and twenty-five minutes, twice a day.</h2>
+      <div class="prose">
+        <p>The sea here breathes on a <strong>12-hour 25-minute</strong> cycle — the semidiurnal tide, driven by the moon and the sun and the shape of the Irish Sea. Twice a day the water leaves the sand and walks out to the Llŷn; twice a day it comes back. We cook in the gap between.</p>
+        <p>At <strong>spring tides</strong>, when the moon and the sun pull together, the water goes out further and the window is longer — sometimes five hours of sand. At <strong>neaps</strong>, when they pull apart, the window shrinks to three and the queue is shorter. The menu does not change. The hours do.</p>
+        <p>The chart above is today's tide, drawn from the same harmonic constants the harbormaster uses. The red band is our shutter window: below <strong>1.3 metres</strong>, the shack opens. Above it, the shutters come down and the gulls take the chairs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="shack">
+    <div class="wrap">
+      <div class="kicker">The Shack</div>
+      <h2>A timber hut, two shutters, one gull with opinions.</h2>
+      <div class="prose">
+        <p>The shack was a fisherman's net store until 1987 and has been a kitchen since. It is twelve metres long, six wide, and sits on the sand at the bottom of the sea wall. The shutters are the original oak doors, painted buoy red in 2011 after the storm that took the porch.</p>
+        <p>There is no sign, because a sign would be wet. There is a chalkboard, and the chalkboard says what the boats landed at <strong>06:12</strong>. There is a queue, because the chips are worth it. There is one gull, older than the chalkboard, who has opinions about everyone's order.</p>
+        <p>Bring a coat. The sand is cold even in July, and the wind off the water does not care what month it is.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="catch">
+    <div class="wrap">
+      <div class="kicker">The Catch</div>
+      <h2>Landed at 06:12. Fried by eleven. Gone by two.</h2>
+      <p class="lede">Everything below was landed this morning at Morfa Bychan and is fried, grilled, or boiled in the shack. When it is gone, it is gone — the chalkboard is the menu and the menu is the sea.</p>
+      <div class="landing">
+        <div class="land"><div class="n">14 kg</div><div class="f">Sea bass</div></div>
+        <div class="land"><div class="n">9 kg</div><div class="f">Plaice</div></div>
+        <div class="land"><div class="n">6 kg</div><div class="f">Mussels</div></div>
+        <div class="land"><div class="n">3 kg</div><div class="f">Squid</div></div>
+      </div>
+      <div class="broadside">
+        <div class="row head"><span>The Shack Menu</span><span>Price</span></div>
+        <div class="row"><span>Cawl of the day, laverbread, cockles, a lump of butter</span><span class="price">£7.50</span></div>
+        <div class="row"><span>Fried plaice, chips, mushy peas, a slice of white bread</span><span class="price">£12.00</span></div>
+        <div class="row"><span>Mussels, white wine, shallot, laverbread, grilled sourdough</span><span class="price">£11.00</span></div>
+        <div class="row"><span>Sea bass, brown butter, samphire, lemon from the boat</span><span class="price">£18.00</span></div>
+        <div class="row"><span>Squid, chilli, garlic, chips, a little of everything</span><span class="price">£10.50</span></div>
+        <div class="row"><span>Bara brith, butter, a pot of tea — the only dessert, ever</span><span class="price">£4.50</span></div>
+        <div class="note">We open at low water and close at high. When the shutters are down, the kettle is off. The gull is not staff.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hours">
+    <div class="wrap">
+      <div class="kicker">Hours · The Tide Clock</div>
+      <h2>The clock is the sea. Here is where it stands.</h2>
+      <div class="clock">
+        <div class="status-card">
+          <div class="status-big" id="statusBig">—</div>
+          <div class="status-sub" id="statusSub">Reading the tide…</div>
+          <div class="count">
+            <div class="lab" id="countLab">Next opening in</div>
+            <div class="val" id="countVal">—</div>
+            <div class="status-sub" id="countSub"></div>
+          </div>
+        </div>
+        <div class="events">
+          <h3>Next three waters</h3>
+          <div id="eventList"></div>
+          <div class="note">High water 4.1 m, low water 0.3 m on this spring cycle. The shack opens below 1.3 m and shuts above it. The moon is not a employee; it does not take requests.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>The Tide Table · Morfa Bychan, Porthmadog, Gwynedd LL49 9YH</span>
+    <span>Opens at low water · Closes at high · Shutters down in between</span>
+    <span>01766 510 224 · kettle@tidetables.example · © 2026 The Tide Table</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var P=44712000,MEAN=2.2,AMP=1.9,TH=1.3;
+  function startOfDay(ts){var d=new Date(ts);d.setHours(0,0,0,0);return d.getTime();}
+  var today=startOfDay(Date.now());
+  var t0=today+4*3600000+12*60000;
+  var AS=Math.PI+Math.asin((MEAN-TH)/AMP);
+  var AE=2*Math.PI-Math.asin((MEAN-TH)/AMP);
+  function h(t){return MEAN+AMP*Math.sin(2*Math.PI*(t-t0)/P);}
+  function pad(n){return (n<10?'0':'')+n;}
+  function fmt(t){var d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes());}
+  function fmtDay(t){var d=new Date(t);return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});}
+  function winStart(k){return t0+P*AS/(2*Math.PI)+k*P;}
+  function winEnd(k){return t0+P*AE/(2*Math.PI)+k*P;}
+
+  /* ---------- chart ---------- */
+  var W=1000,H=320,L=64,R=976,T=28,B=258;
+  function x(t){return L+(t-today)/86400000*(R-L);}
+  function y(v){return B-(v/4.5)*(B-T);}
+  function buildChart(){
+    var s='<svg viewBox="0 0 1000 320" role="img" aria-label="Today\'s tide curve with the open window shaded">';
+    s+='<rect x="0" y="0" width="1000" height="320" fill="#243d33"/>';
+    var v;
+    for(v=0;v<=4;v++){
+      s+='<line x1="'+L+'" y1="'+y(v)+'" x2="'+R+'" y2="'+y(v)+'" stroke="#4a6b58" stroke-width="1" opacity="0.55"/>';
+      s+='<text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end" font-family="\'Courier New\',Courier,monospace" font-size="12" fill="#9aa88c">'+v+'m</text>';
+    }
+    var hh;
+    for(hh=0;hh<=24;hh+=4){
+      var gx=x(today+hh*3600000);
+      s+='<line x1="'+gx+'" y1="'+T+'" x2="'+gx+'" y2="'+B+'" stroke="#4a6b58" stroke-width="1" opacity="0.35"/>';
+      s+='<text x="'+gx+'" y="'+(B+18)+'" text-anchor="middle" font-family="\'Courier New\',Courier,monospace" font-size="12" fill="#9aa88c">'+pad(hh)+':00</text>';
+    }
+    /* open windows */
+    var k;
+    for(k=-1;k<=2;k++){
+      var a=Math.max(today,winStart(k)),b=Math.min(today+86400000,winEnd(k));
+      if(b>a){
+        s+='<rect x="'+x(a)+'" y="'+T+'" width="'+(x(b)-x(a))+'" height="'+(B-T)+'" fill="#c1443c" opacity="0.14"/>';
+        s+='<line x1="'+x(a)+'" y1="'+T+'" x2="'+x(a)+'" y2="'+B+'" stroke="#c1443c" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.7"/>';
+        s+='<line x1="'+x(b)+'" y1="'+T+'" x2="'+x(b)+'" y2="'+B+'" stroke="#c1443c" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.7"/>';
+      }
+    }
+    /* threshold */
+    s+='<line x1="'+L+'" y1="'+y(TH)+'" x2="'+R+'" y2="'+y(TH)+'" stroke="#c1443c" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.85"/>';
+    s+='<text x="'+(R-4)+'" y="'+(y(TH)-6)+'" text-anchor="end" font-family="\'Courier New\',Courier,monospace" font-size="12" fill="#c1443c">shutter line · 1.3 m</text>';
+    /* curve */
+    var d='';
+    for(var t=today;t<=today+86400000;t+=600000){
+      d+=(d?' L':'M')+x(t).toFixed(1)+' '+y(h(t)).toFixed(1);
+    }
+    s+='<path d="'+d+'" fill="none" stroke="#3a6b8a" stroke-width="3"/>';
+    s+='<path d="'+d+' L'+R+' '+B+' L'+L+' '+B+' Z" fill="#3a6b8a" opacity="0.12"/>';
+    /* gull */
+    s+='<path d="M840 78 q14 -16 30 -4 M870 74 q14 -12 28 2" stroke="#e0d5b8" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.9"/>';
+    s+='<text x="900" y="100" text-anchor="middle" font-family="\'Courier New\',Courier,monospace" font-size="11" fill="#9aa88c">the gull, on duty</text>';
+    /* now marker */
+    s+='<g id="nowG"><line id="nowLine" x1="0" y1="'+T+'" x2="0" y2="'+B+'" stroke="#e0d5b8" stroke-width="1.5" stroke-dasharray="3 3"/><circle id="nowDot" cx="0" cy="0" r="6" fill="#c1443c" stroke="#e0d5b8" stroke-width="2"/><text id="nowText" x="0" y="'+(T+14)+'" font-family="\'Courier New\',Courier,monospace" font-size="12" fill="#e0d5b8">NOW</text></g>';
+    s+='<text x="'+L+'" y="'+(H-8)+'" font-family="\'Courier New\',Courier,monospace" font-size="12" fill="#9aa88c">'+fmtDay(today)+' · harmonic constants: M2 0.91, S2 0.34, N2 0.18, K1 0.22</text>';
+    s+='</svg>';
+    document.getElementById('tideChart').innerHTML=s;
+  }
+  buildChart();
+
+  function update(){
+    var now=Date.now();
+    var hv=h(now);
+    var openNow=hv<TH;
+    /* next window start */
+    var kStart=Math.ceil((now-t0-P*AS/(2*Math.PI))/P);
+    var ws=winStart(kStart);
+    while(ws<=now){kStart++;ws=winStart(kStart);}
+    var we=winEnd(kStart);
+    var kNow=Math.floor((now-t0-P*AS/(2*Math.PI))/P);
+    var curEnd=winEnd(kNow);
+    var statusBig=document.getElementById('statusBig');
+    var statusSub=document.getElementById('statusSub');
+    var countLab=document.getElementById('countLab');
+    var countVal=document.getElementById('countVal');
+    var countSub=document.getElementById('countSub');
+    var txt;
+    if(openNow){
+      txt='OPEN — the water is out';
+      statusBig.className='status-big open';
+      statusSub.textContent='The shutters are up. The fryers are on. The gull is circling. Tide height '+hv.toFixed(2)+' m and falling.';
+      countLab.textContent='Shutters down in';
+    }else{
+      var soon=ws-now<=45*60000;
+      txt=soon?'OPENING SOON — '+fmt(ws):'CLOSED — the water is in';
+      statusBig.className='status-big '+(soon?'soon':'closed');
+      statusSub.textContent='The shutters are down. The kettle is off. Tide height '+hv.toFixed(2)+' m and '+(h(now+3600000)>hv?'rising':'falling')+'.';
+      countLab.textContent='Next opening in';
+    }
+    statusBig.textContent=txt;
+    var target=openNow?curEnd:ws;
+    var diff=Math.max(0,target-now);
+    var hh=Math.floor(diff/3600000),mm=Math.floor(diff%3600000/60000),ss=Math.floor(diff%60000/1000);
+    countVal.textContent=pad(hh)+':'+pad(mm)+':'+pad(ss);
+    countSub.textContent=openNow
+      ?'Window closes '+fmt(curEnd)+' · next window opens '+fmt(ws)+' ('+fmtDay(ws)+')'
+      :'Window opens '+fmt(ws)+' ('+fmtDay(ws)+') and closes '+fmt(we)+' · tide '+h(ws).toFixed(2)+' m';
+    /* events */
+    var evs=[];
+    for(var k=-1;k<=4;k++){
+      evs.push({t:t0+P/4+k*P,label:'High',v:4.1});
+      evs.push({t:t0+3*P/4+k*P,label:'Low',v:0.3});
+    }
+    evs=evs.filter(function(e){return e.t>now;}).sort(function(a,b){return a.t-b.t;}).slice(0,3);
+    document.getElementById('eventList').innerHTML=evs.map(function(e){
+      return '<div class="ev"><span class="t">'+e.label+' · '+fmt(e.t)+'</span><span class="h">'+e.v.toFixed(1)+' m · '+fmtDay(e.t)+'</span></div>';
+    }).join('');
+    /* marker */
+    var nx=x(now),ny=y(hv);
+    var line=document.getElementById('nowLine');
+    line.setAttribute('x1',nx);line.setAttribute('x2',nx);
+    var dot=document.getElementById('nowDot');
+    dot.setAttribute('cx',nx);dot.setAttribute('cy',ny);
+    var nt=document.getElementById('nowText');
+    nt.setAttribute('x',Math.min(nx+8,880));
+    nt.textContent='NOW '+fmt(now);
+  }
+  update();
+  setInterval(update,1000);
+
+  /* window strip under chart */
+  (function(){
+    var parts=[];
+    for(var k=-1;k<=2;k++){
+      var a=Math.max(today,winStart(k)),b=Math.min(today+86400000,winEnd(k));
+      if(b>a){parts.push('<span>Window <strong>'+fmt(a)+' – '+fmt(b)+'</strong></span>');}
+    }
+    document.getElementById('windowStrip').innerHTML=parts.join('')+'<span>Tomorrow: <strong>'+fmt(winStart(2))+' – '+fmt(winEnd(2))+'</strong></span>';
+  })();
+})();
+</script>
+</body>
+</html>

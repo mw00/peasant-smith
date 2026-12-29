@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Proofing Room — Sourdough by Subscription</title>
+<style>
+:root{
+  --base:#f5f1e6; --panel:#ebe5d4; --ink:#22201c; --muted:#8a8578;
+  --accent:#d9a441; --rye:#8a6f4d; --line:rgba(34,32,28,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background-color:var(--base);
+  background-image:
+    repeating-linear-gradient(to bottom, transparent 0, transparent 27px, rgba(138,111,77,.13) 27px, rgba(138,111,77,.13) 28px),
+    linear-gradient(to right, transparent 0, transparent 63px, rgba(193,68,60,.2) 63px, rgba(193,68,60,.2) 64px, transparent 64px);
+  color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px 0 78px;position:relative}
+.masthead{border-bottom:2px solid var(--ink);padding:18px 0;background:var(--base)}
+.masthead .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-size:1.45rem;letter-spacing:.01em}
+.brand em{font-style:normal;color:var(--rye)}
+.brand small{display:block;font-family:'Courier New',Courier,monospace;font-size:.6rem;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;margin-top:3px}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-family:'Courier New',Courier,monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+nav a{padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--accent);color:var(--rye)}
+.hero{padding:50px 0 34px}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(2.1rem,5.5vw,3.4rem);line-height:1.06;font-weight:normal}
+.hero h1 span{color:var(--rye);font-style:italic}
+.hero .sub{max-width:48ch;color:var(--muted);margin:18px 0 24px;font-size:1.05rem}
+.cta{display:inline-block;background:var(--ink);color:var(--base);font-family:'Courier New',Courier,monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:14px 28px;border:0;cursor:pointer}
+.cta:hover{background:var(--rye)}
+.jar{border:1px solid var(--line);background:var(--panel);padding:18px;text-align:center}
+.jar svg{display:block;width:130px;height:auto;margin:0 auto}
+.hand{font-style:italic;color:var(--rye);font-size:.9rem}
+.jar .hand{display:block;margin-top:10px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:normal;margin-bottom:8px}
+.kicker{font-family:'Courier New',Courier,monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--rye);margin-bottom:14px}
+.lede{color:var(--muted);max-width:64ch;margin-bottom:26px}
+.starter-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:start}
+.starter-grid p{margin-bottom:16px;color:#3a352c}
+.log{border:1px solid var(--line);background:var(--panel);padding:18px;font-family:'Courier New',Courier,monospace;font-size:.8rem}
+.log h3{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rye);font-weight:normal;margin-bottom:12px}
+.log table{width:100%;border-collapse:collapse}
+.log th,.log td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+.log th{color:var(--muted);font-weight:normal;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase}
+.log td:last-child,.log th:last-child{text-align:right}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.plan{border:1px solid var(--line);background:var(--panel);padding:24px;position:relative}
+.plan.featured{border-color:var(--accent);box-shadow:0 6px 0 rgba(217,164,65,.25)}
+.plan .tag{position:absolute;top:-11px;left:18px;background:var(--accent);color:var(--ink);font-family:'Courier New',Courier,monospace;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;padding:3px 10px}
+.plan h3{font-weight:normal;font-size:1.15rem;margin-bottom:6px}
+.plan .price{font-family:'Courier New',Courier,monospace;font-size:1.7rem;color:var(--rye);margin:10px 0 4px}
+.plan .price span{font-size:.8rem;color:var(--muted)}
+.plan .loaves{font-family:'Courier New',Courier,monospace;font-size:.76rem;color:var(--muted);margin-bottom:14px}
+.plan ul{list-style:none;padding:0;margin:0;font-size:.88rem}
+.plan li{padding:6px 0;border-bottom:1px solid var(--line)}
+.plan li:last-child{border-bottom:0}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.calc-controls{border:1px solid var(--line);background:var(--panel);padding:26px}
+.field{margin-bottom:22px}
+label{display:block;font-family:'Courier New',Courier,monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.range-row{display:flex;align-items:center;gap:12px}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:6px;background:var(--base);border:1px solid var(--line);border-radius:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;background:var(--accent);border:0;cursor:pointer}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;background:var(--accent);border:0;cursor:pointer;border-radius:0}
+.range-val{font-family:'Courier New',Courier,monospace;font-size:1.05rem;color:var(--rye);min-width:5ch;text-align:center}
+.calc-out{border:1px solid var(--line);background:var(--panel);padding:26px}
+.readouts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:20px}
+.readout{background:var(--base);padding:14px}
+.readout b{display:block;font-family:'Courier New',Courier,monospace;font-size:1.35rem;color:var(--rye);font-weight:normal}
+.readout span{font-family:'Courier New',Courier,monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hyd-chart svg{display:block;width:100%;height:auto}
+.hyd-chart .cap{font-family:'Courier New',Courier,monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:8px;text-align:center}
+.delivery-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.delivery-grid p{margin-bottom:14px;color:#3a352c}
+.zones{border:1px solid var(--line);background:var(--panel);padding:20px;font-family:'Courier New',Courier,monospace;font-size:.84rem}
+.zones h3{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rye);font-weight:normal;margin-bottom:14px}
+.zones div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.zones div:last-child{border-bottom:0}
+footer{border-top:2px solid var(--ink);padding:34px 0 44px;color:var(--muted);font-size:.85rem;background:var(--base)}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:26px}
+footer h4{font-family:'Courier New',Courier,monospace;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rye);font-weight:normal;margin-bottom:10px}
+footer p{margin-bottom:6px}
+footer .colophon{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-family:'Courier New',Courier,monospace;font-size:.68rem;letter-spacing:.06em}
+@media (max-width:820px){.hero-grid,.starter-grid,.calc,.delivery-grid{grid-template-columns:1fr}.plans{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){body{font-size:16px}.wrap{padding-left:56px}footer .wrap{grid-template-columns:1fr}.readouts{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Proofing <em>Room</em>
+      <small>Sourdough by subscription · Copenhagen</small>
+    </div>
+    <nav>
+      <a href="#starter">The Starter</a>
+      <a href="#plans">Subscriptions</a>
+      <a href="#calc">The Calculator</a>
+      <a href="#delivery">Delivery</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>Agnes is nine. <span>She is the only starter we use.</span></h1>
+        <p class="sub">A Copenhagen bakery that sells only sourdough, by subscription. One starter, nine years old, fed twice a day, and the same flour from the same mill since the first loaf. We do not make anything else, and we do not apologise for it.</p>
+        <a class="cta" href="#calc">Calculate your dough</a>
+      </div>
+      <figure class="jar">
+        <svg viewBox="0 0 120 160" role="img" aria-label="A jar of starter named Agnes, with bubbles rising">
+          <rect x="20" y="22" width="80" height="118" rx="8" fill="#ebe5d4" stroke="#8a6f4d" stroke-width="2"/>
+          <rect x="26" y="62" width="68" height="72" rx="4" fill="#d9a441" opacity=".7"/>
+          <rect x="14" y="12" width="92" height="12" rx="4" fill="#8a6f4d"/>
+          <circle cx="45" cy="82" r="4" fill="#f5f1e6" opacity=".85"/>
+          <circle cx="70" cy="96" r="3" fill="#f5f1e6" opacity=".7"/>
+          <circle cx="55" cy="112" r="5" fill="#f5f1e6" opacity=".6"/>
+          <circle cx="80" cy="76" r="2.5" fill="#f5f1e6" opacity=".7"/>
+          <circle cx="38" cy="100" r="2" fill="#f5f1e6" opacity=".6"/>
+          <rect x="34" y="90" width="52" height="28" fill="#f5f1e6"/>
+          <text x="60" y="103" text-anchor="middle" font-family="Courier New, monospace" font-size="8" fill="#22201c" letter-spacing="1">AGNES</text>
+          <text x="60" y="114" text-anchor="middle" font-family="Courier New, monospace" font-size="6" fill="#8a6f4d">9 YEARS</text>
+        </svg>
+        <span class="hand">Agnes, 9 yrs · hydration 100% · fed 08:00 &amp; 16:00</span>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="starter">
+  <div class="wrap">
+    <p class="kicker">The Starter</p>
+    <h2>Nine years, one jar, no shortcuts.</h2>
+    <div class="starter-grid">
+      <div>
+        <p>Agnes began in 2017, in a kitchen on Jægersborggade, as a jar of flour and water that somebody forgot to throw away. She has been fed every day since — twice a day, at eight in the morning and four in the afternoon, at 100% hydration. She has never been refrigerated, never been dried, and never been started again.</p>
+        <p>We use her for everything. A Danish rye, a country white, a seeded loaf, and a morning bun that is really just leftover dough with cardamom on it. The flour is stoneground wheat from a mill on Funen, and it is the same flour we have used since the first year. When the mill changed its stones in 2021, we noticed within a week and we went back to the old ones.</p>
+        <p>Agnes is not a marketing story. She is a jar of bacteria and wild yeast that we keep alive because it makes the best bread we know how to make, and because starting over is not an option. She is nine, she is temperamental, and she is the only starter we use.</p>
+      </div>
+      <aside class="log">
+        <h3>Feeding log · this week</h3>
+        <table>
+          <thead><tr><th>When</th><th>Fed</th><th>Hyd.</th></tr></thead>
+          <tbody>
+            <tr><td>Mon 08:00</td><td>1:1:1</td><td>100%</td></tr>
+            <tr><td>Mon 16:00</td><td>1:1:1</td><td>100%</td></tr>
+            <tr><td>Tue 08:00</td><td>1:2:2</td><td>100%</td></tr>
+            <tr><td>Tue 16:00</td><td>1:1:1</td><td>100%</td></tr>
+            <tr><td>Wed 08:00</td><td>1:1:1</td><td>100%</td></tr>
+            <tr><td>Wed 16:00</td><td>1:2:2</td><td>100%</td></tr>
+            <tr><td>Thu 08:00</td><td>1:1:1</td><td>100%</td></tr>
+          </tbody>
+        </table>
+        <p class="hand" style="margin-top:12px">She doubled by 11:00 on Wednesday. Good girl.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap">
+    <p class="kicker">Subscriptions</p>
+    <h2>Three plans, in Danish kroner.</h2>
+    <p class="lede">Every plan is the same bread, baked on the same day, delivered on the same morning. The only difference is how often the box comes.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Monthly</h3>
+        <div class="price">120 <span>DKK / month</span></div>
+        <div class="loaves">4 loaves a month</div>
+        <ul><li>One loaf, first Friday</li><li>Country white or rye</li><li>Delivered by bike</li></ul>
+      </div>
+      <div class="plan featured">
+        <span class="tag">Most popular</span>
+        <h3>Fortnightly</h3>
+        <div class="price">190 <span>DKK / month</span></div>
+        <div class="loaves">1 loaf a week</div>
+        <ul><li>Every other Friday</li><li>Any loaf on the bake</li><li>Delivered by bike</li></ul>
+      </div>
+      <div class="plan">
+        <h3>Weekly</h3>
+        <div class="price">340 <span>DKK / month</span></div>
+        <div class="loaves">2 loaves a week</div>
+        <ul><li>Every Friday</li><li>Any two loaves</li><li>Delivered by bike</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <p class="kicker">The Calculator</p>
+    <h2>Baker's percentages.</h2>
+    <p class="lede">Move the flour and the hydration. We will work out the water, the starter, the salt, and a dough temperature estimate — and draw the hydration against the target band.</p>
+    <div class="calc">
+      <div class="calc-controls">
+        <div class="field">
+          <label for="flour">Flour</label>
+          <div class="range-row"><input type="range" id="flour" min="100" max="1000" step="10" value="500"><span class="range-val" id="flourVal">500 g</span></div>
+        </div>
+        <div class="field">
+          <label for="hydration">Hydration</label>
+          <div class="range-row"><input type="range" id="hydration" min="60" max="100" step="1" value="75"><span class="range-val" id="hydVal">75%</span></div>
+        </div>
+        <p class="hand">Flour is always 100%. Water is the hydration. Starter is 20%, salt is 2%. That is the whole recipe.</p>
+      </div>
+      <div class="calc-out">
+        <div class="readouts">
+          <div class="readout"><b id="waterOut">375 g</b><span>Water</span></div>
+          <div class="readout"><b id="starterOut">100 g</b><span>Starter 20%</span></div>
+          <div class="readout"><b id="saltOut">10 g</b><span>Salt 2%</span></div>
+          <div class="readout"><b id="tempOut">24.0°C</b><span>Dough temp</span></div>
+          <div class="readout" style="grid-column:1/-1"><b id="totalOut">860 g</b><span>Total dough</span></div>
+        </div>
+        <div class="hyd-chart">
+          <svg viewBox="0 0 400 90" role="img" aria-label="Hydration bar with target band marked">
+            <rect x="20" y="34" width="360" height="22" fill="#ebe5d4" stroke="#8a8578" stroke-width="1"/>
+            <rect x="110" y="34" width="90" height="22" fill="#d9a441" opacity=".3"/>
+            <rect id="hydFill" x="20" y="34" width="135" height="22" fill="#d9a441"/>
+            <line id="hydMark" x1="155" y1="28" x2="155" y2="62" stroke="#22201c" stroke-width="2"/>
+            <text x="20" y="80" font-family="Courier New, monospace" font-size="10" fill="#8a8578">60%</text>
+            <text x="380" y="80" text-anchor="end" font-family="Courier New, monospace" font-size="10" fill="#8a8578">100%</text>
+            <text x="155" y="80" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#8a6f4d" id="hydLabel">75%</text>
+            <text x="155" y="24" text-anchor="middle" font-family="Courier New, monospace" font-size="8" fill="#8a6f4d">target 70–80%</text>
+          </svg>
+          <p class="cap">Hydration against the target band · Agnes is happiest at 75%</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="delivery">
+  <div class="wrap">
+    <p class="kicker">Delivery</p>
+    <h2>Zones and days.</h2>
+    <div class="delivery-grid">
+      <div>
+        <p>We deliver by cargo bike on Friday mornings, before ten. There are three zones in Copenhagen, and the price of the bread does not change with the zone — only the day does. Zone 1 gets Friday, zone 2 gets Friday, and zone 3 gets Thursday, because the bike has to sleep somewhere.</p>
+        <p>If you are not home, the box goes in a cool box by the door and we take it back the following week. We do not ring. We do not knock. We are a bakery, not a courier.</p>
+      </div>
+      <aside class="zones">
+        <h3>Delivery zones</h3>
+        <div><span>Zone 1 · Nørrebro</span><span>Friday</span></div>
+        <div><span>Zone 2 · Indre By</span><span>Friday</span></div>
+        <div><span>Zone 3 · Frederiksberg</span><span>Thursday</span></div>
+        <div><span>Zone 4 · Amager</span><span>Friday</span></div>
+        <div><span>Zone 5 · Valby</span><span>Friday</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>The Proofing Room</h4>
+      <p>Jægersborggade 42</p>
+      <p>2200 København N, Denmark</p>
+      <p>hej@proofingroom.dk</p>
+    </div>
+    <div>
+      <h4>The bake</h4>
+      <p>Friday, from 07:00</p>
+      <p>One starter, Agnes</p>
+      <p>No other bread</p>
+    </div>
+    <div>
+      <h4>The room</h4>
+      <p>100% hydration</p>
+      <p>Stoneground, Funen</p>
+      <p>Delivered by bike</p>
+    </div>
+    <p class="colophon">© 2026 The Proofing Room. Set in Georgia and Courier New, on paper ruled at 28 pixels. Agnes is nine and fed twice a day.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var flour = document.getElementById('flour');
+  var hydration = document.getElementById('hydration');
+  var flourVal = document.getElementById('flourVal');
+  var hydVal = document.getElementById('hydVal');
+  var waterOut = document.getElementById('waterOut');
+  var starterOut = document.getElementById('starterOut');
+  var saltOut = document.getElementById('saltOut');
+  var tempOut = document.getElementById('tempOut');
+  var totalOut = document.getElementById('totalOut');
+  var hydFill = document.getElementById('hydFill');
+  var hydMark = document.getElementById('hydMark');
+  var hydLabel = document.getElementById('hydLabel');
+
+  function calc(){
+    var F = +flour.value;
+    var H = +hydration.value;
+    var water = F * H / 100;
+    var starter = F * 0.20;
+    var salt = F * 0.02;
+    var temp = 24 + (H - 75) * 0.1 - (F - 500) * 0.004;
+    var total = F + water + starter + salt;
+    flourVal.textContent = F + ' g';
+    hydVal.textContent = H + '%';
+    waterOut.textContent = Math.round(water) + ' g';
+    starterOut.textContent = Math.round(starter) + ' g';
+    saltOut.textContent = Math.round(salt) + ' g';
+    tempOut.textContent = temp.toFixed(1) + '°C';
+    totalOut.textContent = Math.round(total) + ' g';
+    var w = (H - 60) / 40 * 360;
+    hydFill.setAttribute('width', w.toFixed(1));
+    hydMark.setAttribute('x1', (20 + w).toFixed(1));
+    hydMark.setAttribute('x2', (20 + w).toFixed(1));
+    hydLabel.setAttribute('x', (20 + w).toFixed(1));
+    hydLabel.textContent = H + '%';
+  }
+
+  flour.addEventListener('input', calc);
+  hydration.addEventListener('input', calc);
+  calc();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Arg — A Missing Cartographer</title>
+<style>
+:root{
+  --manila:#d9b98a; --panel:#c9a876; --ink:#1a1a1a; --muted:#8a7a60;
+  --red:#b5342c; --blue:#2d4a6b; --line:#a8895e; --cork:#b08d5e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--manila);color:var(--ink);font-family:'Courier New',Courier,monospace;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.serif{font-family:Georgia,'Times New Roman',serif}
+.masthead{border-bottom:3px double var(--ink);padding:16px 0 14px}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.brand{font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.brand small{display:block;font-size:10px;letter-spacing:.2em;color:var(--muted);margin-top:2px}
+nav a{font-family:'Courier New',monospace;font-size:13px;color:var(--blue);text-decoration:none;margin-left:18px;border-bottom:1px solid transparent;padding-bottom:2px}
+nav a:hover{border-bottom-color:var(--red)}
+.hero{padding:44px 0 32px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+h1{font-family:Georgia,serif;font-size:clamp(32px,5vw,52px);line-height:1.08;font-weight:normal;color:var(--ink)}
+.lede{font-size:18px;color:#5a4a30;max-width:46ch;margin:16px 0 24px}
+.cta{display:inline-block;background:var(--red);color:#f0e9d8;font-family:'Courier New',monospace;font-size:13px;letter-spacing:.08em;padding:12px 22px;text-decoration:none;border:1px solid var(--red)}
+.cta:hover{background:var(--blue);border-color:var(--blue)}
+.cta.alt{background:transparent;color:var(--blue);border-color:var(--blue);margin-left:10px}
+.herofigure svg{width:100%;height:auto;display:block}
+section{border-top:1px solid var(--line);padding:42px 0}
+h2{font-family:Georgia,serif;font-size:30px;font-weight:normal;color:var(--ink);margin-bottom:6px}
+h2 .no{font-family:'Courier New',monospace;font-size:13px;color:var(--red);letter-spacing:.18em;display:block;margin-bottom:6px}
+.sub{color:#5a4a30;max-width:72ch;margin-bottom:24px}
+.prose p{margin-bottom:14px;max-width:72ch}
+/* documents */
+.docs{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start}
+.doclist{list-style:none}
+.doclist li{border-bottom:1px dashed var(--line)}
+.doclist button{display:block;width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:11px 10px;font-family:'Courier New',monospace;font-size:13px;color:var(--ink);border-left:3px solid transparent}
+.doclist button:hover{background:var(--panel)}
+.doclist li.on button{border-left-color:var(--red);background:var(--panel)}
+.doclist .dr{color:var(--blue);display:block;font-size:11px;letter-spacing:.08em}
+.doclist .dt{color:var(--muted);display:block;font-size:11px;margin-top:2px}
+.docview{background:#f2e6cc;border:1px solid var(--line);padding:26px 28px;min-height:340px;box-shadow:4px 4px 0 var(--panel)}
+.docview .dvref{font-size:12px;color:var(--red);letter-spacing:.1em;display:block;margin-bottom:4px}
+.docview .dvtitle{font-family:Georgia,serif;font-size:24px;font-weight:normal;color:var(--ink);margin-bottom:4px}
+.docview .dvdate{font-size:11px;color:var(--muted);display:block;margin-bottom:18px}
+.docview .dvbody{font-size:14px;line-height:1.8;white-space:pre-wrap}
+.docview .dvbody .hl{color:var(--red)}
+/* board */
+.boardwrap{display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start}
+.board{position:relative;background:var(--cork);border:10px solid #6b4a2d;border-radius:4px;aspect-ratio:16/10;overflow:hidden;box-shadow:inset 0 0 60px rgba(60,40,20,.35)}
+.board::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(90,60,30,.06) 0 6px,transparent 6px 12px),repeating-linear-gradient(-45deg,rgba(90,60,30,.05) 0 5px,transparent 5px 10px);pointer-events:none}
+.board svg.strings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--red);border:2px solid #7a1f18;cursor:pointer;box-shadow:0 3px 4px rgba(40,20,10,.4);padding:0;z-index:2}
+.pin::after{content:"";position:absolute;left:8px;top:6px;width:8px;height:8px;border-radius:50%;background:#e8a09a}
+.pin:hover{transform:translate(-50%,-50%) scale(1.15)}
+.pin.sel{background:var(--blue);border-color:#1a2f45;box-shadow:0 0 0 4px rgba(45,74,107,.35)}
+.pin.open{background:#7a1f18}
+.pin .pl{position:absolute;left:34px;top:2px;background:#f2e6cc;border:1px solid var(--line);padding:3px 7px;font-family:'Courier New',monospace;font-size:10px;color:var(--ink);white-space:nowrap;box-shadow:2px 2px 0 rgba(60,40,20,.25)}
+.boardtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 18px}
+.btool{font-family:'Courier New',monospace;font-size:12px;padding:8px 14px;background:var(--panel);border:1px solid var(--line);color:var(--ink);cursor:pointer}
+.btool:hover{border-color:var(--ink)}
+.btool.on{background:var(--red);color:#f0e9d8;border-color:var(--red)}
+.bhint{font-size:12px;color:#5a4a30;margin-left:auto}
+.cluepanel{background:#f2e6cc;border:1px solid var(--line);padding:22px;min-height:300px;box-shadow:4px 4px 0 var(--panel)}
+.cluepanel .cpref{font-size:11px;color:var(--red);letter-spacing:.1em;display:block;margin-bottom:4px}
+.cluepanel .cptitle{font-family:Georgia,serif;font-size:21px;font-weight:normal;color:var(--ink);margin-bottom:6px}
+.cluepanel .cptype{font-size:11px;color:var(--blue);display:block;margin-bottom:14px}
+.cluepanel .cpbody{font-size:13px;line-height:1.8;white-space:pre-wrap}
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);font-family:'Courier New',monospace;font-size:18px;letter-spacing:.18em;padding:8px 16px;transform:rotate(-6deg);margin-top:16px;opacity:0;transition:opacity .3s}
+.stamp.show{opacity:1}
+/* theory */
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px}
+.formgrid label{display:block;font-size:11px;color:var(--muted);letter-spacing:.1em;margin-bottom:4px}
+.formgrid input,.formgrid textarea{width:100%;background:#f2e6cc;border:1px solid var(--line);padding:10px 12px;font-family:'Courier New',monospace;font-size:14px;color:var(--ink)}
+.formgrid textarea{grid-column:1/-1;min-height:110px;resize:vertical}
+.formgrid .full{grid-column:1/-1}
+.confirm{margin-top:16px;background:#f2e6cc;border-left:4px solid var(--red);padding:14px 18px;font-size:13px;color:var(--ink);display:none;max-width:760px}
+.confirm.show{display:block}
+.theories{margin-top:22px;max-width:760px}
+.theories h3{font-family:Georgia,serif;font-size:20px;font-weight:normal;margin-bottom:8px}
+.theories ul{list-style:none}
+.theories li{font-size:13px;padding:9px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.theories .tt{color:var(--blue)}
+footer{border-top:3px double var(--ink);margin-top:20px;padding:26px 0 40px;color:#5a4a30;font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+footer .mono{font-size:12px}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .docs{grid-template-columns:1fr}
+  .boardwrap{grid-template-columns:1fr}
+  .formgrid{grid-template-columns:1fr}
+  .bhint{margin-left:0;width:100%}
+  nav a{margin-left:0;margin-right:16px}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Arg<small>Case file 26-014 · Open</small></div>
+    <nav>
+      <a href="#case">The Case</a>
+      <a href="#documents">The Documents</a>
+      <a href="#board">The Board</a>
+      <a href="#theory">The Theory</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>E. Voss is missing. The maps know where.</h1>
+      <p class="lede">Edith Voss, cartographer, 41, of the Meridian Survey Office, was last seen on the fourteenth of March. Her desk was tidy. Her compass was not. Eight clues are pinned to the board below. Connect three that agree, and the case will confirm itself.</p>
+      <a class="cta" href="#board">Open the board</a>
+      <a class="cta alt" href="#case">Read the case</a>
+    </div>
+    <div class="herofigure" aria-label="Case file">
+      <svg viewBox="0 0 520 380" role="img" aria-label="The case file">
+        <rect x="30" y="60" width="460" height="290" fill="#c9a876" stroke="#8a7a60" stroke-width="2"/>
+        <rect x="30" y="60" width="460" height="70" fill="#b08d5e"/>
+        <rect x="30" y="120" width="460" height="14" fill="#8a7a60"/>
+        <text x="52" y="102" font-family="Courier New, monospace" font-size="20" fill="#1a1a1a" letter-spacing="4">CASE FILE 26-014</text>
+        <g transform="rotate(-4 180 240)">
+          <rect x="70" y="170" width="220" height="160" fill="#f2e6cc" stroke="#a8895e"/>
+          <text x="86" y="196" font-family="Courier New, monospace" font-size="12" fill="#2d4a6b">MERIDIAN SURVEY OFFICE</text>
+          <line x1="86" y1="210" x2="270" y2="210" stroke="#a8895e"/>
+          <path d="M90 300 L140 240 L180 270 L230 220 L270 250" fill="none" stroke="#2d4a6b" stroke-width="2"/>
+          <circle cx="140" cy="240" r="4" fill="#b5342c"/>
+          <circle cx="230" cy="220" r="4" fill="#b5342c"/>
+          <text x="86" y="320" font-family="Courier New, monospace" font-size="10" fill="#8a7a60">THE NORTHERN ROUTE · SHEET 3 OF 9</text>
+        </g>
+        <g transform="rotate(3 360 250)">
+          <rect x="300" y="180" width="160" height="130" fill="#f2e6cc" stroke="#a8895e"/>
+          <text x="316" y="206" font-family="Courier New, monospace" font-size="11" fill="#1a1a1a">NOTES · E.V.</text>
+          <line x1="316" y1="222" x2="444" y2="222" stroke="#a8895e"/>
+          <line x1="316" y1="240" x2="444" y2="240" stroke="#a8895e"/>
+          <line x1="316" y1="258" x2="420" y2="258" stroke="#a8895e"/>
+          <line x1="316" y1="276" x2="444" y2="276" stroke="#a8895e"/>
+          <line x1="316" y1="294" x2="400" y2="294" stroke="#a8895e"/>
+        </g>
+        <g transform="rotate(-12 420 130)">
+          <rect x="360" y="100" width="150" height="56" fill="#f0e9d8" stroke="#b5342c" stroke-width="3"/>
+          <text x="376" y="134" font-family="Courier New, monospace" font-size="24" fill="#b5342c" letter-spacing="6">MISSING</text>
+        </g>
+        <text x="30" y="372" font-family="Courier New, monospace" font-size="11" fill="#5a4a30">FILED 14 MARCH 2026 · MERIDIAN SURVEY OFFICE · 9 SHEETS · 8 CLUES</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<section id="case">
+  <div class="wrap">
+    <h2><span class="no">01 — THE CASE</span>The missing person, and the last sighting</h2>
+    <div class="prose">
+      <p>Edith Voss had spent twenty-two years drawing the small places of the country: benches, gateposts, turning spaces, the exact position of things that do not move. She was the best cartographer the Meridian Survey Office had, and she was forty-one, and she was in the habit of saying that a map is only an argument about the world, conducted in contour lines.</p>
+      <p>On the thirteenth of March she bought a one-way rail ticket to Ashgrove, with cash, at 16:40. On the fourteenth she did not arrive at the office. Her desk was tidy. Her chair was pushed in. On the desk: a map of a coastline that does not exist, a brass compass, and a note in her own hand that the police have described, in the report, as "a sentence about benches."</p>
+      <p>The case is open. The board below holds the eight clues the office released on the twenty-first of March. Nothing has been added since. Nothing has been taken away.</p>
+    </div>
+  </div>
+</section>
+
+<section id="documents">
+  <div class="wrap">
+    <h2><span class="no">02 — THE DOCUMENTS</span>The interactive file</h2>
+    <p class="sub">Eight documents, released by the office. Select one to read it. The same eight are pinned to the board below — the file and the board are the same evidence, filed two ways.</p>
+    <div class="docs">
+      <ul class="doclist" id="docList"></ul>
+      <div class="docview" id="docView"></div>
+    </div>
+  </div>
+</section>
+
+<section id="board">
+  <div class="wrap">
+    <h2><span class="no">03 — THE BOARD</span>The evidence board</h2>
+    <p class="sub">Eight pins, eight clues. Click a pin to read its clue. Switch on connect mode, then click two pins to run a string between them. Three clues that agree — a connected theory of three or more — will confirm the case.</p>
+    <div class="boardtools">
+      <button type="button" class="btool" id="connectBtn">Connect mode: OFF</button>
+      <button type="button" class="btool" id="clearBtn">Clear strings</button>
+      <span class="bhint" id="boardHint">0 strings · 0 clues connected</span>
+    </div>
+    <div class="boardwrap">
+      <div class="board" id="corkboard">
+        <svg class="strings" id="strings" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="cluepanel" id="cluePanel">
+        <span class="cpref">CLUE —</span>
+        <div class="cptitle">Nothing pinned yet</div>
+        <span class="cptype">Select a pin on the board</span>
+        <div class="cpbody">Click any of the eight red pins to open its clue. In connect mode, click two pins to run a string between them.</div>
+        <div class="stamp" id="stamp">THEORY CONFIRMED</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="theory">
+  <div class="wrap">
+    <h2><span class="no">04 — THE THEORY</span>File your theory</h2>
+    <p class="sub">The office reads every theory filed against case 26-014. If your theory is confirmed by the board — three clues connected — the office will read it first.</p>
+    <form class="formgrid" id="theoryForm" novalidate>
+      <div><label for="tName">Your name</label><input id="tName" type="text" required placeholder="A. Constable"></div>
+      <div><label for="tContact">Where the office can write</label><input id="tContact" type="text" required placeholder="c/o the Ashgrove library"></div>
+      <div class="full"><label for="tBody">Your theory</label><textarea id="tBody" required placeholder="Voss found the bench that moves. The bench is the map. She followed it to Ashgrove and the map followed her."></textarea></div>
+      <div class="full"><button type="submit" class="cta">File the theory</button></div>
+    </form>
+    <div class="confirm" id="theoryConfirm"></div>
+    <div class="theories">
+      <h3>Filed theories</h3>
+      <ul id="theoryList">
+        <li><span class="tt">T-003 — "The northern route is a route of benches, and the benches are a sentence."</span><span>19 March · unconfirmed</span></li>
+        <li><span class="tt">T-002 — "She went to Ashgrove to draw the thing that drew her."</span><span>17 March · unconfirmed</span></li>
+        <li><span class="tt">T-001 — "The compass points to the office. The office is the thing that is missing."</span><span>15 March · unconfirmed</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>The Arg · Case file 26-014 · Meridian Survey Office, 9 Sheet Street, Ashgrove</div>
+    <div class="mono">© 2026 The Arg · All clues released by the office · Do not feed the bench</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var CLUES=[
+{id:'C-01',title:'The Last Map',type:'DOCUMENT · SHEET 3 OF 9',x:12,y:22,body:'A map of a coastline that does not exist, drawn in E. Voss\u2019s hand. The bay is labelled in the margin, in small letters: HERE. The scale is 1:10,000. The north arrow points to a bearing of 312\u00b0. In the corner, a note: "The bench is the map. The map is the bench."'},
+{id:'C-02',title:'The Ticket Stub',type:'DOCUMENT · RAIL',x:38,y:12,body:'One-way, Ashgrove, 13 March, 16:40. Purchased with cash at the window. The ticket was punched twice, which is not possible on a single journey, and the second punch is in a different ink. The conductor\u2019s initials are not on the stub. They are on the back.'},
+{id:'C-03',title:'The Photograph',type:'DOCUMENT · PHOTOGRAPH',x:66,y:20,body:'A photograph of the Meridian Survey Office at dusk, taken from across the street, on the fourteenth of March. The office is dark. The window on the third floor is lit. In the window: a figure, holding a lamp. The figure is facing the camera. The figure is not E. Voss, or it is E. Voss, or it is the map.'},
+{id:'C-04',title:'The Compass',type:'DOCUMENT · OBJECT',x:86,y:40,body:'A brass compass, E. Voss\u2019s, found at the viaduct on the canal towpath. The needle points to a bearing of 312\u00b0. The needle will not move. It was removed from the body of the compass and it still points to 312\u00b0. The survey office has no record of a bearing of 312\u00b0 on any of its sheets.'},
+{id:'C-05',title:'The Letter',type:'DOCUMENT · CORRESPONDENCE',x:70,y:72,body:'A letter from the Ordnance Survey of Small Things, dated 2 March. It asks E. Voss to survey a bench "that moves", at a location given only as "the northern route, sheet 3". It is signed by a society that has no address, and it is countersigned, in a different hand, with a single word: SOON.'},
+{id:'C-06',title:'The Ledger Entry',type:'DOCUMENT · LEDGER',x:40,y:78,body:'The survey office ledger, 14 March. A booking in the name of E. Voss for "the northern route", paid in full, by a method the ledger does not record. The booking was made at 09:12. E. Voss did not arrive at the office on the fourteenth. The booking was made by E. Voss, at 09:12, from a telephone that has no number.'},
+{id:'C-07',title:'The Footprint',type:'DOCUMENT · IMPRESSION',x:14,y:68,body:'A footprint in the mud at the canal towpath, size 7, military boot, pointing inland. The print is 22 centimetres long, which is the length of E. Voss\u2019s own boot, and it was made by a boot that was not hers, and it was made on the fourteenth of March at 09:12, which is the same time as the ledger entry, and it is still there.'},
+{id:'C-08',title:'The Note',type:'DOCUMENT · NOTE',x:48,y:46,body:'A note in E. Voss\u2019s hand, found on her desk. It reads: "If I am right, the map is the territory. Follow the bearing. Do not trust the bench. If you are reading this, I am right, and the bench is reading this too."'}
+];
+var DOC_BODY={};
+CLUES.forEach(function(c){DOC_BODY[c.id]=c.body});
+var strings=[],connectMode=false,pending=null,currentClue=null,currentDoc='C-01',unlocked=false;
+function $(s){return document.querySelector(s)}
+function clueById(id){for(var i=0;i<CLUES.length;i++){if(CLUES[i].id===id)return CLUES[i]}return null}
+/* documents */
+function renderDocs(){
+  var host=$('#docList');host.innerHTML='';
+  CLUES.forEach(function(c){
+    var li=document.createElement('li');
+    if(c.id===currentDoc)li.className='on';
+    var b=document.createElement('button');
+    b.type='button';
+    b.innerHTML='<span class="dr">'+c.id+' · '+c.title.toUpperCase()+'</span><span class="dt">'+c.type+'</span>';
+    b.addEventListener('click',function(){currentDoc=c.id;renderDocs();renderDocView()});
+    li.appendChild(b);host.appendChild(li);
+  });
+}
+function renderDocView(){
+  var c=clueById(currentDoc);
+  $('#docView').innerHTML='<span class="dvref">'+c.id+' · '+c.type+'</span><div class="dvtitle">'+c.title+'</div><span class="dvdate">RELEASED 21 MARCH 2026 · CASE 26-014</span><div class="dvbody">'+c.body+'</div>';
+}
+/* board */
+function renderPins(){
+  var board=$('#corkboard');
+  var old=board.querySelectorAll('.pin');
+  for(var i=0;i<old.length;i++){old[i].parentNode.removeChild(old[i])}
+  CLUES.forEach(function(c){
+    var p=document.createElement('button');
+    p.type='button';p.className='pin';
+    if(pending===c.id)p.className+=' sel';
+    if(currentClue===c.id)p.className+=' open';
+    p.style.left=c.x+'%';p.style.top=c.y+'%';
+    p.setAttribute('data-id',c.id);
+    p.setAttribute('aria-label',c.id+' '+c.title);
+    p.innerHTML='<span class="pl">'+c.id+'</span>';
+    p.addEventListener('click',function(){pinClick(c.id)});
+    board.appendChild(p);
+  });
+}
+function renderStrings(){
+  var svg=$('#strings'),out='',i;
+  for(i=0;i<strings.length;i++){
+    var a=clueById(strings[i][0]),b=clueById(strings[i][1]);
+    var ax=a.x,ay=a.y,bx=b.x,by=b.y;
+    var mx=(ax+bx)/2,my=(ay+by)/2+3;
+    out+='<path d="M'+ax+' '+ay+' Q'+mx+' '+my+' '+bx+' '+by+'" fill="none" stroke="#b5342c" stroke-width="0.5" opacity="0.9"/>';
+  }
+  svg.innerHTML=out;
+}
+function connectedSet(){
+  var adj={},i;
+  CLUES.forEach(function(c){adj[c.id]=[]});
+  strings.forEach(function(s){adj[s[0]].push(s[1]);adj[s[1]].push(s[0])});
+  var best=[],seen={};
+  CLUES.forEach(function(c){
+    if(seen[c.id])return;
+    var stack=[c.id],comp=[],cnt={};
+    seen[c.id]=true;
+    while(stack.length){
+      var n=stack.pop();comp.push(n);
+      adj[n].forEach(function(m){if(!seen[m]){seen[m]=true;stack.push(m)}});
+    }
+    if(comp.length>best.length)best=comp;
+  });
+  return best;
+}
+function updateBoard(){
+  renderPins();renderStrings();
+  var comp=connectedSet();
+  var connected=strings.length?comp.length:0;
+  $('#boardHint').textContent=strings.length+' string'+(strings.length===1?'':'s')+' · '+connected+' clue'+(connected===1?'':'s')+' connected';
+  if(comp.length>=3&&!unlocked){
+    unlocked=true;
+    var st=document.querySelector('#cluePanel .stamp');
+    if(st)st.classList.add('show');
+  }
+}
+function pinClick(id){
+  currentClue=id;
+  if(connectMode){
+    if(!pending){pending=id}
+    else if(pending===id){pending=null}
+    else{
+      var exists=strings.some(function(s){return (s[0]===pending&&s[1]===id)||(s[1]===pending&&s[0]===id)});
+      if(!exists)strings.push([pending,id]);
+      pending=null;
+    }
+  }
+  renderClue();
+  updateBoard();
+}
+function renderClue(){
+  var c=clueById(currentClue);
+  if(!c)return;
+  $('#cluePanel').innerHTML='<span class="cpref">CLUE '+c.id+' · '+c.type+'</span><div class="cptitle">'+c.title+'</div><span class="cptype">PINNED AT '+c.x+'%, '+c.y+'% OF THE BOARD</span><div class="cpbody">'+c.body+'</div><div class="stamp'+(unlocked?' show':'')+'">THEORY CONFIRMED</div>';
+}
+$('#connectBtn').addEventListener('click',function(){
+  connectMode=!connectMode;pending=null;
+  this.textContent='Connect mode: '+(connectMode?'ON':'OFF');
+  this.className='btool'+(connectMode?' on':'');
+  $('#boardHint').textContent=connectMode?'Connect mode is on. Click two pins to run a string.':'Connect mode is off. Click a pin to read its clue.';
+  updateBoard();
+});
+$('#clearBtn').addEventListener('click',function(){strings=[];pending=null;updateBoard()});
+/* theory */
+$('#theoryForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=$('#tName').value.trim(),body=$('#tBody').value.trim();
+  if(!name||!body){alert('A name and a theory, so the office knows who to write back to.');return}
+  var no='T-'+String(4+Math.floor(Math.random()*40)).padStart(3,'0');
+  var c=$('#theoryConfirm');
+  c.innerHTML='Theory <b>'+no+'</b> filed against case 26-014'+(unlocked?' — <b>the board is confirmed, so the office will read this first</b>':' — the board is not yet confirmed, so this will be read in order')+'. Thank you, '+name.replace(/</g,'&lt;')+'. The office answers theories on the twenty-first of each month.';
+  c.classList.add('show');
+  var li=document.createElement('li');
+  li.innerHTML='<span class="tt">'+no+' — "'+body.replace(/</g,'&lt;')+'"'+(unlocked?' · board confirmed':'')+'</span><span>12 June 2026 · '+(unlocked?'confirmed':'unconfirmed')+'</span>';
+  $('#theoryList').insertBefore(li,$('#theoryList').firstChild);
+  this.reset();
+});
+renderDocs();renderDocView();renderClue();updateBoard();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ordnance Survey of Small Things</title>
+<style>
+:root{
+  --base:#f0e9d8; --panel:#e6ddc8; --ink:#1a1a1a; --muted:#6e7b85;
+  --accent:#4a6b3a; --accent2:#8a6f4d;
+  --rule:rgba(26,26,26,.22); --rule2:rgba(138,111,77,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.65;background-image:repeating-linear-gradient(0deg,rgba(26,26,26,.025) 0 1px,transparent 1px 28px)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+a{color:var(--accent)}
+.masthead{border-bottom:2px solid var(--ink)}
+.masthead .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand b{display:block;font-size:17px;letter-spacing:.02em}
+.brand span{display:block;font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:.14em}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{font-family:'Courier New',monospace;font-size:13px;letter-spacing:.05em;color:var(--ink);text-decoration:none;padding:7px 11px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.hero{padding:50px 0 40px;border-bottom:1px solid var(--rule)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.eyebrow{font-family:'Courier New',monospace;font-size:12px;letter-spacing:.22em;color:var(--accent);margin-bottom:14px}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.1;font-weight:normal;margin-bottom:18px}
+h1 em{color:var(--accent);font-style:italic}
+.lede{color:var(--muted);font-size:17px;max-width:52ch;margin-bottom:26px}
+.btn{display:inline-block;font-family:'Courier New',monospace;font-size:13px;font-weight:bold;letter-spacing:.06em;padding:11px 20px;background:var(--accent);color:var(--base);text-decoration:none;border:1px solid var(--accent);cursor:pointer}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--muted)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap}
+.herofigure{background:var(--panel);border:1px solid var(--rule);padding:10px;position:relative}
+.herofigure svg{display:block;width:100%;height:auto}
+.sheetno{position:absolute;top:18px;right:18px;font-family:'Courier New',monospace;font-size:10px;letter-spacing:.18em;color:var(--accent2);border:1px solid var(--accent2);padding:2px 8px}
+section{padding:54px 0;border-bottom:1px solid var(--rule)}
+h2{font-size:clamp(24px,3vw,34px);font-weight:normal;margin-bottom:10px}
+h2 .no{font-family:'Courier New',monospace;color:var(--accent);font-size:15px;letter-spacing:.15em;display:block;margin-bottom:8px}
+.sec-intro{color:var(--muted);max-width:64ch;margin-bottom:30px}
+.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start}
+.prose p{margin-bottom:14px}
+.prose b{color:var(--accent)}
+.method{border:1px solid var(--rule);background:var(--panel);padding:20px 22px}
+.method h3{font-family:'Courier New',monospace;font-size:12px;letter-spacing:.2em;color:var(--accent);margin-bottom:12px}
+.method ol{margin-left:20px;color:var(--muted)}
+.method li{margin-bottom:8px}
+.method li b{color:var(--ink)}
+.maps-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:26px;align-items:start}
+.mapbox{background:var(--panel);border:1px solid var(--rule);padding:14px}
+.zoombar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.zoombar .lbl{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.14em;color:var(--muted);margin-right:6px}
+.zbtn{font-family:'Courier New',monospace;font-size:12.5px;padding:7px 13px;background:var(--base);color:var(--ink);border:1px solid var(--muted);cursor:pointer;letter-spacing:.04em}
+.zbtn:hover{border-color:var(--accent);color:var(--accent)}
+.zbtn.active{background:var(--accent);color:var(--base);border-color:var(--accent)}
+.mapbox svg{display:block;width:100%;height:auto;background:#f7f2e4;border:1px solid var(--rule)}
+.maplegend{display:flex;justify-content:space-between;align-items:center;font-family:'Courier New',monospace;font-size:11px;color:var(--muted);margin-top:10px;letter-spacing:.06em}
+.contour{fill:none;stroke:var(--accent2);stroke-width:1;opacity:.55}
+.contour.c1{opacity:0;transition:opacity .25s}
+.contour.c2{opacity:0;transition:opacity .25s}
+body.zoom1 .contour.c1{opacity:.6}
+body.zoom2 .contour.c1{opacity:.6}
+body.zoom2 .contour.c2{opacity:.55}
+.gridline{stroke:rgba(110,123,133,.28);stroke-width:.7}
+.feature{cursor:pointer}
+.feature circle.dot{fill:#f7f2e4;stroke:var(--ink);stroke-width:1.6;transition:fill .15s}
+.feature:hover circle.dot{fill:var(--accent);stroke:var(--accent)}
+.feature.sel circle.dot{fill:var(--accent);stroke:var(--ink)}
+.feature.sel circle.dot{fill:var(--accent)}
+.feature text{font-family:'Courier New',monospace;font-size:9.5px;fill:var(--ink);letter-spacing:.02em}
+.feature.hidden{display:none}
+.feat-glyph{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.feature.sel .feat-glyph{stroke:#f7f2e4}
+.maplabel{font-family:'Courier New',monospace;font-size:10px;fill:var(--accent2);letter-spacing:.1em}
+.side{display:grid;gap:18px}
+.record{background:var(--panel);border:1px solid var(--rule);padding:20px}
+.record .ref{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.16em;color:var(--accent2);margin-bottom:8px}
+.record h3{font-size:23px;font-weight:normal;margin-bottom:4px}
+.record .type{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+.rec-grid{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13.5px;margin-bottom:14px}
+.rec-grid dt{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;padding-top:2px}
+.rec-grid dd{color:var(--ink)}
+.rec-note{border-left:3px solid var(--accent);padding:10px 14px;background:var(--base);color:var(--muted);font-style:italic;font-size:14px}
+.sketch{float:right;margin:0 0 10px 14px;background:var(--base);border:1px solid var(--rule);padding:6px}
+.featlist{display:grid;gap:4px;max-height:280px;overflow-y:auto;border:1px solid var(--rule);background:var(--base);padding:6px}
+.featlist button{display:flex;justify-content:space-between;gap:10px;font-family:'Courier New',monospace;font-size:12px;padding:7px 9px;background:transparent;border:1px solid transparent;color:var(--ink);cursor:pointer;text-align:left}
+.featlist button:hover{border-color:var(--muted)}
+.featlist button.sel{background:var(--accent);color:var(--base)}
+.featlist .fl-type{color:var(--muted)}
+.featlist button.sel .fl-type{color:var(--base)}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);background:var(--panel)}
+.tbl{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-size:13px;min-width:620px}
+.tbl th{text-align:left;color:var(--accent);border-bottom:2px solid var(--accent);padding:9px 12px;letter-spacing:.05em;font-size:11.5px;text-transform:uppercase}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink)}
+.tbl tr:hover td{background:rgba(74,107,58,.07)}
+form.atlas{background:var(--panel);border:1px solid var(--rule);padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+form.atlas .full{grid-column:1/-1}
+form.atlas label{display:block;font-family:'Courier New',monospace;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
+select,input[type=text],input[type=email],input[type=date],textarea{width:100%;background:var(--base);color:var(--ink);border:1px solid var(--muted);font-family:'Courier New',monospace;font-size:13px;padding:9px 10px;max-width:100%}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+.confirm{border:1px solid var(--accent);background:rgba(74,107,58,.1);padding:14px 16px;font-family:'Courier New',monospace;font-size:13px;color:var(--ink)}
+.confirm b{color:var(--accent)}
+.nomlist{margin-top:14px;font-family:'Courier New',monospace;font-size:12.5px;color:var(--muted)}
+.nomlist div{padding:6px 0;border-bottom:1px dashed var(--rule)}
+.nomlist b{color:var(--ink)}
+footer{padding:44px 0 54px}
+.footgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+footer h4{font-family:'Courier New',monospace;font-size:11.5px;letter-spacing:.2em;color:var(--accent);margin-bottom:12px;text-transform:uppercase}
+footer p{color:var(--muted);font-size:13.5px;margin-bottom:6px}
+footer .colophon{font-size:12.5px;border-top:1px solid var(--rule);margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:900px){
+  .hero-grid,.cols,.maps-grid{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  .hero{padding:34px 0 30px}
+  section{padding:38px 0}
+  form.atlas{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr}
+  .sketch{float:none;margin:0 0 12px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="12" fill="none" stroke="#4a6b3a" stroke-width="1.6"/><path d="M17 2 v8 M13 6 l4 -4 l4 4" fill="none" stroke="#4a6b3a" stroke-width="1.6"/><circle cx="17" cy="17" r="3" fill="#4a6b3a"/><path d="M6 26 h22" stroke="#8a6f4d" stroke-width="1.4"/></svg>
+      <span><b>The Ordnance Survey of Small Things</b><span>Est. 1931 &middot; Salisbury</span></span>
+    </a>
+    <nav>
+      <a href="#survey">The Survey</a>
+      <a href="#maps">The Maps</a>
+      <a href="#scales">The Scales</a>
+      <a href="#atlas">The Atlas</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">SHEET 12 &middot; THE PARISH OF ST. MARY'S</div>
+      <h1>We map what the <em>great surveys overlook.</em></h1>
+      <p class="lede">A bench. A gatepost. A turning space no county ever recorded. The Ordnance Survey of Small Things walks the parish at three scales and draws everything the eye passes over &mdash; because a place is only as real as its record.</p>
+      <div class="btnrow">
+        <a class="btn" href="#maps">Open the map explorer</a>
+        <a class="btn ghost" href="#survey">Read the method</a>
+      </div>
+    </div>
+    <figure class="herofigure">
+      <span class="sheetno">OST 001</span>
+      <svg viewBox="0 0 460 340" role="img" aria-label="A tiny survey map with contour lines, a benchmark and an arrow">
+        <rect width="460" height="340" fill="#f7f2e4"/>
+        <g class="contour" style="opacity:.6">
+          <path d="M60,170 C60,90 160,50 240,60 C330,72 400,120 396,190 C392,262 300,300 210,292 C120,284 60,250 60,170 Z"/>
+          <path d="M100,175 C100,115 175,85 240,92 C310,100 360,135 357,190 C354,245 285,272 215,266 C145,260 100,235 100,175 Z"/>
+          <path d="M140,180 C140,140 190,120 240,124 C290,128 322,150 320,190 C318,230 270,246 220,242 C170,238 140,220 140,180 Z"/>
+        </g>
+        <path d="M20,300 C120,290 200,310 300,296 C360,288 420,300 450,294" fill="none" stroke="#6e7b85" stroke-width="1.4" stroke-dasharray="6 4"/>
+        <path d="M40,60 C90,110 130,150 150,210 C160,240 150,280 160,320" fill="none" stroke="#8a6f4d" stroke-width="1.2" opacity=".7"/>
+        <g>
+          <circle cx="230" cy="180" r="26" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>
+          <path d="M222,180 l8 -12 l8 12 M230,168 v24" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <circle cx="230" cy="180" r="3" fill="#4a6b3a"/>
+        </g>
+        <path d="M230,150 L230,96 M230,96 l-7 12 M230,96 l7 12" fill="none" stroke="#4a6b3a" stroke-width="2"/>
+        <text x="242" y="104" font-family="Courier New, monospace" font-size="11" fill="#4a6b3a" letter-spacing="2">N</text>
+        <g stroke="#1a1a1a" stroke-width="1.6" fill="none">
+          <path d="M330,250 h34 M334,250 v-6 h26 v6 M336,250 v6 M358,250 v6"/>
+        </g>
+        <text x="330" y="276" font-family="Courier New, monospace" font-size="9" fill="#6e7b85">THE BENCH, ST. MARY'S</text>
+        <rect x="16" y="16" width="120" height="46" fill="none" stroke="#1a1a1a" stroke-width="1.4"/>
+        <text x="24" y="34" font-family="Courier New, monospace" font-size="9" fill="#1a1a1a" letter-spacing="1">ORDNANCE SURVEY</text>
+        <text x="24" y="47" font-family="Courier New, monospace" font-size="9" fill="#6e7b85" letter-spacing="1">OF SMALL THINGS</text>
+        <text x="24" y="58" font-family="Courier New, monospace" font-size="7.5" fill="#8a6f4d" letter-spacing="1">SCALE 1:10 &middot; 2026</text>
+      </svg>
+    </figure>
+  </div>
+</div>
+
+<main>
+
+<section id="survey">
+  <div class="wrap">
+    <h2><span class="no">I &middot; THE SURVEY</span>The method, the scale, the patience</h2>
+    <div class="cols">
+      <div class="prose">
+        <p>The Survey was founded in <b>1931</b> by three ordnance surveyors who were told, politely, to stop mapping things that were not on the forms. They resigned the same afternoon and formed a society with one rule: <b>if it holds the ground, it holds the record.</b></p>
+        <p>We work at three scales. At <b>1:100</b> we draw the parish &mdash; lanes, boundaries, the named things. At <b>1:10</b> we draw the garden &mdash; trees, stiles, ponds, benches. At <b>1:1</b> we draw the hand &mdash; every hinge, step and plaque. Each sheet is walked, paced, sketched and checked twice before it enters the atlas.</p>
+        <p>The archive now holds <b>1,204 features</b> across 38 parishes, each with a reference, a condition report and a surveyor's name. Nothing is too small. The smallest thing we have recorded is a single hinge, at 1:1, in the parish of St. Mary's.</p>
+      </div>
+      <div class="method">
+        <h3>THE METHOD &middot; FOUR STEPS</h3>
+        <ol>
+          <li><b>Walk.</b> The surveyor walks the feature and paces its position to the nearest pace.</li>
+          <li><b>Sketch.</b> A pencil drawing is made at the scale of the sheet, on paper, in the field.</li>
+          <li><b>Measure.</b> A tape, a compass and a level give the dimensions. No lasers. No exceptions.</li>
+          <li><b>Record.</b> The sheet is inked, stamped and filed under the feature's reference.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="maps">
+  <div class="wrap">
+    <h2><span class="no">II &middot; THE MAPS</span>The explorer &middot; St. Mary's parish</h2>
+    <p class="sec-intro">Zoom the sheet between its three scales. Closer scales reveal finer features &mdash; the oak, the stile, the pond at 1:10; the milestone, the kissing gate and the plaque at 1:1. Click any feature to open its record.</p>
+    <div class="maps-grid">
+      <div class="mapbox">
+        <div class="zoombar">
+          <span class="lbl">SCALE</span>
+          <button class="zbtn" type="button" data-level="0">1:100 &middot; Parish</button>
+          <button class="zbtn active" type="button" data-level="1">1:10 &middot; Garden</button>
+          <button class="zbtn" type="button" data-level="2">1:1 &middot; Hand</button>
+        </div>
+        <svg id="ostMap" viewBox="0 0 600 480" role="img" aria-label="Interactive survey map of St. Mary's parish at three zoom levels">
+          <rect width="600" height="480" fill="#f7f2e4"/>
+          <g id="gridLayer"></g>
+          <g class="contour" style="opacity:.6">
+            <path d="M80,240 C80,120 200,70 320,84 C440,98 540,160 534,260 C528,360 400,410 270,398 C140,386 80,360 80,240 Z"/>
+            <path d="M130,245 C130,150 225,110 320,120 C415,130 490,180 486,258 C482,336 385,372 280,362 C175,352 130,340 130,245 Z"/>
+            <path d="M180,250 C180,180 250,150 320,156 C390,162 440,196 438,255 C436,314 370,336 290,330 C210,324 180,320 180,250 Z"/>
+          </g>
+          <g class="contour c1">
+            <path d="M225,255 C225,205 270,185 320,188 C370,191 405,212 404,252 C403,292 360,305 305,302 C250,299 225,300 225,255 Z"/>
+            <path d="M262,258 C262,230 288,218 320,220 C352,222 372,234 371,256 C370,278 348,286 314,284 C280,282 262,282 262,258 Z"/>
+          </g>
+          <g class="contour c2">
+            <path d="M290,260 C290,246 302,240 320,241 C338,242 348,248 348,259 C348,270 336,274 320,273 C304,272 290,272 290,260 Z"/>
+            <path d="M40,40 C90,80 120,120 130,170 M560,60 C520,110 500,150 495,200"/>
+          </g>
+          <path d="M20,430 C140,415 260,440 380,425 C460,415 540,428 590,420" fill="none" stroke="#6e7b85" stroke-width="1.6" stroke-dasharray="8 5"/>
+          <text x="24" y="452" class="maplabel">THE LANE TO ST. MARY'S</text>
+          <path d="M60,40 C120,110 170,160 190,230 C205,280 195,340 210,420" fill="none" stroke="#8a6f4d" stroke-width="1.4" opacity=".7"/>
+          <path d="M470,60 C430,120 415,170 420,230 C424,280 440,330 430,420" fill="none" stroke="#8a6f4d" stroke-width="1.2" opacity=".55"/>
+          <text x="470" y="452" class="maplabel">THE BROOK</text>
+          <g id="featureLayer"></g>
+          <g font-family="Courier New, monospace" font-size="10" fill="#8a6f4d" letter-spacing="1">
+            <text x="20" y="30">N</text><path d="M24,36 L24,58 M24,36 L20,44 M24,36 L28,44" stroke="#8a6f4d" stroke-width="1.2" fill="none"/>
+            <text id="scaleText" x="430" y="30">20 m</text><path id="scaleBar" d="M430,40 h120 M430,36 v8 M550,36 v8" stroke="#8a6f4d" stroke-width="1.2"/>
+          </g>
+          <g>
+            <rect x="16" y="430" width="180" height="34" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
+            <text x="24" y="444" font-family="Courier New, monospace" font-size="8.5" fill="#1a1a1a" letter-spacing="1">OST SHEET 12 &middot; ST. MARY'S</text>
+            <text x="24" y="456" font-family="Courier New, monospace" font-size="8.5" fill="#6e7b85" letter-spacing="1">SURVEYED 2026 &middot; 38 PARISHES</text>
+          </g>
+        </svg>
+        <div class="maplegend"><span id="levelLabel">SHEET AT 1:10 &middot; THE GARDEN</span><span>CLICK A FEATURE</span></div>
+      </div>
+      <div class="side">
+        <div class="record" id="record" aria-live="polite"></div>
+        <div>
+          <div style="font-family:'Courier New',monospace;font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:8px">FEATURES ON THIS SHEET &middot; <span id="featCount">0</span></div>
+          <div class="featlist" id="featlist"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scales">
+  <div class="wrap">
+    <h2><span class="no">III &middot; THE SCALES</span>Three scales, three kinds of truth</h2>
+    <p class="sec-intro">Every sheet in the atlas is drawn at one of three scales. The scale is not a convenience &mdash; it decides what the surveyor is allowed to see.</p>
+    <div class="tablewrap">
+      <table class="tbl">
+        <thead><tr><th>Scale</th><th>Name</th><th>What is shown</th><th>Sheet</th><th>Survey time</th></tr></thead>
+        <tbody>
+          <tr><td>1:100</td><td>The Parish</td><td>Lanes, boundaries, the named features &mdash; bench, gatepost, turning space</td><td>A3</td><td>1 day</td></tr>
+          <tr><td>1:10</td><td>The Garden</td><td>Trees, stiles, ponds, paths, the shape of every field</td><td>A2</td><td>3 days</td></tr>
+          <tr><td>1:1</td><td>The Hand</td><td>Every hinge, step, plaque, worn stone and greased latch</td><td>A1</td><td>2 weeks</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="atlas">
+  <div class="wrap">
+    <h2><span class="no">IV &middot; THE ATLAS</span>Nominate a small thing</h2>
+    <p class="sec-intro">Know a feature the great surveys have overlooked? Nominate it below. The surveyor for your parish will walk it, pace it and write it into the next edition of the atlas.</p>
+    <form class="atlas" id="atlasForm" novalidate>
+      <div><label for="aName">Your name</label><input type="text" id="aName" name="name" placeholder="E. Hartley" required></div>
+      <div><label for="aEmail">Email</label><input type="email" id="aEmail" name="email" placeholder="you@parish.example" required></div>
+      <div><label for="aType">Feature type</label>
+        <select id="aType" name="type">
+          <option>Bench</option><option>Gatepost</option><option>Turning space</option><option>Tree</option><option>Stile</option><option>Pond</option><option>Milestone</option><option>Kissing gate</option><option>Mounting block</option><option>Plaque</option><option>Something else</option>
+        </select>
+      </div>
+      <div><label for="aGrid">Grid reference</label><input type="text" id="aGrid" name="grid" placeholder="ST 312 448" required></div>
+      <div class="full"><label for="aNotes">What is it, and why should it be recorded?</label><textarea id="aNotes" name="notes" rows="4" placeholder="A bench of three oak slats, facing east, with a brass plaque reading 'For the walkers, 1931'." required></textarea></div>
+      <div class="full"><button class="btn" type="submit">File the nomination</button></div>
+      <div class="full" id="atlasMsg"></div>
+    </form>
+    <div class="nomlist" id="nomlist"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <h4>The Survey Office</h4>
+        <p>3 Chain Lane, Salisbury SP1 2JB</p>
+        <p>Open Mon&ndash;Fri, 09:00&ndash;17:00</p>
+        <p>Field days: first Sunday, monthly</p>
+      </div>
+      <div>
+        <h4>The Survey</h4>
+        <p>Chief surveyor: E. Hartley</p>
+        <p>Field office: R. Okonkwo</p>
+        <p>Atlas editor: M. Ferreira</p>
+        <p>Registered society No. 1128</p>
+      </div>
+      <div>
+        <h4>Colophon</h4>
+        <p>Set in Georgia and Courier New.</p>
+        <p>All maps drawn by hand at 1:1, 1:10 and 1:100.</p>
+        <p>&copy; 2026 The Ordnance Survey of Small Things</p>
+      </div>
+    </div>
+    <div class="colophon">
+      <span>IF IT HOLDS THE GROUND, IT HOLDS THE RECORD</span>
+      <span>SHEET 12 &middot; 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var FEATURES=[
+ {id:"f1",name:"The Bench",type:"Seat",min:0,x:200,y:300,ref:"OST 001",grid:"ST 312 448",cond:"Sound; one slat replaced 2019",sur:"E. Hartley",date:"14 Mar 2024",note:"Faces east; the morning sun catches the brass plaque. The plaque reads 'For the walkers, 1931'.",glyph:"bench"},
+ {id:"f2",name:"The Gatepost",type:"Boundary",min:0,x:420,y:180,ref:"OST 002",grid:"ST 318 451",cond:"Sound; cast iron, painted green",sur:"R. Okonkwo",date:"2 Apr 2024",note:"The hinge stile is worn to a thumb's width. A wren nests in the cap each April.",glyph:"gatepost"},
+ {id:"f3",name:"The Turning Space",type:"Access",min:0,x:320,y:380,ref:"OST 003",grid:"ST 315 444",cond:"Level, compacted gravel",sur:"E. Hartley",date:"14 Mar 2024",note:"A 1.5 m circle of gravel at the lane head, wide enough for a wheelchair to turn. The county never recorded it; we did.",glyph:"turning"},
+ {id:"f4",name:"The Oak",type:"Tree",min:1,x:150,y:150,ref:"OST 004",grid:"ST 308 455",cond:"Healthy; girth 4.1 m",sur:"M. Ferreira",date:"22 May 2024",note:"Estimated 220 years old. The hollow at shoulder height takes a full atlas.",glyph:"tree"},
+ {id:"f5",name:"The Stile",type:"Crossing",min:1,x:380,y:300,ref:"OST 005",grid:"ST 316 449",cond:"Worn; fourth step replaced",sur:"R. Okonkwo",date:"2 Apr 2024",note:"The fifth step is the one everyone misses.",glyph:"stile"},
+ {id:"f6",name:"The Pond",type:"Water",min:1,x:480,y:320,ref:"OST 006",grid:"ST 320 443",cond:"Clear; depth 0.8 m at centre",sur:"M. Ferreira",date:"22 May 2024",note:"Spring-fed. The margin is reed on the north side, mud on the south.",glyph:"pond"},
+ {id:"f7",name:"The Milestone",type:"Marker",min:2,x:260,y:220,ref:"OST 007",grid:"ST 313 452",cond:"Legible; 'YORK 12'",sur:"E. Hartley",date:"14 Mar 2024",note:"The numerals are picked out in black. The 2 is a Roman II.",glyph:"milestone"},
+ {id:"f8",name:"The Kissing Gate",type:"Crossing",min:2,x:350,y:140,ref:"OST 008",grid:"ST 317 456",cond:"Free-swinging; latch greased",sur:"R. Okonkwo",date:"9 Jun 2024",note:"Turns clockwise only, by custom.",glyph:"kissing"},
+ {id:"f9",name:"The Mounting Block",type:"Access",min:2,x:120,y:380,ref:"OST 009",grid:"ST 309 441",cond:"Three steps, top worn",sur:"M. Ferreira",date:"9 Jun 2024",note:"For the hunters' horses, before the road was made.",glyph:"mounting"},
+ {id:"f10",name:"The Plaque",type:"Memorial",min:2,x:500,y:120,ref:"OST 010",grid:"ST 322 458",cond:"Bronze; verdigris",sur:"E. Hartley",date:"9 Jun 2024",note:"To the parish surveyor, d. 1931. The society's founding year.",glyph:"plaque"}
+];
+var GLYPHS={
+ bench:"M-5,-1 h10 M-5,-4 h10 M-4,-1 v4 M4,-1 v4 M-5,-4 v1 M5,-4 v1",
+ gatepost:"M-2,-5 h4 v10 h-4 Z M-3,-5 h6 M0,-5 v-2",
+ turning:"M0,-5 a5,5 0 1 1 -0.01,0 M0,-2 a2,2 0 1 1 -0.01,0",
+ tree:"M0,5 v-4 M0,-4 a4.5,4.5 0 1 1 -0.01,0 M-2,5 h4",
+ stile:"M-5,-4 h10 M-5,-1 h10 M-5,2 h10 M-5,-4 v8 M5,-4 v8",
+ pond:"M-6,0 a6,3.5 0 1 1 12,0 a6,3.5 0 1 1 -12,0 M-3,0 q1.5,-1.5 3,0 q1.5,1.5 3,0",
+ milestone:"M-3,-5 h6 v10 h-6 Z M-3,-1 h6 M0,-5 v10",
+ kissing:"M-4,-5 v10 M4,-5 v10 M-4,-4 L4,2 M-4,-4 h8",
+ mounting:"M-5,4 h10 M-5,4 v-3 h7 v-3 h7 M-5,1 h3 M-2,-2 h3",
+ plaque:"M-4,-4 h8 v8 h-8 Z M-2,-2 h4 v4 h-4 Z"
+};
+var level=1, selected=null;
+var gridLayer=document.getElementById("gridLayer");
+var featLayer=document.getElementById("featureLayer");
+var record=document.getElementById("record");
+var featlist=document.getElementById("featlist");
+
+/* build grids for each scale */
+function buildGrid(){
+  var counts=[4,8,16],html="";
+  for(var i=0;i<3;i++){
+    var n=counts[i],step=600/n,stepY=480/n,lines="";
+    for(var k=1;k<n;k++){
+      lines+='<line x1="'+(k*step)+'" y1="0" x2="'+(k*step)+'" y2="480" class="gridline"/>';
+      lines+='<line x1="0" y1="'+(k*stepY)+'" x2="600" y2="'+(k*stepY)+'" class="gridline"/>';
+    }
+    html+='<g data-grid="'+i+'">'+lines+'</g>';
+  }
+  gridLayer.innerHTML=html;
+}
+function buildFeatures(){
+  var html=FEATURES.map(function(f){
+    return '<g class="feature" data-id="'+f.id+'" tabindex="0" role="button" aria-label="'+f.name+'">'+
+      '<circle cx="'+f.x+'" cy="'+f.y+'" r="8" class="dot"/>'+
+      '<path d="'+GLYPHS[f.glyph]+'" class="feat-glyph" transform="translate('+f.x+','+f.y+')"/>'+
+      '<text x="'+f.x+'" y="'+(f.y+20)+'" text-anchor="middle">'+f.name+'</text></g>';
+  }).join("");
+  featLayer.innerHTML=html;
+  featLayer.querySelectorAll(".feature").forEach(function(g){
+    var id=g.getAttribute("data-id");
+    g.addEventListener("click",function(){selectFeature(id);});
+    g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();selectFeature(id);}});
+  });
+}
+function visibleFeatures(){return FEATURES.filter(function(f){return f.min<=level;});}
+function renderLevel(){
+  document.body.classList.remove("zoom0","zoom1","zoom2");
+  document.body.classList.add("zoom"+level);
+  gridLayer.querySelectorAll("[data-grid]").forEach(function(g){
+    g.style.display=(+g.getAttribute("data-grid")===level)?"":"none";
+  });
+  featLayer.querySelectorAll(".feature").forEach(function(g){
+    var f=FEATURES.filter(function(x){return x.id===g.getAttribute("data-id");})[0];
+    g.classList.toggle("hidden",f.min>level);
+  });
+  var labels=["SHEET AT 1:100 · THE PARISH","SHEET AT 1:10 · THE GARDEN","SHEET AT 1:1 · THE HAND"];
+  document.getElementById("levelLabel").textContent=labels[level];
+  document.getElementById("scaleText").textContent=["200 m","20 m","2 m"][level];
+  document.querySelectorAll(".zbtn").forEach(function(b){
+    b.classList.toggle("active",+b.getAttribute("data-level")===level);
+  });
+  renderFeatlist();
+  if(selected){
+    var s=FEATURES.filter(function(x){return x.id===selected;})[0];
+    if(s.min>level){selectFeature(visibleFeatures()[0].id);}else{selectFeature(selected);}
+  }else if(visibleFeatures().length){selectFeature(visibleFeatures()[0].id);}
+}
+function renderFeatlist(){
+  var vis=visibleFeatures();
+  document.getElementById("featCount").textContent=vis.length;
+  featlist.innerHTML="";
+  vis.forEach(function(f){
+    var b=document.createElement("button");
+    b.type="button";
+    b.className=(selected===f.id)?"sel":"";
+    b.innerHTML='<span>'+f.name+'</span><span class="fl-type">'+f.type+'</span>';
+    b.addEventListener("click",function(){selectFeature(f.id);});
+    featlist.appendChild(b);
+  });
+}
+function selectFeature(id){
+  var f=FEATURES.filter(function(x){return x.id===id;})[0];
+  if(!f)return;
+  selected=id;
+  featLayer.querySelectorAll(".feature").forEach(function(g){
+    g.classList.toggle("sel",g.getAttribute("data-id")===id);
+  });
+  record.innerHTML=
+    '<svg class="sketch" width="64" height="64" viewBox="-12 -12 24 24" aria-hidden="true"><circle cx="0" cy="0" r="11" fill="none" stroke="#8a6f4d" stroke-width="1" stroke-dasharray="2 2"/><path d="'+GLYPHS[f.glyph]+'" fill="none" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
+    '<div class="ref">'+f.ref+' &middot; GRID '+f.grid+'</div>'+
+    '<h3>'+f.name+'</h3>'+
+    '<div class="type">'+f.type+'</div>'+
+    '<dl class="rec-grid">'+
+      '<dt>Condition</dt><dd>'+f.cond+'</dd>'+
+      '<dt>Surveyor</dt><dd>'+f.sur+'</dd>'+
+      '<dt>Surveyed</dt><dd>'+f.date+'</dd>'+
+      '<dt>Sheet scale</dt><dd>1:'+[100,10,1][level]+' &middot; '+["parish","garden","hand"][level]+'</dd>'+
+    '</dl>'+
+    '<p class="rec-note">'+f.note+'</p>';
+  renderFeatlist();
+}
+document.querySelectorAll(".zbtn").forEach(function(b){
+  b.addEventListener("click",function(){level=+b.getAttribute("data-level");renderLevel();});
+});
+buildGrid();
+buildFeatures();
+renderLevel();
+
+/* atlas form */
+var noms=[],nomCount=0;
+document.getElementById("atlasForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=document.getElementById("aName").value.trim();
+  var email=document.getElementById("aEmail").value.trim();
+  var type=document.getElementById("aType").value;
+  var grid=document.getElementById("aGrid").value.trim();
+  var notes=document.getElementById("aNotes").value.trim();
+  var msg=document.getElementById("atlasMsg");
+  if(!name||!email||!grid||!notes){msg.innerHTML='<div class="confirm">Every field is required &mdash; the surveyor cannot walk a blank form.</div>';return;}
+  nomCount++;
+  var ref="OST-2026-"+String(nomCount).padStart(3,"0");
+  noms.unshift({ref:ref,name:name,type:type,grid:grid});
+  msg.innerHTML='<div class="confirm">Nomination filed as <b>'+ref+'</b>. The surveyor for '+grid+' will walk it within the month.</div>';
+  var list=document.getElementById("nomlist");
+  list.innerHTML='<div style="letter-spacing:.14em;margin-bottom:4px">NOMINATIONS RECEIVED &middot; '+noms.length+'</div>'+noms.map(function(n){
+    return '<div><b>'+n.ref+'</b> &middot; '+n.type+' at '+n.grid+' &middot; filed by '+n.name+'</div>';
+  }).join("");
+  this.reset();
+});
+})();
+</script>
+</body>
+</html>

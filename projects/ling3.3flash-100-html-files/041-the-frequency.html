@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Frequency — 88.1 FM, Vellmar</title>
+<style>
+:root{
+  --base:#141414; --panel:#1e1e1e; --panel2:#242424; --ink:#f0e9d8; --muted:#8a8578;
+  --accent:#7a9a5c; --accent2:#c98a2d; --red:#b5342c; --line:#2c2c2c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.65;overflow-x:hidden}
+svg{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.mono{font-family:'Courier New',Courier,monospace}
+/* masthead */
+.masthead{border-bottom:2px solid var(--line);background:#101010}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 26px;padding-top:18px;padding-bottom:14px}
+.brand{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:clamp(22px,4vw,34px);letter-spacing:.5px;color:var(--ink)}
+.brand .dot{color:var(--accent)}
+.brand-sub{font-family:'Courier New',monospace;font-size:12px;color:var(--muted);letter-spacing:1px}
+nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+nav a{font-family:'Courier New',monospace;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+nav a:hover{color:var(--accent)}
+/* hero */
+.hero{padding:54px 0 42px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero h1{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:clamp(30px,5vw,52px);line-height:1.08;color:var(--ink)}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{color:var(--muted);font-size:17px;margin:18px 0 26px;max-width:52ch}
+.cta{display:inline-block;background:var(--accent);color:#101010;font-family:'Courier New',monospace;font-weight:bold;font-size:14px;letter-spacing:1px;padding:13px 22px;border-radius:4px;border:1px solid var(--accent)}
+.cta:hover{background:var(--accent2);border-color:var(--accent2);color:#101010}
+.cta.ghost{background:transparent;color:var(--muted);border-color:var(--line);margin-left:10px}
+.cta.ghost:hover{color:var(--accent);border-color:var(--accent)}
+.dial-frame{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 0 60px rgba(122,154,92,.10)}
+.dial-cap{display:flex;justify-content:space-between;font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:1px;margin-top:10px}
+/* sections */
+section{padding:54px 0;border-top:1px solid var(--line)}
+h2{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:clamp(22px,3vw,30px);color:var(--ink);margin-bottom:10px}
+h2 .no{color:var(--accent2);font-family:'Courier New',monospace;font-size:16px;display:block;letter-spacing:2px;margin-bottom:6px}
+.lede{color:var(--muted);max-width:64ch;margin-bottom:28px}
+/* tuner */
+.tuner{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.tuner-controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:18px 0 6px}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1 1 220px;height:6px;background:#0d0d0d;border:1px solid var(--line);border-radius:3px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--accent);border:2px solid #101010;cursor:pointer;box-shadow:0 0 10px rgba(122,154,92,.6)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);border:2px solid #101010;cursor:pointer}
+.btn{font-family:'Courier New',monospace;font-weight:bold;font-size:13px;letter-spacing:1px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:10px 16px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:default}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+.preset{font-family:'Courier New',monospace;font-size:12px;background:#0d0d0d;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:6px 10px;cursor:pointer}
+.preset:hover{color:var(--accent2);border-color:var(--accent2)}
+/* LCD */
+.lcd{background:#0b100b;border:2px solid #2f3a2f;border-radius:10px;color:var(--accent);font-family:'Courier New',monospace;padding:18px 20px;box-shadow:inset 0 0 34px rgba(122,154,92,.14);min-height:196px}
+.lcd.static{color:#c96a5a;box-shadow:inset 0 0 34px rgba(181,52,44,.16)}
+.lcd-top{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid #23301f;padding-bottom:8px;margin-bottom:10px}
+.lcd-freq{font-size:34px;font-weight:bold;letter-spacing:2px}
+.lcd-mhz{font-size:13px;color:#4a6a42}
+.lcd-status{margin-left:auto;font-size:12px;letter-spacing:2px;border:1px solid currentColor;padding:2px 8px;border-radius:3px}
+.lcd-clock{font-size:12px;color:#4a6a42;letter-spacing:1px}
+.lcd.static .lcd-clock{color:#8a4a42}
+.lcd-station{font-size:21px;font-weight:bold;letter-spacing:1px;margin:4px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcd.static .lcd-station{animation:flicker 1.1s steps(2,end) infinite}
+@keyframes flicker{0%,100%{opacity:1}50%{opacity:.55}}
+.lcd-line{font-size:14px;color:#9ab88e;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcd.static .lcd-line{color:#c98a7a}
+.lcd-note{font-size:12px;color:#5f7a55;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcd.static .lcd-note{color:#8a5a52}
+.vu{display:flex;gap:3px;align-items:flex-end;height:52px;margin:12px 0 8px}
+.vu i{flex:1;background:linear-gradient(to top,#3f5a36,var(--accent) 60%,var(--accent2));height:8%;border-radius:2px 2px 0 0;min-width:3px}
+.lcd-signal{font-size:12px;letter-spacing:1px;color:#5f7a55;display:flex;gap:8px;align-items:baseline}
+.lcd-signal b{color:var(--accent)}
+/* schedule */
+.sched-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.sched-cell{background:var(--panel);border:1px solid var(--line);border-left-width:4px;border-radius:4px;padding:8px 8px 9px;font-family:'Courier New',monospace}
+.sched-cell b{display:block;font-size:13px;color:var(--ink);letter-spacing:1px}
+.sched-cell span{display:block;font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sched-cell.now{background:#26301f;border-color:var(--accent)}
+.sched-cell.now b{color:var(--accent)}
+.s0{border-left-color:#7a9a5c}.s1{border-left-color:#c98a2d}.s2{border-left-color:#6e7b85}.s3{border-left-color:#b5342c}.s4{border-left-color:#4a6b5a}.s5{border-left-color:#8a8578}
+.sched-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-family:'Courier New',monospace;font-size:12px;color:var(--muted)}
+.sched-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+/* shows */
+.shows-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.show-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;border-top:4px solid var(--accent)}
+.show-card h3{font-family:Arial,Helvetica,sans-serif;font-size:18px;color:var(--ink);margin-bottom:2px}
+.show-card .time{font-family:'Courier New',monospace;font-size:12px;color:var(--accent2);letter-spacing:1px;margin-bottom:10px}
+.show-card .host{font-size:14px;color:var(--ink);margin-bottom:8px}
+.show-card .host b{color:var(--muted);font-weight:normal;font-family:'Courier New',monospace;font-size:11px;letter-spacing:1px;display:block}
+.show-card p{font-size:14px;color:var(--muted)}
+/* player */
+.player{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.player-left{display:flex;gap:14px;align-items:center;min-width:220px}
+.lamp{width:16px;height:16px;border-radius:50%;background:#3a2020;border:1px solid #5a3030;box-shadow:none;flex:none}
+.lamp.on{background:var(--red);box-shadow:0 0 14px rgba(181,52,44,.9)}
+.player-title{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;color:var(--ink)}
+.player-sub{font-family:'Courier New',monospace;font-size:12px;color:var(--muted);margin-top:2px}
+.player-state{font-family:'Courier New',monospace;font-size:11px;color:var(--accent);letter-spacing:2px;margin-top:4px}
+#playBtn{background:var(--panel2);border:1px solid var(--line);border-radius:50%;width:58px;height:58px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
+#playBtn:hover{border-color:var(--accent)}
+#playBtn svg{width:22px;height:22px;fill:var(--accent)}
+#playBtn .icon-pause{display:none}
+#playBtn.playing .icon-play{display:none}
+#playBtn.playing .icon-pause{display:block}
+.vu-big{flex:1 1 200px;height:64px}
+.vol{display:flex;align-items:center;gap:10px;font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:1px}
+.vol input{flex:0 0 120px}
+.fine{font-size:12px;color:var(--muted);font-style:italic;margin-top:14px}
+/* footer */
+footer{border-top:2px solid var(--line);background:#101010;padding:36px 0 44px;margin-top:20px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{font-family:'Courier New',monospace;font-size:12px;color:var(--accent);letter-spacing:2px;margin-bottom:10px}
+footer p,footer li{font-size:13px;color:var(--muted);line-height:1.8}
+footer ul{list-style:none}
+.colophon{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-family:'Courier New',monospace;font-size:11px;color:#55504a;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:30px;padding-top:38px}
+  .shows-grid{grid-template-columns:repeat(2,1fr)}
+  .sched-grid{grid-template-columns:repeat(4,1fr)}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  nav{margin-left:0;gap:12px}
+  .shows-grid{grid-template-columns:1fr}
+  .sched-grid{grid-template-columns:repeat(3,1fr)}
+  .lcd-freq{font-size:28px}
+  .lcd-station{font-size:17px}
+  footer .wrap{grid-template-columns:1fr}
+  .player{gap:14px}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div>
+      <div class="brand">THE FREQUENCY<span class="dot">.</span></div>
+      <div class="brand-sub">88.1 FM · VELLMAR · 24 HOURS · 250 W FROM GULL HILL</div>
+    </div>
+    <nav>
+      <a href="#dial">The Dial</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#shows">Shows</a>
+      <a href="#listen">Listen</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>One city. One wavelength. <em>No playlists by committee.</em></h1>
+      <p>The Frequency is Vellmar's own radio station. Six shows, twenty-four hours, one transmitter on Gull Hill — and a dial that belongs to you. Turn it until the city comes in clear.</p>
+      <a class="cta" href="#dial">Tune the dial</a>
+      <a class="cta ghost" href="#schedule">See what's on</a>
+    </div>
+    <div class="dial-frame">
+      <div id="heroDial"></div>
+      <div class="dial-cap"><span>RECEIVER NO. 88-1</span><span>NEEDLE AT 88.1 · STATION IDENT</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="dial">
+  <div class="wrap">
+    <h2><span class="no">01 · THE DIAL</span>The interactive tuner</h2>
+    <p class="lede">Drag the tuner across the band, 87.5 to 108.0. When you cross a station the receiver locks on and tells you who is on the air; between stations there is only static. The needle, the display, and the meter all follow your hand.</p>
+    <div class="tuner">
+      <div id="tunerDial"></div>
+      <div class="tuner-controls">
+        <input type="range" id="tuner" min="87.5" max="108" step="0.1" value="88.1" aria-label="Tuner, 87.5 to 108 megahertz">
+        <button class="btn" id="scanBtn">SCAN ▸</button>
+      </div>
+      <div class="presets" id="presets"></div>
+      <div class="lcd" id="lcd" aria-live="polite">
+        <div class="lcd-top">
+          <span class="lcd-freq" id="lcdFreq">88.1</span><span class="lcd-mhz">MHz</span>
+          <span class="lcd-status" id="lcdStatus">LOCKED</span>
+          <span class="lcd-clock" id="lcdClock">--:--</span>
+        </div>
+        <div class="lcd-station" id="lcdStation">The Frequency</div>
+        <div class="lcd-line" id="lcdShow">The Morning Wire — Ada Kowalczyk</div>
+        <div class="lcd-note" id="lcdText">One city, one wavelength.</div>
+        <div class="vu" id="vu" aria-hidden="true"></div>
+        <div class="lcd-signal">SIGNAL <b id="signalBars">▮▮▮▮▮</b> <span id="signalPct">100%</span> · <span id="signalHz">88.100 MHz</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="wrap">
+    <h2><span class="no">02 · THE SCHEDULE</span>Twenty-four hours, six shows</h2>
+    <p class="lede">Monday to Sunday the same six shows hold the band. The city keeps its own hours; the transmitter never sleeps. The highlighted cell is your local time right now.</p>
+    <div class="sched-grid" id="scheduleGrid"></div>
+    <div class="sched-legend" id="schedLegend"></div>
+  </div>
+</section>
+
+<section id="shows">
+  <div class="wrap">
+    <h2><span class="no">03 · THE SHOWS</span>Six voices, one city</h2>
+    <p class="lede">No playlist meetings, no research panels. Six hosts who live here, on the air from 14 Ropery Lane.</p>
+    <div class="shows-grid" id="showsGrid"></div>
+  </div>
+</section>
+
+<section id="listen">
+  <div class="wrap">
+    <h2><span class="no">04 · LISTEN</span>The demonstration receiver</h2>
+    <p class="lede">A receiver, not a stream. The meter below responds to the tuner above and to the volume control — no audio is transmitted or played, and that is the honest way to listen on a page.</p>
+    <div class="player">
+      <div class="player-left">
+        <div class="lamp on" id="lamp"></div>
+        <div>
+          <div class="player-title" id="playerTitle">The Frequency</div>
+          <div class="player-sub" id="playerSub">88.1 FM · Vellmar</div>
+          <div class="player-state" id="playerState">ON AIR — DEMO</div>
+        </div>
+      </div>
+      <button id="playBtn" class="playing" aria-label="Play or pause the demonstration receiver">
+        <svg class="icon-play" viewBox="0 0 24 24"><path d="M6 3l16 9-16 9z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>
+      </button>
+      <div class="vu vu-big" id="vu2" aria-hidden="true"></div>
+      <label class="vol">VOLUME <input type="range" id="vol" min="0" max="100" value="70" aria-label="Volume"></label>
+    </div>
+    <p class="fine">The Frequency is a work of fiction. Any resemblance to a real station on 88.1 is a compliment.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>THE FREQUENCY</h4>
+      <p>14 Ropery Lane, Vellmar VL1 4QD<br>Studios open 10:00–18:00, weekdays<br>Transmitter: Gull Hill, 88.1 MHz, 250 W<br>Ofcom licence 88-1-2019 · EIRP 1.2 kW</p>
+    </div>
+    <div>
+      <h4>FREQUENCIES</h4>
+      <ul>
+        <li>88.1 — The Frequency</li>
+        <li>90.3 — Cedar &amp; Pine</li>
+        <li>93.7 — Mercy Hospital Radio</li>
+        <li>97.1 — The Long Wave</li>
+        <li>101.5 — Harbour Radio</li>
+        <li>104.9 — The Vinyl Hour</li>
+        <li>106.2 — The University</li>
+      </ul>
+    </div>
+    <div>
+      <h4>STUDIO LINE</h4>
+      <ul>
+        <li>Requests: 01632 960 881</li>
+        <li>Text the night desk: 88110</li>
+        <li>Letters: The Frequency, PO Box 88</li>
+        <li>Email: studio@frequency.fm (fictional)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="colophon">
+      <span>© 2026 The Frequency, Vellmar. Printed on no paper at all.</span>
+      <span>SET IN ARIAL BOLD &amp; COURIER NEW · DIAL DRAWN IN INLINE SVG</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var stations=[
+  {f:88.1,name:"The Frequency",tag:"One city, one wavelength.",note:"Vellmar's own station. Six shows, twenty-four hours, one transmitter on Gull Hill."},
+  {f:90.3,name:"Cedar & Pine",tag:"Two guitars and a porch in the valley.",note:"The Halloran Brothers play folk from the valley, live from a porch in Cedar."},
+  {f:93.7,name:"Mercy Hospital Radio",tag:"Request hour for the wards.",note:"Patience Adeyemi reads requests from the wards of St. Mercy's, nine till nine."},
+  {f:97.1,name:"The Long Wave",tag:"One side of a record, after dark.",note:"Sable Moreau plays jazz from original pressings, ten until two."},
+  {f:101.5,name:"Harbour Radio",tag:"Tides, gales, and the last ferry.",note:"The Coastguard reads the shipping forecast every three hours, on the hour."},
+  {f:104.9,name:"The Vinyl Hour",tag:"Forty-five minutes of the good pressing.",note:"Dion 'Dusty' Ellis spins soul 45s from a collection of nine thousand records."},
+  {f:106.2,name:"The University",tag:"Debate night, every night.",note:"The students of Vellmar University argue about everything, on air, nightly."}
+];
+var shows=[
+  {name:"The Weather Line",host:"The Met Desk",start:0,end:6,short:"WX",desc:"Shipping forecast, tide tables, and the roads before dawn. The Met Desk reads it straight, with no music underneath."},
+  {name:"The Morning Wire",host:"Ada Kowalczyk",start:6,end:9,short:"MW",desc:"News, weather, and the first ferry. Ada Kowalczyk reads the city awake in ninety minutes, with the papers at ten past."},
+  {name:"The Conservatory",host:"Emil Brandt",start:9,end:12,short:"CON",desc:"One piece of classical music at a time, with the story behind it. Emil Brandt broadcasts from the conservatory on Ropery Lane."},
+  {name:"The Long Lunch",host:"Des Okafor",start:12,end:16,short:"LL",desc:"One album side, no skips, plus your requests. Des Okafor takes the phone calls himself, even the difficult ones."},
+  {name:"Rootwire",host:"Cecil 'Cee' Anderson",start:16,end:21,short:"RW",desc:"Roots, reggae, and the last tram home. Cee Anderson keeps the bass line honest and the dedications longer than they need to be."},
+  {name:"The Night Desk",host:"Marisol Vega",start:21,end:24,short:"ND",desc:"Overnight talk for the city that can't sleep. Marisol Vega takes the calls, no scripts, until the weather line takes over."}
+];
+function showForHour(h){
+  for(var i=0;i<shows.length;i++){if(h>=shows[i].start&&h<shows[i].end)return shows[i];}
+  return shows[shows.length-1];
+}
+/* ---------- dial SVG ---------- */
+function dialSVG(id,needleFreq,glow){
+  var W=900,H=200,x0=70,x1=830,y=118,min=87.5,max=108;
+  function X(f){return x0+(f-min)/(max-min)*(x1-x0);}
+  var s='<svg id="'+id+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Radio dial from 87.5 to 108 megahertz" style="width:100%;height:auto;display:block'+(glow?';filter:drop-shadow(0 0 20px rgba(122,154,92,.35))':'')+'">';
+  s+='<rect x="3" y="3" width="'+(W-6)+'" height="'+(H-6)+'" rx="16" fill="#1e1e1e" stroke="#2c2c2c" stroke-width="2"/>';
+  s+='<rect x="'+x0+'" y="'+(y-16)+'" width="'+(x1-x0)+'" height="32" rx="8" fill="#0d0d0d" stroke="#333"/>';
+  var i,f,x,major;
+  for(i=0;i<=41;i++){
+    f=87.5+i*0.5;x=X(f);major=(f%2===0);
+    s+='<line x1="'+x+'" y1="'+(y+(major?-16:-8))+'" x2="'+x+'" y2="'+(y+(major?16:8))+'" stroke="'+(major?'#8a8578':'#3a3a3a')+'" stroke-width="'+(major?2:1)+'"/>';
+    if(major){s+='<text x="'+x+'" y="'+(y-26)+'" fill="#8a8578" font-family="Courier New,monospace" font-size="13" text-anchor="middle">'+f.toFixed(0)+'</text>';}
+  }
+  s+='<text x="'+x0+'" y="'+(y-26)+'" fill="#c98a2d" font-family="Courier New,monospace" font-size="12" text-anchor="middle">87.5</text>';
+  stations.forEach(function(st){
+    var sx=X(st.f);
+    s+='<path d="M'+sx+' '+(y+22)+' l-6 10 h12 z" fill="#c98a2d"/>';
+    s+='<text x="'+sx+'" y="'+(y+46)+'" fill="#c98a2d" font-family="Courier New,monospace" font-size="11" text-anchor="middle">'+st.f.toFixed(1)+'</text>';
+  });
+  s+='<text x="'+x0+'" y="'+(H-12)+'" fill="#8a8578" font-family="Courier New,monospace" font-size="12">FM BAND</text>';
+  s+='<text x="'+x1+'" y="'+(H-12)+'" fill="#8a8578" font-family="Courier New,monospace" font-size="12" text-anchor="end">MHz · 250 W · GULL HILL TRANSMITTER</text>';
+  var nx=X(needleFreq);
+  s+='<g id="'+id+'-needle" style="transform:translateX('+nx+'px);transition:transform .12s linear"><line x1="0" y1="'+(y-34)+'" x2="0" y2="'+(y+34)+'" stroke="#f0e9d8" stroke-width="3"/><path d="M0 '+(y-46)+' l-7 -12 h14 z" fill="#b5342c"/></g>';
+  s+='</svg>';
+  return s;
+}
+$('#heroDial').innerHTML=dialSVG('heroDialSvg',88.1,true);
+$('#tunerDial').innerHTML=dialSVG('tunerDialSvg',88.1,false);
+/* ---------- state ---------- */
+var freq=88.1,playing=true,vol=0.7,scanning=false;
+var slider=$('#tuner');
+var vu=$('#vu'),vu2=$('#vu2'),bars=[],bars2=[];
+function buildVU(el,arr){for(var i=0;i<18;i++){var b=document.createElement('i');el.appendChild(b);arr.push(b);}}
+buildVU(vu,bars);buildVU(vu2,bars2);
+function nearest(f){var best=null,bd=99;stations.forEach(function(s){var d=Math.abs(s.f-f);if(d<bd){bd=d;best=s;}});return{st:best,d:bd};}
+function lockAt(f){var n=nearest(f);return n.d<0.15?n.st:null;}
+/* ---------- presets ---------- */
+var presets=$('#presets');
+stations.forEach(function(st){
+  var b=document.createElement('button');b.className='preset';b.textContent=st.f.toFixed(1)+' '+st.name;
+  b.addEventListener('click',function(){setFreq(st.f);});
+  presets.appendChild(b);
+});
+/* ---------- schedule ---------- */
+var grid=$('#scheduleGrid'),now=new Date().getHours(),legend=$('#schedLegend');
+for(var h=0;h<24;h++){
+  var sh=showForHour(h),idx=shows.indexOf(sh);
+  var d=document.createElement('div');
+  d.className='sched-cell s'+idx+(h===now?' now':'');
+  d.innerHTML='<b>'+String(h).padStart(2,'0')+':00</b><span>'+sh.short+' · '+sh.name+'</span>';
+  d.title=sh.name+' — '+sh.host;
+  grid.appendChild(d);
+}
+shows.forEach(function(sh,i){
+  var l=document.createElement('span');l.innerHTML='<i class="s'+i+'" style="background:inherit"></i>'+sh.name+' ('+String(sh.start).padStart(2,'0')+'–'+String(sh.end).padStart(2,'0')+')';
+  l.style.color='#8a8578';
+  legend.appendChild(l);
+});
+/* ---------- show cards ---------- */
+var sg=$('#showsGrid');
+shows.forEach(function(sh){
+  var c=document.createElement('article');c.className='show-card';
+  c.innerHTML='<h3>'+sh.name+'</h3><div class="time">'+String(sh.start).padStart(2,'0')+':00 – '+String(sh.end).padStart(2,'0')+':00 DAILY</div><div class="host"><b>HOST</b>'+sh.host+'</div><p>'+sh.desc+'</p>';
+  sg.appendChild(c);
+});
+/* ---------- LCD ---------- */
+var lcd=$('#lcd'),lcdFreq=$('#lcdFreq'),lcdStatus=$('#lcdStatus'),lcdStation=$('#lcdStation'),lcdShow=$('#lcdShow'),lcdText=$('#lcdText'),lcdClock=$('#lcdClock'),signalBars=$('#signalBars'),signalPct=$('#signalPct'),signalHz=$('#signalHz');
+var needle=$('#tunerDialSvg-needle');
+function updateLCD(){
+  var st=lockAt(freq),n=nearest(freq);
+  lcdFreq.textContent=freq.toFixed(1);
+  signalHz.textContent=freq.toFixed(3)+' MHz';
+  var strength=Math.max(0,Math.round(100-n.d*220));
+  var filled=Math.round(strength/20);
+  signalBars.textContent='▮'.repeat(filled)+'▯'.repeat(5-filled);
+  signalPct.textContent=strength+'%';
+  if(st){
+    lcd.classList.remove('static');
+    lcdStatus.textContent='LOCKED';
+    lcdStation.textContent=st.name;
+    if(st.f===88.1){
+      var cur=showForHour(new Date().getHours());
+      lcdShow.textContent=cur.name+' — '+cur.host;
+      lcdText.textContent='The Frequency · Vellmar · 88.1 FM';
+    }else{
+      lcdShow.textContent=st.tag;
+      lcdText.textContent=st.note;
+    }
+    $('#playerTitle').textContent=st.name;
+    $('#playerSub').textContent=st.f.toFixed(1)+' FM · '+(st.f===88.1?showForHour(new Date().getHours()).name:st.tag);
+  }else{
+    lcd.classList.add('static');
+    lcdStatus.textContent='NO CARRIER';
+    lcdStation.textContent='· · · STATIC · · ·';
+    lcdShow.textContent='No station at '+freq.toFixed(1)+' MHz';
+    lcdText.textContent='Keep turning. The Frequency is at 88.1.';
+    $('#playerTitle').textContent='Static';
+    $('#playerSub').textContent=freq.toFixed(1)+' MHz · no carrier';
+  }
+}
+function setFreq(f){
+  freq=Math.round(Math.max(87.5,Math.min(108,f))*10)/10;
+  slider.value=freq;
+  var x0=70,x1=830,min=87.5,max=108;
+  var nx=x0+(freq-min)/(max-min)*(x1-x0);
+  needle.style.transform='translateX('+nx+'px)';
+  updateLCD();
+}
+slider.addEventListener('input',function(){setFreq(parseFloat(this.value));});
+/* ---------- scan ---------- */
+var scanBtn=$('#scanBtn');
+scanBtn.addEventListener('click',function(){
+  if(scanning)return;
+  var target=null;
+  for(var i=0;i<stations.length;i++){if(stations[i].f>freq+0.2){target=stations[i].f;break;}}
+  if(target===null)target=88.1;
+  scanning=true;scanBtn.textContent='SCANNING…';scanBtn.disabled=true;
+  var step=freq<target?0.1:-0.1;
+  var iv=setInterval(function(){
+    freq=Math.round((freq+step)*10)/10;
+    if((step>0&&freq>=target)||(step<0&&freq<=target)){freq=target;clearInterval(iv);scanning=false;scanBtn.textContent='SCAN ▸';scanBtn.disabled=false;}
+    setFreq(freq);
+  },30);
+});
+/* ---------- player ---------- */
+var playBtn=$('#playBtn'),lamp=$('#lamp'),playerState=$('#playerState'),volSlider=$('#vol');
+playBtn.addEventListener('click',function(){
+  playing=!playing;
+  playBtn.classList.toggle('playing',playing);
+  lamp.classList.toggle('on',playing);
+  playerState.textContent=playing?'ON AIR — DEMO':'PAUSED';
+});
+volSlider.addEventListener('input',function(){vol=this.value/100;});
+/* ---------- meters & clock ---------- */
+setInterval(function(){
+  var t=Date.now()/1000,locked=!!lockAt(freq);
+  function tick(arr){
+    for(var i=0;i<arr.length;i++){
+      var h;
+      if(!playing){h=5+Math.random()*4;}
+      else if(locked){h=26+20*Math.sin(t*2+i*0.55)+Math.random()*16+vol*26;}
+      else{h=4+Math.random()*90;}
+      arr[i].style.height=Math.max(4,Math.min(100,h))+'%';
+    }
+  }
+  tick(bars);tick(bars2);
+},90);
+setInterval(function(){
+  var d=new Date();
+  lcdClock.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0');
+},1000);
+setFreq(88.1);
+})();
+</script>
+</body>
+</html>

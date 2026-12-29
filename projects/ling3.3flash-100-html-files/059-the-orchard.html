@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Orchard — A Cider Producer's Harvest Log</title>
+<style>
+:root{--paper:#f0e9d8;--panel:#e6ddc8;--ink:#1a1a1a;--muted:#6e7b85;--green:#4a6b3a;--red:#b5342c;--line:#cfc4a6;--amber:#c98a2d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.6}
+.mono{font-family:'Courier New',Courier,monospace}
+a{color:var(--green)}
+.masthead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:3px double var(--ink);background:var(--paper);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;background:var(--green);color:var(--paper);flex:none}
+.brand h1{font-size:20px;line-height:1.1}
+.brand .tagline{font-size:11px;color:var(--muted);font-family:'Courier New',monospace;letter-spacing:.04em}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{font-family:'Courier New',monospace;font-size:12px;text-decoration:none;padding:6px 9px;border:1px solid transparent;color:var(--ink)}
+nav a:hover{border-color:var(--ink);background:var(--panel)}
+.hero{max-width:1180px;margin:0 auto;padding:38px 20px 8px}
+.hero .rule{width:64px;height:4px;background:var(--red);margin:0 0 16px}
+.hero h2{font-size:clamp(28px,4.6vw,46px);line-height:1.08;margin-bottom:12px;max-width:22ch}
+.hero p{color:#333;max-width:64ch;margin-bottom:20px}
+.mapwrap{border:1.5px solid var(--ink);background:#f8f3e3;padding:6px;max-width:1180px;margin:0 auto}
+.mapwrap svg{width:100%;height:auto;display:block}
+section{max-width:1180px;margin:0 auto;padding:36px 20px;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.sec-num{font-family:'Courier New',monospace;color:var(--red);font-size:13px;font-weight:bold}
+section h3{font-size:25px}
+section .sub{color:var(--muted);font-size:14px;margin-bottom:20px;max-width:76ch}
+.tablewrap{overflow-x:auto;border:1.5px solid var(--ink);background:#f8f3e3}
+table{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-size:13px}
+thead th{background:var(--green);color:var(--paper);text-align:left;padding:8px 10px;font-size:11px;letter-spacing:.08em}
+tbody td{padding:7px 10px;border-bottom:1px solid #e0d7bd}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--panel)}
+tbody tr.sel{background:#dce4d2;box-shadow:inset 3px 0 0 var(--green)}
+td.num,th.num{text-align:right;white-space:nowrap}
+.pbar{height:9px;background:var(--paper);border:1px solid var(--line);position:relative;min-width:90px}
+.pbar i{position:absolute;left:0;top:0;bottom:0;background:var(--green);display:block}
+.harvest{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;align-items:start}
+.pickform{background:var(--panel);border:1.5px solid var(--ink);padding:18px;position:relative}
+.pickform:before{content:"PICKING TICKET";position:absolute;top:-9px;left:14px;background:var(--paper);padding:0 8px;font-family:'Courier New',monospace;font-size:10px;letter-spacing:.14em;color:var(--red);font-weight:bold}
+.pickform form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select{font-family:'Courier New',monospace;font-size:13px;padding:8px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);width:100%}
+.field input:focus,.field select:focus{outline:2px solid var(--green);outline-offset:1px}
+.field.wide{grid-column:1/-1}
+.field .ro{background:var(--paper);border:1.5px dashed var(--line);padding:8px;font-family:'Courier New',monospace;font-size:13px;color:var(--muted)}
+.btn{font-family:'Courier New',monospace;font-size:13px;font-weight:bold;padding:9px 14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--green);border-color:var(--green);color:var(--paper)}
+.btn.primary:hover{background:var(--ink);border-color:var(--ink)}
+.status{font-family:'Courier New',monospace;font-size:12px;padding:8px 10px;border-left:4px solid var(--green);background:#e2e8dc;color:var(--green);grid-column:1/-1}
+.status.bad{border-color:var(--red);background:#f0ddd9;color:var(--red)}
+.presshead{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;background:var(--panel);border:1.5px solid var(--ink);padding:12px 14px;margin-bottom:14px}
+.presshead .pt{font-size:18px}
+.presshead .pn{font-family:'Courier New',monospace;font-size:13px;font-weight:bold;color:var(--red)}
+.cellar{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cask{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--amber);padding:16px}
+.cask h4{font-size:17px}
+.cask .cv{font-family:'Courier New',monospace;font-size:11px;color:var(--red);margin:2px 0 8px}
+.cask p{font-size:13px;color:#333}
+.cask .cm{font-family:'Courier New',monospace;font-size:11px;margin-top:8px;color:var(--muted)}
+footer{border-top:3px double var(--ink);margin-top:40px;padding:24px 20px 40px;max-width:1180px;margin-left:auto;margin-right:auto;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer .colophon{font-family:'Courier New',monospace;font-size:11px}
+@media (max-width:900px){.harvest{grid-template-columns:1fr}.cellar{grid-template-columns:1fr}}
+@media (max-width:560px){table{font-size:11px}thead th,tbody td{padding:5px 6px}section{padding:28px 14px}.hero{padding:28px 14px 6px}.mapwrap{margin:0 14px}.pickform form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brand">
+    <div class="brand-mark">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="7" fill="#f0e9d8"/><path d="M12 7 Q12 3 15 2" fill="none" stroke="#f0e9d8" stroke-width="2"/><path d="M12 7 Q9 5 8 6" fill="none" stroke="#f0e9d8" stroke-width="1.5"/><circle cx="9.5" cy="13" r="1.2" fill="#b5342c"/><circle cx="14.5" cy="13" r="1.2" fill="#b5342c"/></svg>
+    </div>
+    <div>
+      <h1>The Orchard</h1>
+      <div class="tagline">A cider producer's harvest log · North Field · Est. 2005</div>
+    </div>
+  </div>
+  <nav>
+    <a href="#orchard">The Orchard</a>
+    <a href="#harvest">The Harvest</a>
+    <a href="#press">The Press</a>
+    <a href="#cellar">The Cellar</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="rule"></div>
+  <h2>The rows, the varieties, the press.</h2>
+  <p>Six rows of cider apples on the north field. Click a tree to select its row, then log a picking. The map shows what's picked and what's left; the press schedule follows the weight.</p>
+</div>
+<div class="mapwrap" id="mapWrap"></div>
+
+<section id="orchard">
+  <div class="sec-head"><span class="sec-num">01</span><h3>The Orchard</h3></div>
+  <p class="sub">The rows, the varieties, and the ages. Eighteen years of cider apples, from a 2005 Michelin to a 2016 Egremont Russet.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Row</th><th>Variety</th><th class="num">Trees</th><th class="num">Planted</th><th class="num">Target</th><th class="num">Picked</th><th>Progress</th><th>Status</th></tr></thead>
+      <tbody id="orchardBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="harvest">
+  <div class="sec-head"><span class="sec-num">02</span><h3>The Harvest</h3></div>
+  <p class="sub">Log a picking against the selected row. The map, the orchard table, and the press schedule all move with the weight.</p>
+  <div class="harvest">
+    <div class="pickform">
+      <form id="pickForm" novalidate>
+        <div class="field wide"><label for="pRow">Row</label><select id="pRow"></select></div>
+        <div class="field wide"><label>Variety</label><div class="ro" id="pVariety">—</div></div>
+        <div class="field"><label for="pWeight">Weight (kg)</label><input type="number" id="pWeight" min="1" step="1" placeholder="45"></div>
+        <div class="field"><label for="pDate">Date</label><input type="date" id="pDate"></div>
+        <div class="field wide"><label for="pPicker">Picker</label><input type="text" id="pPicker" placeholder="E. Calloway" maxlength="30"></div>
+        <div class="field wide" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <button type="submit" class="btn primary">Log picking</button>
+          <div class="status" id="pickStatus">Ready. 2,185 kg on the ground so far.</div>
+        </div>
+      </form>
+    </div>
+    <div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Date</th><th>Row</th><th>Variety</th><th class="num">Weight</th><th>Picker</th><th class="num">Row total</th></tr></thead>
+          <tbody id="logBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="press">
+  <div class="sec-head"><span class="sec-num">03</span><h3>The Press</h3></div>
+  <p class="sub">The press runs Tuesdays and Fridays. A row is ready at 300 kg on the ground; the expected press date is the next press day on or after today.</p>
+  <div class="presshead">
+    <div class="pt">On the ground: <span class="pn" id="pressTotal">2,185 kg</span></div>
+    <div class="mono" style="font-size:12px;color:var(--muted)">Next press: <b id="pressNext" style="color:var(--red)">Tue 29 Dec 2026</b> · 1962 Rack &amp; Sack, 40 L/min</div>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Row</th><th>Variety</th><th class="num">Picked</th><th class="num">Target</th><th>Status</th><th>Expected press</th></tr></thead>
+      <tbody id="pressBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="cellar">
+  <div class="sec-head"><span class="sec-num">04</span><h3>The Cellar</h3></div>
+  <p class="sub">Three batches in the cellar, from the 2026 pressing. The Dabinett is the house pour; the Kingston Black is the one that gets away.</p>
+  <div class="cellar">
+    <div class="cask"><h4>Cask 26-07</h4><div class="cv">DABINETT · PRESSED 14 NOV 2026</div><p>Quaffable, serve at 8°C. Bottled 400, kegged 320. The last of the autumn pressing.</p><div class="cm">720 L · 7.2% vol · SG 1.008</div></div>
+    <div class="cask"><h4>Cask 26-06</h4><div class="cv">KINGSTON BLACK · PRESSED 30 OCT 2026</div><p>Tannic, needs a year in the dark. Twelve bottles only, and they are not for sale.</p><div class="cm">540 L · 7.8% vol · SG 0.996</div></div>
+    <div class="cask"><h4>Cask 26-05</h4><div class="cv">YARLINGTON MILL · PRESSED 16 OCT 2026</div><p>The house pour. Sell first, sell often. The regulars ask for it by the cask number.</p><div class="cm">610 L · 7.0% vol · SG 1.004</div></div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <strong>The Orchard</strong> · North Field, Marlow, Ashbury AB2 7LP<br>
+    Press days Tue &amp; Fri · Cellar door Sat 11:00–16:00 · Grower: H. Veyrines
+  </div>
+  <div class="colophon">Set in Georgia and Courier New · Field map drawn in SVG · © 2026 The Orchard</div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var ROWS=[
+ {id:'A',variety:"Ashmead's Kernel",trees:14,planted:2009,target:560,picked:410},
+ {id:'B',variety:'Dabinett',trees:16,planted:2011,target:640,picked:640},
+ {id:'C',variety:'Kingston Black',trees:12,planted:2014,target:480,picked:180},
+ {id:'D',variety:'Yarlington Mill',trees:15,planted:2008,target:600,picked:355},
+ {id:'E',variety:'Egremont Russet',trees:13,planted:2016,target:520,picked:95},
+ {id:'F',variety:'Michelin',trees:18,planted:2005,target:720,picked:505}
+];
+var LOG=[
+ {date:'2026-12-28',row:1,kg:120,picker:'E. Calloway'},
+ {date:'2026-12-27',row:0,kg:85,picker:'R. Dunlop'},
+ {date:'2026-12-26',row:5,kg:140,picker:'A. Byrne'},
+ {date:'2026-12-24',row:3,kg:60,picker:'M. Okafor'},
+ {date:'2026-12-22',row:1,kg:200,picker:'J. Park'},
+ {date:'2026-12-20',row:0,kg:150,picker:'E. Calloway'}
+];
+var sel=1;
+function $(id){return document.getElementById(id);}
+function pad(n){return String(n).padStart(2,'0');}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function fmt(n){return n.toLocaleString('en-GB');}
+function totalPicked(){return ROWS.reduce(function(a,r){return a+r.picked;},0);}
+function nextPress(){
+  var d=new Date();
+  for(var i=0;i<8;i++){
+    var day=d.getDay();
+    if(day===2||day===5)return new Date(d);
+    d.setDate(d.getDate()+1);
+  }
+  return new Date();
+}
+function fmtDate(d){var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return M[d.getMonth()]+' '+d.getDate()+' '+d.getFullYear();}
+function rowStatus(r){
+  if(r.picked>=r.target)return'PRESSED';
+  if(r.picked>=300)return'READY TO PRESS';
+  return'GROWING';
+}
+function renderMap(){
+  var W=1000,H=640;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Orchard field map with six rows of trees">';
+  s+='<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#f8f3e3"/>';
+  s+='<rect x="0" y="0" width="'+W+'" height="46" fill="#e6ddc8"/>';
+  s+='<text x="20" y="30" font-family="Courier New, monospace" font-size="15" font-weight="bold" fill="#1a1a1a">NORTH FIELD — THE ORCHARD</text>';
+  s+='<text x="'+(W-20)+'" y="30" text-anchor="end" font-family="Courier New, monospace" font-size="11" fill="#6e7b85">6 rows · '+ROWS.reduce(function(a,r){return a+r.trees;},0)+' trees · '+fmt(totalPicked())+' kg picked</text>';
+  var r,i;
+  for(r=0;r<6;r++){
+    var row=ROWS[r];
+    var bandY=64+r*92;
+    var isSel=r===sel;
+    if(isSel){s+='<rect x="10" y="'+(bandY-6)+'" width="'+(W-20)+'" height="86" fill="#4a6b3a" opacity="0.10" stroke="#4a6b3a" stroke-width="1.5"/>';}
+    s+='<text x="20" y="'+(bandY+22)+'" font-family="Courier New, monospace" font-size="15" font-weight="bold" fill="'+(isSel?'#4a6b3a':'#1a1a1a')+'">ROW '+row.id+'</text>';
+    s+='<text x="20" y="'+(bandY+38)+'" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#6e7b85">'+esc(row.variety)+'</text>';
+    s+='<text x="20" y="'+(bandY+52)+'" font-family="Courier New, monospace" font-size="9" fill="#6e7b85">'+row.trees+' trees · '+row.planted+'</text>';
+    var x0=200,x1=950,spacing=(x1-x0)/(row.trees-1);
+    s+='<line x1="'+x0+'" y1="'+(bandY+30)+'" x2="'+x1+'" y2="'+(bandY+30)+'" stroke="#cfc4a6" stroke-width="1.5" stroke-dasharray="4 4"/>';
+    var frac=row.picked/row.target;
+    for(i=0;i<row.trees;i++){
+      (function(i){
+        var tx=x0+i*spacing,ty=bandY+30;
+        var pickedTree=(i+0.5)/row.trees<frac;
+        var g='<g class="tree" data-r="'+r+'" style="cursor:pointer">';
+        g+='<circle cx="'+tx+'" cy="'+ty+'" r="13" fill="'+(pickedTree?'#b5342c':'#4a6b3a')+'" stroke="#1a1a1a" stroke-width="1.5"/>';
+        g+='<circle cx="'+(tx-4)+'" cy="'+(ty-4)+'" r="2" fill="#f0e9d8" opacity="0.7"/>';
+        g+='<circle cx="'+(tx+4)+'" cy="'+(ty+3)+'" r="2" fill="#f0e9d8" opacity="0.7"/>';
+        g+='<rect x="'+(tx-1.5)+'" y="'+(ty+13)+'" width="3" height="7" fill="#4a2d1d"/>';
+        g+='<title>Row '+row.id+' · '+esc(row.variety)+' · tree '+(i+1)+' of '+row.trees+'</title>';
+        g+='</g>';
+        s+=g;
+      })(i);
+    }
+    s+='<rect x="'+x0+'" y="'+(bandY+54)+'" width="'+(x1-x0)+'" height="7" fill="#e6ddc8" stroke="#cfc4a6" stroke-width="1"/>';
+    s+='<rect x="'+x0+'" y="'+(bandY+54)+'" width="'+Math.min(1,frac)*(x1-x0)+'" height="7" fill="#4a6b3a"/>';
+    s+='<text x="'+(x1+8)+'" y="'+(bandY+61)+'" font-family="Courier New, monospace" font-size="10" fill="#1a1a1a">'+fmt(row.picked)+' / '+fmt(row.target)+' kg</text>';
+  }
+  s+='<g transform="translate(880,586)"><rect x="0" y="10" width="70" height="34" fill="#e6ddc8" stroke="#1a1a1a" stroke-width="1.5"/><path d="M-6 10 L35 -8 L76 10 Z" fill="#b5342c" stroke="#1a1a1a" stroke-width="1.5"/><rect x="26" y="24" width="16" height="20" fill="#1a1a1a"/><text x="35" y="58" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#6e7b85">PRESS HOUSE</text></g>';
+  s+='<g transform="translate(30,586)"><line x1="0" y1="20" x2="120" y2="20" stroke="#1a1a1a" stroke-width="2"/><line x1="0" y1="14" x2="0" y2="26" stroke="#1a1a1a" stroke-width="2"/><line x1="120" y1="14" x2="120" y2="26" stroke="#1a1a1a" stroke-width="2"/><text x="60" y="40" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#6e7b85">0 ——— 50 m</text></g>';
+  s+='<g transform="translate(950,560)"><circle cx="0" cy="0" r="16" fill="none" stroke="#1a1a1a" stroke-width="1.5"/><path d="M0 -12 L4 4 L0 0 L-4 4 Z" fill="#b5342c"/><text x="0" y="30" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#6e7b85">N</text></g>';
+  s+='</svg>';
+  $('mapWrap').innerHTML=s;
+  var trees=$('mapWrap').querySelectorAll('.tree');
+  trees.forEach(function(t){t.addEventListener('click',function(){sel=parseInt(t.getAttribute('data-r'),10);renderAll();});});
+}
+function renderOrchard(){
+  var html='';
+  ROWS.forEach(function(row,i){
+    var frac=Math.min(1,row.picked/row.target);
+    html+='<tr data-i="'+i+'" class="'+(i===sel?'sel':'')+'"><td><b>'+row.id+'</b></td><td>'+esc(row.variety)+'</td><td class="num">'+row.trees+'</td><td class="num">'+row.planted+'</td><td class="num">'+fmt(row.target)+' kg</td><td class="num">'+fmt(row.picked)+' kg</td><td><div class="pbar"><i style="width:'+(frac*100)+'%"></i></div></td><td>'+rowStatus(row)+'</td></tr>';
+  });
+  $('orchardBody').innerHTML=html;
+  var trs=$('orchardBody').querySelectorAll('tr');
+  trs.forEach(function(tr){tr.addEventListener('click',function(){sel=parseInt(tr.getAttribute('data-i'),10);renderAll();});});
+}
+function renderLog(){
+  var html='';
+  LOG.forEach(function(e){
+    var row=ROWS[e.row];
+    html+='<tr><td>'+e.date+'</td><td><b>'+row.id+'</b></td><td>'+esc(row.variety)+'</td><td class="num">'+fmt(e.kg)+' kg</td><td>'+esc(e.picker)+'</td><td class="num">'+fmt(row.picked)+' kg</td></tr>';
+  });
+  if(!LOG.length)html='<tr><td colspan="6">No pickings logged yet.</td></tr>';
+  $('logBody').innerHTML=html;
+}
+function renderPress(){
+  var total=totalPicked(),np=nextPress();
+  $('pressTotal').textContent=fmt(total)+' kg';
+  $('pressNext').textContent=(np.getDay()===2?'Tue ':'Fri ')+fmtDate(np);
+  var html='';
+  ROWS.forEach(function(row){
+    var st=rowStatus(row);
+    var exp='—';
+    if(st!=='GROWING')exp=(np.getDay()===2?'Tue ':'Fri ')+fmtDate(np);
+    if(st==='PRESSED')exp='Pressed — in the cellar';
+    html+='<tr><td><b>'+row.id+'</b></td><td>'+esc(row.variety)+'</td><td class="num">'+fmt(row.picked)+' kg</td><td class="num">'+fmt(row.target)+' kg</td><td>'+st+'</td><td>'+exp+'</td></tr>';
+  });
+  $('pressBody').innerHTML=html;
+}
+function renderForm(){
+  var selEl=$('pRow');
+  if(selEl.options.length!==ROWS.length){
+    selEl.innerHTML='';
+    ROWS.forEach(function(row,i){var o=document.createElement('option');o.value=i;o.textContent='Row '+row.id+' — '+row.variety;selEl.appendChild(o);});
+  }
+  selEl.value=sel;
+  $('pVariety').textContent=ROWS[sel].variety+' · '+ROWS[sel].trees+' trees · planted '+ROWS[sel].planted;
+}
+function pick(){
+  var row=parseInt($('pRow').value,10),kg=parseFloat($('pWeight').value),date=$('pDate').value,picker=$('pPicker').value.trim();
+  var st=$('pickStatus');
+  if(isNaN(kg)||kg<=0){st.className='status bad';st.textContent='A weight above zero is required — the scale does not take guesses.';return;}
+  if(!date){st.className='status bad';st.textContent='A date is required — the log is kept in order.';return;}
+  if(!picker){st.className='status bad';st.textContent='A picker is required — someone has to sign for the apples.';return;}
+  ROWS[row].picked+=kg;
+  LOG.unshift({date:date,row:row,kg:kg,picker:picker});
+  renderAll();
+  st.className='status';
+  st.textContent='Logged — '+fmt(kg)+' kg of '+ROWS[row].variety+' from Row '+ROWS[row].id+', by '+picker+'. Row total '+fmt(ROWS[row].picked)+' kg; on the ground '+fmt(totalPicked())+' kg.';
+  $('pWeight').value='';
+}
+function renderAll(){renderMap();renderOrchard();renderLog();renderPress();renderForm();}
+$('pRow').addEventListener('change',function(){sel=parseInt($('pRow').value,10);renderAll();});
+$('pickForm').addEventListener('submit',function(e){e.preventDefault();pick();});
+$('pDate').value=todayStr();
+renderAll();
+})();
+</script>
+</body>
+</html>

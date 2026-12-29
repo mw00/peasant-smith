@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Colophon — ling3.3flash, 100 Sites</title>
+<style>
+:root{
+  --paper:#f0e9d8; --panel:#e6ddc8; --ink:#1a1a1a; --muted:#6e7b85;
+  --gold:#c9a227; --rule:#4a4642; --line:#c9bda4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.mono{font-family:'Courier New',Courier,monospace}
+.masthead{border-bottom:3px double var(--rule);padding:16px 0 14px}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.brand{font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.brand small{display:block;font-size:10px;letter-spacing:.2em;color:var(--muted);margin-top:2px}
+nav a{font-family:'Courier New',monospace;font-size:13px;color:var(--rule);text-decoration:none;margin-left:18px;border-bottom:1px solid transparent;padding-bottom:2px}
+nav a:hover{border-bottom-color:var(--gold)}
+.hero{padding:44px 0 32px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.08;font-weight:normal;color:var(--ink)}
+.lede{font-size:18px;color:var(--muted);max-width:46ch;margin:16px 0 24px}
+.cta{display:inline-block;background:var(--gold);color:var(--ink);font-family:'Courier New',monospace;font-size:13px;letter-spacing:.08em;padding:12px 22px;text-decoration:none;border:1px solid var(--gold)}
+.cta:hover{background:var(--rule);border-color:var(--rule);color:var(--paper)}
+.cta.alt{background:transparent;color:var(--rule);border-color:var(--rule);margin-left:10px}
+.herofigure svg{width:100%;height:auto;display:block}
+section{border-top:1px solid var(--line);padding:42px 0}
+h2{font-size:30px;font-weight:normal;color:var(--ink);margin-bottom:6px}
+h2 .no{font-family:'Courier New',monospace;font-size:13px;color:var(--gold);letter-spacing:.18em;display:block;margin-bottom:6px}
+.sub{color:var(--muted);max-width:72ch;margin-bottom:24px}
+.prose p{margin-bottom:14px;max-width:72ch}
+/* index */
+.indexctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+.indexctl input[type=search]{flex:1;min-width:220px;background:#f7f2e6;border:1px solid var(--line);padding:11px 14px;font-family:'Courier New',monospace;font-size:14px;color:var(--ink)}
+.indexctl input[type=search]:focus{outline:2px solid var(--gold);outline-offset:-2px}
+.indexctl select{background:#f7f2e6;border:1px solid var(--line);padding:10px 12px;font-family:'Courier New',monospace;font-size:13px;color:var(--ink)}
+.indexcount{font-family:'Courier New',monospace;font-size:12px;color:var(--muted);letter-spacing:.06em;width:100%}
+.ledger{border:1px solid var(--line);background:var(--panel);max-height:640px;overflow-y:auto}
+.ledger table{width:100%;border-collapse:collapse;font-size:14px}
+.ledger th{position:sticky;top:0;background:var(--rule);color:var(--paper);font-family:'Courier New',monospace;font-size:11px;letter-spacing:.12em;text-align:left;padding:10px 12px;font-weight:normal;z-index:2}
+.ledger td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.ledger td.no{font-family:'Courier New',monospace;font-size:13px;color:var(--gold);width:52px;font-weight:bold}
+.ledger td.tt{font-size:15px}
+.ledger td.gg{font-family:'Courier New',monospace;font-size:12px;color:var(--muted);width:130px}
+.ledger td.ii{font-family:'Courier New',monospace;font-size:12px;color:var(--rule);width:220px}
+.ledger tr a{display:block;text-decoration:none;color:inherit}
+.ledger tbody tr{cursor:pointer}
+.ledger tbody tr:hover td{background:#efe2c8}
+.ledger tbody tr:hover td.tt{color:var(--rule)}
+.ledger .empty td{color:var(--muted);font-style:italic;padding:20px 12px}
+/* rules */
+.rules{counter-reset:rl;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.rule{counter-increment:rl;background:var(--panel);border:1px solid var(--line);padding:20px;position:relative}
+.rule::before{content:counter(rl,decimal-leading-zero);font-family:'Courier New',monospace;font-size:32px;color:var(--gold);display:block;line-height:1;margin-bottom:10px}
+.rule h3{font-size:19px;font-weight:normal;color:var(--ink);margin-bottom:6px}
+.rule p{font-size:14px;color:var(--muted)}
+/* colophon credits */
+.credits{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.credits h3{font-size:19px;font-weight:normal;color:var(--ink);margin-bottom:10px}
+.credits p,.credits li{font-size:14px;color:var(--muted);margin-bottom:8px}
+.credits ul{list-style:none}
+.credits .mono{font-size:12px;color:var(--rule)}
+footer{border-top:3px double var(--rule);margin-top:20px;padding:26px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+footer .mono{font-size:12px}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .credits{grid-template-columns:1fr}
+  .ledger td.ii{display:none}
+  .ledger th.ii{display:none}
+  nav a{margin-left:0;margin-right:16px}
+}
+@media (max-width:560px){
+  .ledger td.gg{display:none}
+  .ledger th.gg{display:none}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Colophon<small>ling3.3flash · 100 sites · one summer</small></div>
+    <nav>
+      <a href="#project">The Project</a>
+      <a href="#index">The Index</a>
+      <a href="#rules">The Rules</a>
+      <a href="#colophon">The Colophon</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>One hundred websites. One summer.</h1>
+      <p class="lede">ling3.3flash is a collection of one hundred hand-built, self-contained websites — no libraries, no images, no external references, one HTML file each. This is the colophon: the index of all one hundred, the rules they were built by, and the credits they were built with.</p>
+      <a class="cta" href="#index">Open the index</a>
+      <a class="cta alt" href="#rules">Read the rules</a>
+    </div>
+    <div class="herofigure" aria-label="The colophon printer's mark">
+      <svg viewBox="0 0 320 340" role="img" aria-label="The colophon">
+        <circle cx="160" cy="150" r="130" fill="none" stroke="#4a4642" stroke-width="2"/>
+        <circle cx="160" cy="150" r="122" fill="none" stroke="#c9a227" stroke-width="1"/>
+        <polygon points="160,40 250,150 160,260 70,150" fill="none" stroke="#4a4642" stroke-width="1.5"/>
+        <polygon points="160,108 166.1,135.2 189.7,120.3 174.8,143.9 202,150 174.8,156.1 189.7,179.7 166.1,164.8 160,192 153.9,164.8 130.3,179.7 145.2,156.1 118,150 145.2,143.9 130.3,120.3 153.9,135.2" fill="#c9a227"/>
+        <path d="M120 250 Q120 220 140 218 L140 200 Q140 192 148 192 Q156 192 156 200 L156 214 L162 214 L162 196 Q162 188 170 188 Q178 188 178 196 L178 214 L184 214 L184 202 Q184 194 192 194 Q200 194 200 202 L200 240 Q200 262 176 262 L144 262 Q120 262 120 250 Z" fill="#4a4642"/>
+        <text x="160" y="72" text-anchor="middle" font-family="Courier New, monospace" font-size="13" letter-spacing="3" fill="#4a4642">LING 3.3 FLASH</text>
+        <text x="160" y="292" text-anchor="middle" font-family="Courier New, monospace" font-size="12" letter-spacing="3" fill="#4a4642">100 SITES · ONE SUMMER</text>
+        <text x="160" y="322" text-anchor="middle" font-family="Courier New, monospace" font-size="11" letter-spacing="4" fill="#c9a227">MMXXVI</text>
+        <line x1="40" y1="12" x2="280" y2="12" stroke="#c9bda4" stroke-width="1"/>
+        <line x1="40" y1="306" x2="280" y2="306" stroke="#c9bda4" stroke-width="1"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<section id="project">
+  <div class="wrap">
+    <h2><span class="no">01 — THE PROJECT</span>The idea, and the rules it was built by</h2>
+    <div class="prose">
+      <p>ling3.3flash is one hundred websites, built by hand, one per day, over one summer. Each is a complete website for a believable brand: a masthead, a hero, two or three substantive sections, a working interaction, and a footer with an address that does not exist but could. Each is a single HTML file. Each is self-contained: all the CSS in one style block, all the JavaScript in one script at the end, all the graphics drawn inline as SVG or CSS, and not one external reference anywhere — no fonts, no images, no libraries, no network.</p>
+      <p>The collection is deliberately varied. One site is a perfumer's desk; the next is a vexillology society; the next is a ghost story told in three lamps. The palettes, the type voices, and the layouts are assigned per site and followed exactly, so that no two neighbours look alike. The index below is the whole collection: one hundred numbers, one hundred titles, one hundred genres, one hundred interactions.</p>
+      <p>Click any row to open the site in a new tab. The links follow the collection's folder structure — each site lives in its own slice of ten, and the index knows where every slice is. Search the ledger by title, number, genre, or interaction; the ledger filters as you type.</p>
+    </div>
+  </div>
+</section>
+
+<section id="index">
+  <div class="wrap">
+    <h2><span class="no">02 — THE INDEX</span>The ledger of all one hundred</h2>
+    <p class="sub">Number, title, genre, interaction. Search filters live; click a row to open the site in a new tab.</p>
+    <div class="indexctl">
+      <input type="search" id="idxSearch" placeholder="Search 100 sites — try “flag”, “037”, “ledger”, “typing”…" aria-label="Search the index">
+      <select id="idxGenre" aria-label="Filter by genre"><option value="all">All genres</option></select>
+      <span class="indexcount" id="idxCount">100 of 100 sites</span>
+    </div>
+    <div class="ledger">
+      <table>
+        <thead><tr>
+          <th>No.</th><th>Title</th><th class="gg">Genre</th><th class="ii">Interaction</th>
+        </tr></thead>
+        <tbody id="idxBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="wrap">
+    <h2><span class="no">03 — THE RULES</span>The five rules of the collection</h2>
+    <p class="sub">Every site was built by the same five rules. They are printed here, in the order they were written, and they are the same rules the colophon was built by.</p>
+    <div class="rules">
+      <div class="rule"><h3>One file, one site</h3><p>Each site is a single HTML file: doctype on line one, one style block in the head, one script at the end of the body, a viewport meta, and a title that is the site's own.</p></div>
+      <div class="rule"><h3>No external references</h3><p>No http, no https, no fetch, no fonts, no images, no libraries, no CDN. Everything the page needs is in the file: the CSS, the JavaScript, the graphics, the copy.</p></div>
+      <div class="rule"><h3>System fonts only</h3><p>Georgia, Times New Roman, Courier New, Arial, Helvetica, Impact, ui-monospace — the fonts that are already on the machine. No web fonts, no font files, no font services.</p></div>
+      <div class="rule"><h3>Real copy, real numbers</h3><p>Names, prices, dates, addresses, menus, schedules, specs. No lorem, no placeholders, no “click here”. Every number on every page is a number somebody could believe.</p></div>
+      <div class="rule"><h3>One working interaction</h3><p>Every site has one interaction that computes or changes something visible: a builder, a selector, a simulator, a ledger, a test. It is not an animation. It is the reason the page exists.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="colophon">
+  <div class="wrap">
+    <h2><span class="no">04 — THE COLOPHON</span>The credits</h2>
+    <div class="credits">
+      <div>
+        <h3>The collection</h3>
+        <p>ling3.3flash — one hundred self-contained websites, built by hand over one summer. The collection is named for the model that built it, and the model is named for nothing in particular, which is the point.</p>
+        <p>Each site is a complete website for a believable brand. The brands are invented. The addresses are invented. The prices are invented. The interactions are real, and the copy is real, and the only thing that is not real is the world the sites describe — which is the same as every other website.</p>
+        <h3 style="margin-top:20px">The rules</h3>
+        <p>Built by the five rules above, and by the shared protocol: doctype on line one, one style block, one script, viewport meta, no external references, minimum six thousand bytes, responsive to 360 pixels, no horizontal overflow.</p>
+      </div>
+      <div>
+        <h3>Set in</h3>
+        <ul>
+          <li>Georgia, for the prose and the headlines.</li>
+          <li>Courier New, for the ledgers, the formulas, the data, and the index you are reading.</li>
+          <li>Arial and Helvetica, where a page needed a sign.</li>
+          <li>Times New Roman and Impact, where a page needed a voice.</li>
+        </ul>
+        <h3 style="margin-top:20px">Drawn in</h3>
+        <ul>
+          <li>Inline SVG, for every graphic on every page.</li>
+          <li>CSS, for every layout, every rule, every shadow.</li>
+          <li>JavaScript, for every interaction, in one IIFE per file.</li>
+        </ul>
+        <p class="mono" style="margin-top:20px">FILE 100 OF 100 · THE COLOPHON · SLICE 10 · 091–100<br>© 2026 ling3.3flash · The index is the site · The site is the index</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>The Colophon · ling3.3flash · 100 sites · one summer · slice 10 of 10</div>
+    <div class="mono">© 2026 ling3.3flash · Set in Georgia and Courier New · No external references were harmed</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var SITES=[
+{n:1,s:"night-ferry-supper-club",t:"The Night Ferry Supper Club",g:"Hospitality",i:"Deck-plan seat selector"},
+{n:2,s:"ash-and-elm-bakery",t:"Ash & Elm",g:"Bakery",i:"Day-part bake list"},
+{n:3,s:"the-portion-club",t:"The Portion Club",g:"Supper club",i:"Seat selection"},
+{n:4,s:"kettle-and-crow",t:"Kettle & Crow",g:"Tea room",i:"Brew stepper"},
+{n:5,s:"la-bruma",t:"La Bruma",g:"Restaurant",i:"Language toggle + mist meter"},
+{n:6,s:"the-salt-line",t:"The Salt Line",g:"Oyster bar",i:"Ledger sort and filter"},
+{n:7,s:"ember-and-rye",t:"Ember & Rye",g:"Whiskey bar",i:"Flavor dial"},
+{n:8,s:"the-proofing-room",t:"The Proofing Room",g:"Bakery",i:"Baker's percentage calculator"},
+{n:9,s:"casa-vento",t:"Casa Vento",g:"Guesthouse",i:"Room picker + wind rose"},
+{n:10,s:"the-last-call",t:"The Last Call",g:"Diner",i:"Order ticket builder"},
+{n:11,s:"umami-field",t:"Umami Field",g:"Forage & dine",i:"Specimen identifier"},
+{n:12,s:"the-brine-tank",t:"The Brine Tank",g:"Pickle bar",i:"Build-a-jar"},
+{n:13,s:"harbour-light-hotel",t:"Harbour Light",g:"Hotel",i:"Floor-plan room selector"},
+{n:14,s:"the-comfort-station",t:"The Comfort Station",g:"Food trucks",i:"Sandwich builder"},
+{n:15,s:"nine-elephants",t:"Nine Elephants",g:"Cooking school",i:"Recipe stepper"},
+{n:16,s:"the-quiet-room",t:"The Quiet Room",g:"Restaurant",i:"Seating preference form"},
+{n:17,s:"salt-and-cinder",t:"Salt & Cinder",g:"Restaurant",i:"Fire timeline"},
+{n:18,s:"the-bottle-department",t:"The Bottle Department",g:"Wine shop",i:"Filterable index"},
+{n:19,s:"cloud-nine-bakery",t:"Cloud Nine",g:"Bakery",i:"Altitude slider"},
+{n:20,s:"the-grain-tavern",t:"The Grain Tavern",g:"Beer hall",i:"Beer flight builder"},
+{n:21,s:"the-midnight-pancake",t:"The Midnight Pancake",g:"Pancake house",i:"Stack builder"},
+{n:22,s:"ferrous-and-fig",t:"Ferrous & Fig",g:"Restaurant",i:"Before/after slider"},
+{n:23,s:"the-tide-table",t:"The Tide Table",g:"Seafood shack",i:"Tide clock"},
+{n:24,s:"the-press-room",t:"The Press Room",g:"Coffee roastery",i:"Roast-level slider"},
+{n:25,s:"the-warm-room",t:"The Warm Room",g:"Soup bar",i:"Temperature slider"},
+{n:26,s:"marginalia",t:"Marginalia",g:"Literary review",i:"Margin-note toggle"},
+{n:27,s:"the-long-now-review",t:"The Long Now Review",g:"Magazine",i:"Era selector"},
+{n:28,s:"the-gutter-zine",t:"The Gutter",g:"Zine",i:"Cut-out coupons"},
+{n:29,s:"errata",t:"Errata",g:"Journal",i:"Correction submit form"},
+{n:30,s:"the-gutter-press",t:"The Gutter Press",g:"Print shop",i:"Type tester"},
+{n:31,s:"the-binding",t:"The Binding",g:"Bookbinding",i:"Binding chooser"},
+{n:32,s:"the-archive-of-small-things",t:"The Archive of Small Things",g:"Museum",i:"Drawer explorer"},
+{n:33,s:"the-rotating-gallery",t:"The Rotating Gallery",g:"Art gallery",i:"Month selector"},
+{n:34,s:"the-union-hall",t:"The Union Hall",g:"Social club",i:"Notice filter"},
+{n:35,s:"the-observatory-review",t:"The Observatory Review",g:"Science journal",i:"Constellation finder"},
+{n:36,s:"the-chapter-house",t:"The Chapter House",g:"Bookstore",i:"Spine browser"},
+{n:37,s:"the-serial",t:"The Serial",g:"Magazine",i:"Day picker"},
+{n:38,s:"the-cut",t:"The Cut",g:"Fashion quarterly",i:"Pattern explorer"},
+{n:39,s:"the-reel",t:"The Reel",g:"Cinema",i:"Week selector + booking"},
+{n:40,s:"the-playhouse",t:"The Playhouse",g:"Theater",i:"Seat picker"},
+{n:41,s:"the-frequency",t:"The Frequency",g:"Radio",i:"Tuner"},
+{n:42,s:"the-groove",t:"The Groove",g:"Record label",i:"Sleeve browser"},
+{n:43,s:"the-darkroom",t:"The Darkroom",g:"Photography",i:"Negative toggle + frame selector"},
+{n:44,s:"the-cartoon",t:"The Cartoon",g:"Newspaper",i:"Day picker + panel zoom"},
+{n:45,s:"the-annual",t:"The Annual",g:"Yearbook",i:"Class year selector"},
+{n:46,s:"the-index",t:"The Index",g:"Reference",i:"A–Z index with live search"},
+{n:47,s:"the-broadside",t:"The Broadside",g:"Newspaper",i:"Story picker"},
+{n:48,s:"the-companion",t:"The Companion",g:"Guidebook",i:"District explorer"},
+{n:49,s:"the-quarterly",t:"The Quarterly",g:"Journal",i:"Reading progress + TOC"},
+{n:50,s:"the-plate",t:"The Plate",g:"Magazine",i:"Plate viewer"},
+{n:51,s:"the-ledger",t:"The Ledger",g:"App",i:"Add entries"},
+{n:52,s:"the-tide-predictor",t:"The Tide Predictor",g:"Tool",i:"Date and station inputs"},
+{n:53,s:"the-shift",t:"The Shift",g:"App",i:"Shift assignment"},
+{n:54,s:"the-cellar",t:"The Cellar",g:"App",i:"Add bottles"},
+{n:55,s:"the-fixture",t:"The Fixture",g:"App",i:"Kanban"},
+{n:56,s:"the-quota",t:"The Quota",g:"App",i:"Log catch"},
+{n:57,s:"the-rota",t:"The Rota",g:"App",i:"Roster builder"},
+{n:58,s:"the-cask",t:"The Cask",g:"App",i:"Batch tracker"},
+{n:59,s:"the-orchard",t:"The Orchard",g:"App",i:"Harvest log"},
+{n:60,s:"the-signal",t:"The Signal",g:"Dashboard",i:"Filter by berth"},
+{n:61,s:"the-counter",t:"The Counter",g:"App",i:"Till builder"},
+{n:62,s:"the-atelier",t:"The Atelier",g:"App",i:"Configurator"},
+{n:63,s:"the-foundry",t:"The Foundry",g:"Tool",i:"Type tester"},
+{n:64,s:"the-grid",t:"The Grid",g:"Dashboard",i:"Dock explorer"},
+{n:65,s:"the-press",t:"The Press",g:"App",i:"Job board"},
+{n:66,s:"the-survey",t:"The Survey",g:"Tool",i:"Plat explorer"},
+{n:67,s:"the-hive",t:"The Hive",g:"App",i:"Hive selector"},
+{n:68,s:"the-chandlery",t:"The Chandlery",g:"Shop",i:"Rope calculator"},
+{n:69,s:"the-timber",t:"The Timber",g:"App",i:"Log tracker"},
+{n:70,s:"the-kiln",t:"The Kiln",g:"App",i:"Firing scheduler"},
+{n:71,s:"the-loom",t:"The Loom",g:"Tool",i:"Weave draft editor"},
+{n:72,s:"the-archive",t:"The Archive",g:"App",i:"Year slider + album viewer"},
+{n:73,s:"the-market",t:"The Market",g:"App",i:"Stall map"},
+{n:74,s:"the-dispensary",t:"The Dispensary",g:"App",i:"Prescription log"},
+{n:75,s:"the-switchboard",t:"The Switchboard",g:"Museum",i:"Patch bay"},
+{n:76,s:"the-society",t:"The Society for the Preservation of Endangered Sounds",g:"Society",i:"Sound browser"},
+{n:77,s:"the-watch",t:"The Watch",g:"Station",i:"Colony counter"},
+{n:78,s:"the-guild",t:"The Guild of Urban Foragers",g:"Guild",i:"Forager's checklist"},
+{n:79,s:"the-repairs",t:"The Repair Café",g:"Community",i:"Repair queue"},
+{n:80,s:"the-syndicate",t:"The Syndicate",g:"League",i:"Round simulator"},
+{n:81,s:"the-confraternity",t:"The Confraternity of the Night Train",g:"Society",i:"Route explorer"},
+{n:82,s:"the-ordnance",t:"The Ordnance Survey of Small Things",g:"Society",i:"Map explorer"},
+{n:83,s:"the-cryptozoology",t:"The Cryptozoology Field Unit",g:"Research",i:"Case browser"},
+{n:84,s:"the-mycology",t:"The Mycology Society",g:"Society",i:"Species identifier"},
+{n:85,s:"the-lighthouse",t:"The Lighthouse Keepers' Association",g:"Association",i:"Light character selector"},
+{n:86,s:"the-ferry",t:"The Ferry Commission",g:"Commission",i:"Crossing booker"},
+{n:87,s:"the-orbital",t:"The Orbital Debris Tracking Station",g:"Station",i:"Tracker"},
+{n:88,s:"the-array",t:"The Radio Telescope Array",g:"Observatory",i:"Array configurator"},
+{n:89,s:"the-seed",t:"The Seed Library",g:"Library",i:"Seed browser"},
+{n:90,s:"the-letterpress",t:"The Letterpress Union",g:"Union",i:"Notice filter + specimen tester"},
+{n:91,s:"the-organ",t:"The Organ",g:"Atelier",i:"Accord builder"},
+{n:92,s:"the-flag",t:"The Flag Institute",g:"Institute",i:"Flag browser + design tool"},
+{n:93,s:"the-chronicle",t:"The Chronicle of the Last Block",g:"Story",i:"Chapter navigator"},
+{n:94,s:"the-signal-man",t:"The Signalman",g:"Story",i:"Lamp selector"},
+{n:95,s:"the-arg",t:"The Arg",g:"Mystery",i:"Evidence board"},
+{n:96,s:"the-expedition",t:"The Expedition",g:"Story",i:"Day-by-day log navigator"},
+{n:97,s:"the-competitive",t:"The Competitive Eating League",g:"League",i:"Bracket simulator"},
+{n:98,s:"the-watch",t:"The Night Watch",g:"Museum",i:"Incident log"},
+{n:99,s:"the-syndicate",t:"The Syndicate of the Last Typewriter",g:"Society",i:"Machine browser + typing test"},
+{n:100,s:"the-colophon",t:"The Colophon",g:"Index",i:"Full index ledger"}
+];
+function $(s){return document.querySelector(s)}
+function pad3(n){return (n<10?'00':n<100?'0':'')+n}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+var here=location.pathname;
+var treeLayout=/\/s\d{2}\//.test(here);
+function sliceDir(n){var s=Math.ceil(n/10);return 's'+(s<10?'0':'')+s}
+function hrefFor(site){
+  var f=pad3(site.n)+'-'+site.s+'.html';
+  if(treeLayout)return '../'+sliceDir(site.n)+'/'+f;
+  return f;
+}
+var genres=[];
+SITES.forEach(function(s){if(genres.indexOf(s.g)===-1)genres.push(s.g)});
+genres.sort();
+function renderGenreSelect(){
+  var sel=$('#idxGenre'),html='<option value="all">All genres</option>',i;
+  for(i=0;i<genres.length;i++){html+='<option value="'+esc(genres[i])+'">'+esc(genres[i])+'</option>'}
+  sel.innerHTML=html;
+}
+function renderIndex(){
+  var q=$('#idxSearch').value.trim().toLowerCase();
+  var g=$('#idxGenre').value;
+  var host=$('#idxBody'),html='',shown=0,i;
+  for(i=0;i<SITES.length;i++){
+    var s=SITES[i];
+    if(g!=='all'&&s.g!==g)continue;
+    if(q){
+      var hay=(pad3(s.n)+' '+s.t+' '+s.g+' '+s.i).toLowerCase();
+      if(hay.indexOf(q)===-1)continue;
+    }
+    shown++;
+    html+='<tr><td class="no">'+pad3(s.n)+'</td><td class="tt"><a href="'+esc(hrefFor(s))+'" target="_blank" rel="noopener">'+esc(s.t)+'</a></td><td class="gg">'+esc(s.g)+'</td><td class="ii">'+esc(s.i)+'</td></tr>';
+  }
+  if(!shown)html='<tr class="empty"><td colspan="4">No sites match. The collection is deep but not infinite.</td></tr>';
+  host.innerHTML=html;
+  $('#idxCount').textContent=shown+' of 100 sites'+(treeLayout?' · linked by slice':' · linked flat');
+}
+$('#idxSearch').addEventListener('input',renderIndex);
+$('#idxGenre').addEventListener('change',renderIndex);
+renderGenreSelect();renderIndex();
+})();
+</script>
+</body>
+</html>

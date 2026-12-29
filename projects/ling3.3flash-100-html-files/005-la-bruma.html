@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Bruma — A Mountain Restaurant in Asturias</title>
+<style>
+:root{
+  --base:#3a4148; --panel:#454d55; --ink:#f0ece2; --muted:#a8b0b6;
+  --accent:#5a6b4f; --wine:#6b2737; --line:rgba(240,236,226,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.col{max-width:640px;margin:0 auto;padding:0 22px}
+.masthead{border-bottom:1px solid var(--line);padding:18px 0}
+.masthead .col{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-size:1.4rem;letter-spacing:.01em}
+.brand em{font-style:normal;color:var(--accent)}
+.brand small{display:block;font-family:Georgia,serif;font-style:italic;font-size:.78rem;color:var(--muted);margin-top:3px}
+.mast-right{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+nav{display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem}
+nav a{border-bottom:1px solid transparent;padding:2px 0}
+nav a:hover{border-color:var(--accent);color:var(--accent)}
+.lang{display:flex;border:1px solid var(--line)}
+.lang button{background:transparent;border:0;color:var(--muted);font-family:Georgia,serif;font-size:.78rem;padding:6px 12px;cursor:pointer}
+.lang button.active{background:var(--accent);color:var(--ink)}
+.hero{padding:64px 0 40px;text-align:center}
+.kicker{font-family:Georgia,serif;font-style:italic;font-size:.86rem;color:var(--accent);margin-bottom:16px;letter-spacing:.02em}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.08;font-weight:normal}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:normal;margin-bottom:10px}
+.mist-svg{display:block;width:100%;height:56px;overflow:visible;margin:22px 0}
+.mist-layer{animation:drift 18s ease-in-out infinite alternate}
+.l2{animation-duration:26s;animation-delay:-6s}
+.l3{animation-duration:34s;animation-delay:-12s}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-48px)}}
+.hero .sub{color:var(--muted);margin:6px 0 26px;font-size:1.06rem}
+.cta{display:inline-block;background:var(--accent);color:var(--ink);font-family:Georgia,serif;font-size:.92rem;padding:14px 30px;border:0;cursor:pointer}
+.cta:hover{background:#4d5c44}
+.mist-panel{display:flex;align-items:center;gap:20px;text-align:left;border:1px solid var(--line);background:var(--panel);padding:18px 20px;margin:34px 0 0}
+.mist-panel .gauge{width:130px;flex:none}
+.mist-panel .gauge svg{display:block;width:100%;height:auto}
+.mist-panel .mp-right b{display:block;font-size:1.6rem;font-weight:normal;color:var(--accent)}
+.mist-panel .mp-right span{font-family:Georgia,serif;font-style:italic;font-size:.78rem;color:var(--muted);text-transform:lowercase}
+.mist-panel .mp-right p{font-size:.92rem;margin-top:8px;color:var(--ink);font-style:italic}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.lede{color:var(--muted);margin-bottom:24px}
+.prose p{margin-bottom:16px;color:#ded9cd}
+.prose p:last-child{margin-bottom:0}
+.menu-block{border:1px solid var(--line);background:var(--panel);padding:26px;margin-bottom:22px}
+.menu-block h3{font-weight:normal;font-size:1.2rem;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.md-course{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.md-course:last-of-type{border-bottom:0}
+.md-label{font-style:italic;color:var(--accent);font-size:.9rem}
+.md-course .dish{font-style:italic}
+.includes{font-size:.84rem;color:var(--muted);font-style:italic;margin-top:14px}
+.ac-row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ac-row:last-child{border-bottom:0}
+.ac-row .price{font-family:Georgia,serif;color:var(--accent);white-space:nowrap}
+.rooms{display:grid;gap:18px}
+.room{border:1px solid var(--line);background:var(--panel);padding:22px}
+.room h3{font-weight:normal;font-size:1.15rem;margin-bottom:8px;color:var(--accent)}
+.room p{color:#ded9cd;font-size:.96rem}
+.route-box{border-left:2px solid var(--accent);padding:4px 0 4px 20px;margin:20px 0}
+.route-box p{color:#ded9cd;margin-bottom:12px}
+form{border:1px solid var(--line);background:var(--panel);padding:26px}
+.field{margin-bottom:16px}
+label{display:block;font-size:.8rem;font-style:italic;color:var(--muted);margin-bottom:6px}
+input,select{width:100%;background:var(--base);border:1px solid var(--line);color:var(--ink);font-family:Georgia,serif;font-size:.95rem;padding:11px 12px}
+input:focus,select:focus{outline:none;border-color:var(--accent)}
+button.cta{width:100%;margin-top:4px}
+.confirm{margin-top:18px;border:1px solid var(--accent);background:var(--panel);padding:20px;display:none}
+.confirm.ok{display:block}
+.confirm h3{font-weight:normal;margin-bottom:8px;color:var(--accent)}
+.confirm p{font-size:.92rem;color:#ded9cd}
+.confirm .ref{font-family:Georgia,serif;font-size:1.3rem;color:var(--wine);letter-spacing:.06em;margin:6px 0}
+footer{border-top:1px solid var(--line);padding:44px 0 54px;color:var(--muted);font-size:.86rem;text-align:center}
+footer p{margin-bottom:6px}
+footer .colophon{margin-top:18px;font-style:italic;font-size:.78rem;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:520px){
+  body{font-size:16px}
+  .mist-panel{flex-direction:column;text-align:center}
+  .md-course{grid-template-columns:1fr;gap:2px}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="col">
+    <div class="brand">La <em>Bruma</em>
+      <small data-i18n="tagline">A mountain restaurant in the Asturias</small>
+    </div>
+    <div class="mast-right">
+      <nav>
+        <a href="#valley" data-i18n="nav_valley">The Valley</a>
+        <a href="#menu" data-i18n="nav_menu">The Menu</a>
+        <a href="#rooms" data-i18n="nav_rooms">The Rooms</a>
+        <a href="#route" data-i18n="nav_route">The Route</a>
+        <a href="#book" data-i18n="nav_book">Book</a>
+      </nav>
+      <div class="lang" id="lang">
+        <button type="button" data-lang="en" class="active">EN</button>
+        <button type="button" data-lang="es">ES</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="col">
+    <p class="kicker" data-i18n="hero_kicker">La Bruma · Asturias · 640 m</p>
+    <h1 data-i18n="hero_h1">The valley is never the same twice.</h1>
+    <svg class="mist-svg" viewBox="0 0 700 70" preserveAspectRatio="none" aria-hidden="true">
+      <g class="mist-layer l1"><path d="M0 38 Q80 18 160 38 T320 38 T480 38 T640 38 T800 38" fill="none" stroke="#f0ece2" stroke-width="1.5" opacity=".25"/></g>
+      <g class="mist-layer l2"><path d="M0 52 Q100 34 200 52 T400 52 T600 52 T800 52" fill="none" stroke="#f0ece2" stroke-width="1.5" opacity=".18"/></g>
+      <g class="mist-layer l3"><path d="M0 64 Q120 48 240 64 T480 64 T720 64 T900 64" fill="none" stroke="#f0ece2" stroke-width="1.5" opacity=".12"/></g>
+    </svg>
+    <p class="sub" data-i18n="hero_sub">A kitchen in the hills above Cangas del Narcea, cooking what the valley grows. Most evenings the mist comes up from the river and the top of the ridge disappears. We cook until it does.</p>
+    <a class="cta" href="#book" data-i18n="hero_cta">Book a table</a>
+
+    <div class="mist-panel">
+      <div class="gauge">
+        <svg viewBox="0 0 200 130" role="img" aria-label="Mist gauge">
+          <path d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="#454d55" stroke-width="12" stroke-linecap="round"/>
+          <path id="mistArc" d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="#5a6b4f" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 251"/>
+          <line id="mistNeedle" x1="100" y1="110" x2="100" y2="42" stroke="#6b2737" stroke-width="3"/>
+          <circle cx="100" cy="110" r="6" fill="#6b2737"/>
+          <text x="20" y="126" font-family="Georgia, serif" font-size="10" fill="#a8b0b6" font-style="italic">0</text>
+          <text x="180" y="126" text-anchor="end" font-family="Georgia, serif" font-size="10" fill="#a8b0b6" font-style="italic">100</text>
+        </svg>
+      </div>
+      <div class="mp-right">
+        <b id="mistPct">40%</b>
+        <span data-i18n="mist_label">mist</span>
+        <p id="mistCopy">The valley is wearing a light coat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="valley">
+  <div class="col">
+    <p class="kicker" data-i18n="valley_kicker">The Valley</p>
+    <h2 data-i18n="valley_h2">Six hundred and forty metres, and a river.</h2>
+    <div class="prose">
+      <p data-i18n="valley_p1">La Bruma sits at 640 metres, on the road between Cangas del Narcea and the braña of Pindal. The valley below is called the Narcea, after the river that cuts it, and the river is the reason we exist: it is cold, it is clean, and it grows trout that taste of the stones they were raised on.</p>
+      <p data-i18n="valley_p2">To the north the land rises into the Muniellos forest, the largest beech wood in Asturias, and to the south the ridge goes up to the Puerto de Pajares. On a clear day you can see the Picos de Europa from the terrace. On most days you cannot see the end of the valley.</p>
+      <p data-i18n="valley_p3">We buy from four farms within eleven kilometres: the dairy at Pindal, the orchard at Villar, the beehives at Tebongo, and the trout from the river itself. The menu is written each morning after the walk to the farms, and it changes when the mist does.</p>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="col">
+    <p class="kicker" data-i18n="menu_kicker">The Menu</p>
+    <h2 data-i18n="menu_h2">Today, written in pencil.</h2>
+    <p class="lede" data-i18n="menu_lede">The menú del día is €28 and it is what the valley gave us this morning. The a la carte list is longer and it is written on the board behind the counter.</p>
+    <div class="menu-block">
+      <h3 data-i18n="md_title">Menú del día — €28</h3>
+      <div class="md-course"><span class="md-label" data-i18n="md_starter">Starter</span><span class="dish" data-i18n="md_s1">Bean soup with chorizo and a raw egg</span></div>
+      <div class="md-course"><span class="md-label" data-i18n="md_main">Main</span><span class="dish" data-i18n="md_m1">Trout from the Narcea, brown butter, hazelnut</span></div>
+      <div class="md-course"><span class="md-label" data-i18n="md_dessert">Dessert</span><span class="dish" data-i18n="md_d1">Rice pudding with cinnamon</span></div>
+      <p class="includes" data-i18n="md_includes">Includes bread and a glass of cider.</p>
+    </div>
+    <div class="menu-block">
+      <h3 data-i18n="ac_title">A la carte</h3>
+      <div class="ac-row"><span data-i18n="ac1">Cure of trout, apple, horseradish</span><span class="price" data-i18n="ac1p">€12</span></div>
+      <div class="ac-row"><span data-i18n="ac2">Warm goat cheese, honey, walnut</span><span class="price" data-i18n="ac2p">€11</span></div>
+      <div class="ac-row"><span data-i18n="ac3">Beef from the braña, potatoes, red wine</span><span class="price" data-i18n="ac3p">€19</span></div>
+      <div class="ac-row"><span data-i18n="ac4">Cured hake, clams, cider</span><span class="price" data-i18n="ac4p">€18</span></div>
+      <div class="ac-row"><span data-i18n="ac5">Cheese from Pindal, quince</span><span class="price" data-i18n="ac5p">€8</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="rooms">
+  <div class="col">
+    <p class="kicker" data-i18n="rooms_kicker">The Rooms</p>
+    <h2 data-i18n="rooms_h2">Two rooms and a terrace.</h2>
+    <div class="rooms">
+      <div class="room"><h3 data-i18n="room1_t">The stone room</h3><p data-i18n="room1_p">The old stable, six tables, a fire that is lit at four and never goes out. The walls are the original stone and the ceiling is low enough that you stop shouting without meaning to.</p></div>
+      <div class="room"><h3 data-i18n="room2_t">The glass room</h3><p data-i18n="room2_p">The newer addition, four tables, a wall of glass that looks over the valley. In the mist it is the best table in the house, because you cannot see the end of the valley and neither can anyone else.</p></div>
+      <div class="room"><h3 data-i18n="room3_t">The terrace</h3><p data-i18n="room3_p">Three tables outside, only when the mist is low and the sun is on the ridge. We open it at noon and close it when the first cloud comes over the Puerto de Pajares.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="route">
+  <div class="col">
+    <p class="kicker" data-i18n="route_kicker">The Route</p>
+    <h2 data-i18n="route_h2">The last two kilometres are single-track.</h2>
+    <div class="route-box">
+      <p data-i18n="route_p1">From Cangas del Narcea, take the AS-216 toward Pindal. La Bruma is 9 kilometres along, on the left, past the turning for the braña. There is a gravel car park for six cars at the door.</p>
+      <p data-i18n="route_p2">The last two kilometres are single-track; if you meet a lorry, reverse to the next passing place. There is no fuel between Cangas and the coast, so come full. The walk from the braña is 4 kilometres and it is the best way to arrive.</p>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="col">
+    <p class="kicker" data-i18n="book_kicker">Book</p>
+    <h2 data-i18n="book_h2">A table for tonight?</h2>
+    <p class="lede" data-i18n="book_lede">We hold twelve tables and no more. Book for tonight and we will try; book for the weekend and we will probably have to say no.</p>
+    <form id="bookForm" novalidate>
+      <div class="field">
+        <label for="bDate" data-i18n="f_date">Date</label>
+        <input type="date" id="bDate" value="2026-12-31">
+      </div>
+      <div class="field">
+        <label for="bParty" data-i18n="f_party">Party</label>
+        <select id="bParty">
+          <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="bName" data-i18n="f_name">Name</label>
+        <input type="text" id="bName" data-i18n-ph="f_name_ph" placeholder="Who is the table for?" autocomplete="name">
+      </div>
+      <button class="cta" type="submit" data-i18n="f_submit">Request a table</button>
+    </form>
+    <div class="confirm" id="bookConfirm" role="status" aria-live="polite"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="col">
+    <p data-i18n="foot_addr">La Bruma, Carretera AS-216, km 9</p>
+    <p data-i18n="foot_town">Cangas del Narcea, Asturias, Spain</p>
+    <p data-i18n="foot_hours">Wednesday – Sunday, 13:00 – 22:00</p>
+    <p data-i18n="foot_closed">Closed Monday and Tuesday</p>
+    <p class="colophon" data-i18n="foot_colophon">© 2026 La Bruma. Set in Georgia. The menu is written in pencil and erased each night.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var I18N = {
+    en: {
+      tagline:'A mountain restaurant in the Asturias',
+      nav_valley:'The Valley', nav_menu:'The Menu', nav_rooms:'The Rooms', nav_route:'The Route', nav_book:'Book',
+      hero_kicker:'La Bruma · Asturias · 640 m',
+      hero_h1:'The valley is never the same twice.',
+      hero_sub:'A kitchen in the hills above Cangas del Narcea, cooking what the valley grows. Most evenings the mist comes up from the river and the top of the ridge disappears. We cook until it does.',
+      hero_cta:'Book a table',
+      mist_label:'mist',
+      mist1:'The valley is wearing a light coat.',
+      mist2:'Mist is filling the lower fields.',
+      mist3:'The river has disappeared.',
+      mist4:'The top of the ridge is gone.',
+      valley_kicker:'The Valley',
+      valley_h2:'Six hundred and forty metres, and a river.',
+      valley_p1:'La Bruma sits at 640 metres, on the road between Cangas del Narcea and the braña of Pindal. The valley below is called the Narcea, after the river that cuts it, and the river is the reason we exist: it is cold, it is clean, and it grows trout that taste of the stones they were raised on.',
+      valley_p2:'To the north the land rises into the Muniellos forest, the largest beech wood in Asturias, and to the south the ridge goes up to the Puerto de Pajares. On a clear day you can see the Picos de Europa from the terrace. On most days you cannot see the end of the valley.',
+      valley_p3:'We buy from four farms within eleven kilometres: the dairy at Pindal, the orchard at Villar, the beehives at Tebongo, and the trout from the river itself. The menu is written each morning after the walk to the farms, and it changes when the mist does.',
+      menu_kicker:'The Menu',
+      menu_h2:'Today, written in pencil.',
+      menu_lede:'The menú del día is €28 and it is what the valley gave us this morning. The a la carte list is longer and it is written on the board behind the counter.',
+      md_title:'Menú del día — €28',
+      md_starter:'Starter', md_main:'Main', md_dessert:'Dessert',
+      md_s1:'Bean soup with chorizo and a raw egg',
+      md_m1:'Trout from the Narcea, brown butter, hazelnut',
+      md_d1:'Rice pudding with cinnamon',
+      md_includes:'Includes bread and a glass of cider.',
+      ac_title:'A la carte',
+      ac1:'Cure of trout, apple, horseradish', ac1p:'€12',
+      ac2:'Warm goat cheese, honey, walnut', ac2p:'€11',
+      ac3:'Beef from the braña, potatoes, red wine', ac3p:'€19',
+      ac4:'Cured hake, clams, cider', ac4p:'€18',
+      ac5:'Cheese from Pindal, quince', ac5p:'€8',
+      rooms_kicker:'The Rooms', rooms_h2:'Two rooms and a terrace.',
+      room1_t:'The stone room', room1_p:'The old stable, six tables, a fire that is lit at four and never goes out. The walls are the original stone and the ceiling is low enough that you stop shouting without meaning to.',
+      room2_t:'The glass room', room2_p:'The newer addition, four tables, a wall of glass that looks over the valley. In the mist it is the best table in the house, because you cannot see the end of the valley and neither can anyone else.',
+      room3_t:'The terrace', room3_p:'Three tables outside, only when the mist is low and the sun is on the ridge. We open it at noon and close it when the first cloud comes over the Puerto de Pajares.',
+      route_kicker:'The Route', route_h2:'The last two kilometres are single-track.',
+      route_p1:'From Cangas del Narcea, take the AS-216 toward Pindal. La Bruma is 9 kilometres along, on the left, past the turning for the braña. There is a gravel car park for six cars at the door.',
+      route_p2:'The last two kilometres are single-track; if you meet a lorry, reverse to the next passing place. There is no fuel between Cangas and the coast, so come full. The walk from the braña is 4 kilometres and it is the best way to arrive.',
+      book_kicker:'Book', book_h2:'A table for tonight?',
+      book_lede:'We hold twelve tables and no more. Book for tonight and we will try; book for the weekend and we will probably have to say no.',
+      f_date:'Date', f_party:'Party', f_name:'Name', f_submit:'Request a table',
+      f_name_ph:'Who is the table for?',
+      conf_title:'Table requested',
+      conf_body:'We will write within the hour to confirm. The kitchen closes at 22:00 and the last order is 21:15.',
+      foot_addr:'La Bruma, Carretera AS-216, km 9',
+      foot_town:'Cangas del Narcea, Asturias, Spain',
+      foot_hours:'Wednesday – Sunday, 13:00 – 22:00',
+      foot_closed:'Closed Monday and Tuesday',
+      foot_colophon:'© 2026 La Bruma. Set in Georgia. The menu is written in pencil and erased each night.'
+    },
+    es: {
+      tagline:'Un restaurante de montaña en Asturias',
+      nav_valley:'El Valle', nav_menu:'La Carta', nav_rooms:'Las Salas', nav_route:'La Ruta', nav_book:'Reservar',
+      hero_kicker:'La Bruma · Asturias · 640 m',
+      hero_h1:'El valle nunca es igual dos veces.',
+      hero_sub:'Una cocina en las colinas sobre Cangas del Narcea, cocinando lo que el valle cultiva. La mayoría de las tardes la niebla sube del río y la cima de la sierra desaparece. Cocinamos hasta que lo hace.',
+      hero_cta:'Reservar mesa',
+      mist_label:'niebla',
+      mist1:'El valle lleva un abrigo ligero.',
+      mist2:'La niebla llena los campos bajos.',
+      mist3:'El río ha desaparecido.',
+      mist4:'La cima de la sierra ha desaparecido.',
+      valley_kicker:'El Valle',
+      valley_h2:'Seiscientos cuarenta metros, y un río.',
+      valley_p1:'La Bruma está a 640 metros, en la carretera entre Cangas del Narcea y la braña de Pindal. El valle de abajo se llama Narcea, por el río que lo atraviesa, y el río es la razón de nuestra existencia: es frío, es limpio, y cría truchas que saben a las piedras en las que se criaron.',
+      valley_p2:'Al norte la tierra sube hasta el bosque de Muniellos, el mayor hayedo de Asturias, y al sur la sierra llega hasta el Puerto de Pajares. En un día despejado se ven los Picos de Europa desde la terraza. La mayoría de los días no se ve el final del valle.',
+      valley_p3:'Compramos a cuatro fincas a menos de once kilómetros: la quesería de Pindal, la huerta de Villar, las colmenas de Tebongo y la trucha del propio río. El menú se escribe cada mañana después de la caminata a las fincas, y cambia cuando cambia la niebla.',
+      menu_kicker:'La Carta',
+      menu_h2:'Hoy, escrito a lápiz.',
+      menu_lede:'El menú del día es 28 € y es lo que el valle nos dio esta mañana. La carta es más larga y está escrita en la pizarra detrás de la barra.',
+      md_title:'Menú del día — 28 €',
+      md_starter:'Entrante', md_main:'Principal', md_dessert:'Postre',
+      md_s1:'Sopa de fabes con chorizo y huevo',
+      md_m1:'Trucha del Narcea, mantequilla dorada, avellana',
+      md_d1:'Arroz con leche y canela',
+      md_includes:'Incluye pan y una copa de sidra.',
+      ac_title:'A la carta',
+      ac1:'Trucha curada, manzana, rábano', ac1p:'12 €',
+      ac2:'Queso de cabra templado, miel, nuez', ac2p:'11 €',
+      ac3:'Carne de la braña, patatas, vino tinto', ac3p:'19 €',
+      ac4:'Merluza curada, almejas, sidra', ac4p:'18 €',
+      ac5:'Queso de Pindal, membrillo', ac5p:'8 €',
+      rooms_kicker:'Las Salas', rooms_h2:'Dos salas y una terraza.',
+      room1_t:'La sala de piedra', room1_p:'El antiguo establo, seis mesas, una chimenea que se enciende a las cuatro y nunca se apaga. Las paredes son la piedra original y el techo es lo bastante bajo para que dejes de gritar sin querer.',
+      room2_t:'La sala de cristal', room2_p:'La añadidura nueva, cuatro mesas, una pared de cristal que mira al valle. Con niebla es la mejor mesa de la casa, porque no ves el final del valle y nadie más tampoco.',
+      room3_t:'La terraza', room3_p:'Tres mesas fuera, solo cuando la niebla está baja y el sol da en la sierra. La abrimos al mediodía y la cerramos cuando llega la primera nube por el Puerto de Pajares.',
+      route_kicker:'La Ruta', route_h2:'Los últimos dos kilómetros son de un solo carril.',
+      route_p1:'Desde Cangas del Narcea, toma la AS-216 hacia Pindal. La Bruma está a 9 kilómetros, a la izquierda, después del desvío a la braña. Hay un aparcamiento de grava para seis coches en la puerta.',
+      route_p2:'Los últimos dos kilómetros son de un solo carril; si te encuentras con un camión, retrocede hasta el siguiente ensanchamiento. No hay combustible entre Cangas y la costa, así que ven con el depósito lleno. El paseo desde la braña son 4 kilómetros y es la mejor forma de llegar.',
+      book_kicker:'Reservar', book_h2:'¿Una mesa para esta noche?',
+      book_lede:'Guardamos doce mesas y no más. Reserva para esta noche e intentaremos; reserva para el fin de semana y probablemente tengamos que decir que no.',
+      f_date:'Fecha', f_party:'Comensales', f_name:'Nombre', f_submit:'Solicitar mesa',
+      f_name_ph:'¿Para quién es la mesa?',
+      conf_title:'Mesa solicitada',
+      conf_body:'Escribiremos dentro de una hora para confirmar. La cocina cierra a las 22:00 y el último pedido es a las 21:15.',
+      foot_addr:'La Bruma, Carretera AS-216, km 9',
+      foot_town:'Cangas del Narcea, Asturias, España',
+      foot_hours:'Miércoles – Domingo, 13:00 – 22:00',
+      foot_closed:'Cerrado lunes y martes',
+      foot_colophon:'© 2026 La Bruma. Compuesto en Georgia. El menú se escribe a lápiz y se borra cada noche.'
+    }
+  };
+
+  var lang = 'en';
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll('#lang button'));
+  var needle = document.getElementById('mistNeedle');
+  var arc = document.getElementById('mistArc');
+  var pctEl = document.getElementById('mistPct');
+  var mistCopyEl = document.getElementById('mistCopy');
+  var mistPct = 40;
+
+  function applyLang(){
+    var d = I18N[lang];
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function(el){
+      var k = el.getAttribute('data-i18n');
+      if(d[k] !== undefined){ el.textContent = d[k]; }
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-ph]'), function(el){
+      var k = el.getAttribute('data-i18n-ph');
+      if(d[k] !== undefined){ el.setAttribute('placeholder', d[k]); }
+    });
+    langBtns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-lang') === lang); });
+    updateMistCopy();
+  }
+
+  function updateMistCopy(){
+    var d = I18N[lang];
+    var key = mistPct < 40 ? 'mist1' : mistPct < 60 ? 'mist2' : mistPct < 80 ? 'mist3' : 'mist4';
+    mistCopyEl.textContent = d[key];
+  }
+
+  function updateMist(){
+    mistPct = 20 + Math.random()*70;
+    var angle = -90 + (mistPct/100)*180;
+    needle.setAttribute('transform', 'rotate(' + angle + ' 100 110)');
+    arc.setAttribute('stroke-dasharray', (mistPct/100*251).toFixed(1) + ' 251');
+    pctEl.textContent = Math.round(mistPct) + '%';
+    updateMistCopy();
+  }
+
+  langBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      lang = b.getAttribute('data-lang');
+      applyLang();
+    });
+  });
+
+  var form = document.getElementById('bookForm');
+  var conf = document.getElementById('bookConfirm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var d = I18N[lang];
+    var date = document.getElementById('bDate').value;
+    var party = document.getElementById('bParty').value;
+    var name = document.getElementById('bName').value.trim();
+    if(!date || !name){
+      conf.className = 'confirm ok';
+      conf.innerHTML = '<h3>' + d.conf_title + '</h3><p>' + d.f_name + ' — ' + d.f_name_ph + '</p>';
+      return;
+    }
+    var ref = 'LB-2026-' + String(Math.floor(1000 + Math.random()*9000));
+    conf.className = 'confirm ok';
+    conf.innerHTML = '<h3>' + d.conf_title + '</h3><p class="ref">' + ref + '</p><p>' + name + ' · ' + party + ' · ' + date + '. ' + d.conf_body + '</p>';
+    conf.scrollIntoView({block:'nearest', behavior:'smooth'});
+  });
+
+  applyLang();
+  updateMist();
+  setInterval(updateMist, 4000);
+})();
+</script>
+</body>
+</html>

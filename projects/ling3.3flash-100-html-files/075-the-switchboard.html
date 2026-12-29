@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Switchboard — Ashcombe Telephone Exchange Museum</title>
+<style>
+:root{--base:#f0e9d8;--panel:#e6ddc8;--ink:#1a1a1a;--muted:#6e7b85;--accent:#2e2a26;--accent2:#c9a227;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden;}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px;}
+.mono{font-family:'Courier New',Courier,monospace;}
+.masthead{border-bottom:4px solid var(--accent);}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;padding-top:14px;padding-bottom:12px;}
+.brand{font-family:'Courier New',Courier,monospace;font-weight:bold;font-size:1.3rem;letter-spacing:.12em;}
+.brand em{color:var(--accent2);font-style:normal;}
+nav{display:flex;flex-wrap:wrap;gap:14px;margin-left:auto;font-family:'Courier New',Courier,monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;}
+nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px;}
+nav a:hover{border-bottom-color:var(--accent2);color:var(--accent);}
+.hero{padding:40px 0 34px;border-bottom:2px solid var(--ink);}
+.heroGrid{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;}
+h1{font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.15;}
+h1 .brass{color:var(--accent2);}
+.lede{margin-top:14px;font-size:1.02rem;max-width:56ch;color:#33302c;}
+.heroArt svg{width:100%;height:auto;display:block;border:2px solid var(--ink);}
+section{padding:42px 0;border-bottom:1px solid #cfc4a8;}
+.secHead{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;border-bottom:2px solid var(--ink);padding-bottom:10px;}
+.secHead h2{font-size:1.45rem;}
+.secHead .num{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--accent2);letter-spacing:.1em;}
+.secHead .tag{margin-left:auto;font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.grid2{display:grid;grid-template-columns:1.3fr .7fr;gap:22px;align-items:start;}
+.boardBox svg{width:100%;height:auto;display:block;border:2px solid var(--ink);}
+.jack{cursor:pointer;}
+.jack:hover circle:first-child{fill:#e0b83a;}
+#ringLamp.ringing{animation:ringflash .35s 4;}
+@keyframes ringflash{0%,100%{opacity:.25;}50%{opacity:1;}}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;align-items:center;}
+.btn{font-family:'Courier New',Courier,monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;padding:10px 18px;border:2px solid var(--accent);background:var(--accent);color:var(--accent2);cursor:pointer;text-decoration:none;display:inline-block;}
+.btn:hover{background:var(--accent2);color:var(--accent);}
+.btn.ghost{border-color:var(--ink);background:var(--base);color:var(--ink);}
+.btn.ghost:hover{background:var(--ink);color:var(--base);}
+.hint{font-family:'Courier New',Courier,monospace;font-size:.75rem;color:var(--muted);}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;}
+.stat{border:2px solid var(--ink);background:var(--panel);padding:10px;text-align:center;}
+.stat dt{font-family:'Courier New',Courier,monospace;font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+.stat dd{font-family:'Courier New',Courier,monospace;font-size:1.3rem;font-weight:bold;color:var(--accent);}
+.tableWrap{overflow-x:auto;border:2px solid var(--ink);}
+table{width:100%;border-collapse:collapse;font-size:.86rem;}
+th{background:var(--accent);color:var(--accent2);font-family:'Courier New',Courier,monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;text-align:left;padding:8px 10px;white-space:nowrap;}
+td{padding:7px 10px;border-bottom:1px solid #cfc4a8;font-family:'Courier New',Courier,monospace;white-space:nowrap;}
+td.name,td.note{font-family:Georgia,serif;white-space:normal;}
+tr:nth-child(even) td{background:var(--panel);}
+.card{border:2px solid var(--ink);background:var(--panel);padding:16px;}
+.card h3{font-size:1.1rem;margin-bottom:8px;}
+.card p{font-size:.92rem;}
+.hours{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;}
+.hourCard{border:2px solid var(--ink);background:var(--panel);padding:12px;}
+.hourCard h4{font-family:'Courier New',Courier,monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent2);margin-bottom:4px;}
+.hourCard p{font-size:.88rem;}
+footer{padding:28px 0 40px;font-size:.85rem;color:#4a463f;}
+footer .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+footer h4{font-family:'Courier New',Courier,monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px;}
+@media(max-width:860px){
+  .grid2{grid-template-columns:1fr;}
+  .stats{grid-template-columns:1fr;}
+  .hours{grid-template-columns:1fr;}
+  footer .wrap{grid-template-columns:1fr;}
+  nav{margin-left:0;}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">THE <em>SWITCHBOARD</em></div>
+    <nav>
+      <a href="#exchange">The Exchange</a>
+      <a href="#board">The Board</a>
+      <a href="#calls">The Calls</a>
+      <a href="#museum">The Museum</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap heroGrid">
+    <div>
+      <h1>Forty jacks, forty cords, <span class="brass">one ring at a time.</span></h1>
+      <p class="lede">The Ashcombe exchange opened above the White Hart in 1897 and worked by hand until 1962. The board you see here is the 1923 manual board, restored in 1989 and wired for demonstration calls. Patch two jacks, then ring.</p>
+    </div>
+    <div class="heroArt">
+      <svg viewBox="0 0 800 460" role="img" aria-label="The 1923 manual switchboard">
+        <defs>
+          <pattern id="jacksP" width="72" height="86" patternUnits="userSpaceOnUse">
+            <circle cx="36" cy="43" r="15" fill="#c9a227" stroke="#1a1a1a" stroke-width="2"/>
+            <circle cx="36" cy="43" r="6" fill="#1a1a1a"/>
+          </pattern>
+        </defs>
+        <rect width="800" height="460" fill="#e6ddc8"/>
+        <rect x="20" y="20" width="760" height="420" fill="#2e2a26" stroke="#1a1a1a" stroke-width="3"/>
+        <text x="400" y="46" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="14" letter-spacing="4" fill="#c9a227">ASHCOMBE EXCHANGE · MANUAL BOARD · 1923</text>
+        <circle cx="742" cy="40" r="9" fill="#c9a227" opacity=".3"/>
+        <text x="742" y="62" text-anchor="middle" font-family="'Courier New',monospace" font-size="8" fill="#c9a227">RING</text>
+        <rect x="52" y="76" width="696" height="344" fill="url(#jacksP)"/>
+        <path d="M88 119 C 160 220, 300 220, 376 205" fill="none" stroke="#b5342c" stroke-width="3"/>
+        <path d="M160 119 C 240 300, 420 300, 520 291" fill="none" stroke="#4a6b3a" stroke-width="3"/>
+        <path d="M232 205 C 320 340, 480 340, 592 291" fill="none" stroke="#2d4a6b" stroke-width="3"/>
+        <path d="M304 119 C 400 180, 560 180, 664 119" fill="none" stroke="#c9a227" stroke-width="3"/>
+        <text x="400" y="446" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="12" fill="#9a9088">The brass is original. The cords are not.</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="exchange">
+  <div class="wrap">
+    <div class="secHead"><span class="num">01</span><h2>The Exchange</h2><span class="tag">1897 – the present</span></div>
+    <div class="grid2">
+      <div>
+        <p style="font-size:1rem;">The first exchange opened above the White Hart in 1897 with forty subscribers and one operator who also served the counter. By 1923 the town had two hundred subscribers, and the manual board — the one on this page — was installed with forty jacks in ten columns and four rows, worked by four operators who knew every voice in the town.</p>
+        <p style="margin-top:12px;font-size:1rem;">The board was retired in 1962 when the dial exchange came to Bridge Street. It spent twenty-seven years in the basement of the corn exchange, wrapped in sacking, until the museum restored it in 1989. In 2011 it was wired to a modern exchange so that demonstration calls could be rung through it, and it has been ringing ever since.</p>
+        <p style="margin-top:12px;font-size:1rem;">The operators' cord book survives, and with it the names of the six women who worked the board. The museum keeps their extensions in the roster below, and the board's jacks still carry their numbers.</p>
+      </div>
+      <div class="card">
+        <h3>The operators</h3>
+        <div class="tableWrap" style="border:0;">
+          <table>
+            <thead><tr><th>Name</th><th>Years</th><th>Ext.</th></tr></thead>
+            <tbody>
+              <tr><td class="name">E. M. Clarke</td><td>1923–1951</td><td>1</td></tr>
+              <tr><td class="name">T. J. Hartley</td><td>1931–1962</td><td>2</td></tr>
+              <tr><td class="name">M. A. Okafor</td><td>1948–1962</td><td>3</td></tr>
+              <tr><td class="name">R. S. Delgado</td><td>1955–1962</td><td>4</td></tr>
+              <tr><td class="name">W. H. Moore</td><td>1958–1962</td><td>5</td></tr>
+              <tr><td class="name">H. Aldington</td><td>1926–1944</td><td>6</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:10px;font-size:.85rem;color:#4a463f;">E. M. Clarke could ring any subscriber without looking at the board. T. J. Hartley was the last to work it full-time. H. Aldington, the dispenser's grandmother, never said which was the better job.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="board">
+  <div class="wrap">
+    <div class="secHead"><span class="num">02</span><h2>The Board</h2><span class="tag">10 × 4 patch bay</span></div>
+    <div class="stats">
+      <div class="stat"><dt>Active cords</dt><dd id="statCords">0</dd></div>
+      <div class="stat"><dt>Calls today</dt><dd id="statCalls">0</dd></div>
+      <div class="stat"><dt>Total minutes</dt><dd id="statMinutes">0</dd></div>
+    </div>
+    <div class="boardBox">
+      <svg viewBox="0 0 900 460" id="boardSvg" role="img" aria-label="Interactive switchboard patch bay"></svg>
+    </div>
+    <div class="controls">
+      <button class="btn" id="btnRing" type="button">Ring</button>
+      <button class="btn ghost" id="btnClear" type="button">Clear the board</button>
+      <span class="hint">Click a jack, then a second jack, to patch a cord. Ring to make a call.</span>
+    </div>
+  </div>
+</section>
+
+<section id="calls">
+  <div class="wrap">
+    <div class="secHead"><span class="num">03</span><h2>The Calls</h2><span class="tag">The cord book</span></div>
+    <div class="tableWrap">
+      <table>
+        <thead><tr><th>Time</th><th>From</th><th>To</th><th>Duration</th><th>Operator</th></tr></thead>
+        <tbody id="callRows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="museum">
+  <div class="wrap">
+    <div class="secHead"><span class="num">04</span><h2>The Museum</h2><span class="tag">Hours · Admission</span></div>
+    <div class="grid2">
+      <div>
+        <p style="font-size:1rem;">The museum occupies the old exchange room above the White Hart, with the board at its centre, the cord book in a case, and the original switchboard stool. Demonstrations are rung through the board at eleven and at three. The museum is staffed by volunteers who remember the dial exchange and forgive you for not.</p>
+        <p style="margin-top:12px;font-size:1rem;">The collection includes the 1923 board, a 1948 candlestick telephone, the exchange's first cord book, and a working 1962 dial exchange that visitors may ring from the side room. The gift shop sells the board's photograph as a postcard and the cord book's index as a broadsheet.</p>
+      </div>
+      <div>
+        <div class="hours" style="margin-top:0;">
+          <div class="hourCard"><h4>Hours</h4><p>Wednesday to Sunday<br>10:00–17:00<br>Demonstrations 11:00 & 15:00</p></div>
+          <div class="hourCard"><h4>Admission</h4><p>Adults £8<br>Concessions £5<br>Under 12 free</p></div>
+          <div class="hourCard"><h4>Find us</h4><p>The Old Exchange<br>12 Bridge Street<br>Ashcombe CO10 8QB</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>The Switchboard</h4>
+      <p>The Old Exchange, 12 Bridge Street, Ashcombe CO10 8QB<br>Wednesday to Sunday, 10:00–17:00<br>Demonstrations at 11:00 and 15:00.</p>
+    </div>
+    <div>
+      <h4>Enquiries</h4>
+      <p>museum@switchboard.example<br>+44 1473 555 063<br>Group visits by arrangement.</p>
+    </div>
+    <div>
+      <h4>Colophon</h4>
+      <p>Set in Georgia and Courier New. The board is drawn as SVG; the cords are drawn to no electrical standard. The ring is visual only.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var COLS=10,ROWS=4;
+var CORD_COLORS=['#b5342c','#4a6b3a','#2d4a6b','#c9a227','#8a6f4d','#2a9d8f'];
+var OPERATORS=['E. M. Clarke','T. J. Hartley','M. A. Okafor','R. S. Delgado','W. H. Moore'];
+var connections=[],selected=null;
+var CALLS=[
+ {time:'09:14',from:'A1',to:'C4',dur:6,op:'E. M. Clarke'},
+ {time:'09:32',from:'B2',to:'D1',dur:3,op:'E. M. Clarke'},
+ {time:'10:05',from:'A3',to:'B7',dur:11,op:'T. J. Hartley'},
+ {time:'10:41',from:'C2',to:'A9',dur:2,op:'T. J. Hartley'},
+ {time:'11:18',from:'D4',to:'B1',dur:8,op:'M. A. Okafor'}
+];
+function jackPos(c,r){return {x:100+c*78,y:96+r*88};}
+function jackName(id){return 'ABCD'.charAt(Math.floor(id/COLS))+((id%COLS)+1);}
+function renderBoard(){
+  var out='<rect width="900" height="460" fill="#e6ddc8"/>';
+  out+='<rect x="20" y="20" width="860" height="420" fill="#2e2a26" stroke="#1a1a1a" stroke-width="3"/>';
+  out+='<text x="450" y="46" text-anchor="middle" font-family="\'Courier New\',Courier,monospace" font-size="14" letter-spacing="4" fill="#c9a227">ASHCOMBE EXCHANGE · MANUAL BOARD · 1923</text>';
+  out+='<circle id="ringLamp" cx="830" cy="40" r="9" fill="#c9a227" opacity=".25"/>';
+  out+='<text x="830" y="62" text-anchor="middle" font-family="\'Courier New\',monospace" font-size="8" fill="#c9a227">RING</text>';
+  var c,r;
+  for(c=0;c<COLS;c++){
+    var p=jackPos(c,0);
+    out+='<text x="'+p.x+'" y="76" text-anchor="middle" font-family="\'Courier New\',monospace" font-size="11" fill="#c9a227">'+(c+1)+'</text>';
+  }
+  for(r=0;r<ROWS;r++){
+    var pr=jackPos(0,r);
+    out+='<text x="52" y="'+(pr.y+4)+'" text-anchor="middle" font-family="\'Courier New\',monospace" font-size="12" fill="#c9a227">'+'ABCD'.charAt(r)+'</text>';
+  }
+  for(var i=0;i<connections.length;i++){
+    var cn=connections[i];
+    var pa=jackPos(cn.a%COLS,Math.floor(cn.a/COLS));
+    var pb=jackPos(cn.b%COLS,Math.floor(cn.b/COLS));
+    var sag=50+Math.abs(pa.x-pb.x)*0.12;
+    out+='<path d="M'+pa.x+' '+pa.y+' C '+pa.x+' '+(pa.y+sag)+', '+pb.x+' '+(pb.y+sag)+', '+pb.x+' '+pb.y+'" fill="none" stroke="'+cn.color+'" stroke-width="3.5" opacity=".9"/>';
+  }
+  for(r=0;r<ROWS;r++){
+    for(c=0;c<COLS;c++){
+      var id=r*COLS+c;
+      var p2=jackPos(c,r);
+      var sel=(selected===id);
+      out+='<g class="jack" data-id="'+id+'" style="cursor:pointer">';
+      out+='<circle cx="'+p2.x+'" cy="'+p2.y+'" r="16" fill="'+(sel?'#e0b83a':'#c9a227')+'" stroke="#1a1a1a" stroke-width="2"/>';
+      out+='<circle cx="'+p2.x+'" cy="'+p2.y+'" r="7" fill="#1a1a1a"/>';
+      if(sel){out+='<circle cx="'+p2.x+'" cy="'+p2.y+'" r="21" fill="none" stroke="#f2ecd9" stroke-width="2"/>';}
+      out+='<text x="'+p2.x+'" y="'+(p2.y+30)+'" text-anchor="middle" font-family="\'Courier New\',monospace" font-size="8" fill="#9a9088">'+jackName(id)+'</text>';
+      out+='</g>';
+    }
+  }
+  out+='<text x="450" y="446" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="11" fill="#9a9088">Click two jacks to patch a cord. The board remembers forty.</text>';
+  document.getElementById('boardSvg').innerHTML=out;
+}
+function updateStats(){
+  var mins=0;
+  for(var i=0;i<CALLS.length;i++){mins+=CALLS[i].dur;}
+  document.getElementById('statCords').textContent=connections.length;
+  document.getElementById('statCalls').textContent=CALLS.length;
+  document.getElementById('statMinutes').textContent=mins;
+}
+function renderCalls(){
+  var rows='';
+  for(var i=0;i<CALLS.length;i++){
+    var cl=CALLS[i];
+    rows+='<tr><td>'+cl.time+'</td><td>'+cl.from+'</td><td>'+cl.to+'</td><td>'+cl.dur+' min</td><td class="name">'+cl.op+'</td></tr>';
+  }
+  document.getElementById('callRows').innerHTML=rows;
+}
+document.getElementById('boardSvg').addEventListener('click',function(ev){
+  var g=ev.target.closest('.jack');
+  if(!g){return;}
+  var id=+g.getAttribute('data-id');
+  if(selected===null){selected=id;renderBoard();return;}
+  if(selected===id){selected=null;renderBoard();return;}
+  var exists=false;
+  for(var i=0;i<connections.length;i++){
+    var cn=connections[i];
+    if((cn.a===selected&&cn.b===id)||(cn.a===id&&cn.b===selected)){exists=true;break;}
+  }
+  if(!exists){connections.push({a:selected,b:id,color:CORD_COLORS[connections.length%CORD_COLORS.length]});}
+  selected=null;
+  renderBoard();
+  updateStats();
+});
+document.getElementById('btnRing').addEventListener('click',function(){
+  var pair;
+  if(connections.length){
+    pair=connections[Math.floor(Math.random()*connections.length)];
+  }else{
+    var a=Math.floor(Math.random()*40),b=Math.floor(Math.random()*40);
+    while(b===a){b=Math.floor(Math.random()*40);}
+    pair={a:a,b:b};
+    connections.push({a:a,b:b,color:CORD_COLORS[connections.length%CORD_COLORS.length]});
+  }
+  renderBoard();
+  var lamp=document.getElementById('ringLamp');
+  if(lamp){
+    lamp.classList.add('ringing');
+    setTimeout(function(){var l=document.getElementById('ringLamp');if(l){l.classList.remove('ringing');}},1500);
+  }
+  var now=new Date();
+  var hh=('0'+now.getHours()).slice(-2),mm=('0'+now.getMinutes()).slice(-2);
+  var dur=1+Math.floor(Math.random()*12);
+  CALLS.unshift({time:hh+':'+mm,from:jackName(pair.a),to:jackName(pair.b),dur:dur,op:OPERATORS[Math.floor(Math.random()*OPERATORS.length)]});
+  renderCalls();
+  updateStats();
+});
+document.getElementById('btnClear').addEventListener('click',function(){
+  connections=[];selected=null;renderBoard();updateStats();
+});
+renderBoard();
+renderCalls();
+updateStats();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Warm Room — Helsinki Soup &amp; Bread Bar, Below Zero</title>
+<style>
+:root{
+  --base:#2d3e5a;--panel:#3a4f6c;--ink:#ece5d3;--muted:#9aa8b8;
+  --ember:#e25822;--birch:#8a9a7b;--line:#4a5f7c;--dark:#243450;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden}
+a{color:var(--ember);text-decoration:none}
+a:hover{text-decoration:underline}
+.sign{font-family:Arial,Helvetica,sans-serif}
+.masthead{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:var(--base)}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;letter-spacing:.04em;text-transform:uppercase}
+.brand em{color:var(--ember);font-style:normal}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-family:'Courier New',Courier,monospace;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+.nav a{color:var(--muted)}
+.nav a:hover{color:var(--ember);text-decoration:none}
+.layout{display:grid;grid-template-columns:132px 1fr;max-width:1120px;margin:0 auto}
+.thermo-col{border-right:1px solid var(--line)}
+.thermo-sticky{position:sticky;top:70px;padding:18px 6px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.thermo-sticky svg{width:100%;max-width:110px;height:auto;display:block}
+.thermo-cap{font-family:'Courier New',Courier,monospace;font-size:10px;color:var(--muted);text-align:center;letter-spacing:.14em;text-transform:uppercase;line-height:1.7}
+.content-col{padding:0 22px;min-width:0}
+.hero{padding:44px 0 26px}
+.hero h1{font-family:Arial,Helvetica,sans-serif;font-size:clamp(34px,5.4vw,58px);line-height:1.02;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:14px}
+.hero .dek{color:var(--muted);max-width:62ch;font-size:17px}
+.hero .dek strong{color:var(--ink)}
+section{padding:46px 0;border-top:1px solid var(--line)}
+.kicker{font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ember);margin-bottom:10px}
+h2{font-family:Arial,Helvetica,sans-serif;font-size:clamp(24px,3.6vw,34px);line-height:1.1;margin-bottom:16px;text-transform:uppercase}
+h3{font-size:19px;margin-bottom:8px}
+.lede{color:var(--muted);max-width:68ch}
+.prose p{margin-bottom:14px;max-width:70ch}
+.prose p strong{color:var(--ink)}
+.cold-line{margin-top:18px;border:1px solid var(--line);background:var(--panel);padding:16px 18px;font-family:'Courier New',Courier,monospace;font-size:14px;line-height:1.8}
+.cold-line b{color:var(--ember);font-weight:400}
+.board{border:1px solid var(--line);background:var(--panel);margin-top:22px}
+.board .head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 18px;background:var(--dark);font-family:'Courier New',Courier,monospace;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink)}
+.board .head b{color:var(--ember);font-weight:400}
+.soup{display:flex;justify-content:space-between;gap:16px;padding:11px 18px;border-bottom:1px dashed var(--line);font-family:'Courier New',Courier,monospace;font-size:13.5px}
+.soup:last-child{border-bottom:0}
+.soup .s-name{color:var(--ink)}
+.soup .s-desc{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.soup .s-price{color:var(--ember);white-space:nowrap}
+.soup.ghost{opacity:.4}
+.soup.ghost .s-name{text-decoration:line-through}
+.slider-row{display:flex;align-items:center;gap:14px;margin-top:20px}
+input[type=range]{flex:1;accent-color:var(--ember);height:24px}
+.slider-val{font-family:'Courier New',Courier,monospace;font-size:15px;color:var(--ember);min-width:70px;text-align:right}
+.breads{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.bread{border:1px solid var(--line);background:var(--panel);padding:16px}
+.bread .b-name{font-weight:700;font-size:16px}
+.bread .b-desc{color:var(--muted);font-size:13px;margin-top:4px}
+.bread .b-price{font-family:'Courier New',Courier,monospace;color:var(--birch);margin-top:8px;font-size:14px}
+.find{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:20px}
+.find address{font-style:normal;font-size:16px;line-height:1.9}
+.find .small{font-family:'Courier New',Courier,monospace;font-size:12px;color:var(--muted);line-height:2}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:10px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-family:'Courier New',Courier,monospace;font-size:11px;color:var(--muted);letter-spacing:.06em}
+@media(max-width:820px){
+  .layout{grid-template-columns:1fr}
+  .thermo-col{border-right:0;border-bottom:1px solid var(--line)}
+  .thermo-sticky{position:static;flex-direction:row;justify-content:center;padding:14px 0}
+  .thermo-sticky svg{max-width:84px}
+  .thermo-cap{text-align:left}
+  .breads,.find{grid-template-columns:1fr}
+}
+@media(max-width:400px){
+  .content-col{padding:0 14px}
+  .hero h1{font-size:30px}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The <em>Warm</em> Room</div>
+    <nav class="nav">
+      <a href="#winter">The Winter</a>
+      <a href="#soups">The Soups</a>
+      <a href="#breads">The Breads</a>
+      <a href="#find">Find Us</a>
+    </nav>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="thermo-col">
+    <div class="thermo-sticky">
+      <svg viewBox="0 0 120 600" role="img" aria-label="Thermometer showing the outside temperature">
+        <rect x="0" y="0" width="120" height="600" fill="none"/>
+        <rect x="50" y="40" width="20" height="440" rx="10" fill="#243450" stroke="#ece5d3" stroke-width="2"/>
+        <circle cx="60" cy="520" r="36" fill="#e25822" stroke="#ece5d3" stroke-width="2"/>
+        <circle cx="60" cy="520" r="14" fill="#f2a07a" opacity="0.7"/>
+        <rect id="mercury" x="56" y="440" width="8" height="40" fill="#e25822"/>
+        <line x1="70" y1="194.3" x2="86" y2="194.3" stroke="#8a9a7b" stroke-width="2"/>
+        <text x="90" y="198" font-family="'Courier New',Courier,monospace" font-size="10" fill="#8a9a7b">−20°</text>
+        <text x="90" y="210" font-family="'Courier New',Courier,monospace" font-size="9" fill="#8a9a7b">special</text>
+        <g id="ticks"></g>
+        <text id="thermoRead" x="60" y="30" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="13" fill="#ece5d3">−5°C</text>
+        <text x="60" y="586" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="9" fill="#9aa8b8" letter-spacing="2">COLD INDEX</text>
+      </svg>
+      <div class="thermo-cap">The door<br>thermometer</div>
+    </div>
+  </div>
+
+  <div class="content-col">
+    <div class="hero">
+      <div class="kicker">Helsinki · Below Zero Only</div>
+      <h1>We only open when it freezes.</h1>
+      <p class="dek">The Warm Room is a soup and bread bar in Helsinki that opens when the temperature drops below 0°C and closes when it rises. <strong>The colder it is, the more there is.</strong> The thermometer on the door is the only clock we own.</p>
+      <div class="cold-line" id="coldLine"><b>−5°C.</b> Frost on the glass. The full board is coming out.</div>
+    </div>
+
+    <section id="winter">
+      <div class="kicker">The Winter</div>
+      <h2>The practice, the cold, and the queue.</h2>
+      <div class="prose">
+        <p>The Warm Room started in 2011 as a bet between two neighbours: one said nobody would queue in the cold, the other said the queue was the point. The second neighbour is now the owner. The first is a regular.</p>
+        <p>The rule is simple. <strong>Below 0°C, the door opens.</strong> Above it, the shutters come down and the soups go back to the pot. There is no calendar, no season, no marketing. There is a thermometer on the door, brass, older than the shop, and it decides.</p>
+        <p>The queue is part of the menu. People bring chairs, dogs, and thermoses. The regulars have a system: the baker's wife holds the place, the retired harbour pilot reads the forecast out loud, and somebody always brings a bottle of something to share at −20°C. The soup is free for whoever holds the door.</p>
+        <p>We bake through the night. The breads come out at six, the soups at seven, and the first customer is usually at the door before the thermometer has finished falling.</p>
+      </div>
+    </section>
+
+    <section id="soups">
+      <div class="kicker">The Soups · Interactive</div>
+      <h2>Drag the temperature. The board fills up.</h2>
+      <p class="lede">The soup board is indexed by the outside temperature. At +5°C there are two soups and no queue. At −30°C there are eight, including the −30 Special, and the reindeer is already marinating.</p>
+      <div class="board">
+        <div class="head"><span>Today's board</span><b id="soupCount">7 of 8 soups on</b></div>
+        <div id="soupList"></div>
+      </div>
+      <div class="slider-row">
+        <span class="slider-val" style="text-align:left;min-width:auto">+5°C</span>
+        <input type="range" id="temp" min="-30" max="5" step="1" value="-5" aria-label="Outside temperature in degrees Celsius">
+        <span class="slider-val" id="tempRead">−5°C</span>
+      </div>
+      <div class="cold-line" id="coldLine2"><b>−5°C.</b> Frost on the glass. The full board is coming out.</div>
+    </section>
+
+    <section id="breads">
+      <div class="kicker">The Breads</div>
+      <h2>Six breads, baked at night, gone by noon.</h2>
+      <div class="breads">
+        <div class="bread"><div class="b-name">Rye, dark, 24-hour</div><div class="b-desc">The house rye. Sour, dense, better on the second day, which never happens.</div><div class="b-price">€4.50</div></div>
+        <div class="bread"><div class="b-name">Birch-smoked wheat</div><div class="b-desc">Smoked over birch chips in the yard oven. Sweet smoke, thin crust.</div><div class="b-price">€5.00</div></div>
+        <div class="bread"><div class="b-name">Potato and caraway</div><div class="b-desc">The bread of the harbour. Boiled potato in the dough, caraway on top.</div><div class="b-price">€4.50</div></div>
+        <div class="bread"><div class="b-name">Sourdough, sea salt</div><div class="b-desc">Our starter is eleven years old and has a name: Eira. She is fed twice a day.</div><div class="b-price">€5.50</div></div>
+        <div class="bread"><div class="b-name">The −20°C bread</div><div class="b-desc">Rye, molasses, no crust. Baked only when the thermometer passes −20.</div><div class="b-price">€6.00</div></div>
+        <div class="bread"><div class="b-name">Cardamom bun</div><div class="b-desc">The only sweet thing in the room. Two per customer, house rule.</div><div class="b-price">€3.50</div></div>
+      </div>
+    </section>
+
+    <section id="find">
+      <div class="kicker">Find Us</div>
+      <h2>Look for the thermometer on the door.</h2>
+      <div class="find">
+        <div>
+          <address>
+            The Warm Room<br>
+            Tehtaankatu 12, 00150 Helsinki<br>
+            Finland<br>
+            <span class="small">Tram 3 to Tehtaankatu, then the cold walk.<br>The door is brass, the thermometer is older than the shop.</span>
+          </address>
+        </div>
+        <div>
+          <p class="small">
+            OPENS BELOW 0°C · CLOSES ABOVE IT, OR AT 22:00<br>
+            SOUPS FROM €6.50 · BREADS FROM €3.50<br>
+            CASH OR CARD · NO RESERVATIONS · THE QUEUE IS THE RESERVATION<br>
+            09 1234 567 · warm@warmroom.example
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>The Warm Room · Tehtaankatu 12, 00150 Helsinki</span>
+    <span>Below zero only · Since 2011 · The thermometer decides</span>
+    <span>© 2026 The Warm Room Oy · All soups reserved</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var SOUPS=[
+    {name:'Kelp and barley',desc:'brown, slow, from the Baltic',min:5,price:'€6.50'},
+    {name:'Root cellar — carrot, cumin, a little apple',desc:'the mild-day soup, sweet and thick',min:5,price:'€6.50'},
+    {name:'Split pea and ham, army recipe',desc:'the 0°C soup, the one that started it',min:0,price:'€7.00'},
+    {name:'Mushroom, butter, thyme',desc:'the forest, in a bowl, with bread',min:-5,price:'€7.50'},
+    {name:'Saffron fish soup, potato, dill',desc:'the harbour, at −10 and below',min:-10,price:'€8.50'},
+    {name:'Smoked lamb, cabbage, black pepper',desc:'the −15 soup, for the long queue',min:-15,price:'€9.00'},
+    {name:'The Baltic Special — cured herring, beet, rye',desc:'the −20 and below special, cold soup, warm bread',min:-20,price:'€9.50'},
+    {name:'The −30 Special — reindeer, juniper, dark rye',desc:'only at −30. The coldest service we run.',min:-30,price:'€10.00'}
+  ];
+  var slider=document.getElementById('temp');
+  var tempRead=document.getElementById('tempRead');
+  var soupList=document.getElementById('soupList');
+  var soupCount=document.getElementById('soupCount');
+  var coldLine=document.getElementById('coldLine');
+  var coldLine2=document.getElementById('coldLine2');
+  var mercury=document.getElementById('mercury');
+  var thermoRead=document.getElementById('thermoRead');
+  var ticks=document.getElementById('ticks');
+
+  /* build thermometer ticks */
+  (function(){
+    var s='';
+    [5,0,-5,-10,-15,-20,-25,-30].forEach(function(t){
+      var y=480-((5-t)/35)*400;
+      s+='<line x1="70" y1="'+y+'" x2="78" y2="'+y+'" stroke="#ece5d3" stroke-width="1.5"/>';
+      s+='<text x="82" y="'+(y+3.5)+'" font-family="\'Courier New\',Courier,monospace" font-size="10" fill="#9aa8b8">'+(t>0?'+':'')+t+'°</text>';
+    });
+    ticks.innerHTML=s;
+  })();
+
+  function fmt(t){return (t>0?'+':'−')+Math.abs(t)+'°C';}
+  function copyFor(t){
+    if(t>=0){return 'A mild day. The kettle is on. Two soups, no queue.';}
+    if(t>=-5){return 'Frost on the glass. The full board is coming out.';}
+    if(t>=-15){return 'The harbour is icing over. Six soups and a queue to the door.';}
+    if(t>=-20){return 'The Baltic has frozen. The Baltic Special is on.';}
+    if(t>=-29){return 'The Baltic has frozen. The special is on. The reindeer is marinating.';}
+    return 'The coldest service we have ever run. The −30 Special is on.';
+  }
+  function render(){
+    var t=parseInt(slider.value,10);
+    tempRead.textContent=fmt(t);
+    thermoRead.textContent=fmt(t);
+    var level=(5-t)/35;
+    var hgt=40+level*400;
+    mercury.setAttribute('height',hgt);
+    mercury.setAttribute('y',480-hgt);
+    var active=SOUPS.filter(function(s){return t<=s.min;});
+    var next=null;
+    for(var i=0;i<SOUPS.length;i++){if(t>SOUPS[i].min&&(!next||SOUPS[i].min>next.min)){next=SOUPS[i];}}
+    var s='';
+    active.forEach(function(sp){
+      s+='<div class="soup"><span class="s-name">'+sp.name+'<span class="s-desc">'+sp.desc+'</span></span><span class="s-price">'+sp.price+'</span></div>';
+    });
+    if(next){
+      s+='<div class="soup ghost"><span class="s-name">'+next.name+'<span class="s-desc">appears at '+fmt(next.min)+'</span></span><span class="s-price">'+next.price+'</span></div>';
+    }
+    if(!active.length){s='<div class="soup"><span class="s-name">The pot is off.<span class="s-desc">the thermometer is above zero — come back when it freezes</span></span><span class="s-price">—</span></div>';}
+    soupList.innerHTML=s;
+    soupCount.textContent=active.length+' of 8 soups on';
+    var c=copyFor(t);
+    coldLine.innerHTML='<b>'+fmt(t)+'.</b> '+c;
+    coldLine2.innerHTML='<b>'+fmt(t)+'.</b> '+c;
+  }
+  slider.addEventListener('input',render);
+  render();
+})();
+</script>
+</body>
+</html>

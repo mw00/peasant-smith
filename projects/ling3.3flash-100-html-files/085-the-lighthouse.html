@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lighthouse Keepers' Association</title>
+<style>
+:root{
+  --base:#f0e9d8; --panel:#e6ddc8; --ink:#1a1a1a; --muted:#6e7b85;
+  --accent:#2d3e4a; --accent2:#c9a227;
+  --rule:rgba(26,26,26,.22); --rule2:rgba(110,123,133,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.65;background-image:repeating-linear-gradient(90deg,rgba(26,26,26,.02) 0 1px,transparent 1px 24px)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+a{color:var(--accent)}
+.masthead{border-bottom:3px double var(--ink)}
+.masthead .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand b{display:block;font-size:17px;letter-spacing:.02em}
+.brand span{display:block;font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:.14em}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{font-family:'Courier New',monospace;font-size:13px;letter-spacing:.05em;color:var(--ink);text-decoration:none;padding:7px 11px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.hero{padding:52px 0 40px;border-bottom:1px solid var(--rule)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{font-family:'Courier New',monospace;font-size:12px;letter-spacing:.22em;color:var(--accent);margin-bottom:14px}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.1;font-weight:normal;margin-bottom:18px}
+h1 em{color:var(--accent);font-style:italic}
+.lede{color:var(--muted);font-size:17px;max-width:52ch;margin-bottom:26px}
+.btn{display:inline-block;font-family:'Courier New',monospace;font-size:13px;font-weight:bold;letter-spacing:.06em;padding:11px 20px;background:var(--accent);color:var(--base);text-decoration:none;border:1px solid var(--accent);cursor:pointer}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--muted)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap}
+.herofigure{background:var(--panel);border:1px solid var(--rule);padding:10px}
+.herofigure svg{display:block;width:100%;height:auto}
+.beam{animation:sweep 7s linear infinite;transform-origin:230px 96px}
+@keyframes sweep{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+section{padding:54px 0;border-bottom:1px solid var(--rule)}
+h2{font-size:clamp(24px,3vw,34px);font-weight:normal;margin-bottom:10px}
+h2 .no{font-family:'Courier New',monospace;color:var(--accent);font-size:15px;letter-spacing:.15em;display:block;margin-bottom:8px}
+.sec-intro{color:var(--muted);max-width:64ch;margin-bottom:30px}
+.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start}
+.prose p{margin-bottom:14px}
+.prose b{color:var(--accent)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.stat{background:var(--panel);padding:16px 14px}
+.stat b{display:block;font-family:'Courier New',monospace;font-size:24px;color:var(--accent);line-height:1.1}
+.stat span{font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.rota{margin-top:22px;border:1px solid var(--rule);background:var(--panel);padding:18px 20px}
+.rota h3{font-family:'Courier New',monospace;font-size:12px;letter-spacing:.2em;color:var(--accent);margin-bottom:12px}
+.rota p{color:var(--muted);font-size:13.5px;margin-bottom:8px}
+.lights-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.lightbtn{background:var(--panel);border:1px solid var(--rule);padding:12px;cursor:pointer;text-align:left;font-family:'Courier New',monospace;color:var(--ink);transition:border-color .12s,transform .12s}
+.lightbtn:hover{border-color:var(--accent);transform:translateY(-2px)}
+.lightbtn.active{border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent2);background:var(--accent);color:var(--base)}
+.lightbtn .lc{display:block;font-size:14px;font-weight:bold;letter-spacing:.06em;margin-bottom:4px}
+.lightbtn .ln{display:block;font-size:10.5px;letter-spacing:.04em;opacity:.85}
+.lightbtn .lch{display:block;font-size:10px;color:var(--accent2);margin-top:4px}
+.lightbtn.active .lch{color:var(--base)}
+.light-detail{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:start}
+.chartbox{background:var(--panel);border:1px solid var(--rule);padding:16px}
+.chartbox svg{display:block;width:100%;height:auto}
+.chart-legend{display:flex;gap:16px;flex-wrap:wrap;font-family:'Courier New',monospace;font-size:10.5px;color:var(--muted);margin-top:10px;letter-spacing:.06em}
+.chart-legend i{display:inline-block;width:12px;height:10px;margin-right:5px;vertical-align:-1px}
+.lampbox{background:var(--panel);border:1px solid var(--rule);padding:16px;display:flex;flex-direction:column;gap:12px}
+.lamp-row{display:flex;align-items:center;gap:16px}
+.lamp-svg{flex:0 0 auto}
+.lamp-meta{font-family:'Courier New',monospace;font-size:12px;line-height:1.9}
+.lamp-meta b{color:var(--accent)}
+.lamp-state{font-family:'Courier New',monospace;font-size:13px;font-weight:bold;letter-spacing:.1em;padding:8px 12px;border:1px solid var(--rule);text-align:center}
+.lamp-state.on{background:var(--accent2);color:var(--ink);border-color:var(--accent2)}
+.lamp-state.off{color:var(--muted)}
+.lastlog{border-left:3px solid var(--accent2);padding:10px 14px;background:var(--base);font-style:italic;font-size:14px;color:var(--muted)}
+.lastlog b{color:var(--ink);font-style:normal;font-family:'Courier New',monospace;font-size:12px;display:block;margin-bottom:4px}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);background:var(--panel)}
+.tbl{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-size:12.5px;min-width:680px}
+.tbl th{text-align:left;color:var(--accent);border-bottom:2px solid var(--accent);padding:9px 12px;letter-spacing:.05em;font-size:11px;text-transform:uppercase}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl tr:hover td{background:rgba(45,62,74,.06)}
+.filterbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.filterbar label{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+select,input[type=text],input[type=email],textarea{background:var(--panel);color:var(--ink);border:1px solid var(--muted);font-family:'Courier New',monospace;font-size:13px;padding:9px 10px;max-width:100%}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+.logcount{font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:.1em;margin-left:auto}
+form.join{background:var(--panel);border:1px solid var(--rule);padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+form.join .full{grid-column:1/-1}
+form.join label{display:block;font-family:'Courier New',monospace;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
+.confirm{border:1px solid var(--accent);background:rgba(45,62,74,.1);padding:14px 16px;font-family:'Courier New',monospace;font-size:13px}
+.confirm b{color:var(--accent)}
+.app-list{margin-top:14px;font-family:'Courier New',monospace;font-size:12.5px;color:var(--muted)}
+.app-list div{padding:6px 0;border-bottom:1px dashed var(--rule2)}
+.app-list b{color:var(--ink)}
+footer{padding:44px 0 54px}
+.footgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+footer h4{font-family:'Courier New',monospace;font-size:11.5px;letter-spacing:.2em;color:var(--accent);margin-bottom:12px;text-transform:uppercase}
+footer p{color:var(--muted);font-size:13.5px;margin-bottom:6px}
+footer .colophon{font-size:12.5px;border-top:1px solid var(--rule);margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:900px){
+  .hero-grid,.cols,.light-detail{grid-template-columns:1fr}
+  .lights-grid{grid-template-columns:1fr 1fr}
+  .footgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  .hero{padding:34px 0 30px}
+  section{padding:38px 0}
+  .lights-grid{grid-template-columns:1fr}
+  form.join{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr}
+  .logcount{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M13,30 L15,12 L19,12 L21,30 Z" fill="#2d3e4a"/><rect x="13" y="8" width="8" height="5" fill="#c9a227"/><path d="M10,8 L24,8 L17,3 Z" fill="#2d3e4a"/><path d="M17,8 L4,4 M17,8 L30,4" stroke="#c9a227" stroke-width="1.4"/><path d="M8,30 h18" stroke="#2d3e4a" stroke-width="2"/></svg>
+      <span><b>The Lighthouse Keepers' Association</b><span>Est. 1836 &middot; The Light List</span></span>
+    </a>
+    <nav>
+      <a href="#association">The Association</a>
+      <a href="#lights">The Lights</a>
+      <a href="#log">The Log</a>
+      <a href="#join">Join</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">THE LIGHT LIST &middot; 2027 &middot; 12 STATIONS</div>
+      <h1>The light that <em>never goes out.</em></h1>
+      <p class="lede">We are the keepers who still tend the lights. Twelve stations, eight keepers, one association founded in 1836. Every station has a character — a signature of flashes written in the Light List — and every keeper keeps the log. Read both below.</p>
+      <div class="btnrow">
+        <a class="btn" href="#lights">Read the light characters</a>
+        <a class="btn ghost" href="#log">Open the log</a>
+      </div>
+    </div>
+    <figure class="herofigure">
+      <svg viewBox="0 0 460 340" role="img" aria-label="A lighthouse on rocks with a rotating beam under a starry sky">
+        <rect width="460" height="340" fill="#2d3e4a"/>
+        <g fill="#f0e9d8" opacity=".7"><circle cx="40" cy="40" r="1.5"/><circle cx="120" cy="70" r="1.1"/><circle cx="200" cy="30" r="1.4"/><circle cx="300" cy="60" r="1.1"/><circle cx="400" cy="40" r="1.5"/><circle cx="430" cy="110" r="1.1"/><circle cx="60" cy="120" r="1.1"/><circle cx="360" cy="140" r="1.1"/></g>
+        <circle cx="390" cy="60" r="20" fill="#f0e9d8" opacity=".9"/>
+        <g class="beam">
+          <path d="M230,96 L60,40 L60,152 Z" fill="#c9a227" opacity=".18"/>
+          <path d="M230,96 L400,40 L400,152 Z" fill="#c9a227" opacity=".1"/>
+        </g>
+        <path d="M0,290 q60,-10 120,0 q60,10 120,0 q60,-10 120,0 q60,10 100,0" fill="none" stroke="#1a1a1a" stroke-width="2" opacity=".6"/>
+        <path d="M0,300 h460" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M150,290 L170,120 L190,120 L210,290 Z" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M150,290 L170,120 L190,120 L210,290 Z" fill="none" stroke="#c9a227" stroke-width="1" opacity=".5"/>
+        <path d="M163,200 h74 M168,160 h64" stroke="#1a1a1a" stroke-width="1.4" opacity=".4"/>
+        <rect x="164" y="96" width="52" height="26" fill="#1a1a1a"/>
+        <rect x="176" y="102" width="28" height="14" fill="#c9a227"/>
+        <path d="M160,96 L220,96 L190,74 Z" fill="#1a1a1a"/>
+        <path d="M190,74 L190,64" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="190" cy="60" r="4" fill="#c9a227"/>
+        <path d="M120,290 q10,-16 24,-10 q14,6 26,2 M260,292 q12,-14 26,-8 q14,6 28,0" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <text x="20" y="322" font-family="Courier New, monospace" font-size="10" fill="#f0e9d8" letter-spacing="2" opacity=".8">ST. ALDHELM'S HEAD &middot; Fl W 10s &middot; 1836</text>
+      </svg>
+    </figure>
+  </div>
+</div>
+
+<main>
+
+<section id="association">
+  <div class="wrap">
+    <h2><span class="no">I &middot; THE ASSOCIATION</span>The keepers, the stations</h2>
+    <div class="cols">
+      <div class="prose">
+        <p>The Association was founded in <b>1836</b> at the Trinity House coffee room, by nine keepers who wanted a voice in the Light List. Today it represents the last <b>twelve manned stations</b> in the country — the lights that still have a keeper who sleeps in the tower and trims the wick at four in the morning.</p>
+        <p>Every station has a <b>character</b>: a signature of flashes, fixed for a century and written in the Light List in Courier. <b>Fl W 10s</b> is a single white flash every ten seconds. <b>Fl(2) R 15s</b> is two red flashes every fifteen. A sailor who knows the character knows the coast without a chart.</p>
+        <p>The Association keeps the rota, the mantles and the log. It also keeps the promise: <b>the light never goes out.</b> When a keeper is ill, the relief keeper walks the cliff path with a lantern and a spare mantle, and the light stays lit.</p>
+      </div>
+      <div>
+        <div class="stats">
+          <div class="stat"><b>12</b><span>Manned stations</span></div>
+          <div class="stat"><b>8</b><span>Keepers</span></div>
+          <div class="stat"><b>190</b><span>Years</span></div>
+          <div class="stat"><b>1836</b><span>Founded</span></div>
+        </div>
+        <div class="rota">
+          <h3>THE WINTER ROTA &middot; WEEK 52</h3>
+          <p><b>Mon&ndash;Wed:</b> T. Penrose, St. Aldhelm's Head &middot; M. Collis, The Needles</p>
+          <p><b>Thu&ndash;Sat:</b> A. Whittaker, Start Point &middot; R. Hargreaves, Longstone</p>
+          <p><b>Relief:</b> E. Fairweather, St. Catherine's &middot; H. Slade, Portland Bill</p>
+          <p><b>On call:</b> S. Mowbray, Dungeness &middot; J. Trewin, Bishop Rock</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lights">
+  <div class="wrap">
+    <h2><span class="no">II &middot; THE LIGHTS</span>The light character selector</h2>
+    <p class="sec-intro">Eight characters from the Light List. Click a light to draw its flash pattern, light the lamp in real time, and read the station, the keeper and the last entry in the log.</p>
+    <div class="lights-grid" id="lightsGrid"></div>
+    <div class="light-detail">
+      <div class="chartbox">
+        <div style="font-family:'Courier New',monospace;font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:10px">LIGHT CHARACTER &middot; <span id="charCode"></span></div>
+        <div id="flashChart"></div>
+        <div class="chart-legend">
+          <span><i style="background:var(--accent2)"></i> LIGHT ON</span>
+          <span><i style="border:1px dashed var(--muted)"></i> DARK</span>
+          <span>TIMELINE IN SECONDS</span>
+        </div>
+      </div>
+      <div class="lampbox">
+        <div class="lamp-row">
+          <svg class="lamp-svg" width="90" height="110" viewBox="0 0 90 110" aria-hidden="true">
+            <path d="M30,104 L36,34 L54,34 L60,104 Z" fill="#e6ddc8" stroke="#1a1a1a" stroke-width="1.6"/>
+            <rect x="34" y="18" width="22" height="16" fill="#1a1a1a"/>
+            <rect id="lampGlow" x="38" y="22" width="14" height="8" fill="#c9a227"/>
+            <path d="M30,18 L60,18 L45,6 Z" fill="#1a1a1a"/>
+            <path d="M45,6 L45,1" stroke="#1a1a1a" stroke-width="1.6"/>
+            <path id="beamL" d="M38,26 L2,12 L2,40 Z" fill="#c9a227" opacity=".2"/>
+            <path id="beamR" d="M52,26 L88,12 L88,40 Z" fill="#c9a227" opacity=".2"/>
+            <path d="M20,104 h50" stroke="#1a1a1a" stroke-width="2"/>
+          </svg>
+          <div class="lamp-meta" id="lampMeta"></div>
+        </div>
+        <div class="lamp-state off" id="lampState">DARK</div>
+        <div class="lastlog" id="lastLog"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="log">
+  <div class="wrap">
+    <h2><span class="no">III &middot; THE LOG</span>The keepers' log, December 2026</h2>
+    <p class="sec-intro">Every station keeps a log in the same hand: the time, the weather, the character, the small things. Filter by station or search the text. The Association reads every page.</p>
+    <div class="filterbar">
+      <label for="logStation">Station</label>
+      <select id="logStation"><option value="all">All stations</option></select>
+      <input type="text" id="logSearch" placeholder="Search the log&hellip;" aria-label="Search the log" style="width:220px">
+      <span class="logcount" id="logCount"></span>
+    </div>
+    <div class="tablewrap">
+      <table class="tbl">
+        <thead><tr><th>Date</th><th>Station</th><th>Keeper</th><th>Entry</th></tr></thead>
+        <tbody id="logBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <h2><span class="no">IV &middot; JOIN</span>Apply to the Association</h2>
+    <p class="sec-intro">The Association takes four assistants a year. You do not need to know a character from a comma — you need to be able to climb a tower at four in the morning and trim a wick without being asked twice.</p>
+    <form class="join" id="joinForm" novalidate>
+      <div><label for="jName">Your name</label><input type="text" id="jName" placeholder="T. Penrose" required></div>
+      <div><label for="jEmail">Email</label><input type="email" id="jEmail" placeholder="you@light.example" required></div>
+      <div><label for="jStation">Preferred station</label>
+        <select id="jStation">
+          <option>St. Aldhelm's Head</option><option>The Needles</option><option>Start Point</option><option>Longstone</option><option>Dungeness</option><option>St. Catherine's</option><option>Bishop Rock</option><option>Portland Bill</option><option>Any station</option>
+        </select>
+      </div>
+      <div><label for="jExp">Experience</label>
+        <select id="jExp"><option>None — willing to learn</option><option>Assistant keeper</option><option>Kept a light before</option><option>Sailor</option><option>Engineer</option></select>
+      </div>
+      <div class="full"><label for="jWhy">Why do you want to keep a light?</label><textarea id="jWhy" rows="4" placeholder="My grandfather kept the Longstone. I would like to keep it too." required></textarea></div>
+      <div class="full"><button class="btn" type="submit">Send the application</button></div>
+      <div class="full" id="joinMsg"></div>
+    </form>
+    <div class="app-list" id="appList"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <h4>The Association</h4>
+        <p>1 Trinity House Row, London EC3N 4DH</p>
+        <p>Open Mon&ndash;Fri, 09:00&ndash;17:00</p>
+        <p>The Light List published each January</p>
+      </div>
+      <div>
+        <h4>The Keepers</h4>
+        <p>Principal keeper: T. Penrose</p>
+        <p>Relief keeper: E. Fairweather</p>
+        <p>Log editor: Miss A. Pengelly</p>
+      </div>
+      <div>
+        <h4>Colophon</h4>
+        <p>The log set in Georgia; characters in Courier New.</p>
+        <p>All lights drawn from the 2027 Light List.</p>
+        <p>&copy; 2026 The Lighthouse Keepers' Association</p>
+      </div>
+    </div>
+    <div class="colophon">
+      <span>THE LIGHT NEVER GOES OUT</span>
+      <span>EST. 1836</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var LIGHTS=[
+ {id:"l1",code:"Fl W 10s",name:"St. Aldhelm's Head",keeper:"T. Penrose",color:"white",period:10,pattern:[[0.5,1],[9.5,0]],height:"37 m",range:"16 nm",built:"1836",log:"04:12 — Lamp trimmed, wick cleaned. Visibility 8 nm. Sea moderate, SW 4.",date:"28 Dec 2026"},
+ {id:"l2",code:"Fl(2) R 15s",name:"The Needles",keeper:"M. Collis",color:"red",period:15,pattern:[[0.5,1],[2.5,0],[0.5,1],[11.5,0]],height:"24 m",range:"12 nm",built:"1859",log:"22:40 — Two red flashes logged by the coaster 'Merry Maid'. Character confirmed.",date:"27 Dec 2026"},
+ {id:"l3",code:"Fl(3) W 20s",name:"Start Point",keeper:"A. Whittaker",color:"white",period:20,pattern:[[0.5,1],[3.5,0],[0.5,1],[3.5,0],[0.5,1],[11.5,0]],height:"59 m",range:"25 nm",built:"1906",log:"03:05 — Fog signal tested. The three white flashes read well from the ferry.",date:"26 Dec 2026"},
+ {id:"l4",code:"LFl W 15s",name:"Longstone",keeper:"R. Hargreaves",color:"white",period:15,pattern:[[2.5,1],[12.5,0]],height:"26 m",range:"18 nm",built:"1826",log:"Christmas. The long white flash at 19:00, the same as every Christmas since 1898.",date:"25 Dec 2026"},
+ {id:"l5",code:"Oc R 10s",name:"Dungeness",keeper:"S. Mowbray",color:"red",period:10,pattern:[[9.5,1],[0.5,0]],height:"31 m",range:"14 nm",built:"1904",log:"18:30 — Occulting red, 9.5 on, 0.5 off. The new mantle holds.",date:"24 Dec 2026"},
+ {id:"l6",code:"Iso W 6s",name:"St. Catherine's",keeper:"E. Fairweather",color:"white",period:6,pattern:[[3,1],[3,0]],height:"58 m",range:"20 nm",built:"1838",log:"11:15 — Iso white, 3 and 3. The clockwork is a quarter fast; corrected.",date:"23 Dec 2026"},
+ {id:"l7",code:"Fl(4) W 30s",name:"Bishop Rock",keeper:"J. Trewin",color:"white",period:30,pattern:[[0.5,1],[6.5,0],[0.5,1],[6.5,0],[0.5,1],[6.5,0],[0.5,1],[2,0]],height:"44 m",range:"18 nm",built:"1858",log:"06:50 — Four white flashes over 30 seconds. The wave struck the gallery at 06:52; no damage.",date:"22 Dec 2026"},
+ {id:"l8",code:"Fl W 5s",name:"Portland Bill",keeper:"H. Slade",color:"white",period:5,pattern:[[0.5,1],[4.5,0]],height:"23 m",range:"13 nm",built:"1906",log:"20:00 — Fl W 5s. The yachtsman on the radio says he can see it from 14 nm.",date:"21 Dec 2026"}
+];
+var LOG=[
+ {d:"28 Dec 2026",s:"St. Aldhelm's Head",k:"T. Penrose",t:"04:12 — Lamp trimmed, wick cleaned. Visibility 8 nm. Sea moderate, SW 4."},
+ {d:"27 Dec 2026",s:"The Needles",k:"M. Collis",t:"22:40 — Two red flashes logged by the coaster 'Merry Maid'. Character confirmed."},
+ {d:"26 Dec 2026",s:"Start Point",k:"A. Whittaker",t:"03:05 — Fog signal tested. The three white flashes read well from the ferry."},
+ {d:"25 Dec 2026",s:"Longstone",k:"R. Hargreaves",t:"Christmas. The long white flash at 19:00, the same as every Christmas since 1898."},
+ {d:"24 Dec 2026",s:"Dungeness",k:"S. Mowbray",t:"18:30 — Occulting red, 9.5 on, 0.5 off. The new mantle holds."},
+ {d:"23 Dec 2026",s:"St. Catherine's",k:"E. Fairweather",t:"11:15 — Iso white, 3 and 3. The clockwork is a quarter fast; corrected."},
+ {d:"22 Dec 2026",s:"Bishop Rock",k:"J. Trewin",t:"06:50 — Four white flashes over 30 seconds. The wave struck the gallery at 06:52; no damage."},
+ {d:"21 Dec 2026",s:"Portland Bill",k:"H. Slade",t:"20:00 — Fl W 5s. The yachtsman on the radio says he can see it from 14 nm."},
+ {d:"20 Dec 2026",s:"St. Aldhelm's Head",k:"T. Penrose",t:"09:30 — Spare mantle fitted. The Association's courier brought it from Dorchester."},
+ {d:"19 Dec 2026",s:"The Needles",k:"M. Collis",t:"16:20 — Red character checked against the 1911 card. No change."}
+];
+var current=null, timer=null, t0=0;
+var grid=document.getElementById("lightsGrid");
+var chart=document.getElementById("flashChart");
+var charCode=document.getElementById("charCode");
+var lampMeta=document.getElementById("lampMeta");
+var lampState=document.getElementById("lampState");
+var lastLog=document.getElementById("lastLog");
+var lampGlow=document.getElementById("lampGlow");
+var beamL=document.getElementById("beamL");
+var beamR=document.getElementById("beamR");
+
+LIGHTS.forEach(function(l){
+  var b=document.createElement("button");
+  b.type="button";b.className="lightbtn";b.setAttribute("data-id",l.id);
+  b.innerHTML='<span class="lc">'+l.code+'</span><span class="ln">'+l.name+'</span><span class="lch">'+l.period+'s period &middot; '+l.range+'</span>';
+  b.addEventListener("click",function(){selectLight(l.id);});
+  grid.appendChild(b);
+});
+
+function flashChartSVG(l){
+  var W=520,H=118,pad=34,trackY=40,trackH=26;
+  var px=W-2*pad,period=l.period;
+  var blocks="",t=0;
+  l.pattern.forEach(function(seg){
+    var w=seg[0]/period*px;
+    var x=pad+t/period*px;
+    if(seg[1]===1){
+      var col=l.color==="red"?"#c1443c":"#c9a227";
+      blocks+='<rect x="'+x.toFixed(1)+'" y="'+trackY+'" width="'+Math.max(w,1).toFixed(1)+'" height="'+trackH+'" fill="'+col+'"/>';
+    }else{
+      blocks+='<rect x="'+x.toFixed(1)+'" y="'+trackY+'" width="'+Math.max(w,1).toFixed(1)+'" height="'+trackH+'" fill="none" stroke="rgba(110,123,133,.55)" stroke-dasharray="3 3"/>';
+    }
+    t+=seg[0];
+  });
+  var ticks="";
+  for(var s=0;s<=period;s++){
+    var x=pad+s/period*px;
+    ticks+='<line x1="'+x.toFixed(1)+'" y1="'+(trackY+trackH)+'" x2="'+x.toFixed(1)+'" y2="'+(trackY+trackH+5)+'" stroke="#6e7b85" stroke-width="1"/>';
+    if(s%5===0||period<=6){
+      ticks+='<text x="'+x.toFixed(1)+'" y="'+(trackY+trackH+18)+'" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#6e7b85">'+s+'</text>';
+    }
+  }
+  var label='<text x="'+pad+'" y="24" font-family="Courier New, monospace" font-size="11" fill="#1a1a1a" letter-spacing="1">'+l.code+' &middot; '+l.period+' SECOND PERIOD &middot; '+l.color.toUpperCase()+'</text>';
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Flash pattern for '+l.code+'">'+
+    '<rect width="'+W+'" height="'+H+'" fill="#f0e9d8"/>'+
+    label+blocks+ticks+
+    '<line x1="'+pad+'" y1="'+(trackY-6)+'" x2="'+(pad+px)+'" y2="'+(trackY-6)+'" stroke="#1a1a1a" stroke-width="1"/>'+
+    '</svg>';
+}
+function isOn(l,elapsed){
+  var t=elapsed%l.period;
+  for(var i=0;i<l.pattern.length;i++){
+    if(t<l.pattern[i][0]){return l.pattern[i][1]===1;}
+    t-=l.pattern[i][0];
+  }
+  return false;
+}
+function tick(){
+  if(!current)return;
+  var elapsed=(Date.now()-t0)/1000;
+  var on=isOn(current,elapsed);
+  var glow=on?(current.color==="red"?"#e07a72":"#e8c86a"):"#3a3a3a";
+  lampGlow.setAttribute("fill",glow);
+  beamL.setAttribute("opacity",on?".45":".06");
+  beamR.setAttribute("opacity",on?".3":".04");
+  lampState.textContent=on?"LIGHT ON":"DARK";
+  lampState.className="lamp-state "+(on?"on":"off");
+}
+function selectLight(id){
+  var l=null;
+  LIGHTS.forEach(function(x){if(x.id===id)l=x;});
+  if(!l)return;
+  current=l;
+  grid.querySelectorAll(".lightbtn").forEach(function(b){
+    b.classList.toggle("active",b.getAttribute("data-id")===id);
+  });
+  charCode.textContent=l.code;
+  chart.innerHTML=flashChartSVG(l);
+  lampMeta.innerHTML=
+    '<b>STATION</b> '+l.name+'<br>'+
+    '<b>KEEPER</b> '+l.keeper+'<br>'+
+    '<b>CHARACTER</b> '+l.code+'<br>'+
+    '<b>FOCAL HEIGHT</b> '+l.height+' &middot; <b>RANGE</b> '+l.range+'<br>'+
+    '<b>BUILT</b> '+l.built+' &middot; <b>PERIOD</b> '+l.period+'s';
+  lastLog.innerHTML='<b>LAST LOG &middot; '+l.date+'</b>'+l.log;
+  t0=Date.now();
+  if(timer)clearInterval(timer);
+  timer=setInterval(tick,100);
+  tick();
+}
+
+/* log table */
+var logStation=document.getElementById("logStation");
+var stations=["all"];
+LOG.forEach(function(e){if(stations.indexOf(e.s)===-1)stations.push(e.s);});
+stations.forEach(function(s){
+  var o=document.createElement("option");o.value=s;o.textContent=s==="all"?"All stations":s;logStation.appendChild(o);
+});
+var logSearch=document.getElementById("logSearch");
+function renderLog(){
+  var st=logStation.value,q=logSearch.value.toLowerCase();
+  var rows=LOG.filter(function(e){
+    var okS=st==="all"||e.s===st;
+    var okQ=!q||(e.t+" "+e.k+" "+e.d).toLowerCase().indexOf(q)!==-1;
+    return okS&&okQ;
+  });
+  document.getElementById("logBody").innerHTML=rows.map(function(e){
+    return "<tr><td>"+e.d+"</td><td>"+e.s+"</td><td>"+e.k+"</td><td>"+e.t+"</td></tr>";
+  }).join("")||'<tr><td colspan="4" style="color:var(--muted)">No entries match. The keeper suggests checking the date.</td></tr>';
+  document.getElementById("logCount").textContent=rows.length+" OF "+LOG.length+" ENTRIES";
+}
+logStation.addEventListener("change",renderLog);
+logSearch.addEventListener("input",renderLog);
+
+/* join form */
+var appCount=0;
+document.getElementById("joinForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=document.getElementById("jName").value.trim();
+  var email=document.getElementById("jEmail").value.trim();
+  var why=document.getElementById("jWhy").value.trim();
+  var msg=document.getElementById("joinMsg");
+  if(!name||!email||!why){msg.innerHTML='<div class="confirm">An application needs a name, an email and a reason.</div>';return;}
+  appCount++;
+  var num="APP-2027-"+String(appCount).padStart(3,"0");
+  var st=document.getElementById("jStation").value;
+  msg.innerHTML='<div class="confirm">Application filed as <b>'+num+'</b>. The Association writes before the end of January.</div>';
+  var list=document.getElementById("appList");
+  var row=document.createElement("div");
+  row.innerHTML='<b>'+num+'</b> &middot; '+st+' &middot; '+name+' &middot; '+email;
+  list.insertBefore(row,list.firstChild);
+  this.reset();
+});
+selectLight("l1");
+renderLog();
+})();
+</script>
+</body>
+</html>

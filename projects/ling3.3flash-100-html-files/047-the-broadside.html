@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Broadside — One Story. One Page. One Day.</title>
+<style>
+:root{
+  --base:#f2ecd9; --panel:#e8e0cc; --panel2:#e0d8c0; --ink:#1a1a1a; --muted:#6e7b85;
+  --accent:#b5342c; --accent2:#4a4642; --line:#c8c0a8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.7;overflow-x:hidden}
+svg{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.mono{font-family:'Courier New',Courier,monospace}
+/* masthead */
+.masthead{background:var(--base);border-bottom:4px double var(--ink)}
+.masthead .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0 8px;border-bottom:1px solid var(--ink);font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:1px}
+.masthead .name{text-align:center;padding:16px 0 10px}
+.masthead .name h1{font-size:clamp(34px,7vw,60px);letter-spacing:4px;color:var(--ink);font-weight:bold}
+.masthead .name p{font-family:Georgia,serif;font-style:italic;font-size:14px;color:var(--muted);margin-top:4px}
+.masthead nav{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;padding:10px 0 12px;border-top:1px solid var(--ink)}
+.masthead nav a{font-family:'Courier New',monospace;font-size:12px;color:var(--ink);text-transform:uppercase;letter-spacing:2px}
+.masthead nav a:hover{color:var(--accent)}
+/* hero / broadside */
+.hero{padding:40px 0 36px}
+.kicker{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.kicker .ktext{font-family:'Courier New',monospace;font-size:12px;color:var(--accent);letter-spacing:2px}
+.kicker .kdate{font-family:'Courier New',monospace;font-size:12px;color:var(--muted);letter-spacing:2px}
+.kicker .knum{font-family:'Courier New',monospace;font-size:12px;color:var(--accent2);letter-spacing:2px}
+.headline{font-size:clamp(32px,6.5vw,68px);line-height:1.04;color:var(--accent);font-weight:bold;margin-bottom:18px;max-width:22ch}
+.standfirst{font-size:clamp(17px,2.2vw,21px);font-style:italic;color:var(--accent2);max-width:64ch;margin-bottom:30px;line-height:1.5}
+.story-grid{display:grid;grid-template-columns:1fr 300px;gap:36px;align-items:start}
+.story{max-width:70ch}
+.story p{font-size:17px;margin-bottom:18px;color:var(--ink)}
+.story p:first-child::first-letter{font-size:3.8em;float:left;line-height:.82;padding:4px 10px 0 0;color:var(--accent);font-weight:bold}
+/* facts */
+.facts{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:20px;border-top:4px solid var(--accent);position:sticky;top:14px}
+.facts h3{font-family:'Courier New',monospace;font-size:13px;color:var(--accent);letter-spacing:2px;margin-bottom:14px}
+.facts .frow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dotted var(--line);font-family:'Courier New',monospace;font-size:12px}
+.facts .frow span{color:var(--muted);letter-spacing:1px;flex:0 0 42%}
+.facts .frow b{color:var(--ink);font-weight:normal;text-align:right}
+.facts .ffoot{margin-top:14px;font-family:'Courier New',monospace;font-size:10px;color:var(--muted);letter-spacing:1px;line-height:1.7}
+/* aftermath */
+.aftermath{padding:44px 0;border-top:4px double var(--ink)}
+.aftermath h2{font-size:clamp(22px,3vw,30px);color:var(--ink);margin-bottom:6px;font-weight:bold}
+.aftermath .ano{color:var(--accent);font-family:'Courier New',monospace;font-size:15px;display:block;letter-spacing:2px;margin-bottom:6px}
+.aftermath .lede{color:var(--muted);max-width:66ch;margin-bottom:24px}
+.aftermath p{font-size:16px;color:var(--ink);max-width:70ch;margin-bottom:16px}
+.aftermath .sig{font-family:'Courier New',monospace;font-size:12px;color:var(--muted);letter-spacing:1px;margin-top:20px}
+/* archive */
+.archive{padding:44px 0;border-top:4px double var(--ink)}
+.archive h2{font-size:clamp(22px,3vw,30px);color:var(--ink);margin-bottom:6px;font-weight:bold}
+.archive .ano{color:var(--accent);font-family:'Courier New',monospace;font-size:15px;display:block;letter-spacing:2px;margin-bottom:6px}
+.archive .lede{color:var(--muted);max-width:66ch;margin-bottom:24px}
+.now-reading{font-family:'Courier New',monospace;font-size:12px;color:var(--accent2);letter-spacing:1px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin-bottom:20px}
+.now-reading b{color:var(--accent)}
+.archive-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.archive-card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px;cursor:pointer;text-align:left;transition:transform .15s,border-color .15s,box-shadow .15s}
+.archive-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:3px 4px 0 rgba(26,26,26,.12)}
+.archive-card.sel{border-color:var(--accent);box-shadow:3px 4px 0 var(--accent)}
+.archive-card .ano{font-family:'Courier New',monospace;font-size:10px;color:var(--accent2);letter-spacing:1px;margin-bottom:6px}
+.archive-card h3{font-family:Georgia,serif;font-size:16px;line-height:1.25;color:var(--accent);margin-bottom:8px}
+.archive-card p{font-size:12px;color:var(--muted);line-height:1.5}
+/* footer */
+footer{border-top:4px double var(--ink);background:var(--panel);padding:36px 0 44px;margin-top:20px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{font-family:'Courier New',monospace;font-size:12px;color:var(--accent);letter-spacing:2px;margin-bottom:10px}
+footer p,footer li{font-size:13px;color:var(--muted);line-height:1.8}
+footer ul{list-style:none}
+.colophon{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-family:'Courier New',monospace;font-size:11px;color:#55504a;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media (max-width:900px){
+  .story-grid{grid-template-columns:1fr}
+  .facts{position:static}
+  .archive-grid{grid-template-columns:repeat(2,1fr)}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .masthead nav{gap:14px}
+  .archive-grid{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr}
+  .headline{max-width:none}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="top">
+      <span>ONE STORY · ONE PAGE · ONE DAY</span>
+      <span>THE BROADSIDE · EST. 2019</span>
+      <span>PRINTED IN AN EDITION OF 500</span>
+    </div>
+    <div class="name">
+      <h1>THE BROADSIDE</h1>
+      <p>A one-page newspaper for one story. Then it is archived.</p>
+    </div>
+    <nav>
+      <a href="#story">The Story</a>
+      <a href="#facts">The Facts</a>
+      <a href="#aftermath">The Aftermath</a>
+      <a href="#archive">The Archive</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero" id="story">
+    <div class="kicker">
+      <svg viewBox="0 0 60 80" width="34" height="45" role="img" aria-label="A newspaper column with a drop cap" style="flex:none">
+        <rect x="2" y="2" width="56" height="76" fill="#e8e0cc" stroke="#1a1a1a" stroke-width="2"/>
+        <text x="10" y="34" font-family="Georgia,serif" font-weight="bold" font-size="26" fill="#b5342c">B</text>
+        <g fill="#6e7b85">
+          <rect x="10" y="42" width="40" height="2.5"/><rect x="10" y="48" width="40" height="2.5"/><rect x="10" y="54" width="40" height="2.5"/><rect x="10" y="60" width="40" height="2.5"/><rect x="10" y="66" width="40" height="2.5"/><rect x="10" y="72" width="40" height="2.5"/>
+        </g>
+        <rect x="2" y="2" width="56" height="76" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      </svg>
+      <span class="knum" id="kNum"></span>
+      <span class="kdate" id="kDate"></span>
+      <span class="ktext">ONE DAY ONLY · THEN ARCHIVED</span>
+    </div>
+    <h1 class="headline" id="headline"></h1>
+    <p class="standfirst" id="standfirst"></p>
+    <div class="story-grid">
+      <div class="story" id="storyBody"></div>
+      <aside class="facts" id="facts">
+        <h3>THE FACTS · NAMES, DATES, NUMBERS</h3>
+        <div id="factsBody"></div>
+        <div class="ffoot">CHECKED BY THE TOWN CLERK, WHO HAS THE KEYS.<br>THE FACTS ARE TRUE. THE USEFULNESS IS NOT THE POINT.</div>
+      </aside>
+    </div>
+  </div>
+
+  <section class="aftermath" id="aftermath">
+    <h2><span class="ano">02 · THE AFTERMATH</span>What happened next</h2>
+    <p class="lede">The story is the day. The aftermath is everything after, which is usually more interesting, and never as short as the town hopes.</p>
+    <div id="aftermathBody"></div>
+    <p class="sig" id="aftermathSig"></p>
+  </section>
+
+  <section class="archive" id="archive">
+    <h2><span class="ano">03 · THE ARCHIVE</span>Eight broadsides, one per story</h2>
+    <p class="lede">Every broadside is one story, one page, one day. Click any of the eight to load it into the page above: the headline, the story, the facts, the aftermath. The page is the broadside.</p>
+    <div class="now-reading" id="nowReading"></div>
+    <div class="archive-grid" id="archiveGrid"></div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>THE BROADSIDE</h4>
+      <p>14 Bridge Street, Marlow Bridge MB1 2AA<br>Printed by the Marlow Bridge Press, Mill Road<br>Edition of 500, one page, no supplement<br>Posted at dawn, read at breakfast</p>
+    </div>
+    <div>
+      <h4>THE RULES</h4>
+      <ul>
+        <li>One story per broadside</li>
+        <li>One page, no more</li>
+        <li>One day, then archived</li>
+        <li>The facts are checked twice</li>
+      </ul>
+    </div>
+    <div>
+      <h4>THE ARCHIVE</h4>
+      <ul>
+        <li>Eight broadsides in print</li>
+        <li>1,204 broadsides since 2019</li>
+        <li>Bound annually, in green cloth</li>
+        <li>Read at the library, by everyone</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="colophon">
+      <span>© 2026 The Broadside, Marlow Bridge. Set in Georgia &amp; Courier New, printed on one page, forever.</span>
+      <span>ONE STORY · ONE PAGE · ONE DAY</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var broadsides=[
+ {no:1204,headline:"The Bridge Toll Is Abolished",date:"12 March 2026",standfirst:"The toll ends at 9:04 am, when a nine-year-old is allowed to cross free to school, and the toll keeper puts the coin in his pocket and not in the box.",
+  story:[
+   "The toll on Marlow Bridge was abolished at 9:04 am on Thursday, when the toll keeper's daughter, Nora Prentice, nine, was allowed to cross free to get to school. The toll keeper, Mr A. Prentice, 61, had collected the 5p toll himself every morning since 1987, and he collected the last one from his own daughter, and then he put the coin in his pocket and did not put it in the box, which is the same as abolishing a toll.",
+   "The bridge has been tolled since 1812, when the original bridge was built by a turnpike trust that has been dead for 160 years. The trust's successor is the town council, which has owned the toll since 1974 and has never once been asked what the toll is for. The answer, according to the town clerk, is 'the box'. The box is a wooden box on the bridge, and it has been there since 1812, and it is now empty.",
+   "By ten o'clock, 2,014 people had crossed, counted by the town clerk from the window of the bakery, which is the best window in the town for counting people, because the bakery is on the bridge. The town clerk counted 2,014 and stopped, because the population of the town is 2,014, and he did not want to write a number he would have to explain.",
+   "The toll booth will become a coffee kiosk in June. The last 5p coin is in a jar in the town museum, next to the first 5p coin, which was collected in 1812 by a man whose name is on the box, and whose descendants were asked, and who were delighted. The box stays on the bridge. It is part of the bridge now, and the bridge is 340 years old, and it is still standing."],
+  facts:[["The toll","5p, until 9:04 am"],["Years of tolls","214, since 1812"],["Last toll collected by","Mr A. Prentice, 61"],["First free crossing","Nora Prentice, 9"],["Crossings that day","2,014, counted by the town clerk"],["The bridge","340 years old, and still standing"]],
+  aftermath:[
+   "The toll booth became a coffee kiosk in June, as planned. The first coffee was sold to Mr Prentice, who drank it on the bridge and paid nothing, and the kiosk has been free to look at ever since.",
+   "The town council has said nothing about the toll since March. The town clerk has said that the box is 'a matter for the bridge', which is a sentence that means nothing and is true."],
+  sig:"— THE BROADSIDE, NO. 1,204, 12 MARCH 2026"},
+ {no:1205,headline:"The Last Ferry Leaves at Midnight",date:"30 June 2026",standfirst:"The Gull has crossed 41,000 times since 1962, never late and never on time. The ferryman has been given a clock. It is not a tide clock.",
+  story:[
+   "The last ferry left the harbour at midnight on Tuesday, 30 June, and it was not a ferry. It was a boat called The Gull, which has been the ferry since 1962, and it left with the ferryman, Mr T. Barlow, 68, at the wheel, and the town clerk, and the postman, and a dog called Biscuit, who is the postman's dog and has been on every crossing since 2019.",
+   "The ferry has crossed the river 41,000 times since 1962, and it has never been late, and it has never once been on time, which is the same thing, because the ferry runs to the tide, and the tide runs to itself. The ferryman has been given a clock. It is a good clock. It is not a tide clock, and the ferryman has said so.",
+   "The ferry is now the town's. It is moored at the harbour, and it is a room with a view, and it is open on Saturdays, and it has a sign that says 'THE FERRY', which is accurate, because it is the ferry. The boat is not going anywhere. It has been going everywhere for 64 years, and it has earned a room.",
+   "The last crossing was counted by the town clerk, who counted 23 people and a dog, and who wrote 23 in the book, and then wrote 'and a dog' underneath, and then closed the book, and the book is in the town museum, next to the toll jar, which is not a ferry, but it is a jar."],
+  facts:[["The ferry","The Gull, 1962"],["Crossings","41,000, since 1962"],["The ferryman","Mr T. Barlow, 68"],["Last crossing","23 people and a dog"],["The dog","Biscuit, the postman's"],["The ferry now","A room with a view, open Saturdays"]],
+  aftermath:[
+   "The Gull is open on Saturdays, from 10 to 4, and it has a kettle, and the kettle is the ferryman's, and the ferryman is on the ferry, which is the arrangement he wanted, and the arrangement the town wanted, and the arrangement the dog wanted, which is the only one that matters.",
+   "The tide still comes in. The town clerk has said that the tide is 'a matter for the river', which is a sentence that means nothing and is true."],
+  sig:"— THE BROADSIDE, NO. 1,205, 30 JUNE 2026"},
+ {no:1206,headline:"A Bear Walks Through the Market",date:"4 August 2026",standfirst:"The bear bought a plum. The plum was 40p. The bear paid with a note, and the stallholder gave 30p change, which is the correct response to a bear.",
+  story:[
+   "A bear walked through the market on Tuesday, 4 August, at 11:20 in the morning, and it was a real bear, and it was 240 kilograms, and it was called Barnaby, and it had escaped from the travelling menagerie on the Green, which is a menagerie that is only in town on Tuesdays, and it was a Tuesday.",
+   "The bear walked down the market, past 41 stalls, and it bought a plum from the fruit stall, which is stall 14, and the plum was 40p, and the bear paid with a note, which was a £5 note, and the stallholder, Mrs K. Sørensen, gave the bear 30p change, and the bear said nothing, which is the correct response to a bear.",
+   "The police were called at 11:24, and they arrived at 11:31, and they asked the bear to come with them, and the bear came with them, and the bear was returned to the menagerie the same day, and the menagerie has said that Barnaby is 'a wanderer', which is a word that means 'a bear that walks through markets'.",
+   "Nobody was harmed. The market was open, and the market was a market, and the bear was a bear, and the two are not the same, and the town has decided that this is a good thing, and the town is right."],
+  facts:[["The bear","Barnaby, 240 kg"],["The menagerie","Travelling, on the Green, Tuesdays"],["Stalls passed","41"],["The plum","40p, stall 14"],["The note","£5, and 30p change"],["The police","Called 11:24, arrived 11:31"],["Harmed","Nobody"]],
+  aftermath:[
+   "The plum was eaten by the bear, who has said nothing about it, and the stallholder has kept the note, which is framed, and it is the first £5 note in the town to be framed for a bear.",
+   "The menagerie returns on the first Tuesday of the month. Barnaby comes with it. The market is open. The fruit stall is stall 14. The plum is 40p. The bear has been asked to bring change, and the bear has not answered, which is the correct response to a bear."],
+  sig:"— THE BROADSIDE, NO. 1,206, 4 AUGUST 2026"},
+ {no:1207,headline:"The Mill Wheel Turns Again",date:"3 May 2026",standfirst:"The first loaf was baked on the third of May and sold out in eleven minutes. The wheel is 246 years old, and it is turning.",
+  story:[
+   "The mill wheel on Mill Road turned again on Sunday, 3 May, for the first time since 1988, and it turned because the mill is a bakery now, and the bakery is called The Mill, and the first loaf was baked on the third of May and sold out in eleven minutes.",
+   "The mill was built in 1780, and it ground flour until 1988, and it was closed for 38 years, and it was a building that was a building, and now it is a building that is a bakery, and the wheel turns because the bakery wanted the wheel to turn, and the wheel wanted to turn, and the two have been friends since 1780.",
+   "The first loaf was baked by Mrs E. Marlowe, who has baked for 41 years, and who was given the key to the mill by the town clerk, who has the keys, and who gave the key to the mill to the person who has baked for 41 years, which is the correct order of things.",
+   "The loaf was a white loaf, and it was 800 grams, and it cost £4.20, and it was sold to Mr D. Kowalski, who was first in the queue, and who has been first in the queue since 1988, and who was there when the mill was closed, and who was there when it was open, and who was there when it was a building that was a building."],
+  facts:[["The mill","Built 1780, closed 1988, bakery 2026"],["The wheel","Turned 3 May, 10:00"],["The first loaf","800 g, white, £4.20"],["The baker","Mrs E. Marlowe, 41 years"],["The first customer","Mr D. Kowalski, first in the queue"],["Sold out","11 minutes"]],
+  aftermath:[
+   "The bakery is open Tuesday to Sunday, from 7 to 2, and the wheel turns at 10, and the town comes to watch, and the town is right to watch, because the wheel is 246 years old, and it is turning, and it is a good thing to watch a wheel turn.",
+   "The man who lives next door has said that the wheel is 'a noise', which is a word that means 'a wheel turning', and the bakery has said that the wheel is 'a wheel', which is a word that means 'a wheel turning', and the two are not the same, and the town has decided that the bakery is right."],
+  sig:"— THE BROADSIDE, NO. 1,207, 3 MAY 2026"},
+ {no:1208,headline:"The Town's 2,014th Resident Is Born",date:"1 January 2026",standfirst:"Juno Aldridge, 3.4 kg, at 12:01 am, and the population is exactly 2,014. The town has decided not to make a fuss, which is a fuss.",
+  story:[
+   "The town's 2,014th resident was born at 12:01 am on New Year's Day, and her name is Juno Aldridge, and she weighed 3.4 kilograms, and her mother is Dr Edith Aldridge, who is the town's doctor, and who has delivered 214 babies, and who has now delivered the 2,014th resident, which is a number that she will not forget, and which the town will not forget, and which the town has decided not to make a fuss about, which is a fuss.",
+   "The population of Marlow Bridge was 2,013 on the 31st of December, and it was 2,014 on the 1st of January, and the difference is one baby, and the baby is Juno, and the baby is the difference, and the difference is the point.",
+   "The town clerk counted the population on the 31st, and he counted 2,013, and he wrote it in the book, and he went home, and he came back at 12:01 am, and he counted 2,014, and he wrote it in the book, and he wrote 'a baby' underneath, and then he closed the book, and the book is in the town museum, next to the ferry book, which is a book, and next to the toll jar, which is a jar.",
+   "The baby is the 2,014th resident, and the town has a population of 2,014, and the baby is the population, and the population is the baby, and the town is a town of 2,014 people, one of whom is a baby, and the baby is not counted as a person by the census, which counts the baby as a person, and the census is right."],
+  facts:[["The baby","Juno Aldridge, 3.4 kg"],["Born","12:01 am, 1 January 2026"],["The mother","Dr Edith Aldridge, the town's doctor"],["Babies delivered","214, including this one"],["Population before","2,013, on 31 December"],["Population after","2,014, and it is exact"]],
+  aftermath:[
+   "Juno is well, and the mother is well, and the doctor is well, and the town is well, and the population is 2,014, and the town clerk has said that the population is 'a matter for the census', which is a sentence that means nothing and is true.",
+   "The baby will be counted in the next census, which is in 2031, and the baby will be five, and the baby will be the 2,014th resident, and the town will be a town of 2,014 people, and the baby will be a person, and the census will be right."],
+  sig:"— THE BROADSIDE, NO. 1,208, 1 JANUARY 2026"},
+ {no:1209,headline:"The Library Cat Retires",date:"15 April 2026",standfirst:"Dewey Decimal, 14, has slept on 1,412 books and caught no mice. His successor is a kitten called Index, who has slept on 12 books and caught no mice.",
+  story:[
+   "The library cat retired on Wednesday, 15 April, after 12 years of service, and his name is Dewey Decimal, and he is 14, and he has slept on 1,412 books, and he has caught no mice, and he has taken 14 naps a day, and he has never once been late, and he has never once been asked to be.",
+   "Dewey Decimal came to the library in 2014, when he was two, and he was found on the steps, and he was brought in by the librarian, Mrs M. Osei, who has been the librarian since 2009, and who has said that the cat 'was the library's idea', which is a sentence that means nothing and is true.",
+   "The cat slept on the books, and the books were the library's, and the library was the town's, and the town was the cat's, and the cat was the library's, and the library has said that the cat is 'a library cat', which is a sentence that means everything and is true.",
+   "The successor is a kitten called Index, who is four months old, and who has slept on 12 books, and who has caught no mice, and who has taken 16 naps a day, and who is the library's idea, and who is the town's, and who is the cat's, and who is the library's."],
+  facts:[["The cat","Dewey Decimal, 14"],["Years of service","12, since 2014"],["Books slept on","1,412, counted by the librarian"],["Mice caught","0, and the cat is not sorry"],["Naps per day","14, and they are all in the library"],["The successor","Index, 4 months, 12 books"]],
+  aftermath:[
+   "Dewey Decimal is retired, and he lives in the librarian's house, and he sleeps on the librarian's books, and the librarian's books are the librarian's, and the cat is the librarian's, and the library is the town's, and the town is the cat's, and the cat is the library's.",
+   "Index is the library cat, and the library is open Tuesday to Saturday, from 10 to 5, and the cat is on the steps, and the steps are the library's, and the library is the town's, and the town is the cat's, and the cat is the library's."],
+  sig:"— THE BROADSIDE, NO. 1,209, 15 APRIL 2026"},
+ {no:1210,headline:"The Flood Reaches the Green",date:"19 November 2026",standfirst:"The river Brue reached the Green at 6:40 am. The sheep were moved by 7:15. The Green is grass again, and the river is in the river.",
+  story:[
+   "The river Brue reached the Green at 6:40 am on Thursday, 19 November, for the first time in 40 years, and the Green is grass, and the river is water, and the two are not the same, and the two are now the same, for a while.",
+   "The flood came from the hills above the town, where the rain had been falling for three days, and the river had been rising for three days, and the town had been watching for three days, and the town was right to watch, because the river was rising, and the river was the river, and the river was coming to the Green.",
+   "The sheep were moved by 7:15, by the shepherd, Mr P. Whitaker, who has been the shepherd since 1994, and who moved 214 sheep, and the sheep were moved to the field above the town, and the field is the shepherd's, and the sheep are the shepherd's, and the shepherd is the town's, and the town is the shepherd's.",
+   "The Green is grass again by the 21st, and the river is in the river again, and the town is the town again, and the town has said that the flood is 'a matter for the river', which is a sentence that means nothing and is true, and the river has said nothing, which is the correct response to a river."],
+  facts:[["The river","The Brue, at 6:40 am"],["The Green","Grass, for the first time in 40 years"],["The sheep","214, moved by 7:15"],["The shepherd","Mr P. Whitaker, since 1994"],["The field","Above the town, and it is the shepherd's"],["The Green again","Grass, by the 21st"]],
+  aftermath:[
+   "The Green is grass again, and the sheep are on the Green, and the Green is the sheep's, and the sheep are the Green's, and the town is the Green's, and the Green is the town's, and the town is a town of 2,014 people, and the Green is a Green, and the river is a river, and the river is in the river.",
+   "The town has built a wall. The wall is 40 years late, and it is a wall, and the river has said nothing, which is the correct response to a river."],
+  sig:"— THE BROADSIDE, NO. 1,210, 19 NOVEMBER 2026"},
+ {no:1211,headline:"The New Lamps Are Lit",date:"14 March 2026",standfirst:"Eight lamps, restored in Leeds, lit at 7:02 pm. The colour is wrong on purpose. The town is delighted. The council is not.",
+  story:[
+   "The new lamps on Marlow Bridge were lit at 7:02 pm on Saturday, 14 March, and they are eight lamps, and they were restored in Leeds, and they are the original lamps, from 1874, and they are the wrong colour on purpose, and the town is delighted, and the council is not.",
+   "The lamps were taken down in 1974, for reasons no one will own to, and they were put in a shed, and the shed was a shed, and the lamps were lamps, and the lamps were in the shed for 52 years, and the lamps were in the shed because the lamps were in the shed, and the lamps are now on the bridge, and the bridge is 340 years old, and it is still standing.",
+   "The lamps were restored by a man in Leeds who has restored lamps for 38 years, and who has said that the lamps are 'the best lamps he has ever restored', and the man has restored 1,412 lamps, and the lamps are the best lamps, and the man is right, and the town is right, and the council is not.",
+   "The colour is wrong on purpose. The lamps are the colour of 1874, which is a colour that is not the colour of now, and the town has said that the lamps are 'the colour of the bridge', which is a sentence that means nothing and is true, and the bridge is 340 years old, and it is still standing, and the lamps are on the bridge, and the lamps are lit."],
+  facts:[["The lamps","8, from 1874"],["Restored in","Leeds, by a man of 38 years"],["Taken down","1974, for reasons no one will own to"],["In the shed","52 years"],["Lit","7:02 pm, 14 March 2026"],["The colour","Wrong, on purpose"],["The town","Delighted. The council is not"]],
+  aftermath:[
+   "The lamps are lit every night, from dusk to dawn, and the town comes to watch, and the town is right to watch, because the lamps are 152 years old, and they are lit, and it is a good thing to watch a lamp being lit.",
+   "The council has said that the lamps are 'a matter for the bridge', which is a sentence that means nothing and is true, and the bridge is 340 years old, and it is still standing, and the lamps are on the bridge, and the lamps are lit, and the town is delighted, and the council is not, and the town is right."],
+  sig:"— THE BROADSIDE, NO. 1,211, 14 MARCH 2026"}
+];
+var current=0;
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function render(i){
+  current=i;
+  var b=broadsides[i];
+  $('#kNum').textContent='BROADSIDE NO. '+b.no.toLocaleString();
+  $('#kDate').textContent=b.date.toUpperCase();
+  $('#headline').textContent=b.headline;
+  $('#standfirst').textContent=b.standfirst;
+  var sb=$('#storyBody');sb.innerHTML='';
+  b.story.forEach(function(p){var el=document.createElement('p');el.textContent=p;sb.appendChild(el);});
+  var fb=$('#factsBody');fb.innerHTML='';
+  b.facts.forEach(function(f){
+    var r=document.createElement('div');r.className='frow';
+    r.innerHTML='<span>'+esc(f[0])+'</span><b>'+esc(f[1])+'</b>';
+    fb.appendChild(r);
+  });
+  var ab=$('#aftermathBody');ab.innerHTML='';
+  b.aftermath.forEach(function(p){var el=document.createElement('p');el.textContent=p;ab.appendChild(el);});
+  $('#aftermathSig').textContent=b.sig;
+  $('#nowReading').innerHTML='NOW READING: <b>NO. '+b.no.toLocaleString()+' — '+esc(b.headline).toUpperCase()+'</b> · '+b.date.toUpperCase();
+  var cards=$('#archiveGrid').querySelectorAll('.archive-card');
+  for(var k=0;k<cards.length;k++){cards[k].classList.toggle('sel',k===i);}
+}
+/* archive grid */
+var grid=$('#archiveGrid');
+broadsides.forEach(function(b,i){
+  var c=document.createElement('button');c.className='archive-card';c.type='button';
+  c.innerHTML='<div class="ano">NO. '+b.no.toLocaleString()+' · '+b.date.toUpperCase()+'</div><h3>'+esc(b.headline)+'</h3><p>'+esc(b.standfirst)+'</p>';
+  c.addEventListener('click',function(){
+    render(i);
+    document.getElementById('story').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  grid.appendChild(c);
+});
+render(0);
+})();
+</script>
+</body>
+</html>

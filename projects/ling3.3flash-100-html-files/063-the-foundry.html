@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Foundry — Type Founders</title>
+<style>
+:root{
+  --base:#f0e9d8; --panel:#e6ddc8; --ink:#1a1a1a; --muted:#6e7b85;
+  --red:#b5342c; --rule:#4a4642; --card:#f7f1e3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,"Times New Roman",serif;background:var(--base);color:var(--ink);line-height:1.6}
+.mono{font-family:"Courier New",Courier,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* masthead */
+.masthead{background:var(--ink);color:var(--base);border-bottom:4px solid var(--red)}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-top:14px;padding-bottom:14px}
+.brand{font-family:Georgia,serif;font-weight:700;font-size:23px}
+.brand .tag{display:inline-block;background:var(--red);color:var(--base);font:700 10.5px "Courier New",monospace;padding:2px 7px;margin-left:10px;vertical-align:3px;letter-spacing:1px}
+.masthead nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-left:auto}
+.masthead nav a{color:var(--base);text-decoration:none;font:700 12px "Courier New",monospace;letter-spacing:1px;padding:4px 0;border-bottom:2px solid transparent}
+.masthead nav a:hover{color:var(--red);border-bottom-color:var(--red)}
+
+/* hero */
+.hero{padding:56px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-.5px;font-weight:700}
+.hero h1 em{font-style:italic;color:var(--red)}
+.hero p.sub{margin:18px 0 26px;max-width:48ch;font-size:16.5px;color:#3d3a35}
+.cta{display:inline-block;background:var(--red);color:var(--base);text-decoration:none;font:700 13px "Courier New",monospace;letter-spacing:1px;padding:13px 22px;border:2px solid var(--red)}
+.cta:hover{background:var(--ink);border-color:var(--ink)}
+.cta.ghost{background:transparent;color:var(--ink);border-color:var(--ink);margin-left:10px}
+.cta.ghost:hover{background:var(--ink);color:var(--base)}
+.glyphcard{max-width:380px;margin:0 auto}
+.glyphcard svg{display:block;width:100%;height:auto}
+
+/* sections */
+section{padding:52px 0;border-top:1px solid var(--rule)}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sechead .no{font:700 13px "Courier New",monospace;color:var(--red)}
+.sechead h2{font-size:clamp(25px,3vw,33px);letter-spacing:-.5px;font-weight:700}
+.lede{max-width:66ch;color:#3d3a35;margin-bottom:26px;font-size:16px}
+.prose p{margin-bottom:14px;max-width:70ch}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.fact{background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--red);padding:16px}
+.fact .v{font:700 24px "Courier New",monospace;color:var(--red)}
+.fact .k{font:700 10.5px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-top:4px}
+blockquote{margin:26px 0 0;padding:18px 22px;border-left:4px solid var(--red);background:var(--panel);font-style:italic;font-size:17px;max-width:64ch}
+blockquote cite{display:block;margin-top:8px;font:11px "Courier New",monospace;font-style:normal;color:var(--muted);letter-spacing:1px}
+
+/* tester */
+.testerbox{border:1px solid var(--rule);background:var(--card)}
+.tcontrols{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;padding:16px 18px;border-bottom:1px solid var(--rule);background:var(--panel)}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+.field label{font:700 10.5px "Courier New",monospace;letter-spacing:1px;color:var(--red)}
+.field label span{color:var(--ink)}
+.field input[type=text],.field select{font:14px "Courier New",monospace;padding:9px;border:1px solid var(--rule);background:var(--card);color:var(--ink)}
+.field input[type=text]:focus,.field select:focus{outline:2px solid var(--red);outline-offset:1px}
+.field input[type=range]{accent-color:var(--red);height:26px;cursor:pointer}
+.tester{position:relative;overflow-x:auto;overflow-y:hidden;background:var(--base);border-bottom:1px solid var(--rule)}
+.tgrid{position:absolute;inset:0;pointer-events:none}
+.tmark{position:absolute;left:0;right:0;height:0;pointer-events:none}
+.tmark span{position:absolute;right:10px;top:-15px;font:700 9px "Courier New",monospace;letter-spacing:1px;background:var(--base);padding:0 4px}
+.tmark.cap{border-top:1px solid var(--rule)}
+.tmark.cap span{color:var(--rule)}
+.tmark.xh{border-top:1px dotted var(--muted)}
+.tmark.xh span{color:var(--muted)}
+.tmark.base{border-top:2px solid var(--red)}
+.tmark.base span{color:var(--red)}
+.ttext{position:relative;display:block;white-space:nowrap;padding:0 24px;font-family:Georgia,serif}
+.tspec{padding:12px 18px;font:11.5px/1.9 "Courier New",monospace;color:#3d3a35}
+.tspec b{color:var(--red)}
+
+/* families */
+.famgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.famcard{background:var(--card);border:1px solid var(--rule);padding:16px;display:flex;flex-direction:column;gap:8px}
+.famcard.sel{border:2px solid var(--red)}
+.famname{font-size:22px;font-weight:700;line-height:1.1}
+.famalpha{font-size:15px;color:#3d3a35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fammeta{font:10.5px "Courier New",monospace;color:var(--muted);letter-spacing:.5px}
+.famnote{font-size:13px;font-style:italic;color:#3d3a35;flex:1}
+.fambtn{align-self:flex-start;font:700 11px "Courier New",monospace;letter-spacing:1px;padding:7px 12px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.fambtn:hover{background:var(--ink);color:var(--base)}
+
+/* licenses */
+.licgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lic{background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--rule);padding:18px;display:flex;flex-direction:column;gap:10px}
+.lic.sel{border-top-color:var(--red);border-color:var(--red)}
+.lic h3{font-size:19px}
+.lic .price{font:700 30px "Courier New",monospace;color:var(--red)}
+.lic .per{font:10.5px "Courier New",monospace;color:var(--muted);letter-spacing:1px;margin-top:-6px}
+.lic ul{list-style:none;font:12px/1.8 "Courier New",monospace;color:#3d3a35;flex:1}
+.lic li::before{content:"— ";color:var(--red)}
+.licbtn{font:700 12px "Courier New",monospace;letter-spacing:1px;padding:10px;border:2px solid var(--ink);background:var(--ink);color:var(--base);cursor:pointer}
+.licbtn:hover{background:var(--red);border-color:var(--red)}
+.lic.sel .licbtn{background:var(--red);border-color:var(--red)}
+.lictotal{margin-top:18px;background:var(--panel);border:1px solid var(--rule);border-left:5px solid var(--red);padding:14px 18px;font:13px "Courier New",monospace}
+.lictotal b{color:var(--red);font-size:17px}
+
+/* footer */
+footer{background:var(--ink);color:var(--base);margin-top:56px;padding:40px 0 0}
+.footgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;padding-bottom:32px}
+footer h4{font:700 12px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--red);margin-bottom:10px}
+footer p,footer li{font:12.5px/1.7 "Courier New",monospace;color:#b9b2a4}
+footer ul{list-style:none}
+.footbar{border-top:1px solid #3d3a35;padding:14px 0;font:11px "Courier New",monospace;color:#6e7b85;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:30px}
+  .glyphcard{max-width:320px}
+  .facts{grid-template-columns:1fr}
+  .licgrid{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .tcontrols{grid-template-columns:1fr}
+  .masthead nav{margin-left:0}
+  .cta.ghost{margin-left:0;margin-top:10px}
+  .footgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Foundry<span class="tag">TYPE FOUNDERS · 1892</span></div>
+    <nav>
+      <a href="#foundry">The Foundry</a>
+      <a href="#specimens">Specimens</a>
+      <a href="#families">Families</a>
+      <a href="#licenses">Licenses</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="border-top:0">
+  <div class="wrap">
+    <div>
+      <h1>Letters, cast <em>to be</em> read.</h1>
+      <p class="sub">Eight families, cut between 1892 and 1996. Set a specimen below — family, size, weight and tracking — and watch the letters take the measure of the page.</p>
+      <a class="cta" href="#specimens">Open the tester</a>
+      <a class="cta ghost" href="#families">See the families</a>
+    </div>
+    <div class="glyphcard">
+      <svg viewBox="0 0 360 360" role="img" aria-label="A giant ampersand specimen with baseline, cap-height and x-height marks">
+        <rect x="8" y="8" width="344" height="344" fill="#f7f1e3" stroke="#4a4642"/>
+        <g font-family="Courier New, monospace" font-size="9" fill="#6e7b85">
+          <line x1="40" y1="82" x2="320" y2="82" stroke="#4a4642" stroke-width="1" stroke-dasharray="5 4"/>
+          <line x1="40" y1="130" x2="320" y2="130" stroke="#6e7b85" stroke-width="1" stroke-dasharray="2 4"/>
+          <line x1="40" y1="298" x2="320" y2="298" stroke="#6e7b85" stroke-width="1" stroke-dasharray="2 4"/>
+          <line x1="40" y1="250" x2="320" y2="250" stroke="#b5342c" stroke-width="2"/>
+          <line x1="40" y1="82" x2="40" y2="298" stroke="#4a4642" stroke-width="1"/>
+          <line x1="36" y1="82" x2="44" y2="82" stroke="#4a4642" stroke-width="1"/>
+          <line x1="36" y1="298" x2="44" y2="298" stroke="#4a4642" stroke-width="1"/>
+          <text x="30" y="194" text-anchor="middle" transform="rotate(-90 30 194)">0.9 EM</text>
+          <text x="46" y="78">CAP 0.7</text>
+          <text x="46" y="126">x 0.5</text>
+          <text x="46" y="294">DESC</text>
+          <text x="180" y="336" text-anchor="middle" letter-spacing="2">AMPERSAND · 240 PT · FOUNDRY GEORGIA</text>
+        </g>
+        <text x="180" y="250" text-anchor="middle" font-family="Georgia, serif" font-size="240" fill="#b5342c">&amp;</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="foundry">
+  <div class="wrap">
+    <div class="sechead"><span class="no">01</span><h2>The Foundry</h2></div>
+    <p class="lede">No. 4 Fournier Street, Spitalfields — a weaver's loft turned type foundry, pouring letters since 1892.</p>
+    <div class="prose">
+      <p>Edith Marlowe cut the first punch on this site in 1892, a capital G for a Spitalfields directory, and the foundry has poured letters ever since. The punch cabinet holds 2,140 steel punches; the matrix gallery above it holds a cast of every letter we have ever released. Every family below began as a pencil drawing on tracing paper, was cut in steel, and was tested on the proof press in the back room.</p>
+      <p>We are deliberately small. Eight families, no more, each one finished before the next is started. The tester on this page is the same instrument the proof press uses: set the text, choose the face, and read it at the size it will actually be read.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="v">1892</div><div class="k">First punch cut</div></div>
+      <div class="fact"><div class="v">8</div><div class="k">Families, no more</div></div>
+      <div class="fact"><div class="v">2,140</div><div class="k">Steel punches in the cabinet</div></div>
+    </div>
+    <blockquote>“A letter is a small building. Give it a door, a window, and a reason to stand.”<cite>— E. MARLOWE, FOUNDER, 1892</cite></blockquote>
+  </div>
+</section>
+
+<section id="specimens">
+  <div class="wrap">
+    <div class="sechead"><span class="no">02</span><h2>The Specimens</h2></div>
+    <p class="lede">The proof press, online. Set your text, pick a family, and drag the size, weight and tracking. The cap-height, x-height and baseline are ruled live.</p>
+    <div class="testerbox">
+      <div class="tcontrols">
+        <div class="field full"><label for="ttext">SPECIMEN TEXT</label><input id="ttext" type="text" value="Hamburgefonstiv 0123" maxlength="80"></div>
+        <div class="field"><label for="tfam">FAMILY</label><select id="tfam"></select></div>
+        <div class="field"><label for="tweight">WEIGHT · <span id="tweightv">400</span></label><input id="tweight" type="range" min="100" max="900" step="100" value="400"></div>
+        <div class="field"><label for="tsize">SIZE · <span id="tsizev">96</span> PX</label><input id="tsize" type="range" min="24" max="200" step="2" value="96"></div>
+        <div class="field"><label for="ttrack">TRACKING · <span id="ttrackv">0</span> PX</label><input id="ttrack" type="range" min="-5" max="20" step="1" value="0"></div>
+      </div>
+      <div class="tester" id="tester">
+        <div class="tgrid" id="tgrid"></div>
+        <div class="tmark cap" id="markCap"><span>CAP 0.7 EM</span></div>
+        <div class="tmark xh" id="markX"><span>x-HEIGHT 0.5 EM</span></div>
+        <div class="tmark base" id="markBase"><span>BASELINE</span></div>
+        <span class="ttext" id="ttextout">Hamburgefonstiv 0123</span>
+      </div>
+      <div class="tspec" id="tspec"></div>
+    </div>
+  </div>
+</section>
+
+<section id="families">
+  <div class="wrap">
+    <div class="sechead"><span class="no">03</span><h2>The Families</h2></div>
+    <p class="lede">Eight families, cut between 1892 and 1996. Set any of them on the proof press with one tap.</p>
+    <div class="famgrid" id="famgrid"></div>
+  </div>
+</section>
+
+<section id="licenses">
+  <div class="wrap">
+    <div class="sechead"><span class="no">04</span><h2>Licenses</h2></div>
+    <p class="lede">Three tiers, all perpetual. Select the tiers you need and the foundry desk will total them.</p>
+    <div class="licgrid" id="licgrid"></div>
+    <div class="lictotal" id="lictotal"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <h4>THE FOUNDRY</h4>
+        <p>No. 4 Fournier Street<br>Spitalfields, London E1 6QE<br>+44 20 7946 0822</p>
+      </div>
+      <div>
+        <h4>PROOF ROOM</h4>
+        <ul>
+          <li>Tue–Sat · 10:00–17:00</li>
+          <li>Proof press · by appointment</li>
+          <li>Specimen post · free worldwide</li>
+        </ul>
+      </div>
+      <div>
+        <h4>COLOPHON</h4>
+        <p>Set in the foundry's own faces. Specimens printed on the premises. Punches cut in-house, matrices cast in lead and antimony.</p>
+      </div>
+    </div>
+    <div class="footbar">
+      <span>© 2026 The Foundry Ltd. All letters reserved.</span>
+      <span>Punch cabinet · 2,140 steel punches</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var FAMS=[
+  {id:"georgia",name:"Foundry Georgia",css:"Georgia, 'Times New Roman', serif",weights:"400 · 700",year:1892,note:"The book face. Old-style serifs, sturdy bowls, cut for the Foundry's first directory."},
+  {id:"times",name:"Foundry Times",css:"'Times New Roman', Times, serif",weights:"400 · 700",year:1901,note:"The newspaper face. Narrow, economical, and unreadable at no size we have tested."},
+  {id:"courier",name:"Foundry Courier",css:"'Courier New', Courier, monospace",weights:"400 · 700",year:1911,note:"The clerk's face. Every letter the same width, every page the same count."},
+  {id:"arial",name:"Foundry Arial",css:"Arial, Helvetica, sans-serif",weights:"400 · 700 · 900",year:1957,note:"The sign face. Grotesque, honest, and legible from the far side of the street."},
+  {id:"helvetica",name:"Foundry Helvetica",css:"Helvetica, Arial, sans-serif",weights:"400 · 700",year:1957,note:"The Swiss face. Horizontal and vertical terminals, and not a diagonal in the house."},
+  {id:"impact",name:"Foundry Impact",css:"Impact, 'Arial Black', sans-serif",weights:"400",year:1965,note:"The shout. Condensed, heavy, and absolutely certain of itself."},
+  {id:"verdana",name:"Foundry Verdana",css:"Verdana, Geneva, sans-serif",weights:"400 · 700",year:1996,note:"The screen face. Wide apertures and generous spacing, drawn for 96 dots to the inch."},
+  {id:"trebuchet",name:"Foundry Trebuchet",css:"'Trebuchet MS', Helvetica, sans-serif",weights:"400 · 700",year:1996,note:"The humanist face. A softened grotesque with a wink in the lowercase a."}
+];
+var LICS=[
+  {id:"desktop",name:"Desktop",price:40,per:"PERPETUAL · 1–5 WORKSTATIONS",feats:["Print, logo and packaging use","One year of updates","No subscription, ever"]},
+  {id:"web",name:"Web",price:60,per:"PERPETUAL · 100K PAGEVIEWS / MO",feats:["Self-hosted woff2 files","One domain, unlimited subdomains","Includes the Desktop tier"]},
+  {id:"app",name:"App",price:120,per:"PERPETUAL · ONE APP TITLE",feats:["Unlimited devices and users","Embedding in apps and games","Includes Desktop and Web"]}
+];
+var state={text:"Hamburgefonstiv 0123",fam:"georgia",size:96,weight:400,track:0};
+var selected={desktop:false,web:false,app:false};
+function fam(id){for(var i=0;i<FAMS.length;i++){if(FAMS[i].id===id)return FAMS[i];}return FAMS[0];}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+function renderTester(){
+  var f=fam(state.fam);
+  var lh=Math.round(state.size*1.2);
+  var out=document.getElementById("ttextout");
+  out.textContent=state.text||" ";
+  out.style.fontFamily=f.css;
+  out.style.fontSize=state.size+"px";
+  out.style.fontWeight=state.weight;
+  out.style.letterSpacing=state.track+"px";
+  out.style.lineHeight=lh+"px";
+  var tester=document.getElementById("tester");
+  tester.style.height=(lh+18)+"px";
+  document.getElementById("tgrid").style.backgroundImage="repeating-linear-gradient(to bottom, rgba(26,26,26,.10) 0 1px, transparent 1px "+lh+"px)";
+  document.getElementById("markCap").style.top=Math.round(state.size*0.2)+"px";
+  document.getElementById("markX").style.top=Math.round(state.size*0.4)+"px";
+  document.getElementById("markBase").style.top=Math.round(state.size*0.9)+"px";
+  document.getElementById("tsizev").textContent=state.size;
+  document.getElementById("tweightv").textContent=state.weight;
+  document.getElementById("ttrackv").textContent=state.track;
+  var chars=state.text.length,spaces=(state.text.match(/ /g)||[]).length;
+  document.getElementById("tspec").innerHTML="<b>FAMILY</b> "+esc(f.name.toUpperCase())+" · <b>SIZE</b> "+state.size+" PX · <b>WEIGHT</b> "+state.weight+" · <b>TRACKING</b> "+state.track+" PX · <b>CHARACTERS</b> "+chars+" · <b>SPACES</b> "+spaces+"<br><b>STACK</b> "+esc(f.css)+" · <b>LINE HEIGHT</b> "+lh+" PX · <b>BASELINE RHYTHM</b> "+lh+" PX";
+}
+function renderFams(){
+  var h="",opts="";
+  for(var i=0;i<FAMS.length;i++){
+    var f=FAMS[i];
+    opts+='<option value="'+f.id+'"'+(state.fam===f.id?" selected":"")+'>'+f.name+'</option>';
+    h+='<div class="famcard'+(state.fam===f.id?" sel":"")+'" data-fam="'+f.id+'">'
+      +'<div class="famname" style="font-family:'+f.css+'">'+f.name+'</div>'
+      +'<div class="famalpha" style="font-family:'+f.css+'">ABCDEFGHIJKLM abcdefghijklm 0123456789</div>'
+      +'<div class="fammeta">CUT '+f.year+' · WEIGHTS '+f.weights+'</div>'
+      +'<div class="famnote">'+f.note+'</div>'
+      +'<button class="fambtn" type="button" data-fam="'+f.id+'">Set the tester</button>'
+      +'</div>';
+  }
+  document.getElementById("famgrid").innerHTML=h;
+  document.getElementById("tfam").innerHTML=opts;
+}
+function renderLics(){
+  var h="",total=0,names=[];
+  for(var i=0;i<LICS.length;i++){
+    var l=LICS[i],sel=selected[l.id];
+    if(sel){total+=l.price;names.push(l.name);}
+    h+='<div class="lic'+(sel?" sel":"")+'">'
+      +'<h3>'+l.name+'</h3>'
+      +'<div class="price">£'+l.price+'</div>'
+      +'<div class="per">'+l.per+'</div>'
+      +'<ul>'+l.feats.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul>'
+      +'<button class="licbtn" type="button" data-lic="'+l.id+'">'+(sel?"Selected ✓":"Select")+'</button>'
+      +'</div>';
+  }
+  document.getElementById("licgrid").innerHTML=h;
+  document.getElementById("lictotal").innerHTML=names.length
+    ?"LICENSE TOTAL — <b>£"+total+"</b> · "+names.join(" + ")+". Invoices from the foundry desk, No. 4 Fournier Street, London E1."
+    :"No tier selected. Pick a license and the desk will total it — every tier is perpetual, with no subscription and no renewal.";
+}
+document.getElementById("ttext").addEventListener("input",function(){state.text=this.value;renderTester();});
+document.getElementById("tfam").addEventListener("change",function(){state.fam=this.value;renderTester();renderFams();});
+document.getElementById("tweight").addEventListener("input",function(){state.weight=parseInt(this.value,10);renderTester();});
+document.getElementById("tsize").addEventListener("input",function(){state.size=parseInt(this.value,10);renderTester();});
+document.getElementById("ttrack").addEventListener("input",function(){state.track=parseInt(this.value,10);renderTester();});
+document.getElementById("famgrid").addEventListener("click",function(e){
+  var b=e.target.closest(".fambtn");
+  if(!b)return;
+  state.fam=b.getAttribute("data-fam");
+  renderTester();renderFams();
+  document.getElementById("specimens").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("licgrid").addEventListener("click",function(e){
+  var b=e.target.closest(".licbtn");
+  if(!b)return;
+  var id=b.getAttribute("data-lic");
+  selected[id]=!selected[id];
+  renderLics();
+});
+renderTester();renderFams();renderLics();
+})();
+</script>
+</body>
+</html>

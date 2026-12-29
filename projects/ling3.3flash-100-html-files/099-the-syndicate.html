@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Syndicate of the Last Typewriter</title>
+<style>
+:root{
+  --paper:#f0e9d8; --panel:#e6ddc8; --ink:#1a1a1a; --muted:#6e7b85;
+  --red:#b5342c; --black:#141414; --line:#c9bda4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Courier New',Courier,monospace;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.serif{font-family:Georgia,'Times New Roman',serif}
+.masthead{border-bottom:3px double var(--ink);padding:16px 0 14px}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.brand{font-size:20px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.brand small{display:block;font-size:10px;letter-spacing:.2em;color:var(--muted);margin-top:2px}
+nav a{font-family:'Courier New',monospace;font-size:13px;color:var(--red);text-decoration:none;margin-left:18px;border-bottom:1px solid transparent;padding-bottom:2px}
+nav a:hover{border-bottom-color:var(--black)}
+.hero{padding:44px 0 32px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+h1{font-family:Georgia,serif;font-size:clamp(32px,5vw,52px);line-height:1.08;font-weight:normal;color:var(--ink)}
+.lede{font-size:18px;color:var(--muted);max-width:46ch;margin:16px 0 24px}
+.cta{display:inline-block;background:var(--red);color:var(--paper);font-family:'Courier New',monospace;font-size:13px;letter-spacing:.08em;padding:12px 22px;text-decoration:none;border:1px solid var(--red);cursor:pointer}
+.cta:hover{background:var(--black);border-color:var(--black)}
+.cta.alt{background:transparent;color:var(--ink);border-color:var(--ink);margin-left:10px}
+.herofigure svg{width:100%;height:auto;display:block}
+section{border-top:1px solid var(--line);padding:42px 0}
+h2{font-family:Georgia,serif;font-size:30px;font-weight:normal;color:var(--ink);margin-bottom:6px}
+h2 .no{font-family:'Courier New',monospace;font-size:13px;color:var(--red);letter-spacing:.18em;display:block;margin-bottom:6px}
+.sub{color:var(--muted);max-width:72ch;margin-bottom:24px}
+.prose p{margin-bottom:14px;max-width:72ch}
+/* machines */
+.machines{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.machine{background:var(--panel);border:1px solid var(--line);padding:14px;cursor:pointer;text-align:left;font-family:'Courier New',monospace;color:var(--ink);display:block;width:100%}
+.machine:hover{border-color:var(--red);box-shadow:3px 3px 0 var(--line)}
+.machine.on{border-color:var(--red);background:#efe2c8}
+.machine svg{width:100%;height:auto;display:block}
+.machine .mn{font-size:14px;font-weight:bold;margin-top:8px;display:block}
+.machine .mm{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+.spec{display:grid;grid-template-columns:280px 1fr;gap:26px;margin-top:22px;background:var(--panel);border:1px solid var(--line);padding:24px;align-items:start}
+.spec svg{width:100%;height:auto;display:block}
+.spec h3{font-family:Georgia,serif;font-size:26px;font-weight:normal;margin-bottom:2px}
+.spec .sm{font-size:12px;color:var(--red);letter-spacing:.08em;display:block;margin-bottom:16px}
+.spec table{width:100%;border-collapse:collapse;font-size:13px}
+.spec td{padding:7px 0;border-bottom:1px dashed var(--line);vertical-align:top}
+.spec td:first-child{color:var(--muted);width:130px;font-size:11px;letter-spacing:.08em}
+.spec .snote{margin-top:16px;font-family:Georgia,serif;font-style:italic;font-size:15px;color:#3a3a3a;line-height:1.6}
+/* test */
+.test{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.passage{background:var(--panel);border:1px solid var(--line);padding:24px 26px;font-size:17px;line-height:2;min-height:180px}
+.passage span{white-space:pre-wrap}
+.passage .ok{color:var(--ink)}
+.passage .bad{color:var(--red);background:#f2d8d5;text-decoration:underline}
+.passage .miss{color:#b8b0a0}
+.passage .cur{background:#e8dcc0;outline:1px solid var(--red)}
+.stats{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0}
+.stat{background:var(--panel);border:1px solid var(--line);padding:10px 16px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--red);font-weight:normal}
+.stat span{font-size:10px;color:var(--muted);letter-spacing:.1em}
+#typeInput{width:100%;min-height:110px;background:#f7f2e6;border:1px solid var(--line);padding:14px;font-family:'Courier New',monospace;font-size:16px;color:var(--ink);resize:vertical}
+#typeInput:focus{outline:2px solid var(--red);outline-offset:-2px}
+.testbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.printout{background:#f7f2e6;border:1px solid var(--line);padding:26px 28px;min-height:260px;box-shadow:4px 4px 0 var(--line);position:relative}
+.printout::before{content:"THE SYNDICATE · TYPING TEST · PRINT";display:block;font-size:10px;letter-spacing:.2em;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.printout .ptext{font-family:'Courier New',monospace;font-size:15px;line-height:1.9;white-space:pre-wrap;color:var(--ink)}
+.printout .pstats{margin-top:18px;padding-top:12px;border-top:1px dashed var(--line);font-size:11px;color:var(--muted);letter-spacing:.06em}
+.printout .pempty{color:var(--muted);font-style:italic;font-size:14px}
+/* repair */
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px}
+.formgrid label{display:block;font-size:11px;color:var(--muted);letter-spacing:.1em;margin-bottom:4px}
+.formgrid input,.formgrid select,.formgrid textarea{width:100%;background:#f7f2e6;border:1px solid var(--line);padding:10px 12px;font-family:'Courier New',monospace;font-size:14px;color:var(--ink)}
+.formgrid textarea{grid-column:1/-1;min-height:90px;resize:vertical}
+.formgrid .full{grid-column:1/-1}
+.confirm{margin-top:16px;background:#e9e0c6;border-left:4px solid var(--red);padding:14px 18px;font-size:13px;color:var(--ink);display:none;max-width:760px}
+.confirm.show{display:block}
+.queue{margin-top:22px;max-width:760px}
+.queue h3{font-family:Georgia,serif;font-size:20px;font-weight:normal;margin-bottom:8px}
+.queue ul{list-style:none}
+.queue li{font-size:13px;padding:9px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.queue .qt{color:var(--red)}
+footer{border-top:3px double var(--ink);margin-top:20px;padding:26px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+footer .mono{font-size:12px}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .spec{grid-template-columns:1fr}
+  .spec svg{max-width:260px;margin:0 auto}
+  .test{grid-template-columns:1fr}
+  .formgrid{grid-template-columns:1fr}
+  nav a{margin-left:0;margin-right:16px}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Syndicate<small>Of the last typewriter · est. 1987</small></div>
+    <nav>
+      <a href="#syndicate">The Syndicate</a>
+      <a href="#machines">The Machines</a>
+      <a href="#test">The Test</a>
+      <a href="#repair">The Repair</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Eight machines. One ribbon.</h1>
+      <p class="lede">The Syndicate of the Last Typewriter was founded in 1987 to keep eight machines working and one promise: the last typewriter will never be the last. Browse the machines, take the typing test, or bring a broken one to the repair bench.</p>
+      <a class="cta" href="#test">Take the test</a>
+      <a class="cta alt" href="#machines">The machines</a>
+    </div>
+    <div class="herofigure" aria-label="A typewriter">
+      <svg viewBox="0 0 520 360" role="img" aria-label="The typewriter">
+        <rect x="0" y="0" width="520" height="360" fill="#e6ddc8"/>
+        <rect x="60" y="290" width="400" height="16" fill="#141414"/>
+        <path d="M90 290 L120 180 L400 180 L430 290 Z" fill="#141414"/>
+        <rect x="150" y="150" width="220" height="34" rx="4" fill="#2a2a2a"/>
+        <rect x="140" y="140" width="240" height="12" rx="6" fill="#141414"/>
+        <circle cx="132" cy="146" r="10" fill="#b5342c"/>
+        <circle cx="388" cy="146" r="10" fill="#b5342c"/>
+        <rect x="180" y="70" width="160" height="72" fill="#f7f2e6" stroke="#c9bda4" stroke-width="2"/>
+        <line x1="196" y1="90" x2="324" y2="90" stroke="#6e7b85" stroke-width="1"/>
+        <line x1="196" y1="104" x2="310" y2="104" stroke="#6e7b85" stroke-width="1"/>
+        <line x1="196" y1="118" x2="318" y2="118" stroke="#6e7b85" stroke-width="1"/>
+        <line x1="196" y1="132" x2="290" y2="132" stroke="#6e7b85" stroke-width="1"/>
+        <circle cx="200" cy="200" r="9" fill="#c9a227"/>
+        <circle cx="230" cy="200" r="9" fill="#c9a227"/>
+        <circle cx="260" cy="200" r="9" fill="#c9a227"/>
+        <circle cx="290" cy="200" r="9" fill="#c9a227"/>
+        <circle cx="320" cy="200" r="9" fill="#c9a227"/>
+        <circle cx="215" cy="224" r="9" fill="#c9a227"/>
+        <circle cx="245" cy="224" r="9" fill="#c9a227"/>
+        <circle cx="275" cy="224" r="9" fill="#c9a227"/>
+        <circle cx="305" cy="224" r="9" fill="#c9a227"/>
+        <circle cx="230" cy="248" r="9" fill="#c9a227"/>
+        <circle cx="260" cy="248" r="9" fill="#c9a227"/>
+        <circle cx="290" cy="248" r="9" fill="#c9a227"/>
+        <rect x="150" y="262" width="220" height="12" rx="6" fill="#2a2a2a"/>
+        <text x="260" y="330" text-anchor="middle" font-family="Courier New, monospace" font-size="11" fill="#6e7b85">THE SYNDICATE'S BENCH TYPEWRITER · 1932 REMINGTON NOISELESS · RIBBON: RED/BLACK</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<section id="syndicate">
+  <div class="wrap">
+    <h2><span class="no">01 — THE SYNDICATE</span>The society, the repair, the promise</h2>
+    <div class="prose">
+      <p>The Syndicate was founded in 1987 by six people who had noticed the same thing at the same time: the last typewriter in the world was about to be thrown away, and nobody was going to write it down. They bought the machine — a 1996 Philips, broken, for £12 — and they founded a society around it, and they have been repairing typewriters ever since.</p>
+      <p>The Syndicate keeps eight machines in working order, or as close to it as the bench allows. Each has a maker, a year, a typeface, and a condition, and each is catalogued below. The repair bench is open on Thursday evenings, and the queue is below that. The promise is simple: the last typewriter will never be the last, because there is always one more in a cupboard, and somebody always knows where it is.</p>
+      <p>The journal, <em>The Ribbon</em>, is published twice a year, in Courier, on paper, and it is worth the £9 subscription. The typing test is below, and it is the only test the Syndicate has ever administered, and it has never once been passed at 100 words per minute, which is a thing the Syndicate is very proud of.</p>
+    </div>
+  </div>
+</section>
+
+<section id="machines">
+  <div class="wrap">
+    <h2><span class="no">02 — THE MACHINES</span>The interactive catalog</h2>
+    <p class="sub">Eight machines. Click one to read its specification. The bench keeps them all, and the bench is never fully tidy.</p>
+    <div class="machines" id="machineGrid"></div>
+    <div class="spec" id="machineSpec"></div>
+  </div>
+</section>
+
+<section id="test">
+  <div class="wrap">
+    <h2><span class="no">03 — THE TEST</span>The typing test</h2>
+    <p class="sub">Type the passage. The test counts every word and every mistake, live. The print button prints your typing on the Syndicate's paper, in the Syndicate's font.</p>
+    <div class="test">
+      <div>
+        <div class="passage" id="passage"></div>
+        <div class="stats">
+          <div class="stat"><b id="wpm">0</b><span>WORDS / MIN</span></div>
+          <div class="stat"><b id="acc">100%</b><span>ACCURACY</span></div>
+          <div class="stat"><b id="chars">0</b><span>CHARACTERS</span></div>
+          <div class="stat"><b id="time">0:00</b><span>TIME</span></div>
+        </div>
+        <textarea id="typeInput" placeholder="Start typing here. The clock starts on your first keystroke." spellcheck="false"></textarea>
+        <div class="testbtns">
+          <button type="button" class="cta" id="printBtn">Print</button>
+          <button type="button" class="cta alt" id="resetTest">Reset the test</button>
+        </div>
+      </div>
+      <div class="printout" id="printout">
+        <div class="pempty">The paper is blank. Type the passage, then press Print.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="repair">
+  <div class="wrap">
+    <h2><span class="no">04 — THE REPAIR</span>The repair bench</h2>
+    <p class="sub">Bring a broken machine to the bench. The queue is kept in pencil, in the order the machines arrive, and it is read out on Thursday evenings.</p>
+    <form class="formgrid" id="repairForm" novalidate>
+      <div><label for="rMachine">The machine</label>
+        <select id="rMachine"></select>
+      </div>
+      <div><label for="rName">Your name</label><input id="rName" type="text" required placeholder="V. Ashworth"></div>
+      <div class="full"><label for="rFault">The fault</label><textarea id="rFault" required placeholder="The carriage sticks at the left margin. The ribbon is red on one side and black on the other. The machine is a 1955 Hermes Baby."></textarea></div>
+      <div class="full"><button type="submit" class="cta">Join the queue</button></div>
+    </form>
+    <div class="confirm" id="repairConfirm"></div>
+    <div class="queue">
+      <h3>On the bench</h3>
+      <ul id="queueList">
+        <li><span class="qt">SYN-2026-014</span><span>1932 Remington Noiseless — carriage sticks at the left margin</span><span>V. Ashworth · on the bench</span></li>
+        <li><span class="qt">SYN-2026-013</span><span>1948 Olivetti Lettera 22 — ribbon inverted, one side only</span><span>M. Okafor · waiting</span></li>
+        <li><span class="qt">SYN-2026-012</span><span>1961 Olympia SM3 — the space bar is a suggestion</span><span>J. Park · waiting</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>The Syndicate of the Last Typewriter · 8 Ribbon Court, Northhaven · Bench: Thursday 19:00–22:00</div>
+    <div class="mono">© 1987–2026 The Syndicate · The Ribbon, Vol. 39 · The last typewriter will never be the last</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var MACHINES=[
+{year:1932,maker:'Remington Noiseless',face:'Remington Noiseless',cond:'Restored',serial:'R-32-0041',color:'#141414',note:'The quiet one. The Syndicate\u2019s first machine, and the one that taught the bench that a typewriter can be silent and still be a typewriter.'},
+{year:1948,maker:'Olivetti Lettera 22',face:'Olivetti 22',cond:'Working',serial:'O-48-1177',color:'#2d4a6b',note:'The journalist\u2019s machine. It has been to three wars, two revolutions, and one very bad wedding, and it has never missed a deadline.'},
+{year:1955,maker:'Hermes Baby',face:'Hermes Baby',cond:'Working',serial:'H-55-0203',color:'#4a6b3a',note:'The traveller. It fits in a coat pocket, or it did, and the coat is now in a museum, and the machine is still here.'},
+{year:1961,maker:'Olympia SM3',face:'Olympia SM3',cond:'Restored',serial:'X-61-0889',color:'#8a5a1d',note:'The German. It types like a metronome, and it has never once been asked to type a love letter, and it has typed three.'},
+{year:1973,maker:'Brother JP-1',face:'Brother JP-1',cond:'Working',serial:'B-73-4410',color:'#6b3a5c',note:'The student. It has a correction tape and no shame, and it has been used to type exactly one novel, which was not good.'},
+{year:1981,maker:'IBM Selectric II',face:'Courier 10',cond:'Museum',serial:'I-81-2200',color:'#3a3a3a',note:'The golf ball. It is not a typewriter, it is a machine that types, and the Syndicate has decided not to argue with it.'},
+{year:1989,maker:'Canon BG-201',face:'Canon BG-201',cond:'Working',serial:'C-89-0071',color:'#b5342c',note:'The last of the line. The Syndicate\u2019s namesake, and the machine that is never allowed to be the last, and the one that is most often the last.'},
+{year:1996,maker:'Philips PH-200',face:'Philips PH-200',cond:'Broken',serial:'P-96-0008',color:'#4a4642',note:'The one that started the Syndicate. It is not fixed, and it will not be, and it is the most important machine on the bench.'}
+];
+var PASSAGE='The quick brown fox jumps over the lazy dog. The Syndicate keeps eight machines, one ribbon, and a promise that the last typewriter will never be the last. Type the passage to begin; the test counts every word and every mistake.';
+var current=0;
+function $(s){return document.querySelector(s)}
+function twSVG(color,w){
+  w=w||200;var h=Math.round(w*0.62);
+  var s='<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true">';
+  s+='<rect x="0" y="0" width="'+w+'" height="'+h+'" fill="#e6ddc8"/>';
+  s+='<path d="M'+(w*0.12)+' '+(h*0.86)+' L'+(w*0.22)+' '+(h*0.5)+' L'+(w*0.78)+' '+(h*0.5)+' L'+(w*0.88)+' '+(h*0.86)+' Z" fill="'+color+'"/>';
+  s+='<rect x="'+(w*0.28)+'" y="'+(h*0.4)+'" width="'+(w*0.44)+'" height="'+(h*0.1)+'" rx="2" fill="#2a2a2a"/>';
+  s+='<rect x="'+(w*0.26)+'" y="'+(h*0.36)+'" width="'+(w*0.48)+'" height="'+(h*0.04)+'" rx="2" fill="#141414"/>';
+  s+='<circle cx="'+(w*0.24)+'" cy="'+(h*0.38)+'" r="'+(w*0.025)+'" fill="#b5342c"/>';
+  s+='<circle cx="'+(w*0.76)+'" cy="'+(h*0.38)+'" r="'+(w*0.025)+'" fill="#b5342c"/>';
+  s+='<rect x="'+(w*0.34)+'" y="'+(h*0.16)+'" width="'+(w*0.32)+'" height="'+(h*0.2)+'" fill="#f7f2e6" stroke="#c9bda4"/>';
+  var i;
+  for(i=0;i<5;i++){s+='<circle cx="'+(w*(0.32+i*0.09))+'" cy="'+(h*0.6)+'" r="'+(w*0.022)+'" fill="#c9a227"/>'}
+  for(i=0;i<4;i++){s+='<circle cx="'+(w*(0.36+i*0.09))+'" cy="'+(h*0.7)+'" r="'+(w*0.022)+'" fill="#c9a227"/>'}
+  for(i=0;i<3;i++){s+='<circle cx="'+(w*(0.4+i*0.09))+'" cy="'+(h*0.8)+'" r="'+(w*0.022)+'" fill="#c9a227"/>'}
+  s+='</svg>';
+  return s;
+}
+function renderMachines(){
+  var host=$('#machineGrid'),html='',i;
+  for(i=0;i<MACHINES.length;i++){
+    var m=MACHINES[i];
+    html+='<button type="button" class="machine'+(i===current?' on':'')+'" data-i="'+i+'">'+twSVG(m.color)+'<span class="mn">'+m.maker+'</span><span class="mm">'+m.year+' · '+m.cond.toUpperCase()+'</span></button>';
+  }
+  host.innerHTML=html;
+}
+function renderSpec(){
+  var m=MACHINES[current];
+  $('#machineSpec').innerHTML=twSVG(m.color,280)+
+    '<div><h3>'+m.maker+'</h3><span class="sm">'+m.year+' · '+m.cond.toUpperCase()+' · SERIAL '+m.serial+'</span>'+
+    '<table><tr><td>YEAR</td><td>'+m.year+'</td></tr>'+
+    '<tr><td>MAKER</td><td>'+m.maker+'</td></tr>'+
+    '<tr><td>TYPEFACE</td><td>'+m.face+'</td></tr>'+
+    '<tr><td>CONDITION</td><td>'+m.cond+'</td></tr>'+
+    '<tr><td>SERIAL</td><td>'+m.serial+'</td></tr>'+
+    '<tr><td>BENCH</td><td>Thursday 19:00–22:00, 8 Ribbon Court</td></tr></table>'+
+    '<p class="snote">'+m.note+'</p></div>';
+}
+/* typing test */
+var startTime=null,timer=null,typed='';
+function renderPassage(){
+  var host=$('#passage'),html='',i;
+  for(i=0;i<PASSAGE.length;i++){
+    var ch=PASSAGE[i];
+    var cls='miss';
+    if(i<typed.length){cls=typed[i]===ch?'ok':'bad'}
+    else if(i===typed.length){cls='cur'}
+    var esc=ch==='&'?'&amp;':ch==='<'?'&lt;':ch==='>'?'&gt;':ch;
+    html+='<span class="'+cls+'">'+esc+'</span>';
+  }
+  host.innerHTML=html;
+}
+function stats(){
+  var correct=0,i;
+  for(i=0;i<typed.length&&i<PASSAGE.length;i++){if(typed[i]===PASSAGE[i])correct++}
+  var acc=typed.length?Math.round(correct/typed.length*100):100;
+  var wpm=0;
+  if(startTime){
+    var mins=(Date.now()-startTime)/60000;
+    if(mins>0)wpm=Math.round((correct/5)/mins);
+  }
+  $('#wpm').textContent=wpm;
+  $('#acc').textContent=acc+'%';
+  $('#chars').textContent=typed.length;
+  var secs=startTime?Math.floor((Date.now()-startTime)/1000):0;
+  $('#time').textContent=Math.floor(secs/60)+':'+('0'+secs%60).slice(-2);
+}
+function startTimer(){
+  if(startTime)return;
+  startTime=Date.now();
+  timer=setInterval(stats,500);
+}
+function resetTest(){
+  startTime=null;typed='';
+  if(timer){clearInterval(timer);timer=null}
+  $('#typeInput').value='';
+  $('#printout').innerHTML='<div class="pempty">The paper is blank. Type the passage, then press Print.</div>';
+  stats();renderPassage();
+}
+$('#typeInput').addEventListener('input',function(){
+  typed=this.value;
+  startTimer();
+  stats();renderPassage();
+});
+$('#printBtn').addEventListener('click',function(){
+  if(!typed.length){alert('The paper is blank. Type something first.');return}
+  var correct=0,i;
+  for(i=0;i<typed.length&&i<PASSAGE.length;i++){if(typed[i]===PASSAGE[i])correct++}
+  var acc=typed.length?Math.round(correct/typed.length*100):100;
+  var mins=startTime?(Date.now()-startTime)/60000:0;
+  var wpm=mins>0?Math.round((correct/5)/mins):0;
+  var esc=typed.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  $('#printout').innerHTML='<div class="ptext">'+esc+'</div><div class="pstats">WPM '+wpm+' · ACCURACY '+acc+'% · '+typed.length+' CHARACTERS · '+('0'+Math.floor((Date.now()-startTime)/1000)).slice(-2)+'s · THE SYNDICATE, 8 RIBBON COURT</div>';
+});
+$('#resetTest').addEventListener('click',resetTest);
+/* repair */
+function renderRepairSelect(){
+  var sel=$('#rMachine'),html='',i;
+  for(i=0;i<MACHINES.length;i++){html+='<option>'+MACHINES[i].year+' '+MACHINES[i].maker+'</option>'}
+  sel.innerHTML=html;
+}
+$('#repairForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var machine=$('#rMachine').value,name=$('#rName').value.trim(),fault=$('#rFault').value.trim();
+  if(!name||!fault){alert('A name and a fault, so the bench knows what to expect.');return}
+  var no='SYN-2026-'+('0'+(15+Math.floor(Math.random()*80))).slice(-3);
+  var c=$('#repairConfirm');
+  c.innerHTML='Machine <b>'+no+'</b> joined the queue: '+machine.replace(/</g,'&lt;')+', brought by '+name.replace(/</g,'&lt;')+'. The bench reads the queue on Thursday at seven, in the order the machines arrived, and the bench is never fully tidy.';
+  c.classList.add('show');
+  var li=document.createElement('li');
+  li.innerHTML='<span class="qt">'+no+'</span><span>'+machine.replace(/</g,'&lt;')+' — '+fault.replace(/</g,'&lt;')+'</span><span>'+name.replace(/</g,'&lt;')+' · waiting</span>';
+  $('#queueList').insertBefore(li,$('#queueList').firstChild);
+  this.reset();
+});
+document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('.machine'):null;
+  if(b){current=+b.getAttribute('data-i');renderMachines();renderSpec()}
+});
+renderMachines();renderSpec();renderPassage();renderRepairSelect();stats();
+})();
+</script>
+</body>
+</html>

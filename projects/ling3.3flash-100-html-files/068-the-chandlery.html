@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Chandlery — Ship's Stores</title>
+<style>
+:root{
+  --base:#f0e9d8; --panel:#e6ddc8; --ink:#1a1a1a; --muted:#6e7b85;
+  --tan:#b09a6a; --navy:#2d3e4a; --card:#f7f1e3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,"Times New Roman",serif;background:var(--base);color:var(--ink);line-height:1.6}
+.mono{font-family:"Courier New",Courier,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* masthead */
+.masthead{background:var(--navy);color:var(--base);border-bottom:4px solid var(--tan)}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-top:14px;padding-bottom:14px}
+.brand{font-family:Georgia,serif;font-weight:700;font-size:23px}
+.brand .tag{display:inline-block;background:var(--tan);color:var(--navy);font:700 10.5px "Courier New",monospace;padding:2px 7px;margin-left:10px;vertical-align:3px;letter-spacing:1px}
+.masthead nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-left:auto}
+.masthead nav a{color:var(--base);text-decoration:none;font:700 12px "Courier New",monospace;letter-spacing:1px;padding:4px 0;border-bottom:2px solid transparent}
+.masthead nav a:hover{color:var(--tan);border-bottom-color:var(--tan)}
+
+/* hero */
+.hero{padding:56px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-.5px;font-weight:700}
+.hero h1 em{font-style:italic;color:var(--navy)}
+.hero p.sub{margin:18px 0 26px;max-width:48ch;font-size:16.5px;color:#3d3a35}
+.cta{display:inline-block;background:var(--navy);color:var(--base);text-decoration:none;font:700 13px "Courier New",monospace;letter-spacing:1px;padding:13px 22px;border:2px solid var(--navy)}
+.cta:hover{background:var(--tan);border-color:var(--tan);color:var(--navy)}
+.cta.ghost{background:transparent;color:var(--ink);border-color:var(--ink);margin-left:10px}
+.cta.ghost:hover{background:var(--ink);color:var(--base)}
+.ropeat svg{display:block;width:100%;height:auto;max-width:380px;margin:0 auto}
+
+/* sections */
+section{padding:52px 0;border-top:1px solid var(--muted)}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sechead .no{font:700 13px "Courier New",monospace;color:var(--navy)}
+.sechead h2{font-size:clamp(25px,3vw,33px);letter-spacing:-.5px;font-weight:700}
+.lede{max-width:66ch;color:#3d3a35;margin-bottom:26px;font-size:16px}
+.prose p{margin-bottom:14px;max-width:70ch}
+
+/* store */
+.storegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.pcard{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--muted);border-top:4px solid var(--tan);padding:14px 16px}
+.picon svg{display:block;width:64px;height:64px}
+.pname{font:700 16px Georgia,serif}
+.pspec{font:11.5px "Courier New",monospace;color:var(--muted)}
+.pfoot{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.pprice{font:700 17px "Courier New",monospace;color:var(--navy)}
+.padd{font:700 11px "Courier New",monospace;letter-spacing:1px;padding:7px 12px;border:1px solid var(--navy);background:var(--navy);color:var(--base);cursor:pointer}
+.padd:hover{background:var(--tan);border-color:var(--tan);color:var(--navy)}
+
+/* calculator */
+.calcgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.calcpanel{background:var(--card);border:1px solid var(--muted);border-top:4px solid var(--navy);padding:18px}
+.calcpanel h3{font:700 16px Georgia,serif;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.field label{font:700 10.5px "Courier New",monospace;letter-spacing:1px;color:var(--navy)}
+.field label span{color:var(--ink)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{position:relative}
+.pill input{position:absolute;opacity:0;pointer-events:none}
+.pill span{display:inline-block;font:13px "Courier New",monospace;padding:8px 14px;border:1px solid var(--muted);background:var(--base);cursor:pointer}
+.pill span:hover{border-color:var(--navy)}
+.pill input:checked+span{background:var(--navy);color:var(--base);border-color:var(--navy)}
+.field input[type=range]{accent-color:var(--navy);height:26px;cursor:pointer}
+.field input[type=number]{font:14px "Courier New",monospace;padding:8px;border:1px solid var(--muted);background:var(--base);color:var(--ink);width:100px}
+.field input:focus{outline:2px solid var(--navy);outline-offset:1px}
+.calcnote{font:11.5px "Courier New",monospace;color:var(--muted);margin-top:4px}
+.coilbox{background:var(--card);border:1px solid var(--muted);border-top:4px solid var(--tan);padding:18px;text-align:center}
+.coilbox svg{display:block;width:100%;max-width:280px;height:auto;margin:0 auto}
+.readouts{margin-top:14px;text-align:left;background:var(--base);border:1px solid var(--muted);padding:12px 14px;font:12.5px/2 "Courier New",monospace}
+.readouts .rrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted var(--muted)}
+.readouts .rrow:last-child{border-bottom:0}
+.readouts .rrow b{color:var(--navy)}
+.readouts .rrow.big{font-weight:700;font-size:17px;color:var(--navy);border-top:2px solid var(--ink);margin-top:6px;padding-top:6px}
+
+/* order */
+.ordergrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.basket{background:var(--card);border:1px solid var(--muted);border-top:4px solid var(--tan);padding:18px}
+.basket h3{font:700 16px Georgia,serif;margin-bottom:12px}
+.brow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dotted var(--muted);font:13px "Courier New",monospace}
+.brow:last-of-type{border-bottom:0}
+.bname{flex:1}
+.bname small{display:block;color:var(--muted);font-size:10.5px}
+.stepper{display:inline-flex;align-items:center;gap:8px}
+.st{width:24px;height:24px;border:1.5px solid var(--navy);background:transparent;color:var(--navy);font:700 15px "Courier New",monospace;cursor:pointer;line-height:1}
+.st:hover{background:var(--navy);color:var(--base)}
+.bqty{font-weight:700;min-width:20px;text-align:center}
+.bamt{font-weight:700;color:var(--navy);min-width:70px;text-align:right}
+.bempty{font:12.5px "Courier New",monospace;color:var(--muted);font-style:italic;padding:10px 0}
+.btotal{display:flex;justify-content:space-between;border-top:2px solid var(--ink);margin-top:10px;padding-top:10px;font:700 18px "Courier New",monospace;color:var(--navy)}
+.bclear{font:700 11px "Courier New",monospace;letter-spacing:1px;padding:7px 12px;border:1px solid var(--muted);background:transparent;color:var(--muted);cursor:pointer;margin-top:10px}
+.bclear:hover{border-color:var(--ink);color:var(--ink)}
+.orderform{background:var(--card);border:1px solid var(--muted);border-top:4px solid var(--navy);padding:18px}
+.orderform h3{font:700 16px Georgia,serif;margin-bottom:14px}
+.ofgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.orderform input,.orderform textarea{font:13px "Courier New",monospace;padding:9px;border:1px solid var(--muted);background:var(--base);color:var(--ink)}
+.orderform input:focus,.orderform textarea:focus{outline:2px solid var(--navy);outline-offset:1px}
+.btn{font:700 13px "Courier New",monospace;letter-spacing:1px;padding:11px 20px;cursor:pointer;border:2px solid var(--navy);background:var(--navy);color:var(--base);margin-top:14px}
+.btn:hover{background:var(--tan);border-color:var(--tan);color:var(--navy)}
+.formnote{font:12px "Courier New",monospace;color:var(--muted);margin-top:10px;min-height:16px}
+.formnote.err{color:#b5342c;font-weight:700}
+.formnote.ok{color:var(--navy);font-weight:700}
+.confirmbox{background:var(--card);border:1px solid var(--muted);border-left:5px solid var(--tan);padding:18px 20px;margin-top:20px;font:13px/1.9 "Courier New",monospace}
+.confirmbox h3{font:700 17px Georgia,serif;margin-bottom:6px;color:var(--navy)}
+.confirmbox .cno{font-weight:700;color:var(--navy);letter-spacing:1px}
+
+/* harbor */
+.harborsched{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.hcard{background:var(--card);border:1px solid var(--muted);border-top:4px solid var(--navy);padding:16px}
+.hcard .v{font:700 20px "Courier New",monospace;color:var(--navy)}
+.hcard .k{font:700 10.5px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-top:4px}
+.hcard .d{font:12px "Courier New",monospace;color:#3d3a35;margin-top:8px}
+
+/* footer */
+footer{background:var(--navy);color:var(--base);margin-top:56px;padding:40px 0 0}
+.footgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;padding-bottom:32px}
+footer h4{font:700 12px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--tan);margin-bottom:10px}
+footer p,footer li{font:12.5px/1.7 "Courier New",monospace;color:#b9c2c9}
+footer ul{list-style:none}
+.footbar{border-top:1px solid #1e2a33;padding:14px 0;font:11px "Courier New",monospace;color:#7a8a95;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:30px}
+  .calcgrid{grid-template-columns:1fr}
+  .ordergrid{grid-template-columns:1fr}
+  .harborsched{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .masthead nav{margin-left:0}
+  .cta.ghost{margin-left:0;margin-top:10px}
+  .ofgrid{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Chandlery<span class="tag">SHIP'S STORES · EST. 1911</span></div>
+    <nav>
+      <a href="#store">The Store</a>
+      <a href="#calculator">The Calculator</a>
+      <a href="#order">The Order</a>
+      <a href="#harbor">The Harbor</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="border-top:0">
+  <div class="wrap">
+    <div>
+      <h1>Rope, canvas, and the <em>calculator</em> that goes with them.</h1>
+      <p class="sub">The Chandlery has supplied Falmouth harbour since 1911: rope by the metre, canvas by the yard, and a rope calculator that weighs and prices any line you can name. Pick a rope, set the length and the diameter, and the coil draws itself.</p>
+      <a class="cta" href="#calculator">Weigh some rope</a>
+      <a class="cta ghost" href="#store">Browse the shelves</a>
+    </div>
+    <div class="ropeat">
+      <svg viewBox="0 0 360 320" role="img" aria-label="A coil of three-strand rope with a figure-eight knot">
+        <rect width="360" height="320" fill="#f7f1e3" stroke="#6e7b85"/>
+        <g fill="none" stroke="#b09a6a" stroke-width="11">
+          <circle cx="170" cy="150" r="34"/><circle cx="170" cy="150" r="52"/><circle cx="170" cy="150" r="70"/><circle cx="170" cy="150" r="88"/><circle cx="170" cy="150" r="106"/>
+        </g>
+        <g fill="none" stroke="#8a7a5a" stroke-width="1.5" stroke-dasharray="4 6" opacity=".7">
+          <circle cx="170" cy="150" r="34"/><circle cx="170" cy="150" r="52"/><circle cx="170" cy="150" r="70"/><circle cx="170" cy="150" r="88"/><circle cx="170" cy="150" r="106"/>
+        </g>
+        <path d="M276,150 C310,170 320,210 300,240 C288,258 268,268 250,262" fill="none" stroke="#b09a6a" stroke-width="11"/>
+        <path d="M276,150 C310,170 320,210 300,240 C288,258 268,268 250,262" fill="none" stroke="#8a7a5a" stroke-width="1.5" stroke-dasharray="4 6" opacity=".7"/>
+        <g fill="none" stroke="#b09a6a" stroke-width="9">
+          <circle cx="238" cy="266" r="12"/><circle cx="262" cy="252" r="12"/>
+        </g>
+        <g fill="none" stroke="#8a7a5a" stroke-width="1.2" stroke-dasharray="3 4" opacity=".7">
+          <circle cx="238" cy="266" r="12"/><circle cx="262" cy="252" r="12"/>
+        </g>
+        <text x="180" y="304" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#6e7b85" letter-spacing="2">THREE-STRAND MANILA · 10 MM · COIL No. 4</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="store">
+  <div class="wrap">
+    <div class="sechead"><span class="no">01</span><h2>The Store</h2></div>
+    <p class="lede">Eight staples, shelved by the door. Add anything to the order — the basket keeps the running total and the order form writes it up.</p>
+    <div class="storegrid" id="storegrid"></div>
+  </div>
+</section>
+
+<section id="calculator">
+  <div class="wrap">
+    <div class="sechead"><span class="no">02</span><h2>The Calculator</h2></div>
+    <p class="lede">Pick a rope, set the length and the diameter. The weight comes from the rope's density, the price from the per-metre rate, and the coil draws itself to the length.</p>
+    <div class="calcgrid">
+      <div class="calcpanel">
+        <h3>Rope calculator</h3>
+        <div class="field">
+          <label>ROPE TYPE</label>
+          <div class="pills" id="ropepills">
+            <label class="pill"><input type="radio" name="ropetype" value="three" checked><span>Three-strand</span></label>
+            <label class="pill"><input type="radio" name="ropetype" value="braided"><span>Braided</span></label>
+            <label class="pill"><input type="radio" name="ropetype" value="laid"><span>Laid</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="rlen">LENGTH · <span id="rlenv">25</span> M</label>
+          <input id="rlen" type="range" min="1" max="200" step="1" value="25">
+        </div>
+        <div class="field">
+          <label for="rdia">DIAMETER · <span id="rdiav">10</span> MM</label>
+          <input id="rdia" type="range" min="2" max="32" step="1" value="10">
+        </div>
+        <div class="field">
+          <label for="rlen2">LENGTH, EXACT (M)</label>
+          <input id="rlen2" type="number" min="0.5" max="500" step="0.5" value="25">
+        </div>
+        <p class="calcnote">// Weight uses a solid-core approximation: density × π × (d/2)² × length. Rates are per metre at 10 mm, scaled by (d/10)^1.5.</p>
+      </div>
+      <div class="coilbox">
+        <div id="coilart"></div>
+        <div class="readouts" id="calcout"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <div class="sechead"><span class="no">03</span><h2>The Order</h2></div>
+    <p class="lede">The basket and the order form. Add from the shelves, adjust quantities, and write the order up for the harbor desk.</p>
+    <div class="ordergrid">
+      <div class="basket">
+        <h3>The basket</h3>
+        <div id="basketrows"></div>
+        <div class="btotal"><span>TOTAL</span><span id="baskettotal">£0.00</span></div>
+        <button class="bclear" type="button" id="clearbasket">Clear the basket</button>
+      </div>
+      <div class="orderform">
+        <h3>Order form</h3>
+        <form id="orderform" novalidate>
+          <div class="ofgrid">
+            <div class="field"><label for="oname">Name</label><input id="oname" type="text" placeholder="R. Navarro"></div>
+            <div class="field"><label for="ovessel">Vessel</label><input id="ovessel" type="text" placeholder="MV Kestrel"></div>
+            <div class="field"><label for="oemail">Email</label><input id="oemail" type="email" placeholder="you@example.com"></div>
+            <div class="field"><label for="odate">Delivery date</label><input id="odate" type="date"></div>
+            <div class="field" style="grid-column:1/-1"><label for="onotes">Notes for the desk</label><textarea id="onotes" rows="3" placeholder="Cut the hemp to 12 m lengths, please."></textarea></div>
+          </div>
+          <button class="btn" type="submit">Place the order</button>
+          <p class="formnote" id="ordernote">Orders are confirmed by wire the same day. Delivery by water taxi, see The Harbor.</p>
+        </form>
+        <div id="orderconfirm"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="harbor">
+  <div class="wrap">
+    <div class="sechead"><span class="no">04</span><h2>The Harbor</h2></div>
+    <p class="lede">How the stores reach the water. The chandlery delivers by water taxi on the tide and by van on the mainland run; the cut-off is 16:00 the day before.</p>
+    <div class="prose">
+      <p>Rope is sold by the metre and cut on the premises with a hot knife, so the ends never fray. Canvas is sold by the metre off a 1.4 m roll. Anything over 25 kg goes on the water taxi, which leaves the chandlery quay at 07:30 and makes the outer moorings before the ferries wake.</p>
+      <p>The desk keeps a list of every vessel supplied since 1911 — 4,182 hulls and counting. If your vessel is on the list, the desk will hold the order against the next tide and send a boy up the gangway with the receipt.</p>
+    </div>
+    <div class="harborsched">
+      <div class="hcard"><div class="v">Mon · Wed · Fri</div><div class="k">Water taxi</div><div class="d">07:30 from the chandlery quay · outer moorings before 09:00</div></div>
+      <div class="hcard"><div class="v">Tue · Thu</div><div class="k">Mainland van</div><div class="d">08:00–17:00 · Truro, Penryn and the Roseland</div></div>
+      <div class="hcard"><div class="v">Saturday</div><div class="k">Market stall</div><div class="d">09:00–13:00 · Fish Market quayside · rope by the coil</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <h4>THE CHANDLERY</h4>
+        <p>1 Rope Walk, Harbour Road<br>Falmouth TR11 2QJ<br>01326 312 441</p>
+      </div>
+      <div>
+        <h4>DESK HOURS</h4>
+        <ul>
+          <li>Mon–Fri · 07:30–17:00</li>
+          <li>Saturday · 09:00–13:00</li>
+          <li>Hot knife · while the tide allows</li>
+        </ul>
+      </div>
+      <div>
+        <h4>COLOPHON</h4>
+        <p>Set in Georgia and Courier New. Rope weighed by density, priced by the metre, coiled by the length. No frayed ends.</p>
+      </div>
+    </div>
+    <div class="footbar">
+      <span>© 2026 The Chandlery Ltd. All knots reserved.</span>
+      <span>4,182 vessels supplied since 1911</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var ROPES={
+  three:{name:"Three-strand manila",density:1.35,rate:1.20,note:"Tarred · 3 strands · laid left"},
+  braided:{name:"Braided nylon",density:1.14,rate:2.10,note:"White · 12 braid · stretch 3%"},
+  laid:{name:"Laid cotton cord",density:1.54,rate:0.95,note:"Natural · 4 cord · soft lay"}
+};
+var PRODUCTS=[
+  {id:"hemp",name:"Three-strand hemp",spec:"10 mm · tarred manila · per metre",price:1.20,unit:"m",icon:"coil"},
+  {id:"nylon",name:"Braided nylon line",spec:"8 mm · white · per metre",price:1.50,unit:"m",icon:"braid"},
+  {id:"cotton",name:"Laid cotton cord",spec:"6 mm · natural · per metre",price:0.44,unit:"m",icon:"spool"},
+  {id:"canvas",name:"Ship's canvas",spec:"1.4 m wide · 12 oz · per metre",price:18.00,unit:"m",icon:"canvas"},
+  {id:"cleat",name:"Brass cleat",spec:"200 mm · through-bolted",price:14.50,unit:"pc",icon:"cleat"},
+  {id:"lamp",name:"Oil lamp",spec:"Brass · wick · 120 mm",price:32.00,unit:"pc",icon:"lamp"},
+  {id:"block",name:"Block & tackle",spec:"Double · 25 mm shell",price:26.00,unit:"pc",icon:"block"},
+  {id:"fender",name:"Fender",spec:"Tyre & rope · 400 mm",price:19.50,unit:"pc",icon:"fender"}
+];
+var basket={},orderNo=3121;
+var calc={type:"three",len:25,dia:10};
+var DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function money(n){return "£"+n.toFixed(2);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function prod(id){for(var i=0;i<PRODUCTS.length;i++){if(PRODUCTS[i].id===id)return PRODUCTS[i];}return null;}
+function longDate(d){return d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear();}
+
+function iconSVG(kind){
+  var s='<svg viewBox="0 0 64 64" aria-hidden="true">';
+  var N="#2d3e4a",T="#b09a6a";
+  if(kind==="coil"){
+    s+='<g fill="none" stroke="'+T+'" stroke-width="4"><circle cx="32" cy="32" r="8"/><circle cx="32" cy="32" r="15"/><circle cx="32" cy="32" r="22"/></g>'
+      +'<path d="M54,32 C60,38 60,46 54,50" fill="none" stroke="'+T+'" stroke-width="4"/>';
+  }else if(kind==="braid"){
+    s+='<path d="M6,32 C14,18 22,46 32,32 C42,18 50,46 58,32" fill="none" stroke="'+T+'" stroke-width="6"/>'
+      +'<path d="M6,32 C14,18 22,46 32,32 C42,18 50,46 58,32" fill="none" stroke="'+N+'" stroke-width="1.2" stroke-dasharray="3 4"/>';
+  }else if(kind==="spool"){
+    s+='<rect x="16" y="12" width="32" height="6" fill="'+N+'"/><rect x="16" y="46" width="32" height="6" fill="'+N+'"/>'
+      +'<rect x="20" y="18" width="24" height="28" fill="'+T+'" stroke="'+N+'" stroke-width="1.5"/>'
+      +'<g stroke="'+N+'" stroke-width="1" opacity=".5"><line x1="20" y1="24" x2="44" y2="24"/><line x1="20" y1="30" x2="44" y2="30"/><line x1="20" y1="36" x2="44" y2="36"/><line x1="20" y1="42" x2="44" y2="42"/></g>';
+  }else if(kind==="canvas"){
+    s+='<rect x="8" y="20" width="40" height="26" fill="'+T+'" stroke="'+N+'" stroke-width="1.5"/>'
+      +'<circle cx="48" cy="33" r="9" fill="'+T+'" stroke="'+N+'" stroke-width="1.5"/><circle cx="48" cy="33" r="3" fill="'+N+'"/>'
+      +'<g stroke="'+N+'" stroke-width="1" opacity=".4"><line x1="14" y1="26" x2="34" y2="26"/><line x1="14" y1="33" x2="34" y2="33"/><line x1="14" y1="40" x2="34" y2="40"/></g>';
+  }else if(kind==="cleat"){
+    s+='<rect x="12" y="42" width="40" height="7" rx="3" fill="'+N+'"/><rect x="28" y="26" width="8" height="16" fill="'+N+'"/>'
+      +'<rect x="10" y="18" width="44" height="8" rx="4" fill="'+N+'"/><circle cx="32" cy="22" r="2.5" fill="'+T+'"/>';
+  }else if(kind==="lamp"){
+    s+='<circle cx="32" cy="36" r="13" fill="rgba(176,154,106,.35)" stroke="'+N+'" stroke-width="2"/>'
+      +'<rect x="26" y="14" width="12" height="9" fill="'+N+'"/><path d="M24,14 C24,6 40,6 40,14" fill="none" stroke="'+N+'" stroke-width="2"/>'
+      +'<rect x="22" y="49" width="20" height="5" fill="'+N+'"/><line x1="32" y1="30" x2="32" y2="42" stroke="'+T+'" stroke-width="2"/>';
+  }else if(kind==="block"){
+    s+='<circle cx="24" cy="22" r="11" fill="'+T+'" stroke="'+N+'" stroke-width="2"/><circle cx="24" cy="22" r="3" fill="'+N+'"/>'
+      +'<circle cx="40" cy="42" r="11" fill="'+T+'" stroke="'+N+'" stroke-width="2"/><circle cx="40" cy="42" r="3" fill="'+N+'"/>'
+      +'<path d="M24,11 L24,4 M31,30 L35,35 M24,33 L28,37" stroke="'+N+'" stroke-width="2" fill="none"/>';
+  }else{
+    s+='<ellipse cx="32" cy="34" rx="15" ry="21" fill="'+T+'" stroke="'+N+'" stroke-width="2"/>'
+      +'<g stroke="'+N+'" stroke-width="1" opacity=".5"><line x1="20" y1="22" x2="44" y2="46"/><line x1="44" y1="22" x2="20" y2="46"/><line x1="32" y1="13" x2="32" y2="55"/></g>'
+      +'<path d="M28,13 C28,6 36,6 36,13" fill="none" stroke="'+N+'" stroke-width="2"/>';
+  }
+  s+='</svg>';
+  return s;
+}
+function renderStore(){
+  var h="";
+  for(var i=0;i<PRODUCTS.length;i++){
+    var p=PRODUCTS[i];
+    h+='<div class="pcard"><div class="picon">'+iconSVG(p.icon)+'</div>'
+      +'<div class="pname">'+p.name+'</div>'
+      +'<div class="pspec">'+p.spec+'</div>'
+      +'<div class="pfoot"><span class="pprice">'+money(p.price)+' / '+p.unit+'</span>'
+      +'<button class="padd" type="button" data-id="'+p.id+'">Add</button></div></div>';
+  }
+  document.getElementById("storegrid").innerHTML=h;
+}
+function coilSVG(n,dia){
+  var cx=130,cy=126,sw=Math.max(4,Math.min(9,dia/3));
+  var s='<svg viewBox="0 0 260 260" role="img" aria-label="Rope coil, '+n+' loops">';
+  s+='<rect width="260" height="260" fill="#f0e9d8"/>';
+  for(var i=n;i>=1;i--){
+    var r=14+i*7;
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#b09a6a" stroke-width="'+sw+'"/>';
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#8a7a5a" stroke-width="1" stroke-dasharray="3 5" opacity=".65"/>';
+  }
+  var ox=cx+14+n*7;
+  s+='<path d="M'+ox+','+cy+' C'+(ox+34)+','+(cy+18)+' '+(ox+40)+','+(cy+52)+' '+(ox+16)+','+(cy+74)+'" fill="none" stroke="#b09a6a" stroke-width="'+sw+'"/>';
+  var kx=ox+16,ky=cy+74;
+  s+='<g fill="none" stroke="#b09a6a" stroke-width="'+(sw-1)+'"><circle cx="'+(kx-8)+'" cy="'+ky+'" r="9"/><circle cx="'+(kx+8)+'" cy="'+(ky-10)+'" r="9"/></g>';
+  s+='<text x="130" y="248" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#6e7b85" letter-spacing="1">'+n+' LOOP'+(n>1?"S":"")+' · '+dia+' MM · COIL No. '+n+'</text>';
+  s+='</svg>';
+  return s;
+}
+function renderCalc(){
+  var rope=ROPES[calc.type];
+  var vol=Math.PI*calc.dia*calc.dia/4; /* cm3 per metre */
+  var kgPerM=rope.density*vol/1000;
+  var weight=kgPerM*calc.len;
+  var rate=rope.rate*Math.pow(calc.dia/10,1.5);
+  var price=rate*calc.len;
+  var n=Math.max(1,Math.min(14,Math.round(calc.len/8)));
+  document.getElementById("coilart").innerHTML=coilSVG(n,calc.dia);
+  document.getElementById("calcout").innerHTML=
+    '<div class="rrow"><span>ROPE</span><b>'+rope.name.toUpperCase()+'</b></div>'
+    +'<div class="rrow"><span>MAKE</span><b>'+rope.note.toUpperCase()+'</b></div>'
+    +'<div class="rrow"><span>LENGTH</span><b>'+calc.len+' M</b></div>'
+    +'<div class="rrow"><span>DIAMETER</span><b>'+calc.dia+' MM</b></div>'
+    +'<div class="rrow"><span>DENSITY</span><b>'+rope.density.toFixed(2)+' G/CM³</b></div>'
+    +'<div class="rrow"><span>WEIGHT</span><b>'+weight.toFixed(2)+' KG</b></div>'
+    +'<div class="rrow"><span>RATE</span><b>'+money(rate)+' / M</b></div>'
+    +'<div class="rrow big"><span>PRICE</span><span>'+money(price)+'</span></div>';
+  document.getElementById("rlenv").textContent=calc.len;
+  document.getElementById("rdiav").textContent=calc.dia;
+}
+function renderBasket(){
+  var ids=Object.keys(basket),h="",total=0;
+  if(!ids.length){
+    h='<div class="bempty">The basket is empty. Add from the shelves above.</div>';
+  }else{
+    for(var i=0;i<ids.length;i++){
+      var id=ids[i],p=prod(id),q=basket[id],amt=p.price*q;total+=amt;
+      h+='<div class="brow"><span class="bname">'+p.name+'<small>'+money(p.price)+' / '+p.unit+'</small></span>'
+        +'<span class="stepper"><button class="st" type="button" data-act="dec" data-id="'+id+'" aria-label="One fewer">−</button><span class="bqty">'+q+'</span><button class="st" type="button" data-act="inc" data-id="'+id+'" aria-label="One more">+</button></span>'
+        +'<span class="bamt">'+money(amt)+'</span></div>';
+    }
+  }
+  document.getElementById("basketrows").innerHTML=h;
+  document.getElementById("baskettotal").textContent=money(total);
+}
+function basketTotal(){var t=0;for(var k in basket){t+=prod(k).price*basket[k];}return t;}
+function basketCount(){var c=0;for(var k in basket){c+=basket[k];}return c;}
+document.getElementById("storegrid").addEventListener("click",function(e){
+  var b=e.target.closest(".padd");
+  if(!b)return;
+  var id=b.getAttribute("data-id");
+  basket[id]=(basket[id]||0)+1;
+  renderBasket();
+});
+document.getElementById("basketrows").addEventListener("click",function(e){
+  var b=e.target.closest(".st");
+  if(!b)return;
+  var id=b.getAttribute("data-id"),act=b.getAttribute("data-act");
+  if(act==="inc"){basket[id]=(basket[id]||0)+1;}
+  else{basket[id]=(basket[id]||0)-1;if(basket[id]<=0)delete basket[id];}
+  renderBasket();
+});
+document.getElementById("clearbasket").addEventListener("click",function(){basket={};renderBasket();});
+document.getElementById("ropepills").addEventListener("change",function(e){
+  if(e.target.name==="ropetype"){calc.type=e.target.value;renderCalc();}
+});
+document.getElementById("rlen").addEventListener("input",function(){
+  calc.len=parseInt(this.value,10);
+  document.getElementById("rlen2").value=calc.len;
+  renderCalc();
+});
+document.getElementById("rlen2").addEventListener("input",function(){
+  var v=parseFloat(this.value);
+  if(v>0){calc.len=Math.min(500,Math.round(v));document.getElementById("rlen").value=Math.min(200,calc.len);renderCalc();}
+});
+document.getElementById("rdia").addEventListener("input",function(){calc.dia=parseInt(this.value,10);renderCalc();});
+var odate=document.getElementById("odate");
+var dd=new Date(Date.now()+7*86400000);
+odate.value=dd.getFullYear()+"-"+String(dd.getMonth()+1).padStart(2,"0")+"-"+String(dd.getDate()).padStart(2,"0");
+document.getElementById("orderform").addEventListener("submit",function(e){
+  e.preventDefault();
+  var note=document.getElementById("ordernote");
+  var name=document.getElementById("oname").value.trim();
+  var email=document.getElementById("oemail").value.trim();
+  var vessel=document.getElementById("ovessel").value.trim()||"Harbour service";
+  var dv=odate.value;
+  note.className="formnote";
+  if(basketCount()===0){note.textContent="The basket is empty — add something from the shelves first.";note.className="formnote err";return;}
+  if(!name||email.indexOf("@")<1||!dv){note.textContent="The desk needs a name, a valid email and a delivery date.";note.className="formnote err";return;}
+  var d=new Date(dv+"T12:00:00");
+  var total=basketTotal(),count=basketCount();
+  var no="C-"+(orderNo++);
+  var h='<div class="confirmbox"><h3>Order written up</h3><div class="cno">ORDER '+no+'</div>'
+    +'<div>'+esc(name.toUpperCase())+' · '+esc(vessel.toUpperCase())+'</div>'
+    +'<div>'+count+' ITEM'+(count>1?"S":"")+' · TOTAL '+money(total)+'</div>'
+    +'<div>DELIVERY — '+longDate(d).toUpperCase()+'</div>'
+    +'<div>CONFIRMED BY WIRE THE SAME DAY. THE HOT KNIFE IS WHILE THE TIDE ALLOWS.</div></div>';
+  document.getElementById("orderconfirm").innerHTML=h;
+  note.textContent=no+" placed — "+money(total)+" for "+count+" item"+(count>1?"s":"")+".";note.className="formnote ok";
+  basket={};renderBasket();
+});
+renderStore();renderCalc();renderBasket();
+})();
+</script>
+</body>
+</html>

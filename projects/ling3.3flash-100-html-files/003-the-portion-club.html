@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Portion Club — A Supper Club for One</title>
+<style>
+:root{
+  --base:#4a1520; --panel:#5a1c28; --ink:#efe7d8; --muted:#b8a08e;
+  --accent:#b87333; --ink2:#14110f; --line:rgba(239,231,216,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.masthead{border-bottom:1px solid var(--line);padding:18px 0}
+.masthead .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-size:1.4rem;letter-spacing:.01em}
+.brand em{font-style:normal;color:var(--accent)}
+.brand small{display:block;font-family:'Courier New',Courier,monospace;font-size:.6rem;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;margin-top:3px}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-family:'Courier New',Courier,monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+nav a{padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--accent);color:var(--accent)}
+.hero{padding:50px 0 30px;text-align:center}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.04;font-weight:normal}
+.hero h1 span{color:var(--accent);font-style:italic}
+.hero .sub{max-width:54ch;margin:18px auto 8px;color:var(--muted);font-size:1.05rem}
+.tickets{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:34px 0 6px}
+.ticket{position:relative;background:var(--panel);border:1px solid rgba(239,231,216,.25);border-top:2px dashed rgba(239,231,216,.4);border-bottom:2px dashed rgba(239,231,216,.4);padding:16px 8px 14px;text-align:center;cursor:pointer;font-family:'Courier New',Courier,monospace;color:var(--ink);transition:transform .18s,box-shadow .18s,border-color .18s}
+.ticket::before,.ticket::after{content:'';position:absolute;top:50%;width:12px;height:12px;background:var(--base);border-radius:50%;transform:translateY(-50%)}
+.ticket::before{left:-7px}
+.ticket::after{right:-7px}
+.ticket .t-num{display:block;font-size:1.6rem;color:var(--accent);letter-spacing:.06em}
+.ticket .t-view{display:block;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.ticket .t-note{display:block;font-size:.62rem;color:var(--muted);margin-top:6px;font-family:Georgia,serif;font-style:italic;line-height:1.3}
+.ticket:hover{transform:translateY(-4px)}
+.ticket.selected{transform:translateY(-8px) rotate(-1.5deg);border-color:var(--accent);box-shadow:0 12px 26px rgba(0,0,0,.45)}
+.ticket.selected .t-num{color:var(--ink)}
+.ticket-hint{font-family:'Courier New',Courier,monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+section{padding:58px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:normal;margin-bottom:8px}
+.kicker{font-family:'Courier New',Courier,monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.lede{color:var(--muted);max-width:64ch;margin-bottom:26px}
+.rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:start}
+.rule-grid p{margin-bottom:16px;color:#e2d8c8}
+.letter{border:1px solid var(--line);background:var(--panel);padding:26px;font-style:italic}
+.letter p{margin-bottom:14px}
+.letter .sig{font-family:'Courier New',Courier,monospace;font-style:normal;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-top:18px}
+.broadside{max-width:640px;margin:0 auto;border:1px solid var(--line);background:var(--panel);padding:34px 30px;text-align:center}
+.broadside .bh{border-top:3px double var(--accent);border-bottom:3px double var(--accent);padding:14px 0;margin-bottom:22px}
+.broadside .bh h3{font-size:1.5rem;font-weight:normal;letter-spacing:.04em}
+.broadside .bh p{font-family:'Courier New',Courier,monospace;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-top:6px}
+.course{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);text-align:left}
+.course:last-of-type{border-bottom:0}
+.course .c-name{font-size:1rem}
+.course .c-name b{font-weight:normal;color:var(--accent);font-family:'Courier New',Courier,monospace;margin-right:8px}
+.course .c-price{font-family:'Courier New',Courier,monospace;color:var(--accent);white-space:nowrap}
+.course .c-wine{display:block;font-size:.78rem;color:var(--muted);font-style:italic;margin-top:3px}
+.broadside .total{border-top:3px double var(--accent);margin-top:18px;padding-top:14px;font-family:'Courier New',Courier,monospace;font-size:.78rem;letter-spacing:.1em;color:var(--ink)}
+.host-grid{display:grid;grid-template-columns:180px 1fr;gap:30px;align-items:start}
+.host-photo{width:180px;height:220px;border:1px solid var(--line);background:var(--panel);display:flex;align-items:center;justify-content:center}
+.host-grid p{margin-bottom:14px;color:#e2d8c8}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+form{border:1px solid var(--line);background:var(--panel);padding:26px}
+.field{margin-bottom:16px}
+label{display:block;font-family:'Courier New',Courier,monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+input,select,textarea{width:100%;background:var(--ink2);border:1px solid var(--line);color:var(--ink);font-family:'Courier New',Courier,monospace;font-size:.92rem;padding:11px 12px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+button.cta{width:100%;background:var(--accent);color:#fff;border:0;font-family:'Courier New',Courier,monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:14px;cursor:pointer}
+button.cta:hover{background:#a0632a}
+.seat-line{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--accent);margin-bottom:16px;min-height:1.2em}
+.confirm{margin-top:18px;display:none}
+.confirm.ok{display:block}
+.confirm-ticket{border:1px solid var(--accent);background:var(--panel);padding:24px;text-align:center;position:relative}
+.confirm-ticket::before,.confirm-ticket::after{content:'';position:absolute;top:50%;width:14px;height:14px;background:var(--base);border-radius:50%;transform:translateY(-50%)}
+.confirm-ticket::before{left:-8px}
+.confirm-ticket::after{right:-8px}
+.confirm-ticket h3{font-weight:normal;font-size:1.2rem;margin-bottom:6px}
+.confirm-ticket .code{font-family:'Courier New',Courier,monospace;font-size:1.5rem;color:var(--accent);letter-spacing:.1em;margin:10px 0}
+.confirm-ticket p{font-size:.88rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:.85rem}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:26px}
+footer h4{font-family:'Courier New',Courier,monospace;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:normal;margin-bottom:10px}
+footer p{margin-bottom:6px}
+footer .colophon{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-family:'Courier New',Courier,monospace;font-size:.68rem;letter-spacing:.06em}
+@media (max-width:900px){.tickets{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:780px){.rule-grid,.book-grid,.host-grid{grid-template-columns:1fr}.host-photo{margin:0 auto}footer .wrap{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.tickets{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:420px){.tickets{grid-template-columns:repeat(2,1fr)}footer .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Portion <em>Club</em>
+      <small>A supper club for one · London</small>
+    </div>
+    <nav>
+      <a href="#rule">The Rule</a>
+      <a href="#menu">This Week's Menu</a>
+      <a href="#host">The Host</a>
+      <a href="#reserve">Reserve</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>One table. Twelve seats. <span>No pairs.</span></h1>
+    <p class="sub">A long table in a back room in London. Twelve seats, one sitting a night, and nobody comes alone by accident. Pick a ticket below — the view is yours for the evening.</p>
+
+    <div class="tickets" id="tickets">
+      <button class="ticket" data-seat="1" data-view="window" data-note="The window. The street goes by at walking pace."><span class="t-num">01</span><span class="t-view">Window</span><span class="t-note">The street goes by at walking pace.</span></button>
+      <button class="ticket" data-seat="2" data-view="window" data-note="The window. The street goes by at walking pace."><span class="t-num">02</span><span class="t-view">Window</span><span class="t-note">The street goes by at walking pace.</span></button>
+      <button class="ticket" data-seat="3" data-view="window" data-note="The window. The street goes by at walking pace."><span class="t-num">03</span><span class="t-view">Window</span><span class="t-note">The street goes by at walking pace.</span></button>
+      <button class="ticket" data-seat="4" data-view="window" data-note="The window. The street goes by at walking pace."><span class="t-num">04</span><span class="t-view">Window</span><span class="t-note">The street goes by at walking pace.</span></button>
+      <button class="ticket" data-seat="5" data-view="kitchen" data-note="The kitchen. Watch the pass work."><span class="t-num">05</span><span class="t-view">Kitchen</span><span class="t-note">Watch the pass work.</span></button>
+      <button class="ticket" data-seat="6" data-view="kitchen" data-note="The kitchen. Watch the pass work."><span class="t-num">06</span><span class="t-view">Kitchen</span><span class="t-note">Watch the pass work.</span></button>
+      <button class="ticket" data-seat="7" data-view="kitchen" data-note="The kitchen. Watch the pass work."><span class="t-num">07</span><span class="t-view">Kitchen</span><span class="t-note">Watch the pass work.</span></button>
+      <button class="ticket" data-seat="8" data-view="kitchen" data-note="The kitchen. Watch the pass work."><span class="t-num">08</span><span class="t-view">Kitchen</span><span class="t-note">Watch the pass work.</span></button>
+      <button class="ticket" data-seat="9" data-view="host's end" data-note="The host's end. First to be served, last to leave."><span class="t-num">09</span><span class="t-view">Host's end</span><span class="t-note">First to be served, last to leave.</span></button>
+      <button class="ticket" data-seat="10" data-view="host's end" data-note="The host's end. First to be served, last to leave."><span class="t-num">10</span><span class="t-view">Host's end</span><span class="t-note">First to be served, last to leave.</span></button>
+      <button class="ticket" data-seat="11" data-view="host's end" data-note="The host's end. First to be served, last to leave."><span class="t-num">11</span><span class="t-view">Host's end</span><span class="t-note">First to be served, last to leave.</span></button>
+      <button class="ticket" data-seat="12" data-view="host's end" data-note="The host's end. First to be served, last to leave."><span class="t-num">12</span><span class="t-view">Host's end</span><span class="t-note">First to be served, last to leave.</span></button>
+    </div>
+    <p class="ticket-hint">Tap a ticket to take the seat — the booking form below will remember it.</p>
+  </div>
+</section>
+
+<section id="rule">
+  <div class="wrap">
+    <p class="kicker">The Rule</p>
+    <h2>Why no pairs.</h2>
+    <div class="rule-grid">
+      <div>
+        <p>The Portion Club has one rule, and it is the whole reason the room exists: nobody comes as a pair. Not a couple, not two friends, not a colleague who is "just coming for one thing". Twelve seats, one long table, and every seat is taken by a single person.</p>
+        <p>It is not a policy about romance. It is a policy about the table. A long table only works when everyone at it is there for the same reason, and the reason is the person on either side of you. Pairs turn a table into a set of islands. Single diners turn it into a conversation.</p>
+        <p>We are not the only people who have noticed this. The Japanese have hatto bars, the Danes have long tables at every festival, and the old railway dining cars put strangers opposite each other for exactly this reason. The food is good. The room is better.</p>
+      </div>
+      <aside class="letter">
+        <p>Dear guest,</p>
+        <p>You will be seated next to someone you have not met. That is not a risk. That is the point. Talk to them, or don't — the bread is good either way. But you are here alone, and so is everyone else, and that is the only thing we ask of you.</p>
+        <p>Yours, in the kitchen,</p>
+        <p class="sig">Nell Ashworth, host</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <p class="kicker">This Week's Menu</p>
+    <h2>Five courses, one sitting.</h2>
+    <p class="lede">The menu changes every week. This is 12–18 January. Everything is cooked for twelve and served to twelve, at the same moment, down the length of the table.</p>
+    <div class="broadside">
+      <div class="bh">
+        <h3>The Portion Club</h3>
+        <p>This week · 12–18 January · Five courses £52 · Wine pairing £24</p>
+      </div>
+      <div class="course"><span class="c-name"><b>I</b>Bread, cultured butter, smoked salt</span><span class="c-price">£3</span></div>
+      <div class="course"><span class="c-name"><b>II</b>Cure of sea trout, horseradish, rye<span class="c-wine">Glass of Grüner Veltliner, Kamptal 2023</span></span><span class="c-price">£11</span></div>
+      <div class="course"><span class="c-name"><b>III</b>Salt beef, beetroot, potato, horseradish cream<span class="c-wine">Glass of Cru Beaujolais, Morgon 2022</span></span><span class="c-price">£16</span></div>
+      <div class="course"><span class="c-name"><b>IV</b>Roasted celeriac, hazelnut, sage, brown butter<span class="c-wine">Glass of Chenin Blanc, Vouvray 2021</span></span><span class="c-price">£14</span></div>
+      <div class="course"><span class="c-name"><b>V</b>Treacle tart, crème fraîche, lemon<span class="c-wine">Glass of late-harvest Riesling, Mosel 2019</span></span><span class="c-price">£8</span></div>
+      <div class="total">Five courses £52 · Wine pairing £24 · Bread and butter included</div>
+    </div>
+  </div>
+</section>
+
+<section id="host">
+  <div class="wrap">
+    <p class="kicker">The Host</p>
+    <h2>Nell Ashworth.</h2>
+    <div class="host-grid">
+      <div class="host-photo">
+        <svg viewBox="0 0 180 220" width="180" height="220" role="img" aria-label="Line portrait of the host">
+          <rect width="180" height="220" fill="#5a1c28"/>
+          <circle cx="90" cy="80" r="38" fill="none" stroke="#b87333" stroke-width="1.5"/>
+          <path d="M90 42 C70 42 56 58 56 80 C56 102 70 118 90 118 C110 118 124 102 124 80 C124 58 110 42 90 42 Z" fill="none" stroke="#efe7d8" stroke-width="1.2"/>
+          <circle cx="78" cy="76" r="2.5" fill="#efe7d8"/><circle cx="102" cy="76" r="2.5" fill="#efe7d8"/>
+          <path d="M82 96 Q90 102 98 96" fill="none" stroke="#efe7d8" stroke-width="1.2"/>
+          <path d="M50 200 C50 160 70 140 90 140 C110 140 130 160 130 200" fill="none" stroke="#efe7d8" stroke-width="1.2"/>
+          <text x="90" y="212" text-anchor="middle" font-family="Courier New, monospace" font-size="8" fill="#b8a08e" letter-spacing="2">NELL ASHWORTH</text>
+        </svg>
+      </div>
+      <div>
+        <p>Nell Ashworth cooked at St. John for six years and at The Harwood Arms for two more before she left to open a room with twelve seats in it. She is the host, the head chef, and the person who does the washing up at midnight.</p>
+        <p>She opened The Portion Club in 2021 in the back room of a former print shop in Clerkenwell. The table is a single slab of elm that she carried up three flights of stairs and has never moved since. The chairs are twelve mismatched ones from a closing hotel in Margate.</p>
+        <p>She cooks one menu a week, for twelve people, and writes it on a card that goes up on the door on Monday morning. When the card is full — twelve names, twelve seats — the week is done and she starts the next one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reserve">
+  <div class="wrap">
+    <p class="kicker">Reserve</p>
+    <h2>Take a seat.</h2>
+    <p class="lede">One sitting a night, from 19:00. We confirm by hand within a day. If you cannot come, tell us — there is always someone on the waiting list.</p>
+    <div class="book-grid">
+      <form id="reserveForm" novalidate>
+        <div class="seat-line" id="seatLine">No seat selected — pick a ticket above.</div>
+        <div class="field">
+          <label for="rWeek">Week</label>
+          <select id="rWeek">
+            <option>12–18 January</option>
+            <option>19–25 January</option>
+            <option>26 January – 1 February</option>
+            <option>2–8 February</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rName">Name</label>
+          <input type="text" id="rName" placeholder="Who is coming alone?" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="rDiet">Dietary notes</label>
+          <textarea id="rDiet" rows="3" placeholder="Allergies, aversions, things you will not eat."></textarea>
+        </div>
+        <button class="cta" type="submit">Reserve a seat</button>
+      </form>
+      <div>
+        <div class="confirm" id="reserveConfirm" role="status" aria-live="polite"></div>
+        <p class="lede" style="margin-top:20px;margin-bottom:0">The room is at 19 St John Street, Clerkenwell, London EC1M 4BH. The door is black, the bell is brass, and there is no sign. Ring once. If the card on the door is full, we are full.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>The Portion Club</h4>
+      <p>19 St John Street, Clerkenwell</p>
+      <p>London EC1M 4BH, England</p>
+      <p>table@portionclub.london</p>
+    </div>
+    <div>
+      <h4>Sittings</h4>
+      <p>One a night, 19:00</p>
+      <p>Tuesday – Saturday</p>
+      <p>Closed Sunday and Monday</p>
+    </div>
+    <div>
+      <h4>The room</h4>
+      <p>Twelve seats, one table</p>
+      <p>No pairs, no exceptions</p>
+      <p>One menu a week</p>
+    </div>
+    <p class="colophon">© 2026 The Portion Club. Set in Georgia and Courier New. The table is elm; the chairs are from Margate.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tickets = Array.prototype.slice.call(document.querySelectorAll('.ticket'));
+  var seatLine = document.getElementById('seatLine');
+  var form = document.getElementById('reserveForm');
+  var conf = document.getElementById('reserveConfirm');
+  var chosen = null;
+
+  tickets.forEach(function(t){
+    t.addEventListener('click', function(){
+      tickets.forEach(function(o){ o.classList.remove('selected'); });
+      t.classList.add('selected');
+      var seat = t.getAttribute('data-seat');
+      var view = t.getAttribute('data-view');
+      chosen = seat;
+      seatLine.textContent = 'Seat ' + seat + ' — ' + view + '. The form will remember it.';
+    });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var week = document.getElementById('rWeek').value;
+    var name = document.getElementById('rName').value.trim();
+    if(!name){
+      conf.className = 'confirm ok';
+      conf.innerHTML = '<div class="confirm-ticket"><h3>One more thing</h3><p>We need a name for the seat.</p></div>';
+      return;
+    }
+    var seat = chosen ? 'Seat ' + chosen : 'First free seat';
+    var code = 'PC-2026-' + String(Math.floor(1000 + Math.random()*9000));
+    conf.className = 'confirm ok';
+    conf.innerHTML = '<div class="confirm-ticket"><h3>Seat reserved</h3><p class="code">' + code + '</p><p>' + name + ' · ' + week + ' · ' + seat + '</p><p>19:00, one sitting. We will write within a day to confirm. Ring the brass bell once.</p></div>';
+    conf.scrollIntoView({block:'nearest', behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>

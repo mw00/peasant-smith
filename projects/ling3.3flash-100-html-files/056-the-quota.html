@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Quota — Fishing Quota Tracker for a Small Fleet</title>
+<style>
+:root{--paper:#f0e9d8;--panel:#e6ddc8;--ink:#1a1a1a;--muted:#6e7b85;--sea:#2d3e4a;--red:#c1443c;--amber:#c98a2d;--line:#cfc4a6;--green:#4a6b3a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.6}
+.mono{font-family:'Courier New',Courier,monospace}
+a{color:var(--sea)}
+.masthead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:3px double var(--ink);background:var(--paper);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;background:var(--sea);color:var(--paper);flex:none}
+.brand h1{font-size:20px;line-height:1.1}
+.brand .tagline{font-size:11px;color:var(--muted);font-family:'Courier New',monospace;letter-spacing:.04em}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{font-family:'Courier New',monospace;font-size:12px;text-decoration:none;padding:6px 9px;border:1px solid transparent;color:var(--ink)}
+nav a:hover{border-color:var(--ink);background:var(--panel)}
+.hero{max-width:1180px;margin:0 auto;padding:38px 20px 10px}
+.hero .rule{width:64px;height:4px;background:var(--red);margin:0 0 16px}
+.hero h2{font-size:clamp(28px,4.6vw,46px);line-height:1.08;margin-bottom:12px;max-width:20ch}
+.hero p{color:#333;max-width:60ch;margin-bottom:22px}
+.gaugewall{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;max-width:1180px;margin:0 auto;padding:0 20px 30px}
+.gauge{background:var(--panel);border:1.5px solid var(--ink);padding:10px;cursor:pointer;transition:transform .12s}
+.gauge:hover{transform:translateY(-2px)}
+.gauge.sel{box-shadow:0 0 0 2px var(--red)}
+.gauge svg{width:100%;height:auto;display:block}
+section{max-width:1180px;margin:0 auto;padding:36px 20px;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.sec-num{font-family:'Courier New',monospace;color:var(--red);font-size:13px;font-weight:bold}
+section h3{font-size:25px}
+section .sub{color:var(--muted);font-size:14px;margin-bottom:20px;max-width:74ch}
+.fleet{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.boat{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--sea);padding:16px}
+.boat h4{font-size:18px}
+.boat .skipper{font-family:'Courier New',monospace;font-size:12px;color:var(--red);margin:2px 0 10px}
+.boat .row{display:flex;justify-content:space-between;font-family:'Courier New',monospace;font-size:12px;padding:4px 0;border-bottom:1px dotted #b8ab8a}
+.boat .row b{color:var(--sea)}
+.boat .over{color:var(--red);font-weight:bold}
+.detail{background:var(--panel);border:1.5px solid var(--ink);padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.detail .dhead{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;border-bottom:1.5px solid var(--ink);padding-bottom:10px}
+.detail .dname{font-size:22px}
+.detail .dstat{font-family:'Courier New',monospace;font-size:13px;font-weight:bold}
+.detail .dstat.ok{color:var(--sea)}
+.detail .dstat.warn{color:var(--amber)}
+.detail .dstat.bad{color:var(--red)}
+.detail .dnums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;grid-column:1/-1}
+.dnum{background:var(--paper);border:1px solid var(--line);padding:10px;text-align:center}
+.dnum .k{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.dnum .v{font-family:'Courier New',monospace;font-size:20px;font-weight:bold;margin-top:2px}
+.bars{grid-column:1/-1}
+.bars .brow{display:grid;grid-template-columns:150px 1fr 110px;gap:10px;align-items:center;padding:5px 0;font-family:'Courier New',monospace;font-size:12px}
+.bars .bar{height:12px;background:var(--paper);border:1px solid var(--line);position:relative}
+.bars .bar i{position:absolute;left:0;top:0;bottom:0;display:block}
+.bars .bar .share{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.bars .bv{text-align:right}
+.bars .bv.over{color:var(--red);font-weight:bold}
+.warnbox{grid-column:1/-1;font-family:'Courier New',monospace;font-size:12px;padding:10px 12px;border-left:4px solid var(--red);background:#f0ddd9;color:var(--red);display:none}
+.warnbox.show{display:block}
+.logform{background:var(--panel);border:1.5px solid var(--ink);padding:18px;position:relative;margin-bottom:18px}
+.logform:before{content:"LANDING LOG";position:absolute;top:-9px;left:14px;background:var(--paper);padding:0 8px;font-family:'Courier New',monospace;font-size:10px;letter-spacing:.14em;color:var(--red);font-weight:bold}
+.logform form{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select{font-family:'Courier New',monospace;font-size:13px;padding:8px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);width:100%}
+.field input:focus,.field select:focus{outline:2px solid var(--sea);outline-offset:1px}
+.btn{font-family:'Courier New',monospace;font-size:13px;font-weight:bold;padding:9px 14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--sea);border-color:var(--sea);color:var(--paper)}
+.btn.primary:hover{background:var(--ink);border-color:var(--ink)}
+.status{font-family:'Courier New',monospace;font-size:12px;padding:8px 10px;border-left:4px solid var(--green);background:#e2e8dc;color:var(--green);grid-column:1/-1}
+.status.bad{border-color:var(--red);background:#f0ddd9;color:var(--red)}
+.tablewrap{overflow-x:auto;border:1.5px solid var(--ink);background:#f8f3e3}
+table{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-size:13px}
+thead th{background:var(--sea);color:var(--paper);text-align:left;padding:8px 10px;font-size:11px;letter-spacing:.08em}
+tbody td{padding:7px 10px;border-bottom:1px solid #e0d7bd}
+tbody tr:hover{background:var(--panel)}
+td.num,th.num{text-align:right;white-space:nowrap}
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.rcard{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--sea);padding:16px}
+.rcard h4{font-size:16px;margin-bottom:8px}
+.rcard p{font-size:14px;color:#333}
+.rcard .n{font-family:'Courier New',monospace;color:var(--red);font-weight:bold;font-size:13px}
+.fishwrap{display:flex;justify-content:center;margin-bottom:18px}
+footer{border-top:3px double var(--ink);margin-top:40px;padding:24px 20px 40px;max-width:1180px;margin-left:auto;margin-right:auto;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer .colophon{font-family:'Courier New',monospace;font-size:11px}
+@media (max-width:900px){.gaugewall{grid-template-columns:repeat(3,1fr)}.fleet{grid-template-columns:1fr}.detail{grid-template-columns:1fr}.rules{grid-template-columns:1fr}.logform form{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.gaugewall{grid-template-columns:repeat(2,1fr);gap:8px}table{font-size:11px}thead th,tbody td{padding:5px 6px}section{padding:28px 14px}.hero{padding:28px 14px 6px}.gaugewall{padding:0 14px 24px}.logform form{grid-template-columns:1fr}.detail .dnums{grid-template-columns:1fr}.bars .brow{grid-template-columns:100px 1fr 90px}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brand">
+    <div class="brand-mark">
+      <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M2 10 Q8 3 16 6 Q22 8 24 10 Q22 12 16 14 Q8 17 2 10 Z" fill="#f0e9d8"/><path d="M24 10 L20 6 L20 14 Z" fill="#f0e9d8"/><circle cx="7" cy="9" r="1.4" fill="#2d3e4a"/></svg>
+    </div>
+    <div>
+      <h1>The Quota</h1>
+      <div class="tagline">Fishing quota tracker · Fleet of three · Est. 1984</div>
+    </div>
+  </div>
+  <nav>
+    <a href="#fleet">The Fleet</a>
+    <a href="#gauges">The Gauges</a>
+    <a href="#log">The Log</a>
+    <a href="#rules">The Rules</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="rule"></div>
+  <h2>What's left in the water.</h2>
+  <p>Five species, three boats, one season. The gauges tell the skipper what's left before the quota office does. Click a gauge to read it; log a landing to move the needle.</p>
+</div>
+<div class="gaugewall" id="gaugeWall"></div>
+
+<section id="fleet">
+  <div class="sec-head"><span class="sec-num">01</span><h3>The Fleet</h3></div>
+  <p class="sub">Three boats, three skippers, one shared quota. Shares are fixed for the season; landings are not.</p>
+  <div class="fleet" id="fleetGrid"></div>
+</section>
+
+<section id="gauges">
+  <div class="sec-head"><span class="sec-num">02</span><h3>The Gauges</h3></div>
+  <p class="sub">The selected species, in numbers and in bars. The black tick on each bar is the boat's share; the colored fill is what it has landed.</p>
+  <div class="detail" id="detail"></div>
+</section>
+
+<section id="log">
+  <div class="sec-head"><span class="sec-num">03</span><h3>The Log</h3></div>
+  <p class="sub">Every landing, logged within 24 hours, in kilos. The gauges and the fleet shares move the moment a landing is posted.</p>
+  <div class="logform">
+    <form id="logForm" novalidate>
+      <div class="field"><label for="lBoat">Boat</label><select id="lBoat"></select></div>
+      <div class="field"><label for="lSpecies">Species</label><select id="lSpecies"></select></div>
+      <div class="field"><label for="lWeight">Weight (kg)</label><input type="number" id="lWeight" min="1" step="1" placeholder="450"></div>
+      <div class="field"><label for="lDate">Date</label><input type="date" id="lDate"></div>
+      <div class="field" style="grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button type="submit" class="btn primary">Log landing</button>
+        <div class="status" id="logStatus">Ready. 6 landings logged this week.</div>
+      </div>
+    </form>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Date</th><th>Boat</th><th>Species</th><th class="num">Weight</th><th class="num">Species total</th><th class="num">Remaining</th></tr></thead>
+      <tbody id="logBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="sec-head"><span class="sec-num">04</span><h3>The Rules</h3></div>
+  <p class="sub">The quota system, the closures, and the paperwork. Short version: the water is not a promise.</p>
+  <div class="fishwrap">
+    <svg width="220" height="90" viewBox="0 0 220 90" role="img" aria-label="A fish whose tail is a gauge needle">
+      <path d="M20 45 Q60 18 110 30 Q150 40 170 45 Q150 50 110 60 Q60 72 20 45 Z" fill="#2d3e4a"/>
+      <path d="M170 45 L196 22 L196 68 Z" fill="#2d3e4a"/>
+      <circle cx="42" cy="41" r="4" fill="#f0e9d8"/>
+      <path d="M196 22 L196 68" stroke="#c1443c" stroke-width="2" stroke-dasharray="3 3"/>
+      <path d="M186 45 A26 26 0 0 1 196 22" fill="none" stroke="#c1443c" stroke-width="3"/>
+      <circle cx="196" cy="45" r="4" fill="#c1443c"/>
+      <text x="110" y="84" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#6e7b85">the needle is the tail — when it swings red, stop fishing</text>
+    </svg>
+  </div>
+  <div class="rules">
+    <div class="rcard"><span class="n">RULE I</span><h4>The quota is a ceiling, not a target</h4><p>Each species has a total allowable catch for the season, split into fixed shares. The fleet's job is to land less than the ceiling, not to reach it. The gauge shows what's left, never what's owed.</p></div>
+    <div class="rcard"><span class="n">RULE II</span><h4>When a species hits zero, it closes</h4><p>At zero remaining, the fishery for that species closes for the season — no exceptions, no "just this once." The gauge turns red at ten percent as a warning, and red at zero as a law.</p></div>
+    <div class="rcard"><span class="n">RULE III</span><h4>Every landing is logged within 24 hours</h4><p>Weight, species, boat, date. The log is the record; the gauges are only the log, drawn. An unlogged landing is a fine, and the fine is paid by the skipper, not the boat.</p></div>
+    <div class="rcard"><span class="n">RULE IV</span><h4>Over-share landings are called in</h4><p>If a boat lands more than its share of a species, the skipper calls the quota office before the next landing. The office moves quota between boats — for a fee, and only once.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <strong>The Quota</strong> · Quay Office, 1 Harbour Head, Glasson Dock LA2 4QD<br>
+    Quota desk: 01524 555 019 · Season: 1 Jan – 31 Dec 2026
+  </div>
+  <div class="colophon">Set in Georgia and Courier New · Gauges drawn in SVG · © 2026 The Quota Office</div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var SPECIES=[
+ {id:'cod',name:'Cod',quota:42.0,landed:31.6},
+ {id:'haddock',name:'Haddock',quota:58.0,landed:22.4},
+ {id:'mackerel',name:'Mackerel',quota:96.0,landed:71.2},
+ {id:'herring',name:'Herring',quota:64.0,landed:18.9},
+ {id:'plaice',name:'Plaice',quota:27.0,landed:24.1}
+];
+var BOATS=[
+ {id:0,name:'FV Meridian',skipper:'E. Calloway',port:'Glasson Dock',shares:{cod:16.0,haddock:20.0,mackerel:34.0,herring:22.0,plaice:9.0},landed:{cod:12.4,haddock:8.2,mackerel:26.4,herring:6.5,plaice:8.8}},
+ {id:1,name:'FV Northern Light',skipper:'A. Byrne',port:'Port St. Mary',shares:{cod:14.0,haddock:22.0,mackerel:36.0,herring:24.0,plaice:10.0},landed:{cod:11.8,haddock:9.6,mackerel:27.8,herring:8.2,plaice:9.4}},
+ {id:2,name:'FV Saltmarsh',skipper:'R. Dunlop',port:'Burnham Reach',shares:{cod:12.0,haddock:16.0,mackerel:26.0,herring:18.0,plaice:8.0},landed:{cod:7.4,haddock:4.6,mackerel:17.0,herring:4.2,plaice:5.9}}
+];
+var LOG=[
+ {date:'2026-12-28',boat:0,sp:'cod',kg:1200},
+ {date:'2026-12-27',boat:1,sp:'haddock',kg:800},
+ {date:'2026-12-26',boat:2,sp:'plaice',kg:600},
+ {date:'2026-12-24',boat:0,sp:'mackerel',kg:2400},
+ {date:'2026-12-22',boat:1,sp:'herring',kg:900},
+ {date:'2026-12-20',boat:2,sp:'cod',kg:700}
+];
+var sel=0;
+function $(id){return document.getElementById(id);}
+function pad(n){return String(n).padStart(2,'0');}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function spById(id){return SPECIES.find(function(s){return s.id===id;});}
+function remaining(sp){return sp.quota-sp.landed;}
+function pctOf(sp){return Math.max(0,Math.min(100,remaining(sp)/sp.quota*100));}
+function gaugeColor(p){return p>50?'#2d3e4a':p>20?'#c98a2d':'#c1443c';}
+function gaugeSVG(sp,idx){
+  var p=pctOf(sp),col=gaugeColor(p);
+  var cx=100,cy=100,r=66;
+  function pt(a,rad){var rad2=a*Math.PI/180;return [cx+rad*Math.sin(rad2),cy-rad*Math.cos(rad2)];}
+  function arc(a0,a1,rad){var p0=pt(a0,rad),p1=pt(a1,rad);var large=(a1-a0)>180?1:0;return 'M'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+' A'+rad+' '+rad+' 0 '+large+' 1 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1);}
+  var s='<svg viewBox="0 0 200 196" role="img" aria-label="'+sp.name+' gauge, '+p.toFixed(0)+' percent remaining">';
+  s+='<text x="100" y="20" text-anchor="middle" font-family="Courier New, monospace" font-size="14" font-weight="bold" fill="#1a1a1a">'+sp.name.toUpperCase()+'</text>';
+  s+='<path d="'+arc(-120,120,r)+'" fill="none" stroke="#cfc4a6" stroke-width="10"/>';
+  if(p>0){s+='<path d="'+arc(-120,-120+240*p/100,r)+'" fill="none" stroke="'+col+'" stroke-width="10"/>';}
+  var i,a,t0,t1;
+  for(i=0;i<=10;i++){
+    a=-120+24*i;
+    t0=pt(a,r+8);t1=pt(a,r+14);
+    s+='<line x1="'+t0[0].toFixed(1)+'" y1="'+t0[1].toFixed(1)+'" x2="'+t1[0].toFixed(1)+'" y2="'+t1[1].toFixed(1)+'" stroke="#6e7b85" stroke-width="'+(i%5===0?2:1)+'"/>';
+  }
+  var na=-120+240*p/100,np=pt(na,r-16),tail=pt(na+180,14);
+  s+='<line x1="'+tail[0].toFixed(1)+'" y1="'+tail[1].toFixed(1)+'" x2="'+np[0].toFixed(1)+'" y2="'+np[1].toFixed(1)+'" stroke="#1a1a1a" stroke-width="3"/>';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="7" fill="#1a1a1a"/>';
+  s+='<text x="100" y="150" text-anchor="middle" font-family="Courier New, monospace" font-size="26" font-weight="bold" fill="'+col+'">'+p.toFixed(0)+'%</text>';
+  s+='<text x="100" y="168" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#6e7b85">'+remaining(sp).toFixed(1)+' t of '+sp.quota.toFixed(1)+' t left</text>';
+  s+='</svg>';
+  return s;
+}
+function renderGauges(){
+  var p=$('gaugeWall');p.innerHTML='';
+  SPECIES.forEach(function(sp,i){
+    var g=document.createElement('div');g.className='gauge'+(i===sel?' sel':'');
+    g.innerHTML=gaugeSVG(sp,i);
+    g.addEventListener('click',function(){sel=i;$('lSpecies').value=sp.id;renderGauges();renderDetail();});
+    p.appendChild(g);
+  });
+}
+function renderFleet(){
+  var p=$('fleetGrid');p.innerHTML='';
+  BOATS.forEach(function(b){
+    var total=0,over=false,overTxt='';
+    SPECIES.forEach(function(sp){
+      total+=b.landed[sp.id];
+      if(b.landed[sp.id]>b.shares[sp.id]){over=true;overTxt=sp.name+' +'+(b.landed[sp.id]-b.shares[sp.id]).toFixed(1)+' t';}
+    });
+    var rows='';
+    SPECIES.forEach(function(sp){
+      var l=b.landed[sp.id],sh=b.shares[sp.id],isOver=l>sh;
+      rows+='<div class="row"><span>'+sp.name+'</span><b class="'+(isOver?'over':'')+'">'+l.toFixed(1)+' / '+sh.toFixed(1)+' t'+(isOver?' ⚠':'')+'</b></div>';
+    });
+    var card=document.createElement('div');card.className='boat';
+    card.innerHTML='<h4>'+esc(b.name)+'</h4><div class="skipper">Skipper '+esc(b.skipper)+' · '+esc(b.port)+'</div>'+rows+
+      '<div class="row" style="border-bottom:none;margin-top:6px"><span>Season total</span><b>'+total.toFixed(1)+' t</b></div>'+
+      (over?'<div class="over" style="font-family:\'Courier New\',monospace;font-size:11px;margin-top:6px">OVER SHARE — '+overTxt+'</div>':'<div style="font-family:\'Courier New\',monospace;font-size:11px;color:#4a6b3a;margin-top:6px">Within share on all five species</div>');
+    p.appendChild(card);
+  });
+}
+function renderDetail(){
+  var sp=SPECIES[sel],p=pctOf(sp),rem=remaining(sp);
+  var stat=rem<=0?'CLOSED — quota exhausted':p<10?'CLOSE SEASON RISK':p<25?'LOW — watch the needle':'FISHING';
+  var cls=rem<=0||p<10?'bad':p<25?'warn':'ok';
+  var s='<div class="dhead"><div class="dname">'+sp.name+'</div><div class="dstat '+cls+'">'+stat+'</div></div>';
+  s+='<div class="dnums"><div class="dnum"><div class="k">Quota</div><div class="v">'+sp.quota.toFixed(1)+' t</div></div><div class="dnum"><div class="k">Landed</div><div class="v">'+sp.landed.toFixed(1)+' t</div></div><div class="dnum"><div class="k">Remaining</div><div class="v" style="color:'+gaugeColor(p)+'">'+rem.toFixed(1)+' t</div></div></div>';
+  s+='<div class="bars">';
+  BOATS.forEach(function(b){
+    var l=b.landed[sp.id],sh=b.shares[sp.id],isOver=l>sh;
+    var max=Math.max(sh,l,1);
+    s+='<div class="brow"><span>'+esc(b.name)+'</span><span class="bar"><i style="width:'+(l/max*100)+'%;background:'+(isOver?'#c1443c':'#2d3e4a')+'"></i><span class="share" style="left:'+(sh/max*100)+'%"></span></span><span class="bv'+(isOver?' over':'')+'">'+l.toFixed(1)+' / '+sh.toFixed(1)+' t</span></div>';
+  });
+  s+='</div>';
+  var warns=[];
+  if(rem<=0)warns.push(sp.name+' is closed — the quota is exhausted. The gauge is at zero and the species is shut for the season.');
+  else if(p<10)warns.push('Close season risk — only '+rem.toFixed(1)+' t of '+sp.name+' left. The office will close the fishery at zero.');
+  BOATS.forEach(function(b){
+    if(b.landed[sp.id]>b.shares[sp.id])warns.push(b.name+' is '+(b.landed[sp.id]-b.shares[sp.id]).toFixed(1)+' t over its '+sp.name.toLowerCase()+' share — call the quota office before the next landing.');
+  });
+  s+='<div class="warnbox'+(warns.length?' show':'')+'">'+(warns.length?warns.join(' '):'No warnings — the water is honest today.')+'</div>';
+  $('detail').innerHTML=s;
+}
+function renderLog(){
+  var html='';
+  LOG.forEach(function(e){
+    var sp=spById(e.sp),b=BOATS[e.boat];
+    html+='<tr><td>'+e.date+'</td><td>'+esc(b.name)+'</td><td>'+sp.name+'</td><td class="num">'+e.kg.toLocaleString()+' kg</td><td class="num">'+sp.landed.toFixed(1)+' t</td><td class="num">'+remaining(sp).toFixed(1)+' t</td></tr>';
+  });
+  if(!LOG.length)html='<tr><td colspan="6">No landings logged.</td></tr>';
+  $('logBody').innerHTML=html;
+}
+function logCatch(){
+  var boat=parseInt($('lBoat').value,10),spid=$('lSpecies').value,kg=parseFloat($('lWeight').value),date=$('lDate').value;
+  var st=$('logStatus');
+  if(isNaN(kg)||kg<=0){st.className='status bad';st.textContent='A weight above zero is required — the log does not take guesses.';return;}
+  if(!date){st.className='status bad';st.textContent='A date is required — the log is kept in order.';return;}
+  var sp=spById(spid),t=kg/1000;
+  sp.landed+=t;BOATS[boat].landed[spid]+=t;
+  LOG.unshift({date:date,boat:boat,sp:spid,kg:kg});
+  renderGauges();renderFleet();renderDetail();renderLog();
+  var rem=remaining(sp),warns=[];
+  if(rem<0)warns.push(sp.name+' is now OVER quota by '+Math.abs(rem).toFixed(1)+' t — the fishery is closed.');
+  else if(rem/sp.quota*100<10)warns.push('Close season risk — '+rem.toFixed(1)+' t of '+sp.name+' left.');
+  if(BOATS[boat].landed[spid]>BOATS[boat].shares[spid])warns.push(BOATS[boat].name+' is '+(BOATS[boat].landed[spid]-BOATS[boat].shares[spid]).toFixed(1)+' t over its '+sp.name.toLowerCase()+' share.');
+  st.className='status'+(warns.length?' bad':'');
+  st.textContent='Logged — '+BOATS[boat].name+', '+sp.name+', '+kg.toLocaleString()+' kg on '+date+'. '+(warns.length?warns.join(' '):sp.name+' remaining '+rem.toFixed(1)+' t.');
+  $('lWeight').value='';
+}
+function init(){
+  var bsel=$('lBoat'),ssel=$('lSpecies');
+  BOATS.forEach(function(b,i){var o=document.createElement('option');o.value=i;o.textContent=b.name;bsel.appendChild(o);});
+  SPECIES.forEach(function(sp,i){var o=document.createElement('option');o.value=sp.id;o.textContent=sp.name;ssel.appendChild(o);});
+  ssel.value=SPECIES[sel].id;
+  ssel.addEventListener('change',function(){sel=SPECIES.findIndex(function(s){return s.id===ssel.value;});renderGauges();renderDetail();});
+  $('lDate').value=todayStr();
+  $('logForm').addEventListener('submit',function(e){e.preventDefault();logCatch();});
+  renderGauges();renderFleet();renderDetail();renderLog();
+}
+init();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Call — 24-Hour Diner on Route 66</title>
+<style>
+:root{
+  --base:#16181d; --panel:#1e2128; --ink:#c0c5cc; --muted:#6e7b85;
+  --pink:#ff4f9a; --teal:#2ec4b6; --line:rgba(192,197,204,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.masthead{border-bottom:1px solid var(--line);padding:16px 0}
+.masthead .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-family:Impact,'Arial Black',sans-serif;font-size:1.5rem;letter-spacing:.04em;text-transform:uppercase;color:var(--pink);filter:drop-shadow(0 0 5px rgba(255,79,154,.7))}
+.brand em{font-style:normal;color:var(--teal);filter:drop-shadow(0 0 5px rgba(46,196,182,.7))}
+.brand small{display:block;font-family:'Courier New',Courier,monospace;font-size:.6rem;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;margin-top:3px;filter:none}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-family:'Courier New',Courier,monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+nav a{padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--teal);color:var(--teal)}
+.hero{padding:46px 0 30px;text-align:center}
+.neon-sign svg{display:block;width:100%;max-width:860px;height:auto;margin:0 auto}
+.neon-pink{filter:drop-shadow(0 0 4px #ff4f9a) drop-shadow(0 0 16px rgba(255,79,154,.65))}
+.neon-teal{filter:drop-shadow(0 0 4px #2ec4b6) drop-shadow(0 0 16px rgba(46,196,182,.65))}
+.hero h1{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(1.6rem,4vw,2.6rem);letter-spacing:.04em;text-transform:uppercase;margin-top:18px;color:var(--ink)}
+.hero h1 span{color:var(--teal)}
+.hero .sub{max-width:56ch;color:var(--muted);margin:14px auto 0;font-size:1.02rem}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-family:Impact,'Arial Black',sans-serif;font-weight:normal;font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:.03em;text-transform:uppercase;margin-bottom:8px}
+.kicker{font-family:'Courier New',Courier,monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--pink);margin-bottom:14px}
+.lede{color:var(--muted);max-width:64ch;margin-bottom:26px}
+.order-layout{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start}
+.menu-board{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.menu-col{border:1px solid var(--line);background:var(--panel);padding:18px}
+.menu-col h3{font-family:Impact,'Arial Black',sans-serif;font-weight:normal;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--pink)}
+.menu-col.pie h3{border-bottom-color:var(--teal)}
+.menu-item{display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-bottom:1px solid var(--line);padding:11px 8px;cursor:pointer;color:var(--ink);font-family:Georgia,serif;transition:background .15s,border-color .15s}
+.menu-item:hover{background:#252a33;border-color:var(--teal)}
+.menu-item:active{transform:scale(.99)}
+.menu-item .mi-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.menu-item .mi-name{font-size:.96rem}
+.menu-item .mi-price{font-family:'Courier New',Courier,monospace;color:var(--teal);white-space:nowrap}
+.menu-item .mi-desc{display:block;font-size:.78rem;color:var(--muted);margin-top:3px;font-style:italic}
+.menu-item .mi-added{display:none;font-family:'Courier New',Courier,monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pink);margin-top:4px}
+.menu-item.added .mi-added{display:block}
+.ticket{position:sticky;top:88px;border:1px solid var(--line);background:#f4f1e8;color:#22201c;font-family:'Courier New',Courier,monospace;padding:20px 18px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.ticket::before,.ticket::after{content:'';display:block;height:10px;background:radial-gradient(circle at 5px 5px, transparent 5px, #f4f1e8 5px);background-size:12px 12px;margin:0 -18px}
+.ticket h3{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;text-align:center;margin-bottom:14px;color:#22201c}
+.ticket-items{min-height:60px}
+.ticket-row{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px dashed rgba(34,32,28,.25);font-size:.78rem}
+.ticket-row .tr-name{flex:1}
+.ticket-row .tr-price{white-space:nowrap}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:20px;height:20px;border:1px solid #22201c;background:transparent;color:#22201c;font-family:'Courier New',monospace;font-size:.8rem;line-height:1;cursor:pointer;padding:0}
+.stepper button:hover{background:#22201c;color:#f4f1e8}
+.stepper span{min-width:14px;text-align:center;font-size:.8rem}
+.ticket-empty{font-size:.78rem;color:#8a8578;font-style:italic;text-align:center;padding:18px 0}
+.totals{margin-top:12px;font-size:.82rem}
+.totals div{display:flex;justify-content:space-between;padding:4px 0}
+.totals .grand{font-size:1.05rem;border-top:2px solid #22201c;margin-top:6px;padding-top:8px;font-weight:bold}
+.order-num{text-align:center;margin-top:14px;padding-top:12px;border-top:1px dashed rgba(34,32,28,.25);font-size:.72rem;letter-spacing:.1em}
+.order-num b{display:block;font-size:1.2rem;color:#c1443c;letter-spacing:.14em}
+#clearTicket{width:100%;margin-top:14px;background:transparent;border:1px solid #22201c;color:#22201c;font-family:'Courier New',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:10px;cursor:pointer}
+#clearTicket:hover{background:#22201c;color:#f4f1e8}
+.road-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:38px;align-items:start}
+.road-grid p{margin-bottom:16px;color:#c8cdd4}
+.road-facts{border:1px solid var(--line);background:var(--panel);padding:20px;font-family:'Courier New',Courier,monospace;font-size:.84rem}
+.road-facts h3{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);font-weight:normal;margin-bottom:14px}
+.road-facts div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.road-facts div:last-child{border-bottom:0}
+.pie-note{font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:.9rem;margin-top:12px}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:.85rem}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:26px}
+footer h4{font-family:'Courier New',Courier,monospace;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--pink);font-weight:normal;margin-bottom:10px}
+footer p{margin-bottom:6px}
+footer .colophon{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-family:'Courier New',Courier,monospace;font-size:.68rem;letter-spacing:.06em}
+@media (max-width:960px){.order-layout{grid-template-columns:1fr}.ticket{position:static}.menu-board{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.menu-board{grid-template-columns:1fr}.road-grid{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){footer .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Last <em>Call</em>
+      <small>24-hour diner · Route 66 · Mile marker 141</small>
+    </div>
+    <nav>
+      <a href="#order">The Menu</a>
+      <a href="#road">The Road</a>
+      <a href="#order">Order</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <figure class="neon-sign">
+      <svg viewBox="0 0 900 300" role="img" aria-label="A neon sign reading The Last Call, open all night">
+        <rect x="20" y="20" width="860" height="260" rx="16" fill="none" stroke="#ff4f9a" stroke-width="3" class="neon-pink"/>
+        <rect x="34" y="34" width="832" height="232" rx="10" fill="none" stroke="#2ec4b6" stroke-width="1.5" opacity=".6"/>
+        <text x="450" y="132" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="92" letter-spacing="4" fill="#ff4f9a" class="neon-pink">THE LAST</text>
+        <text x="450" y="228" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="92" letter-spacing="14" fill="#2ec4b6" class="neon-teal">CALL</text>
+        <text x="450" y="264" text-anchor="middle" font-family="Courier New, monospace" font-size="13" letter-spacing="6" fill="#c0c5cc">OPEN ALL NIGHT · EVERY NIGHT</text>
+      </svg>
+    </figure>
+    <h1>Open all night, <span>every night.</span></h1>
+    <p class="sub">A 24-hour diner on Route 66 at mile marker 141. The sign is half neon and half chrome. The coffee is bottomless. The pie is not.</p>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <p class="kicker">Order</p>
+    <h2>The menu board.</h2>
+    <p class="lede">Tap anything to put it on the ticket. The ticket adds up as you go, and it prints an order number when you are done.</p>
+    <div class="order-layout">
+      <div class="menu-board">
+        <div class="menu-col">
+          <h3>The Counter</h3>
+          <button class="menu-item" data-name="The Last Call Burger" data-price="12.50"><span class="mi-top"><span class="mi-name">The Last Call Burger</span><span class="mi-price">$12.50</span></span><span class="mi-desc">Smash, American, pickles, house sauce</span><span class="mi-added">Added to ticket</span></button>
+          <button class="menu-item" data-name="Double Down" data-price="16.00"><span class="mi-top"><span class="mi-name">Double Down</span><span class="mi-price">$16.00</span></span><span class="mi-desc">Two patties, cheese, bacon, onion</span><span class="mi-added">Added to ticket</span></button>
+          <button class="menu-item" data-name="Fry Baby Fries" data-price="4.50"><span class="mi-top"><span class="mi-name">Fry Baby Fries</span><span class="mi-price">$4.50</span></span><span class="mi-desc">Twice-fried, rosemary salt</span><span class="mi-added">Added to ticket</span></button>
+          <button class="menu-item" data-name="Loaded Fries" data-price="8.00"><span class="mi-top"><span class="mi-name">Loaded Fries</span><span class="mi-price">$8.00</span></span><span class="mi-desc">Cheese, scallion, bacon</span><span class="mi-added">Added to ticket</span></button>
+          <button class="menu-item" data-name="Chocolate Shake" data-price="6.50"><span class="mi-top"><span class="mi-name">Chocolate Shake</span><span class="mi-price">$6.50</span></span><span class="mi-desc">Hand-spun, malt, no shortcuts</span><span class="mi-added">Added to ticket</span></button>
+          <button class="menu-item" data-name="Vanilla Shake" data-price="6.50"><span class="mi-top"><span class="mi-name">Vanilla Shake</span><span class="mi-price">$6.50</span></span><span class="mi-desc">Real vanilla, real thick</span><span class="mi-added">Added to ticket</span></button>
+          <button class="menu-item" data-name="Coffee, bottomless" data-price="2.00"><span class="mi-top"><span class="mi-name">Coffee, bottomless</span><span class="mi-price">$2.00</span></span><span class="mi-desc">The pot is always on</span><span class="mi-added">Added to ticket</span></button>
+        </div>
+        <div class="menu-col">
+          <h3>The Griddle</h3>
+          <button class="menu-item" data-name="The 3am Rush" data-price="11.00"><span class="mi-top"><span class="mi-name">The 3am Rush</span><span class="mi-price">$11.00</span></span><span class="mi-desc">Two eggs, bacon, hash browns, toast</span><span class="mi-added">Added to ticket</span></button>
+          <button class="menu-item" data-name="Buttermilk Pancakes" data-price="9.00"><span class="mi-top"><span class="mi-name">Buttermilk Pancakes</span><span class="mi-price">$9.00</span></span><span class="mi-desc">Three, maple syrup, butter</span><span class="mi-added">Added to ticket</span></button>
+          <button class="menu-item" data-name="Blueberry Pancakes" data-price="10.50"><span class="mi-top"><span class="mi-name">Blueberry Pancakes</span><span class="mi-price">$10.50</span></span><span class="mi-desc">Three, wild blueberries</span><span class="mi-added">Added to ticket</span></button>
+          <button class="menu-item" data-name="Eggs Benedict" data-price="12.00"><span class="mi-top"><span class="mi-name">Eggs Benedict</span><span class="mi-price">$12.00</span></span><span class="mi-desc">Hollandaise, Canadian bacon, English muffin</span><span class="mi-added">Added to ticket</span></button>
+          <button class="menu-item" data-name="Griddle Dogs" data-price="9.50"><span class="mi-top"><span class="mi-name">Griddle Dogs</span><span class="mi-price">$9.50</span></span><span class="mi-desc">Two, mustard, grilled onions</span><span class="mi-added">Added to ticket</span></button>
+          <button class="menu-item" data-name="Hash Browns" data-price="3.50"><span class="mi-top"><span class="mi-name">Hash Browns</span><span class="mi-price">$3.50</span></span><span class="mi-desc">Crisp, with a side of ketchup</span><span class="mi-added">Added to ticket</span></button>
+          <p class="pie-note">Breakfast is all day. The 3am rush is real, and it is mostly truckers and one very tired honeymoon.</p>
+        </div>
+        <div class="menu-col pie">
+          <h3>The Pie Case</h3>
+          <button class="menu-item" data-name="Pecan Pie" data-price="5.50"><span class="mi-top"><span class="mi-name">Pecan Pie</span><span class="mi-price">$5.50</span></span><span class="mi-desc">By the slice, warm, with cream</span><span class="mi-added">Added to ticket</span></button>
+          <button class="menu-item" data-name="Pumpkin Pie" data-price="5.00"><span class="mi-top"><span class="mi-name">Pumpkin Pie</span><span class="mi-price">$5.00</span></span><span class="mi-desc">By the slice, cinnamon, nutmeg</span><span class="mi-added">Added to ticket</span></button>
+          <button class="menu-item" data-name="Apple Crumble" data-price="5.50"><span class="mi-top"><span class="mi-name">Apple Crumble</span><span class="mi-price">$5.50</span></span><span class="mi-desc">By the slice, oat crumble, cream</span><span class="mi-added">Added to ticket</span></button>
+          <button class="menu-item" data-name="Lemon Meringue" data-price="5.50"><span class="mi-top"><span class="mi-name">Lemon Meringue</span><span class="mi-price">$5.50</span></span><span class="mi-desc">By the slice, torched top</span><span class="mi-added">Added to ticket</span></button>
+          <button class="menu-item" data-name="Chocolate Cream" data-price="6.00"><span class="mi-top"><span class="mi-name">Chocolate Cream</span><span class="mi-price">$6.00</span></span><span class="mi-desc">By the slice, dark, no apology</span><span class="mi-added">Added to ticket</span></button>
+          <button class="menu-item" data-name="Coconut Cream" data-price="6.00"><span class="mi-top"><span class="mi-name">Coconut Cream</span><span class="mi-price">$6.00</span></span><span class="mi-desc">By the slice, toasted coconut</span><span class="mi-added">Added to ticket</span></button>
+          <p class="pie-note">Six pies, by the slice. When a pie is gone, it is gone until tomorrow. The case is honest.</p>
+        </div>
+      </div>
+      <aside class="ticket">
+        <h3>Your ticket</h3>
+        <div class="ticket-items" id="ticketItems"></div>
+        <div class="totals">
+          <div><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+          <div><span>Tax 8.25%</span><span id="tax">$0.00</span></div>
+          <div class="grand"><span>Total</span><span id="grand">$0.00</span></div>
+        </div>
+        <div class="order-num">Order number<b id="orderNum">—</b></div>
+        <button id="clearTicket" type="button">Clear ticket</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="road">
+  <div class="wrap">
+    <p class="kicker">The Road</p>
+    <h2>Mile marker 141.</h2>
+    <div class="road-grid">
+      <div>
+        <p>The Last Call has been at mile marker 141 since 1962, when a man named Earl built it out of a prefab hardware store and a lot of chrome. The sign went up in 1964 and has been rewired twice. The coffee has been on since the first night, and it has never once been turned off.</p>
+        <p>Route 66 came through here on its way to Santa Monica, and the diner caught every kind of traveller: the honeymooners, the truckers, the families on their way to the Grand Canyon, and the ones who just needed to be somewhere else. Earl served all of them the same burger, and he was right about that.</p>
+        <p>We are open all night, every night, because the road does not close and neither do we. The pie case is honest, the coffee is bottomless, and the sign is half neon and half chrome. If you are on Route 66 at mile marker 141 and you see a pink glow, you are in the right place.</p>
+      </div>
+      <aside class="road-facts">
+        <h3>The stop</h3>
+        <div><span>Opened</span><span>1962</span></div>
+        <div><span>Mile marker</span><span>141</span></div>
+        <div><span>Route</span><span>66, to Santa Monica</span></div>
+        <div><span>Coffee</span><span>Bottomless</span></div>
+        <div><span>Pies</span><span>6, by the slice</span></div>
+        <div><span>Hours</span><span>24 / 7</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>The Last Call</h4>
+      <p>Mile marker 141, Route 66</p>
+      <p>Ash Fork, AZ 86320</p>
+      <p>hello@thelastcall.diner</p>
+    </div>
+    <div>
+      <h4>The counter</h4>
+      <p>Burgers, fries, shakes</p>
+      <p>Breakfast all day</p>
+      <p>Coffee, bottomless</p>
+    </div>
+    <div>
+      <h4>The pie case</h4>
+      <p>Six pies, by the slice</p>
+      <p>When it is gone, it is gone</p>
+      <p>Open all night</p>
+    </div>
+    <p class="colophon">© 2026 The Last Call. Set in Impact, Courier New, and Georgia. The sign is half neon and half chrome; the coffee has been on since 1962.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var order = {};
+  var orderNumber = null;
+  var itemsEl = document.getElementById('ticketItems');
+  var subtotalEl = document.getElementById('subtotal');
+  var taxEl = document.getElementById('tax');
+  var grandEl = document.getElementById('grand');
+  var orderNumEl = document.getElementById('orderNum');
+  var clearBtn = document.getElementById('clearTicket');
+  var menuBtns = Array.prototype.slice.call(document.querySelectorAll('.menu-item'));
+
+  function money(n){ return '$' + n.toFixed(2); }
+
+  function renderTicket(){
+    var keys = Object.keys(order);
+    if(keys.length === 0){
+      itemsEl.innerHTML = '<p class="ticket-empty">Nothing on the ticket yet. Tap the menu board.</p>';
+      subtotalEl.textContent = money(0);
+      taxEl.textContent = money(0);
+      grandEl.textContent = money(0);
+      orderNumEl.textContent = '—';
+      return;
+    }
+    var html = '', subtotal = 0;
+    keys.forEach(function(k){
+      var it = order[k];
+      subtotal += it.price * it.qty;
+      html += '<div class="ticket-row">'
+        + '<span class="tr-name">' + it.name + '</span>'
+        + '<span class="stepper">'
+        + '<button type="button" class="dec" data-k="' + k + '" aria-label="one less">−</button>'
+        + '<span>' + it.qty + '</span>'
+        + '<button type="button" class="inc" data-k="' + k + '" aria-label="one more">+</button>'
+        + '</span>'
+        + '<span class="tr-price">' + money(it.price * it.qty) + '</span>'
+        + '</div>';
+    });
+    itemsEl.innerHTML = html;
+    var tax = subtotal * 0.0825;
+    subtotalEl.textContent = money(subtotal);
+    taxEl.textContent = money(tax);
+    grandEl.textContent = money(subtotal + tax);
+    if(!orderNumber){
+      orderNumber = 'LC-' + String(Math.floor(1000 + Math.random()*9000));
+    }
+    orderNumEl.textContent = orderNumber;
+  }
+
+  function addItem(name, price){
+    if(order[name]){ order[name].qty += 1; }
+    else { order[name] = {name:name, price:price, qty:1}; }
+    renderTicket();
+  }
+
+  menuBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      addItem(btn.getAttribute('data-name'), parseFloat(btn.getAttribute('data-price')));
+      btn.classList.add('added');
+      setTimeout(function(){ btn.classList.remove('added'); }, 700);
+    });
+  });
+
+  itemsEl.addEventListener('click', function(e){
+    var t = e.target;
+    if(t.classList.contains('inc') || t.classList.contains('dec')){
+      var k = t.getAttribute('data-k');
+      if(order[k]){
+        if(t.classList.contains('inc')){ order[k].qty += 1; }
+        else { order[k].qty -= 1; if(order[k].qty <= 0){ delete order[k]; } }
+        renderTicket();
+      }
+    }
+  });
+
+  clearBtn.addEventListener('click', function(){
+    order = {};
+    orderNumber = null;
+    renderTicket();
+  });
+
+  renderTicket();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Union Hall — Melbourne · Est. 1911</title>
+<style>
+:root{
+  --red:#b5342c; --panel:#a02c24; --paper:#f0e9d8; --muted:#d8b8b0;
+  --ink:#1a1a1a; --teal:#2a9d8f; --cork:#b08a5a; --brass:#c9a227;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--red);color:var(--paper);font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55}
+.mono{font-family:'Courier New',Courier,monospace}
+a{color:var(--paper)}
+svg{max-width:100%;height:auto;display:block}
+
+.masthead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;padding:16px 26px;background:var(--ink);border-bottom:4px solid var(--brass)}
+.brand{font-size:26px;font-weight:700;letter-spacing:-.02em;text-transform:uppercase}
+.brand em{font-style:normal;color:var(--brass)}
+.mast-meta{font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+nav a{text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px}
+nav a:hover{color:var(--brass);border-bottom-color:var(--brass)}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+h1{font-size:clamp(34px,5.4vw,68px);line-height:.98;font-weight:700;letter-spacing:-.03em;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--brass)}
+h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:var(--paper);display:inline-block;padding:6px 12px;margin:0 0 18px;font-weight:700}
+h3{font-size:19px;font-weight:700;line-height:1.2;margin-bottom:4px}
+p{margin-bottom:12px}
+.small{font-size:13px;color:var(--muted)}
+.cta{display:inline-block;background:var(--brass);color:var(--ink);padding:11px 20px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;margin:0 8px 8px 0;font-weight:700}
+.cta:hover{background:var(--paper)}
+.cta.ghost{background:transparent;color:var(--paper);border:1px solid var(--paper)}
+.cta.ghost:hover{background:var(--paper);color:var(--ink)}
+
+.hero{padding:40px 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.hero .kicker{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin-bottom:16px}
+.hero .standfirst{font-size:17px;color:var(--muted);max-width:40ch;margin:16px 0 22px}
+.hero .meta{font-family:'Courier New',monospace;font-size:11.5px;line-height:2;color:var(--muted);margin-top:20px}
+.hero .meta b{color:var(--paper)}
+
+.cork{background-color:var(--cork);background-image:
+  radial-gradient(circle at 18% 24%,rgba(0,0,0,.16) 0 2px,transparent 3px),
+  radial-gradient(circle at 62% 58%,rgba(0,0,0,.12) 0 3px,transparent 4px),
+  radial-gradient(circle at 40% 78%,rgba(255,255,255,.10) 0 2px,transparent 3px),
+  radial-gradient(circle at 84% 18%,rgba(0,0,0,.10) 0 2px,transparent 3px);
+  background-size:64px 64px,88px 88px,52px 52px,76px 76px;
+  border:10px solid #6e4a2a;box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
+.board-preview{padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:18px;min-height:320px}
+.board-preview .notice{transform:rotate(-1.6deg)}
+.board-preview .notice:nth-child(2){transform:rotate(1.8deg)}
+.board-preview .notice:nth-child(3){transform:rotate(-1deg);grid-column:span 2;max-width:60%;justify-self:center}
+
+section{padding:34px 0 10px}
+.hall-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.hall-card{background:var(--panel);border:1px solid var(--ink);padding:18px}
+.hall-card h3{font-size:16px;text-transform:uppercase;letter-spacing:.04em;color:var(--brass);margin-bottom:8px}
+.hall-card p{font-size:14px;color:var(--paper);margin:0 0 6px}
+.hall-card .num{font-family:'Courier New',monospace;font-size:11px;color:var(--muted)}
+
+.filter-rail{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filter-rail button{background:var(--ink);color:var(--paper);border:1px solid var(--paper);padding:9px 16px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;font-weight:700}
+.filter-rail button:hover{background:var(--brass);color:var(--ink)}
+.filter-rail button.active{background:var(--paper);color:var(--ink)}
+
+.notices{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.notice{position:relative;background:var(--paper);color:var(--ink);padding:30px 18px 16px;box-shadow:3px 4px 0 rgba(0,0,0,.35);transition:transform .2s}
+.notice:nth-child(3n+1){transform:rotate(-1.1deg)}
+.notice:nth-child(3n+2){transform:rotate(.8deg)}
+.notice:nth-child(3n){transform:rotate(-.5deg)}
+.notice:hover{transform:rotate(0) translateY(-3px);z-index:2}
+.notice .pin{position:absolute;top:-14px;left:50%;transform:translateX(-50%)}
+.notice .cat{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700}
+.notice h3{font-size:18px;margin:4px 0 6px}
+.notice .when{font-family:'Courier New',monospace;font-size:11.5px;color:var(--ink);background:var(--muted);display:inline-block;padding:2px 6px;margin-bottom:8px}
+.notice .where{font-family:'Courier New',monospace;font-size:11px;color:var(--red);margin-bottom:8px}
+.notice p{font-size:13.5px;line-height:1.5;margin:0 0 12px}
+.notice .pinbtn{font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;background:transparent;border:1px solid var(--ink);padding:6px 10px;cursor:pointer;font-weight:700}
+.notice .pinbtn:hover{background:var(--ink);color:var(--paper)}
+.notice.pinned{outline:3px solid var(--brass);outline-offset:-3px}
+.notice.pinned .pinbtn{background:var(--brass);border-color:var(--brass);color:var(--ink)}
+.notice.hidden{display:none}
+
+.yourboard{margin-top:26px;background:var(--ink);border:1px solid var(--brass);padding:20px}
+.yourboard h3{color:var(--brass);text-transform:uppercase;letter-spacing:.1em;font-size:13px;margin-bottom:10px}
+.yourboard .empty{font-family:'Courier New',monospace;font-size:12px;color:var(--muted)}
+.yourboard ul{list-style:none}
+.yourboard li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px dotted rgba(240,233,216,.3);padding:8px 0;font-size:13.5px}
+.yourboard li .d{font-family:'Courier New',monospace;font-size:11px;color:var(--brass)}
+.yourboard li button{background:transparent;border:1px solid var(--muted);color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;font-family:'Courier New',monospace}
+.yourboard li button:hover{border-color:var(--paper);color:var(--paper)}
+
+.calendar{background:var(--ink);border:1px solid var(--brass);padding:18px}
+.cal-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.cal-head h3{color:var(--brass);text-transform:uppercase;letter-spacing:.1em;font-size:13px}
+.cal-head .mono{font-size:11px;color:var(--muted)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-dow{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;padding:4px 0}
+.cal-day{background:var(--panel);color:var(--paper);min-height:44px;padding:5px;font-family:'Courier New',monospace;font-size:11px;position:relative}
+.cal-day.blank{background:transparent}
+.cal-day .n{opacity:.7}
+.cal-day .ev{position:absolute;bottom:5px;left:5px;right:5px;font-size:9px;line-height:1.2;color:var(--brass);font-weight:700}
+.cal-day.today{outline:2px solid var(--brass);outline-offset:-2px}
+
+.join{display:grid;grid-template-columns:1fr 1fr;gap:26px;background:var(--panel);border:1px solid var(--ink);padding:24px}
+.join .dues{font-family:'Courier New',monospace;font-size:12px;line-height:2.1}
+.join .dues b{color:var(--brass)}
+form label{display:block;font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+form input,form select{width:100%;padding:9px 10px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:15px}
+form input:focus,form select:focus{outline:2px solid var(--brass);outline-offset:1px}
+.form-note{font-family:'Courier New',monospace;font-size:11px;color:var(--brass);margin-top:10px;min-height:16px}
+.confirm{border:1px solid var(--brass);background:var(--ink);padding:14px;margin-top:14px;font-size:14px;display:none}
+.confirm.show{display:block}
+.confirm b{color:var(--brass)}
+
+footer{background:var(--ink);border-top:4px solid var(--brass);padding:26px;display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:30px}
+footer .brand{color:var(--paper);font-size:19px;margin-bottom:6px}
+footer .colophon{font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.05em;max-width:46ch;line-height:1.8}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:26px;padding-top:30px}
+  .join{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .masthead{padding:14px 16px}
+  .brand{font-size:20px}
+  .board-preview{grid-template-columns:1fr;padding:18px}
+  .board-preview .notice:nth-child(3){grid-column:span 1;max-width:100%}
+  .notices{grid-template-columns:1fr}
+  .cal-day{min-height:38px;font-size:10px}
+  .cal-day .ev{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brand">The <em>Union</em> Hall</div>
+  <div class="mast-meta">Melbourne · Est. 1911 · Branch 14, Docklands</div>
+  <nav>
+    <a href="#hall">The Hall</a>
+    <a href="#notices">The Notices</a>
+    <a href="#calendar">The Calendar</a>
+    <a href="#join">Join</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kicker">The notice board is the website. Everything else is a footnote.</p>
+      <h1>Pinned up, <em>since 1911.</em></h1>
+      <p class="standfirst">A trade union social club in Docklands, Melbourne. Two hundred seats, a bar that stays open till eleven, a printing press from 1912, and a notice board that tells you everything that is actually happening.</p>
+      <a class="cta" href="#notices">Read the notices</a>
+      <a class="cta ghost" href="#join">Join the branch</a>
+      <div class="meta">
+        <b>14 Harbour Street, Docklands VIC 3008</b><br>
+        Mon–Fri 12:00–23:00 · Sat 12:00–01:00 · Sun 12:00–22:00<br>
+        03 9329 4411 · branch14@unionhall.example
+      </div>
+    </div>
+    <div class="cork board-preview" id="boardPreview"></div>
+  </section>
+
+  <section id="hall">
+    <h2>The Hall</h2>
+    <div class="hall-grid">
+      <div class="hall-card">
+        <h3>The Main Hall</h3>
+        <p>Two hundred seats, a stage built in 1911, and a sprung floor that has outlasted four councils. The disco is here. So is the AGM.</p>
+        <p class="num">CAPACITY 200 · STAGE 6 × 4 M</p>
+      </div>
+      <div class="hall-card">
+        <h3>The Bar</h3>
+        <p>Schooners for nine dollars, counter lunches at noon, and a keg that is tapped on the first Friday of the month. The bar closes at eleven, except on Saturdays.</p>
+        <p class="num">OPEN DAILY · KEG FRIDAY</p>
+      </div>
+      <div class="hall-card">
+        <h3>The Committee Room</h3>
+        <p>Twelve chairs, one table, a whiteboard that is never clean. The quietest room in the building and the one most often booked.</p>
+        <p class="num">12 SEATS · BOOK AT THE BAR</p>
+      </div>
+      <div class="hall-card">
+        <h3>The Print Room</h3>
+        <p>A 1912 Wharfedale press, still working. Classes run on Saturdays. The union's stationery is printed here, including this notice.</p>
+        <p class="num">1912 WHARFEDALE · 6 PLACES</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="notices">
+    <h2>The Notices</h2>
+    <div class="filter-rail" id="filterRail">
+      <button type="button" data-filter="all" class="active">All</button>
+      <button type="button" data-filter="events">Events</button>
+      <button type="button" data-filter="meetings">Meetings</button>
+      <button type="button" data-filter="classes">Classes</button>
+    </div>
+    <div class="notices" id="noticeGrid"></div>
+    <div class="yourboard">
+      <h3>Your board — <span id="pinCount">0</span> pinned</h3>
+      <div id="pinnedList"><p class="empty">Nothing pinned yet. Use the pin button on any notice and it will wait for you here.</p></div>
+    </div>
+  </section>
+
+  <section id="calendar">
+    <h2>The Calendar</h2>
+    <div class="calendar">
+      <div class="cal-head">
+        <h3>March 2027</h3>
+        <span class="mono">BRANCH 14 · DOCKLANDS</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+  </section>
+
+  <section id="join">
+    <h2>Join</h2>
+    <div class="join">
+      <div>
+        <h3>Membership, Branch 14</h3>
+        <p style="font-size:14.5px;color:var(--paper)">Membership is open to anyone who works, worked, or believes in the dignity of work. Dues are set by the branch, once a year, at the AGM. Nobody is turned away for inability to pay.</p>
+        <div class="dues">
+          <b>Waged</b> — $45 / year<br>
+          <b>Concession</b> — $25 / year<br>
+          <b>Unwaged</b> — $18 / year<br>
+          <b>First year</b> — half price, always<br>
+          <b>Includes</b> — the annual dinner, the songbook, one vote
+        </div>
+      </div>
+      <div>
+        <form id="joinForm" novalidate>
+          <label for="jName">Full name</label>
+          <input id="jName" type="text" placeholder="Nellie Kowalski" required>
+          <label for="jEmail">Email</label>
+          <input id="jEmail" type="email" placeholder="you@example.com" required>
+          <label for="jTrade">Trade or occupation</label>
+          <input id="jTrade" type="text" placeholder="Wharf labourer, retired">
+          <label for="jDues">Dues band</label>
+          <select id="jDues">
+            <option value="Waged — $45">Waged — $45 / year</option>
+            <option value="Concession — $25">Concession — $25 / year</option>
+            <option value="Unwaged — $18">Unwaged — $18 / year</option>
+          </select>
+          <div class="form-note" id="joinNote"></div>
+          <button class="cta" type="submit">Join the branch</button>
+          <div class="confirm" id="joinConfirm"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div>
+    <div class="brand">The <em>Union</em> Hall</div>
+    <div>14 Harbour Street, Docklands VIC 3008 · 03 9329 4411</div>
+    <div>Mon–Fri 12:00–23:00 · Sat 12:00–01:00 · Sun 12:00–22:00</div>
+  </div>
+  <div class="colophon">
+    The notice board is updated every Monday by the branch secretary and printed on the 1912 Wharfedale.
+    Set in Arial bold and Courier New. © 1911–2027 The Union Hall, Branch 14. All rights reserved, and then some.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var NOTICES=[
+    {id:'n1',cat:'events',catLabel:'Event',title:'Disco for the Dockworkers',date:'Fri 5 Mar 2027',time:'8:00 p.m.',room:'Main Hall',
+     body:'The annual dockworkers’ disco. The bar stays open till one. Bring your own records if you have them; we have a PA, a kettle, and a man called Kevin who takes requests.'},
+    {id:'n2',cat:'events',catLabel:'Event',title:'Film Night: The Dock',date:'Thu 18 Mar 2027',time:'7:30 p.m.',room:'Committee Room',
+     body:'A 16mm print of a 1954 documentary about the port, with a live score from the Melbourne Workers’ Band. The print is scratchy and the score is not. Tickets $8 at the door.'},
+    {id:'n3',cat:'events',catLabel:'Event',title:'St Patrick’s Supper',date:'Wed 17 Mar 2027',time:'6:00 p.m.',room:'Main Hall',
+     body:'Corned beef and cabbage, $12 at the door. The choir sings at eight. The night is officially non-sectarian and unofficially anything but.'},
+    {id:'n4',cat:'meetings',catLabel:'Meeting',title:'Branch Meeting, Branch 14',date:'Tue 2 Mar 2027',time:'6:30 p.m.',room:'Committee Room',
+     body:'Agenda: the roster, the levy, and the letter to the council about the night shift. Minutes will be read aloud, as is traditional, and argued about, as is traditional.'},
+    {id:'n5',cat:'meetings',catLabel:'Meeting',title:'Health & Safety Reps',date:'Thu 11 Mar 2027',time:'7:00 a.m.',room:'Committee Room',
+     body:'Morning meeting before the shift. Bring your logbooks and your broken gloves. Tea from 6:45. Ruth from the docks runs it; she does not take attendance.'},
+    {id:'n6',cat:'meetings',catLabel:'Meeting',title:'Annual General Meeting',date:'Tue 23 Mar 2027',time:'6:00 p.m.',room:'Main Hall',
+     body:'All members welcome. Proxy forms at the bar. The dues band is set by a show of hands, and the show of hands has never once been close.'},
+    {id:'n7',cat:'classes',catLabel:'Class',title:'Introduction to Letterpress',date:'Sat 6 Mar 2027',time:'10:00 a.m. – 4:00 p.m.',room:'Print Room',
+     body:'Six places, $60 including ink and paper. Bring an apron. The press is from 1912 and still works, which is more than can be said for most of us.'},
+    {id:'n8',cat:'classes',catLabel:'Class',title:'First Aid, Level 2',date:'Sat 13 Mar 2027',time:'9:00 a.m. – 5:00 p.m.',room:'Training Room',
+     body:'Accredited, $85, eight places. Taught by Ruth from the docks. The manual is from 2019 and the scenarios are from real life, which is worse.'},
+    {id:'n9',cat:'classes',catLabel:'Class',title:'Songs & Harmony',date:'Wed 24 Mar 2027',time:'7:00 p.m.',room:'Music Room',
+     body:'No audition, no fee. The songbook is from 1963 and the songs are not all sad. Bring a voice and, if you have one, a harmonium.'}
+  ];
+  var pinned=[];
+
+  function pinSVG(){
+    return '<svg class="pin" viewBox="0 0 40 44" width="34" height="38" aria-hidden="true">'+
+      '<path d="M20 30 L20 42" stroke="#1a1a1a" stroke-width="2.4"/>'+
+      '<circle cx="20" cy="17" r="11" fill="#c9a227" stroke="#1a1a1a" stroke-width="1.6"/>'+
+      '<circle cx="20" cy="17" r="4.5" fill="#a02c24"/>'+
+      '<path d="M13 10 Q20 4 27 10" fill="none" stroke="#f0e9d8" stroke-width="1.4" opacity=".7"/>'+
+      '</svg>';
+  }
+
+  var grid=document.getElementById('noticeGrid');
+  var preview=document.getElementById('boardPreview');
+  var pinnedList=document.getElementById('pinnedList');
+  var pinCount=document.getElementById('pinCount');
+
+  function noticeHTML(n){
+    return pinSVG()+
+      '<div class="cat">'+n.catLabel+'</div>'+
+      '<h3>'+n.title+'</h3>'+
+      '<div class="when">'+n.date+' · '+n.time+'</div>'+
+      '<div class="where">'+n.room+'</div>'+
+      '<p>'+n.body+'</p>'+
+      '<button class="pinbtn" type="button" data-id="'+n.id+'">Pin this</button>';
+  }
+
+  NOTICES.forEach(function(n){
+    var d=document.createElement('article');
+    d.className='notice';
+    d.setAttribute('data-cat',n.cat);
+    d.setAttribute('data-id',n.id);
+    d.innerHTML=noticeHTML(n);
+    grid.appendChild(d);
+  });
+
+  NOTICES.slice(0,3).forEach(function(n){
+    var d=document.createElement('article');
+    d.className='notice';
+    d.innerHTML=noticeHTML(n);
+    d.querySelector('.pinbtn').addEventListener('click',function(){togglePin(n.id);});
+    preview.appendChild(d);
+  });
+
+  function togglePin(id){
+    var i=pinned.indexOf(id);
+    if(i>=0){pinned.splice(i,1);}else{pinned.push(id);}
+    renderPinned();
+  }
+
+  function renderPinned(){
+    pinCount.textContent=pinned.length;
+    if(pinned.length===0){
+      pinnedList.innerHTML='<p class="empty">Nothing pinned yet. Use the pin button on any notice and it will wait for you here.</p>';
+    } else {
+      var html='<ul>';
+      pinned.forEach(function(id){
+        var n=NOTICES.filter(function(x){return x.id===id;})[0];
+        html+='<li><span><span class="d">'+n.date+'</span> — '+n.title+' · '+n.room+'</span><button type="button" data-id="'+n.id+'">Unpin</button></li>';
+      });
+      html+='</ul>';
+      pinnedList.innerHTML=html;
+      var btns=pinnedList.querySelectorAll('button');
+      for(var b=0;b<btns.length;b++){
+        btns[b].addEventListener('click',function(){togglePin(this.getAttribute('data-id'));});
+      }
+    }
+    var all=document.querySelectorAll('.notice');
+    for(var k=0;k<all.length;k++){
+      var on=pinned.indexOf(all[k].getAttribute('data-id'))>=0;
+      all[k].classList.toggle('pinned',on);
+      var btn=all[k].querySelector('.pinbtn');
+      if(btn){btn.textContent=on?'Pinned ✓':'Pin this';}
+    }
+  }
+
+  grid.addEventListener('click',function(e){
+    var btn=e.target.closest('.pinbtn');
+    if(btn){togglePin(btn.getAttribute('data-id'));}
+  });
+
+  document.getElementById('filterRail').addEventListener('click',function(e){
+    var btn=e.target.closest('button');
+    if(!btn){return;}
+    var f=btn.getAttribute('data-filter');
+    var btns=this.querySelectorAll('button');
+    for(var i=0;i<btns.length;i++){btns[i].classList.toggle('active',btns[i]===btn);}
+    var cards=grid.querySelectorAll('.notice');
+    for(var c=0;c<cards.length;c++){
+      var show=(f==='all')||(cards[c].getAttribute('data-cat')===f);
+      cards[c].classList.toggle('hidden',!show);
+    }
+  });
+
+  var EVENTS={2:'Branch meeting',5:'Dockworkers’ disco',6:'Letterpress class',11:'H&S reps',13:'First Aid',17:'St Patrick’s supper',18:'Film night',23:'AGM',24:'Songs & harmony',26:'Keg night'};
+  var calGrid=document.getElementById('calGrid');
+  ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(function(d){
+    var h=document.createElement('div');h.className='cal-dow';h.textContent=d;calGrid.appendChild(h);
+  });
+  for(var day=1;day<=31;day++){
+    var cell=document.createElement('div');
+    cell.className='cal-day'+(day===5?' today':'');
+    cell.innerHTML='<span class="n">'+day+'</span>'+(EVENTS[day]?'<span class="ev">'+EVENTS[day]+'</span>':'');
+    calGrid.appendChild(cell);
+  }
+
+  document.getElementById('joinForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('jName').value.trim();
+    var email=document.getElementById('jEmail').value.trim();
+    var note=document.getElementById('joinNote');
+    var confirm=document.getElementById('joinConfirm');
+    if(!name||!email||email.indexOf('@')<0){
+      note.textContent='A name and a working email, please. The secretary reads every one.';
+      return;
+    }
+    var dues=document.getElementById('jDues').value;
+    var num='B14-'+String(Math.floor(1000+Math.random()*9000));
+    confirm.innerHTML='<b>Welcome to Branch 14, '+name+'.</b> Membership number '+num+'. Dues: '+dues+'. A card will follow in the post, and the songbook with it. The bar is open.';
+    confirm.classList.add('show');
+    note.textContent='';
+  });
+
+  renderPinned();
+})();
+</script>
+</body>
+</html>

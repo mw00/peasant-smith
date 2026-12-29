@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Signalman — A Victorian Ghost Story</title>
+<style>
+:root{
+  --night:#141428; --panel:#1e1e38; --paper:#f0e9d8; --muted:#8a8aa0;
+  --amber:#c98a2d; --black:#1a1a1a; --red:#b5342c; --green:#4a7a5c; --white:#e8e2d0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--paper);font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.mono{font-family:'Courier New',Courier,monospace}
+.masthead{border-bottom:3px double var(--muted);padding:16px 0 14px}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.brand{font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--paper)}
+.brand small{display:block;font-size:10px;letter-spacing:.2em;color:var(--muted);margin-top:2px}
+nav a{font-family:'Courier New',monospace;font-size:13px;color:var(--amber);text-decoration:none;margin-left:18px;border-bottom:1px solid transparent;padding-bottom:2px}
+nav a:hover{border-bottom-color:var(--amber)}
+.hero{padding:44px 0 30px;text-align:center}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.08;font-weight:normal;color:var(--paper)}
+.lede{font-size:19px;color:var(--muted);max-width:52ch;margin:16px auto 22px}
+.herofigure svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
+section{border-top:1px solid #2e2e50;padding:42px 0}
+h2{font-size:30px;font-weight:normal;color:var(--paper);margin-bottom:6px}
+h2 .no{font-family:'Courier New',monospace;font-size:13px;color:var(--amber);letter-spacing:.18em;display:block;margin-bottom:6px}
+.sub{color:var(--muted);max-width:60ch;margin-bottom:24px}
+.prose p{margin-bottom:16px}
+.prose p:first-of-type::first-letter{font-size:52px;line-height:1;float:left;padding:4px 8px 0 0;color:var(--amber)}
+/* lamps */
+.lamps{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin:26px 0 8px}
+.lampbtn{background:var(--panel);border:1px solid #2e2e50;padding:16px 18px 12px;cursor:pointer;text-align:center;width:132px;transition:border-color .2s}
+.lampbtn:hover{border-color:var(--amber)}
+.lampbtn.on{border-color:var(--amber);background:#26264a}
+.lampbtn svg{width:70px;height:auto;display:block;margin:0 auto}
+.lampbtn .ln{display:block;font-family:'Courier New',monospace;font-size:12px;letter-spacing:.14em;margin-top:8px;color:var(--muted)}
+.lampbtn.on .ln{color:var(--amber)}
+.lampbtn .ld{display:block;font-size:12px;color:var(--muted);margin-top:3px;font-style:italic}
+.glow{animation:flicker 3.2s infinite}
+@keyframes flicker{0%,100%{opacity:1}42%{opacity:.82}46%{opacity:.95}60%{opacity:.86}74%{opacity:1}}
+/* story */
+.story{background:var(--panel);border:1px solid #2e2e50;padding:34px 36px;margin-top:26px;min-height:380px}
+.story .stitle{font-size:28px;font-weight:normal;color:var(--paper);margin-bottom:4px}
+.story .smeta{font-family:'Courier New',monospace;font-size:12px;color:var(--amber);letter-spacing:.12em;display:block;margin-bottom:20px}
+.story .sbody p{margin-bottom:16px}
+.story .sbody p:first-of-type::first-letter{font-size:52px;line-height:1;float:left;padding:4px 8px 0 0;color:var(--amber)}
+.story .srecord{margin-top:22px;padding-top:16px;border-top:1px solid #2e2e50;font-family:'Courier New',monospace;font-size:12px;color:var(--muted);line-height:1.9}
+.story .srecord b{color:var(--amber);font-weight:normal}
+/* end */
+.end{background:var(--black);color:var(--paper);padding:44px 0;margin-top:42px}
+.end h2{color:var(--paper)}
+.end p{max-width:60ch;margin-bottom:14px;color:#c9c2b0}
+.end .sig{font-style:italic;color:var(--amber);margin-top:16px}
+footer{border-top:3px double #2e2e50;padding:26px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+footer .mono{font-size:12px}
+@media (max-width:560px){
+  .story{padding:24px 20px}
+  .lamps{gap:12px}
+  .lampbtn{width:104px;padding:12px 10px 10px}
+  nav a{margin-left:0;margin-right:16px}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Signalman<small>Mile 47 · Ashcombe to Wexford · 1891</small></div>
+    <nav>
+      <a href="#box">The Box</a>
+      <a href="#night">The Night</a>
+      <a href="#lamp">The Lamp</a>
+      <a href="#end">The End</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>The lamp that would not go dark.</h1>
+    <p class="lede">A signalman's last night on the line, told three times — once for each lamp he turned, and once for the one he could not. Choose a lamp. The night will tell itself again, differently.</p>
+    <div class="herofigure" aria-label="A railway signal with three lamps">
+      <svg viewBox="0 0 220 400" role="img" aria-label="The signal">
+        <line x1="110" y1="30" x2="110" y2="380" stroke="#2e2e50" stroke-width="10"/>
+        <rect x="60" y="40" width="100" height="300" rx="10" fill="#1a1a2e" stroke="#2e2e50" stroke-width="3"/>
+        <g>
+          <circle cx="110" cy="100" r="26" fill="#2a1a1a" stroke="#3a2a2a" stroke-width="3"/>
+          <circle cx="110" cy="100" r="18" fill="#b5342c" opacity="0.9"/>
+          <circle cx="110" cy="100" r="18" fill="none" stroke="#b5342c" stroke-width="1"/>
+          <circle cx="110" cy="180" r="26" fill="#1a2a1e" stroke="#2a3a2e" stroke-width="3"/>
+          <circle cx="110" cy="180" r="18" fill="#4a7a5c" opacity="0.9"/>
+          <circle cx="110" cy="260" r="26" fill="#2a2a1a" stroke="#3a3a2a" stroke-width="3"/>
+          <circle cx="110" cy="260" r="18" fill="#e8e2d0" opacity="0.9"/>
+        </g>
+        <line x1="40" y1="380" x2="180" y2="380" stroke="#2e2e50" stroke-width="4"/>
+        <text x="110" y="396" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#8a8aa0">SIGNAL No. 47 · THREE ASPECTS · ONE NIGHT</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<section id="box">
+  <div class="wrap">
+    <h2><span class="no">01 — THE SIGNAL BOX</span>The setting, and the routine</h2>
+    <div class="prose">
+      <p>The box at Mile 47 stood between the cutting and the viaduct, where the line ran straight for two miles and the telegraph wire ran beside it, and where a man could see a train coming from Ashcombe for eleven minutes before it arrived. The signalman who kept it was named Elias Crowe. He had kept it for nineteen years, and he was fifty-four, and he had never been late for a shift and never asked for one off.</p>
+      <p>The routine was the routine of all such boxes: the register opened at five, the lamps tested at six — red, green, white, in that order, the way the manual said — the first down train at 6:40, the last up at 23:52. Between those times the day was made of the bell in the collar, the needle on the block telegraph, and the little white discs that said the line was clear.</p>
+      <p>On the night of the fourteenth of November 1891, the routine was kept, and the lamps were tested, and the last up train passed at 23:52, and the signalman sat down to write the entry in the register that every signalman writes at the end of the night. The entry is in the archive. It is one line long.</p>
+    </div>
+  </div>
+</section>
+
+<section id="lamp">
+  <div class="wrap">
+    <h2><span class="no">02 — THE LAMP</span>Choose the aspect</h2>
+    <p class="sub">Three lamps, three tellings of the same night. The red lamp is the warning. The green lamp is the clearance. The white lamp is the last train. Click a lamp to light it.</p>
+    <div class="lamps" id="lampRow" role="group" aria-label="Lamp selector"></div>
+  </div>
+</section>
+
+<section id="night">
+  <div class="wrap">
+    <h2><span class="no">03 — THE NIGHT</span>The story, as the lamp tells it</h2>
+    <div class="story" id="storyPanel">
+      <div class="stitle" id="sTitle"></div>
+      <span class="smeta" id="sMeta"></span>
+      <div class="sbody" id="sBody"></div>
+      <div class="srecord" id="sRecord"></div>
+    </div>
+  </div>
+</section>
+
+<section id="end" class="end">
+  <div class="wrap">
+    <h2><span class="no">04 — THE END</span>What the register says</h2>
+    <p>The entry in the register for the night of the fourteenth of November 1891 is one line long, in a hand that the archive describes as steady. It reads: Lamps tested 6.0. Red, green, white. Last up 23.52. Line clear. Nothing else. No entry for the hour after midnight, because the signalman's shift ended at midnight and the next man's began, and the next man was a young man named T. H. Vane, who had taken the box at Mile 47 three weeks before and had never been told what the old man had seen.</p>
+    <p>Vane kept the box for forty-one years. He tested the lamps at six every morning, in the order the manual said, and he never once wrote a word about the night of the fourteenth, and he told no one why he always tested the white lamp first.</p>
+    <p class="sig">— From the archive of the Ashcombe &amp; Wexford Railway, box 47, register 1891. The lamp room is preserved. The white lamp still works.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>The Signalman · A story in three aspects · Mile 47, Ashcombe to Wexford</div>
+    <div class="mono">© 1891 / 2026 · Set in Georgia · The archive is at the Wexford Railway Museum</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var LAMPS=[
+{id:'red',name:'RED',color:'#b5342c',glass:'#b5342c',title:'The Red Lamp — The Warning',meta:'ASPECT: DANGER · 22:41 · THE CUTTING',body:[
+'The red lamp was the first to go wrong, and it went wrong at 22:41, which is the hour when the cutting is at its darkest and the telegraph wire hums like a struck wire.',
+'Elias Crowe had been at the register for twenty minutes, writing the day out in the small hand he had learned as a boy, when the needle on the block telegraph gave a single tap and stopped. One tap is not a message. One tap is a thing a wire does when it is cold, or when a man puts his hand on it to say: I am here.',
+'He went out to look at the line, because that is what an old man does when a wire says I am here. The cutting was black. The lamp at the mouth of the cutting was red, as it should be, and the red was not the lamp. The red was standing in the cutting, at the place where the viaduct begins, and it had the shape of a man, and it was holding a lamp, and the lamp was red.',
+'He watched it for a long time. He was not frightened, he said afterwards, because a signalman is not permitted to be frightened at a red light; a red light is a thing he is paid to understand. He understood this one. It meant: stop. It meant: the line is not clear. It meant: there is a man on the line at the place where the viaduct begins, and you will not get a train past him, and you will not get a train past him because he is not a man.',
+'He went back in and wrote the entry he always wrote at that hour, which was: Line clear. He wrote it, and he sat looking at it, and then he crossed it out and wrote: Line not clear. And then he sat looking at that, and the bell in the collar rang once, and he knew the last up train was early, and he knew the red was still in the cutting, and he knew what he would have to do.'],
+record:'<b>22:41</b> — Needle: one tap. <b>22:43</b> — Signalman at the cutting mouth. <b>22:44</b> — Red aspect observed, not at the lamp. <b>22:45</b> — Register: "Line not clear." <b>23:52</b> — Last up passed at 12 mph, stopped, and did not stop.'},
+{id:'green',name:'GREEN',color:'#4a7a5c',glass:'#4a7a5c',title:'The Green Lamp — The Clearance',meta:'ASPECT: CLEAR · 23:10 · THE VIADUCT',body:[
+'The green lamp was the second to go wrong, and it went wrong at 23:10, and it went wrong the way green lamps do: it gave permission.',
+'The young man from the junction had rung through at ten past, the down train was a goods, and the line was clear as far as the eye could see, which is as far as the eye could see on the night of the fourteenth of November. Elias Crowe pulled the disc to green. He had pulled it to green eleven thousand times. He had never once pulled it to green and felt the line go cold under his hand.',
+'The goods came round the cutting at 23:12, and it was not a goods. It was a passenger train, and it was not on the timetable, and it was not on any timetable, and it was going through the viaduct at a speed that a goods train does not go through a viaduct, and the man in the cab was not a man, and the light in the cab was green, and it was the green of the lamp at Mile 47, and it was not the lamp.',
+'He said afterwards that he understood then. The red had been the warning. The green was the clearance. The line was clear for the thing that was coming, and the thing that was coming had been coming since 22:41, and it had been holding the lamp the whole time, and it had been waiting for him to give it permission.',
+'He did what the manual says. He did what the manual says when a train is on the line and the line is clear and the train is not a train: he kept the signal at green, because a signalman who turns a lamp to red when the line is clear is a signalman who has turned a lamp to red, and there is a word for that, and the word is murder, and he was fifty-four years old, and he had never been late for a shift.'],
+record:'<b>23:10</b> — Junction: down goods, road clear. <b>23:11</b> — Disc pulled to green. <b>23:12</b> — Train observed, not on timetable. <b>23:13</b> — Viaduct: eleven trucks, no engine, no smoke. <b>23:14</b> — Line clear. <b>23:15</b> — Register: "Line clear." <b>23:16</b> — Register: "Line clear." <b>23:17</b> — Register: "Line clear."'},
+{id:'white',name:'WHITE',color:'#e8e2d0',glass:'#e8e2d0',title:'The White Lamp — The Last Train',meta:'ASPECT: CAUTION · 23:52 · THE BOX',body:[
+'The white lamp was the last to go wrong, and it went wrong at 23:52, and it went wrong quietly, the way white lamps do, and it was the only one that was ever really wrong.',
+'The last up train of the night came round the cutting at twelve minutes to midnight. It was the 23:52 from Wexford, and it was on time, and it was a train, and Elias Crowe watched it come, and he watched it go, and he wrote the entry in the register that every signalman writes at the end of the night, and the entry is one line long.',
+'But the white lamp was not right. He had tested it at six, in the order the manual says, and it had been white. And now, at twelve minutes to midnight, the white lamp in the box was burning red. He looked at it. He looked at the red lamp. He looked at the green lamp. He looked at the register. And he understood, at last, the thing that the red had warned him of and the green had given permission for.',
+'The white lamp is the lamp a signalman holds in his hand when he walks the line. The white lamp is the lamp of the man who walks. And there had been a man on the line since 22:41, at the place where the viaduct begins, holding a lamp, and the lamp had been white all along, and the red and the green had been the things it showed the trains.',
+'He sat down at the register, and he took up his pen, and he wrote: Lamps tested 6.0. Red, green, white. Last up 23.52. Line clear. And then he put out the white lamp, and the box was dark, and the line was clear, and the last train of the night of the fourteenth of November 1891 was the one that was coming to take him home.'],
+record:'<b>23:48</b> — Lamps: red, green, white. <b>23:50</b> — White lamp: not white. <b>23:51</b> — Register opened. <b>23:52</b> — Last up passed, on time, and it was a train. <b>23:53</b> — Register: "Lamps tested 6.0. Red, green, white. Last up 23.52. Line clear." <b>00:00</b> — Shift ended. <b>00:00</b> — Register closed. <b>00:00</b> — The white lamp was put out.'}
+];
+var current='red';
+function $(s){return document.querySelector(s)}
+function lampSVG(l,active){
+  var glow=active?'<circle cx="35" cy="46" r="30" fill="'+l.color+'" opacity="0.22" class="glow"/><circle cx="35" cy="46" r="20" fill="'+l.color+'" opacity="0.3" class="glow"/>':'';
+  return '<svg viewBox="0 0 70 100" aria-hidden="true">'+glow+
+    '<rect x="18" y="10" width="34" height="46" rx="6" fill="#1a1a2e" stroke="#3a3a5e" stroke-width="2"/>'+
+    '<circle cx="35" cy="33" r="13" fill="'+l.glass+'" opacity="'+(active?1:0.45)+'"/>'+
+    (active?'<circle cx="35" cy="33" r="13" fill="none" stroke="'+l.color+'" stroke-width="1.5" class="glow"/>':'')+
+    '<rect x="30" y="56" width="10" height="8" fill="#3a3a5e"/>'+
+    '<line x1="35" y1="64" x2="35" y2="96" stroke="#3a3a5e" stroke-width="4"/>'+
+    '<line x1="20" y1="96" x2="50" y2="96" stroke="#3a3a5e" stroke-width="3"/>'+
+    '</svg>';
+}
+function renderLamps(){
+  var host=$('#lampRow');host.innerHTML='';
+  LAMPS.forEach(function(l){
+    var b=document.createElement('button');
+    b.type='button';b.className='lampbtn'+(l.id===current?' on':'');
+    b.setAttribute('data-id',l.id);
+    b.innerHTML=lampSVG(l,l.id===current)+'<span class="ln">'+l.name+'</span><span class="ld">'+l.title.split('—')[1].trim()+'</span>';
+    b.addEventListener('click',function(){current=l.id;renderLamps();renderStory()});
+    host.appendChild(b);
+  });
+}
+function renderStory(){
+  var l=null,i;
+  for(i=0;i<LAMPS.length;i++){if(LAMPS[i].id===current)l=LAMPS[i]}
+  $('#sTitle').textContent=l.title;
+  $('#sMeta').textContent=l.meta;
+  var html='';
+  l.body.forEach(function(p){html+='<p>'+p+'</p>'});
+  $('#sBody').innerHTML=html;
+  $('#sRecord').innerHTML=l.record;
+}
+renderLamps();renderStory();
+})();
+</script>
+</body>
+</html>

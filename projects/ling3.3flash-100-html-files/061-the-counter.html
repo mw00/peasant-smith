@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Counter — Deli &amp; Till</title>
+<style>
+:root{
+  --base:#d9b98a; --panel:#c9a876; --ink:#23201c; --muted:#8a7a60;
+  --red:#b5342c; --paper:#f0e9d8; --line:#b39a6e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--base);
+  background-image:repeating-linear-gradient(0deg,rgba(35,32,28,.03) 0 1px,transparent 1px 4px);
+  color:var(--ink);line-height:1.5;
+}
+.mono{font-family:"Courier New",Courier,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* masthead */
+.masthead{background:var(--ink);color:var(--paper);border-bottom:4px solid var(--red)}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-top:14px;padding-bottom:14px}
+.brand{font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:22px;letter-spacing:1px}
+.brand .tag{display:inline-block;background:var(--red);color:var(--paper);font:700 11px "Courier New",monospace;padding:2px 7px;margin-left:10px;vertical-align:3px;letter-spacing:1px}
+.masthead nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-left:auto}
+.masthead nav a{color:var(--paper);text-decoration:none;font:700 12px "Courier New",monospace;letter-spacing:1px;padding:4px 0;border-bottom:2px solid transparent}
+.masthead nav a:hover{color:var(--red);border-bottom-color:var(--red)}
+
+/* hero */
+.hero{padding:56px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:clamp(34px,5vw,54px);line-height:1.04;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p.sub{margin:18px 0 26px;max-width:46ch;font-size:16px;color:#3d3831}
+.cta{display:inline-block;background:var(--red);color:var(--paper);text-decoration:none;font:700 14px "Courier New",monospace;letter-spacing:1px;padding:13px 22px;border:2px solid var(--red)}
+.cta:hover{background:var(--ink);border-color:var(--ink)}
+.cta.ghost{background:transparent;color:var(--ink);border-color:var(--ink);margin-left:10px}
+.cta.ghost:hover{background:var(--ink);color:var(--paper)}
+.herobill{max-width:340px;margin:0 auto;transform:rotate(-2deg)}
+.herobill svg{display:block;width:100%;height:auto}
+
+/* sections */
+section{padding:52px 0;border-top:2px solid var(--ink)}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sechead .no{font:700 13px "Courier New",monospace;color:var(--red)}
+.sechead h2{font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:clamp(24px,3vw,32px);letter-spacing:-.5px}
+.lede{max-width:64ch;color:#3d3831;margin-bottom:26px}
+
+/* menu */
+.menugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:14px}
+.mitem{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--paper);border:1px solid var(--line);border-bottom:4px solid var(--line);padding:14px 16px;cursor:pointer;font-family:Arial,Helvetica,sans-serif;color:var(--ink);transition:transform .12s ease,border-color .12s ease}
+.mitem:hover{transform:translateY(-2px);border-bottom-color:var(--red)}
+.mitem:active{transform:translateY(0)}
+.mname{font:700 15px Arial,Helvetica,sans-serif}
+.mdesc{font-size:12.5px;color:var(--muted);line-height:1.35}
+.mfoot{display:flex;width:100%;justify-content:space-between;align-items:center;margin-top:4px}
+.mprice{font:700 16px "Courier New",monospace;color:var(--red)}
+.mstock{font:700 11px "Courier New",monospace;color:var(--muted)}
+.mstock.low{color:var(--red)}
+.mstock.out{background:var(--red);color:var(--paper);padding:1px 6px}
+.menunote{margin-top:16px;font:12px "Courier New",monospace;color:var(--muted)}
+
+/* till */
+.tillgrid{display:grid;grid-template-columns:1fr 330px;gap:28px;align-items:start}
+.receipt{background:var(--paper);max-width:400px;margin:0 auto;box-shadow:6px 6px 0 rgba(35,32,28,.18);font-family:"Courier New",Courier,monospace;color:var(--ink)}
+.teeth{display:block;width:100%;height:8px}
+.rhead{padding:18px 22px 10px;text-align:center;border-bottom:1px dashed var(--line)}
+.rbrand{font-weight:700;font-size:17px;letter-spacing:3px}
+.rmeta{font-size:10.5px;color:var(--muted);margin-top:3px;letter-spacing:.5px}
+.rlines{padding:8px 22px 4px;min-height:120px}
+.rline{padding:9px 0;border-bottom:1px dashed var(--line)}
+.rtop{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.rname{font-weight:700}
+.ramt{white-space:nowrap}
+.rbot{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.stepper{display:inline-flex;align-items:center;gap:9px}
+.st{width:24px;height:24px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:700 15px "Courier New",monospace;cursor:pointer;line-height:1}
+.st:hover{background:var(--ink);color:var(--paper)}
+.qty{font-weight:700;font-size:14px;min-width:14px;text-align:center}
+.each{font-size:11px;color:var(--muted)}
+.rempty{padding:26px 0;text-align:center;font-size:12px;color:var(--muted);line-height:1.9}
+.rtotals{padding:10px 22px 4px;font-size:13px}
+.rt{display:flex;justify-content:space-between;padding:3px 0}
+.rt.big{font-weight:700;font-size:17px;border-top:2px solid var(--ink);margin-top:6px;padding-top:8px}
+.rfoot{padding:14px 22px 20px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:700 13px "Courier New",monospace;letter-spacing:1px;padding:11px 16px;cursor:pointer;border:2px solid var(--ink);background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--red);border-color:var(--red)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.rnote{flex-basis:100%;font-size:11.5px;color:var(--muted);min-height:18px}
+.rnote.show{color:var(--red);font-weight:700}
+.tillrules{background:var(--panel);border:1px solid var(--line);padding:20px 22px}
+.tillrules h3{font:900 16px Arial,Helvetica,sans-serif;margin-bottom:12px}
+.tillrules ol{list-style:none;counter-reset:step}
+.tillrules li{counter-increment:step;font:12.5px/1.6 "Courier New",monospace;padding:9px 0;border-bottom:1px dashed var(--line);color:#3d3831}
+.tillrules li::before{content:counter(step,decimal-leading-zero) " ";color:var(--red);font-weight:700}
+.tillrules li:last-child{border-bottom:0}
+
+/* stock */
+.tablewrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-family:"Courier New",monospace;font-size:13px;min-width:520px}
+th{font:700 11px Arial,Helvetica,sans-serif;letter-spacing:1px;text-align:left;color:var(--muted);padding:11px 14px;border-bottom:2px solid var(--ink);background:var(--panel)}
+td{padding:9px 14px;border-bottom:1px solid var(--line)}
+td.num{text-align:right;font-weight:700}
+tr:last-child td{border-bottom:0}
+.chip{display:inline-block;font:700 10.5px "Courier New",monospace;letter-spacing:1px;padding:2px 8px;border:1px solid var(--ink)}
+.chip.ok{color:var(--ink)}
+.chip.low{color:var(--red);border-color:var(--red)}
+.chip.out{background:var(--red);color:var(--paper);border-color:var(--red)}
+.lowwarn{margin-top:14px;font:700 12.5px "Courier New",monospace;color:var(--muted)}
+.lowwarn.on{color:var(--red)}
+
+/* day */
+.daygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--red);padding:16px}
+.stat .v{font:700 26px "Courier New",monospace;letter-spacing:-1px}
+.stat .k{font:700 10.5px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--muted);margin-top:4px;text-transform:uppercase}
+.orders{background:var(--paper);border:1px solid var(--line);padding:6px 18px}
+.orders h3{font:900 14px Arial,Helvetica,sans-serif;padding:12px 0 8px;border-bottom:2px solid var(--ink)}
+.orders ul{list-style:none}
+.orders li{display:flex;flex-wrap:wrap;gap:6px 16px;font:12.5px "Courier New",monospace;padding:9px 0;border-bottom:1px dashed var(--line)}
+.orders li:last-child{border-bottom:0}
+.orders .ono{font-weight:700}
+.orders .otime{color:var(--muted)}
+.orders .oitems{color:var(--muted)}
+.orders .otot{margin-left:auto;font-weight:700;color:var(--red)}
+
+/* footer */
+footer{background:var(--ink);color:var(--paper);margin-top:56px;padding:40px 0 0}
+.footgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;padding-bottom:32px}
+footer h4{font:900 13px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--red);margin-bottom:10px}
+footer p,footer li{font:12.5px/1.7 "Courier New",monospace;color:#cfc4ae}
+footer ul{list-style:none}
+.footbar{border-top:1px solid #3d3831;padding:14px 0;font:11px "Courier New",monospace;color:#8a7a60;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:30px}
+  .herobill{max-width:300px}
+  .tillgrid{grid-template-columns:1fr}
+  .daygrid{grid-template-columns:repeat(2,1fr)}
+  .footgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  .masthead nav{margin-left:0}
+  .cta.ghost{margin-left:0;margin-top:10px}
+  .daygrid{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr}
+  .receipt{max-width:100%}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="teeth" width="16" height="8" patternUnits="userSpaceOnUse"><path d="M0,8 L8,0 L16,8 Z" fill="#f0e9d8"/></pattern>
+    <pattern id="teethDown" width="16" height="8" patternUnits="userSpaceOnUse"><path d="M0,0 L8,8 L16,0 Z" fill="#f0e9d8"/></pattern>
+  </defs>
+</svg>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">THE COUNTER<span class="tag">TILL No. 3</span></div>
+    <nav>
+      <a href="#counter">The Counter</a>
+      <a href="#till">The Till</a>
+      <a href="#stock">The Stock</a>
+      <a href="#day">The Day</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="border-top:0">
+  <div class="wrap">
+    <div>
+      <h1>The till that keeps the <em>counter</em> honest.</h1>
+      <p class="sub">Twelve staples, one receipt, and a stock drawer that never lies. Build an order at the counter, print it, and watch the shelves move. VAT at twenty percent, order numbers from 01046, and a low-stock bell that actually rings.</p>
+      <a class="cta" href="#till">Build a till</a>
+      <a class="cta ghost" href="#stock">See the stock</a>
+    </div>
+    <div class="herobill">
+      <svg viewBox="0 0 320 470" role="img" aria-label="A printed deli receipt with perforated edges and a red PAID stamp">
+        <rect x="16" y="16" width="300" height="440" fill="#23201c" opacity=".14"/>
+        <rect x="10" y="10" width="300" height="440" fill="#f0e9d8"/>
+        <rect x="10" y="2" width="300" height="8" fill="url(#teeth)"/>
+        <rect x="10" y="450" width="300" height="8" fill="url(#teethDown)"/>
+        <g font-family="Courier New, Courier, monospace" fill="#23201c">
+          <text x="160" y="40" text-anchor="middle" font-size="16" font-weight="700" letter-spacing="3">THE COUNTER</text>
+          <line x1="60" y1="50" x2="260" y2="50" stroke="#b5342c" stroke-width="2"/>
+          <text x="160" y="64" text-anchor="middle" font-size="9">14 RIVINGTON ST · LONDON E2</text>
+          <text x="160" y="76" text-anchor="middle" font-size="9">TEL 020 7946 0810 · TILL No. 3</text>
+          <line x1="24" y1="88" x2="296" y2="88" stroke="#23201c" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="24" y="106" font-size="11">PASTRAMI ON RYE</text><text x="296" y="106" text-anchor="end" font-size="11">7.50</text>
+          <text x="24" y="122" font-size="11">POTATO SALAD</text><text x="296" y="122" text-anchor="end" font-size="11">4.00</text>
+          <text x="24" y="138" font-size="11">BLACK &amp; WHITE COOKIE</text><text x="296" y="138" text-anchor="end" font-size="11">4.00</text>
+          <line x1="24" y1="152" x2="296" y2="152" stroke="#23201c" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="24" y="170" font-size="11">SUBTOTAL</text><text x="296" y="170" text-anchor="end" font-size="11">15.50</text>
+          <text x="24" y="186" font-size="11">VAT (20%)</text><text x="296" y="186" text-anchor="end" font-size="11">3.10</text>
+          <text x="24" y="206" font-size="14" font-weight="700">TOTAL</text><text x="296" y="206" text-anchor="end" font-size="14" font-weight="700">18.60</text>
+          <line x1="24" y1="220" x2="296" y2="220" stroke="#23201c" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="160" y="240" text-anchor="middle" font-size="11" letter-spacing="4">THANK YOU</text>
+          <text x="160" y="256" text-anchor="middle" font-size="9" fill="#8a7a60">COME AGAIN</text>
+          <g transform="rotate(-12 250 296)">
+            <circle cx="250" cy="296" r="36" fill="none" stroke="#b5342c" stroke-width="3"/>
+            <circle cx="250" cy="296" r="29" fill="none" stroke="#b5342c" stroke-width="1"/>
+            <text x="250" y="302" text-anchor="middle" font-size="17" font-weight="700" fill="#b5342c">PAID</text>
+          </g>
+          <path fill="#23201c" d="M40,360 h4 v44 h-4 z M48,360 h2 v44 h-2 z M54,360 h6 v44 h-6 z M64,360 h3 v44 h-3 z M71,360 h2 v44 h-2 z M77,360 h5 v44 h-5 z M86,360 h2 v44 h-2 z M92,360 h4 v44 h-4 z M100,360 h3 v44 h-3 z M107,360 h6 v44 h-6 z M117,360 h2 v44 h-2 z M123,360 h4 v44 h-4 z M131,360 h3 v44 h-3 z M138,360 h2 v44 h-2 z M144,360 h5 v44 h-5 z M153,360 h3 v44 h-3 z M160,360 h2 v44 h-2 z M166,360 h6 v44 h-6 z M176,360 h4 v44 h-4 z M184,360 h2 v44 h-2 z M190,360 h3 v44 h-3 z M197,360 h5 v44 h-5 z M206,360 h2 v44 h-2 z M212,360 h4 v44 h-4 z M220,360 h3 v44 h-3 z M227,360 h6 v44 h-6 z M237,360 h2 v44 h-2 z M243,360 h4 v44 h-4 z M251,360 h3 v44 h-3 z M258,360 h2 v44 h-2 z M264,360 h5 v44 h-5 z M273,360 h3 v44 h-3 z"/>
+          <text x="160" y="424" text-anchor="middle" font-size="10">No. 01042</text>
+          <text x="160" y="438" text-anchor="middle" font-size="8" fill="#8a7a60">PRINTED 29 DEC 2026 · REGISTER 2</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="counter">
+  <div class="wrap">
+    <div class="sechead"><span class="no">01</span><h2>The Counter</h2></div>
+    <p class="lede">Twelve staples, sliced to order. Tap an item to send it to the till — the receipt keeps the running order, the stock drawer keeps the truth.</p>
+    <div class="menugrid" id="menu"></div>
+    <p class="menunote">// Prices include warm rye bread and a pickle spear on the house. Tap an item to add it to the till.</p>
+  </div>
+</section>
+
+<section id="till">
+  <div class="wrap">
+    <div class="sechead"><span class="no">02</span><h2>The Till</h2></div>
+    <p class="lede">The receipt is the order. Steppers adjust quantities, the totals recompute at twenty percent VAT, and printing an order stamps a number and moves the stock.</p>
+    <div class="tillgrid">
+      <div class="receipt" id="receipt">
+        <svg class="teeth" viewBox="0 0 320 8" preserveAspectRatio="none" aria-hidden="true"><rect width="320" height="8" fill="url(#teeth)"/></svg>
+        <div class="rhead">
+          <div class="rbrand">THE COUNTER</div>
+          <div class="rmeta">14 RIVINGTON ST · LONDON E2</div>
+          <div class="rmeta">TILL No. 3 · <span id="rdate"></span></div>
+          <div class="rmeta">ORDER <span id="rno">No. 01046</span></div>
+        </div>
+        <div class="rlines" id="rlines"></div>
+        <div class="rtotals">
+          <div class="rt"><span>SUBTOTAL</span><span id="rsub">£0.00</span></div>
+          <div class="rt"><span>VAT (20%)</span><span id="rvat">£0.00</span></div>
+          <div class="rt big"><span>TOTAL</span><span id="rtot">£0.00</span></div>
+        </div>
+        <div class="rfoot">
+          <button class="btn" id="printBtn" type="button">PRINT ORDER</button>
+          <button class="btn ghost" id="clearBtn" type="button">CLEAR TILL</button>
+          <div class="rnote" id="rnote" aria-live="polite">Tap items at the counter to build an order.</div>
+        </div>
+        <svg class="teeth" viewBox="0 0 320 8" preserveAspectRatio="none" aria-hidden="true"><rect width="320" height="8" fill="url(#teethDown)"/></svg>
+      </div>
+      <aside class="tillrules">
+        <h3>How the till works</h3>
+        <ol>
+          <li>Tap a counter item to send one to the receipt. Steppers add or remove.</li>
+          <li>Subtotal, VAT at 20% and the total recompute on every change.</li>
+          <li>Print Order stamps the next number, logs the sale and deducts the stock.</li>
+          <li>Shelves below par are flagged LOW; empty shelves read OUT.</li>
+          <li>Clear Till empties the receipt without touching the stock.</li>
+        </ol>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="stock">
+  <div class="wrap">
+    <div class="sechead"><span class="no">03</span><h2>The Stock</h2></div>
+    <p class="lede">The drawer, counted this morning at 06:00. Printing an order moves these numbers; the bell rings below par.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Item</th><th style="text-align:right">On hand</th><th style="text-align:right">Par</th><th>Status</th></tr></thead>
+        <tbody id="stockrows"></tbody>
+      </table>
+    </div>
+    <p class="lowwarn" id="lowwarn"></p>
+  </div>
+</section>
+
+<section id="day">
+  <div class="wrap">
+    <div class="sechead"><span class="no">04</span><h2>The Day</h2></div>
+    <p class="lede">Register No. 3, opened 07:00. Every printed order lands here — takings, averages and the top seller of the day so far.</p>
+    <div class="daygrid">
+      <div class="stat"><div class="v" id="dOrders">0</div><div class="k">Orders today</div></div>
+      <div class="stat"><div class="v" id="dTakings">£0.00</div><div class="k">Takings</div></div>
+      <div class="stat"><div class="v" id="dAvg">£0.00</div><div class="k">Average order</div></div>
+      <div class="stat"><div class="v" id="dTop">—</div><div class="k">Top seller</div></div>
+    </div>
+    <div class="orders">
+      <h3>Recent orders</h3>
+      <ul id="orderlist"></ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <h4>THE COUNTER</h4>
+        <p>14 Rivington Street<br>London E2 7RL<br>020 7946 0810</p>
+      </div>
+      <div>
+        <h4>HOURS</h4>
+        <ul>
+          <li>Mon–Sat · 07:00–19:00</li>
+          <li>Sunday · 08:00–15:00</li>
+          <li>Next delivery · Thu 06:00</li>
+        </ul>
+      </div>
+      <div>
+        <h4>COLOPHON</h4>
+        <p>Set in Arial and Courier New. No cookies, no tracking — just bread and mustard. Register No. 3, opened 07:00.</p>
+      </div>
+    </div>
+    <div class="footbar">
+      <span>© 2026 The Counter Ltd. All rye reserved.</span>
+      <span>VAT No. GB 442 8811 03</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var MENU=[
+  {id:"pastrami",name:"Pastrami on Rye",desc:"Hand-sliced, brown mustard, rye",price:7.50,stock:24,par:10},
+  {id:"corned",name:"Corned Beef",desc:"Cured 21 days, fresh horseradish",price:7.00,stock:18,par:8},
+  {id:"brisket",name:"Brisket",desc:"Smoked 14 hours, pickle brine",price:9.50,stock:12,par:6},
+  {id:"fish",name:"White Fish",desc:"Baked cod, lemon, dill",price:8.00,stock:9,par:6},
+  {id:"knish",name:"Knish",desc:"Potato, onion, fried in schmaltz",price:3.50,stock:30,par:12},
+  {id:"psalad",name:"Potato Salad",desc:"Mustard seed, dill, mayo",price:4.00,stock:14,par:8},
+  {id:"kraut",name:"Sauerkraut",desc:"Fermented six weeks, caraway",price:2.50,stock:20,par:10},
+  {id:"pickle",name:"Pickle Spear",desc:"Half-sour, garlic dill",price:1.50,stock:40,par:15},
+  {id:"mustard",name:"Brown Mustard",desc:"Stone-ground, 200 g jar",price:1.00,stock:25,par:10},
+  {id:"rye",name:"Rye Bread",desc:"Sourdough loaf, sliced",price:3.00,stock:16,par:8},
+  {id:"coffee",name:"Coffee",desc:"Dark roast, bottomless",price:2.50,stock:50,par:20},
+  {id:"cookie",name:"Black &amp; White Cookie",desc:"Half vanilla, half chocolate",price:2.00,stock:22,par:10}
+];
+var receipt={};
+var orderNo=1046;
+var orders=[
+  {no:1045,time:"12:04",items:3,total:16.80,lines:[{id:"pastrami",q:1},{id:"psalad",q:1},{id:"coffee",q:1}]},
+  {no:1044,time:"11:47",items:3,total:15.00,lines:[{id:"brisket",q:1},{id:"pickle",q:2}]},
+  {no:1043,time:"09:15",items:2,total:7.20,lines:[{id:"knish",q:1},{id:"coffee",q:1}]}
+];
+var DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function money(n){return "£"+n.toFixed(2);}
+function find(id){for(var i=0;i<MENU.length;i++){if(MENU[i].id===id)return MENU[i];}return null;}
+function dateStr(){var d=new Date();return DAYS[d.getDay()]+" "+d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear();}
+function timeStr(){var d=new Date();var h=d.getHours(),m=d.getMinutes();return (h<10?"0":"")+h+":"+(m<10?"0":"")+m;}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function note(msg){var n=document.getElementById("rnote");n.textContent=msg;n.className="rnote show";clearTimeout(note._t);note._t=setTimeout(function(){n.className="rnote";},6000);}
+
+function renderMenu(){
+  var h="";
+  for(var i=0;i<MENU.length;i++){
+    var m=MENU[i];
+    var cls=m.stock<=0?"out":(m.stock<m.par?"low":"");
+    h+='<button class="mitem" type="button" data-id="'+m.id+'">'
+      +'<span class="mname">'+esc(m.name)+'</span>'
+      +'<span class="mdesc">'+esc(m.desc)+'</span>'
+      +'<span class="mfoot"><span class="mprice">'+money(m.price)+'</span>'
+      +'<span class="mstock '+cls+'">'+m.stock+' in stock</span></span>'
+      +'</button>';
+  }
+  document.getElementById("menu").innerHTML=h;
+}
+function renderReceipt(){
+  var ids=Object.keys(receipt);
+  var box=document.getElementById("rlines");
+  if(!ids.length){
+    box.innerHTML='<div class="rempty">— TILL EMPTY —<br>Tap an item at the counter to build an order.</div>';
+  }else{
+    var h="";
+    for(var i=0;i<ids.length;i++){
+      var id=ids[i],m=find(id),q=receipt[id];
+      h+='<div class="rline">'
+        +'<div class="rtop"><span class="rname">'+q+"× "+esc(m.name)+'</span><span class="ramt">'+money(m.price*q)+'</span></div>'
+        +'<div class="rbot"><span class="stepper">'
+        +'<button class="st" type="button" data-act="dec" data-id="'+id+'" aria-label="One fewer">−</button>'
+        +'<span class="qty">'+q+'</span>'
+        +'<button class="st" type="button" data-act="inc" data-id="'+id+'" aria-label="One more">+</button>'
+        +'</span><span class="each">@ '+money(m.price)+'</span></div></div>';
+    }
+    box.innerHTML=h;
+  }
+  var sub=0;
+  for(var j=0;j<ids.length;j++){sub+=find(ids[j]).price*receipt[ids[j]];}
+  var vat=sub*0.2;
+  document.getElementById("rsub").textContent=money(sub);
+  document.getElementById("rvat").textContent=money(vat);
+  document.getElementById("rtot").textContent=money(sub+vat);
+  document.getElementById("rno").textContent="No. "+String(orderNo).padStart(5,"0");
+  document.getElementById("rdate").textContent=dateStr();
+  document.getElementById("printBtn").disabled=!ids.length;
+  document.getElementById("clearBtn").disabled=!ids.length;
+}
+function renderStock(){
+  var h="",lows=[];
+  for(var i=0;i<MENU.length;i++){
+    var m=MENU[i],st,cls;
+    if(m.stock<=0){st="OUT";cls="out";}
+    else if(m.stock<m.par){st="LOW";cls="low";lows.push(m.name+" ("+m.stock+")");}
+    else{st="OK";cls="ok";}
+    h+="<tr><td>"+esc(m.name)+"</td><td class='num'>"+m.stock+"</td><td class='num'>"+m.par+"</td><td><span class='chip "+cls+"'>"+st+"</span></td></tr>";
+  }
+  document.getElementById("stockrows").innerHTML=h;
+  var w=document.getElementById("lowwarn");
+  if(lows.length){w.textContent="LOW STOCK — "+lows.join(" · ");w.className="lowwarn on";}
+  else{w.textContent="All shelves above par. Next delivery: Thu 06:00.";w.className="lowwarn";}
+}
+function renderDay(){
+  var tak=0,counts={};
+  for(var i=0;i<orders.length;i++){
+    tak+=orders[i].total;
+    for(var j=0;j<orders[i].lines.length;j++){var l=orders[i].lines[j];counts[l.id]=(counts[l.id]||0)+l.q;}
+  }
+  var top="—",best=0;
+  for(var k in counts){if(counts[k]>best){best=counts[k];top=find(k).name;}}
+  var avg=orders.length?tak/orders.length:0;
+  document.getElementById("dOrders").textContent=orders.length;
+  document.getElementById("dTakings").textContent=money(tak);
+  document.getElementById("dAvg").textContent=money(avg);
+  document.getElementById("dTop").textContent=top;
+  var h="";
+  for(var i=0;i<Math.min(orders.length,6);i++){
+    var o=orders[i];
+    h+='<li><span class="ono">No. '+String(o.no).padStart(5,"0")+'</span><span class="otime">'+o.time+'</span><span class="oitems">'+o.items+' item'+(o.items>1?"s":"")+'</span><span class="otot">'+money(o.total)+'</span></li>';
+  }
+  document.getElementById("orderlist").innerHTML=h;
+}
+function printOrder(){
+  var ids=Object.keys(receipt);
+  if(!ids.length){note("The till is empty — tap an item at the counter first.");return;}
+  var sub=0,count=0,lines=[];
+  for(var i=0;i<ids.length;i++){
+    var id=ids[i],m=find(id),q=receipt[id];
+    sub+=m.price*q;count+=q;
+    lines.push({id:id,q:q});
+    m.stock=Math.max(0,m.stock-q);
+  }
+  var vat=sub*0.2,total=sub+vat;
+  orders.unshift({no:orderNo,time:timeStr(),items:count,total:total,lines:lines});
+  var printed=orderNo;
+  orderNo++;
+  receipt={};
+  renderMenu();renderReceipt();renderStock();renderDay();
+  note("Order No. "+String(printed).padStart(5,"0")+" printed — "+money(total)+" · "+count+" item"+(count>1?"s":"")+". Stock updated.");
+}
+document.getElementById("menu").addEventListener("click",function(e){
+  var b=e.target.closest(".mitem");
+  if(!b)return;
+  var id=b.getAttribute("data-id");
+  receipt[id]=(receipt[id]||0)+1;
+  renderReceipt();
+  note(find(id).name+" added to the till.");
+});
+document.getElementById("rlines").addEventListener("click",function(e){
+  var b=e.target.closest(".st");
+  if(!b)return;
+  var id=b.getAttribute("data-id"),act=b.getAttribute("data-act");
+  if(act==="inc"){receipt[id]=(receipt[id]||0)+1;}
+  else{receipt[id]=(receipt[id]||0)-1;if(receipt[id]<=0)delete receipt[id];}
+  renderReceipt();
+});
+document.getElementById("printBtn").addEventListener("click",printOrder);
+document.getElementById("clearBtn").addEventListener("click",function(){receipt={};renderReceipt();note("Till cleared.");});
+renderMenu();renderReceipt();renderStock();renderDay();
+})();
+</script>
+</body>
+</html>

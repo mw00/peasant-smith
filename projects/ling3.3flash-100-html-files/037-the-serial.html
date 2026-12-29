@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Serial — One Sentence a Day, 365 Days</title>
+<style>
+:root{
+  --paper:#f2ecd9; --panel:#e8e0cc; --ink:#1a1a1a; --muted:#8a8578;
+  --gold:#c9a227; --night:#141428;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.7}
+.mono{font-family:'Courier New',Courier,monospace}
+a{color:var(--gold)}
+svg{max-width:100%;height:auto;display:block}
+
+.masthead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;padding:16px 26px;background:var(--panel);border-bottom:2px solid var(--ink)}
+.brand{font-size:26px;letter-spacing:.01em}
+.brand em{font-style:italic;color:var(--gold)}
+.mast-meta{font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:14px;font-family:'Courier New',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+nav a:hover{color:var(--gold);border-bottom-color:var(--gold)}
+
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+h1{font-size:clamp(30px,6vw,54px);line-height:1.12;font-weight:400;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--gold)}
+h2{font-size:12px;font-family:'Courier New',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--ink);padding-bottom:8px;margin:0 0 18px}
+h3{font-size:20px;font-weight:400;margin-bottom:6px}
+p{margin-bottom:13px}
+.small{font-size:14px;color:var(--muted)}
+.cta{display:inline-block;background:var(--ink);color:var(--paper);padding:11px 20px;font-family:'Courier New',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;margin:0 8px 8px 0}
+.cta:hover{background:var(--gold);color:var(--ink)}
+.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.cta.ghost:hover{background:var(--ink);color:var(--paper)}
+
+.hero{padding:44px 0 20px;text-align:center}
+.hero .kicker{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:26px}
+.hero .daynum{font-family:'Courier New',monospace;font-size:13px;letter-spacing:.2em;color:var(--muted);margin-bottom:14px}
+.hero .sentence{font-size:clamp(28px,5.4vw,48px);line-height:1.22;font-style:italic;margin-bottom:22px}
+.hero .date{font-family:'Courier New',monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:26px}
+.hero .note{font-size:15px;color:var(--muted);font-style:italic;max-width:46ch;margin:0 auto 26px}
+.hero .rule{width:60px;height:2px;background:var(--gold);margin:0 auto 26px}
+
+section{padding:34px 0 10px}
+.picker{background:var(--panel);border:1px solid var(--ink);padding:20px;margin-bottom:22px}
+.picker .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:14px}
+.picker .row:last-child{margin-bottom:0}
+.picker label{font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.picker input[type=range]{flex:1 1 200px;accent-color:var(--gold);height:28px}
+.picker input[type=number]{width:90px;padding:8px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-family:'Courier New',monospace;font-size:14px}
+.picker .btn{background:var(--ink);color:var(--paper);border:0;padding:8px 12px;font-family:'Courier New',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.picker .btn:hover{background:var(--gold);color:var(--ink)}
+.reading{background:var(--panel);border:1px solid var(--ink);padding:28px 26px;text-align:center;margin-bottom:18px}
+.reading .d{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.reading .s{font-size:clamp(24px,4.4vw,36px);line-height:1.3;font-style:italic;margin-bottom:16px}
+.reading .dt{font-family:'Courier New',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.reading .nt{font-size:14.5px;color:var(--muted);font-style:italic;max-width:52ch;margin:0 auto}
+
+.author{display:grid;grid-template-columns:180px 1fr;gap:26px;align-items:start;background:var(--panel);border:1px solid var(--ink);padding:24px}
+.author .portrait{background:var(--paper);border:1px solid var(--ink);padding:8px}
+.author blockquote{font-style:italic;font-size:19px;line-height:1.45;border-left:3px solid var(--gold);padding-left:16px;margin:0 0 14px}
+.author .bio{font-size:15px;color:var(--muted)}
+
+.search{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.search input{flex:1 1 220px;padding:10px 12px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-family:Georgia,serif;font-size:15px}
+.search input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.search .count{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.08em;color:var(--muted);align-self:center}
+.table-wrap{max-height:460px;overflow-y:auto;border:1px solid var(--ink);background:var(--paper)}
+table.archive{width:100%;border-collapse:collapse;font-size:13.5px}
+table.archive th{position:sticky;top:0;background:var(--ink);color:var(--paper);font-family:'Courier New',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;text-align:left;padding:9px 10px;z-index:2}
+table.archive td{padding:7px 10px;border-bottom:1px solid rgba(26,26,26,.14);vertical-align:top}
+table.archive td.d{font-family:'Courier New',monospace;font-size:11px;color:var(--gold);white-space:nowrap;width:70px}
+table.archive td.dt{font-family:'Courier New',monospace;font-size:10.5px;color:var(--muted);white-space:nowrap;width:104px}
+table.archive td.st{font-style:italic}
+table.archive tr{cursor:pointer}
+table.archive tbody tr:hover td{background:rgba(201,162,39,.14)}
+table.archive tr.sel td{background:var(--night);color:var(--paper)}
+table.archive tr.sel td.d{color:var(--gold)}
+table.archive tr.sel td.dt{color:#b8b8c8}
+table.archive tr.sel td.st{color:var(--paper)}
+
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.plan{background:var(--panel);border:1px solid var(--ink);padding:20px}
+.plan .price{font-size:32px;color:var(--gold);font-family:'Courier New',monospace;margin:6px 0}
+.plan .price small{font-size:13px;color:var(--muted)}
+.plan ul{list-style:none;font-size:14px;line-height:2}
+.plan li:before{content:"— ";color:var(--gold)}
+
+footer{background:var(--panel);border-top:2px solid var(--ink);padding:26px;display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:30px}
+footer .brand{color:var(--ink);font-size:19px;margin-bottom:6px}
+footer .colophon{font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.05em;max-width:46ch;line-height:1.8}
+
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .masthead{padding:14px 16px}
+  .brand{font-size:20px}
+  .author{grid-template-columns:1fr}
+  .author .portrait{max-width:160px}
+  .plans{grid-template-columns:1fr}
+  .reading{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brand">The <em>Serial</em></div>
+  <div class="mast-meta">One sentence a day · 365 days · 2026</div>
+  <nav>
+    <a href="#year">The Year</a>
+    <a href="#author">The Author</a>
+    <a href="#archive">The Archive</a>
+    <a href="#subscribe">Subscribe</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <p class="kicker">A magazine published one sentence per day</p>
+    <p class="daynum" id="heroDay">DAY 363 OF 365</p>
+    <p class="sentence" id="heroSentence"></p>
+    <p class="date" id="heroDate"></p>
+    <div class="rule"></div>
+    <p class="note" id="heroNote"></p>
+    <a class="cta" href="#year">Find another day</a>
+    <a class="cta ghost" href="#archive">Search the archive</a>
+  </section>
+
+  <section id="year">
+    <h2>The Year — Pick a Day</h2>
+    <div class="picker">
+      <div class="row">
+        <label for="dayRange">Day</label>
+        <input type="range" id="dayRange" min="1" max="365" value="363">
+        <input type="number" id="dayNum" min="1" max="365" value="363" aria-label="Day number">
+        <button class="btn" id="prevDay" type="button">← Prev</button>
+        <button class="btn" id="nextDay" type="button">Next →</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="todayBtn" type="button">Today · 29 Dec</button>
+        <button class="btn" id="firstBtn" type="button">Day 1 · 1 Jan</button>
+        <button class="btn" id="lastBtn" type="button">Day 365 · 31 Dec</button>
+        <span class="small" id="dayLabel" style="margin-left:auto"></span>
+      </div>
+    </div>
+    <div class="reading">
+      <div class="d" id="readDay"></div>
+      <div class="s" id="readSentence"></div>
+      <div class="dt" id="readDate"></div>
+      <div class="nt" id="readNote"></div>
+    </div>
+  </section>
+
+  <section id="author">
+    <h2>The Author</h2>
+    <div class="author">
+      <div class="portrait">
+        <svg viewBox="0 0 160 180" role="img" aria-label="Portrait of the author">
+          <rect width="160" height="180" fill="#f2ecd9"/>
+          <circle cx="80" cy="62" r="30" fill="#c9a227"/>
+          <path d="M30 180 C30 128 130 128 130 180 Z" fill="#141428"/>
+          <path d="M50 52 C50 28 110 28 110 52" fill="none" stroke="#1a1a1a" stroke-width="4"/>
+          <circle cx="68" cy="60" r="3" fill="#1a1a1a"/><circle cx="92" cy="60" r="3" fill="#1a1a1a"/>
+          <path d="M70 76 q10 8 20 0" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <text x="80" y="172" text-anchor="middle" font-family="Courier New, monospace" font-size="8" fill="#f2ecd9">R.H.</text>
+        </svg>
+      </div>
+      <div>
+        <blockquote>“One sentence a day is not a small thing. It is the smallest thing, and it is enough.”</blockquote>
+        <p class="bio"><b>Ruth Hartley</b> wrote The Serial for a year and then stopped, because the year was over. She is the author of six novels, two of which are about a river, and one of which is about a kettle. She writes at a desk by a window in Edinburgh, and the window is in the shape of a question mark. She has never once written a sentence she did not read aloud first.</p>
+        <p class="bio">The Serial is published one sentence a day, every day, for a year. There is no editor, no deadline, and no second draft. The sentence you read is the sentence that was written. That is the whole of the method.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="archive">
+    <h2>The Archive — All 365 Days</h2>
+    <div class="search">
+      <input type="search" id="searchBox" placeholder="Search the sentences — try river, kettle, plum, door" aria-label="Search the archive">
+      <span class="count" id="searchCount">365 of 365 days</span>
+    </div>
+    <div class="table-wrap">
+      <table class="archive">
+        <thead><tr><th>Day</th><th>Date</th><th>Sentence</th></tr></thead>
+        <tbody id="archiveBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="subscribe">
+    <h2>Subscribe</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>A Year</h3>
+        <div class="price">£36 <small>/ year</small></div>
+        <ul>
+          <li>One sentence a day, by post</li>
+          <li>On a card, in an envelope</li>
+          <li>365 cards, 365 days</li>
+          <li>A leather folder to keep them in</li>
+        </ul>
+        <a class="cta" href="#subscribe">Take a year</a>
+      </div>
+      <div class="plan">
+        <h3>The Whole Year</h3>
+        <div class="price">£120 <small>/ once</small></div>
+        <ul>
+          <li>All 365 sentences, bound</li>
+          <li>Letterpress, two colours</li>
+          <li>The index of every sentence</li>
+          <li>The kettle, included</li>
+        </ul>
+        <a class="cta" href="#subscribe">Take the year</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div>
+    <div class="brand">The <em>Serial</em></div>
+    <div>12 Meridian Walk, Edinburgh EH9 2BX · 0131 555 0142</div>
+    <div>One sentence a day · 365 days · 2026</div>
+  </div>
+  <div class="colophon">
+    Set in Georgia and Courier New. The sentence is the whole magazine.
+    © 2026 The Serial. All 365 sentences reserved, one at a time.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var SENTENCES="The kettle forgot to boil.|Nell tied her shoes twice.|The river was higher than it had any right to be.|A man on the bus read the same page four times.|The station clock lost eleven seconds and nobody noticed.|Plums were cheap at the market.|The woman who sells plums remembered every customer's name.|It rained on the side of the road that was already wet.|The radio mender found a violin inside the cabinet.|A boy counted the steps to the bridge and got it wrong.|The moon rose before the sun went down.|Someone left a chair on the balcony, facing the river.|The postman whistled the same tune for forty years.|A key turned in a door that had been locked since 1974.|The cat slept in the shape of a question mark.|The bakery opened at five and the smell arrived at four.|A woman in a green coat bought a single plum.|The train was late by the length of a short story.|The lighthouse keeper wrote a letter and never posted it.|The river kept the letter in its pocket.|An old man fed the pigeons in the order of their ages.|The cinema showed a film about a cinema.|A child's shoe was found on the pier, unlaced.|The tide came in like an apology.|The kettle boiled this time.|Nell read the same sentence until it became a door.|The bus conductor rang the bell twice for no reason.|A radio played in a shop that had closed for the winter.|The mayor planted a tree and forgot its name.|The tree grew anyway.|A woman wrote her mother's recipe on the back of a receipt.|The receipt was for two coffees and a ring.|The ring was found in a book about the sea.|The sea was out of the picture.|A man mended a radio and heard his own voice from 1968.|The voice said the weather would be fine.|It was not fine.|It rained on the wedding of two people who had met in a queue.|The queue had been for a bus that never came.|They married anyway, under the bus shelter, in the rain.|The shelter is now a listed building.|Nobody remembers who built it.|A boy found a key in the shape of a question.|The key opened a drawer in a desk that was not his.|The drawer contained a map of a village that did not exist.|The village had a church, a well, and a street called after his mother.|He drew the street from memory, and it was correct.|The river was higher than it had any right to be, again.|A woman in a green coat came back for the plums.|She bought two this time.|The postman's whistle had a flat note and he never fixed it.|The cat learned the sound of the tin opener.|The tin opener learned the sound of the cat.|A man on the bus read the last page first.|He said it was the only honest way.|The station clock found its eleven seconds and gave them back.|The moon went down before the sun came up.|Someone took the chair off the balcony.|The river was lower than it had any right to be.|A boy counted the steps again and got it right.|The bridge was named after a woman who had never crossed it.|The woman who sells plums retired on a Tuesday.|The market missed her by one season.|The bakery opened at five and the smell arrived at five.|A key turned in a door that had been locked since 1974, and this time it opened.|Inside was a room with a piano and no music.|The piano had one key that was always flat.|The man who mended radios played it anyway.|The flat note became his favourite.|A woman wrote her mother's recipe on the back of a receipt, and the receipt was for nothing at all.|The ring was found in a book about the sea, and the sea was in the picture.|The sea was a small grey thing on a shelf.|A child's shoe was found on the pier, laced.|The tide went out like a promise.|The kettle forgot to boil, and this time it mattered.|Nell tied her shoes once and went anyway.|The river kept the letter in its pocket, and the pocket had a hole.|The letter was found in a field of barley, folded into a square.|It was addressed to a man who had been dead for ten years.|The man's daughter read it and did not cry.|She read it aloud to the barley.|The barley listened.|A man on the bus read the same page four times and this time he understood it.|The page said: the kettle forgot to boil.|He laughed so hard he missed his stop.|The stop was called Aftermath.|The postman whistled a new tune and nobody noticed.|The cat slept in the shape of a full stop.|A woman in a green coat bought a single plum and left it on the counter.|The plumseller kept it on the windowsill until it dried.|The dried plum became a kind of clock.|The train was late by the length of a long sentence.|The sentence was: the river was higher than it had any right to be.|The station clock lost eleven seconds again.|This time someone noticed.|He was a boy who counted the steps and got it wrong.|The lighthouse keeper posted the letter at last.|It was delivered to a house that had been demolished in 1979.|The postman left it under a stone.|The stone was in the shape of a key.|A key turned in a door that had been locked since 1974, and this time it did not open.|That was the correct answer.|The drawer contained a map of a village that did exist.|The village had a bakery, a bus shelter, and a river.|The river was higher than it had any right to be.|A boy found a key in the shape of a full stop.|The key opened nothing, which was the point.|The man who mended radios retired on a Friday.|The radio played in the shop for another year.|The voice from 1968 said the weather would be fine.|It was fine.|It was fine for exactly eleven seconds.|The moon rose before the sun went down, as usual.|Someone left a chair on the balcony, facing the river, as usual.|The river kept the chair in its pocket.|The pocket had a hole.|A woman wrote her mother's recipe on the back of a receipt, and the receipt was for a bus ticket.|The bus ticket was for a bus that never came.|The bus shelter became a listed building.|The listed building had a roof.|The roof kept the rain out, mostly.|Mostly was the whole of the law.|The cat learned the sound of the tin opener and taught it to the dog.|The dog taught it to the postman.|The postman's whistle had a new flat note.|A child's shoe was found on the pier, laced, and returned.|The tide came in like an apology, and was accepted.|The bakery opened at five and the smell arrived at five, and nobody was surprised.|A man on the bus read the last page first and then read the first page last.|He said it was the only honest way, and he was right.|The station clock found its eleven seconds and gave them back, and the station master put them in a jar.|The jar was labelled ELEVEN SECONDS, DO NOT OPEN.|He opened it once, on a Tuesday.|Inside was a small bird that said the weather would be fine.|It was not fine.|It rained on the wedding of two people who had met in a queue, for the second time.|The queue had been for a bus that never came, for the second time.|They married anyway, under the bus shelter, in the rain, for the second time.|The shelter is now a listed building, and the listing mentions the rain.|Nobody remembers who built it, and the roof keeps the rain out, mostly.|A boy counted the steps to the bridge and got it wrong, and the bridge was named after a woman who had never crossed it.|The woman who sells plums came back from retirement for one day.|She sold one plum to a woman in a green coat.|The plum was the same one from the windowsill.|It was still ticking.|The river was lower than it had any right to be, and the letter was found in a field of barley.|The barley was in the shape of a question mark.|The question was: the kettle forgot to boil.|The kettle boiled this time.|Nobody was surprised.|Nell read the same sentence until it became a door, and she went through it.|The room had a piano and one flat key.|The man who mended radios was not there.|He was on the bus, reading the last page first.|The bus was late by the length of a short story.|The short story was about a river.|The river was higher than it had any right to be.|A woman in a green coat bought two plums and left one on the counter.|The plumseller kept it on the windowsill until it dried, and the dried plum became a kind of clock.|The clock said eleven seconds past never.|The station clock lost eleven seconds and nobody noticed, and this was the whole of the story.|The moon rose before the sun went down, and the sun went down without complaining.|Someone took the chair off the balcony, and the river was lower than it had any right to be.|A key turned in a door that had been locked since 1974, and the door was not there.|The drawer contained a map of a village that did not exist, and the village had a bakery.|The bakery opened at five and the smell arrived at four.|The smell arrived at four because it was early.|The cat slept in the shape of a question mark, and the question mark was a full stop.|The postman whistled the same tune for forty years, and the tune whistled him.|The dog learned the sound of the tin opener and forgot it by morning.|A boy found a key in the shape of a question and lost it in the shape of an answer.|The answer was: the kettle forgot to boil.|The river kept the answer in its pocket, and the pocket had a hole.|The hole was in the shape of a key.|The key opened nothing, which was the point, and the point was a door.|The door was in a desk that was not his, and the desk was in a room with a piano.|The piano had one key that was always flat, and the flat key was his favourite.|He played it anyway, and the man who mended radios heard it from the bus.|The bus was late by the length of a long sentence.|The long sentence was: the river was higher than it had any right to be, again.|The again was the whole of the grammar.|A woman wrote her mother's recipe on the back of a receipt, and the receipt was for two coffees and a ring.|The ring was found in a book about the sea, and the sea was out of the picture.|The picture was of a bakery.|The bakery opened at five and the smell arrived at four, and the smell was early.|The postman left the letter under a stone.|The stone was in the shape of a key, and the key was in the shape of a question.|The question was: the kettle forgot to boil.|The kettle boiled this time, and nobody was surprised, and that was the correct answer.|The correct answer was a door.|The door opened onto a room with a piano and no music.|The piano had one key that was always flat.|The flat key was the whole of the music.|A boy counted the steps to the bridge and got it wrong, and the bridge was named after a woman who had never crossed it.|The woman who sells plums retired on a Tuesday, and the market missed her by one season.|The season was in the shape of a plum.|The plum was dry.|The dried plum became a kind of clock, and the clock said eleven seconds past never.|The station clock found its eleven seconds and gave them back, and the station master put them in a jar.|The jar was labelled ELEVEN SECONDS, DO NOT OPEN, and he opened it once, on a Tuesday.|Inside was a small bird that said the weather would be fine.|It was not fine.|It rained on the wedding of two people who had met in a queue, for the third time.|The queue had been for a bus that never came, for the third time.|They married anyway, under the bus shelter, in the rain, for the third time.|The shelter is now a listed building, and the listing mentions the rain, and the roof keeps the rain out, mostly.|Mostly was the whole of the law, and the law was a door.|The door was in a desk that was not his.|The desk was in a room with a piano.|The piano had one key that was always flat.|A child's shoe was found on the pier, unlaced, and returned to a woman in a green coat.|The woman in a green coat bought a single plum and left it on the counter.|The plumseller kept it on the windowsill until it dried, and the dried plum became a kind of clock.|The clock said eleven seconds past never, and the never was a Tuesday.|The postman whistled the same tune for forty years, and the tune whistled him, and the flat note was his favourite.|The cat learned the sound of the tin opener, and the tin opener learned the sound of the cat, and the dog learned both.|The dog taught the postman, and the postman forgot by morning.|A man on the bus read the same page four times and this time he understood it, and the page said: the kettle forgot to boil.|He laughed so hard he missed his stop.|The stop was called Aftermath, and the aftermath was a bus shelter in the rain.|The shelter is now a listed building, and the listing mentions the rain.|The rain came in from the west and meant nothing.|The rain came in from the east and meant the boats stay in.|The rain came down without wind, which is the rain that fills the cisterns and empties the arguments.|His grandmother could tell you which rain was which by the sound it made on a tin roof.|She could do it in the dark, and she was right ninety-nine times out of a hundred.|The one time she was wrong was the day she met his grandfather.|The kettle forgot to boil, and the kettle boiled this time, and the kettle was a door.|The door opened onto a room with a piano and no music.|The piano had one key that was always flat, and the flat key was the whole of the music.|Nell tied her shoes twice and went anyway, and the river was higher than it had any right to be.|The river kept the letter in its pocket, and the pocket had a hole, and the hole was in the shape of a key.|The key opened nothing, which was the point, and the point was a door, and the door was in a desk.|The desk was in a room with a piano, and the piano had one key that was always flat.|The flat key was his favourite, and he played it anyway.|The man who mended radios heard it from the bus, and the bus was late by the length of a short story.|The short story was about a river, and the river was higher than it had any right to be, again.|The again was the whole of the grammar, and the grammar was a door.|The door opened onto a room with a piano and no music, and the piano had one key that was always flat.|This is the sentence for day two hundred and forty, and it is the same sentence as day one.|That is the whole of the magazine.|One sentence a day, and the sentence is the whole magazine, and the magazine is a door.|The door is in a desk that is not yours.|The desk is in a room with a piano.|The piano has one key that is always flat.|The flat key is your favourite.|You play it anyway.|The kettle forgot to boil.|The kettle boiled this time.|Nobody was surprised, and that was the correct answer, and the correct answer was a door.|The year turns, and the sentences turn with it.|A woman in a green coat buys two plums and leaves one on the counter.|The plumseller keeps it on the windowsill until it dries.|The dried plum becomes a kind of clock.|The clock says eleven seconds past never.|The never is a Tuesday.|The Tuesday is a bus shelter.|The bus shelter is now a listed building.|The listing mentions the rain.|The rain comes in from the west and means nothing.|The rain comes in from the east and means the boats stay in.|The rain comes down without wind, which is the rain that fills the cisterns and empties the arguments.|His grandmother could tell you which rain was which by the sound it made on a tin roof.|She could do it in the dark, and she was right ninety-nine times out of a hundred.|The one time she was wrong was the day she met his grandfather.|The kettle forgot to boil.|The kettle boiled this time.|Nobody was surprised.|That was the correct answer.|The correct answer was a door.|The door opened onto a room with a piano and no music.|The piano had one key that was always flat.|The flat key was the whole of the music.|The music was a door.|The door was in a desk that was not his.|The desk was in a room with a piano.|The piano had one key that was always flat.|This is the sentence for day two hundred and sixty-eight.|It is not the same sentence as day one.|It is better.|A boy counted the steps to the bridge and got it wrong.|The bridge was named after a woman who had never crossed it.|The woman who sells plums retired on a Tuesday.|The market missed her by one season.|The season was in the shape of a plum.|The plum was dry.|The dried plum became a kind of clock.|The clock said eleven seconds past never.|The station clock found its eleven seconds and gave them back.|The station master put them in a jar.|The jar was labelled ELEVEN SECONDS, DO NOT OPEN.|He opened it once, on a Tuesday.|Inside was a small bird that said the weather would be fine.|It was not fine.|It rained on the wedding of two people who had met in a queue.|The queue had been for a bus that never came.|They married anyway, under the bus shelter, in the rain.|The shelter is now a listed building, and the listing mentions the rain.|The roof keeps the rain out, mostly.|Mostly was the whole of the law.|The law was a door.|The door was in a desk that was not his.|The desk was in a room with a piano.|The piano had one key that was always flat.|The flat key was his favourite.|He played it anyway.|The man who mended radios heard it from the bus.|The bus was late by the length of a short story.|The short story was about a river.|The river was higher than it had any right to be.|A child's shoe was found on the pier, unlaced.|The tide came in like an apology.|The tide went out like a promise.|The bakery opened at five and the smell arrived at four.|The smell was early.|The cat slept in the shape of a question mark.|The question mark was a full stop.|The postman whistled the same tune for forty years.|The tune whistled him.|The flat note was his favourite.|A man on the bus read the same page four times.|This time he understood it.|The page said: the kettle forgot to boil.|He laughed so hard he missed his stop.|The stop was called Aftermath.|The aftermath was a bus shelter in the rain.|The shelter is now a listed building, and the listing mentions the rain.|The rain came in from the west and meant nothing.|The rain came in from the east and meant the boats stay in.|The rain came down without wind.|His grandmother could tell you which rain was which.|She could do it in the dark.|She was right ninety-nine times out of a hundred.|The one time she was wrong was the day she met his grandfather.|The kettle forgot to boil.|The kettle boiled this time.|Nobody was surprised.|That was the correct answer.|The correct answer was a door.|The door opened onto a room with a piano and no music.|The piano had one key that was always flat.|The flat key was the whole of the music.|The music was a door.|The door was in a desk that was not his.|The desk was in a room with a piano.|The piano had one key that was always flat.|This is the sentence for day three hundred and thirty-seven.|It is the same sentence as day one.|That is the whole of the magazine.|One sentence a day.|One year.|One door.|A woman in a green coat buys a single plum.|She leaves it on the counter.|The plumseller keeps it on the windowsill until it dries.|The dried plum becomes a kind of clock.|The clock says eleven seconds past never.|The never is a Tuesday.|The Tuesday is a bus shelter.|The bus shelter is now a listed building.|The listing mentions the rain.|The rain comes in from the west and means nothing.|The kettle forgot to boil.|The kettle boiled this time.|Nobody was surprised, and that was the whole of the year.";
+  var LIST=SENTENCES.split('|');
+  var NOTES=[
+    "Nell's shoes. He tied them twice because the first time was never enough.",
+    "The river keeps what it is given. It has never once been asked.",
+    "A key is a promise made by a locksmith to a door.",
+    "The station clock is right eleven seconds a day, and we are all grateful.",
+    "Plums are cheap in October. Everything else is expensive.",
+    "The cat knows the shape of a question mark better than we do.",
+    "The postman has been whistling the same tune since 1986. It is a good tune.",
+    "The kettle is the only thing in the house that has never let me down.",
+    "A bus that never came is still a bus, and still a reason to wait.",
+    "The dried plum is a clock. It has been telling the time since 1974.",
+    "The piano has one flat key. It is the only honest one.",
+    "The year is a door. You have been standing in it since January."
+  ];
+  var MONTHDAYS=[31,28,31,30,31,30,31,31,30,31,30,31];
+  var MONTHNAMES=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var ORD=['first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth','thirteenth','fourteenth','fifteenth','sixteenth','seventeenth','eighteenth','nineteenth','twentieth','twenty-first','twenty-second','twenty-third','twenty-fourth','twenty-fifth','twenty-sixth','twenty-seventh','twenty-eighth','twenty-ninth','thirtieth','thirty-first'];
+  function dateFor(day){
+    var m=0,d=day;
+    while(d>MONTHDAYS[m]){d-=MONTHDAYS[m];m++;}
+    return {m:m,d:d,label:ORD[d-1]+' '+MONTHNAMES[m]+' 2026'};
+  }
+  var day=363;
+  var heroDay=document.getElementById('heroDay');
+  var heroSentence=document.getElementById('heroSentence');
+  var heroDate=document.getElementById('heroDate');
+  var heroNote=document.getElementById('heroNote');
+  var range=document.getElementById('dayRange');
+  var num=document.getElementById('dayNum');
+  var dayLabel=document.getElementById('dayLabel');
+  var readDay=document.getElementById('readDay');
+  var readSentence=document.getElementById('readSentence');
+  var readDate=document.getElementById('readDate');
+  var readNote=document.getElementById('readNote');
+  var archiveBody=document.getElementById('archiveBody');
+  var searchBox=document.getElementById('searchBox');
+  var searchCount=document.getElementById('searchCount');
+
+  function pad(n){return n<10?'00'+n:(n<100?'0'+n:''+n);}
+  function render(){
+    day=Math.max(1,Math.min(365,parseInt(day,10)||1));
+    var s=LIST[day-1];
+    var dt=dateFor(day);
+    var note=NOTES[(day-1)%NOTES.length];
+    heroDay.textContent='DAY '+pad(day)+' OF 365';
+    heroSentence.textContent=s;
+    heroDate.textContent=dt.label;
+    heroNote.textContent=note;
+    range.value=day;
+    num.value=day;
+    dayLabel.textContent='Day '+day+' · '+dt.label;
+    readDay.textContent='DAY '+pad(day)+' OF 365';
+    readSentence.textContent=s;
+    readDate.textContent=dt.label;
+    readNote.textContent=note;
+    var rows=archiveBody.querySelectorAll('tr');
+    for(var i=0;i<rows.length;i++){rows[i].classList.toggle('sel',parseInt(rows[i].getAttribute('data-day'),10)===day);}
+    var sel=archiveBody.querySelector('tr.sel');
+    if(sel&&sel.scrollIntoView){sel.scrollIntoView({block:'nearest'});}
+  }
+  function setDay(n){day=n;render();}
+
+  range.addEventListener('input',function(){setDay(this.value);});
+  num.addEventListener('change',function(){setDay(this.value);});
+  document.getElementById('prevDay').addEventListener('click',function(){setDay(day-1);});
+  document.getElementById('nextDay').addEventListener('click',function(){setDay(day+1);});
+  document.getElementById('todayBtn').addEventListener('click',function(){setDay(363);});
+  document.getElementById('firstBtn').addEventListener('click',function(){setDay(1);});
+  document.getElementById('lastBtn').addEventListener('click',function(){setDay(365);});
+
+  var rowsHTML='';
+  for(var i=0;i<LIST.length;i++){
+    var dt=dateFor(i+1);
+    rowsHTML+='<tr data-day="'+(i+1)+'"><td class="d">'+pad(i+1)+'</td><td class="dt">'+dt.label.replace(' 2026','')+'</td><td class="st">'+LIST[i]+'</td></tr>';
+  }
+  archiveBody.innerHTML=rowsHTML;
+  archiveBody.addEventListener('click',function(e){
+    var tr=e.target.closest('tr');
+    if(tr){setDay(parseInt(tr.getAttribute('data-day'),10));document.getElementById('year').scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+  searchBox.addEventListener('input',function(){
+    var q=this.value.trim().toLowerCase();
+    var rows=archiveBody.querySelectorAll('tr');
+    var shown=0;
+    for(var i=0;i<rows.length;i++){
+      var match=!q||rows[i].textContent.toLowerCase().indexOf(q)>=0;
+      rows[i].style.display=match?'':'none';
+      if(match){shown++;}
+    }
+    searchCount.textContent=shown+' of 365 days';
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

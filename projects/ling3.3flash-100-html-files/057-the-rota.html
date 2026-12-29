@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Rota — Train Driver Rostering Tool</title>
+<style>
+:root{--paper:#f0e9d8;--panel:#e6ddc8;--ink:#1a1a1a;--muted:#6e7b85;--rail:#2d4a6b;--amber:#c98a2d;--red:#c1443c;--line:#cfc4a6;--green:#4a6b3a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.6}
+.mono{font-family:'Courier New',Courier,monospace}
+a{color:var(--rail)}
+.masthead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:3px double var(--ink);background:var(--paper);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;background:var(--rail);color:var(--paper);flex:none}
+.brand h1{font-size:20px;line-height:1.1}
+.brand .tagline{font-size:11px;color:var(--muted);font-family:'Courier New',monospace;letter-spacing:.04em}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{font-family:'Courier New',monospace;font-size:12px;text-decoration:none;padding:6px 9px;border:1px solid transparent;color:var(--ink)}
+nav a:hover{border-color:var(--ink);background:var(--panel)}
+.hero{max-width:1180px;margin:0 auto;padding:40px 20px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.hero .rule{width:64px;height:4px;background:var(--amber);margin:0 0 16px}
+.hero h2{font-size:clamp(28px,4.6vw,46px);line-height:1.08;margin-bottom:14px}
+.hero p{color:#333;max-width:52ch;margin-bottom:18px}
+.cta{display:inline-block;font-family:'Courier New',monospace;font-size:13px;font-weight:bold;background:var(--rail);color:var(--paper);padding:12px 18px;text-decoration:none;border:2px solid var(--rail)}
+.cta:hover{background:var(--paper);color:var(--rail)}
+.hero svg{width:100%;height:auto;display:block}
+.glance{max-width:1180px;margin:0 auto 8px;padding:0 20px;display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.gcell{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--rail);padding:8px;text-align:center}
+.gcell .gd{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.1em;color:var(--muted)}
+.gcell .gn{font-family:'Courier New',monospace;font-size:18px;font-weight:bold;margin-top:2px}
+.gcell .gl{font-size:10px;color:var(--muted)}
+section{max-width:1180px;margin:0 auto;padding:36px 20px;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.sec-num{font-family:'Courier New',monospace;color:var(--amber);font-size:13px;font-weight:bold}
+section h3{font-size:25px}
+section .sub{color:var(--muted);font-size:14px;margin-bottom:20px;max-width:76ch}
+.warnstrip{background:#f0ddd9;border:1px solid var(--red);color:var(--red);padding:10px 12px;font-family:'Courier New',monospace;font-size:12px;margin-bottom:14px;display:none}
+.warnstrip.show{display:block}
+.okstrip{background:#e2e8dc;border:1px solid var(--green);color:var(--green);padding:10px 12px;font-family:'Courier New',monospace;font-size:12px;margin-bottom:14px;display:none}
+.okstrip.show{display:block}
+.rosterwrap{overflow-x:auto;border:1.5px solid var(--ink);background:#f8f3e3}
+.roster{display:grid;grid-template-columns:120px repeat(7,1fr);min-width:760px}
+.rh{background:var(--ink);color:var(--paper);font-family:'Courier New',monospace;font-size:11px;letter-spacing:.1em;padding:8px 6px;text-align:center;border-left:1px solid #333}
+.rh.driver{text-align:left;padding-left:10px}
+.rh.today{background:var(--amber);color:var(--ink)}
+.rd{background:var(--panel);font-family:'Courier New',monospace;font-size:11px;padding:8px 8px;border-bottom:1px solid #e0d7bd;border-left:1px solid #e0d7bd;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.rd .dn{font-weight:bold;font-size:12px}
+.rd .dr{font-size:9px;color:var(--muted)}
+.rd.over{background:#f5d9c8}
+.rcell{border-bottom:1px solid #e0d7bd;border-left:1px solid #e0d7bd;padding:4px;display:flex;flex-direction:column;gap:3px;min-height:64px}
+.rchip{font-family:'Courier New',monospace;font-size:10px;font-weight:bold;background:var(--rail);color:var(--paper);padding:2px 5px;display:flex;justify-content:space-between;align-items:center;gap:4px}
+.rchip.overlap{background:var(--red)}
+.rchip button{background:none;border:none;color:var(--paper);cursor:pointer;font-size:11px;line-height:1;padding:0 1px;font-family:'Courier New',monospace}
+.rchip button:hover{color:var(--amber)}
+.radd{font-family:'Courier New',monospace;font-size:9px;padding:2px;border:1px dashed #b8ab8a;background:transparent;color:var(--muted);width:100%}
+.radd:focus{outline:1px solid var(--rail)}
+.depot{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.depot p{color:#333;font-size:14px;margin-bottom:10px}
+.drivers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.dcard{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--rail);padding:12px}
+.dcard h4{font-size:15px}
+.dcard .dr{font-family:'Courier New',monospace;font-size:11px;color:var(--amber);font-weight:bold;margin:2px 0 6px}
+.dcard p{font-size:12px;color:var(--muted)}
+.dcard .dh{font-family:'Courier New',monospace;font-size:11px;margin-top:6px}
+.dcard .dh.over{color:var(--red);font-weight:bold}
+.tablewrap{overflow-x:auto;border:1.5px solid var(--ink);background:#f8f3e3}
+table{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-size:13px}
+thead th{background:var(--rail);color:var(--paper);text-align:left;padding:8px 10px;font-size:11px;letter-spacing:.08em}
+tbody td{padding:7px 10px;border-bottom:1px solid #e0d7bd}
+tbody tr:hover{background:var(--panel)}
+td.num,th.num{text-align:right;white-space:nowrap}
+.timeline{background:var(--panel);border:1.5px solid var(--ink);padding:16px}
+.tl-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.tl-head select{font-family:'Courier New',monospace;font-size:13px;padding:8px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink)}
+.tl-head .tlh{font-family:'Courier New',monospace;font-size:12px;color:var(--muted)}
+.timeline svg{width:100%;height:auto;display:block}
+.hbar{margin-top:12px}
+.hbar .hb-label{display:flex;justify-content:space-between;font-family:'Courier New',monospace;font-size:12px;margin-bottom:4px}
+.hbar .hb-track{height:16px;background:var(--paper);border:1px solid var(--ink);position:relative}
+.hbar .hb-fill{position:absolute;left:0;top:0;bottom:0;background:var(--rail)}
+.hbar .hb-fill.over{background:var(--red)}
+.hbar .hb-limit{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--amber)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.about p{color:#333;font-size:14px;margin-bottom:10px}
+footer{border-top:3px double var(--ink);margin-top:40px;padding:24px 20px 40px;max-width:1180px;margin-left:auto;margin-right:auto;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer .colophon{font-family:'Courier New',monospace;font-size:11px}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.depot{grid-template-columns:1fr}.drivers{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}}
+@media (max-width:560px){table{font-size:11px}thead th,tbody td{padding:5px 6px}section{padding:28px 14px}.hero{padding:28px 14px}.glance{padding:0 14px;gap:4px}.gcell{padding:5px}.gcell .gn{font-size:14px}.drivers{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brand">
+    <div class="brand-mark">
+      <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><rect x="3" y="4" width="16" height="10" rx="2" fill="#f0e9d8"/><rect x="6" y="7" width="4" height="4" fill="#2d4a6b"/><rect x="12" y="7" width="4" height="4" fill="#2d4a6b"/><circle cx="7" cy="16" r="2" fill="#f0e9d8"/><circle cx="15" cy="16" r="2" fill="#f0e9d8"/><rect x="20" y="2" width="2" height="14" fill="#c98a2d"/><circle cx="21" cy="2" r="2" fill="#c1443c"/></svg>
+    </div>
+    <div>
+      <h1>The Rota</h1>
+      <div class="tagline">Train driver rostering · Greyfriars Depot · Est. 1911</div>
+    </div>
+  </div>
+  <nav>
+    <a href="#depot">The Depot</a>
+    <a href="#roster">The Roster</a>
+    <a href="#runs">The Runs</a>
+    <a href="#hours">The Hours</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="rule"></div>
+    <h2>The depot, the runs, the hours.</h2>
+    <p>The Rota is the week board for Greyfriars Depot: six drivers, twelve runs, seven days. Click a cell to add a run; click a chip to remove it. The timeline below draws the hours, and the warnings draw themselves.</p>
+    <a class="cta" href="#roster">Build the roster</a>
+  </div>
+  <svg viewBox="0 0 480 300" role="img" aria-label="A train silhouette with a signal">
+    <rect x="0" y="0" width="480" height="300" fill="#f0e9d8"/>
+    <line x1="20" y1="250" x2="460" y2="250" stroke="#1a1a1a" stroke-width="3"/>
+    <line x1="20" y1="262" x2="460" y2="262" stroke="#6e7b85" stroke-width="2"/>
+    <g stroke="#1a1a1a" stroke-width="2">
+      <line x1="40" y1="250" x2="30" y2="272"/><line x1="90" y1="250" x2="80" y2="272"/><line x1="140" y1="250" x2="130" y2="272"/><line x1="190" y1="250" x2="180" y2="272"/><line x1="240" y1="250" x2="230" y2="272"/><line x1="290" y1="250" x2="280" y2="272"/><line x1="340" y1="250" x2="330" y2="272"/><line x1="390" y1="250" x2="380" y2="272"/><line x1="440" y1="250" x2="430" y2="272"/>
+    </g>
+    <g>
+      <rect x="60" y="150" width="240" height="80" rx="6" fill="#2d4a6b" stroke="#1a1a1a" stroke-width="2.5"/>
+      <rect x="80" y="166" width="34" height="26" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="1.5"/>
+      <rect x="126" y="166" width="34" height="26" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="1.5"/>
+      <rect x="172" y="166" width="34" height="26" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="1.5"/>
+      <rect x="218" y="166" width="34" height="26" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="1.5"/>
+      <rect x="270" y="160" width="22" height="60" fill="#1a1a1a"/>
+      <rect x="60" y="216" width="240" height="14" fill="#1a1a1a"/>
+      <circle cx="100" cy="238" r="12" fill="#1a1a1a"/><circle cx="100" cy="238" r="5" fill="#f0e9d8"/>
+      <circle cx="180" cy="238" r="12" fill="#1a1a1a"/><circle cx="180" cy="238" r="5" fill="#f0e9d8"/>
+      <circle cx="260" cy="238" r="12" fill="#1a1a1a"/><circle cx="260" cy="238" r="5" fill="#f0e9d8"/>
+      <rect x="76" y="138" width="16" height="12" fill="#1a1a1a"/>
+      <path d="M84 138 Q78 120 88 108 Q98 96 92 82" fill="none" stroke="#6e7b85" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g>
+      <rect x="360" y="120" width="8" height="130" fill="#1a1a1a"/>
+      <rect x="344" y="96" width="40" height="56" rx="4" fill="#1a1a1a"/>
+      <circle cx="364" cy="112" r="9" fill="#c1443c"/>
+      <circle cx="364" cy="136" r="9" fill="#4a6b3a"/>
+      <rect x="336" y="244" width="56" height="8" fill="#1a1a1a"/>
+    </g>
+    <text x="240" y="288" text-anchor="middle" font-family="Courier New, monospace" font-size="11" fill="#6e7b85">Greyfriars Depot · 06:10 departure · signal at danger until the roster is posted</text>
+  </svg>
+</div>
+
+<div class="glance" id="glance"></div>
+
+<section id="depot">
+  <div class="sec-head"><span class="sec-num">01</span><h3>The Depot</h3></div>
+  <p class="sub">The shed, the drivers, and the rules of the footplate. Six drivers, twelve runs, one kettle.</p>
+  <div class="depot">
+    <div>
+      <p>Greyfriars Depot opened in 1911 with two sheds and a water column. The second shed is now the roster office; the water column is still in use, which says something about the trains and something about the office.</p>
+      <p>Drivers are rostered by the week, runs by the diagram. A run is a fixed time, a fixed mileage, and a fixed crew — one driver, one fireman where the diagram asks for it. The roster builder below is the whole of the law.</p>
+      <p>The depot closes on Sundays. The kettle does not.</p>
+    </div>
+    <div class="drivers" id="driverCards"></div>
+  </div>
+</section>
+
+<section id="roster">
+  <div class="sec-head"><span class="sec-num">02</span><h3>The Roster</h3></div>
+  <p class="sub">Six drivers by seven days. Add a run from the dropdown in any cell; remove one by clicking the × on its chip. Overlaps, double-assigned runs, and weeks over 48 hours are flagged below the board.</p>
+  <div class="warnstrip" id="warnStrip"></div>
+  <div class="okstrip" id="okStrip"></div>
+  <div class="rosterwrap">
+    <div class="roster" id="rosterGrid"></div>
+  </div>
+</section>
+
+<section id="runs">
+  <div class="sec-head"><span class="sec-num">03</span><h3>The Runs</h3></div>
+  <p class="sub">Twelve runs on the diagram, Monday to Saturday. Miles are route miles; times are platform to platform.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Run</th><th>Service</th><th class="num">Start</th><th class="num">End</th><th class="num">Miles</th><th class="num">Hours</th><th>Days</th></tr></thead>
+      <tbody id="runsBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="hours">
+  <div class="sec-head"><span class="sec-num">04</span><h3>The Hours</h3></div>
+  <p class="sub">One driver's week, drawn to scale from 06:00 to 24:00. Red bars are overlaps. The bar below is the week against the 48-hour limit.</p>
+  <div class="timeline">
+    <div class="tl-head">
+      <select id="tlDriver"></select>
+      <div class="tlh" id="tlMeta">—</div>
+    </div>
+    <div id="tlChart"></div>
+    <div class="hbar">
+      <div class="hb-label"><span>Weekly hours</span><span id="hbText">—</span></div>
+      <div class="hb-track"><div class="hb-fill" id="hbFill"></div><div class="hb-limit" style="left:80%"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="sec-head"><span class="sec-num">05</span><h3>About</h3></div>
+  <p class="sub">The depot, the union, and the hours. Short version: the roster is the law, the law is the roster.</p>
+  <div class="about">
+    <div>
+      <p>The Rota has been kept at Greyfriars Depot since 1911, first in a ledger with a broken spine, now in a browser. The runs have changed — the Night Freight is newer than the water column — but the shape of the week has not: six days, twelve runs, one day for the depot to rest.</p>
+      <p>The union rules are printed on the shed wall: no more than 48 hours in the week, no overlapping runs, no run without a driver, and no driver without a run. The roster builder enforces the first three; the fourth is between the driver and the kettle.</p>
+    </div>
+    <div class="hours" style="background:var(--panel);border:1.5px solid var(--ink);padding:16px;font-family:'Courier New',monospace;font-size:13px;line-height:2">
+      <b style="color:var(--rail)">GREYFRIARS DEPOT</b><br>
+      2 Shed Lane, Greyfriars Road<br>
+      Ashbury AB1 4QD<br><br>
+      Mon–Sat &nbsp;05:30–23:30<br>
+      Sun &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;closed — depot rests<br><br>
+      Roster office: 01234 555 061<br>
+      Footplate: 01234 555 062
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <strong>The Rota</strong> · 2 Shed Lane, Greyfriars Road, Ashbury AB1 4QD<br>
+    Roster office: 01234 555 061 · Week of 28 Dec 2026 – 3 Jan 2027
+  </div>
+  <div class="colophon">Set in Georgia and Courier New · Timeline drawn in SVG · © 2026 Greyfriars Depot</div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+var RUNS=[
+ {n:'R1',name:'Northfield via Ashbury',start:'06:10',end:'09:40',mi:48},
+ {n:'R2',name:'Docks Shuttle',start:'07:05',end:'10:20',mi:31},
+ {n:'R3',name:'Cross-town Circular',start:'08:30',end:'12:10',mi:55},
+ {n:'R4',name:'Uplands Express',start:'09:00',end:'13:30',mi:72},
+ {n:'R5',name:'Southbank Local',start:'10:15',end:'14:00',mi:39},
+ {n:'R6',name:'Airport Link',start:'11:45',end:'15:20',mi:61},
+ {n:'R7',name:'Northfield via Ashbury',start:'13:00',end:'16:40',mi:48},
+ {n:'R8',name:'Docks Shuttle',start:'14:10',end:'18:00',mi:31},
+ {n:'R9',name:'Cross-town Circular',start:'15:30',end:'19:10',mi:55},
+ {n:'R10',name:'Uplands Express',start:'16:45',end:'20:30',mi:72},
+ {n:'R11',name:'Southbank Local',start:'18:00',end:'21:40',mi:39},
+ {n:'R12',name:'Night Freight',start:'19:20',end:'23:05',mi:66}
+];
+var DRIVERS=[
+ {name:'M. Okafor',role:'Motors',note:'Footplate since 1998. Knows the Uplands gradient by sound.'},
+ {name:'J. Park',role:'Outer',note:'Docks Shuttle regular. The ferry master waits for her, not the other way round.'},
+ {name:'A. Byrne',role:'Motors',note:'Night Freight on Fridays. Keeps a thermos and a paper timetable.'},
+ {name:'R. Dunlop',role:'Outer',note:'Cross-town Circular. Forty-five years on the footplate, no overlaps.'},
+ {name:'T. Osei',role:'Freight',note:'Airport Link and the Night Freight. Signs the roster in pencil, like the old book.'},
+ {name:'P. Lindqvist',role:'Outer',note:'Relief on the outer roads. Reads the diagram like a timetable, not a suggestion.'}
+];
+var roster=[];
+(function seed(){
+  var P=[
+    [[0,6],[1,7],[2,8],[3,9],[4,10],[5,11]],
+    [[5,9],[1,8],[2,10],[3,11],[4,7],[0,6]],
+    [[0,8],[1,9],[2,6],[3,11],[4,7],[5,10]],
+    [[0,6],[1,9],[2,10],[3,7],[4,11],[5,8]],
+    [[0,10],[1,11],[2,6],[3,7],[4,8],[5,9]],
+    [[0],[1],[2],[3],[4],[5]],
+    [[],[],[],[],[],[]]
+  ];
+  for(var d=0;d<7;d++){
+    var col=[];
+    for(var v=0;v<6;v++){col.push(P[d][v].slice());}
+    roster.push(col);
+  }
+})();
+var tlSel=0;
+function $(id){return document.getElementById(id);}
+function pad(n){return String(n).padStart(2,'0');}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function t2h(s){var p=s.split(':');return parseInt(p[0],10)+parseInt(p[1],10)/60;}
+function dur(r){return t2h(r.end)-t2h(r.start);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function driverHours(v){var t=0;for(var d=0;d<7;d++)roster[d][v].forEach(function(r){t+=dur(RUNS[r]);});return t;}
+function overlaps(v,d){
+  var rs=roster[d][v],out=[];
+  for(var i=0;i<rs.length;i++)for(var j=i+1;j<rs.length;j++){
+    var a=RUNS[rs[i]],b=RUNS[rs[j]];
+    if(t2h(a.start)<t2h(b.end)&&t2h(b.start)<t2h(a.end))out.push([a,b]);
+  }
+  return out;
+}
+function doubleAssigned(d){
+  var seen={},out=[];
+  for(var v=0;v<6;v++)roster[d][v].forEach(function(r){if(seen[r]!==undefined)out.push(r);else seen[r]=v;});
+  return out;
+}
+function allWarnings(){
+  var w=[];
+  for(var d=0;d<7;d++){
+    for(var v=0;v<6;v++){
+      overlaps(v,d).forEach(function(p){w.push('Overlap — '+DRIVERS[v].name+' on '+p[0].n+' ('+p[0].start+'–'+p[0].end+') and '+p[1].n+' ('+p[1].start+'–'+p[1].end+'), '+DAYS[d]);});
+    }
+    doubleAssigned(d).forEach(function(r){w.push(RUNS[r].n+' '+RUNS[r].name+' is assigned to two drivers on '+DAYS[d]+' — a run takes one crew.');});
+  }
+  for(var v2=0;v2<6;v2++){var h=driverHours(v2);if(h>48)w.push(DRIVERS[v2].name+' is at '+h.toFixed(1)+' h this week — over the 48-hour limit.');}
+  return w;
+}
+function renderGlance(){
+  var p=$('glance');p.innerHTML='';
+  var now=new Date(),todayIdx=(now.getDay()+6)%7;
+  DAYS.forEach(function(d,i){
+    var n=0;for(var v=0;v<6;v++)n+=roster[i][v].length;
+    var c=document.createElement('div');c.className='gcell';
+    c.innerHTML='<div class="gd">'+d.toUpperCase()+'</div><div class="gn">'+n+'</div><div class="gl">runs'+(i===todayIdx?' · today':'')+'</div>';
+    p.appendChild(c);
+  });
+}
+function renderRoster(){
+  var p=$('rosterGrid');p.innerHTML='';
+  var now=new Date(),todayIdx=(now.getDay()+6)%7;
+  var corner=document.createElement('div');corner.className='rh driver';corner.textContent='DRIVER';p.appendChild(corner);
+  DAYS.forEach(function(d,i){var el=document.createElement('div');el.className='rh'+(i===todayIdx?' today':'');el.textContent=d.toUpperCase();p.appendChild(el);});
+  for(var v=0;v<6;v++){
+    (function(v){
+      var h=driverHours(v),over=h>48;
+      var rd=document.createElement('div');rd.className='rd'+(over?' over':'');
+      rd.innerHTML='<div class="dn">'+esc(DRIVERS[v].name)+'</div><div class="dr">'+DRIVERS[v].role+' · '+h.toFixed(1)+' h'+(over?' ⚠':'')+'</div>';
+      p.appendChild(rd);
+      for(var d=0;d<7;d++){
+        (function(d){
+          var cell=document.createElement('div');cell.className='rcell';
+          var ov=overlaps(v,d);
+          roster[d][v].forEach(function(r){
+            var isOv=ov.some(function(p){return p[0].n===RUNS[r].n||p[1].n===RUNS[r].n;});
+            var chip=document.createElement('div');chip.className='rchip'+(isOv?' overlap':'');
+            chip.innerHTML='<span>'+RUNS[r].n+'</span>';
+            var x=document.createElement('button');x.textContent='×';x.setAttribute('aria-label','Remove '+RUNS[r].n);
+            x.addEventListener('click',function(){roster[d][v]=roster[d][v].filter(function(q){return q!==r;});renderAll();});
+            chip.appendChild(x);cell.appendChild(chip);
+          });
+          var sel=document.createElement('select');sel.className='radd';
+          sel.innerHTML='<option value="">+ add run</option>'+RUNS.map(function(r,i){return '<option value="'+i+'">'+r.n+' '+r.start+'</option>';}).join('');
+          sel.addEventListener('change',function(){
+            var r=parseInt(sel.value,10);
+            if(!isNaN(r)){roster[d][v].push(r);renderAll();}
+            sel.value='';
+          });
+          cell.appendChild(sel);
+          p.appendChild(cell);
+        })(d);
+      }
+    })(v);
+  }
+}
+function renderWarnings(){
+  var w=allWarnings(),ws=$('warnStrip'),os=$('okStrip');
+  if(w.length){ws.innerHTML=w.map(esc).join('<br>');ws.className='warnstrip show';os.className='okstrip';}
+  else{ws.className='warnstrip';os.textContent='No warnings — no overlaps, no double-assigned runs, no week over 48 hours.';os.className='okstrip show';}
+}
+function renderDrivers(){
+  var p=$('driverCards');p.innerHTML='';
+  DRIVERS.forEach(function(dr,v){
+    var h=driverHours(v),runs=0;for(var d=0;d<7;d++)runs+=roster[d][v].length;
+    var c=document.createElement('div');c.className='dcard';
+    c.innerHTML='<h4>'+esc(dr.name)+'</h4><div class="dr">'+dr.role.toUpperCase()+'</div><p>'+esc(dr.note)+'</p><div class="dh'+(h>48?' over':'')+'">'+h.toFixed(1)+' h · '+runs+' runs this week</div>';
+    p.appendChild(c);
+  });
+}
+function renderRuns(){
+  var html='';
+  RUNS.forEach(function(r){
+    html+='<tr><td><b>'+r.n+'</b></td><td>'+esc(r.name)+'</td><td class="num">'+r.start+'</td><td class="num">'+r.end+'</td><td class="num">'+r.mi+'</td><td class="num">'+dur(r).toFixed(2)+'</td><td>Mon–Sat</td></tr>';
+  });
+  $('runsBody').innerHTML=html;
+}
+function renderTimeline(){
+  var v=tlSel,W=900,H=330,L=64,R=20,T=34,rowH=36;
+  var pw=W-L-R;
+  function X(t){return L+(t-6)/18*pw;}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Week timeline for '+esc(DRIVERS[v].name)+'">';
+  s+='<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#f8f3e3"/>';
+  var h;
+  for(h=6;h<=24;h+=2){
+    var gx=X(h);
+    s+='<line x1="'+gx+'" y1="'+T+'" x2="'+gx+'" y2="'+(T+7*rowH)+'" stroke="#e0d7bd" stroke-width="1"/>';
+    s+='<text x="'+gx+'" y="'+(T-10)+'" text-anchor="middle" font-family="Courier New, monospace" font-size="11" fill="#6e7b85">'+pad(h)+':00</text>';
+  }
+  var d,ov;
+  for(d=0;d<7;d++){
+    var y=T+d*rowH;
+    s+='<text x="'+(L-8)+'" y="'+(y+rowH/2+4)+'" text-anchor="end" font-family="Courier New, monospace" font-size="12" font-weight="bold" fill="#1a1a1a">'+DAYS[d]+'</text>';
+    s+='<line x1="'+L+'" y1="'+(y+rowH)+'" x2="'+(W-R)+'" y2="'+(y+rowH)+'" stroke="#e0d7bd" stroke-width="1"/>';
+    ov=overlaps(v,d);
+    roster[d][v].forEach(function(r){
+      var run=RUNS[r];
+      var isOv=ov.some(function(p){return p[0].n===run.n||p[1].n===run.n;});
+      var x0=X(t2h(run.start)),x1=X(t2h(run.end));
+      s+='<rect x="'+x0.toFixed(1)+'" y="'+(y+7)+'" width="'+Math.max(3,x1-x0).toFixed(1)+'" height="'+(rowH-14)+'" fill="'+(isOv?'#c1443c':'#2d4a6b')+'" stroke="#1a1a1a" stroke-width="1"/>';
+      s+='<text x="'+((x0+x1)/2).toFixed(1)+'" y="'+(y+rowH/2+4)+'" text-anchor="middle" font-family="Courier New, monospace" font-size="10" font-weight="bold" fill="#f0e9d8">'+run.n+'</text>';
+    });
+  }
+  s+='</svg>';
+  $('tlChart').innerHTML=s;
+  var hrs=driverHours(v),over=hrs>48;
+  $('hbText').textContent=hrs.toFixed(1)+' h / 48 h'+(over?' — OVER':'')+' · '+roster.reduce(function(a,col){return a+col[v].length;},0)+' runs';
+  var fill=$('hbFill');
+  fill.style.width=Math.min(100,hrs/60*100)+'%';
+  fill.className='hb-fill'+(over?' over':'');
+  $('tlMeta').textContent=DRIVERS[v].name+' · '+DRIVERS[v].role+' · week of 28 Dec 2026';
+}
+function renderAll(){renderGlance();renderRoster();renderWarnings();renderDrivers();renderTimeline();}
+function init(){
+  var sel=$('tlDriver');
+  DRIVERS.forEach(function(dr,i){var o=document.createElement('option');o.value=i;o.textContent=dr.name;sel.appendChild(o);});
+  sel.addEventListener('change',function(){tlSel=parseInt(sel.value,10);renderTimeline();});
+  renderRuns();renderAll();
+}
+init();
+})();
+</script>
+</body>
+</html>

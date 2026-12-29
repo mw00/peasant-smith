@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Brine Tank — Pickles &amp; Preserves, Berlin-Kreuzberg</title>
+<style>
+:root{
+  --base:#4a6b3a; --panel:#5a7d48; --panel2:#648750; --deep:#3a5530; --line:#3d5a2f;
+  --ink:#dce8d8; --muted:#a8b8a0; --accent:#f2ecd9; --chili:#c1443c; --kraft:#c9b896; --dark:#2b3a22;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--base); color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif;
+  line-height:1.7; overflow-x:clip; overflow-wrap:break-word;
+}
+svg{display:block;max-width:100%;height:auto}
+svg text{font-family:'Courier New',Courier,monospace}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+a{color:var(--accent)}
+.masthead{border-bottom:1px solid var(--line);background:var(--base);position:sticky;top:0;z-index:50}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;padding-top:14px;padding-bottom:12px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:1.35rem;font-weight:bold;text-decoration:none;color:var(--ink);letter-spacing:.3px}
+.brand span{color:var(--accent)}
+.brandMark{width:22px;height:28px;flex:none}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto}
+nav a{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--muted);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+.hero{padding:64px 0 0;border-bottom:1px solid var(--line)}
+.kicker{font-family:'Courier New',Courier,monospace;font-size:.76rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;font-weight:normal;letter-spacing:-.5px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero .sub{margin-top:20px;max-width:52ch;color:var(--muted);font-size:1.05rem}
+.hero .cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font-family:'Courier New',Courier,monospace;font-size:.88rem;background:var(--accent);color:var(--dark);border:1px solid var(--accent);padding:12px 22px;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn:hover{background:#fffdf4}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--kraft)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.windowFig{margin-top:44px}
+.windowFig svg{width:100%;border:1px solid var(--line);border-radius:3px}
+.cap{font-family:'Courier New',Courier,monospace;font-size:.74rem;color:var(--muted);text-align:center;margin:12px 0 34px}
+section{padding:78px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:normal;line-height:1.15;margin-bottom:14px}
+h2 .no{display:block;font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--accent);opacity:.9;margin-bottom:8px}
+.lede{color:var(--muted);max-width:64ch;margin-bottom:32px}
+.jarGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:18px}
+.jarCard{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:16px;display:flex;flex-direction:column;gap:8px;transition:transform .18s ease,border-color .18s ease}
+.jarCard:hover{transform:translateY(-3px);border-color:var(--kraft)}
+.jarFig{background:var(--deep);border:1px solid var(--line);border-radius:2px;padding:12px 10px 6px}
+.jarFig svg{margin:0 auto;width:auto;max-width:150px}
+.jarHead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.jarNo{font-family:'Courier New',Courier,monospace;font-size:.7rem;color:var(--muted)}
+.price{font-family:'Courier New',Courier,monospace;font-size:.95rem;color:var(--accent);font-weight:bold}
+.jarCard h3{font-size:1.05rem;font-weight:normal;line-height:1.25}
+.combo{font-family:'Courier New',Courier,monospace;font-size:.7rem;color:var(--muted);line-height:1.5}
+.note{font-size:.86rem;color:var(--muted);flex:1}
+.jarFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px dashed var(--line);padding-top:8px}
+.days{font-family:'Courier New',Courier,monospace;font-size:.7rem;color:var(--muted)}
+.tag{font-family:'Courier New',Courier,monospace;font-size:.62rem;padding:2px 7px;border:1px solid var(--kraft);color:var(--accent);border-radius:2px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+.tag.flight{background:var(--chili);border-color:var(--chili);color:var(--accent)}
+.shelfNote{margin-top:26px;font-family:'Courier New',Courier,monospace;font-size:.78rem;color:var(--muted)}
+.barGrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.flightCard{background:var(--accent);color:var(--dark);border:1px solid var(--kraft);border-radius:3px;padding:26px;position:relative}
+.stamp{position:absolute;top:16px;right:16px;border:2px solid var(--chili);color:var(--chili);font-family:'Courier New',Courier,monospace;font-size:.68rem;padding:4px 8px;transform:rotate(5deg);border-radius:2px;text-transform:uppercase;letter-spacing:.5px}
+.flightCard h3{font-size:1.5rem;font-weight:normal;margin-bottom:6px}
+.flightSub{font-family:'Courier New',Courier,monospace;font-size:.76rem;color:#6b5a3a;margin-bottom:16px}
+.flightList{list-style:none;margin-bottom:16px}
+.flightList li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed #c9b896;font-size:.95rem}
+.flightList .fno{font-family:'Courier New',Courier,monospace;font-size:.72rem;color:#6b5a3a}
+.flightNote{font-size:.9rem;color:#4a3a22;font-style:italic;margin-bottom:18px}
+.paddleFig svg{width:100%}
+.barSide h4{font-size:1.05rem;font-weight:normal;margin:0 0 10px;color:var(--accent)}
+.barSide p{font-size:.94rem;color:var(--muted);max-width:56ch;margin-bottom:20px}
+.menuList{list-style:none;margin:6px 0 22px}
+.menuList li{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.94rem}
+.menuList .dots{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-4px)}
+.menuList .price{font-family:'Courier New',Courier,monospace;font-size:.85rem;color:var(--accent)}
+.hoursBox{background:var(--deep);border:1px solid var(--line);border-radius:3px;padding:16px 18px;font-family:'Courier New',Courier,monospace;font-size:.78rem;color:var(--muted);line-height:1.9}
+.hoursBox b{color:var(--ink)}
+.wsGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.wsCard{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.wsTop{display:flex;justify-content:space-between;align-items:baseline}
+.wsNo{font-family:'Courier New',Courier,monospace;font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.wsPrice{font-family:'Courier New',Courier,monospace;font-size:1.1rem;color:var(--accent);font-weight:bold}
+.wsCard h3{font-size:1.2rem;font-weight:normal}
+.wsMeta{font-family:'Courier New',Courier,monospace;font-size:.74rem;color:var(--accent);opacity:.9;line-height:1.6}
+.wsCard p{font-size:.9rem;color:var(--muted);flex:1}
+.wsNote{margin-top:24px;font-family:'Courier New',Courier,monospace;font-size:.78rem;color:var(--muted)}
+.buildGrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.buildControls{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:24px}
+.field{margin-bottom:22px}
+.lbl{display:block;font-family:'Courier New',Courier,monospace;font-size:.74rem;color:var(--accent);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
+.lblNote{color:var(--muted);text-transform:none;letter-spacing:0}
+.optRow{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--deep);padding:8px 12px;border-radius:2px;cursor:pointer;font-family:'Courier New',Courier,monospace;font-size:.78rem;color:var(--muted);user-select:none;transition:border-color .15s,color .15s,background .15s}
+.opt:hover{border-color:var(--kraft)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt.sel{border-color:var(--accent);color:var(--ink);background:var(--panel2)}
+.sw{width:14px;height:14px;border-radius:50%;background:var(--c,#888);border:1px solid rgba(0,0,0,.35);flex:none}
+.sw.sq{border-radius:2px}
+.hint{font-family:'Courier New',Courier,monospace;font-size:.7rem;color:var(--muted);margin-top:8px;font-style:italic}
+.hint.warn{color:var(--accent)}
+.buildSummary{border-top:1px dashed var(--line);padding-top:18px;margin-top:4px}
+.buildName{font-size:1.5rem;line-height:1.2;font-weight:normal;color:var(--ink)}
+.buildSub{font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--muted);margin-top:6px}
+.buildPreview{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.previewFig{background:var(--deep);border:1px solid var(--line);border-radius:2px;padding:20px;display:flex;justify-content:center}
+.previewFig svg{width:min(240px,64vw)}
+.buildFacts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.buildFacts div{background:var(--deep);padding:10px 12px}
+.buildFacts dt{font-family:'Courier New',Courier,monospace;font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.buildFacts dd{font-family:'Courier New',Courier,monospace;font-size:.85rem;color:var(--ink)}
+.buildNote{font-size:.9rem;color:var(--muted);font-style:italic;min-height:3.2em}
+.confirm{display:none;background:var(--deep);border:1px solid var(--accent);border-radius:3px;padding:16px}
+.confirm.show{display:block}
+.confirm h4{color:var(--accent);font-weight:normal;margin-bottom:6px}
+.confirm .ref{font-family:'Courier New',Courier,monospace;font-size:1.1rem;color:var(--ink);margin-bottom:6px}
+.confirm p{font-size:.85rem;color:var(--muted)}
+footer{padding:46px 0 56px;font-size:.86rem;color:var(--muted)}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:26px}
+footer h4{color:var(--accent);font-weight:normal;margin-bottom:10px;font-size:.95rem}
+footer p{margin-bottom:10px;line-height:1.8}
+.colophon{font-family:'Courier New',Courier,monospace;font-size:.72rem;line-height:1.9}
+@media (max-width:900px){
+  .barGrid,.buildGrid{grid-template-columns:1fr}
+  .wsGrid{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr 1fr}
+  .buildFacts{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  section{padding:56px 0}
+  .hero{padding-top:44px}
+  footer .wrap{grid-template-columns:1fr}
+  .stamp{position:static;display:inline-block;margin-bottom:12px;transform:rotate(-2deg)}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg class="brandMark" viewBox="0 0 24 30" aria-hidden="true"><rect x="7" y="1" width="10" height="4" rx="1" fill="#b8a06a"/><rect x="5" y="6" width="14" height="22" rx="3" fill="none" stroke="#f2ecd9" stroke-width="1.4"/><rect x="7" y="12" width="10" height="14" fill="#c1443c" opacity="0.85"/><rect x="8" y="15" width="8" height="7" fill="#f2ecd9"/></svg>
+      The Brine <span>Tank</span>
+    </a>
+    <nav>
+      <a href="#shelf">The Shelf</a>
+      <a href="#bar">The Bar</a>
+      <a href="#workshops">Workshops</a>
+      <a href="#build">Build-a-Jar</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="kicker">Oranienstraße 142 · Kreuzberg 36 · est. 2019</p>
+    <h1>Twelve jars. One window.<br><em>No shortcuts.</em></h1>
+    <p class="sub">A pickle and preserve bar on Oranienstraße. We ferment in the window, pour five-jar flights at the counter, and teach the whole stubborn craft on Tuesday evenings.</p>
+    <div class="cta">
+      <a class="btn" href="#build">Build a jar</a>
+      <a class="btn ghost" href="#shelf">See the shelf</a>
+    </div>
+    <div class="windowFig" id="windowFig"></div>
+    <p class="cap">The window on Oranienstraße, drawn from memory. Fourteen vessels; twelve for sale; one crock that never empties.</p>
+  </div>
+</section>
+
+<section id="shelf">
+  <div class="wrap">
+    <h2><span class="no">No. 01 — The Shelf</span>Twelve jars, one rule</h2>
+    <p class="lede">Every jar on the shelf is 2% salt unless the vegetable argues otherwise. Batch sizes are small and honest; when a jar is gone, it is gone until the next batch is ready.</p>
+    <div class="jarGrid" id="shelfGrid"></div>
+    <p class="shelfNote">Prices include the jar. Bring it back for €1 off the next one — the shelf is a loan, not a sale.</p>
+  </div>
+</section>
+
+<section id="bar">
+  <div class="wrap">
+    <h2><span class="no">No. 02 — The Bar</span>The counter flight</h2>
+    <p class="lede">Five jars, €9, a slice of dark rye and a knob of cultured butter. The bar seats fourteen; the window seats whoever the weather allows.</p>
+    <div class="barGrid">
+      <div class="flightCard">
+        <div class="stamp">€9 · five jars</div>
+        <h3>The Counter Flight</h3>
+        <div class="flightSub">Tuesday's flight — it changes when the batches do</div>
+        <ul class="flightList">
+          <li><span>Dill Cucumber <span class="fno">BT-01</span></span><span class="fno">salt · dill</span></li>
+          <li><span>Chili Cabbage <span class="fno">BT-04</span></span><span class="fno">salt · chili</span></li>
+          <li><span>Whey Bean <span class="fno">BT-05</span></span><span class="fno">whey · dill</span></li>
+          <li><span>Chili Dill Cucumber <span class="fno">BT-08</span></span><span class="fno">vinegar · 2 spice</span></li>
+          <li><span>Three-Spice Bean <span class="fno">BT-11</span></span><span class="fno">salt · 3 spice</span></li>
+        </ul>
+        <p class="flightNote">Plus a small glass of the brine from whichever jar the bar feels like that night. Do not knock it back like a shot — sip it like a soup.</p>
+        <div class="paddleFig" id="paddleFig"></div>
+      </div>
+      <div class="barSide">
+        <h4>A note on the brine</h4>
+        <p>Every jar on the shelf is 2% salt unless the vegetable argues otherwise. Beets take salt like a sponge; cabbage makes its own brine if you let it; carrots want vinegar because they are sweet and sugar is a trap. We taste every batch on day one, day seven, and the day it is ready. When it is ready, it is ready.</p>
+        <h4>From the bar</h4>
+        <ul class="menuList">
+          <li><span>Dark rye, cultured butter</span><span class="dots"></span><span class="price">€3</span></li>
+          <li><span>Smoked trout on rye, dill</span><span class="dots"></span><span class="price">€7</span></li>
+          <li><span>Beet hummus, warm flatbread</span><span class="dots"></span><span class="price">€6</span></li>
+          <li><span>A pickle back — any jar, chased with a shot of house schnapps</span><span class="dots"></span><span class="price">€8</span></li>
+        </ul>
+        <div class="hoursBox">
+          <b>Bar hours</b><br>
+          Tue–Fri 17:00–23:00<br>
+          Sat–Sun 12:00–23:00<br>
+          Monday closed — the tanks rest
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="workshops">
+  <div class="wrap">
+    <h2><span class="no">No. 03 — Workshops</span>Learn the waiting</h2>
+    <p class="lede">Three classes, one kitchen, no certificates. Every workshop ends at the counter with a flight and a jar you made yourself.</p>
+    <div class="wsGrid">
+      <article class="wsCard">
+        <div class="wsTop"><span class="wsNo">Class 01</span><span class="wsPrice">€65</span></div>
+        <h3>Salt &amp; Time</h3>
+        <div class="wsMeta">Sat 16 Jan 2027 · 11:00–14:00<br>12 seats · beginner</div>
+        <p>One vegetable, one salt, three hours. You leave with two jars, a 2% saline reflex, and opinions about dill.</p>
+      </article>
+      <article class="wsCard">
+        <div class="wsTop"><span class="wsNo">Class 02</span><span class="wsPrice">€85</span></div>
+        <h3>Whey &amp; Wild</h3>
+        <div class="wsMeta">Sun 21 Feb 2027 · 11:00–15:00<br>10 seats · intermediate</div>
+        <p>Whey ferments, wild yeast, and the difference between sour and gone. Bring a jar to feed; we provide the rest.</p>
+      </article>
+      <article class="wsCard">
+        <div class="wsTop"><span class="wsNo">Class 03</span><span class="wsPrice">€240</span></div>
+        <h3>The Full Tank</h3>
+        <div class="wsMeta">Four Tuesdays from 6 Apr 2027<br>18:30–21:00 · 8 seats</div>
+        <p>Cucumber, cabbage, root, and bean across four evenings. You keep a fermentation log and a crock of your own.</p>
+      </article>
+    </div>
+    <p class="wsNote">Book by phone or at the counter: +49 30 555 0184. Every class ends with a flight. Aprons are provided; opinions are not.</p>
+  </div>
+</section>
+
+<section id="build">
+  <div class="wrap">
+    <h2><span class="no">No. 04 — Build-a-Jar</span>The thirteenth jar</h2>
+    <p class="lede">The shelf holds twelve. Yours would be the thirteenth: pick a vegetable, a brine, and up to two spices, and the jar draws itself while you choose. €4.50 base, €0.50 per spice, jar included.</p>
+    <div class="buildGrid">
+      <div class="buildControls">
+        <div class="field">
+          <span class="lbl">01 — Vegetable</span>
+          <div class="optRow" id="vegRow">
+            <label class="opt"><input type="radio" name="veg" value="cucumber" checked><span class="sw" style="--c:#6f8f3f"></span>Cucumber</label>
+            <label class="opt"><input type="radio" name="veg" value="cabbage"><span class="sw" style="--c:#9a4a5a"></span>Cabbage</label>
+            <label class="opt"><input type="radio" name="veg" value="carrot"><span class="sw" style="--c:#d9822b"></span>Carrot</label>
+            <label class="opt"><input type="radio" name="veg" value="beet"><span class="sw" style="--c:#7a2533"></span>Beet</label>
+            <label class="opt"><input type="radio" name="veg" value="bean"><span class="sw" style="--c:#5f7f35"></span>Green Bean</label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lbl">02 — Brine</span>
+          <div class="optRow" id="brineRow">
+            <label class="opt"><input type="radio" name="brine" value="salt" checked><span class="sw" style="--c:#e8e0c0"></span>Salt</label>
+            <label class="opt"><input type="radio" name="brine" value="vinegar"><span class="sw" style="--c:#e6d8a8"></span>Vinegar</label>
+            <label class="opt"><input type="radio" name="brine" value="whey"><span class="sw" style="--c:#efe6b8"></span>Whey</label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lbl">03 — Spice <span class="lblNote">up to two · €0.50 each</span></span>
+          <div class="optRow" id="spiceRow">
+            <label class="opt"><input type="checkbox" name="spice" value="dill" checked><span class="sw sq" style="--c:#4a6b2a"></span>Dill</label>
+            <label class="opt"><input type="checkbox" name="spice" value="mustard"><span class="sw sq" style="--c:#c9a24b"></span>Mustard seed</label>
+            <label class="opt"><input type="checkbox" name="spice" value="chili"><span class="sw sq" style="--c:#c1443c"></span>Chili</label>
+            <label class="opt"><input type="checkbox" name="spice" value="juniper"><span class="sw sq" style="--c:#3a2a3a"></span>Juniper</label>
+          </div>
+          <p class="hint" id="spiceHint">Up to two spices — €0.50 each. No spice is also a choice.</p>
+        </div>
+        <div class="buildSummary">
+          <div class="buildName" id="buildName"></div>
+          <div class="buildSub" id="buildSub"></div>
+        </div>
+      </div>
+      <div class="buildPreview">
+        <div class="previewFig" id="jarPreview"></div>
+        <div class="buildFacts">
+          <div><dt>Price</dt><dd id="fPrice"></dd></div>
+          <div><dt>Ready in</dt><dd id="fDays"></dd></div>
+          <div><dt>Brine</dt><dd id="fBrine"></dd></div>
+          <div><dt>Batch</dt><dd>one jar, by hand</dd></div>
+        </div>
+        <p class="buildNote" id="buildNote"></p>
+        <button class="btn" id="reserveBtn" type="button">Reserve for pickup</button>
+        <div class="confirm" id="buildConfirm"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="visit">
+  <div class="wrap">
+    <div>
+      <h4>The Brine Tank</h4>
+      <p>Oranienstraße 142<br>10999 Berlin, Kreuzberg 36<br>U1 / U8 Kottbusser Tor, 6 min on foot</p>
+    </div>
+    <div>
+      <h4>Hours</h4>
+      <p>Tue–Fri 17:00–23:00<br>Sat–Sun 12:00–23:00<br>Closed Monday — the tanks rest</p>
+      <p>+49 30 555 0184<br>counter@brinetank.de</p>
+    </div>
+    <div class="colophon">
+      <p>Set in Georgia and Courier New. Jars drawn by hand in inline SVG. No cookies, no accounts, no tracking.</p>
+      <p>© 2027 The Brine Tank. Fermentation is a waiting room; we just charge for the wait.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var VEGS = {
+    cucumber:{label:'Cucumber', color:'#6f8f3f', dark:'#4f6b2a', piece:'slice', days:0, note:'Cucumber: crisp and watery; it needs salt to keep its nerve.'},
+    cabbage:{label:'Cabbage', color:'#9a4a5a', dark:'#6f2f3f', piece:'leaf', days:3, note:'Cabbage: makes its own brine if you let it.'},
+    carrot:{label:'Carrot', color:'#d9822b', dark:'#a85f1a', piece:'coin', days:0, note:'Carrot: a sweet root; vinegar keeps the sugar honest.'},
+    beet:{label:'Beet', color:'#7a2533', dark:'#4f1620', piece:'round', days:7, note:'Beet: takes salt like a sponge and stains like a promise.'},
+    bean:{label:'Green Bean', color:'#5f7f35', dark:'#3f5a20', piece:'stick', days:2, note:'Green bean: young ferment, grassy and faintly fizzy.'}
+  };
+  var BRINES = {
+    salt:{label:'Salt brine', tint:'#e8e0c0', op:0.30, days:14, note:'Salt brine: 2% saline, everything submerged, patience.'},
+    vinegar:{label:'Vinegar brine', tint:'#e6d8a8', op:0.28, days:3, note:'Vinegar brine: quick and sharp — no waiting, no funk.'},
+    whey:{label:'Whey brine', tint:'#efe6b8', op:0.36, days:7, note:'Whey brine: from the yogurt strainer — cloudy, gentle, alive.'}
+  };
+  var SPICES = {
+    dill:{label:'Dill', short:'Dill'},
+    mustard:{label:'Mustard seed', short:'Mustard'},
+    chili:{label:'Chili', short:'Chili'},
+    juniper:{label:'Juniper', short:'Juniper'}
+  };
+  var PIECE_POS = {
+    slice:[[45,128,10],[64,138,9],[56,118,8],[74,126,7],[40,140,7],[68,114,6]],
+    coin:[[45,132,7],[62,124,6],[55,140,6],[72,134,5],[48,116,5],[68,110,4]],
+    round:[[48,130,9],[66,138,8],[55,116,7],[72,120,6],[42,142,6]],
+    leaf:[[50,126,0],[68,138,0],[55,114,0],[72,120,0]],
+    stick:[[50,122,0],[62,134,0],[48,142,0],[68,116,0],[58,108,0]]
+  };
+  var JARS = [
+    {no:'BT-01', name:'Dill Cucumber', veg:'cucumber', brine:'salt', spices:['dill'], days:14, batch:24, flight:true, note:'The house classic. Salty, sour, and loud about it.'},
+    {no:'BT-02', name:'Juniper Beet', veg:'beet', brine:'salt', spices:['juniper'], days:21, batch:18, note:'Earth and pine. It stains everything it loves.'},
+    {no:'BT-03', name:'Mustard Carrot', veg:'carrot', brine:'vinegar', spices:['mustard'], days:4, batch:30, note:'A picnic in a jar. Sweet root, sharp seed.'},
+    {no:'BT-04', name:'Chili Cabbage', veg:'cabbage', brine:'salt', spices:['chili'], days:10, batch:20, flight:true, note:'Fermented hot, not vinegar-hot. Go slowly.'},
+    {no:'BT-05', name:'Whey Bean', veg:'bean', brine:'whey', spices:['dill'], days:7, batch:16, flight:true, note:'Young ferment: grassy, faintly fizzy, a little wild.'},
+    {no:'BT-06', name:'Vinegar Beet', veg:'beet', brine:'vinegar', spices:['juniper'], days:3, batch:24, note:'The quick one. Sharp enough to cut a rich board.'},
+    {no:'BT-07', name:'Mustard Dill Carrot', veg:'carrot', brine:'salt', spices:['mustard','dill'], days:16, batch:12, note:'Two spices, one very good carrot. The staff jar.'},
+    {no:'BT-08', name:'Chili Dill Cucumber', veg:'cucumber', brine:'vinegar', spices:['chili','dill'], days:5, batch:18, flight:true, note:'The one the bar staff fight over. Vinegar-fast, still loud.'},
+    {no:'BT-09', name:'Whey Chili Cabbage', veg:'cabbage', brine:'whey', spices:['chili'], days:9, batch:20, note:'Sour and warm at once. Cook it, or do not.'},
+    {no:'BT-10', name:'Juniper Mustard Beet', veg:'beet', brine:'vinegar', spices:['juniper','mustard'], days:6, batch:14, note:'For the cheese board. Or the floor of a sandwich.'},
+    {no:'BT-11', name:'Three-Spice Bean', veg:'bean', brine:'salt', spices:['dill','mustard','chili'], days:18, batch:6, flight:true, note:'The loud one. We make six a week and they do not last.'},
+    {no:'BT-12', name:'Juniper Dill Cabbage', veg:'cabbage', brine:'vinegar', spices:['juniper','dill'], days:4, batch:22, note:'The quiet one. For people who say they do not like pickles.'}
+  ];
+
+  function splitName(s){
+    var w = s.toUpperCase().split(' ');
+    if(w.length < 2) return [w[0],''];
+    var best = 1, bestDiff = 1e9;
+    for(var i=1;i<w.length;i++){
+      var a = w.slice(0,i).join(' ').length;
+      var b = w.slice(i).join(' ').length;
+      var d = Math.abs(a-b);
+      if(d < bestDiff){ bestDiff = d; best = i; }
+    }
+    return [w.slice(0,best).join(' '), w.slice(best).join(' ')];
+  }
+
+  function pieceSVG(v,type,x,y,r,i,seed){
+    var j = ((seed*7+i*11)%9)-4;
+    if(type==='slice') return '<circle cx="'+(x+j)+'" cy="'+y+'" r="'+r+'" fill="'+v.color+'" stroke="'+v.dark+'" stroke-width="1"/><circle cx="'+(x+j)+'" cy="'+y+'" r="'+(r*0.55).toFixed(1)+'" fill="none" stroke="'+v.dark+'" stroke-width="0.7" opacity="0.65"/><circle cx="'+(x+j-2)+'" cy="'+(y-1)+'" r="0.9" fill="'+v.dark+'"/><circle cx="'+(x+j+2)+'" cy="'+(y+1)+'" r="0.9" fill="'+v.dark+'"/>';
+    if(type==='coin') return '<circle cx="'+(x+j)+'" cy="'+y+'" r="'+r+'" fill="'+v.color+'" stroke="'+v.dark+'" stroke-width="1"/><circle cx="'+(x+j)+'" cy="'+y+'" r="'+(r*0.6).toFixed(1)+'" fill="none" stroke="'+v.dark+'" stroke-width="0.7" opacity="0.6"/>';
+    if(type==='round') return '<circle cx="'+(x+j)+'" cy="'+y+'" r="'+r+'" fill="'+v.color+'" stroke="'+v.dark+'" stroke-width="1"/><path d="M'+(x+j-r*0.6).toFixed(1)+' '+y+' a'+(r*0.6).toFixed(1)+' '+(r*0.6).toFixed(1)+' 0 0 1 '+(r*1.2).toFixed(1)+' 0" fill="none" stroke="'+v.dark+'" stroke-width="0.8" opacity="0.7"/>';
+    if(type==='leaf') return '<path d="M'+(x-9+j)+' '+y+' q9 -12 18 0 q-9 12 -18 0 Z" fill="'+v.color+'" stroke="'+v.dark+'" stroke-width="0.8"/><path d="M'+(x-5+j)+' '+y+' q5 -5 10 0" fill="none" stroke="'+v.dark+'" stroke-width="0.7" opacity="0.7"/>';
+    var rot = ((seed*17+i*23)%50)-25;
+    return '<rect x="'+(x-10)+'" y="'+(y-2.2)+'" width="20" height="4.4" rx="2.2" fill="'+v.color+'" stroke="'+v.dark+'" stroke-width="0.8" transform="rotate('+rot+' '+x+' '+y+')"/>';
+  }
+
+  function piecesFor(veg,seed){
+    var v = VEGS[veg];
+    return PIECE_POS[v.piece].map(function(p,k){
+      return pieceSVG(v, v.piece, p[0], p[1], p[2]||0, k, seed);
+    }).join('');
+  }
+
+  function spiceSVG(sp){
+    if(sp==='dill') return '<path d="M40 124 l4 -9 M44 124 l2 -10 M48 124 l0 -9" stroke="#4a6b2a" stroke-width="1" fill="none" opacity="0.9"/><path d="M70 136 l4 -9 M74 136 l2 -10" stroke="#4a6b2a" stroke-width="1" fill="none" opacity="0.9"/><path d="M55 148 l4 -9" stroke="#4a6b2a" stroke-width="1" fill="none" opacity="0.9"/>';
+    if(sp==='mustard') return [[38,124],[52,116],[66,128],[76,120],[46,138],[70,144]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.3" fill="#c9a24b"/>';}).join('');
+    if(sp==='chili') return [[40,126],[58,134],[72,124],[48,144],[66,140]].map(function(p,i){return '<rect x="'+p[0]+'" y="'+p[1]+'" width="3.4" height="1.8" fill="#c1443c" transform="rotate('+((i*37)%90)+' '+p[0]+' '+p[1]+')"/>';}).join('');
+    return [[42,128],[56,118],[70,132],[48,140],[74,144]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.8" fill="#3a2a3a"/><circle cx="'+(p[0]-0.6)+'" cy="'+(p[1]-0.6)+'" r="0.5" fill="#8a7a9a" opacity="0.85"/>';}).join('');
+  }
+
+  function priceOf(j){ return '€' + (4.5 + 0.5*j.spices.length).toFixed(2); }
+  function spiceText(j){ return j.spices.length ? j.spices.map(function(s){return SPICES[s].label;}).join(' + ') : 'no spice'; }
+
+  function jarSVG(j,opts){
+    opts = opts || {};
+    var v = VEGS[j.veg], b = BRINES[j.brine];
+    var seed = parseInt(j.no.replace(/\D/g,''),10) || 1;
+    var pieces = piecesFor(j.veg, seed);
+    var flecks = j.spices.map(spiceSVG).join('');
+    var lines = splitName(j.name);
+    var priceTxt = opts.price ? '<text x="60" y="107" text-anchor="middle" font-size="6.2" font-weight="bold" fill="#2b1d16">'+priceOf(j)+'</text>' : '';
+    var attrs = opts.w ? ' x="'+opts.x+'" y="'+opts.y+'" width="'+opts.w+'" height="'+opts.h+'"' : '';
+    return '<svg'+attrs+' viewBox="0 0 120 160" role="img" aria-label="Jar of '+j.name+'">' +
+      '<rect x="34" y="4" width="52" height="16" rx="3" fill="#b8a06a" stroke="#8a7a4a" stroke-width="1"/>' +
+      '<rect x="36" y="12" width="48" height="3" fill="#8a7a4a" opacity="0.55"/>' +
+      '<rect x="40" y="20" width="40" height="12" fill="#dfe8d8" opacity="0.3"/>' +
+      '<rect x="28" y="30" width="64" height="120" rx="8" fill="#dfe8d8" opacity="0.16" stroke="#cfdcc8" stroke-width="1.5"/>' +
+      '<rect x="28" y="56" width="64" height="94" fill="'+b.tint+'" opacity="'+b.op+'"/>' +
+      pieces + flecks +
+      '<rect x="36" y="62" width="48" height="48" fill="#f2ecd9" stroke="#c9b896" stroke-width="1"/>' +
+      '<text x="60" y="71" text-anchor="middle" font-size="4.2" letter-spacing="0.5" fill="#6b5a3a">THE BRINE TANK</text>' +
+      '<line x1="42" y1="75" x2="78" y2="75" stroke="#c9b896" stroke-width="0.6"/>' +
+      '<text x="60" y="84" text-anchor="middle" font-size="5.2" font-weight="bold" fill="#2b1d16">'+lines[0]+'</text>' +
+      '<text x="60" y="91" text-anchor="middle" font-size="5.2" font-weight="bold" fill="#2b1d16">'+lines[1]+'</text>' +
+      '<text x="60" y="100" text-anchor="middle" font-size="4.6" fill="#6b5a3a">No. '+j.no+'</text>' +
+      priceTxt +
+      '<line x1="33" y1="38" x2="33" y2="140" stroke="#ffffff" stroke-width="2" opacity="0.18"/>' +
+    '</svg>';
+  }
+
+  function heroJar(x,w,veg,brine,spice,i){
+    var v = VEGS[veg], b = BRINES[brine];
+    var h = Math.round(w*1.32);
+    var y = 204 - h;
+    var pieces = piecesFor(veg, i+1);
+    return '<g transform="translate('+x+','+y+') scale('+(w/120)+')">' +
+      '<rect x="34" y="4" width="52" height="16" rx="3" fill="#b8a06a" stroke="#8a7a4a" stroke-width="1"/>' +
+      '<rect x="40" y="20" width="40" height="12" fill="#dfe8d8" opacity="0.3"/>' +
+      '<rect x="28" y="30" width="64" height="120" rx="8" fill="#dfe8d8" opacity="0.14" stroke="#cfdcc8" stroke-width="1.5"/>' +
+      '<rect x="28" y="56" width="64" height="94" fill="'+b.tint+'" opacity="'+b.op+'"/>' +
+      pieces + spiceSVG(spice) +
+      '<rect x="36" y="74" width="48" height="42" fill="#f2ecd9" stroke="#c9b896" stroke-width="1"/>' +
+      '<line x1="42" y1="82" x2="78" y2="82" stroke="#c9b896" stroke-width="0.6"/>' +
+      '<line x1="44" y1="90" x2="76" y2="90" stroke="#8a7a5a" stroke-width="1"/>' +
+      '<line x1="44" y1="96" x2="70" y2="96" stroke="#8a7a5a" stroke-width="1"/>' +
+      '<line x1="44" y1="102" x2="74" y2="102" stroke="#8a7a5a" stroke-width="1"/>' +
+      '<line x1="33" y1="38" x2="33" y2="140" stroke="#ffffff" stroke-width="2" opacity="0.15"/>' +
+    '</g>';
+  }
+
+  function windowSVG(){
+    var jars = [
+      {x:35,  w:60, veg:'cucumber', brine:'salt',    spice:'dill'},
+      {x:145, w:56, veg:'cabbage',  brine:'salt',    spice:'chili'},
+      {x:255, w:58, veg:'carrot',   brine:'vinegar', spice:'mustard'},
+      {x:365, w:62, veg:'beet',     brine:'salt',    spice:'juniper'},
+      {x:475, w:54, veg:'bean',     brine:'whey',    spice:'dill'},
+      {x:585, w:58, veg:'cucumber', brine:'vinegar', spice:'chili'},
+      {x:695, w:56, veg:'cabbage',  brine:'vinegar', spice:'juniper'},
+      {x:805, w:60, veg:'carrot',   brine:'salt',    spice:'dill'},
+      {x:905, w:54, veg:'beet',     brine:'whey',    spice:'mustard'}
+    ];
+    var s = '<svg viewBox="0 0 1000 300" role="img" aria-label="The shop window: a shelf of nine jars, a hanging chalkboard, and one crock">';
+    s += '<rect x="0" y="0" width="1000" height="300" fill="#3a5530"/>';
+    s += '<rect x="14" y="14" width="972" height="272" fill="#33502a" stroke="#2c4524" stroke-width="3"/>';
+    s += '<rect x="330" y="14" width="10" height="272" fill="#2c4524"/><rect x="660" y="14" width="10" height="272" fill="#2c4524"/>';
+    s += '<path d="M40 20 L150 20 L70 286 L20 286 Z" fill="#ffffff" opacity="0.04"/>';
+    s += '<path d="M420 20 L470 20 L380 286 L340 286 Z" fill="#ffffff" opacity="0.03"/>';
+    s += '<rect x="14" y="206" width="972" height="12" fill="#2c4524"/><rect x="14" y="204" width="972" height="3" fill="#5a7d48" opacity="0.6"/>';
+    jars.forEach(function(jj,i){ s += heroJar(jj.x, jj.w, jj.veg, jj.brine, jj.spice, i); });
+    s += '<g transform="translate(760,225)"><rect x="0" y="14" width="86" height="48" rx="6" fill="#8a6f4d" stroke="#6b5a3a" stroke-width="1.5"/><rect x="6" y="4" width="74" height="14" rx="4" fill="#a8895f" stroke="#6b5a3a" stroke-width="1.5"/><rect x="0" y="30" width="86" height="6" fill="#6b5a3a" opacity="0.4"/><text x="43" y="42" text-anchor="middle" font-size="9" fill="#3a2f1d">CROCK No. 7</text></g>';
+    s += '<line x1="500" y1="14" x2="500" y2="30" stroke="#c9b896" stroke-width="1.5"/>';
+    s += '<rect x="418" y="30" width="164" height="96" fill="#22301c" stroke="#c9b896" stroke-width="1.5"/>';
+    s += '<text x="500" y="56" text-anchor="middle" font-size="17" fill="#f2ecd9">THE BRINE TANK</text>';
+    s += '<line x1="440" y1="66" x2="560" y2="66" stroke="#c1443c" stroke-width="2"/>';
+    s += '<text x="500" y="88" text-anchor="middle" font-size="13" fill="#f2ecd9">OPEN TUE–SUN</text>';
+    s += '<text x="500" y="108" text-anchor="middle" font-size="13" fill="#f2ecd9">FLIGHT €9 · 12 JARS</text>';
+    s += '</svg>';
+    return s;
+  }
+
+  function paddleSVG(){
+    var flight = JARS.filter(function(j){return j.flight;});
+    var s = '<svg viewBox="0 0 520 130" role="img" aria-label="A wooden paddle carrying five jars of the counter flight">';
+    s += '<rect x="8" y="92" width="504" height="16" rx="3" fill="#8a6f4d"/><rect x="8" y="92" width="504" height="4" fill="#a8895f"/>';
+    s += '<rect x="24" y="104" width="10" height="14" fill="#6b5a3a"/><rect x="486" y="104" width="10" height="14" fill="#6b5a3a"/>';
+    flight.forEach(function(j,i){ s += jarSVG(j, {x:30+i*100, y:14, w:56, h:78}); });
+    s += '<text x="260" y="126" text-anchor="middle" font-size="9" fill="#6b5a3a">THE COUNTER FLIGHT — FIVE JARS, €9</text>';
+    s += '</svg>';
+    return s;
+  }
+
+  function cardHTML(j){
+    return '<article class="jarCard">' +
+      '<div class="jarFig">'+jarSVG(j)+'</div>' +
+      '<div class="jarHead"><span class="jarNo">No. '+j.no+'</span><span class="price">'+priceOf(j)+'</span></div>' +
+      '<h3>'+j.name+'</h3>' +
+      '<div class="combo">'+VEGS[j.veg].label+' · '+BRINES[j.brine].label+' · '+spiceText(j)+'</div>' +
+      '<p class="note">'+j.note+'</p>' +
+      '<div class="jarFoot"><span class="days">'+j.days+' days · batch of '+j.batch+'</span>'+(j.flight ? '<span class="tag flight">counter flight</span>' : '')+'</div>' +
+    '</article>';
+  }
+
+  document.getElementById('shelfGrid').innerHTML = JARS.map(cardHTML).join('');
+  document.getElementById('windowFig').innerHTML = windowSVG();
+  document.getElementById('paddleFig').innerHTML = paddleSVG();
+
+  /* ---- Build-a-Jar ---- */
+  var state = {veg:'cucumber', brine:'salt', spices:['dill']};
+  var preview = document.getElementById('jarPreview');
+  var nameEl = document.getElementById('buildName');
+  var subEl = document.getElementById('buildSub');
+  var fPrice = document.getElementById('fPrice');
+  var fDays = document.getElementById('fDays');
+  var fBrine = document.getElementById('fBrine');
+  var noteEl = document.getElementById('buildNote');
+  var reserveBtn = document.getElementById('reserveBtn');
+  var confirmBox = document.getElementById('buildConfirm');
+  var vegRow = document.getElementById('vegRow');
+  var brineRow = document.getElementById('brineRow');
+  var spiceRow = document.getElementById('spiceRow');
+  var hint = document.getElementById('spiceHint');
+
+  function jarName(veg,spices){
+    var v = VEGS[veg].label;
+    if(spices.length===1) return 'The ' + SPICES[spices[0]].short + ' ' + v;
+    if(spices.length===2) return 'The ' + SPICES[spices[0]].short + ' & ' + SPICES[spices[1]].short + ' ' + v;
+    return 'The Plain ' + v;
+  }
+  function daysFor(veg,brine,spices){
+    return BRINES[brine].days + VEGS[veg].days + 2*spices.length;
+  }
+  function currentJar(){
+    return {
+      no:'BT-13',
+      name: jarName(state.veg, state.spices),
+      veg: state.veg,
+      brine: state.brine,
+      spices: state.spices.slice(),
+      days: daysFor(state.veg, state.brine, state.spices)
+    };
+  }
+  function syncOpts(){
+    var labels = document.querySelectorAll('.opt');
+    for(var i=0;i<labels.length;i++){
+      var inp = labels[i].querySelector('input');
+      labels[i].classList.toggle('sel', inp.checked);
+    }
+  }
+  function render(){
+    var j = currentJar();
+    preview.innerHTML = jarSVG(j, {price:true});
+    nameEl.textContent = j.name;
+    subEl.textContent = 'No. BT-13 · made to order · the thirteenth jar';
+    fPrice.textContent = priceOf(j);
+    fDays.textContent = j.days + ' days';
+    fBrine.textContent = BRINES[j.brine].label;
+    noteEl.textContent = VEGS[j.veg].note + ' ' + BRINES[j.brine].note;
+    reserveBtn.textContent = 'Reserve for pickup — ' + priceOf(j);
+    confirmBox.classList.remove('show');
+  }
+
+  vegRow.addEventListener('change', function(e){
+    if(e.target.name === 'veg'){ state.veg = e.target.value; syncOpts(); render(); }
+  });
+  brineRow.addEventListener('change', function(e){
+    if(e.target.name === 'brine'){ state.brine = e.target.value; syncOpts(); render(); }
+  });
+  spiceRow.addEventListener('change', function(e){
+    var boxes = spiceRow.querySelectorAll('input[type=checkbox]');
+    var checked = [];
+    for(var i=0;i<boxes.length;i++){ if(boxes[i].checked) checked.push(boxes[i]); }
+    if(checked.length > 2){
+      e.target.checked = false;
+      hint.textContent = 'Two spices maximum — the label only fits so much.';
+      hint.classList.add('warn');
+      setTimeout(function(){ hint.classList.remove('warn'); }, 1600);
+      return;
+    }
+    state.spices = checked.map(function(b){ return b.value; });
+    hint.textContent = state.spices.length === 0 ? 'No spice. The vegetable speaks alone.' : 'Up to two spices — €0.50 each.';
+    syncOpts(); render();
+  });
+  reserveBtn.addEventListener('click', function(){
+    var j = currentJar();
+    var code = 'BT-2027-' + Math.floor(1000 + Math.random()*9000);
+    confirmBox.innerHTML = '<h4>Reserved</h4><p class="ref">'+code+'</p><p>'+j.name+' — '+priceOf(j)+'. Pickup Thu–Sat from the counter fridge; we hold it for three days. Show the code at the counter.</p>';
+    confirmBox.classList.add('show');
+  });
+
+  syncOpts();
+  render();
+})();
+</script>
+</body>
+</html>

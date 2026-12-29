@@ -1,0 +1,5 @@
+TITLE: The Fixture
+PROMPT: Design a maintenance board for a two-stand bike shop as a single paper-colored page. The architecture is a kanban: three columns — In, On the stand, Ready — with job tickets that have punched edges and Courier New job numbers. Click a ticket to move it along; the counts keep themselves. A new-job form issues numbers in order. Arial for the board, Courier New for the numbers, one safety-orange accent. The hero shows a bicycle wheel with a spoke-tension gauge. No glow, no soft shadows.
+DESCRIPTION: A paper-toned workshop board where jobs are punched-edge tickets on a three-column kanban. Clicking a ticket advances it In → On the stand → Ready → In; a job-ticket form issues sequential FX numbers; a table and an eight-bike catalog mirror the board.
+TECHNIQUES: Kanban columns, punched ticket cards, Courier job numbers, safety-orange accent, SVG wheel with tension gauge, ruled tables
+INTERACTION: Click any job ticket to move it to the next column (In → On the stand → Ready → In); the column counts, the jobs table, and the bike catalog statuses update. The new-job form issues the next FX number and adds a ticket to In.

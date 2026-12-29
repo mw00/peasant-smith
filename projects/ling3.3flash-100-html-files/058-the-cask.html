@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cask — Brewery Batch Tracker</title>
+<style>
+:root{--paper:#f0e9d8;--panel:#e6ddc8;--ink:#1a1a1a;--muted:#6e7b85;--copper:#b87333;--malt:#8a6f4d;--line:#cfc4a6;--red:#b5342c;--green:#4a6b3a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.6}
+.mono{font-family:'Courier New',Courier,monospace}
+a{color:var(--copper)}
+.ruled{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,#d9cfb4 25px,#d9cfb4 26px)}
+.masthead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:3px double var(--ink);background:var(--paper);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;background:var(--copper);color:var(--paper);flex:none}
+.brand h1{font-size:20px;line-height:1.1}
+.brand .tagline{font-size:11px;color:var(--muted);font-family:'Courier New',monospace;letter-spacing:.04em}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{font-family:'Courier New',monospace;font-size:12px;text-decoration:none;padding:6px 9px;border:1px solid transparent;color:var(--ink)}
+nav a:hover{border-color:var(--ink);background:var(--panel)}
+.hero{max-width:1180px;margin:0 auto;padding:40px 20px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.hero .rule{width:64px;height:4px;background:var(--copper);margin:0 0 16px}
+.hero h2{font-size:clamp(28px,4.6vw,46px);line-height:1.08;margin-bottom:14px}
+.hero p{color:#333;max-width:52ch;margin-bottom:18px}
+.cta{display:inline-block;font-family:'Courier New',monospace;font-size:13px;font-weight:bold;background:var(--copper);color:var(--paper);padding:12px 18px;text-decoration:none;border:2px solid var(--copper)}
+.cta:hover{background:var(--paper);color:var(--copper)}
+.hero svg{width:100%;height:auto;display:block}
+section{max-width:1180px;margin:0 auto;padding:36px 20px;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.sec-num{font-family:'Courier New',monospace;color:var(--copper);font-size:13px;font-weight:bold}
+section h3{font-size:25px}
+section .sub{color:var(--muted);font-size:14px;margin-bottom:20px;max-width:74ch}
+.brewery{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start}
+.brewery p{color:#333;font-size:14px;margin-bottom:10px}
+.kettle{background:var(--panel);border:1.5px solid var(--ink);padding:16px;font-family:'Courier New',monospace;font-size:13px;line-height:2}
+.kettle b{color:var(--copper)}
+.batches{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.bcard{background:#f8f3e3;border:1.5px solid var(--ink);padding:16px 16px 16px 40px;position:relative;cursor:pointer;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,#e8dfc6 25px,#e8dfc6 26px)}
+.bcard:before{content:"";position:absolute;left:22px;top:0;bottom:0;border-left:2px solid rgba(181,52,44,.45)}
+.bcard:hover{border-color:var(--copper)}
+.bcard.sel{box-shadow:0 0 0 2px var(--copper);border-color:var(--copper)}
+.bcard .stamp{position:absolute;top:10px;right:12px;font-family:'Courier New',monospace;font-size:11px;font-weight:bold;color:var(--red);border:2px solid var(--red);padding:2px 7px;transform:rotate(3deg);background:rgba(248,243,227,.9)}
+.bcard .bn{font-size:19px;line-height:1.2}
+.bcard .bs{font-family:'Courier New',monospace;font-size:11px;color:var(--malt);letter-spacing:.06em;text-transform:uppercase;margin:2px 0 8px}
+.bcard .brow{display:flex;gap:14px;flex-wrap:wrap;font-family:'Courier New',monospace;font-size:12px;margin-bottom:8px}
+.bcard .brow b{color:var(--copper)}
+.bcard .bnote{font-size:13px;font-style:italic;color:#333}
+.bcard svg{width:100%;height:auto;display:block;margin-top:8px}
+.detail{background:#f8f3e3;border:1.5px solid var(--ink);padding:18px;margin-top:16px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,#e8dfc6 25px,#e8dfc6 26px)}
+.detail .dhead{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;border-bottom:1.5px solid var(--ink);padding-bottom:8px;margin-bottom:12px}
+.detail .dname{font-size:22px}
+.detail .dstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.dstat{background:var(--paper);border:1px solid var(--line);padding:8px;text-align:center}
+.dstat .k{font-family:'Courier New',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.dstat .v{font-family:'Courier New',monospace;font-size:18px;font-weight:bold;color:var(--copper)}
+.detail svg{width:100%;height:auto;display:block}
+.calc{background:var(--panel);border:1.5px solid var(--ink);padding:18px;position:relative}
+.calc:before{content:"GRAVITY CALCULATOR";position:absolute;top:-9px;left:14px;background:var(--paper);padding:0 8px;font-family:'Courier New',monospace;font-size:10px;letter-spacing:.14em;color:var(--copper);font-weight:bold}
+.calc form{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select{font-family:'Courier New',monospace;font-size:13px;padding:8px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);width:100%}
+.field input:focus,.field select:focus{outline:2px solid var(--copper);outline-offset:1px}
+.btn{font-family:'Courier New',monospace;font-size:13px;font-weight:bold;padding:9px 14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--copper);border-color:var(--copper);color:var(--paper)}
+.btn.primary:hover{background:var(--ink);border-color:var(--ink)}
+.status{font-family:'Courier New',monospace;font-size:12px;padding:8px 10px;border-left:4px solid var(--green);background:#e2e8dc;color:var(--green);grid-column:1/-1}
+.status.bad{border-color:var(--red);background:#f0ddd9;color:var(--red)}
+.calcout{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:6px}
+.menu{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-size:13px}
+.menu td{padding:7px 4px;border-bottom:1px dotted #b8ab8a}
+.menu td:last-child{text-align:right;white-space:nowrap}
+.menu .mn{color:var(--copper);font-weight:bold}
+.taproom{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.taproom p{color:#333;font-size:14px;margin-bottom:10px}
+footer{border-top:3px double var(--ink);margin-top:40px;padding:24px 20px 40px;max-width:1180px;margin-left:auto;margin-right:auto;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer .colophon{font-family:'Courier New',monospace;font-size:11px}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.brewery{grid-template-columns:1fr}.batches{grid-template-columns:1fr}.calc form{grid-template-columns:repeat(2,1fr)}.calcout{grid-template-columns:1fr}.taproom{grid-template-columns:1fr}.detail .dstats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){table{font-size:11px}section{padding:28px 14px}.hero{padding:28px 14px}.calc form{grid-template-columns:1fr}.bcard{padding:14px 12px 14px 32px}.bcard:before{left:16px}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brand">
+    <div class="brand-mark">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="7" fill="none" stroke="#f0e9d8" stroke-width="2"/><ellipse cx="12" cy="12" rx="4" ry="7" fill="none" stroke="#f0e9d8" stroke-width="1.5"/><line x1="3" y1="12" x2="21" y2="12" stroke="#f0e9d8" stroke-width="1.5"/><rect x="18" y="16" width="4" height="6" fill="#f0e9d8"/></svg>
+    </div>
+    <div>
+      <h1>The Cask</h1>
+      <div class="tagline">Brewery batch tracker · 3 Kettle Yard · Est. 2014</div>
+    </div>
+  </div>
+  <nav>
+    <a href="#brewery">The Brewery</a>
+    <a href="#batches">The Batches</a>
+    <a href="#calculator">The Calculator</a>
+    <a href="#taproom">The Taproom</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="rule"></div>
+    <h2>The gravity readings, the temperatures, the dry hops.</h2>
+    <p>The Cask is the lab notebook of a twelve-hectoliter brewery. Every batch is a card on ruled paper: original gravity, a curve of readings, apparent attenuation, and the ABV that follows from them. Nothing here is a dashboard; it is a notebook that computes.</p>
+    <a class="cta" href="#batches">Open the notebook</a>
+  </div>
+  <svg viewBox="0 0 480 340" role="img" aria-label="A wooden cask with a spigot">
+    <rect x="0" y="0" width="480" height="340" fill="#f0e9d8"/>
+    <ellipse cx="240" cy="300" rx="180" ry="16" fill="#e6ddc8"/>
+    <path d="M120 90 Q240 60 360 90 L360 260 Q240 290 120 260 Z" fill="#b87333" stroke="#1a1a1a" stroke-width="3"/>
+    <path d="M120 90 Q240 120 360 90" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+    <path d="M120 260 Q240 230 360 260" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+    <ellipse cx="240" cy="90" rx="120" ry="26" fill="#d9a05b" stroke="#1a1a1a" stroke-width="3"/>
+    <ellipse cx="240" cy="90" rx="96" ry="18" fill="#8a6f4d" stroke="#1a1a1a" stroke-width="2"/>
+    <g stroke="#1a1a1a" stroke-width="2.5" fill="none">
+      <path d="M128 130 Q240 158 352 130"/>
+      <path d="M124 175 Q240 203 356 175"/>
+      <path d="M124 220 Q240 248 356 220"/>
+    </g>
+    <g fill="#1a1a1a">
+      <circle cx="150" cy="132" r="3"/><circle cx="240" cy="146" r="3"/><circle cx="330" cy="132" r="3"/>
+      <circle cx="148" cy="177" r="3"/><circle cx="240" cy="191" r="3"/><circle cx="332" cy="177" r="3"/>
+      <circle cx="150" cy="222" r="3"/><circle cx="240" cy="236" r="3"/><circle cx="330" cy="222" r="3"/>
+    </g>
+    <rect x="330" y="196" width="14" height="34" fill="#4a4642" stroke="#1a1a1a" stroke-width="2"/>
+    <rect x="322" y="228" width="30" height="8" fill="#4a4642" stroke="#1a1a1a" stroke-width="2"/>
+    <path d="M337 236 L337 252 Q337 258 331 258 L325 258" fill="none" stroke="#4a4642" stroke-width="6"/>
+    <path d="M331 258 Q331 268 325 268" fill="none" stroke="#b87333" stroke-width="4"/>
+    <text x="240" y="170" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-style="italic" fill="#f0e9d8">The Cask</text>
+    <text x="240" y="190" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#f0e9d8">12 hl · oak · 2014</text>
+    <text x="240" y="322" text-anchor="middle" font-family="Courier New, monospace" font-size="11" fill="#6e7b85">cask no. 3 · spigot open · gravity 1.016</text>
+  </svg>
+</div>
+
+<section id="brewery">
+  <div class="sec-head"><span class="sec-num">01</span><h3>The Brewery</h3></div>
+  <p class="sub">The building, the kettle, and the fermenters. Twelve hectoliters at a time, four fermenters, one bottling line.</p>
+  <div class="brewery">
+    <div>
+      <p>The Cask has brewed at 3 Kettle Yard since 2014, in a former ropeworks with a north light that has never needed supplementing. The kettle is a 12-hl copper from a closed brewery in Leeds; the fermenters are four stainless cylinders with sample taps at the right height for a tall glass.</p>
+      <p>Every batch is logged by hand first — the notebook on the bench — and then into this tracker. The gravity readings go in on days 0, 3, 6, and 10; the curve draws itself; the ABV follows from the original and final gravities, the way it always has.</p>
+      <p>The taproom opens Wednesday to Sunday. The kettle does not.</p>
+    </div>
+    <div class="kettle">
+      <b>THE BREWERY</b><br>
+      3 Kettle Yard, Marlow, Ashbury AB2 7LP<br><br>
+      Kettle &nbsp;&nbsp;&nbsp;12 hl copper, 1962<br>
+      Fermenters 4 × 15 hl stainless<br>
+      Bright tank 1 × 20 hl<br>
+      Bottling line 40 bpm<br>
+      Cellar temp 12°C · pH 4.2<br><br>
+      Brew day Tue &amp; Fri<br>
+      Taproom Wed–Sun 12:00–22:00
+    </div>
+  </div>
+</section>
+
+<section id="batches">
+  <div class="sec-head"><span class="sec-num">02</span><h3>The Batches</h3></div>
+  <p class="sub">The notebook, batch by batch. Click a card to load its curve and its numbers into the detail below. Every card is ruled paper; every stamp is a batch number.</p>
+  <div class="batches" id="batchGrid"></div>
+  <div class="detail" id="batchDetail"></div>
+</section>
+
+<section id="calculator">
+  <div class="sec-head"><span class="sec-num">03</span><h3>The Calculator</h3></div>
+  <p class="sub">Enter a batch and its readings. The curve draws, the apparent attenuation and the ABV compute, and the batch joins the notebook. Days are 0, 3, 6, and 10.</p>
+  <div class="calc">
+    <form id="calcForm" novalidate>
+      <div class="field"><label for="cNum">Batch no.</label><input type="text" id="cNum" value="B-115" maxlength="8"></div>
+      <div class="field"><label for="cStyle">Style</label><select id="cStyle"><option>Amber Ale</option><option>Porter</option><option>IPA</option><option>Stout</option><option>Golden Ale</option><option>Barleywine</option><option>Sour</option><option>Lager</option></select></div>
+      <div class="field"><label for="cOG">OG (day 0)</label><input type="number" id="cOG" min="1.000" max="1.150" step="0.001" value="1.054"></div>
+      <div class="field"><label for="cD3">Day 3</label><input type="number" id="cD3" min="0.990" max="1.150" step="0.001" value="1.040"></div>
+      <div class="field"><label for="cD6">Day 6</label><input type="number" id="cD6" min="0.990" max="1.150" step="0.001" value="1.026"></div>
+      <div class="field"><label for="cD10">Day 10 (FG)</label><input type="number" id="cD10" min="0.990" max="1.150" step="0.001" value="1.018"></div>
+      <div class="field" style="grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button type="submit" class="btn primary">Log batch &amp; draw curve</button>
+        <div class="status" id="calcStatus">Ready. ABV = (OG − FG) × 131.25 · attenuation = (OG − FG) / (OG − 1).</div>
+      </div>
+      <div class="calcout" id="calcOut"></div>
+    </form>
+  </div>
+</section>
+
+<section id="taproom">
+  <div class="sec-head"><span class="sec-num">04</span><h3>The Taproom</h3></div>
+  <p class="sub">Hours, the menu, and the prices. Pints are 568 ml, halves 284 ml, and the gravity is always on the board.</p>
+  <div class="taproom">
+    <div>
+      <p>The taproom sits under the north light, with the kettle visible through a glass wall. Fourteen taps, four of them the current batches, the rest guest ales from the ropeworks' old friends.</p>
+      <p>Tastings are free on Wednesdays. The cheese board is cut to order and arrives before the second pint, which is the correct order of things.</p>
+      <div class="kettle" style="margin-top:12px">
+        <b>THE TAPROOM</b><br>
+        Wed–Sun &nbsp;12:00–22:00<br>
+        Mon–Tue &nbsp;closed — brew days<br><br>
+        3 Kettle Yard, Marlow<br>
+        01234 555 053
+      </div>
+    </div>
+    <div>
+      <table class="menu">
+        <thead><tr><th colspan="2" style="text-align:left;font-family:'Courier New',monospace;font-size:11px;letter-spacing:.1em;color:var(--muted);padding-bottom:6px">THE BOARD · DECEMBER 2026</th></tr></thead>
+        <tbody>
+          <tr><td><span class="mn">Copper Widow</span> 4.7% Amber Ale</td><td>£4.20 / £7.50</td></tr>
+          <tr><td><span class="mn">Malt &amp; Bone</span> 5.3% Porter</td><td>£4.50 / £8.00</td></tr>
+          <tr><td><span class="mn">Salt Marsh</span> 6.6% IPA</td><td>£4.80 / £8.50</td></tr>
+          <tr><td><span class="mn">Kettle Black</span> 5.3% Stout</td><td>£4.60 / £8.20</td></tr>
+          <tr><td><span class="mn">Guest</span> — Whitstable Spring 4.4%</td><td>£4.40 / £7.80</td></tr>
+          <tr><td>Ginger beer, house-made</td><td>£3.20</td></tr>
+          <tr><td>Cheese board, three British</td><td>£6.50</td></tr>
+          <tr><td>Pretzel, mustarded</td><td>£3.80</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <strong>The Cask</strong> · 3 Kettle Yard, Marlow, Ashbury AB2 7LP<br>
+    Taproom Wed–Sun 12:00–22:00 · Brew master: H. Veyrines
+  </div>
+  <div class="colophon">Set in Georgia and Courier New · Curves drawn in SVG · © 2026 The Cask Brewery</div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var BATCHES=[
+ {num:'B-114',name:'Copper Widow',style:'Amber Ale',og:1.052,d3:1.038,d6:1.024,d10:1.016,note:'Racked to cask 3, dry hop Citra on day 6.',date:'2026-12-22'},
+ {num:'B-113',name:'Malt & Bone',style:'Porter',og:1.058,d3:1.042,d6:1.026,d10:1.018,note:'Chocolate malt 12%, crystal 8%. Racked to cask 1.',date:'2026-12-19'},
+ {num:'B-112',name:'Salt Marsh IPA',style:'IPA',og:1.064,d3:1.050,d6:1.030,d10:1.014,note:'Double dry hop, day 6. Bitter, saline, finished dry.',date:'2026-12-15'},
+ {num:'B-111',name:'Kettle Black',style:'Stout',og:1.060,d3:1.044,d6:1.028,d10:1.020,note:'Roast barley 18%, nitro-ready. Racked to cask 4.',date:'2026-12-12'}
+];
+var sel=0;
+function $(id){return document.getElementById(id);}
+function pad(n){return String(n).padStart(2,'0');}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function abv(b){return (b.og-b.d10)*131.25;}
+function att(b){return (b.og-b.d10)/(b.og-1)*100;}
+function g3(v){return v.toFixed(3);}
+function gravityChart(b,W,H,small){
+  var L=small?30:48,R=small?10:18,T=small?14:26,B=small?20:34;
+  var lo=0.990,hi=1.080;
+  var pw=W-L-R,ph=H-T-B;
+  function X(d){return L+d/10*pw;}
+  function Y(g){return T+(hi-g)/(hi-lo)*ph;}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gravity curve for '+esc(b.name)+'">';
+  s+='<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#f8f3e3"/>';
+  var g;
+  for(g=1.000;g<=1.080;g+=0.010){
+    var gy=Y(g);
+    s+='<line x1="'+L+'" y1="'+gy+'" x2="'+(W-R)+'" y2="'+gy+'" stroke="#e0d7bd" stroke-width="1"/>';
+    if(!small&&(Math.round(g*1000)%20===0)){s+='<text x="'+(L-6)+'" y="'+(gy+4)+'" text-anchor="end" font-family="Courier New, monospace" font-size="10" fill="#6e7b85">'+g.toFixed(3)+'</text>';}
+  }
+  [0,3,6,10].forEach(function(d){
+    var gx=X(d);
+    s+='<line x1="'+gx+'" y1="'+T+'" x2="'+gx+'" y2="'+(T+ph)+'" stroke="#e0d7bd" stroke-width="1"/>';
+    s+='<text x="'+gx+'" y="'+(T+ph+(small?12:18))+'" text-anchor="middle" font-family="Courier New, monospace" font-size="'+(small?9:11)+'" fill="#6e7b85">D'+d+'</text>';
+  });
+  var pts=[{d:0,g:b.og},{d:3,g:b.d3},{d:6,g:b.d6},{d:10,g:b.d10}];
+  var line='M'+X(0)+' '+Y(b.og);
+  pts.forEach(function(p,i){if(i>0)line+=' L'+X(p.d)+' '+Y(p.g);});
+  s+='<path d="'+line+'" fill="none" stroke="#b87333" stroke-width="'+(small?2:3)+'"/>';
+  s+='<line x1="'+L+'" y1="'+Y(b.d10)+'" x2="'+(W-R)+'" y2="'+Y(b.d10)+'" stroke="#b5342c" stroke-width="1.5" stroke-dasharray="5 4"/>';
+  pts.forEach(function(p){
+    s+='<circle cx="'+X(p.d)+'" cy="'+Y(p.g)+'" r="'+(small?3:5)+'" fill="#b87333" stroke="#f8f3e3" stroke-width="1.5"/>';
+    if(!small){s+='<text x="'+(X(p.d)+7)+'" y="'+(Y(p.g)-7)+'" font-family="Courier New, monospace" font-size="11" font-weight="bold" fill="#1a1a1a">'+g3(p.g)+'</text>';}
+  });
+  if(!small){
+    s+='<text x="'+(W-R)+'" y="'+(Y(b.d10)+16)+'" text-anchor="end" font-family="Courier New, monospace" font-size="10" fill="#b5342c">FG '+g3(b.d10)+'</text>';
+    s+='<text x="'+(L+4)+'" y="'+(T+12)+'" font-family="Courier New, monospace" font-size="10" fill="#6e7b85">gravity · °P ≈ '+(Math.round((b.og-1)*1000*0.4)+Math.round((1-b.d10)*1000*0.4))+'→'+(Math.round((1-b.d10)*1000*0.4))+'</text>';
+  }
+  s+='</svg>';
+  return s;
+}
+function renderBatches(){
+  var p=$('batchGrid');p.innerHTML='';
+  BATCHES.forEach(function(b,i){
+    var card=document.createElement('div');card.className='bcard'+(i===sel?' sel':'');
+    card.innerHTML='<div class="stamp">'+esc(b.num)+'</div><div class="bn">'+esc(b.name)+'</div><div class="bs">'+esc(b.style)+' · '+b.date+'</div>'+
+      '<div class="brow"><span>OG <b>'+g3(b.og)+'</b></span><span>FG <b>'+g3(b.d10)+'</b></span><span>ABV <b>'+abv(b).toFixed(1)+'%</b></span><span>ATT <b>'+att(b).toFixed(0)+'%</b></span></div>'+
+      '<div class="bnote">'+esc(b.note)+'</div>'+gravityChart(b,320,150,true);
+    card.addEventListener('click',function(){sel=i;renderBatches();renderDetail();});
+    p.appendChild(card);
+  });
+}
+function renderDetail(){
+  var b=BATCHES[sel];
+  var s='<div class="dhead"><div class="dname">'+esc(b.num)+' — '+esc(b.name)+'</div><div class="mono" style="font-size:12px;color:var(--muted)">'+esc(b.style)+' · brewed '+b.date+'</div></div>';
+  s+='<div class="dstats"><div class="dstat"><div class="k">Original gravity</div><div class="v">'+g3(b.og)+'</div></div><div class="dstat"><div class="k">Final gravity</div><div class="v">'+g3(b.d10)+'</div></div><div class="dstat"><div class="k">Apparent attenuation</div><div class="v">'+att(b).toFixed(1)+'%</div></div><div class="dstat"><div class="k">ABV</div><div class="v">'+abv(b).toFixed(2)+'%</div></div></div>';
+  s+=gravityChart(b,760,300,false);
+  s+='<div class="mono" style="font-size:12px;color:var(--muted);margin-top:8px">'+esc(b.note)+'</div>';
+  $('batchDetail').innerHTML=s;
+}
+function calc(){
+  var num=$('cNum').value.trim()||('B-'+(115+BATCHES.length-4));
+  var style=$('cStyle').value;
+  var og=parseFloat($('cOG').value),d3=parseFloat($('cD3').value),d6=parseFloat($('cD6').value),d10=parseFloat($('cD10').value);
+  var st=$('calcStatus');
+  if(isNaN(og)||isNaN(d3)||isNaN(d6)||isNaN(d10)){st.className='status bad';st.textContent='All four readings are required — the curve needs its points.';return;}
+  if(og<1.000||og>1.150||d3<0.990||d3>1.150||d6<0.990||d6>1.150||d10<0.990||d10>1.150){st.className='status bad';st.textContent='Readings must sit between 0.990 and 1.150 — the hydrometer has limits.';return;}
+  if(d10>og){st.className='status bad';st.textContent='The final gravity is above the original — the yeast has gone backwards. Check the readings.';return;}
+  var b={num:num,name:style+' '+(BATCHES.length+1),style:style,og:og,d3:d3,d6:d6,d10:d10,note:'Logged from the calculator, '+todayStr()+'.',date:todayStr()};
+  BATCHES.unshift(b);sel=0;
+  renderBatches();renderDetail();
+  var s2='<div><div class="mono" style="font-size:11px;letter-spacing:.1em;color:var(--muted);margin-bottom:6px">THE CURVE · '+esc(num)+'</div>'+gravityChart(b,380,220,false)+'</div>';
+  s2+='<div class="dstats" style="grid-template-columns:1fr 1fr"><div class="dstat"><div class="k">ABV</div><div class="v">'+(abv(b)).toFixed(2)+'%</div></div><div class="dstat"><div class="k">Attenuation</div><div class="v">'+att(b).toFixed(1)+'%</div></div><div class="dstat"><div class="k">Final gravity</div><div class="v">'+g3(b.d10)+'</div></div><div class="dstat"><div class="k">Days to FG</div><div class="v">10</div></div></div>';
+  $('calcOut').innerHTML=s2;
+  st.className='status';st.textContent='Logged — '+num+' ('+style+') added to the notebook. ABV '+(abv(b)).toFixed(2)+'%, attenuation '+att(b).toFixed(1)+'%. The card is at the top of The Batches.';
+}
+$('calcForm').addEventListener('submit',function(e){e.preventDefault();calc();});
+renderBatches();renderDetail();
+})();
+</script>
+</body>
+</html>

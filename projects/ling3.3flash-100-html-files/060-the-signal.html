@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Signal — Port Control Room</title>
+<style>
+:root{--base:#141428;--panel:#1e1e38;--ink:#f0e9d8;--muted:#8a8aa0;--green:#7a9a5c;--amber:#c98a2d;--red:#c1443c;--line:#2a2a4a;--blue:#5a7a9a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:'Courier New',Courier,monospace;font-size:14px;line-height:1.55}
+a{color:var(--green)}
+.masthead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:2px solid var(--line);background:var(--base);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;border:2px solid var(--green);display:flex;align-items:center;justify-content:center;color:var(--green);flex:none}
+.brand h1{font-family:Arial,Helvetica,sans-serif;font-size:20px;letter-spacing:.08em;text-transform:uppercase}
+.brand .tagline{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{font-size:12px;text-decoration:none;padding:6px 9px;border:1px solid transparent;color:var(--ink)}
+nav a:hover{border-color:var(--green);color:var(--green)}
+.hero{max-width:1180px;margin:0 auto;padding:38px 20px 8px}
+.hero .rule{width:64px;height:4px;background:var(--amber);margin:0 0 16px}
+.hero h2{font-family:Arial,Helvetica,sans-serif;font-size:clamp(28px,4.6vw,46px);line-height:1.04;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:12px;max-width:20ch}
+.hero h2 em{font-style:normal;color:var(--green)}
+.hero p{color:#b8b8cc;max-width:64ch;margin-bottom:22px}
+.gaugewall{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;max-width:1180px;margin:0 auto;padding:0 20px 30px}
+.gauge{background:var(--panel);border:1px solid var(--line);padding:8px;cursor:pointer;position:relative}
+.gauge:hover{border-color:var(--muted)}
+.gauge.sel{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.gauge svg{width:100%;height:auto;display:block}
+.gauge .gl{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:4px}
+section{max-width:1180px;margin:0 auto;padding:34px 20px;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.sec-num{color:var(--amber);font-size:13px;font-weight:bold}
+section h3{font-family:Arial,Helvetica,sans-serif;font-size:24px;text-transform:uppercase;letter-spacing:.04em}
+section .sub{color:var(--muted);font-size:13px;margin-bottom:18px;max-width:78ch}
+.port{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start}
+.port p{color:#b8b8cc;font-size:14px;margin-bottom:10px}
+.cranes{background:var(--panel);border:1px solid var(--line);padding:16px;font-size:12px;line-height:2}
+.cranes b{color:var(--green)}
+.filterbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--panel);border:1px solid var(--line);padding:12px;margin-bottom:16px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.field select{font-family:'Courier New',monospace;font-size:13px;padding:8px;background:var(--base);color:var(--ink);border:1px solid var(--line)}
+.btn{font-family:'Courier New',monospace;font-size:13px;font-weight:bold;padding:9px 14px;border:2px solid var(--green);background:var(--base);color:var(--green);cursor:pointer}
+.btn:hover{background:var(--green);color:var(--base)}
+.btn.amber{border-color:var(--amber);color:var(--amber)}
+.btn.amber:hover{background:var(--amber);color:var(--base)}
+.detail{background:var(--panel);border:1px solid var(--line);padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+.detail .dnum{font-size:44px;font-weight:bold;line-height:1}
+.detail .dnum small{font-size:16px;color:var(--muted)}
+.detail .dlabel{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.detail .dstat{font-size:13px;margin-top:8px;font-weight:bold}
+.detail .dstat.ok{color:var(--green)}
+.detail .dstat.warn{color:var(--amber)}
+.detail .dstat.bad{color:var(--red)}
+.detail .dnote{font-size:12px;color:#b8b8cc;margin-top:6px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+thead th{background:var(--panel);color:var(--muted);text-align:left;padding:8px 10px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+tbody td{padding:7px 10px;border-bottom:1px solid var(--line)}
+tbody tr{transition:opacity .15s}
+tbody tr.dim{opacity:.35}
+tbody tr.sel{background:#25254a;box-shadow:inset 3px 0 0 var(--green)}
+td.num,th.num{text-align:right;white-space:nowrap}
+.occ{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.feed{background:var(--panel);border:1px solid var(--line);max-height:420px;overflow-y:auto}
+.feed .fhead{position:sticky;top:0;background:var(--base);border-bottom:1px solid var(--line);padding:10px 12px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.feed .fhead .ft{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.feed .fhead .live{font-size:10px;color:var(--green);letter-spacing:.1em}
+.feed .fhead .live.on:before{content:"●";margin-right:5px;animation:blink 1.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.frow{display:grid;grid-template-columns:52px 64px 1fr;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px}
+.frow:hover{background:#25254a}
+.frow .ft{color:var(--muted)}
+.frow .fb{font-size:10px;letter-spacing:.06em;color:var(--amber);border:1px solid var(--line);padding:1px 5px;height:fit-content;text-align:center}
+.frow.new{animation:flash 1s}
+@keyframes flash{0%{background:#2a3a2a}100%{background:transparent}}
+.fempty{padding:24px;text-align:center;color:var(--muted);font-size:12px}
+footer{border-top:2px solid var(--line);margin-top:40px;padding:24px 20px 40px;max-width:1180px;margin-left:auto;margin-right:auto;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer .colophon{font-size:10px;letter-spacing:.06em}
+@media (max-width:900px){.gaugewall{grid-template-columns:repeat(3,1fr)}.port{grid-template-columns:1fr}.detail{grid-template-columns:1fr}}
+@media (max-width:560px){.gaugewall{grid-template-columns:repeat(2,1fr);gap:6px}table{font-size:10px}thead th,tbody td{padding:5px 6px}section{padding:26px 14px}.hero{padding:28px 14px 6px}.gaugewall{padding:0 14px 24px}.frow{grid-template-columns:44px 52px 1fr;font-size:11px}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brand">
+    <div class="brand-mark">
+      <svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><rect x="2" y="18" width="22" height="3" fill="#7a9a5c"/><rect x="6" y="4" width="3" height="14" fill="#7a9a5c"/><rect x="4" y="2" width="7" height="4" fill="#7a9a5c"/><line x1="9" y1="6" x2="22" y2="10" stroke="#7a9a5c" stroke-width="2"/><rect x="18" y="10" width="6" height="5" fill="#c98a2d"/><line x1="21" y1="15" x2="21" y2="18" stroke="#c98a2d" stroke-width="2"/></svg>
+    </div>
+    <div>
+      <h1>The Signal</h1>
+      <div class="tagline">Port of Greymarsh · Control room · Est. 1841</div>
+    </div>
+  </div>
+  <nav>
+    <a href="#port">The Port</a>
+    <a href="#gauges">The Gauges</a>
+    <a href="#berths">The Berths</a>
+    <a href="#feed">The Feed</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="rule"></div>
+  <h2>Six berths. <em>One signal.</em></h2>
+  <p>The instrument wall of a small port: two cranes, six berths, five vessels, and a feed that never quite sleeps. Filter by berth or vessel; the gauges, the table, and the feed answer together. The simulate button keeps the port honest.</p>
+</div>
+<div class="gaugewall" id="gaugeWall"></div>
+
+<section id="port">
+  <div class="sec-head"><span class="sec-num">01</span><h3>The Port</h3></div>
+  <p class="sub">The berths, the cranes, and the story. Greymarsh has been taking ships since 1841 and has never needed a sixth berth.</p>
+  <div class="port">
+    <div>
+      <p>The Port of Greymarsh sits on the north bank of the estuary, six berths along two quays and a floating dock. The North Quay takes containers and ro-ro; the East Float takes bulk and fuel; the South Bank takes anything that fits and asks no questions.</p>
+      <p>Three cranes serve the quays: C1, a rail-mounted 40-tonner from 1968; C2, a mobile 25-tonner from 1994; and C3, a 10-tonner that has been "in maintenance" since the last government changed. The control room watches all of it from a wall of gauges that predate the computers and will outlive them.</p>
+      <p>The tide is the port's true master. At spring low, the Bar dries and nothing draws more than two meters comes in at all.</p>
+    </div>
+    <div class="cranes">
+      <b>THE PORT</b><br>
+      1 Signal House, Greymarsh GM1 2QD<br><br>
+      Berths &nbsp;&nbsp;6 · 1,170 m of quay<br>
+      Cranes &nbsp;&nbsp;C1 40 t · C2 25 t · C3 10 t<br>
+      Channel &nbsp;depth 9.2 m at HW<br>
+      Tidal range 4.8 m spring<br><br>
+      Vessels &nbsp;5 alongside, 1 inbound<br>
+      Throughput 1,284 TEU today<br>
+      Wind 14 kn SW · Tide 3.2 m falling
+    </div>
+  </div>
+</section>
+
+<section id="gauges">
+  <div class="sec-head"><span class="sec-num">02</span><h3>The Gauges</h3></div>
+  <p class="sub">Filter the wall by berth or vessel. The gauges, the berth table, and the feed all answer the same question. Click any gauge for its readout.</p>
+  <div class="filterbar">
+    <div class="field"><label for="filterSel">Filter traffic</label><select id="filterSel"></select></div>
+    <div class="mono" style="font-size:11px;color:var(--muted);flex:1;min-width:200px;text-align:right" id="filterMeta">Showing all traffic · 6 gauges live</div>
+  </div>
+  <div class="detail" id="detail"></div>
+</section>
+
+<section id="berths">
+  <div class="sec-head"><span class="sec-num">03</span><h3>The Berths</h3></div>
+  <p class="sub">Six berths, two quays, one floating dock. Occupancy is live; the filtered berth is highlighted, the rest are dimmed.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Berth</th><th>Quay</th><th class="num">Length</th><th>Vessel</th><th>Type</th><th class="num">GT</th><th>Occupancy</th><th>Crane</th><th>Status</th></tr></thead>
+      <tbody id="berthBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="feed">
+  <div class="sec-head"><span class="sec-num">04</span><h3>The Feed</h3></div>
+  <p class="sub">The port's event feed, newest first. The simulate button adds a new event every few seconds — arrivals, departures, crane moves — the way a real port never quite sleeps.</p>
+  <div class="feed">
+    <div class="fhead"><span class="ft">PORT TRAFFIC — LIVE</span><span class="live" id="liveTag">PAUSED</span></div>
+    <div id="feedBody"></div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center">
+    <button class="btn" id="simBtn">Simulate traffic</button>
+    <button class="btn amber" id="stepBtn">One event</button>
+    <div class="mono" style="font-size:11px;color:var(--muted)" id="simMeta">0 events this session</div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <strong>The Signal</strong> · 1 Signal House, Greymarsh GM1 2QD<br>
+    Control room 24 hours · VHF Ch 12 · Harbormaster: 01634 555 011
+  </div>
+  <div class="colophon">Set in Courier New and Arial · Instruments drawn in SVG · © 2026 Port of Greymarsh</div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var BERTHS=[
+ {id:'B1',quay:'North Quay',len:280,vessel:'MV Halcyon',type:'Container',gt:1850,occ:1,crane:'C1',tei:840,unit:'TEU',max:1000},
+ {id:'B2',quay:'North Quay',len:240,vessel:'MV Coriander',type:'Ro-ro',gt:920,occ:1,crane:'C1',tei:96,unit:'units',max:200},
+ {id:'B3',quay:'East Float',len:200,vessel:'MV Tern',type:'Bulk',gt:1240,occ:1,crane:'C2',tei:2200,unit:'t',max:3000},
+ {id:'B4',quay:'East Float',len:180,vessel:'MV Petrel',type:'Tanker',gt:2100,occ:1,crane:'C2',tei:1400,unit:'t',max:2000},
+ {id:'B5',quay:'South Bank',len:150,vessel:null,type:'General',gt:0,occ:0,crane:null,tei:0,unit:'units',max:200},
+ {id:'B6',quay:'South Bank',len:120,vessel:'MV Osprey',type:'General',gt:640,occ:1,crane:'C1',tei:120,unit:'units',max:300}
+];
+var FEED=[
+ {t:'08:14',b:'B1',x:'MV Halcyon — crane move 14: box 2201 to stack D4'},
+ {t:'07:52',b:'B4',x:'MV Petrel — hose disconnected, departure cleared'},
+ {t:'07:31',b:'B2',x:'MV Coriander — ramp lowered, 12 units offloaded'},
+ {t:'07:05',b:'B5',x:'Berth 5 — sweep complete, clear for next'},
+ {t:'06:48',b:'B3',x:'MV Tern — grab cycle 22: 40 t to silo 2'},
+ {t:'06:20',b:'B6',x:'MV Osprey — pallet 88 to shed 1, forklift'},
+ {t:'05:55',b:'B1',x:'MV Halcyon — lashing check, deck 3 cleared'},
+ {t:'05:30',b:'B6',x:'Berth 6 — mooring lines adjusted, spring tide'}
+];
+var VESSELS=['MV Halcyon','MV Coriander','MV Tern','MV Petrel','MV Osprey'];
+var filter='all',selGauge=2,simTimer=null,simCount=0;
+function $(id){return document.getElementById(id);}
+function pad(n){return String(n).padStart(2,'0');}
+function nowT(){var d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes());}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function berthIdx(){
+  if(filter.indexOf('b')===0)return parseInt(filter.slice(1),10);
+  if(VESSELS.indexOf(filter)>=0){for(var i=0;i<BERTHS.length;i++)if(BERTHS[i].vessel===filter)return i;return null;}
+  return null;
+}
+function gauges(){
+  var bi=berthIdx(),b=bi===null?null:BERTHS[bi];
+  var c1=b?(b.crane==='C1'?62:0):62;
+  var c2=b?(b.crane==='C2'?41:0):41;
+  var occ=b?b.occ*100:83;
+  var tei=b?b.tei:1284,unit=b?b.unit:'TEU',max=b?b.max:2000;
+  return [
+    {label:'Crane C1 load',v:c1,max:100,unit:'%',color:c1>80?'red':c1<40?'amber':'green',note:'Rail-mounted 40 t. Idle below 40%, overloaded above 80%.'},
+    {label:'Crane C2 load',v:c2,max:100,unit:'%',color:c2>80?'red':c2<40?'amber':'green',note:'Mobile 25 t. Idle below 40%, overloaded above 80%.'},
+    {label:'Berth occupancy',v:occ,max:100,unit:'%',color:occ>=100?'red':occ>=60?'amber':'green',note:'Five of six berths alongside. Full house is a queue on the Bar.'},
+    {label:'Wind',v:14,max:40,unit:'kn',color:14>30?'red':14>20?'amber':'green',note:'Southwest, gusting 18. Cranes stop at 30 kn.'},
+    {label:'Tide',v:3.2,max:8,unit:'m',color:3.2>7?'red':3.2>6?'amber':'green',note:'Falling. The Bar dries at 1.1 m; nothing deep comes in after 16:00.'},
+    {label:'Throughput',v:tei,max:max,unit:unit,color:tei>max*0.9?'red':tei>max*0.75?'amber':'green',note:'Today\'s moves against the day\'s plan. '+(b?b.id+' — '+b.quay:'All berths')+'.'}
+  ];
+}
+function gaugeSVG(g,i){
+  var p=Math.max(0,Math.min(100,g.v/g.max*100));
+  var col=g.color==='red'?'#c1443c':g.color==='amber'?'#c98a2d':'#7a9a5c';
+  var cx=110,cy=104,r=74;
+  function pt(a,rad){var rad2=a*Math.PI/180;return [cx+rad*Math.sin(rad2),cy-rad*Math.cos(rad2)];}
+  function arc(a0,a1,rad){var p0=pt(a0,rad),p1=pt(a1,rad);var large=(a1-a0)>180?1:0;return 'M'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+' A'+rad+' '+rad+' 0 '+large+' 1 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1);}
+  var s='<svg viewBox="0 0 220 150" role="img" aria-label="'+esc(g.label)+' '+g.v+' '+g.unit+'">';
+  s+='<rect x="0" y="0" width="220" height="150" fill="#141428"/>';
+  s+='<path d="'+arc(-90,90,r)+'" fill="none" stroke="#2a2a4a" stroke-width="9"/>';
+  if(p>0)s+='<path d="'+arc(-90,-90+180*p/100,r)+'" fill="none" stroke="'+col+'" stroke-width="9"/>';
+  var k,a,t0,t1;
+  for(k=0;k<=6;k++){
+    a=-90+30*k;
+    t0=pt(a,r+7);t1=pt(a,r+12);
+    s+='<line x1="'+t0[0].toFixed(1)+'" y1="'+t0[1].toFixed(1)+'" x2="'+t1[0].toFixed(1)+'" y2="'+t1[1].toFixed(1)+'" stroke="#8a8aa0" stroke-width="'+(k%3===0?2:1)+'"/>';
+  }
+  var na=-90+180*p/100,np=pt(na,r-14),tail=pt(na+180,12);
+  s+='<line x1="'+tail[0].toFixed(1)+'" y1="'+tail[1].toFixed(1)+'" x2="'+np[0].toFixed(1)+'" y2="'+np[1].toFixed(1)+'" stroke="#f0e9d8" stroke-width="2.5"/>';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="#f0e9d8"/>';
+  s+='<text x="110" y="140" text-anchor="middle" font-family="Courier New, monospace" font-size="17" font-weight="bold" fill="'+col+'">'+g.v+(g.unit==='%'?'' : ' '+g.unit)+'</text>';
+  s+='</svg>';
+  return s;
+}
+function renderGauges(){
+  var p=$('gaugeWall');p.innerHTML='';
+  var gs=gauges();
+  gs.forEach(function(g,i){
+    var el=document.createElement('div');el.className='gauge'+(i===selGauge?' sel':'');
+    el.innerHTML=gaugeSVG(g,i)+'<div class="gl">'+esc(g.label)+'</div>';
+    el.addEventListener('click',function(){selGauge=i;renderGauges();renderDetail();});
+    p.appendChild(el);
+  });
+}
+function renderDetail(){
+  var g=gauges()[selGauge];
+  var stat=g.color==='red'?'CRITICAL':g.color==='amber'?'WATCH':'NORMAL';
+  var cls=g.color==='red'?'bad':g.color==='amber'?'warn':'ok';
+  var s='<div><div class="dlabel">'+esc(g.label)+'</div><div class="dnum" style="color:'+(g.color==='red'?'#c1443c':g.color==='amber'?'#c98a2d':'#7a9a5c')+'">'+g.v+'<small> '+g.unit+'</small></div><div class="dstat '+cls+'">'+stat+'</div><div class="dnote">'+esc(g.note)+'</div></div>';
+  s+='<div><div class="dlabel">Scale</div><div class="dnum" style="font-size:22px;color:var(--muted)">'+g.v+' / '+g.max+' '+g.unit+'</div><div class="dnote" style="margin-top:10px">Needle at '+Math.round(g.v/g.max*100)+'% of scale. Filter: '+(filter==='all'?'all traffic':esc(filter))+'.</div><div class="dnote">Gauges are drawn in SVG and recomputed on every filter change. No numbers are rounded twice.</div></div>';
+  $('detail').innerHTML=s;
+}
+function renderBerths(){
+  var bi=berthIdx();
+  var html='';
+  BERTHS.forEach(function(b,i){
+    var dim=bi!==null&&i!==bi;
+    var sel=bi!==null&&i===bi;
+    var occColor=b.occ?'#7a9a5c':'#c1443c';
+    var status=b.occ?(b.crane?b.crane+' working':'alongside'):'clear';
+    html+='<tr class="'+(dim?'dim ':'')+(sel?'sel':'')+'"><td><b>'+b.id+'</b></td><td>'+b.quay+'</td><td class="num">'+b.len+' m</td><td>'+(b.vessel?esc(b.vessel):'—')+'</td><td>'+b.type+'</td><td class="num">'+(b.gt?b.gt.toLocaleString():'—')+'</td><td><span class="occ" style="background:'+occColor+'"></span>'+(b.occ?'100%':'0%')+'</td><td>'+(b.crane||'—')+'</td><td>'+status+'</td></tr>';
+  });
+  $('berthBody').innerHTML=html;
+}
+function renderFeed(){
+  var bi=berthIdx();
+  var p=$('feedBody');p.innerHTML='';
+  var rows=FEED.filter(function(e){return bi===null||e.b===BERTHS[bi].id;});
+  if(!rows.length){p.innerHTML='<div class="fempty">No traffic on this filter yet. The port is quiet, which is itself a forecast.</div>';return;}
+  rows.forEach(function(e){
+    var r=document.createElement('div');r.className='frow';
+    r.innerHTML='<span class="ft">'+e.t+'</span><span class="fb">'+e.b+'</span><span>'+esc(e.x)+'</span>';
+    p.appendChild(r);
+  });
+}
+function renderMeta(){
+  var bi=berthIdx();
+  var label=filter==='all'?'all traffic':(filter.indexOf('b')===0?BERTHS[parseInt(filter.slice(1),10)].id+' — '+BERTHS[parseInt(filter.slice(1),10)].quay:filter);
+  $('filterMeta').textContent='Showing '+label+' · 6 gauges live';
+  $('simMeta').textContent=simCount+' event'+(simCount===1?'':'s')+' this session';
+  var live=$('liveTag');
+  if(simTimer){live.textContent='LIVE';live.className='live on';}else{live.textContent='PAUSED';live.className='live';}
+}
+function addEvent(){
+  var b=BERTHS[Math.floor(Math.random()*BERTHS.length)];
+  var v=b.vessel||'Harbour launch';
+  var templates=[
+    v+' — crane move '+Math.floor(Math.random()*40+1)+': box '+Math.floor(Math.random()*4000+1000)+' to stack '+String.fromCharCode(65+Math.floor(Math.random()*6))+(Math.floor(Math.random()*8)+1),
+    v+' — hose connected, grade 2 fuel',
+    v+' — ramp raised, '+Math.floor(Math.random()*20+1)+' units loaded',
+    'Berth '+b.id.slice(1)+' — sweep complete, clear for next',
+    v+' — grab cycle '+Math.floor(Math.random()*40+1)+': 40 t to silo '+Math.floor(Math.random()*4+1),
+    v+' — lashing check, deck '+Math.floor(Math.random()*6+1)+' cleared',
+    v+' — pilot aboard, outward pilot',
+    v+' — mooring lines adjusted, spring tide',
+    'Berth '+b.id.slice(1)+' — line handler ashore, waiting'
+  ];
+  FEED.unshift({t:nowT(),b:b.id,x:templates[Math.floor(Math.random()*templates.length)]});
+  if(FEED.length>60)FEED.pop();
+  simCount++;
+  renderFeed();renderMeta();
+  var first=$('feedBody').firstChild;
+  if(first&&first.classList)first.classList.add('new');
+}
+function toggleSim(){
+  if(simTimer){clearInterval(simTimer);simTimer=null;}
+  else{simTimer=setInterval(addEvent,2500);addEvent();}
+  renderMeta();
+}
+function init(){
+  var sel=$('filterSel');
+  var opts=[['all','All traffic']];
+  BERTHS.forEach(function(b,i){opts.push(['b'+i,'Berth '+b.id.slice(1)+' — '+b.quay]);});
+  VESSELS.forEach(function(v){opts.push([v,v]);});
+  opts.forEach(function(o){var el=document.createElement('option');el.value=o[0];el.textContent=o[1];sel.appendChild(el);});
+  sel.addEventListener('change',function(){filter=sel.value;selGauge=2;renderGauges();renderDetail();renderBerths();renderFeed();renderMeta();});
+  $('simBtn').addEventListener('click',toggleSim);
+  $('stepBtn').addEventListener('click',function(){addEvent();});
+  renderGauges();renderDetail();renderBerths();renderFeed();renderMeta();
+}
+init();
+})();
+</script>
+</body>
+</html>

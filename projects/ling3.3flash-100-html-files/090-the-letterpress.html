@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Letterpress Union</title>
+<style>
+:root{
+  --base:#f0e9d8; --panel:#e6ddc8; --ink:#1a1a1a; --muted:#6e7b85;
+  --accent:#b5342c; --accent2:#4a4642;
+  --rule:rgba(26,26,26,.22); --rule2:rgba(74,70,66,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:'Courier New',monospace;font-size:14px;line-height:1.6;background-image:repeating-linear-gradient(0deg,rgba(26,26,26,.02) 0 1px,transparent 1px 26px)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+a{color:var(--accent)}
+.masthead{border-bottom:3px double var(--ink)}
+.masthead .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand b{display:block;font-family:Georgia,'Times New Roman',serif;font-size:18px;letter-spacing:.02em}
+.brand span{display:block;font-size:11px;color:var(--muted);letter-spacing:.14em}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{font-size:13px;letter-spacing:.05em;color:var(--ink);text-decoration:none;padding:7px 11px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.hero{padding:52px 0 40px;border-bottom:1px solid var(--rule)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{font-size:12px;letter-spacing:.22em;color:var(--accent);margin-bottom:14px}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,4.4vw,50px);line-height:1.1;font-weight:normal;margin-bottom:18px}
+h1 em{color:var(--accent);font-style:italic}
+.lede{color:var(--muted);font-size:17px;max-width:52ch;margin-bottom:26px;font-family:Georgia,'Times New Roman',serif}
+.btn{display:inline-block;font-size:13px;font-weight:bold;letter-spacing:.06em;padding:11px 20px;background:var(--accent);color:var(--base);text-decoration:none;border:1px solid var(--accent);cursor:pointer}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--muted)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap}
+.herofigure{background:var(--panel);border:1px solid var(--rule);padding:10px}
+.herofigure svg{display:block;width:100%;height:auto}
+section{padding:54px 0;border-bottom:1px solid var(--rule)}
+h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(24px,3vw,34px);font-weight:normal;margin-bottom:10px}
+h2 .no{font-size:15px;letter-spacing:.15em;color:var(--accent);display:block;margin-bottom:8px}
+.sec-intro{color:var(--muted);max-width:64ch;margin-bottom:30px;font-family:Georgia,'Times New Roman',serif}
+.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start}
+.prose p{margin-bottom:14px;font-family:Georgia,'Times New Roman',serif}
+.prose b{color:var(--accent)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.stat{background:var(--panel);padding:16px 14px}
+.stat b{display:block;font-size:24px;color:var(--accent);line-height:1.1}
+.stat span{font-size:10.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.timeline{margin-top:22px;border:1px solid var(--rule);background:var(--panel);padding:18px 20px}
+.timeline h3{font-size:12px;letter-spacing:.2em;color:var(--accent);margin-bottom:12px}
+.timeline table{width:100%;border-collapse:collapse;font-size:12.5px}
+.timeline td{padding:5px 6px;border-bottom:1px dashed var(--rule2)}
+.timeline td:first-child{color:var(--accent);white-space:nowrap}
+.filterbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.fbtn{font-size:12px;letter-spacing:.06em;padding:8px 16px;background:var(--panel);color:var(--ink);border:1px solid var(--muted);cursor:pointer}
+.fbtn:hover{border-color:var(--accent);color:var(--accent)}
+.fbtn.active{background:var(--accent);color:var(--base);border-color:var(--accent)}
+.notecount{margin-left:auto;font-size:11px;color:var(--muted);letter-spacing:.1em}
+.board{background:#c9a876;border:6px solid #8a6f4d;padding:20px;position:relative;box-shadow:inset 0 0 40px rgba(26,26,26,.25)}
+.notices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.notice{background:#f7f2e4;border:1px solid var(--rule);padding:14px 14px 12px;position:relative;box-shadow:2px 3px 0 rgba(26,26,26,.2);transition:transform .12s}
+.notice:hover{transform:translateY(-3px) rotate(0deg)!important}
+.notice .pin{position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid #7a1f19;box-shadow:0 2px 3px rgba(26,26,26,.4)}
+.notice .cat{display:inline-block;font-size:9.5px;font-weight:bold;letter-spacing:.16em;text-transform:uppercase;color:var(--base);background:var(--accent);padding:2px 8px;margin-bottom:8px}
+.notice .cat.jobs{background:var(--accent2)}
+.notice .cat.resolutions{background:#4a6b3a}
+.notice h3{font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.25;margin-bottom:6px}
+.notice .ndate{font-size:10.5px;color:var(--muted);letter-spacing:.06em;margin-bottom:8px}
+.notice p{font-size:11.5px;line-height:1.55;color:var(--ink)}
+.notice .nref{font-size:9.5px;color:var(--muted);margin-top:8px;letter-spacing:.1em}
+.empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed var(--muted);background:rgba(240,233,216,.5)}
+.tester{background:var(--panel);border:1px solid var(--rule);padding:22px}
+.tester h3{font-size:12px;letter-spacing:.2em;color:var(--accent);margin-bottom:16px}
+.trow{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;align-items:end;margin-bottom:18px}
+.trow label{display:block;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.trow input[type=text],.trow select{width:100%;background:var(--base);color:var(--ink);border:1px solid var(--muted);font-family:'Courier New',monospace;font-size:13px;padding:9px 10px}
+.trow input[type=range]{width:100%;accent-color:var(--accent);height:22px}
+.trow input[type=range]:focus{outline:none}
+.trow .val{font-size:11px;color:var(--accent);font-weight:bold}
+.specimen{background:#f7f2e4;border:1px solid var(--rule);padding:26px 22px;min-height:140px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.specimen .stext{color:var(--ink);line-height:1.15;word-break:break-word;max-width:100%}
+.spec-caption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--muted);margin-top:12px;letter-spacing:.06em}
+.sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.sheetblock{background:var(--panel);border:1px solid var(--rule);padding:16px}
+.sheetblock h4{font-size:11px;letter-spacing:.18em;color:var(--accent);margin-bottom:10px;text-transform:uppercase}
+.sheetblock .big{font-size:34px;line-height:1.1;margin-bottom:8px;color:var(--ink)}
+.sheetblock .alpha{font-size:13px;line-height:1.7;color:var(--muted);word-break:break-word}
+.sheetblock .meta{font-size:10.5px;color:var(--muted);margin-top:10px;letter-spacing:.06em;border-top:1px dashed var(--rule2);padding-top:8px}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);background:var(--panel)}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:680px}
+.tbl th{text-align:left;color:var(--accent);border-bottom:2px solid var(--accent);padding:9px 12px;letter-spacing:.05em;font-size:11px;text-transform:uppercase;white-space:nowrap}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl tr:hover td{background:rgba(181,52,44,.06)}
+footer{padding:44px 0 54px}
+.footgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+footer h4{font-size:11.5px;letter-spacing:.2em;color:var(--accent);margin-bottom:12px;text-transform:uppercase}
+footer p{color:var(--muted);font-size:13px;margin-bottom:6px}
+footer .colophon{font-size:12px;border-top:1px solid var(--rule);margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:900px){
+  .hero-grid,.cols{grid-template-columns:1fr}
+  .notices{grid-template-columns:1fr 1fr}
+  .sheet{grid-template-columns:1fr}
+  .trow{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  .hero{padding:34px 0 30px}
+  section{padding:38px 0}
+  .notices{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr}
+  .notecount{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="none" stroke="#b5342c" stroke-width="1.8"/><path d="M17,7 L19.4,14.2 L27,14.2 L20.8,18.6 L23.2,26 L17,21.4 L10.8,26 L13.2,18.6 L7,14.2 L14.6,14.2 Z" fill="#b5342c"/></svg>
+      <span><b>The Letterpress Union</b><span>Est. 1892 &middot; Printer's Court</span></span>
+    </a>
+    <nav>
+      <a href="#union">The Union</a>
+      <a href="#notices">The Notices</a>
+      <a href="#specimens">The Specimens</a>
+      <a href="#meetings">The Meetings</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">THE UNION HALL &middot; 12 PRINTER'S COURT &middot; EST. 1892</div>
+      <h1>Ink, paper, <em>and the notice board.</em></h1>
+      <p class="lede">We are the print workers' union: the compositors, the pressmen, the ink mixers and the apprentices. The notice board is the union's voice — meetings, jobs and resolutions, pinned where everyone can read them. Below it, a type tester set in the union's own faces.</p>
+      <div class="btnrow">
+        <a class="btn" href="#notices">Read the notices</a>
+        <a class="btn ghost" href="#specimens">Try the type tester</a>
+      </div>
+    </div>
+    <figure class="herofigure">
+      <svg viewBox="0 0 460 340" role="img" aria-label="A union notice board with pinned notices and a union label with a star">
+        <rect width="460" height="340" fill="#e6ddc8"/>
+        <rect x="20" y="20" width="420" height="300" fill="#c9a876" stroke="#8a6f4d" stroke-width="8"/>
+        <g opacity=".25" fill="#8a6f4d"><circle cx="60" cy="60" r="2"/><circle cx="140" cy="90" r="2"/><circle cx="220" cy="50" r="2"/><circle cx="300" cy="100" r="2"/><circle cx="380" cy="60" r="2"/><circle cx="100" cy="150" r="2"/><circle cx="340" cy="160" r="2"/><circle cx="400" cy="200" r="2"/><circle cx="60" cy="260" r="2"/><circle cx="200" cy="290" r="2"/><circle cx="320" cy="280" r="2"/></g>
+        <g transform="rotate(-3 120 120)">
+          <rect x="60" y="70" width="120" height="100" fill="#f7f2e4" stroke="#1a1a1a" stroke-width="1.4"/>
+          <circle cx="120" cy="70" r="5" fill="#b5342c"/>
+          <rect x="72" y="84" width="60" height="8" fill="#b5342c"/>
+          <g stroke="#6e7b85" stroke-width="1.4"><path d="M72,102 h96 M72,112 h96 M72,122 h96 M72,132 h72 M72,142 h84"/></g>
+        </g>
+        <g transform="rotate(2 290 130)">
+          <rect x="230" y="80" width="120" height="100" fill="#f7f2e4" stroke="#1a1a1a" stroke-width="1.4"/>
+          <circle cx="290" cy="80" r="5" fill="#b5342c"/>
+          <rect x="242" y="94" width="70" height="8" fill="#4a4642"/>
+          <g stroke="#6e7b85" stroke-width="1.4"><path d="M242,112 h96 M242,122 h96 M242,132 h96 M242,142 h60 M242,152 h80"/></g>
+        </g>
+        <g transform="rotate(-2 200 240)">
+          <rect x="140" y="200" width="130" height="90" fill="#f7f2e4" stroke="#1a1a1a" stroke-width="1.4"/>
+          <circle cx="205" cy="200" r="5" fill="#b5342c"/>
+          <rect x="152" y="214" width="80" height="8" fill="#4a6b3a"/>
+          <g stroke="#6e7b85" stroke-width="1.4"><path d="M152,232 h106 M152,242 h106 M152,252 h106 M152,262 h70"/></g>
+        </g>
+        <g transform="translate(370,250)">
+          <circle r="34" fill="#f7f2e4" stroke="#b5342c" stroke-width="2.5"/>
+          <circle r="27" fill="none" stroke="#b5342c" stroke-width="1"/>
+          <path d="M0,-20 L4.7,-6.5 L19,-6.2 L7.6,2.5 L11.8,16.2 L0,8 L-11.8,16.2 L-7.6,2.5 L-19,-6.2 L-4.7,-6.5 Z" fill="#b5342c"/>
+          <text y="48" text-anchor="middle" font-family="Courier New, monospace" font-size="8" fill="#1a1a1a" letter-spacing="1">THE LETTERPRESS UNION</text>
+        </g>
+        <text x="30" y="40" font-family="Courier New, monospace" font-size="9" fill="#f7f2e4" letter-spacing="2">NOTICE BOARD &middot; WEEK 52</text>
+      </svg>
+    </figure>
+  </div>
+</div>
+
+<main>
+
+<section id="union">
+  <div class="wrap">
+    <h2><span class="no">I &middot; THE UNION</span>The members, the history</h2>
+    <div class="cols">
+      <div class="prose">
+        <p>The Letterpress Union was founded in <b>1892</b> in the back room of a jobbing printer, by nine compositors who had had enough of the ten-hour day. The union's first resolution was short: <b>eight hours for setting, eight for press, eight for sleep.</b> It is still on the wall, in the same hand.</p>
+        <p>The union keeps three things: the <b>press shop</b> (a Heidelberg Windmill of 1962, a 1906 Arab platen, and a proof press that nobody is allowed to oil), the <b>specimen archive</b> (four thousand sheets, filed by foundry), and the <b>notice board</b> (the union's voice, pinned every Monday).</p>
+        <p>Membership is open to anyone who sets type, runs a press, mixes ink or serves an apprenticeship. Dues are one hour's wage a month, and the union's answer to every question is the same: <b>print it.</b></p>
+      </div>
+      <div>
+        <div class="stats">
+          <div class="stat"><b>312</b><span>Members</span></div>
+          <div class="stat"><b>3</b><span>Presses</span></div>
+          <div class="stat"><b>4,000</b><span>Specimens</span></div>
+          <div class="stat"><b>1892</b><span>Founded</span></div>
+        </div>
+        <div class="timeline">
+          <h3>THE UNION &middot; A SHORT HISTORY</h3>
+          <table>
+            <tr><td>1892</td><td>Founded at the jobbing printer's, Printer's Court</td></tr>
+            <tr><td>1906</td><td>The Arab platen bought second-hand for &pound;18</td></tr>
+            <tr><td>1931</td><td>The first specimen archive, 400 sheets</td></tr>
+            <tr><td>1962</td><td>The Heidelberg Windmill installed</td></tr>
+            <tr><td>1998</td><td>The archive saved from the clearance</td></tr>
+            <tr><td>2027</td><td>The foundry resolution goes to the vote</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="notices">
+  <div class="wrap">
+    <h2><span class="no">II &middot; THE NOTICES</span>The notice board</h2>
+    <p class="sec-intro">Meetings, jobs and resolutions, pinned where everyone can read them. Filter by category; the board is re-pinned every Monday at ten.</p>
+    <div class="filterbar">
+      <button class="fbtn active" type="button" data-cat="all">All notices</button>
+      <button class="fbtn" type="button" data-cat="meetings">Meetings</button>
+      <button class="fbtn" type="button" data-cat="jobs">Jobs</button>
+      <button class="fbtn" type="button" data-cat="resolutions">Resolutions</button>
+      <span class="notecount" id="noteCount"></span>
+    </div>
+    <div class="board">
+      <div class="notices" id="noticeGrid"></div>
+    </div>
+  </div>
+</section>
+
+<section id="specimens">
+  <div class="wrap">
+    <h2><span class="no">III &middot; THE SPECIMENS</span>The type tester</h2>
+    <p class="sec-intro">Set a line, choose a size and a weight, and read it in the union's own face. The tester is live: every keystroke is set, inked and printed.</p>
+    <div class="tester">
+      <h3>THE SPECIMEN TESTER &middot; GEORGIA</h3>
+      <div class="trow">
+        <div><label for="specText">The line</label><input type="text" id="specText" value="The quick brown fox prints." maxlength="90"></div>
+        <div><label for="specSize">Size &middot; <span class="val" id="sizeVal">44 px</span></label><input type="range" id="specSize" min="12" max="120" step="2" value="44"></div>
+        <div><label for="specWeight">Weight</label>
+          <select id="specWeight">
+            <option value="400">Regular</option>
+            <option value="700">Bold</option>
+            <option value="italic">Italic</option>
+            <option value="bolditalic">Bold Italic</option>
+          </select>
+        </div>
+      </div>
+      <div class="specimen"><div class="stext" id="specTextOut">The quick brown fox prints.</div></div>
+      <div class="spec-caption">
+        <span id="specCaption">GEORGIA &middot; 44 PX &middot; REGULAR</span>
+        <span>SET LIVE &middot; INKED &middot; PRINTED</span>
+      </div>
+    </div>
+    <div class="sheet">
+      <div class="sheetblock">
+        <h4>Georgia &middot; The Prose Face</h4>
+        <div class="big" style="font-family:Georgia,'Times New Roman',serif">Aa Gg Qq Rr</div>
+        <div class="alpha" style="font-family:Georgia,'Times New Roman',serif">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp;?!@&sect;&pound;&mdash;&mdash;<br>The quick brown fox jumps over the lazy dog.</div>
+        <div class="meta">DESIGNED 1993 &middot; SERIF &middot; THE UNION'S PROSE FACE SINCE 1996</div>
+      </div>
+      <div class="sheetblock">
+        <h4>Courier New &middot; The Notices</h4>
+        <div class="big" style="font-family:'Courier New',monospace">Aa Gg Qq Rr</div>
+        <div class="alpha" style="font-family:'Courier New',monospace">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp;?!@&sect;&pound;&mdash;&mdash;<br>The quick brown fox jumps over the lazy dog.</div>
+        <div class="meta">DESIGNED 1955 &middot; MONOSPACE &middot; EVERY NOTICE, EVERY LEDGER</div>
+      </div>
+      <div class="sheetblock">
+        <h4>Arial &middot; The Signage</h4>
+        <div class="big" style="font-family:Arial,Helvetica,sans-serif">Aa Gg Qq Rr</div>
+        <div class="alpha" style="font-family:Arial,Helvetica,sans-serif">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp;?!@&sect;&pound;&mdash;&mdash;<br>The quick brown fox jumps over the lazy dog.</div>
+        <div class="meta">DESIGNED 1956 &middot; GROTESQUE &middot; THE UNION'S SIGNAGE FACE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="meetings">
+  <div class="wrap">
+    <h2><span class="no">IV &middot; THE MEETINGS</span>The winter and spring meetings</h2>
+    <p class="sec-intro">Every meeting is at the Union Hall, 12 Printer's Court, at 19:00 unless the notice says otherwise. The agenda is pinned a week before; the minutes are printed and filed.</p>
+    <div class="tablewrap">
+      <table class="tbl">
+        <thead><tr><th>Date</th><th>Meeting</th><th>Time</th><th>Place</th><th>Agenda</th></tr></thead>
+        <tbody>
+          <tr><td>Thu 12 Feb 2027</td><td>The February Meeting</td><td>19:00</td><td>Union Hall</td><td>The winter print run, the new press, dues</td></tr>
+          <tr><td>Sat 7 Feb 2027</td><td>The Type Specimen Swap</td><td>14:00</td><td>Union Hall</td><td>Bring a specimen, take a specimen</td></tr>
+          <tr><td>Fri 19 Mar 2027</td><td>The Annual General Meeting</td><td>18:30</td><td>Union Hall</td><td>Election of the committee, the foundry vote</td></tr>
+          <tr><td>Sat 24 Apr 2027</td><td>The Spring Social</td><td>18:00</td><td>The Foundry Room</td><td>The annual supper, the specimen swap</td></tr>
+          <tr><td>Thu 13 May 2027</td><td>The May Meeting</td><td>19:00</td><td>Union Hall</td><td>The archive digitization, the apprentice intake</td></tr>
+          <tr><td>Sat 5 Jun 2027</td><td>The Open Press Day</td><td>10:00</td><td>The Press Shop</td><td>The Windmill runs all day, tea provided</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <h4>The Union Hall</h4>
+        <p>12 Printer's Court, York YO1 8QT</p>
+        <p>Open Mon&ndash;Fri, 09:00&ndash;17:00</p>
+        <p>The press shop: Saturdays, 10:00&ndash;16:00</p>
+      </div>
+      <div>
+        <h4>The Union</h4>
+        <p>Shop steward: Mr. J. Airey</p>
+        <p>Secretary: Mrs. A. Whitlock</p>
+        <p>Registered union No. 1892/11</p>
+      </div>
+      <div>
+        <h4>Colophon</h4>
+        <p>Notices set in Courier New; specimens in Georgia.</p>
+        <p>Printed on the union's own proof press.</p>
+        <p>&copy; 2026 The Letterpress Union</p>
+      </div>
+    </div>
+    <div class="colophon">
+      <span>EIGHT HOURS FOR SETTING, EIGHT FOR PRESS, EIGHT FOR SLEEP</span>
+      <span>EST. 1892</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var NOTICES=[
+ {cat:"meetings",title:"The February Meeting",date:"Thu 12 Feb 2027 &middot; 19:00 &middot; Union Hall",ref:"N-2027/04",body:"Agenda: the winter print run, the new press, and the dues for the coming year. The minutes of the January meeting will be printed and read. Tea at half past."},
+ {cat:"meetings",title:"The Type Specimen Swap",date:"Sat 7 Feb 2027 &middot; 14:00 &middot; Union Hall",ref:"N-2027/03",body:"Bring a specimen, take a specimen. The archive table will be open with the foundry duplicates. No money changes hands; a specimen is its own currency."},
+ {cat:"meetings",title:"The Annual General Meeting",date:"Fri 19 Mar 2027 &middot; 18:30 &middot; Union Hall",ref:"N-2027/07",body:"Election of the committee, the report of the shop steward, and the vote on Resolution 2027/2, the type foundry. Proxies are accepted in writing."},
+ {cat:"meetings",title:"The Spring Social",date:"Sat 24 Apr 2027 &middot; 18:00 &middot; The Foundry Room",ref:"N-2027/11",body:"The annual supper, the specimen swap, and the printing of the union's own broadside on the Windmill. Members may bring one guest and one proof."},
+ {cat:"jobs",title:"Wanted: a compositor",date:"Full time &middot; Mon&ndash;Fri &middot; &pound;14.50 an hour",ref:"N-2027/01",body:"The union's print shop seeks a compositor for the jobbing work. Type must be set by hand and by the union's own rules. Write to the shop steward, with a line of your setting."},
+ {cat:"jobs",title:"Apprentice pressman",date:"Two years &middot; day release &middot; &pound;9.50 an hour",ref:"N-2027/02",body:"The press is a Heidelberg Windmill of 1962 and it has opinions. The apprentice will learn to make ready, to wash up, and to oil nothing without permission."},
+ {cat:"jobs",title:"Ink mixer wanted",date:"Part time &middot; Tue &amp; Thu &middot; &pound;13.00 an hour",ref:"N-2027/05",body:"Must be able to tell vermilion from cadmium by eye and to match a swatch to a hair. The ink room is warm and the smell is honest."},
+ {cat:"jobs",title:"Press repair, evening work",date:"Evenings &middot; &pound;18.00 an hour",ref:"N-2027/06",body:"The 1906 Arab platen needs a new gripper and a patient hand. Experience with platen presses is essential; experience with the union's opinions is helpful."},
+ {cat:"jobs",title:"Saturday press operator",date:"Saturdays &middot; &pound;12.00 an hour",ref:"N-2027/08",body:"The community press runs on Saturdays for the neighbourhood's jobs. Tea is provided. The operator is expected to teach the Saturday class to wash up."},
+ {cat:"resolutions",title:"Resolution 2027/1: the weekend shift",date:"Carried unanimously &middot; 14 Jan 2027",ref:"R-2027/01",body:"The union resolves that no member shall be asked to work the Sunday shift without a fortnight's notice in writing, and that the notice shall be printed, not emailed."},
+ {cat:"resolutions",title:"Resolution 2027/2: the type foundry",date:"To the vote &middot; 19 Mar 2027",ref:"R-2027/02",body:"The union resolves to support the reopening of the local type foundry, to buy its first fount from it, and to set the union's own notices in its type from that day."},
+ {cat:"resolutions",title:"Resolution 2027/3: the archive",date:"Carried 31&ndash;4 &middot; 14 Jan 2027",ref:"R-2027/03",body:"The union resolves that the specimen archive shall be digitized, by hand, by members, over the winter — one sheet a night, no exceptions, the kettle on."}
+];
+var CAT_LABEL={meetings:"Meetings",jobs:"Jobs",resolutions:"Resolutions"};
+var cat="all";
+var grid=document.getElementById("noticeGrid");
+var count=document.getElementById("noteCount");
+function render(){
+  var list=NOTICES.filter(function(n){return cat==="all"||n.cat===cat;});
+  count.textContent=list.length+" OF "+NOTICES.length+" NOTICES PINNED";
+  grid.innerHTML=list.map(function(n,i){
+    var rot=((i%5)-2)*0.8;
+    return '<article class="notice" style="transform:rotate('+rot+'deg)">'+
+      '<span class="pin"></span>'+
+      '<span class="cat '+n.cat+'">'+CAT_LABEL[n.cat]+'</span>'+
+      '<h3>'+n.title+'</h3>'+
+      '<div class="ndate">'+n.date+'</div>'+
+      '<p>'+n.body+'</p>'+
+      '<div class="nref">'+n.ref+' &middot; PINNED WEEK 52</div>'+
+    '</article>';
+  }).join("")||'<div class="empty">No notices in this category. The board is re-pinned every Monday.</div>';
+}
+document.querySelectorAll(".fbtn").forEach(function(b){
+  b.addEventListener("click",function(){
+    cat=b.getAttribute("data-cat");
+    document.querySelectorAll(".fbtn").forEach(function(x){x.classList.toggle("active",x===b);});
+    render();
+  });
+});
+render();
+
+/* specimen tester */
+var specText=document.getElementById("specText");
+var specSize=document.getElementById("specSize");
+var specWeight=document.getElementById("specWeight");
+var specOut=document.getElementById("specTextOut");
+var sizeVal=document.getElementById("sizeVal");
+var specCaption=document.getElementById("specCaption");
+function setSpec(){
+  var t=specText.value||" ";
+  var s=+specSize.value;
+  var w=specWeight.value;
+  var css;
+  if(w==="italic")css="italic 400 "+s+"px Georgia, 'Times New Roman', serif";
+  else if(w==="bolditalic")css="italic 700 "+s+"px Georgia, 'Times New Roman', serif";
+  else css=w+" "+s+"px Georgia, 'Times New Roman', serif";
+  specOut.style.font=css;
+  sizeVal.textContent=s+" px";
+  var wn={ "400":"REGULAR","700":"BOLD","italic":"ITALIC","bolditalic":"BOLD ITALIC"}[w];
+  specCaption.textContent="GEORGIA \u00b7 "+s+" PX \u00b7 "+wn;
+}
+[specText,specSize,specWeight].forEach(function(inp){
+  inp.addEventListener("input",setSpec);
+  inp.addEventListener("change",setSpec);
+});
+setSpec();
+})();
+</script>
+</body>
+</html>

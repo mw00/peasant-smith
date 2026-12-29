@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Night Watch — Bellwether Museum Security</title>
+<style>
+:root{
+  --night:#141428; --panel:#1e1e38; --paper:#f0e9d8; --muted:#8a8aa0;
+  --amber:#c98a2d; --black:#1a1a1a; --line:#2e2e50; --dusk:#3a3a6e; --deep:#2a4a6e; --dawn:#c9a227;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--paper);font-family:'Courier New',Courier,monospace;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.serif{font-family:Georgia,'Times New Roman',serif}
+.masthead{border-bottom:3px double var(--muted);padding:16px 0 14px}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.brand{font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:var(--paper)}
+.brand small{display:block;font-size:10px;letter-spacing:.2em;color:var(--muted);margin-top:2px}
+nav a{font-family:'Courier New',monospace;font-size:13px;color:var(--amber);text-decoration:none;margin-left:18px;border-bottom:1px solid transparent;padding-bottom:2px}
+nav a:hover{border-bottom-color:var(--amber)}
+.hero{padding:44px 0 32px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+h1{font-family:Georgia,serif;font-size:clamp(32px,5vw,52px);line-height:1.08;font-weight:normal;color:var(--paper)}
+.lede{font-size:18px;color:var(--muted);max-width:46ch;margin:16px 0 24px}
+.cta{display:inline-block;background:var(--amber);color:var(--black);font-family:'Courier New',monospace;font-size:13px;letter-spacing:.08em;padding:12px 22px;text-decoration:none;border:1px solid var(--amber);cursor:pointer}
+.cta:hover{background:var(--paper);border-color:var(--paper)}
+.cta.alt{background:transparent;color:var(--amber);border-color:var(--amber);margin-left:10px}
+.herofigure svg{width:100%;height:auto;display:block}
+section{border-top:1px solid var(--line);padding:42px 0}
+h2{font-family:Georgia,serif;font-size:30px;font-weight:normal;color:var(--paper);margin-bottom:6px}
+h2 .no{font-family:'Courier New',monospace;font-size:13px;color:var(--amber);letter-spacing:.18em;display:block;margin-bottom:6px}
+.sub{color:var(--muted);max-width:72ch;margin-bottom:24px}
+.prose p{margin-bottom:14px;max-width:72ch;color:#c9c2b0}
+/* rota */
+.rota{overflow-x:auto}
+.rota table{width:100%;border-collapse:collapse;min-width:640px}
+.rota th{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.12em;color:var(--muted);border-bottom:2px solid var(--muted);padding:8px 6px;font-weight:normal;text-align:center}
+.rota th.off{width:190px;text-align:left}
+.rota td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:center}
+.rota td.off{font-size:13px;text-align:left;color:var(--paper);padding-left:6px}
+.rota td.off .cnt{display:inline-block;background:var(--amber);color:var(--black);font-size:11px;padding:1px 7px;margin-left:8px;font-weight:bold}
+.cell{width:100%;min-height:34px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-family:'Courier New',monospace;font-size:10px;cursor:pointer;letter-spacing:.04em}
+.cell:hover{border-color:var(--amber)}
+.cell.dusk{background:var(--dusk);color:var(--paper);border-color:var(--dusk)}
+.cell.deep{background:var(--deep);color:var(--paper);border-color:var(--deep)}
+.cell.dawn{background:var(--dawn);color:var(--black);border-color:var(--dawn)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0 0;font-size:11px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;display:inline-block;border:1px solid var(--line)}
+.legend .l-off{background:var(--panel)}
+.legend .l-dusk{background:var(--dusk)}
+.legend .l-deep{background:var(--deep)}
+.legend .l-dawn{background:var(--dawn)}
+/* incidents */
+.incgrid{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start}
+.incform{background:var(--panel);border:1px solid var(--line);padding:22px}
+.incform h3{font-family:Georgia,serif;font-size:20px;font-weight:normal;margin-bottom:14px}
+.incform label{display:block;font-size:11px;color:var(--muted);letter-spacing:.1em;margin-bottom:4px}
+.incform input,.incform select,.incform textarea{width:100%;background:var(--night);border:1px solid var(--line);color:var(--paper);padding:9px 11px;font-family:'Courier New',monospace;font-size:13px;margin-bottom:14px}
+.incform textarea{min-height:80px;resize:vertical}
+.incform button{width:100%}
+.inclog{background:var(--panel);border:1px solid var(--line);min-height:300px}
+.inclog .ilh{font-size:12px;letter-spacing:.12em;color:var(--muted);padding:12px 16px;border-bottom:1px solid var(--line)}
+.incrow{display:grid;grid-template-columns:64px 1fr 110px 100px;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:start}
+.incrow .it{font-size:13px;color:var(--amber)}
+.incrow .il{font-size:13px;color:var(--paper)}
+.incrow .il small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.incrow .io{font-size:11px;color:var(--muted)}
+.status{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.06em;padding:4px 8px;border:1px solid;cursor:pointer;text-align:center;text-transform:uppercase}
+.status.reported{color:#e8a09a;border-color:#e8a09a}
+.status.investigating{color:var(--amber);border-color:var(--amber)}
+.status.resolved{color:#9ac99a;border-color:#9ac99a}
+.confirm{margin-top:14px;background:var(--panel);border-left:4px solid var(--amber);padding:12px 16px;font-size:12px;color:var(--paper);display:none}
+.confirm.show{display:block}
+/* team */
+table.team{width:100%;border-collapse:collapse;font-size:14px}
+table.team th{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.12em;text-align:left;color:var(--muted);border-bottom:2px solid var(--muted);padding:8px 10px;font-weight:normal}
+table.team td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;color:#c9c2b0}
+table.team td.mono{font-size:12px}
+table.team td b{color:var(--paper)}
+table.team tr:hover td{background:var(--panel)}
+footer{border-top:3px double var(--line);margin-top:20px;padding:26px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+footer .mono{font-size:12px}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .incgrid{grid-template-columns:1fr}
+  .incrow{grid-template-columns:52px 1fr 84px;grid-template-rows:auto auto}
+  .incrow .io{grid-column:2}
+  .incrow .status{grid-column:3;grid-row:1}
+  nav a{margin-left:0;margin-right:16px}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Night Watch<small>Bellwether Museum · Security · est. 1931</small></div>
+    <nav>
+      <a href="#museum">The Museum</a>
+      <a href="#rota">The Rota</a>
+      <a href="#incidents">The Incidents</a>
+      <a href="#team">The Team</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Seven nights. One museum. No one sleeps.</h1>
+      <p class="lede">The Bellwether Museum has six night watchers, four thousand objects, and one rule that is never written down: whatever happens on the night shift stays on the night shift. The rota is below. File an incident, and the rota will count it.</p>
+      <a class="cta" href="#incidents">File an incident</a>
+      <a class="cta alt" href="#rota">The rota</a>
+    </div>
+    <div class="herofigure" aria-label="A torch with a beam">
+      <svg viewBox="0 0 460 400" role="img" aria-label="The torch">
+        <rect x="0" y="0" width="460" height="400" fill="#1e1e38"/>
+        <polygon points="254,228 460,40 460,400" fill="#c98a2d" opacity="0.12"/>
+        <polygon points="254,228 460,120 460,336" fill="#c98a2d" opacity="0.1"/>
+        <rect x="52" y="212" width="96" height="32" rx="10" fill="#2a2a4e" stroke="#8a8aa0" stroke-width="2"/>
+        <rect x="140" y="198" width="72" height="60" rx="8" fill="#3a3a5e" stroke="#8a8aa0" stroke-width="2"/>
+        <rect x="206" y="190" width="22" height="76" rx="6" fill="#8a8aa0"/>
+        <ellipse cx="240" cy="228" rx="16" ry="42" fill="#c98a2d" opacity="0.9"/>
+        <ellipse cx="240" cy="228" rx="9" ry="30" fill="#f0e9d8" opacity="0.85"/>
+        <ellipse cx="240" cy="228" rx="4" ry="16" fill="#ffffff" opacity="0.9"/>
+        <text x="122" y="372" text-anchor="middle" font-family="Courier New, monospace" font-size="11" fill="#8a8aa0">THE TORCH · KEPT LIT SINCE 1931 · DO NOT POINT AT THE GLASS</text>
+        <text x="20" y="30" font-family="Courier New, monospace" font-size="11" fill="#8a8aa0">BELLWETHER MUSEUM · NIGHT SHIFT · 18:00 TO 06:00</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<section id="museum">
+  <div class="wrap">
+    <h2><span class="no">01 — THE MUSEUM</span>The building, the collections, the night</h2>
+    <div class="prose">
+      <p>The Bellwether Museum is a building with two lives. In the day it is a museum: four thousand objects, eleven galleries, a café that sells £4.50 tea and nothing else. At night it is a building that is awake, and the six people who work it are the only ones who know which of the two lives is the real one.</p>
+      <p>The collections are miscellaneous by design. The founder, a woman named Ada Bellwether, collected whatever the city was throwing away: a lighthouse lens, a set of false teeth, the bell from a tram that never ran, and a room full of clocks that all show a different time. The night shift is responsible for all of it, and for the building, and for each other.</p>
+      <p>The rota below is the night shift's own. Click any cell to change an officer's shift for that night — Off, Dusk, Deep, or Dawn. The incident count beside each name is live: file an incident and the count moves. The museum is listening.</p>
+    </div>
+  </div>
+</section>
+
+<section id="rota">
+  <div class="wrap">
+    <h2><span class="no">02 — THE ROTA</span>The interactive grid</h2>
+    <p class="sub">Six officers, seven nights, four shifts. Click a cell to cycle the shift. The incident count beside each officer updates as incidents are filed below.</p>
+    <div class="rota">
+      <table id="rotaTable">
+        <thead><tr>
+          <th class="off">OFFICER / NIGHT</th>
+          <th>MON</th><th>TUE</th><th>WED</th><th>THU</th><th>FRI</th><th>SAT</th><th>SUN</th>
+        </tr></thead>
+        <tbody id="rotaBody"></tbody>
+      </table>
+    </div>
+    <div class="legend">
+      <span><i class="l-off"></i> OFF</span>
+      <span><i class="l-dusk"></i> DUSK 18–00</span>
+      <span><i class="l-deep"></i> DEEP 00–06</span>
+      <span><i class="l-dawn"></i> DAWN 06–12</span>
+      <span style="margin-left:auto">CLICK A CELL TO CYCLE</span>
+    </div>
+  </div>
+</section>
+
+<section id="incidents">
+  <div class="wrap">
+    <h2><span class="no">03 — THE INCIDENTS</span>The interactive log</h2>
+    <p class="sub">File an incident and it is added to the log, counted against the officer, and marked reported. Click a status to move it along: reported, investigating, resolved.</p>
+    <div class="incgrid">
+      <form class="incform" id="incForm" novalidate>
+        <h3>File an incident</h3>
+        <label for="iTime">Time (24h)</label>
+        <input id="iTime" type="text" required placeholder="22:14">
+        <label for="iLoc">Location</label>
+        <select id="iLoc">
+          <option>The Lobby</option><option>East Wing</option><option>West Wing</option>
+          <option>Gallery 4</option><option>The Crypt</option><option>The Cellar</option>
+          <option>The Roof</option><option>The Clock Room</option>
+        </select>
+        <label for="iDesc">What happened</label>
+        <textarea id="iDesc" required placeholder="A case was found open. Nothing missing. The case was empty."></textarea>
+        <label for="iOfficer">Officer</label>
+        <select id="iOfficer"></select>
+        <button type="submit" class="cta">File the incident</button>
+        <div class="confirm" id="incConfirm"></div>
+      </form>
+      <div class="inclog">
+        <div class="ilh">INCIDENT LOG · NIGHT SHIFT · MOST RECENT FIRST</div>
+        <div id="incList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <h2><span class="no">04 — THE TEAM</span>Six people, one building</h2>
+    <p class="sub">In the order they joined the night shift. The incident column is live.</p>
+    <table class="team">
+      <thead><tr><th>Name</th><th>Role</th><th>Years</th><th>Nights</th><th>Incidents</th></tr></thead>
+      <tbody id="teamBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>The Night Watch · Bellwether Museum · 14 Bellwether Row, Northhaven · Night shift 18:00–06:00</div>
+    <div class="mono">© 2026 The Night Watch · The log is kept in pencil · The clocks are all wrong</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var OFFICERS=[
+{id:'delgado',name:'R. "Rosa" Delgado',role:'Chief watcher',years:12,nights:'Tue–Sat',counts:{}},
+{id:'okoye',name:'T. "Tomas" Okoye',role:'Watcher',years:6,nights:'Mon–Fri',counts:{}},
+{id:'fitz',name:'M. "Mags" Fitzpatrick',role:'Watcher',years:3,nights:'Wed–Sun',counts:{}},
+{id:'park',name:'J. "Jin" Park',role:'Watcher',years:8,nights:'Mon–Thu',counts:{}},
+{id:'brennan',name:'A. "Alf" Brennan',role:'Watcher',years:20,nights:'Fri–Sun',counts:{}},
+{id:'qureshi',name:'S. "Sana" Qureshi',role:'Watcher',years:4,nights:'Tue–Sun',counts:{}}
+];
+var NIGHTS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+var SHIFTS=['off','dusk','deep','dawn'];
+var SHIFT_LABEL={off:'OFF',dusk:'DUSK',deep:'DEEP',dawn:'DAWN'};
+var rota={
+  delgado:['dusk','dusk','dusk','dusk','dusk','dusk','off'],
+  okoye:['deep','deep','deep','deep','deep','off','off'],
+  fitz:['off','off','dawn','dawn','dawn','dawn','dawn'],
+  park:['dusk','dusk','dusk','dusk','off','off','off'],
+  brennan:['off','off','off','off','deep','deep','deep'],
+  qureshi:['off','dawn','dawn','dawn','off','dawn','dawn']
+};
+var incidents=[
+{time:'04:15',loc:'The Roof',desc:'A light was seen on the roof. The roof is not accessible.',officer:'park',status:'reported'},
+{time:'03:47',loc:'Gallery 4',desc:'A visitor was found in Gallery 4. The visitor was a cleaner.',officer:'fitz',status:'resolved'},
+{time:'01:02',loc:'The Crypt',desc:'The crypt door was found unlocked. It is always locked.',officer:'okoye',status:'resolved'},
+{time:'22:14',loc:'East Wing',desc:'A case was found open. Nothing missing. The case was empty.',officer:'delgado',status:'investigating'}
+];
+function $(s){return document.querySelector(s)}
+function officerById(id){for(var i=0;i<OFFICERS.length;i++){if(OFFICERS[i].id===id)return OFFICERS[i]}return null}
+function counts(){
+  var c={},i;
+  OFFICERS.forEach(function(o){c[o.id]=0});
+  incidents.forEach(function(inc){c[inc.officer]=(c[inc.officer]||0)+1});
+  return c;
+}
+function renderRota(){
+  var host=$('#rotaBody'),html='',c=counts(),i,j;
+  OFFICERS.forEach(function(o){
+    html+='<tr><td class="off">'+o.name+'<span class="cnt" data-cnt="'+o.id+'">'+c[o.id]+'</span></td>';
+    for(j=0;j<7;j++){
+      var sh=rota[o.id][j];
+      html+='<td><button type="button" class="cell '+sh+'" data-off="'+o.id+'" data-night="'+j+'" aria-label="'+o.name+' '+NIGHTS[j]+' '+SHIFT_LABEL[sh]+'">'+SHIFT_LABEL[sh]+'</button></td>';
+    }
+    html+='</tr>';
+  });
+  host.innerHTML=html;
+}
+function renderIncidents(){
+  var host=$('#incList'),html='',i;
+  for(i=0;i<incidents.length;i++){
+    var inc=incidents[i],o=officerById(inc.officer);
+    html+='<div class="incrow"><span class="it">'+inc.time+'</span><span class="il">'+inc.desc+'<small>'+inc.loc+'</small></span><span class="io">'+(o?o.name:'—')+'</span><button type="button" class="status '+inc.status+'" data-i="'+i+'">'+inc.status+'</button></div>';
+  }
+  host.innerHTML=html;
+}
+function renderTeam(){
+  var host=$('#teamBody'),html='',c=counts(),i;
+  OFFICERS.forEach(function(o){
+    html+='<tr><td><b>'+o.name+'</b></td><td>'+o.role+'</td><td class="mono">'+o.years+' yrs</td><td class="mono">'+o.nights+'</td><td class="mono" data-tcnt="'+o.id+'">'+c[o.id]+'</td></tr>';
+  });
+  host.innerHTML=html;
+}
+function renderOfficerSelect(){
+  var sel=$('#iOfficer'),html='',i;
+  for(i=0;i<OFFICERS.length;i++){html+='<option value="'+OFFICERS[i].id+'">'+OFFICERS[i].name+'</option>'}
+  sel.innerHTML=html;
+}
+function refreshAll(){renderRota();renderIncidents();renderTeam()}
+$('#rotaBody').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('.cell'):null;
+  if(!b)return;
+  var off=b.getAttribute('data-off'),night=+b.getAttribute('data-night');
+  var cur=rota[off][night],idx=SHIFTS.indexOf(cur);
+  rota[off][night]=SHIFTS[(idx+1)%SHIFTS.length];
+  renderRota();
+});
+$('#incList').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('.status'):null;
+  if(!b)return;
+  var i=+b.getAttribute('data-i'),inc=incidents[i];
+  var order=['reported','investigating','resolved'];
+  inc.status=order[(order.indexOf(inc.status)+1)%order.length];
+  renderIncidents();
+});
+$('#incForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var time=$('#iTime').value.trim(),desc=$('#iDesc').value.trim(),off=$('#iOfficer').value,loc=$('#iLoc').value;
+  if(!time||!desc){alert('A time and a description, so the log knows what to say.');return}
+  incidents.unshift({time:time,loc:loc,desc:desc,officer:off,status:'reported'});
+  var o=officerById(off);
+  var c=$('#incConfirm');
+  c.innerHTML='Incident filed at '+time.replace(/</g,'&lt;')+' — '+loc+', against '+o.name+'. The rota has been counted. The night shift has been notified, which is to say: the night shift is already awake.';
+  c.classList.add('show');
+  this.reset();
+  refreshAll();
+});
+renderOfficerSelect();refreshAll();
+})();
+</script>
+</body>
+</html>

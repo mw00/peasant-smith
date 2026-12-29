@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hive — Hillside Apiary</title>
+<style>
+:root{
+  --base:#f0e9d8; --panel:#e6ddc8; --ink:#1a1a1a; --muted:#6e7b85;
+  --amber:#c98a2d; --comb:#e0a458; --card:#f7f1e3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,"Times New Roman",serif;background:var(--base);color:var(--ink);line-height:1.6}
+.mono{font-family:"Courier New",Courier,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* masthead */
+.masthead{background:var(--ink);color:var(--base);border-bottom:4px solid var(--amber)}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-top:14px;padding-bottom:14px}
+.brand{font-family:Georgia,serif;font-weight:700;font-size:23px}
+.brand .tag{display:inline-block;background:var(--amber);color:var(--base);font:700 10.5px "Courier New",monospace;padding:2px 7px;margin-left:10px;vertical-align:3px;letter-spacing:1px}
+.masthead nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-left:auto}
+.masthead nav a{color:var(--base);text-decoration:none;font:700 12px "Courier New",monospace;letter-spacing:1px;padding:4px 0;border-bottom:2px solid transparent}
+.masthead nav a:hover{color:var(--comb);border-bottom-color:var(--amber)}
+
+/* hero */
+.hero{padding:56px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-.5px;font-weight:700}
+.hero h1 em{font-style:italic;color:var(--amber)}
+.hero p.sub{margin:18px 0 26px;max-width:48ch;font-size:16.5px;color:#3d3a35}
+.cta{display:inline-block;background:var(--amber);color:var(--base);text-decoration:none;font:700 13px "Courier New",monospace;letter-spacing:1px;padding:13px 22px;border:2px solid var(--amber)}
+.cta:hover{background:var(--ink);border-color:var(--ink)}
+.cta.ghost{background:transparent;color:var(--ink);border-color:var(--ink);margin-left:10px}
+.cta.ghost:hover{background:var(--ink);color:var(--base)}
+.hiveart svg{display:block;width:100%;height:auto;max-width:380px;margin:0 auto}
+
+/* sections */
+section{padding:52px 0;border-top:1px solid var(--muted)}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sechead .no{font:700 13px "Courier New",monospace;color:var(--amber)}
+.sechead h2{font-size:clamp(25px,3vw,33px);letter-spacing:-.5px;font-weight:700}
+.lede{max-width:66ch;color:#3d3a35;margin-bottom:26px;font-size:16px}
+.prose p{margin-bottom:14px;max-width:70ch}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}
+.fact{background:var(--card);border:1px solid var(--muted);border-top:4px solid var(--amber);padding:16px}
+.fact .v{font:700 22px "Courier New",monospace;color:var(--amber)}
+.fact .k{font:700 10.5px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-top:4px}
+
+/* hive cards */
+.hivegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.hivecard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);border:1px solid var(--muted);border-top:4px solid var(--muted);padding:14px 16px;cursor:pointer;font-family:Georgia,serif;color:var(--ink);transition:transform .12s,border-color .12s}
+.hivecard:hover{transform:translateY(-2px);border-color:var(--amber)}
+.hivecard.sel{border:2px solid var(--amber);border-top-width:4px}
+.hcno{font:700 11px "Courier New",monospace;color:var(--amber);letter-spacing:2px}
+.hcname{font:700 19px Georgia,serif}
+.hcgauge svg{display:block;width:150px;height:auto}
+.hcmeta{font:11.5px "Courier New",monospace;color:var(--muted)}
+.hstatus{font:700 9.5px "Courier New",monospace;letter-spacing:1px;padding:3px 8px;color:var(--base);margin-top:2px}
+.hstatus.queenright{background:var(--amber)}
+.hstatus.building{background:var(--comb)}
+.hstatus.ready{background:var(--ink)}
+.hstatus.queenless{background:var(--muted)}
+
+/* detail */
+.detailgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+.chartbox{background:var(--card);border:1px solid var(--muted);padding:16px}
+.chartbox h3{font:700 15px Georgia,serif;margin-bottom:2px}
+.chartbox .csub{font:11px "Courier New",monospace;color:var(--muted);margin-bottom:10px}
+.chartbox svg{display:block;width:100%;height:auto}
+.readouts{background:var(--card);border:1px solid var(--muted);border-top:4px solid var(--amber);padding:16px}
+.readouts h3{font:700 17px Georgia,serif;margin-bottom:8px}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.rstat{background:var(--base);border:1px solid var(--muted);padding:8px 10px}
+.rstat .v{font:700 19px "Courier New",monospace;color:var(--ink)}
+.rstat .k{font:700 9px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.hnote{font:13.5px Georgia,serif;font-style:italic;color:#3d3a35;border-left:3px solid var(--comb);padding-left:12px;margin:12px 0}
+.harvestbar{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:12px}
+.harvestbar .field{display:flex;flex-direction:column;gap:4px}
+.harvestbar label{font:700 9.5px "Courier New",monospace;letter-spacing:1px;color:var(--amber)}
+.harvestbar input,.harvestbar select{font:13px "Courier New",monospace;padding:8px;border:1px solid var(--muted);background:var(--base);color:var(--ink)}
+.hbtn{font:700 12px "Courier New",monospace;letter-spacing:1px;padding:10px 16px;border:2px solid var(--amber);background:var(--amber);color:var(--base);cursor:pointer}
+.hbtn:hover{background:var(--ink);border-color:var(--ink)}
+.hnote2{font:12px "Courier New",monospace;color:var(--muted);margin-top:10px;min-height:32px}
+.hnote2.show{color:var(--amber);font-weight:700}
+
+/* comparison */
+.compbox{background:var(--card);border:1px solid var(--muted);padding:16px;margin-bottom:16px}
+.compbox h3{font:700 15px Georgia,serif;margin-bottom:2px}
+.compbox .csub{font:11px "Courier New",monospace;color:var(--muted);margin-bottom:10px}
+.compbox svg{display:block;width:100%;height:auto}
+.sparkrow{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.spark{background:var(--card);border:1px solid var(--muted);padding:8px;cursor:pointer;text-align:left;font-family:"Courier New",monospace}
+.spark:hover{border-color:var(--amber)}
+.spark.sel{border:2px solid var(--amber)}
+.spark .sno{font-size:10px;font-weight:700;color:var(--amber);letter-spacing:1px}
+.spark svg{display:block;width:100%;height:auto;margin-top:4px}
+.spark .sv{font-size:11px;font-weight:700}
+
+/* harvest log */
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--muted)}
+table{width:100%;border-collapse:collapse;font-family:"Courier New",monospace;font-size:12.5px;min-width:560px}
+th{font:700 10.5px Arial,Helvetica,sans-serif;letter-spacing:1px;text-align:left;color:var(--muted);padding:10px 14px;border-bottom:2px solid var(--ink);background:var(--panel);text-transform:uppercase}
+td{padding:8px 14px;border-bottom:1px solid var(--muted)}
+tr:last-child td{border-bottom:0}
+td.num{text-align:right;font-weight:700}
+.tablenote{font:11.5px "Courier New",monospace;color:var(--muted);margin-top:10px}
+
+/* footer */
+footer{background:var(--ink);color:var(--base);margin-top:56px;padding:40px 0 0}
+.footgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;padding-bottom:32px}
+footer h4{font:700 12px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--amber);margin-bottom:10px}
+footer p,footer li{font:12.5px/1.7 "Courier New",monospace;color:#b9b2a4}
+footer ul{list-style:none}
+.footbar{border-top:1px solid #3d3a35;padding:14px 0;font:11px "Courier New",monospace;color:#6e7b85;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:30px}
+  .hivegrid{grid-template-columns:repeat(2,1fr)}
+  .detailgrid{grid-template-columns:1fr}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .sparkrow{grid-template-columns:repeat(3,1fr)}
+  .footgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .masthead nav{margin-left:0}
+  .cta.ghost{margin-left:0;margin-top:10px}
+  .hivegrid{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .sparkrow{grid-template-columns:repeat(2,1fr)}
+  .rgrid{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Hive<span class="tag">APIARY · EST. 1987</span></div>
+    <nav>
+      <a href="#apiary">The Apiary</a>
+      <a href="#hives">The Hives</a>
+      <a href="#charts">The Charts</a>
+      <a href="#harvest">The Harvest</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="border-top:0">
+  <div class="wrap">
+    <div>
+      <h1>Six hives, one hillside, <em>every</em> gram counted.</h1>
+      <p class="sub">The Hillside Apiary at Coombe Lane has weighed its hives every morning since 1987. Read a hive below — its thirty-day weight, its temperature, its humidity, and the beekeeper's note — then log a harvest and watch the scale move.</p>
+      <a class="cta" href="#hives">Read the hives</a>
+      <a class="cta ghost" href="#harvest">See the harvest log</a>
+    </div>
+    <div class="hiveart">
+      <svg viewBox="0 0 360 340" role="img" aria-label="A Langstroth hive with a bee flight path">
+        <rect width="360" height="340" fill="#f7f1e3" stroke="#6e7b85"/>
+        <circle cx="62" cy="62" r="22" fill="#e0a458" opacity=".35"/>
+        <line x1="20" y1="300" x2="340" y2="300" stroke="#1a1a1a" stroke-width="2"/>
+        <g stroke="#4a6b3a" stroke-width="2"><line x1="40" y1="300" x2="36" y2="288"/><line x1="52" y1="300" x2="54" y2="286"/><line x1="300" y1="300" x2="296" y2="288"/><line x1="316" y1="300" x2="320" y2="287"/></g>
+        <rect x="105" y="168" width="150" height="14" fill="#1a1a1a"/>
+        <rect x="115" y="156" width="130" height="12" fill="#c98a2d" stroke="#1a1a1a" stroke-width="2"/>
+        <rect x="115" y="190" width="130" height="50" fill="#e0a458" stroke="#1a1a1a" stroke-width="2"/>
+        <rect x="115" y="240" width="130" height="50" fill="#e0a458" stroke="#1a1a1a" stroke-width="2"/>
+        <rect x="105" y="290" width="150" height="10" fill="#1a1a1a"/>
+        <g stroke="#1a1a1a" stroke-width="1" opacity=".4">
+          <line x1="140" y1="190" x2="140" y2="240"/><line x1="165" y1="190" x2="165" y2="240"/><line x1="190" y1="190" x2="190" y2="240"/><line x1="215" y1="190" x2="215" y2="240"/>
+          <line x1="140" y1="240" x2="140" y2="290"/><line x1="165" y1="240" x2="165" y2="290"/><line x1="190" y1="240" x2="190" y2="290"/><line x1="215" y1="240" x2="215" y2="290"/>
+        </g>
+        <rect x="150" y="286" width="60" height="6" fill="#1a1a1a"/>
+        <rect x="143" y="296" width="74" height="6" fill="#c98a2d" stroke="#1a1a1a" stroke-width="1.5"/>
+        <path d="M180,286 C230,250 250,200 300,150 C320,128 330,110 322,92" fill="none" stroke="#c98a2d" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+        <g transform="translate(250,196) rotate(-18)">
+          <ellipse rx="7" ry="4.5" fill="#c98a2d" stroke="#1a1a1a" stroke-width="1.2"/>
+          <circle cx="-2" cy="-6" r="3.4" fill="rgba(255,255,255,.75)" stroke="#1a1a1a" stroke-width=".8"/>
+          <circle cx="3" cy="-6" r="3.4" fill="rgba(255,255,255,.75)" stroke="#1a1a1a" stroke-width=".8"/>
+          <line x1="-2" y1="-4" x2="-2" y2="4" stroke="#1a1a1a" stroke-width="1.2"/><line x1="2" y1="-4" x2="2" y2="4" stroke="#1a1a1a" stroke-width="1.2"/>
+        </g>
+        <g transform="translate(305,128) rotate(-30)">
+          <ellipse rx="6" ry="4" fill="#c98a2d" stroke="#1a1a1a" stroke-width="1.2"/>
+          <circle cx="-2" cy="-5" r="3" fill="rgba(255,255,255,.75)" stroke="#1a1a1a" stroke-width=".8"/>
+          <circle cx="2" cy="-5" r="3" fill="rgba(255,255,255,.75)" stroke="#1a1a1a" stroke-width=".8"/>
+        </g>
+        <g transform="translate(215,255) rotate(12)">
+          <ellipse rx="6" ry="4" fill="#c98a2d" stroke="#1a1a1a" stroke-width="1.2"/>
+          <circle cx="-2" cy="-5" r="3" fill="rgba(255,255,255,.75)" stroke="#1a1a1a" stroke-width=".8"/>
+          <circle cx="2" cy="-5" r="3" fill="rgba(255,255,255,.75)" stroke="#1a1a1a" stroke-width=".8"/>
+        </g>
+        <text x="180" y="326" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#6e7b85" letter-spacing="2">LANGSTROTH · 6 HIVES · COOMBE LANE</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="apiary">
+  <div class="wrap">
+    <div class="sechead"><span class="no">01</span><h2>The Apiary</h2></div>
+    <p class="lede">The site, the forage, and the six colonies that work it.</p>
+    <div class="prose">
+      <p>The apiary sits on a south-east slope at Coombe Lane, Lewes, above the brook and below the lime avenue. Six Langstroth hives face the morning sun; the forage is lime in June, blackberry through July, and ivy until the first frost. Each hive stands on a concrete pad with a weighing bridge beneath it, and the bridge reads to a tenth of a kilogram.</p>
+      <p>The morning round is the same every day: read the scale, read the hive's temperature and humidity, look at the entrance, and write the note. The charts on this page are those notes, thirty days deep. A hive that stops gaining is a hive that gets looked at.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="v">1987</div><div class="k">Apiary established</div></div>
+      <div class="fact"><div class="v">6</div><div class="k">Colonies on the slope</div></div>
+      <div class="fact"><div class="v">214 kg</div><div class="k">Honey last season</div></div>
+      <div class="fact"><div class="v">0.1 kg</div><div class="k">Weighbridge precision</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="hives">
+  <div class="wrap">
+    <div class="sechead"><span class="no">02</span><h2>The Hives</h2></div>
+    <p class="lede">Six hives, six gauges. Click a hive to read its thirty-day weight chart, its temperature and humidity, and the beekeeper's note. Log a harvest and the scale moves.</p>
+    <div class="hivegrid" id="hivegrid"></div>
+    <div class="detailgrid">
+      <div class="chartbox">
+        <h3 id="chartTitle">Hive A — Amber</h3>
+        <div class="csub" id="chartSub">WEIGHT · 30 DAYS · KILOGRAMS</div>
+        <div id="weightchart"></div>
+      </div>
+      <div class="readouts">
+        <h3 id="readTitle">Hive A — Amber</h3>
+        <div class="rgrid" id="readouts"></div>
+        <p class="hnote" id="hivenote"></p>
+        <div class="harvestbar">
+          <div class="field"><label for="hkg">HARVEST KG</label><input id="hkg" type="number" step="0.1" min="0.1" max="20" value="5"></div>
+          <div class="field"><label for="htype">TYPE</label><select id="htype"><option>Super</option><option>Cut comb</option><option>Chunk</option></select></div>
+          <button class="hbtn" type="button" id="harvestBtn">Log harvest</button>
+        </div>
+        <p class="hnote2" id="harvestNote" aria-live="polite">The weighbridge reads to 0.1 kg. Harvests are written to the log below.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="charts">
+  <div class="wrap">
+    <div class="sechead"><span class="no">03</span><h2>The Charts</h2></div>
+    <p class="lede">The six hives against each other: today's weight against thirty days ago, and each hive's thirty-day line. Click a sparkline to read that hive.</p>
+    <div class="compbox">
+      <h3>Weight now against weight thirty days ago</h3>
+      <div class="csub">KILOGRAMS · TODAY'S BAR IN AMBER, THIRTY DAYS AGO IN GREY</div>
+      <div id="compchart"></div>
+    </div>
+    <div class="sparkrow" id="sparkrow"></div>
+  </div>
+</section>
+
+<section id="harvest">
+  <div class="wrap">
+    <div class="sechead"><span class="no">04</span><h2>The Harvest</h2></div>
+    <p class="lede">The season's log. Every entry is a weighbridge reading, a hive, and a pair of hands.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Date</th><th>Hive</th><th style="text-align:right">Kilograms</th><th>Type</th><th>By</th></tr></thead>
+        <tbody id="harvestrows"></tbody>
+      </table>
+    </div>
+    <p class="tablenote" id="harvesttotal"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <h4>THE HILLSIDE APIARY</h4>
+        <p>Coombe Lane, Lewes<br>East Sussex BN7 2XJ<br>01273 440 881</p>
+      </div>
+      <div>
+        <h4>OPEN DAYS</h4>
+        <ul>
+          <li>First Saturday monthly · 10:00–16:00</li>
+          <li>Weighbridge · read daily at 07:00</li>
+          <li>Honey sales · from the door</li>
+        </ul>
+      </div>
+      <div>
+        <h4>COLOPHON</h4>
+        <p>Set in Georgia and Courier New. Charts drawn from the morning round. The bees do the work; we keep the books.</p>
+      </div>
+    </div>
+    <div class="footbar">
+      <span>© 2026 The Hillside Apiary. All honey reserved.</span>
+      <span>Season 2026 · 26.9 kg logged to date</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var HIVES=[
+  {id:"A",name:"Amber",queen:2024,weight:38.4,temp:34.8,hum:58,status:"queenright",note:"Laying well; two super frames capped. Added a feeder last week.",seed:11},
+  {id:"B",name:"Bramble",queen:2023,weight:41.2,temp:35.1,hum:61,status:"queenright",note:"Heavy super; ready for the next pull. Entrance clear of wasps.",seed:23},
+  {id:"C",name:"Clover",queen:2025,weight:27.6,temp:33.9,hum:55,status:"building",note:"Young queen; drawing comb fast. Seven frames of brood.",seed:37},
+  {id:"D",name:"Daisy",queen:2022,weight:33.1,temp:34.2,hum:60,status:"queenright",note:"Steady. Third box added in June; the bridge has never blinked.",seed:41},
+  {id:"E",name:"Elder",queen:2024,weight:19.8,temp:32.6,hum:52,status:"queenless",note:"Quiet. No eggs on the last look — re-queen booked for Thursday.",seed:53},
+  {id:"F",name:"Foxglove",queen:2023,weight:36.7,temp:34.9,hum:59,status:"ready",note:"Capped across the super; pull on Thursday if the sky holds.",seed:67}
+];
+var STATUS={queenright:"QUEENRIGHT",building:"BUILDING",ready:"HARVEST READY",queenless:"QUEENLESS"};
+var harvest=[
+  {date:"12 Dec 2026",hive:"B — Bramble",kg:8.4,type:"Super",by:"A. Marsh"},
+  {date:"28 Nov 2026",hive:"F — Foxglove",kg:6.2,type:"Super",by:"A. Marsh"},
+  {date:"09 Nov 2026",hive:"A — Amber",kg:4.8,type:"Cut comb",by:"J. Okafor"},
+  {date:"21 Oct 2026",hive:"D — Daisy",kg:7.5,type:"Super",by:"A. Marsh"}
+];
+var sel=0;
+var DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function r1(n){return Math.round(n*10)/10;}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function fmt(n,d){return n.toLocaleString("en-GB",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function dateBack(days){var d=new Date(Date.now()-days*86400000);return d.getDate()+" "+MON[d.getMonth()];}
+function makeHistory(h){
+  var seed=h.seed*97+13,arr=[],w=h.weight-5.5+(seed%7)*0.3;
+  for(var i=0;i<30;i++){
+    seed=(seed*9301+49297)%233280;
+    var noise=(seed/233280-0.5)*1.4;
+    w+=0.16+noise;
+    arr.push(r1(w));
+  }
+  arr[29]=h.weight;
+  return arr;
+}
+for(var i=0;i<HIVES.length;i++){HIVES[i].hist=makeHistory(HIVES[i]);}
+function polar(cx,cy,r,deg){var a=(deg-90)*Math.PI/180;return [cx+r*Math.cos(a),cy+r*Math.sin(a)];}
+function arcPath(cx,cy,r,start,end){var s=polar(cx,cy,r,start),e=polar(cx,cy,r,end);var large=(end-start)>180?1:0;return "M"+s[0].toFixed(1)+","+s[1].toFixed(1)+" A"+r+","+r+" 0 "+large+" 1 "+e[0].toFixed(1)+","+e[1].toFixed(1);}
+function gaugeSVG(h){
+  var pct=Math.max(0,Math.min(1,h.weight/50));
+  var end=-120+240*pct;
+  var s='<svg viewBox="0 0 150 100" role="img" aria-label="Weight gauge">';
+  s+='<path d="'+arcPath(75,62,44,-120,120)+'" fill="none" stroke="#e6ddc8" stroke-width="9" stroke-linecap="round"/>';
+  s+='<path d="'+arcPath(75,62,44,-120,end)+'" fill="none" stroke="#c98a2d" stroke-width="9" stroke-linecap="round"/>';
+  var nt=polar(75,62,30,end);
+  s+='<line x1="75" y1="62" x2="'+nt[0].toFixed(1)+'" y2="'+nt[1].toFixed(1)+'" stroke="#1a1a1a" stroke-width="2"/>';
+  s+='<circle cx="75" cy="62" r="4" fill="#1a1a1a"/>';
+  s+='<g font-family="Courier New, monospace" font-size="8" fill="#6e7b85" text-anchor="middle">';
+  var ticks=[0,10,20,30,40,50];
+  for(var t=0;t<ticks.length;t++){
+    var a=-120+240*(ticks[t]/50),p=polar(75,62,54,a);
+    s+='<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+3).toFixed(1)+'">'+ticks[t]+'</text>';
+  }
+  s+='</g>';
+  s+='<text x="75" y="92" text-anchor="middle" font-family="Courier New, monospace" font-size="12" font-weight="bold" fill="#1a1a1a">'+fmt(h.weight,1)+' KG</text>';
+  s+='</svg>';
+  return s;
+}
+function weightChart(h,big){
+  var W=big?640:560,H=big?240:200,pad=34;
+  var hist=h.hist,min=1e9,max=-1e9;
+  for(var i=0;i<hist.length;i++){if(hist[i]<min)min=hist[i];if(hist[i]>max)max=hist[i];}
+  if(h.weight<min)min=h.weight;if(h.weight>max)max=h.weight;
+  var lo=Math.floor(min-1.5),hi=Math.ceil(max+1.5);
+  function X(i){return pad+i*(W-2*pad)/29;}
+  function Y(v){return H-30-(v-lo)/(hi-lo)*(H-58);}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Thirty day weight chart">';
+  s+='<rect width="'+W+'" height="'+H+'" fill="#f0e9d8"/>';
+  for(var g=0;g<=4;g++){
+    var gv=lo+(hi-lo)*g/4,gy=Y(gv);
+    s+='<line x1="'+pad+'" y1="'+gy.toFixed(1)+'" x2="'+(W-pad)+'" y2="'+gy.toFixed(1)+'" stroke="#6e7b85" stroke-width=".6" stroke-dasharray="2 4"/>';
+    s+='<text x="'+(pad-6)+'" y="'+(gy+3).toFixed(1)+'" text-anchor="end" font-family="Courier New, monospace" font-size="9" fill="#6e7b85">'+gv.toFixed(0)+'</text>';
+  }
+  if(40>lo&&40<hi){
+    s+='<line x1="'+pad+'" y1="'+Y(40).toFixed(1)+'" x2="'+(W-pad)+'" y2="'+Y(40).toFixed(1)+'" stroke="#b5342c" stroke-width="1" stroke-dasharray="5 4"/>';
+    s+='<text x="'+(W-pad)+'" y="'+(Y(40)-5).toFixed(1)+'" text-anchor="end" font-family="Courier New, monospace" font-size="8" fill="#b5342c">TARGET 40 KG</text>';
+  }
+  var line="",area="";
+  for(i=0;i<hist.length;i++){line+=(i?"L":"M")+X(i).toFixed(1)+","+Y(hist[i]).toFixed(1);}
+  area=line+"L"+X(29).toFixed(1)+","+(H-30)+"L"+X(0).toFixed(1)+","+(H-30)+"Z";
+  s+='<path d="'+area+'" fill="rgba(201,138,45,.16)"/>';
+  s+='<path d="'+line+'" fill="none" stroke="#c98a2d" stroke-width="2.2"/>';
+  s+='<circle cx="'+X(29).toFixed(1)+'" cy="'+Y(hist[29]).toFixed(1)+'" r="4" fill="#1a1a1a"/>';
+  s+='<text x="'+(X(29)-8).toFixed(1)+'" y="'+(Y(hist[29])-10).toFixed(1)+'" text-anchor="end" font-family="Courier New, monospace" font-size="11" font-weight="bold" fill="#1a1a1a">'+fmt(hist[29],1)+' KG</text>';
+  s+='<g font-family="Courier New, monospace" font-size="9" fill="#6e7b85">';
+  s+='<text x="'+pad+'" y="'+(H-12)+'">'+dateBack(29)+'</text>';
+  s+='<text x="'+((pad+W-pad)/2).toFixed(0)+'" y="'+(H-12)+'" text-anchor="middle">'+dateBack(14)+'</text>';
+  s+='<text x="'+(W-pad)+'" y="'+(H-12)+'" text-anchor="end">TODAY</text>';
+  s+='</g></svg>';
+  return s;
+}
+function sparkSVG(h){
+  var hist=h.hist,min=1e9,max=-1e9;
+  for(var i=0;i<hist.length;i++){if(hist[i]<min)min=hist[i];if(hist[i]>max)max=hist[i];}
+  var s='<svg viewBox="0 0 120 40">';
+  var line="";
+  for(i=0;i<hist.length;i++){
+    var x=4+i*112/29,y=34-(hist[i]-min)/((max-min)||1)*28;
+    line+=(i?"L":"M")+x.toFixed(1)+","+y.toFixed(1);
+  }
+  s+='<path d="'+line+'" fill="none" stroke="#c98a2d" stroke-width="1.8"/>';
+  s+='<circle cx="116" cy="'+(34-(hist[29]-min)/((max-min)||1)*28).toFixed(1)+'" r="2.5" fill="#1a1a1a"/>';
+  s+='</svg>';
+  return s;
+}
+function compChart(){
+  var W=640,H=260,pad=40,base=210,max=50;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Weight now against thirty days ago">';
+  s+='<rect width="'+W+'" height="'+H+'" fill="#f0e9d8"/>';
+  for(var g=0;g<=5;g++){
+    var gv=g*10,gy=base-gv/max*(base-30);
+    s+='<line x1="'+pad+'" y1="'+gy.toFixed(1)+'" x2="'+(W-pad)+'" y2="'+gy.toFixed(1)+'" stroke="#6e7b85" stroke-width=".6" stroke-dasharray="2 4"/>';
+    s+='<text x="'+(pad-6)+'" y="'+(gy+3).toFixed(1)+'" text-anchor="end" font-family="Courier New, monospace" font-size="9" fill="#6e7b85">'+gv+'</text>';
+  }
+  var gw=(W-2*pad)/6;
+  for(var i=0;i<6;i++){
+    var h=HIVES[i],then=h.hist[0],now=h.weight;
+    var bx=pad+i*gw+gw/2;
+    var hThen=then/max*(base-30),hNow=now/max*(base-30);
+    var selCls=i===sel;
+    s+='<g class="compbar" data-h="'+i+'" style="cursor:pointer">';
+    s+='<rect x="'+(bx-30).toFixed(1)+'" y="'+(base-hThen).toFixed(1)+'" width="26" height="'+hThen.toFixed(1)+'" fill="#6e7b85"/>';
+    s+='<rect x="'+(bx+4).toFixed(1)+'" y="'+(base-hNow).toFixed(1)+'" width="26" height="'+hNow.toFixed(1)+'" fill="'+(selCls?"#1a1a1a":"#c98a2d")+'"/>';
+    s+='<text x="'+(bx-17).toFixed(1)+'" y="'+(base-hThen-5).toFixed(1)+'" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#6e7b85">'+fmt(then,1)+'</text>';
+    s+='<text x="'+(bx+17).toFixed(1)+'" y="'+(base-hNow-5).toFixed(1)+'" text-anchor="middle" font-family="Courier New, monospace" font-size="9" font-weight="bold" fill="#1a1a1a">'+fmt(now,1)+'</text>';
+    s+='<text x="'+bx.toFixed(1)+'" y="'+(base+16)+'" text-anchor="middle" font-family="Courier New, monospace" font-size="10" font-weight="bold" fill="#1a1a1a">'+h.id+' · '+h.name.toUpperCase()+'</text>';
+    s+='<text x="'+bx.toFixed(1)+'" y="'+(base+30)+'" text-anchor="middle" font-family="Courier New, monospace" font-size="8" fill="'+(now-then>=0?"#4a6b3a":"#b5342c")+'">'+(now-then>=0?"+":"")+fmt(now-then,1)+' KG / 30 D</text>';
+    s+='</g>';
+  }
+  s+='<line x1="'+pad+'" y1="'+base+'" x2="'+(W-pad)+'" y2="'+base+'" stroke="#1a1a1a" stroke-width="1.5"/>';
+  s+='<g font-family="Courier New, monospace" font-size="9" fill="#6e7b85"><rect x="'+(W-190)+'" y="10" width="12" height="12" fill="#c98a2d"/><text x="'+(W-172)+'" y="20">NOW</text><rect x="'+(W-120)+'" y="10" width="12" height="12" fill="#6e7b85"/><text x="'+(W-102)+'" y="20">30 DAYS AGO</text></g>';
+  s+='</svg>';
+  return s;
+}
+function renderCards(){
+  var h="";
+  for(var i=0;i<HIVES.length;i++){
+    var hv=HIVES[i];
+    h+='<button class="hivecard'+(i===sel?" sel":"")+'" type="button" data-h="'+i+'">'
+      +'<span class="hcno">HIVE '+hv.id+'</span>'
+      +'<span class="hcname">'+hv.name+'</span>'
+      +'<span class="hcgauge">'+gaugeSVG(hv)+'</span>'
+      +'<span class="hcmeta">QUEEN '+hv.queen+' · '+fmt(hv.temp,1)+'°C · '+hv.hum+'% RH</span>'
+      +'<span class="hstatus '+hv.status+'">'+STATUS[hv.status]+'</span>'
+      +'</button>';
+  }
+  document.getElementById("hivegrid").innerHTML=h;
+}
+function renderDetail(){
+  var hv=HIVES[sel];
+  document.getElementById("chartTitle").textContent="Hive "+hv.id+" — "+hv.name;
+  document.getElementById("chartSub").textContent="WEIGHT · 30 DAYS · KILOGRAMS · QUEEN "+hv.queen;
+  document.getElementById("weightchart").innerHTML=weightChart(hv,true);
+  document.getElementById("readTitle").textContent="Hive "+hv.id+" — "+hv.name;
+  var r=[["WEIGHT",fmt(hv.weight,1)+" kg"],["30 DAYS AGO",fmt(hv.hist[0],1)+" kg"],["CHANGE",(hv.weight-hv.hist[0]>=0?"+":"")+fmt(hv.weight-hv.hist[0],1)+" kg"],["TEMPERATURE",fmt(hv.temp,1)+" °C"],["HUMIDITY",hv.hum+" %"],["BROOD FRAME",hv.status==="queenless"?"—":"7 / 10"]];
+  var h2="";
+  for(var i=0;i<r.length;i++){h2+='<div class="rstat"><div class="v">'+r[i][1]+'</div><div class="k">'+r[i][0]+'</div></div>';}
+  document.getElementById("readouts").innerHTML=h2;
+  document.getElementById("hivenote").textContent="“"+hv.note+"” — A. Marsh, morning round";
+}
+function renderComp(){
+  document.getElementById("compchart").innerHTML=compChart();
+  var h="";
+  for(var i=0;i<HIVES.length;i++){
+    var hv=HIVES[i];
+    h+='<button class="spark'+(i===sel?" sel":"")+'" type="button" data-h="'+i+'">'
+      +'<div class="sno">HIVE '+hv.id+'</div>'+sparkSVG(hv)
+      +'<div class="sv">'+fmt(hv.weight,1)+' kg</div></button>';
+  }
+  document.getElementById("sparkrow").innerHTML=h;
+}
+function renderHarvest(){
+  var h="",total=0;
+  for(var i=0;i<harvest.length;i++){
+    var e=harvest[i];total+=e.kg;
+    h+="<tr><td>"+e.date+"</td><td>"+esc(e.hive)+"</td><td class='num'>"+fmt(e.kg,1)+"</td><td>"+esc(e.type)+"</td><td>"+esc(e.by)+"</td></tr>";
+  }
+  document.getElementById("harvestrows").innerHTML=h;
+  document.getElementById("harvesttotal").textContent="// Season total: "+fmt(total,1)+" kg across "+harvest.length+" pulls. The weighbridge reads to 0.1 kg.";
+}
+function renderAll(){renderCards();renderDetail();renderComp();renderHarvest();}
+function select(i){sel=i;renderAll();}
+document.getElementById("hivegrid").addEventListener("click",function(e){
+  var b=e.target.closest(".hivecard");
+  if(!b)return;
+  select(parseInt(b.getAttribute("data-h"),10));
+});
+document.getElementById("sparkrow").addEventListener("click",function(e){
+  var b=e.target.closest(".spark");
+  if(!b)return;
+  select(parseInt(b.getAttribute("data-h"),10));
+});
+document.getElementById("compchart").addEventListener("click",function(e){
+  var g=e.target.closest(".compbar");
+  if(!g)return;
+  select(parseInt(g.getAttribute("data-h"),10));
+});
+document.getElementById("harvestBtn").addEventListener("click",function(){
+  var hv=HIVES[sel];
+  var kg=parseFloat(document.getElementById("hkg").value);
+  var type=document.getElementById("htype").value;
+  var n=document.getElementById("harvestNote");
+  if(!(kg>0)||kg>hv.weight){
+    n.textContent="The hive only holds "+fmt(hv.weight,1)+" kg — check the weighbridge reading.";
+    n.className="hnote2 show";
+    return;
+  }
+  hv.weight=r1(hv.weight-kg);
+  hv.hist[29]=hv.weight;
+  var d=new Date();
+  harvest.unshift({date:d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear(),hive:hv.id+" — "+hv.name,kg:r1(kg),type:type,by:"A. Marsh"});
+  renderAll();
+  n.textContent=fmt(kg,1)+" kg logged from Hive "+hv.id+" — "+fmt(hv.weight,1)+" kg on the scale. The log is updated.";
+  n.className="hnote2 show";
+});
+renderAll();
+})();
+</script>
+</body>
+</html>

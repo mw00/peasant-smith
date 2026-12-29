@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cartoon — A Daily Strip by Edith Marlowe</title>
+<style>
+:root{
+  --base:#f2ecd9; --panel:#e8e0cc; --panel2:#e0d8c0; --ink:#1a1a1a; --muted:#6e7b85;
+  --accent:#e0a458; --accent2:#2d4a6b; --line:#c8c0a8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.65;overflow-x:hidden}
+svg{max-width:100%}
+a{color:var(--accent2);text-decoration:none}
+a:hover{color:var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.mono{font-family:'Courier New',Courier,monospace}
+/* masthead */
+.masthead{border-bottom:3px double var(--ink);background:var(--base)}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 26px;padding-top:18px;padding-bottom:14px}
+.brand{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:clamp(24px,4vw,36px);letter-spacing:.5px;color:var(--ink)}
+.brand .dot{color:var(--accent)}
+.brand-sub{font-family:Georgia,serif;font-style:italic;font-size:13px;color:var(--muted)}
+nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+nav a{font-family:Georgia,serif;font-size:14px;color:var(--muted)}
+nav a:hover{color:var(--ink);text-decoration:underline}
+/* hero */
+.hero{padding:48px 0 40px}
+.hero-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 22px;margin-bottom:20px}
+.hero h1{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:clamp(24px,4vw,38px);color:var(--ink)}
+.hero-date{font-family:Georgia,serif;font-style:italic;font-size:16px;color:var(--muted)}
+.hero-note{font-size:15px;color:var(--muted);max-width:60ch;margin-bottom:22px}
+/* strip */
+.strip-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.panel:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:4px 5px 0 rgba(26,26,26,.15)}
+.panel svg{display:block;width:100%;height:auto;border-radius:2px}
+.strip-cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:Georgia,serif;font-style:italic;font-size:13px;color:var(--muted);margin-top:14px}
+.strip-cap b{color:var(--ink);font-style:normal}
+/* sections */
+section{padding:50px 0;border-top:1px solid var(--line)}
+h2{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:clamp(22px,3vw,30px);color:var(--ink);margin-bottom:10px}
+h2 .no{color:var(--accent2);font-family:Georgia,serif;font-style:italic;font-size:15px;display:block;letter-spacing:0;margin-bottom:4px;font-weight:normal}
+.lede{color:var(--muted);max-width:66ch;margin-bottom:26px}
+/* cast */
+.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cast-card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;gap:14px;align-items:flex-start}
+.cast-card .portrait{flex:0 0 74px}
+.cast-card .portrait svg{width:74px;height:auto;display:block}
+.cast-card h3{font-family:Arial,Helvetica,sans-serif;font-size:16px;color:var(--ink);margin-bottom:2px}
+.cast-card .role{font-family:Georgia,serif;font-style:italic;font-size:12px;color:var(--accent2);margin-bottom:6px}
+.cast-card p{font-size:13px;color:var(--muted)}
+/* archive */
+.picker{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:24px}
+.picker-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.picker-row .btn{font-family:Georgia,serif;font-size:14px;background:var(--base);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px 14px;cursor:pointer}
+.picker-row .btn:hover{border-color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1 1 200px;height:6px;background:var(--panel2);border:1px solid var(--line);border-radius:3px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent2);border:2px solid var(--base);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent2);border:2px solid var(--base);cursor:pointer}
+.day-label{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;color:var(--ink);min-width:210px}
+.day-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:18px}
+.day-btn{font-family:Georgia,serif;font-size:13px;background:var(--base);color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:7px 0;cursor:pointer;text-align:center}
+.day-btn:hover{border-color:var(--ink);color:var(--ink)}
+.day-btn.sel{background:var(--ink);color:var(--base);border-color:var(--ink)}
+.day-btn.today{box-shadow:inset 0 -3px 0 var(--accent)}
+/* artist */
+.artist{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.artist h3{font-family:Arial,Helvetica,sans-serif;font-size:20px;margin-bottom:10px}
+.artist p{color:var(--muted);font-size:15px;margin-bottom:14px}
+.artist-stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px}
+.artist-stats div{border-left:3px solid var(--accent);padding-left:12px}
+.artist-stats b{display:block;font-family:Arial,Helvetica,sans-serif;font-size:22px;color:var(--ink)}
+.artist-stats span{font-family:Georgia,serif;font-style:italic;font-size:12px;color:var(--muted)}
+.studio-art{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
+.studio-cap{font-family:Georgia,serif;font-style:italic;font-size:12px;color:var(--muted);margin-top:8px;text-align:center}
+/* subscribe */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px;border-top:4px solid var(--accent2)}
+.plan.hot{border-top-color:var(--accent);background:#efe4cc}
+.plan h3{font-family:Arial,Helvetica,sans-serif;font-size:18px;color:var(--ink);margin-bottom:4px}
+.plan .price{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:30px;color:var(--ink);margin:8px 0 2px}
+.plan .price span{font-size:14px;font-weight:normal;color:var(--muted)}
+.plan p{font-size:14px;color:var(--muted);margin:10px 0 16px}
+.plan ul{list-style:none;margin-bottom:18px}
+.plan li{font-size:13px;color:var(--muted);padding:4px 0 4px 18px;position:relative}
+.plan li::before{content:"—";position:absolute;left:0;color:var(--accent2)}
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(26,26,26,.82)}
+.modal.open{display:flex}
+.modal-panel{background:var(--base);border:2px solid var(--ink);border-radius:8px;max-width:720px;width:100%;max-height:92vh;overflow:auto;padding:20px;animation:zoomin .18s ease-out}
+@keyframes zoomin{from{transform:scale(.92);opacity:.4}to{transform:scale(1);opacity:1}}
+.modal-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.modal-head b{font-family:Arial,Helvetica,sans-serif;font-size:16px}
+.modal-head button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:4px;font-family:Georgia,serif;font-size:13px;padding:6px 12px;cursor:pointer}
+.modal-head button:hover{color:var(--ink);border-color:var(--ink)}
+.modal-art svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:3px}
+.modal-note{font-family:Georgia,serif;font-style:italic;font-size:14px;color:var(--muted);margin-top:12px;border-left:3px solid var(--accent);padding-left:12px}
+.modal-note b{color:var(--ink);font-style:normal;font-family:Arial,Helvetica,sans-serif;font-size:12px;display:block;margin-bottom:4px;letter-spacing:1px}
+/* footer */
+footer{border-top:3px double var(--ink);background:var(--panel);padding:36px 0 44px;margin-top:20px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{font-family:Arial,Helvetica,sans-serif;font-size:13px;color:var(--ink);letter-spacing:1px;margin-bottom:10px}
+footer p,footer li{font-size:13px;color:var(--muted);line-height:1.8}
+footer ul{list-style:none}
+.colophon{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-family:Georgia,serif;font-style:italic;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media (max-width:900px){
+  .cast{grid-template-columns:repeat(2,1fr)}
+  .plans{grid-template-columns:1fr}
+  .artist{grid-template-columns:1fr}
+  .day-grid{grid-template-columns:repeat(6,1fr)}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  nav{margin-left:0;gap:12px}
+  .strip-grid{grid-template-columns:1fr}
+  .cast{grid-template-columns:1fr}
+  .day-grid{grid-template-columns:repeat(5,1fr)}
+  footer .wrap{grid-template-columns:1fr}
+  .day-label{min-width:0;width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div>
+      <div class="brand">THE CARTOON<span class="dot">.</span></div>
+      <div class="brand-sub">A daily strip since 1987 · drawn by Edith Marlowe · one cast, no punchline too small</div>
+    </div>
+    <nav>
+      <a href="#today">Today's Strip</a>
+      <a href="#cast">The Cast</a>
+      <a href="#archive">Archive</a>
+      <a href="#artist">The Artist</a>
+      <a href="#subscribe">Subscribe</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero" id="today">
+    <div class="hero-top">
+      <h1>Today's Strip</h1>
+      <span class="hero-date" id="heroDate"></span>
+    </div>
+    <p class="hero-note">One strip a day, the same six characters, no punchline too small. Click any panel to zoom it and read the script note from the drawing board.</p>
+    <div id="heroStrip"></div>
+    <div class="strip-cap"><span id="heroCapTitle"></span><span>INK &amp; LETTERS BY HAND · THE CARTOON, 1987–2026</span></div>
+  </div>
+</div>
+
+<section id="cast">
+  <div class="wrap">
+    <h2><span class="no">01 · THE CAST</span>Six characters, thirty-nine years</h2>
+    <p class="lede">The cast has changed exactly once: Biscuit was a cat until 1994, when the editor's dog died and Edith drew what she knew. Everything else has been the same since the first strip.</p>
+    <div class="cast" id="castGrid"></div>
+  </div>
+</section>
+
+<section id="archive">
+  <div class="wrap">
+    <h2><span class="no">02 · THE ARCHIVE</span>The last thirty days</h2>
+    <p class="lede">Drag the day slider, tap a date, or step through with the arrows. Every strip below is drawn from the archive; the script notes are Edith's, written the night before.</p>
+    <div class="picker">
+      <div class="picker-row">
+        <button class="btn" id="prevDay" aria-label="Previous day">◂ PREV</button>
+        <input type="range" id="daySlider" min="1" max="30" step="1" value="30" aria-label="Day of the archive, 1 to 30">
+        <button class="btn" id="nextDay" aria-label="Next day">NEXT ▸</button>
+        <span class="day-label" id="dayLabel"></span>
+      </div>
+      <div class="day-grid" id="dayGrid"></div>
+    </div>
+    <div id="archiveStrip"></div>
+    <div class="strip-cap"><span id="archiveCapTitle"></span><span id="archiveCapNote"></span></div>
+  </div>
+</section>
+
+<section id="artist">
+  <div class="wrap">
+    <h2><span class="no">03 · THE ARTIST</span>Edith Marlowe, and the studio above the pie shop</h2>
+    <div class="artist">
+      <div>
+        <h3>The hand behind the strip</h3>
+        <p>Edith Marlowe has drawn The Cartoon since 1987, from a studio above the pie shop on Bridge Street. She works in pen and ink, letters by hand, and has never used a computer to draw a single line. The studio is warm; the kettle is always on; the dog — not Biscuit — is asleep on the drafting table.</p>
+        <p>She draws six panels a day, of which four survive. The script notes are written the night before, on the back of the previous day's strip, in pencil. She has filled 412 exercise books. The local library keeps them in a locked room, by her request, because 'people should have to come and read them.'</p>
+        <div class="artist-stats">
+          <div><b>39</b><span>years drawing</span></div>
+          <div><b>14,235</b><span>strips published</span></div>
+          <div><b>412</b><span>exercise books</span></div>
+          <div><b>0</b><span>computers used</span></div>
+        </div>
+      </div>
+      <div class="studio-art">
+        <svg viewBox="0 0 400 300" role="img" aria-label="Edith Marlowe's studio: a drafting table, a lamp, a kettle, and a strip in progress" style="width:100%;height:auto;display:block">
+          <rect width="400" height="300" fill="#e8e0cc"/>
+          <rect x="0" y="220" width="400" height="80" fill="#d8d0c0"/>
+          <rect x="30" y="30" width="90" height="70" fill="#c0c5cc" stroke="#1a1a1a" stroke-width="3"/>
+          <line x1="75" y1="30" x2="75" y2="100" stroke="#1a1a1a" stroke-width="2"/>
+          <line x1="30" y1="65" x2="120" y2="65" stroke="#1a1a1a" stroke-width="2"/>
+          <rect x="250" y="20" width="120" height="90" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="3"/>
+          <rect x="262" y="32" width="96" height="66" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+          <line x1="310" y1="32" x2="310" y2="98" stroke="#1a1a1a" stroke-width="1.5"/>
+          <line x1="262" y1="65" x2="358" y2="65" stroke="#1a1a1a" stroke-width="1.5"/>
+          <rect x="60" y="150" width="280" height="16" fill="#8a6a4a" stroke="#1a1a1a" stroke-width="2"/>
+          <rect x="80" y="166" width="12" height="54" fill="#8a6a4a" stroke="#1a1a1a" stroke-width="2"/>
+          <rect x="308" y="166" width="12" height="54" fill="#8a6a4a" stroke="#1a1a1a" stroke-width="2"/>
+          <rect x="120" y="110" width="120" height="40" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>
+          <line x1="120" y1="130" x2="240" y2="130" stroke="#1a1a1a" stroke-width="1"/>
+          <line x1="180" y1="110" x2="180" y2="150" stroke="#1a1a1a" stroke-width="1"/>
+          <rect x="150" y="96" width="60" height="14" fill="#1a1a1a"/>
+          <text x="180" y="106" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="9" fill="#f0e9d8">THE CARTOON</text>
+          <line x1="270" y1="150" x2="270" y2="110" stroke="#1a1a1a" stroke-width="3"/>
+          <path d="M270 110 q-20 -18 -6 -34" stroke="#1a1a1a" stroke-width="3" fill="none"/>
+          <circle cx="264" cy="74" r="10" fill="#e0a458" stroke="#1a1a1a" stroke-width="2"/>
+          <rect x="90" y="128" width="26" height="22" fill="#c0c5cc" stroke="#1a1a1a" stroke-width="2"/>
+          <path d="M116 134 q12 4 0 12" stroke="#1a1a1a" stroke-width="2" fill="none"/>
+          <path d="M96 124 q-4 -8 2 -14 M106 124 q4 -8 -2 -14" stroke="#8a8578" stroke-width="1.5" fill="none" opacity=".6"/>
+          <ellipse cx="330" cy="200" rx="34" ry="14" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>
+          <circle cx="356" cy="190" r="10" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>
+          <path d="M350 182 l-4 -8 8 2z M362 182 l4 -8 -8 2z" fill="#1a1a1a"/>
+          <path d="M300 196 q-16 -6 -12 -20" stroke="#1a1a1a" stroke-width="3" fill="none"/>
+          <text x="200" y="248" text-anchor="middle" font-family="Courier New,monospace" font-size="10" fill="#6e7b85">STUDIO 3, ABOVE THE PIE SHOP, BRIDGE STREET</text>
+        </svg>
+        <div class="studio-cap">The studio at four in the afternoon. The kettle is on. The dog is not Biscuit.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="subscribe">
+  <div class="wrap">
+    <h2><span class="no">04 · SUBSCRIBE</span>A year of strips</h2>
+    <p class="lede">The Cartoon is free to read here, every day. If you want it on paper — or in a book — there are three ways to keep it.</p>
+    <div class="plans">
+      <article class="plan">
+        <h3>The Daily Page</h3>
+        <div class="price">£12<span> / year</span></div>
+        <p>Every strip on this page, every day, for a year. Read it here, or have it posted to you on Fridays.</p>
+        <ul><li>365 strips, posted weekly</li><li>Script notes in the margin</li><li>Cancel any time, keep the strips</li></ul>
+        <button class="btn" onclick="document.getElementById('subMsg').textContent='The Daily Page reserved. £12 a year, posted on Fridays. No payment is taken on this page.'">CHOOSE £12</button>
+      </article>
+      <article class="plan hot">
+        <h3>The Annual Volume</h3>
+        <div class="price">£24<span> / year</span></div>
+        <p>All 365 strips in one cloth-bound book, posted in January, with the artist's margin notes and a ribbon.</p>
+        <ul><li>365 strips, cloth-bound</li><li>Edith's pencil notes reproduced</li><li>Signed bookplate, numbered edition</li></ul>
+        <button class="btn" onclick="document.getElementById('subMsg').textContent='The Annual Volume reserved. £24, posted in January. No payment is taken on this page.'">CHOOSE £24</button>
+      </article>
+      <article class="plan">
+        <h3>The Sunday Colour</h3>
+        <div class="price">£30<span> / year</span></div>
+        <p>The weekly colour strip on card, plus the annual volume, plus a print of the very first strip, from 1987.</p>
+        <ul><li>52 colour strips on card</li><li>The annual volume included</li><li>A print of strip no. 1, 1987</li></ul>
+        <button class="btn" onclick="document.getElementById('subMsg').textContent='The Sunday Colour reserved. £30, posted weekly. No payment is taken on this page.'">CHOOSE £30</button>
+      </article>
+    </div>
+    <p id="subMsg" style="font-family:Georgia,serif;font-style:italic;font-size:14px;color:#2d4a6b;margin-top:18px;min-height:20px"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>THE CARTOON</h4>
+      <p>Studio 3, above the pie shop, Bridge Street<br>Letters: The Cartoon, PO Box 1987<br>Phone: 01632 960 1987 (fictional)<br>Edith answers on Thursdays</p>
+    </div>
+    <div>
+      <h4>THE STRIP</h4>
+      <ul>
+        <li>One strip a day, every day</li>
+        <li>Six characters, one cast</li>
+        <li>Ink and letters by hand</li>
+        <li>No punchline too small</li>
+      </ul>
+    </div>
+    <div>
+      <h4>THE ARCHIVE</h4>
+      <ul>
+        <li>14,235 strips, 1987–2026</li>
+        <li>412 exercise books, locked</li>
+        <li>Read them at the library</li>
+        <li>By request, in person</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="colophon">
+      <span>© 2026 The Cartoon. All strips drawn in SVG; no exercise books were harmed.</span>
+      <span>SET IN ARIAL BOLD &amp; GEORGIA · DRAWN BY HAND, EVEN HERE</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="zoomModal" role="dialog" aria-modal="true" aria-label="Panel zoom">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <b id="zoomTitle"></b>
+      <button id="zoomClose">CLOSE ✕</button>
+    </div>
+    <div class="modal-art" id="zoomArt"></div>
+    <div class="modal-note"><b>SCRIPT NOTE</b><span id="zoomNote"></span></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+/* ---------- data: 30 days, 4 panels each ---------- */
+var strips=[
+{cap:"The Early Shift",p:[
+ ["shop","marge","Six in the morning. The shutters go up.","","","The shop before the day begins."],
+ ["shop","denzil","I unlocked it. I'm the early shift now.","marge","It's six. You're the late shift.","Denzil holds the key like a promotion."],
+ ["shop","biscuit","Woof.","marge","He's right. Open the windows.","Biscuit has opinions about ventilation."],
+ ["shop","denzil","One of us is the alarm system.","","","Biscuit sits by the door, unconvinced."]]},
+{cap:"The Price of Tomatoes",p:[
+ ["shop","marge","Tomatoes are up sixpence.","","","The morning's first negotiation."],
+ ["shop","petrov","Then I shall buy fewer tomatoes.","marge","That's the spirit.","Petrov has never once been hurried."],
+ ["shop","petrov","I shall buy fewer of everything.","denzil","Then the shop will be very quiet.","Denzil is doing the accounts in his head."],
+ ["shop","marge","Sixpence, Mr Petrov. Sixpence.","petrov","I heard you the first time.","The tomatoes win again."]]},
+{cap:"Denzil's Invention",p:[
+ ["home","denzil","It's a kettle that texts you when it's ready.","","","Denzil has been in the shed since Tuesday."],
+ ["home","marge","The kettle already whistles.","denzil","The kettle doesn't text.","The kettle, somewhere, is offended."],
+ ["home","denzil","It also emails the milkman.","marge","We don't have a milkman.","Denzil has not checked the premises."],
+ ["home","marge","The fire brigade disagrees.","denzil","The fire brigade can text too.","The shed has a new roof. The kitchen does not."]]},
+{cap:"The 7:40",p:[
+ ["bus","sunita","Next stop, the market. Mind the gap.","","","The 7:40 is exactly on time, as always."],
+ ["bus","biscuit","Woof.","sunita","No, Biscuit, you can't drive.","Biscuit has a view of the road."],
+ ["bus","petrov","I've been on this bus for forty years.","sunita","You've been on this bus for four.","Petrov is a passenger, not a historian."],
+ ["bus","sunita","The market is the next stop.","petrov","I know. I'm in no hurry.","The bus believes him."]]},
+{cap:"The Mayor's Plan",p:[
+ ["park","brind","I'm paving the park. It's for the people.","","","Councillor Brind has a plan, as always."],
+ ["park","petrov","The people were using it.","brind","The people will use the paving.","The pigeons have already left."],
+ ["park","petrov","What about the bench?","brind","The bench is being paved too.","The bench has sat there since 1974."],
+ ["park","petrov","I sat on that bench.","brind","You can sit on the paving.","Petrov sits on the paving. It is not the same."]]},
+{cap:"The Long Queue",p:[
+ ["shop","marge","The queue goes to the door.","","","Saturday, eleven past ten."],
+ ["shop","denzil","It's a queue for the toilet.","marge","Then why are you in it?","Denzil is seventh in line."],
+ ["shop","petrov","I'm reading the paper.","marge","It's yesterday's paper.","Petrov is not reading the headlines."],
+ ["shop","denzil","The toilet is free now.","marge","Then go.","The queue does not move. It never does."]]},
+{cap:"The Paper Round",p:[
+ ["street","biscuit","Woof.","","","Biscuit has taken the paper. Again."],
+ ["street","petrov","He reads the obituaries first.","","","Petrov has seen this before."],
+ ["street","denzil","He's been on the paper round since March.","marge","He can't read.","Denzil has a point."],
+ ["street","petrov","He's learning.","biscuit","Woof.","The obituaries are the easy part."]]},
+{cap:"The Park Bench",p:[
+ ["park","petrov","I've sat here every day for forty years.","","","The bench, the tree, the view."],
+ ["park","brind","I'm selling the bench.","petrov","To whom?","Brind has a clipboard and no regrets."],
+ ["park","brind","To the bench's new owner.","petrov","Who is the bench's new owner?","Brind checks the clipboard."],
+ ["park","brind","You are.","petrov","Then I'm not sitting.","Petrov stands. It is not the same."]]},
+{cap:"The Recipe",p:[
+ ["home","marge","Denzil, the cake is burning.","","","The oven has opinions."],
+ ["home","denzil","It's not a cake. It's an experiment.","marge","The fire brigade disagrees.","The experiment has a fire brigade."],
+ ["home","denzil","Experiments fail. That's the point.","marge","Then fail somewhere else.","The kitchen is not a laboratory."],
+ ["home","marge","The cake is on the table.","denzil","It's not a cake. It's a lesson.","The lesson is charred."]]},
+{cap:"The Bus Queue",p:[
+ ["bus","sunita","The bus is full.","","","The 12:15, every Friday."],
+ ["bus","denzil","I've been standing here twenty minutes.","sunita","So has the bus.","The bus has been here twenty minutes."],
+ ["bus","petrov","I missed the last one.","sunita","The last one is this one.","Petrov checks his watch, then the bus."],
+ ["bus","denzil","Is it full?","sunita","It's full.","Denzil gets on. The bus waits."]]},
+{cap:"The Lost Glove",p:[
+ ["street","petrov","I've lost my glove.","","","One glove, in the snow."],
+ ["street","marge","Which one?","petrov","The one I'm not wearing.","Petrov holds up the other one."],
+ ["street","denzil","It's under your other glove.","petrov","Then I've found it.","Denzil has been standing here the whole time."],
+ ["street","petrov","I've lost the other one.","marge","Which one?","Petrov holds up both. Neither is the right one."]]},
+{cap:"The Shop Dog",p:[
+ ["shop","marge","Biscuit is asleep by the till.","","","The shop is quiet. Too quiet."],
+ ["shop","denzil","He's not asleep. He's auditing.","marge","He's a dog.","Biscuit's eyes are half open."],
+ ["shop","denzil","He counts the till at night.","marge","The till is empty.","Denzil has counted it too."],
+ ["shop","marge","We're closing early.","biscuit","Woof.","Biscuit agrees. He's been planning this."]]},
+{cap:"The Mayor's Speech",p:[
+ ["park","brind","Fellow citizens, I have a plan.","","","The plan has a name. It is called The Plan."],
+ ["park","petrov","We're listening.","brind","Good. The plan is a plan.","The citizens lean in."],
+ ["park","petrov","What does it do?","brind","It does what plans do.","Brind consults the clipboard."],
+ ["park","petrov","That's not an answer.","brind","It's the answer I have.","The speech ends. The paving begins."]]},
+{cap:"The Birthday",p:[
+ ["home","marge","Denzil, it's your birthday.","","","The cake has his face on it."],
+ ["home","denzil","How do you know?","marge","The cake has your face on it.","The face is not a good likeness."],
+ ["home","denzil","I look nothing like that.","marge","You look exactly like that.","The cake is right. It is always right."],
+ ["home","denzil","I'm not eating it.","marge","It's your birthday.","Denzil eats it. It's his birthday."]]},
+{cap:"The Bus Song",p:[
+ ["bus","sunita","I'm not singing.","","","The 7:40, half past seven."],
+ ["bus","petrov","You are.","sunita","Then stop listening.","Petrov is listening. He likes it."],
+ ["bus","denzil","What's the song?","sunita","There's no song.","There is a song. It has a chorus."],
+ ["bus","petrov","I'll hum along.","sunita","Don't.","Petrov hums. The bus joins in."]]},
+{cap:"The New Sign",p:[
+ ["shop","denzil","I've made a sign. Everything must go.","","","The sign is very confident."],
+ ["shop","marge","We're not closing.","denzil","It's a very confident sign.","The sign has never been more confident."],
+ ["shop","petrov","Is everything going?","marge","No.","Petrov looks around the shop."],
+ ["shop","denzil","Everything except the shop.","marge","That's not what it says.","The sign says what it says."]]},
+{cap:"The Park Pigeon",p:[
+ ["park","biscuit","Woof.","","","The pigeons are on the bench."],
+ ["park","petrov","He's telling them to move.","biscuit","Woof.","The pigeons consider this."],
+ ["park","petrov","They never listen to me.","biscuit","Woof.","Petrov sits. The pigeons stay."],
+ ["park","petrov","They've moved.","biscuit","Woof.","The pigeons have moved. Biscuit is very tired."]]},
+{cap:"The Mayor's Meeting",p:[
+ ["street","brind","The meeting is about the meeting.","","","The meeting is outside, in the rain."],
+ ["street","petrov","Then why are we outside?","brind","The room is being paved.","The room is the park."],
+ ["street","petrov","What about the agenda?","brind","The agenda is the paving.","The agenda is also the paving."],
+ ["street","petrov","I came to complain about the paving.","brind","This is the paving.","The meeting ends. It has achieved nothing."]]},
+{cap:"The Late Bus",p:[
+ ["bus","sunita","Last bus. I mean it this time.","","","The last bus, eleven forty."],
+ ["bus","denzil","You said that last night.","sunita","I mean it more.","Sunita means it most at night."],
+ ["bus","petrov","I've been on the last bus for years.","sunita","You're not on the last bus.","Petrov is on the last bus."],
+ ["bus","denzil","Is this the last bus?","sunita","It's the last bus.","It is. It always is."]]},
+{cap:"The Garden",p:[
+ ["home","marge","The garden is a jungle.","","","The garden is two metres square."],
+ ["home","denzil","It's a wildflower meadow.","marge","It's bindweed. It's all bindweed.","The bindweed has a plan."],
+ ["home","denzil","The bindweed is native.","marge","It's from the next street.","Denzil has checked. He hasn't."],
+ ["home","marge","I'm paving it.","denzil","Like the mayor?","Like a person with a plan. The garden is paved."]]},
+{cap:"The Shop Window",p:[
+ ["shop","petrov","I saw my reflection in the window.","","","The window, eleven in the morning."],
+ ["shop","marge","You were looking at yourself.","petrov","I was looking at the shop.","Petrov is not looking at himself."],
+ ["shop","petrov","The shop is behind me.","marge","Then you were looking at the shop.","The shop is behind him. It is also in front of him."],
+ ["shop","petrov","I'm going home.","marge","The shop is that way.","Petrov goes home. The shop stays."]]},
+{cap:"The Snow",p:[
+ ["street","marge","It's snowing.","","","The first snow of December."],
+ ["street","biscuit","Woof.","marge","He's never seen snow.","Biscuit has seen every snow."],
+ ["street","petrov","It's the same as rain.","marge","It's not the same as rain.","Petrov is wet. It is the same as rain."],
+ ["street","denzil","I've invented a snow shovel.","marge","It's a spoon.","The spoon is a very good shovel."]]},
+{cap:"The Mayor's Christmas",p:[
+ ["park","brind","I've ordered a Christmas tree.","","","The tree is very small."],
+ ["park","petrov","For the park?","brind","For the paving.","The paving is the park now."],
+ ["park","petrov","It's a very small tree.","brind","It's a very big paving.","The tree is the size of a broom."],
+ ["park","petrov","The pigeons will sit on it.","brind","The pigeons are being paved too.","The pigeons have already left."]]},
+{cap:"The Christmas Rush",p:[
+ ["shop","marge","The queue is out the door.","","","December 24th, ten in the morning."],
+ ["shop","denzil","I've opened the spare till.","marge","We don't have a spare till.","Denzil has built one. It is a crate."],
+ ["shop","petrov","I'll wait.","marge","Everyone is waiting.","The queue has given up waiting."],
+ ["shop","denzil","The crate is very fast.","marge","It's a crate.","The crate has a till in it. Somehow."]]},
+{cap:"Christmas Day",p:[
+ ["home","marge","Denzil, the turkey is ready.","","","Christmas Day, one in the afternoon."],
+ ["home","denzil","It's a goose.","marge","It's a turkey.","It is a goose. It is also a turkey."],
+ ["home","denzil","It's a very small goose.","marge","It's a very large turkey.","The bird is the size of a goose."],
+ ["home","denzil","I'm not eating it.","marge","It's Christmas.","Denzil eats it. It's Christmas."]]},
+{cap:"The Boxing Day Walk",p:[
+ ["park","petrov","I walk here every Boxing Day.","","","The park, the tree, the view."],
+ ["park","biscuit","Woof.","petrov","He walks here every day.","Biscuit walks here every day."],
+ ["park","petrov","He's not special.","biscuit","Woof.","Biscuit is not special. He is reliable."],
+ ["park","marge","Are we walking?","denzil","We're walking.","Everyone is walking. It's Boxing Day."]]},
+{cap:"The Last Bus Home",p:[
+ ["bus","sunita","Last bus home.","","","The last bus, eleven forty."],
+ ["bus","denzil","I've missed it.","sunita","You're on it.","Denzil is on it."],
+ ["bus","denzil","Then I've missed the stop.","sunita","You've missed the stop.","The stop is behind them."],
+ ["bus","petrov","I've missed it too.","sunita","Then we're all missing it.","The bus goes home. So do they."]]},
+{cap:"The New Year Stock",p:[
+ ["shop","marge","We're open on New Year's Day.","","","The shop is open. It is always open."],
+ ["shop","denzil","Who's open?","marge","Us. It's tradition.","Denzil has never been asked."],
+ ["shop","denzil","Whose tradition?","marge","The shop's.","The shop has traditions. It also has a till."],
+ ["shop","petrov","I'll take one of everything.","marge","It's a shop, not a museum.","Petrov takes one of everything. It is a museum."]]},
+{cap:"The Resolutions",p:[
+ ["home","marge","My resolution is to spend less.","","","New Year's Day, the kitchen."],
+ ["home","denzil","Mine is to spend more.","marge","We're not talking about the same thing.","They are not talking about the same thing."],
+ ["home","denzil","I'm buying a bigger kettle.","marge","You have a kettle.","Denzil has three. He wants a fourth."],
+ ["home","marge","I'm spending less on kettles.","denzil","Then I'm spending more.","The kettle, somewhere, is waiting."]]},
+{cap:"The First of January",p:[
+ ["street","brind","Happy New Year.","","","It is the first of January. It is also December."],
+ ["street","petrov","It's December.","brind","I'm getting ahead of myself.","Brind is always ahead of himself."],
+ ["street","petrov","So is the pavement.","brind","The pavement is paved.","The pavement was paved in October."],
+ ["street","petrov","Happy New Year, then.","brind","It's December.","Petrov smiles. It is December."]]}
+];
+/* ---------- cast ---------- */
+var cast=[
+ {who:"marge",n:"Marge",r:"RUNS THE CORNER SHOP",d:"Has seen everything, forgives most of it. Keeps the till, the key, and the last word."},
+ {who:"denzil",n:"Denzil",r:"HER HUSBAND",d:"Invents things that already exist. Has built a spare till out of a crate."},
+ {who:"biscuit",n:"Biscuit",r:"THE DOG",d:"Knows more than he says. Reads the obituaries first. Audits the till at night."},
+ {who:"petrov",n:"Old Man Petrov",r:"THE NEIGHBOUR",d:"Forty years of opinions, all of them correct, none of them welcome."},
+ {who:"sunita",n:"Sunita",r:"THE BUS DRIVER",d:"The 7:40, the 12:15, the last one home. Sings when she thinks no one listens."},
+ {who:"brind",n:"Councillor Brind",r:"THE MAYOR",d:"Has a plan for everything, including the park. The park is now paving."}
+];
+/* ---------- scenes ---------- */
+function sceneBG(sc){
+  var s='';
+  if(sc==='shop'){
+    s+='<rect width="320" height="240" fill="#e8e0cc"/>';
+    for(var i=0;i<10;i++){s+='<rect x="'+(i*32)+'" y="0" width="16" height="26" fill="#e0a458"/><rect x="'+(i*32+16)+'" y="0" width="16" height="26" fill="#f2ecd9"/>';}
+    s+='<rect x="0" y="26" width="320" height="6" fill="#1a1a1a"/>';
+    s+='<rect x="100" y="36" width="120" height="24" fill="#1a1a1a"/>';
+    s+='<text x="160" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#f0e9d8" letter-spacing="1">CORNER SHOP</text>';
+    s+='<rect x="210" y="70" width="86" height="66" fill="#c0c5cc" stroke="#1a1a1a" stroke-width="3"/>';
+    s+='<line x1="253" y1="70" x2="253" y2="136" stroke="#1a1a1a" stroke-width="2"/>';
+    s+='<line x1="210" y1="103" x2="296" y2="103" stroke="#1a1a1a" stroke-width="2"/>';
+    s+='<rect x="0" y="176" width="320" height="64" fill="#d8d0c0"/>';
+    s+='<rect x="16" y="150" width="110" height="40" fill="#a08a6a" stroke="#1a1a1a" stroke-width="2"/>';
+    s+='<line x1="16" y1="162" x2="126" y2="162" stroke="#1a1a1a" stroke-width="1.5"/>';
+    s+='<rect x="30" y="128" width="18" height="22" fill="#c0c5cc" stroke="#1a1a1a" stroke-width="1.5"/>';
+    s+='<rect x="56" y="132" width="14" height="18" fill="#e0a458" stroke="#1a1a1a" stroke-width="1.5"/>';
+  }else if(sc==='home'){
+    s+='<rect width="320" height="240" fill="#e8e0cc"/>';
+    s+='<rect x="210" y="26" width="86" height="70" fill="#c0c5cc" stroke="#1a1a1a" stroke-width="3"/>';
+    s+='<line x1="253" y1="26" x2="253" y2="96" stroke="#1a1a1a" stroke-width="2"/>';
+    s+='<line x1="210" y1="61" x2="296" y2="61" stroke="#1a1a1a" stroke-width="2"/>';
+    s+='<rect x="28" y="30" width="64" height="48" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>';
+    s+='<path d="M34 70 l14 -18 10 12 10 -16 16 22z" fill="#c0c5cc"/>';
+    s+='<circle cx="76" cy="42" r="5" fill="#e0a458"/>';
+    s+='<rect x="0" y="182" width="320" height="58" fill="#d8d0c0"/>';
+    s+='<rect x="110" y="148" width="110" height="12" fill="#8a6a4a" stroke="#1a1a1a" stroke-width="2"/>';
+    s+='<rect x="120" y="160" width="8" height="40" fill="#8a6a4a" stroke="#1a1a1a" stroke-width="1.5"/>';
+    s+='<rect x="202" y="160" width="8" height="40" fill="#8a6a4a" stroke="#1a1a1a" stroke-width="1.5"/>';
+    s+='<ellipse cx="165" cy="142" rx="16" ry="8" fill="#c0c5cc" stroke="#1a1a1a" stroke-width="2"/>';
+    s+='<path d="M181 140 q12 2 0 10" stroke="#1a1a1a" stroke-width="2" fill="none"/>';
+    s+='<path d="M160 132 q-4 -8 2 -14 M172 132 q4 -8 -2 -14" stroke="#8a8578" stroke-width="1.5" fill="none" opacity=".6"/>';
+  }else if(sc==='street'){
+    s+='<rect width="320" height="240" fill="#e8e0cc"/>';
+    s+='<circle cx="284" cy="38" r="17" fill="#e0a458"/>';
+    s+='<rect x="0" y="56" width="86" height="124" fill="#d0c8b8"/>';
+    s+='<rect x="96" y="36" width="80" height="144" fill="#c8c0b0"/>';
+    s+='<rect x="186" y="66" width="66" height="114" fill="#d0c8b8"/>';
+    s+='<rect x="262" y="46" width="58" height="134" fill="#c8c0b0"/>';
+    for(var w=0;w<4;w++){for(var v=0;v<3;v++){s+='<rect x="'+(10+ w*20)+'" y="'+(70+v*28)+'" width="12" height="16" fill="#b0a898"/>';}}
+    for(var w2=0;w2<3;w2++){for(var v2=0;v2<4;v2++){s+='<rect x="'+(106+w2*22)+'" y="'+(50+v2*30)+'" width="13" height="17" fill="#a8a090"/>';}}
+    s+='<rect x="0" y="180" width="320" height="60" fill="#b8b0a0"/>';
+    s+='<line x1="0" y1="210" x2="320" y2="210" stroke="#e8e0cc" stroke-width="3" stroke-dasharray="18 14"/>';
+    s+='<line x1="24" y1="180" x2="24" y2="96" stroke="#1a1a1a" stroke-width="3"/>';
+    s+='<circle cx="24" cy="92" r="7" fill="#e0a458" stroke="#1a1a1a" stroke-width="2"/>';
+  }else if(sc==='bus'){
+    s+='<rect width="320" height="240" fill="#e8e0cc"/>';
+    s+='<rect x="0" y="0" width="320" height="22" fill="#2d4a6b"/>';
+    s+='<text x="160" y="15" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="bold" font-size="11" fill="#f0e9d8" letter-spacing="2">THE 7:40</text>';
+    s+='<rect x="16" y="34" width="86" height="64" fill="#c0c5cc" stroke="#1a1a1a" stroke-width="3"/>';
+    s+='<rect x="118" y="34" width="86" height="64" fill="#c0c5cc" stroke="#1a1a1a" stroke-width="3"/>';
+    s+='<rect x="220" y="34" width="86" height="64" fill="#c0c5cc" stroke="#1a1a1a" stroke-width="3"/>';
+    s+='<path d="M20 90 l78 -50 M122 90 l78 -50 M224 90 l78 -50" stroke="#e8e0cc" stroke-width="2" opacity=".7"/>';
+    s+='<line x1="112" y1="98" x2="112" y2="200" stroke="#1a1a1a" stroke-width="3"/>';
+    s+='<line x1="112" y1="104" x2="300" y2="104" stroke="#1a1a1a" stroke-width="3"/>';
+    s+='<rect x="0" y="196" width="320" height="44" fill="#d8d0c0"/>';
+    s+='<rect x="20" y="150" width="60" height="46" rx="6" fill="#2d4a6b" stroke="#1a1a1a" stroke-width="2"/>';
+    s+='<rect x="240" y="150" width="60" height="46" rx="6" fill="#2d4a6b" stroke="#1a1a1a" stroke-width="2"/>';
+  }else{ /* park */
+    s+='<rect width="320" height="240" fill="#e8e0cc"/>';
+    s+='<circle cx="284" cy="40" r="16" fill="#e0a458"/>';
+    s+='<rect x="0" y="150" width="320" height="90" fill="#b8c4a0"/>';
+    s+='<rect x="0" y="150" width="320" height="8" fill="#9aa888"/>';
+    s+='<rect x="40" y="120" width="12" height="60" fill="#8a6a4a" stroke="#1a1a1a" stroke-width="2"/>';
+    s+='<circle cx="46" cy="100" r="34" fill="#7a9a5c" stroke="#1a1a1a" stroke-width="2"/>';
+    s+='<circle cx="26" cy="116" r="20" fill="#7a9a5c" stroke="#1a1a1a" stroke-width="2"/>';
+    s+='<circle cx="68" cy="114" r="22" fill="#7a9a5c" stroke="#1a1a1a" stroke-width="2"/>';
+    s+='<rect x="180" y="140" width="90" height="10" fill="#8a6a4a" stroke="#1a1a1a" stroke-width="2"/>';
+    s+='<rect x="186" y="150" width="8" height="22" fill="#8a6a4a" stroke="#1a1a1a" stroke-width="1.5"/>';
+    s+='<rect x="256" y="150" width="8" height="22" fill="#8a6a4a" stroke="#1a1a1a" stroke-width="1.5"/>';
+    s+='<path d="M120 60 q5 -7 10 0 M150 48 q5 -7 10 0 M210 70 q5 -7 10 0" stroke="#1a1a1a" stroke-width="2" fill="none"/>';
+    s+='<ellipse cx="150" cy="200" rx="60" ry="10" fill="#d8d0c0" opacity=".7"/>';
+  }
+  return s;
+}
+/* ---------- characters ---------- */
+function charSVG(who,x,y){
+  var s='<g>';
+  if(who==='biscuit'){
+    s+='<ellipse cx="'+x+'" cy="'+(y-14)+'" rx="24" ry="13" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2.5"/>';
+    s+='<circle cx="'+(x+22)+'" cy="'+(y-30)+'" r="12" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2.5"/>';
+    s+='<path d="M'+(x+14)+' '+(y-38)+' l-6 -12 12 4z" fill="#1a1a1a"/>';
+    s+='<path d="M'+(x+30)+' '+(y-38)+' l6 -12 -12 4z" fill="#1a1a1a"/>';
+    s+='<circle cx="'+(x+26)+'" cy="'+(y-32)+'" r="1.8" fill="#1a1a1a"/>';
+    s+='<circle cx="'+(x+33)+'" cy="'+(y-26)+'" r="2" fill="#1a1a1a"/>';
+    s+='<path d="M'+(x-22)+' '+(y-16)+' q-14 -8 -10 -22" stroke="#1a1a1a" stroke-width="3" fill="none"/>';
+    s+='<rect x="'+(x-16)+'" y="'+(y-4)+'" width="5" height="10" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>';
+    s+='<rect x="'+(x+8)+'" y="'+(y-4)+'" width="5" height="10" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>';
+  }else{
+    var bodyFill='#1a1a1a';
+    if(who==='sunita')bodyFill='#2d4a6b';
+    s+='<path d="M'+(x-17)+' '+(y-40)+' L'+(x+17)+' '+(y-40)+' L'+(x+13)+' '+y+' L'+(x-13)+' '+y+' Z" fill="'+bodyFill+'" stroke="#1a1a1a" stroke-width="2"/>';
+    s+='<circle cx="'+x+'" cy="'+(y-54)+'" r="15" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2.5"/>';
+    s+='<circle cx="'+(x-5)+'" cy="'+(y-56)+'" r="1.8" fill="#1a1a1a"/><circle cx="'+(x+5)+'" cy="'+(y-56)+'" r="1.8" fill="#1a1a1a"/>';
+    s+='<path d="M'+(x-4)+' '+(y-48)+' q4 3 8 0" stroke="#1a1a1a" stroke-width="1.5" fill="none"/>';
+    s+='<line x1="'+(x-6)+'" y1="'+y+'" x2="'+(x-6)+'" y2="'+(y+8)+'" stroke="#1a1a1a" stroke-width="4"/>';
+    s+='<line x1="'+(x+6)+'" y1="'+y+'" x2="'+(x+6)+'" y2="'+(y+8)+'" stroke="#1a1a1a" stroke-width="4"/>';
+    if(who==='marge'){
+      s+='<circle cx="'+x+'" cy="'+(y-72)+'" r="7" fill="#b5342c"/>';
+      s+='<path d="M'+(x-15)+' '+(y-60)+' a15 15 0 0 1 30 0" fill="#b5342c"/>';
+      s+='<rect x="'+(x-12)+'" y="'+(y-36)+'" width="24" height="30" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="1.5"/>';
+      s+='<line x1="'+(x-8)+'" y1="'+(y-36)+'" x2="'+(x-4)+'" y2="'+(y-28)+'" stroke="#1a1a1a" stroke-width="1.5"/>';
+      s+='<line x1="'+(x+8)+'" y1="'+(y-36)+'" x2="'+(x+4)+'" y2="'+(y-28)+'" stroke="#1a1a1a" stroke-width="1.5"/>';
+    }else if(who==='denzil'){
+      s+='<ellipse cx="'+x+'" cy="'+(y-68)+'" rx="17" ry="6" fill="#4a4642"/>';
+      s+='<rect x="'+(x-14)+'" y="'+(y-68)+'" width="28" height="4" fill="#4a4642"/>';
+      s+='<rect x="'+(x-6)+'" y="'+(y-47)+'" width="12" height="3.5" fill="#4a4642"/>';
+    }else if(who==='petrov'){
+      s+='<path d="M'+(x-15)+' '+(y-62)+' a15 15 0 0 1 30 0" fill="#c0c5cc"/>';
+      s+='<circle cx="'+(x-5)+'" cy="'+(y-56)+'" r="4.5" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>';
+      s+='<circle cx="'+(x+5)+'" cy="'+(y-56)+'" r="4.5" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>';
+      s+='<line x1="'+(x-1)+'" y1="'+(y-56)+'" x2="'+(x+1)+'" y2="'+(y-56)+'" stroke="#1a1a1a" stroke-width="1.5"/>';
+      s+='<rect x="'+(x-14)+'" y="'+(y-40)+'" width="28" height="10" fill="#8a2f2b"/>';
+    }else if(who==='sunita'){
+      s+='<path d="M'+(x-15)+' '+(y-64)+' a15 15 0 0 1 30 0" fill="#1a1a1a"/>';
+      s+='<rect x="'+(x-16)+'" y="'+(y-72)+'" width="32" height="8" rx="3" fill="#2d4a6b"/>';
+      s+='<rect x="'+(x-16)+'" y="'+(y-66)+'" width="20" height="4" fill="#2d4a6b"/>';
+      s+='<circle cx="'+x+'" cy="'+(y-30)+'" r="2" fill="#e0a458"/><circle cx="'+x+'" cy="'+(y-22)+'" r="2" fill="#e0a458"/>';
+    }else if(who==='brind'){
+      s+='<rect x="'+(x-10)+'" y="'+(y-88)+'" width="20" height="20" fill="#1a1a1a"/>';
+      s+='<ellipse cx="'+x+'" cy="'+(y-68)+'" rx="18" ry="4" fill="#1a1a1a"/>';
+      s+='<rect x="'+(x+14)+'" y="'+(y-24)+'" width="16" height="12" fill="#8a6a4a" stroke="#1a1a1a" stroke-width="1.5"/>';
+      s+='<line x1="'+(x+22)+'" y1="'+(y-24)+'" x2="'+(x+22)+'" y2="'+(y-30)+'" stroke="#1a1a1a" stroke-width="2"/>';
+    }
+  }
+  s+='</g>';
+  return s;
+}
+/* ---------- bubbles ---------- */
+function wrap(text,max){
+  var words=String(text).split(' '),lines=[],cur='';
+  for(var i=0;i<words.length;i++){
+    var w=words[i];
+    if((cur+' '+w).trim().length>max){lines.push(cur.trim());cur=w;}
+    else{cur=(cur+' '+w).trim();}
+  }
+  if(cur)lines.push(cur);
+  return lines;
+}
+function bubble(text,x,y,mode){
+  var lines=wrap(text,17),w=0;
+  for(var i=0;i<lines.length;i++){w=Math.max(w,lines[i].length);}
+  var bw=Math.min(150,Math.max(70,w*6.4+18));
+  var bh=lines.length*13+14;
+  var bx=x;
+  if(mode==='C'){bx=160-bw/2;}
+  if(mode==='R'){bx=320-10-bw;}
+  var s='<g>';
+  s+='<rect x="'+bx+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.5"/>';
+  var tx=bx+bw/2;
+  if(mode==='L')tx=bx+bw*0.3;
+  if(mode==='R')tx=bx+bw*0.7;
+  s+='<path d="M'+(tx-6)+' '+(y+bh-1)+' l6 12 l6 -12z" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.5"/>';
+  s+='<rect x="'+(tx-5)+'" y="'+(y+bh-2)+'" width="10" height="3" fill="#ffffff"/>';
+  for(var j=0;j<lines.length;j++){
+    s+='<text x="'+(bx+bw/2)+'" y="'+(y+16+j*13)+'" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="bold" font-size="11" fill="#1a1a1a">'+lines[j]+'</text>';
+  }
+  s+='</g>';
+  return s;
+}
+var sceneLabels={shop:"THE SHOP",home:"AT HOME",street:"THE STREET",bus:"THE 7:40 BUS",park:"THE PARK"};
+function panelSVG(p,day,pIdx){
+  var sc=p[0],who1=p[1],line1=p[2],who2=p[3],line2=p[4];
+  var s='<svg viewBox="0 0 320 240" role="img" aria-label="Panel '+(pIdx+1)+' of day '+day+'" style="width:100%;height:auto;display:block">';
+  s+=sceneBG(sc);
+  if(who2){s+=charSVG(who1,80,196)+charSVG(who2,240,196);}
+  else{s+=charSVG(who1,160,196);}
+  if(who2){s+=bubble(line1,12,40,'L')+bubble(line2,0,40,'R');}
+  else{s+=bubble(line1,0,40,'C');}
+  var cap=sceneLabels[sc];
+  s+='<rect x="8" y="8" width="'+(cap.length*6.6+14)+'" height="20" fill="#f2ecd9" stroke="#1a1a1a" stroke-width="2"/>';
+  s+='<text x="15" y="22" font-family="Georgia,serif" font-style="italic" font-size="11" fill="#1a1a1a">'+cap+'</text>';
+  s+='<rect x="1.5" y="1.5" width="317" height="237" fill="none" stroke="#1a1a1a" stroke-width="3"/>';
+  s+='</svg>';
+  return s;
+}
+/* ---------- dates ---------- */
+var base=new Date(2026,10,30);
+var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function dateFor(d){var t=new Date(base.getTime()+(d-1)*86400000);return t;}
+function fmtShort(t){return DAYS[t.getDay()]+' '+t.getDate()+' '+MONTHS[t.getMonth()].slice(0,3);}
+function fmtLong(t){return DAYS[t.getDay()]+' '+t.getDate()+' '+MONTHS[t.getMonth()]+' '+t.getFullYear();}
+/* ---------- render ---------- */
+function renderStrip(day,container){
+  var st=strips[day-1],html='<div class="strip-grid">';
+  for(var i=0;i<st.p.length;i++){
+    html+='<div class="panel" data-day="'+day+'" data-p="'+i+'" role="button" tabindex="0" aria-label="Zoom panel '+(i+1)+'">'+panelSVG(st.p[i],day,i)+'</div>';
+  }
+  html+='</div>';
+  container.innerHTML=html;
+}
+var heroStrip=$('#heroStrip'),archiveStrip=$('#archiveStrip');
+var today=30;
+renderStrip(today,heroStrip);
+$('#heroDate').textContent=fmtLong(dateFor(today));
+$('#heroCapTitle').innerHTML='<b>'+strips[today-1].cap+'</b> · strip no. '+(14235-29);
+/* cast */
+var castGrid=$('#castGrid');
+cast.forEach(function(c){
+  var d=document.createElement('article');d.className='cast-card';
+  d.innerHTML='<div class="portrait"><svg viewBox="0 0 100 130" role="img" aria-label="'+c.n+'">'+charSVG(c.who,50,112)+'</svg></div><div><h3>'+c.n+'</h3><div class="role">'+c.r+'</div><p>'+c.d+'</p></div>';
+  castGrid.appendChild(d);
+});
+/* picker */
+var day=30,slider=$('#daySlider'),dayLabel=$('#dayLabel'),dayGrid=$('#dayGrid');
+function renderDayGrid(){
+  dayGrid.innerHTML='';
+  for(var d=1;d<=30;d++){
+    var b=document.createElement('button');b.className='day-btn'+(d===day?' sel':'')+(d===today?' today':'');
+    b.textContent=d;b.setAttribute('aria-label','Day '+d+', '+fmtShort(dateFor(d)));
+    b.addEventListener('click',(function(dd){return function(){setDay(dd);};})(d));
+    dayGrid.appendChild(b);
+  }
+}
+function setDay(d){
+  day=Math.max(1,Math.min(30,d));
+  slider.value=day;
+  dayLabel.textContent=fmtShort(dateFor(day))+' · '+strips[day-1].cap;
+  renderDayGrid();
+  renderStrip(day,archiveStrip);
+  $('#archiveCapTitle').innerHTML='<b>'+strips[day-1].cap+'</b> · day '+day+' of 30';
+  $('#archiveCapNote').textContent=fmtLong(dateFor(day))+' · script notes by Edith Marlowe';
+}
+slider.addEventListener('input',function(){setDay(parseInt(this.value,10));});
+$('#prevDay').addEventListener('click',function(){setDay(day-1);});
+$('#nextDay').addEventListener('click',function(){setDay(day+1);});
+setDay(30);
+/* ---------- zoom modal ---------- */
+var modal=$('#zoomModal');
+function openZoom(day,pIdx){
+  var st=strips[day-1],p=st.p[pIdx];
+  $('#zoomTitle').textContent=st.cap+' — panel '+(pIdx+1)+' · '+fmtShort(dateFor(day));
+  $('#zoomArt').innerHTML=panelSVG(p,day,pIdx);
+  $('#zoomNote').textContent=p[5];
+  modal.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeZoom(){modal.classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('click',function(e){
+  var panel=e.target.closest('.panel');
+  if(panel){openZoom(parseInt(panel.dataset.day,10),parseInt(panel.dataset.p,10));}
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')closeZoom();
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('panel')){e.preventDefault();openZoom(parseInt(e.target.dataset.day,10),parseInt(e.target.dataset.p,10));}
+});
+modal.addEventListener('click',function(e){if(e.target===modal)closeZoom();});
+$('#zoomClose').addEventListener('click',closeZoom);
+})();
+</script>
+</body>
+</html>

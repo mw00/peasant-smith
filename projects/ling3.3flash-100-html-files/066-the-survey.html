@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Survey — Land Surveyors</title>
+<style>
+:root{
+  --base:#f0e9d8; --panel:#e6ddc8; --ink:#1a1a1a; --muted:#6e7b85;
+  --orange:#e25822; --rule:#4a4642; --card:#f7f1e3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,"Times New Roman",serif;background:var(--base);color:var(--ink);line-height:1.6}
+.mono{font-family:"Courier New",Courier,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* masthead */
+.masthead{background:var(--ink);color:var(--base);border-bottom:4px solid var(--orange)}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-top:14px;padding-bottom:14px}
+.brand{font-family:Georgia,serif;font-weight:700;font-size:23px}
+.brand .tag{display:inline-block;background:var(--orange);color:var(--base);font:700 10.5px "Courier New",monospace;padding:2px 7px;margin-left:10px;vertical-align:3px;letter-spacing:1px}
+.masthead nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-left:auto}
+.masthead nav a{color:var(--base);text-decoration:none;font:700 12px "Courier New",monospace;letter-spacing:1px;padding:4px 0;border-bottom:2px solid transparent}
+.masthead nav a:hover{color:var(--orange);border-bottom-color:var(--orange)}
+
+/* hero */
+.hero{padding:56px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-.5px;font-weight:700}
+.hero h1 em{font-style:italic;color:var(--orange)}
+.hero p.sub{margin:18px 0 26px;max-width:48ch;font-size:16.5px;color:#3d3a35}
+.cta{display:inline-block;background:var(--orange);color:var(--base);text-decoration:none;font:700 13px "Courier New",monospace;letter-spacing:1px;padding:13px 22px;border:2px solid var(--orange)}
+.cta:hover{background:var(--ink);border-color:var(--ink)}
+.cta.ghost{background:transparent;color:var(--ink);border-color:var(--ink);margin-left:10px}
+.cta.ghost:hover{background:var(--ink);color:var(--base)}
+.platcard svg{display:block;width:100%;height:auto;border:1px solid var(--rule);background:var(--panel)}
+.platcap{font:10.5px "Courier New",monospace;color:var(--muted);margin-top:8px;letter-spacing:1px;text-align:center}
+
+/* sections */
+section{padding:52px 0;border-top:1px solid var(--rule)}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sechead .no{font:700 13px "Courier New",monospace;color:var(--orange)}
+.sechead h2{font-size:clamp(25px,3vw,33px);letter-spacing:-.5px;font-weight:700}
+.lede{max-width:66ch;color:#3d3a35;margin-bottom:26px;font-size:16px}
+.prose p{margin-bottom:14px;max-width:70ch}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.fact{background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--orange);padding:16px}
+.fact .v{font:700 22px "Courier New",monospace;color:var(--orange)}
+.fact .k{font:700 10.5px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-top:4px}
+.surveygrid{display:grid;grid-template-columns:1fr 320px;gap:32px;align-items:center}
+.instrart svg{display:block;width:100%;height:auto}
+
+/* plat */
+.platgrid{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start}
+.platbox svg{display:block;width:100%;height:auto;background:var(--panel);border:1px solid var(--rule)}
+.parcel{cursor:pointer;transition:fill .12s}
+.parcel:hover{fill:#efe6d0}
+.parcel.sel{fill:rgba(226,88,34,.32)}
+.panelbox{background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--orange);padding:18px}
+.panelbox h3{font:700 18px Georgia,serif;margin-bottom:2px}
+.pno{font:700 11px "Courier New",monospace;color:var(--orange);letter-spacing:2px}
+.pmeta{font:12px/1.9 "Courier New",monospace;color:#3d3a35;margin:10px 0}
+.pmeta b{color:var(--ink)}
+.pbear{font:11.5px/1.9 "Courier New",monospace;background:var(--base);border:1px solid var(--rule);padding:10px 12px;margin:10px 0}
+.pbear .bh{font-weight:700;color:var(--orange);letter-spacing:1px}
+.pnote{font:13px Georgia,serif;font-style:italic;color:#3d3a35;margin:10px 0}
+.measurebar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mbtn{font:700 12px "Courier New",monospace;letter-spacing:1px;padding:10px 14px;border:2px solid var(--ink);background:var(--ink);color:var(--base);cursor:pointer}
+.mbtn:hover{background:var(--orange);border-color:var(--orange)}
+.mbtn.on{background:var(--orange);border-color:var(--orange)}
+.mnote{font:12px "Courier New",monospace;color:var(--muted);margin-top:10px;min-height:32px}
+.mnote.show{color:var(--orange);font-weight:700}
+
+/* tables */
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;font-family:"Courier New",monospace;font-size:12.5px;min-width:640px}
+th{font:700 10.5px Arial,Helvetica,sans-serif;letter-spacing:1px;text-align:left;color:var(--muted);padding:10px 14px;border-bottom:2px solid var(--ink);background:var(--panel);text-transform:uppercase}
+td{padding:8px 14px;border-bottom:1px solid var(--rule)}
+tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--panel)}
+tbody tr.sel{background:var(--orange);color:var(--base)}
+tbody tr.sel td{border-bottom-color:var(--orange)}
+td.num{text-align:right;font-weight:700}
+.tablenote{font:11.5px "Courier New",monospace;color:var(--muted);margin-top:10px}
+
+/* report */
+.formbox{background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--orange);padding:18px;margin-top:0}
+.formbox h3{font:700 16px Georgia,serif;margin-bottom:14px}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font:700 10px "Courier New",monospace;letter-spacing:1px;color:var(--orange)}
+.field input,.field select,.field textarea{font:13px "Courier New",monospace;padding:9px;border:1px solid var(--rule);background:var(--base);color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--orange);outline-offset:1px}
+.btn{font:700 13px "Courier New",monospace;letter-spacing:1px;padding:11px 20px;cursor:pointer;border:2px solid var(--orange);background:var(--orange);color:var(--base);margin-top:14px}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.formnote{font:12px "Courier New",monospace;color:var(--muted);margin-top:10px;min-height:16px}
+.formnote.err{color:var(--orange);font-weight:700}
+.formnote.ok{color:var(--orange);font-weight:700}
+.reportbox{background:var(--card);border:1px solid var(--rule);border-left:5px solid var(--orange);padding:18px 20px;margin-top:20px;font:12.5px/1.9 "Courier New",monospace}
+.reportbox h3{font:700 17px Georgia,serif;margin-bottom:6px}
+.reportbox .rno{font-weight:700;color:var(--orange);letter-spacing:1px}
+.reportbox hr{border:0;border-top:1px solid var(--rule);margin:10px 0}
+
+/* footer */
+footer{background:var(--ink);color:var(--base);margin-top:56px;padding:40px 0 0}
+.footgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;padding-bottom:32px}
+footer h4{font:700 12px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--orange);margin-bottom:10px}
+footer p,footer li{font:12.5px/1.7 "Courier New",monospace;color:#b9b2a4}
+footer ul{list-style:none}
+.footbar{border-top:1px solid #3d3a35;padding:14px 0;font:11px "Courier New",monospace;color:#6e7b85;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:30px}
+  .surveygrid{grid-template-columns:1fr}
+  .instrart{max-width:320px}
+  .platgrid{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:repeat(2,1fr)}
+  .footgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .masthead nav{margin-left:0}
+  .cta.ghost{margin-left:0;margin-top:10px}
+  .fgrid{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Survey<span class="tag">LAND SURVEYORS · EST. 1968</span></div>
+    <nav>
+      <a href="#survey">The Survey</a>
+      <a href="#plat">The Plat</a>
+      <a href="#parcels">The Parcels</a>
+      <a href="#report">The Report</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="border-top:0">
+  <div class="wrap">
+    <div>
+      <h1>Every boundary, <em>computed.</em></h1>
+      <p class="sub">The Survey Office has mapped the Old Mill Estate since 1968. The plat below is drawn from the field book: eight parcels, their bearings, and their areas computed from the very coordinates on the page. Click a parcel. Measure anything.</p>
+      <a class="cta" href="#plat">Open the plat</a>
+      <a class="cta ghost" href="#parcels">Read the parcels</a>
+    </div>
+    <div class="platcard">
+      <svg viewBox="0 0 480 360" role="img" aria-label="Plat of the Old Mill Estate with eight parcels and dimension lines">
+        <rect width="480" height="360" fill="#e6ddc8"/>
+        <g fill="rgba(74,70,66,.12)">
+          <rect x="40" y="150" width="400" height="15"/><rect x="40" y="250" width="400" height="15"/>
+          <rect x="170" y="40" width="15" height="280"/><rect x="300" y="40" width="15" height="280"/>
+        </g>
+        <rect x="190" y="170" width="105" height="75" fill="rgba(74,107,58,.22)"/>
+        <text x="242" y="212" text-anchor="middle" font-family="Courier New, monospace" font-size="8" fill="#4a6b3a">THE GREEN</text>
+        <g fill="#f7f1e3" stroke="#1a1a1a" stroke-width="1">
+          <rect x="50" y="50" width="115" height="95"/><rect x="190" y="50" width="105" height="95"/><rect x="320" y="50" width="110" height="95"/>
+          <rect x="50" y="170" width="115" height="75"/><rect x="320" y="170" width="110" height="75"/>
+          <rect x="50" y="270" width="115" height="40"/><rect x="190" y="270" width="105" height="40"/><rect x="320" y="270" width="110" height="40"/>
+        </g>
+        <g font-family="Courier New, monospace" font-size="9" font-weight="bold" fill="#1a1a1a" text-anchor="middle">
+          <text x="107" y="100">P1</text><text x="242" y="100">P2</text><text x="375" y="100">P3</text>
+          <text x="107" y="210">P4</text><text x="375" y="210">P5</text>
+          <text x="107" y="293">P6</text><text x="242" y="293">P7</text><text x="375" y="293">P8</text>
+        </g>
+        <rect x="40" y="40" width="400" height="280" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <g stroke="#e25822" stroke-width="1.5" fill="none">
+          <line x1="40" y1="28" x2="440" y2="28"/><path d="M46,24 L40,28 L46,32 M434,24 L440,28 L434,32"/>
+          <line x1="28" y1="40" x2="28" y2="320"/><path d="M24,46 L28,40 L32,46 M24,314 L28,320 L32,314"/>
+        </g>
+        <g font-family="Courier New, monospace" font-size="9" fill="#e25822" font-weight="bold">
+          <text x="240" y="20" text-anchor="middle">200.0 M</text>
+          <text x="16" y="180" text-anchor="middle" transform="rotate(-90 16 180)">140.0 M</text>
+        </g>
+        <g stroke="#1a1a1a" stroke-width="1.5" fill="none"><line x1="430" y1="52" x2="430" y2="26"/><path d="M424,34 L430,24 L436,34"/></g>
+        <text x="430" y="66" text-anchor="middle" font-family="Courier New, monospace" font-size="10" font-weight="bold" fill="#1a1a1a">N</text>
+        <g stroke="#1a1a1a" stroke-width="1.5"><line x1="50" y1="340" x2="130" y2="340"/><line x1="50" y1="335" x2="50" y2="345"/><line x1="130" y1="335" x2="130" y2="345"/></g>
+        <text x="90" y="332" text-anchor="middle" font-family="Courier New, monospace" font-size="8" fill="#1a1a1a">0 — 50 M</text>
+        <g font-family="Courier New, monospace" font-size="8" fill="#1a1a1a">
+          <rect x="300" y="325" width="140" height="28" fill="none" stroke="#1a1a1a"/>
+          <text x="308" y="337">PLAT OF THE OLD MILL ESTATE</text>
+          <text x="308" y="348" fill="#6e7b85">SURVEY OFFICE · SCALE 1:500</text>
+        </g>
+      </svg>
+      <p class="platcap">PLAT OF THE OLD MILL ESTATE — 8 PARCELS · 200 × 140 M · SURVEYED 1968, RESURVEYED 2026</p>
+    </div>
+  </div>
+</section>
+
+<section id="survey">
+  <div class="wrap">
+    <div class="sechead"><span class="no">01</span><h2>The Survey</h2></div>
+    <p class="lede">The method, the instruments, and the office that keeps the flat file.</p>
+    <div class="surveygrid">
+      <div class="prose">
+        <p>The office works in three ways: a Wild Heerbrugg T2 theodolite for the angles, a Gunter's chain for the short distances, and a laser disto for everything else. Every parcel on the plat is drawn from the field book — the coordinates are the ones the instrument read, and the areas are computed from those coordinates by the shoelace rule, not estimated from the drawing.</p>
+        <p>The Old Mill Estate was first surveyed in 1968 by E. Whitfield, the office's founder, who chained the whole of it in nine days. The 2026 resurvey kept his boundaries and his corner stones; what changed is the arithmetic. The plat on this page is the resurvey, and every number on it is computed live from the drawn points.</p>
+      </div>
+      <div class="instrart">
+        <svg viewBox="0 0 360 300" role="img" aria-label="A theodolite on a tripod">
+          <rect width="360" height="300" fill="#f7f1e3" stroke="#4a4642"/>
+          <g stroke="#1a1a1a" stroke-width="4" fill="none">
+            <line x1="180" y1="130" x2="100" y2="272"/><line x1="180" y1="130" x2="260" y2="272"/><line x1="180" y1="130" x2="180" y2="272"/>
+            <line x1="86" y1="272" x2="114" y2="272"/><line x1="246" y1="272" x2="274" y2="272"/><line x1="166" y1="272" x2="194" y2="272"/>
+          </g>
+          <rect x="146" y="112" width="68" height="16" fill="#1a1a1a"/>
+          <circle cx="180" cy="82" r="28" fill="none" stroke="#1a1a1a" stroke-width="4"/>
+          <circle cx="180" cy="82" r="4" fill="#1a1a1a"/>
+          <line x1="180" y1="54" x2="180" y2="110" stroke="#1a1a1a" stroke-width="1.5"/>
+          <line x1="152" y1="82" x2="208" y2="82" stroke="#1a1a1a" stroke-width="1.5"/>
+          <rect x="96" y="72" width="150" height="18" fill="#e6ddc8" stroke="#1a1a1a" stroke-width="3"/>
+          <rect x="246" y="68" width="18" height="26" fill="#1a1a1a"/>
+          <rect x="96" y="68" width="14" height="26" fill="#1a1a1a"/>
+          <g stroke="#e25822" stroke-width="2"><line x1="180" y1="60" x2="180" y2="52"/><line x1="180" y1="104" x2="180" y2="112"/></g>
+          <text x="180" y="292" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#6e7b85" letter-spacing="2">WILD HEERBRUGG T2 · 1978</text>
+        </svg>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="v">1968</div><div class="k">Office founded</div></div>
+      <div class="fact"><div class="v">8</div><div class="k">Parcels on the estate</div></div>
+      <div class="fact"><div class="v">2,140</div><div class="k">Coordinates in the field book</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="plat">
+  <div class="wrap">
+    <div class="sechead"><span class="no">02</span><h2>The Plat</h2></div>
+    <p class="lede">Click a parcel to read its area, bearings, owner and zoning — all computed from the drawn coordinates. Switch on Measure and click any two points to read the distance between them.</p>
+    <div class="platgrid">
+      <div class="platbox" id="platbox"></div>
+      <div class="panelbox" id="platpanel"></div>
+    </div>
+  </div>
+</section>
+
+<section id="parcels">
+  <div class="wrap">
+    <div class="sechead"><span class="no">03</span><h2>The Parcels</h2></div>
+    <p class="lede">The estate, parcel by parcel. Areas are computed from the drawn coordinates by the shoelace rule; frontage is the longest boundary.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Parcel</th><th>Name</th><th>Owner</th><th>Zoning</th><th style="text-align:right">Area m²</th><th style="text-align:right">Acres</th><th style="text-align:right">Frontage</th></tr></thead>
+        <tbody id="parcelrows"></tbody>
+      </table>
+    </div>
+    <p class="tablenote">// Areas computed live from the plat coordinates. Scale 1:500 · one drawing unit is half a metre.</p>
+  </div>
+</section>
+
+<section id="report">
+  <div class="wrap">
+    <div class="sechead"><span class="no">04</span><h2>The Report</h2></div>
+    <p class="lede">Write a field report against any parcel. The report pulls the parcel's computed area and bearings straight from the plat.</p>
+    <div class="formbox">
+      <h3>Field report</h3>
+      <form id="reportform" novalidate>
+        <div class="fgrid">
+          <div class="field"><label for="rparcel">Parcel</label><select id="rparcel"></select></div>
+          <div class="field"><label for="rsurveyor">Surveyor</label><input id="rsurveyor" type="text" value="A. Whitfield"></div>
+          <div class="field"><label for="rdate">Date</label><input id="rdate" type="date"></div>
+          <div class="field"><label for="rnotes">Notes</label><input id="rnotes" type="text" placeholder="Corner stone No. 4 reset."></div>
+        </div>
+        <button class="btn" type="submit">Write the report</button>
+        <p class="formnote" id="reportnote">Reports are numbered from R-118 and filed in the flat file.</p>
+      </form>
+      <div id="reportbox"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <h4>THE SURVEY OFFICE</h4>
+        <p>Surveyor's Field, Old Mill Estate<br>Borough of Holborn, London<br>020 7946 0610</p>
+      </div>
+      <div>
+        <h4>FIELD HOURS</h4>
+        <ul>
+          <li>Mon–Fri · 08:00–17:00</li>
+          <li>Chain &amp; tripod · by appointment</li>
+          <li>Flat file · open to the public</li>
+        </ul>
+      </div>
+      <div>
+        <h4>COLOPHON</h4>
+        <p>Set in Georgia and Courier New. The plat is drawn from the field book; the areas are the shoelace rule, computed live.</p>
+      </div>
+    </div>
+    <div class="footbar">
+      <span>© 2026 The Survey Office. All boundaries reserved.</span>
+      <span>Plat of the Old Mill Estate · Sheet 1 of 1 · 1:500</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var SCALE=0.5; /* metres per drawing unit */
+var PARCELS=[
+  {id:"P1",name:"Mill House",owner:"E. Whitfield",zone:"Residential",note:"The old mill house and its garden wall.",pts:[[60,60],[250,60],[250,200],[60,200]]},
+  {id:"P2",name:"The Orchard",owner:"Borough Council",zone:"Green belt",note:"Twenty-two apple trees, none counted this year.",pts:[[270,60],[460,60],[460,180],[400,200],[270,200]]},
+  {id:"P3",name:"Foundry Lane",owner:"The Foundry Ltd.",zone:"Light industrial",note:"The 1892 foundry and its chimney.",pts:[[480,60],[660,60],[660,200],[480,200]]},
+  {id:"P4",name:"The Glebe",owner:"St. Aldhelm's Church",zone:"Institutional",note:"The rectory and its tennis lawn.",pts:[[60,220],[250,220],[250,360],[60,360]]},
+  {id:"P5",name:"The Brickworks",owner:"H. Brandt",zone:"Light industrial",note:"Kiln No. 2, disused since 1971.",pts:[[480,220],[660,220],[660,360],[520,360],[480,300]]},
+  {id:"P6",name:"Riverside",owner:"Riverside Trust",zone:"Conservation",note:"The towpath and the boathouse.",pts:[[60,380],[250,380],[250,460],[120,460],[60,420]]},
+  {id:"P7",name:"The Common",owner:"Borough Council",zone:"Open space",note:"The war memorial and the cricket pitch.",pts:[[270,380],[460,380],[460,420],[360,460],[270,460]]},
+  {id:"P8",name:"Surveyor's Field",owner:"The Survey Office",zone:"Civic",note:"The office, the draft room and the flat file.",pts:[[480,380],[660,380],[660,460],[480,460]]}
+];
+var sel=1,measureMode=false,mStart=null,mEnd=null,reportNo=118;
+var DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function areaUnits(pts){var s=0;for(var i=0;i<pts.length;i++){var a=pts[i],b=pts[(i+1)%pts.length];s+=a[0]*b[1]-b[0]*a[1];}return Math.abs(s)/2;}
+function areaM2(p){return areaUnits(p.pts)*SCALE*SCALE;}
+function acres(p){return areaM2(p)/4046.86;}
+function edges(p){
+  var out=[];
+  for(var i=0;i<p.pts.length;i++){
+    var a=p.pts[i],b=p.pts[(i+1)%p.pts.length];
+    var dx=b[0]-a[0],dy=b[1]-a[1];
+    out.push({dx:dx,dy:dy,len:Math.sqrt(dx*dx+dy*dy)*SCALE,b:bearing(dx,dy)});
+  }
+  return out;
+}
+function bearing(dx,dy){
+  var ang=Math.atan2(dx,-dy)*180/Math.PI;
+  if(ang<0)ang+=360;
+  var r=Math.round(ang);
+  if(r===0||r===360)return "N";
+  if(r===90)return "E";
+  if(r===180)return "S";
+  if(r===270)return "W";
+  if(r<90)return "N "+r+"° E";
+  if(r<180)return "S "+(180-r)+"° E";
+  if(r<270)return "S "+(r-180)+"° W";
+  return "N "+(360-r)+"° W";
+}
+function frontage(p){var e=edges(p),m=0;for(var i=0;i<e.length;i++){if(e[i].len>m)m=e[i].len;}return m;}
+function fmt(n,d){return n.toLocaleString("en-GB",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function centroid(pts){var x=0,y=0;for(var i=0;i<pts.length;i++){x+=pts[i][0];y+=pts[i][1];}return [x/pts.length,y/pts.length];}
+
+function platSVG(){
+  var s='<svg viewBox="0 0 720 520" role="img" aria-label="Interactive plat of the Old Mill Estate">';
+  s+='<rect width="720" height="520" fill="#e6ddc8"/>';
+  /* streets */
+  s+='<g fill="rgba(74,70,66,.14)">'
+    +'<rect x="40" y="200" width="640" height="20"/><rect x="40" y="360" width="640" height="20"/>'
+    +'<rect x="250" y="40" width="20" height="440"/><rect x="460" y="40" width="20" height="440"/></g>';
+  s+='<rect x="270" y="220" width="190" height="140" fill="rgba(74,107,58,.2)"/>';
+  s+='<g fill="rgba(74,107,58,.5)"><circle cx="310" cy="260" r="8"/><circle cx="360" cy="300" r="10"/><circle cx="410" cy="255" r="7"/><circle cx="330" cy="330" r="8"/><circle cx="420" cy="325" r="9"/></g>';
+  s+='<g font-family="Courier New, monospace" font-size="10" fill="#6e7b85" letter-spacing="2">'
+    +'<text x="360" y="214" text-anchor="middle">HIGH ST</text>'
+    +'<text x="360" y="374" text-anchor="middle">CHURCH ROW</text>'
+    +'<text x="260" y="290" text-anchor="middle" transform="rotate(-90 260 290)">MILL LANE</text>'
+    +'<text x="470" y="290" text-anchor="middle" transform="rotate(-90 470 290)">FOUNDRY ROAD</text>'
+    +'<text x="365" y="294" text-anchor="middle" font-size="11" fill="#4a6b3a" font-weight="bold">THE GREEN</text></g>';
+  /* parcels */
+  for(var i=0;i<PARCELS.length;i++){
+    var p=PARCELS[i],d="",c=centroid(p.pts);
+    for(var j=0;j<p.pts.length;j++){d+=(j?"L":"M")+p.pts[j][0]+","+p.pts[j][1];}
+    d+="Z";
+    s+='<path class="parcel'+(i===sel?" sel":"")+'" data-p="'+i+'" d="'+d+'" fill="'+(i===sel?"rgba(226,88,34,.32)":"#f7f1e3")+'" stroke="#1a1a1a" stroke-width="'+(i===sel?2.5:1.2)+'"/>';
+    s+='<g font-family="Courier New, monospace" text-anchor="middle" pointer-events="none">'
+      +'<text x="'+c[0]+'" y="'+(c[1]-6)+'" font-size="12" font-weight="bold" fill="#1a1a1a">'+p.id+' · '+p.name.toUpperCase()+'</text>'
+      +'<text x="'+c[0]+'" y="'+(c[1]+10)+'" font-size="10" fill="#6e7b85">'+fmt(areaM2(p),0)+' m²</text>'
+      +'</g>';
+  }
+  /* boundary */
+  s+='<rect x="40" y="40" width="640" height="440" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>';
+  /* dimension lines */
+  s+='<g stroke="#e25822" stroke-width="1.5" fill="none">'
+    +'<line x1="40" y1="26" x2="680" y2="26"/><path d="M48,22 L40,26 L48,30 M672,22 L680,26 L672,30"/>'
+    +'<line x1="26" y1="40" x2="26" y2="480"/><path d="M22,48 L26,40 L30,48 M22,472 L26,480 L30,472"/></g>';
+  s+='<g font-family="Courier New, monospace" font-size="11" fill="#e25822" font-weight="bold">'
+    +'<text x="360" y="18" text-anchor="middle">320.0 M</text>'
+    +'<text x="14" y="260" text-anchor="middle" transform="rotate(-90 14 260)">220.0 M</text></g>';
+  /* north + scale + title */
+  s+='<g stroke="#1a1a1a" stroke-width="2" fill="none"><line x1="660" y1="70" x2="660" y2="40"/><path d="M652,50 L660,38 L668,50"/></g>'
+    +'<text x="660" y="86" text-anchor="middle" font-family="Courier New, monospace" font-size="12" font-weight="bold" fill="#1a1a1a">N</text>';
+  s+='<g stroke="#1a1a1a" stroke-width="2"><line x1="60" y1="500" x2="160" y2="500"/><line x1="60" y1="494" x2="60" y2="506"/><line x1="160" y1="494" x2="160" y2="506"/></g>'
+    +'<text x="110" y="490" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#1a1a1a">0 — 50 M</text>';
+  s+='<g font-family="Courier New, monospace" font-size="9" fill="#1a1a1a">'
+    +'<rect x="470" y="486" width="210" height="26" fill="none" stroke="#1a1a1a"/>'
+    +'<text x="478" y="497">PLAT OF THE OLD MILL ESTATE</text>'
+    +'<text x="478" y="508" fill="#6e7b85">SURVEY OFFICE · 1:500 · 29 DEC 2026</text></g>';
+  /* measure overlay */
+  if(mStart){
+    s+='<circle cx="'+mStart.x+'" cy="'+mStart.y+'" r="5" fill="#e25822" stroke="#1a1a1a" stroke-width="1.5"/>';
+    if(mEnd){
+      var mx=(mStart.x+mEnd.x)/2,my=(mStart.y+mEnd.y)/2;
+      var dm=Math.sqrt(Math.pow(mEnd.x-mStart.x,2)+Math.pow(mEnd.y-mStart.y,2))*SCALE;
+      s+='<line x1="'+mStart.x+'" y1="'+mStart.y+'" x2="'+mEnd.x+'" y2="'+mEnd.y+'" stroke="#e25822" stroke-width="2" stroke-dasharray="6 4"/>';
+      s+='<circle cx="'+mEnd.x+'" cy="'+mEnd.y+'" r="5" fill="#e25822" stroke="#1a1a1a" stroke-width="1.5"/>';
+      s+='<text x="'+mx+'" y="'+(my-10)+'" text-anchor="middle" font-family="Courier New, monospace" font-size="12" font-weight="bold" fill="#e25822" stroke="#f0e9d8" stroke-width="4" style="paint-order:stroke">'+fmt(dm,1)+' M · '+fmt(dm*3.28084,1)+' FT</text>';
+    }
+  }
+  s+='</svg>';
+  return s;
+}
+function renderPanel(){
+  var p=PARCELS[sel],e=edges(p);
+  var bh="";
+  for(var i=0;i<e.length;i++){bh+='<div>'+e[i].b+' · '+fmt(e[i].len,1)+' m</div>';}
+  var h='<div class="pno">PARCEL '+p.id+'</div><h3>'+p.name+'</h3>'
+    +'<div class="pmeta"><b>OWNER</b> '+esc(p.owner)+'<br><b>ZONING</b> '+esc(p.zone)+'<br>'
+    +'<b>AREA</b> '+fmt(areaM2(p),0)+' m² · '+fmt(acres(p),2)+' acres · '+fmt(areaM2(p)*10.7639,0)+' ft²<br>'
+    +'<b>FRONTAGE</b> '+fmt(frontage(p),1)+' m · <b>BOUNDARIES</b> '+e.length+'</div>'
+    +'<div class="pbear"><div class="bh">BEARINGS &amp; LENGTHS</div>'+bh+'</div>'
+    +'<p class="pnote">“'+esc(p.note)+'”</p>'
+    +'<div class="measurebar"><button class="mbtn'+(measureMode?" on":"")+'" type="button" id="measureBtn">MEASURE: '+(measureMode?"ON":"OFF")+'</button></div>'
+    +'<p class="mnote'+(measureMode?" show":"")+'" id="mnote">'+(measureMode?(mStart&&mEnd?"Measured. Click to start again.":mStart?"First point set — click the second point.":"Measure on — click two points on the plat."):"Measure off — click a parcel to read it.")+'</p>';
+  document.getElementById("platpanel").innerHTML=h;
+  document.getElementById("measureBtn").addEventListener("click",function(){
+    measureMode=!measureMode;mStart=null;mEnd=null;renderPlat();
+  });
+}
+function renderTable(){
+  var h="";
+  for(var i=0;i<PARCELS.length;i++){
+    var p=PARCELS[i];
+    h+='<tr data-p="'+i+'" class="'+(i===sel?"sel":"")+'"><td><b>'+p.id+'</b></td><td>'+p.name+'</td><td>'+esc(p.owner)+'</td><td>'+esc(p.zone)+'</td><td class="num">'+fmt(areaM2(p),0)+'</td><td class="num">'+fmt(acres(p),2)+'</td><td class="num">'+fmt(frontage(p),1)+' m</td></tr>';
+  }
+  document.getElementById("parcelrows").innerHTML=h;
+}
+function renderPlat(){
+  document.getElementById("platbox").innerHTML=platSVG();
+  renderPanel();renderTable();
+}
+function select(i){sel=i;renderPlat();}
+document.getElementById("platbox").addEventListener("click",function(e){
+  var svg=this.querySelector("svg");
+  if(measureMode){
+    var pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;
+    var ctm=svg.getScreenCTM();
+    if(!ctm)return;
+    var p=pt.matrixTransform(ctm.inverse());
+    if(!mStart||mEnd){mStart={x:p.x,y:p.y};mEnd=null;}
+    else{mEnd={x:p.x,y:p.y};}
+    renderPlat();
+    return;
+  }
+  var g=e.target.closest(".parcel");
+  if(!g)return;
+  select(parseInt(g.getAttribute("data-p"),10));
+});
+document.getElementById("parcelrows").addEventListener("click",function(e){
+  var tr=e.target.closest("tr");
+  if(!tr)return;
+  select(parseInt(tr.getAttribute("data-p"),10));
+});
+/* report */
+var rsel=document.getElementById("rparcel");
+for(var i=0;i<PARCELS.length;i++){
+  var o=document.createElement("option");
+  o.value=String(i);o.textContent=PARCELS[i].id+" — "+PARCELS[i].name;
+  rsel.appendChild(o);
+}
+rsel.value=String(sel);
+var today=new Date();
+document.getElementById("rdate").value=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+document.getElementById("reportform").addEventListener("submit",function(e){
+  e.preventDefault();
+  var pi=parseInt(rsel.value,10),p=PARCELS[pi];
+  var surveyor=document.getElementById("rsurveyor").value.trim()||"A. Whitfield";
+  var dv=document.getElementById("rdate").value;
+  var notes=document.getElementById("rnotes").value.trim();
+  var d=dv?new Date(dv+"T12:00:00"):today;
+  var dateStr=DAYS[d.getDay()]+" "+d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear();
+  var e2=edges(p),bh="";
+  for(var i=0;i<e2.length;i++){bh+=e2[i].b+" "+fmt(e2[i].len,1)+" M · ";}
+  bh=bh.slice(0,-3);
+  var h='<div class="reportbox"><h3>Field report</h3><div class="rno">REPORT No. R-'+reportNo+'</div><hr>'
+    +'<div>PARCEL '+p.id+' — '+p.name.toUpperCase()+'</div>'
+    +'<div>OWNER: '+esc(p.owner.toUpperCase())+' · ZONING: '+esc(p.zone.toUpperCase())+'</div>'
+    +'<div>AREA: '+fmt(areaM2(p),0)+' M² ('+fmt(acres(p),2)+' ACRES) · FRONTAGE: '+fmt(frontage(p),1)+' M</div>'
+    +'<div>BEARINGS: '+bh+'</div>'
+    +'<div>SURVEYOR: '+esc(surveyor.toUpperCase())+' · DATE: '+dateStr.toUpperCase()+'</div>'
+    +(notes?'<div>NOTES: '+esc(notes.toUpperCase())+'</div>':'')
+    +'<hr><div>FILED IN THE FLAT FILE, DRAWER R. THE PLAT IS AMENDED IN INK.</div></div>';
+  document.getElementById("reportbox").innerHTML=h;
+  reportNo++;
+  var n=document.getElementById("reportnote");
+  n.textContent="Report R-"+(reportNo-1)+" written and filed.";n.className="formnote ok";
+});
+renderPlat();
+})();
+</script>
+</body>
+</html>

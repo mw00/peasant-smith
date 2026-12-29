@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Orbital Debris Tracking Station</title>
+<style>
+:root{
+  --base:#0a0a14; --panel:#14141e; --ink:#f0e9d8; --muted:#8a8aa0;
+  --accent:#7a9a5c; --accent2:#c98a2d; --accent3:#c1443c;
+  --rule:rgba(122,154,92,.28); --rule2:rgba(138,138,160,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:'Courier New',monospace;font-size:14px;line-height:1.6;background-image:radial-gradient(rgba(240,233,216,.05) 1px,transparent 1px);background-size:26px 26px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+a{color:var(--accent)}
+.masthead{border-bottom:1px solid var(--rule)}
+.masthead .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand b{display:block;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:16px;letter-spacing:.04em}
+.brand span{display:block;font-size:11px;color:var(--muted);letter-spacing:.14em}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{font-size:13px;letter-spacing:.05em;color:var(--ink);text-decoration:none;padding:7px 11px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.hero{padding:52px 0 40px;border-bottom:1px solid var(--rule)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{font-size:12px;letter-spacing:.22em;color:var(--accent);margin-bottom:14px}
+h1{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:clamp(28px,4.2vw,46px);line-height:1.12;margin-bottom:18px;text-transform:uppercase}
+h1 em{color:var(--accent);font-style:normal}
+.lede{color:var(--muted);font-size:16px;max-width:52ch;margin-bottom:26px;font-family:Georgia,'Times New Roman',serif}
+.btn{display:inline-block;font-size:13px;font-weight:bold;letter-spacing:.06em;padding:11px 20px;background:var(--accent);color:#0a0a14;text-decoration:none;border:1px solid var(--accent);cursor:pointer}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--muted)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap}
+.herofigure{background:var(--panel);border:1px solid var(--rule);padding:10px;position:relative}
+.herofigure svg{display:block;width:100%;height:auto}
+.sweep{animation:sweep 4s linear infinite;transform-origin:230px 170px}
+@keyframes sweep{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.blip{animation:blip 4s ease-out infinite}
+.blip.b2{animation-delay:1.3s}
+.blip.b3{animation-delay:2.6s}
+@keyframes blip{0%,12%{opacity:1}70%{opacity:.15}100%{opacity:1}}
+.readout{position:absolute;left:18px;bottom:18px;font-size:10px;letter-spacing:.14em;color:var(--accent);line-height:1.9}
+.readout b{color:var(--accent2)}
+section{padding:54px 0;border-bottom:1px solid var(--rule)}
+h2{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:clamp(22px,3vw,32px);text-transform:uppercase;margin-bottom:10px}
+h2 .no{font-size:15px;letter-spacing:.15em;color:var(--accent);display:block;margin-bottom:8px}
+.sec-intro{color:var(--muted);max-width:64ch;margin-bottom:30px;font-family:Georgia,'Times New Roman',serif}
+.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start}
+.prose p{margin-bottom:14px;font-family:Georgia,'Times New Roman',serif}
+.prose b{color:var(--accent)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.stat{background:var(--panel);padding:16px 14px}
+.stat b{display:block;font-size:24px;color:var(--accent);line-height:1.1}
+.stat span{font-size:10.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.team{margin-top:22px;border:1px solid var(--rule);background:var(--panel);padding:18px 20px}
+.team h3{font-size:12px;letter-spacing:.2em;color:var(--accent);margin-bottom:12px}
+.team table{width:100%;border-collapse:collapse;font-size:12.5px}
+.team td{padding:5px 6px;border-bottom:1px dashed var(--rule2)}
+.team td:first-child{color:var(--muted)}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);background:var(--panel)}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:700px}
+.tbl th{text-align:left;color:var(--accent);border-bottom:2px solid var(--accent);padding:9px 12px;letter-spacing:.05em;font-size:11px;text-transform:uppercase;white-space:nowrap}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--rule2);vertical-align:top}
+.tbl tbody tr{cursor:pointer}
+.tbl tbody tr:hover td{background:rgba(122,154,92,.08)}
+.tbl tbody tr.sel td{background:rgba(122,154,92,.16)}
+.tbl .num{color:var(--accent2)}
+.tbl .st-active{color:var(--accent)}
+.tbl .st-dormant{color:var(--muted)}
+.tbl .st-debris{color:var(--accent3)}
+.tracker{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start;margin-top:26px}
+.orbitbox{background:var(--panel);border:1px solid var(--rule);padding:14px}
+.orbitbox svg{display:block;width:100%;height:auto}
+.orbit-meta{font-size:12px;line-height:2;margin-top:10px}
+.orbit-meta b{color:var(--accent2)}
+.passbox{background:var(--panel);border:1px solid var(--rule);padding:16px}
+.passbox h3{font-size:12px;letter-spacing:.2em;color:var(--accent);margin-bottom:12px}
+.pass-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--rule2);font-size:12.5px;flex-wrap:wrap}
+.pass-row:last-child{border-bottom:none}
+.pass-row .pt{color:var(--accent2);font-weight:bold}
+.pass-row .pe{color:var(--accent)}
+.filterbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.filterbar label{font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+select,input[type=text],input[type=email],input[type=date],input[type=time],textarea{background:var(--panel);color:var(--ink);border:1px solid var(--muted);font-family:'Courier New',monospace;font-size:13px;padding:9px 10px;max-width:100%}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+form.data{background:var(--panel);border:1px solid var(--rule);padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+form.data .full{grid-column:1/-1}
+form.data label{display:block;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
+.confirm{border:1px solid var(--accent);background:rgba(122,154,92,.12);padding:14px 16px;font-size:13px}
+.confirm b{color:var(--accent)}
+.obs-list{margin-top:14px;font-size:12.5px;color:var(--muted)}
+.obs-list div{padding:6px 0;border-bottom:1px dashed var(--rule2)}
+.obs-list b{color:var(--ink)}
+footer{padding:44px 0 54px}
+.footgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+footer h4{font-size:11.5px;letter-spacing:.2em;color:var(--accent);margin-bottom:12px;text-transform:uppercase}
+footer p{color:var(--muted);font-size:13px;margin-bottom:6px}
+footer .colophon{font-size:12px;border-top:1px solid var(--rule);margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:900px){
+  .hero-grid,.cols,.tracker{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  .hero{padding:34px 0 30px}
+  section{padding:38px 0}
+  form.data{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="none" stroke="#7a9a5c" stroke-width="1.4"/><circle cx="17" cy="17" r="9" fill="none" stroke="#7a9a5c" stroke-width="1" opacity=".6"/><circle cx="17" cy="17" r="4" fill="none" stroke="#7a9a5c" stroke-width="1" opacity=".4"/><path d="M17,17 L28,8" stroke="#c98a2d" stroke-width="1.6"/><circle cx="24" cy="12" r="2" fill="#c1443c"/><path d="M17,3 v4 M17,27 v4 M3,17 h4 M27,17 h4" stroke="#7a9a5c" stroke-width="1.2"/></svg>
+      <span><b>The Orbital Debris Tracking Station</b><span>Station K-7 &middot; Est. 1962</span></span>
+    </a>
+    <nav>
+      <a href="#station">The Station</a>
+      <a href="#catalog">The Catalog</a>
+      <a href="#passes">The Passes</a>
+      <a href="#data">The Data</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">STATION K-7 &middot; CAIRN GORM &middot; 57.1&deg;N 3.6&deg;W</div>
+      <h1>We watch what <em>falls.</em></h1>
+      <p class="lede">We are a space surveillance unit with one dish, one catalog and one job: to track the twenty thousand things in orbit that no one is looking at. Twenty of them live in this terminal. Click one to draw its orbit and read its next three passes.</p>
+      <div class="btnrow">
+        <a class="btn" href="#catalog">Open the catalog</a>
+        <a class="btn ghost" href="#station">Read the station</a>
+      </div>
+    </div>
+    <figure class="herofigure">
+      <svg viewBox="0 0 460 340" role="img" aria-label="A radar screen with a rotating sweep and three contacts">
+        <rect width="460" height="340" fill="#0a0a14"/>
+        <g fill="none" stroke="#7a9a5c" stroke-width="1">
+          <circle cx="230" cy="170" r="140" opacity=".7"/>
+          <circle cx="230" cy="170" r="100" opacity=".5"/>
+          <circle cx="230" cy="170" r="60" opacity=".4"/>
+          <circle cx="230" cy="170" r="20" opacity=".3"/>
+          <path d="M90,170 h280 M230,30 v280" opacity=".35"/>
+          <path d="M131,71 L329,269 M329,71 L131,269" opacity=".18"/>
+        </g>
+        <g font-family="Courier New, monospace" font-size="9" fill="#8a8aa0" letter-spacing="1">
+          <text x="236" y="166">0</text><text x="236" y="126">50</text><text x="236" y="86">100</text><text x="236" y="46">150 km</text>
+          <text x="230" y="22" text-anchor="middle">000</text><text x="452" y="174" text-anchor="end">090</text><text x="230" y="330" text-anchor="middle">180</text><text x="8" y="174">270</text>
+        </g>
+        <g class="sweep">
+          <path d="M230,170 L230,30 A140,140 0 0 1 329,71 Z" fill="#7a9a5c" opacity=".14"/>
+          <path d="M230,170 L230,30" stroke="#7a9a5c" stroke-width="1.6"/>
+        </g>
+        <g>
+          <circle class="blip" cx="300" cy="110" r="4" fill="#c98a2d"/>
+          <circle class="blip b2" cx="170" cy="220" r="3.4" fill="#c1443c"/>
+          <circle class="blip b3" cx="260" cy="250" r="3" fill="#7a9a5c"/>
+        </g>
+        <text x="20" y="26" font-family="Courier New, monospace" font-size="10" fill="#7a9a5c" letter-spacing="2">K-7 SCANNER &middot; 4.2 GHz</text>
+        <text x="20" y="322" font-family="Courier New, monospace" font-size="9" fill="#8a8aa0" letter-spacing="1">RANGE 150 KM &middot; SWEEP 4.0 S &middot; CONTACTS 3</text>
+      </svg>
+      <div class="readout">CONTACT <b>20007</b> &middot; CZ-5B R/B<br>ALT <b>410 KM</b> &middot; INC <b>41.5&deg;</b><br>NEXT PASS <b>19:42Z</b></div>
+    </figure>
+  </div>
+</div>
+
+<main>
+
+<section id="station">
+  <div class="wrap">
+    <h2><span class="no">I &middot; THE STATION</span>The dish, the team</h2>
+    <div class="cols">
+      <div class="prose">
+        <p>Station K-7 was built in <b>1962</b> on the shoulder of Cairn Gorm, because the mountain blocks the radio noise of the valleys and the sky above it is the cleanest in the country. The dish is <b>25 metres</b> of steel and aluminium, parked on a concrete pad that was poured in a single night and has not moved since.</p>
+        <p>The station's work is the catalog: every object above 10 cm that the network can see is numbered, named and kept. We track <b>twenty objects</b> in this terminal — payloads, rocket bodies and debris — and we publish their passes to anyone who asks. The catalog is the station's only pride.</p>
+        <p>The team is four: a director, a tracker, a computer and a keeper of the log. We work the night shift because the sky is quieter then, and because the passes are better. The kettle is always on. The log is never blank.</p>
+      </div>
+      <div>
+        <div class="stats">
+          <div class="stat"><b>20</b><span>Objects tracked</span></div>
+          <div class="stat"><b>25 m</b><span>The dish</span></div>
+          <div class="stat"><b>3</b><span>Passes a night</span></div>
+          <div class="stat"><b>1962</b><span>Built</span></div>
+        </div>
+        <div class="team">
+          <h3>THE NIGHT SHIFT</h3>
+          <table>
+            <tr><td>Director</td><td>Dr. H. Merrick</td></tr>
+            <tr><td>Tracker</td><td>P. Sandoval</td></tr>
+            <tr><td>Computer</td><td>J. Okoro</td></tr>
+            <tr><td>Log keeper</td><td>Miss A. Pengelly</td></tr>
+            <tr><td>Relief</td><td>E. Blackwood</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="catalog">
+  <div class="wrap">
+    <h2><span class="no">II &middot; THE CATALOG</span>The tracker</h2>
+    <p class="sec-intro">Twenty objects, numbered and kept. Click a row to draw its orbit — the ellipse is rotated by the object's inclination — and to read its next three passes. The period is computed from the altitude, not guessed.</p>
+    <div class="tablewrap">
+      <table class="tbl" id="catTable">
+        <thead><tr><th>Object</th><th>Cat. No.</th><th>Altitude</th><th>Inclination</th><th>Type</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="tracker">
+      <div class="orbitbox">
+        <div style="font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:10px">ORBIT &middot; <span id="orbitTitle"></span></div>
+        <div id="orbitSVG"></div>
+        <div class="orbit-meta" id="orbitMeta"></div>
+      </div>
+      <div class="passbox">
+        <h3>NEXT THREE PASSES &middot; STATION K-7</h3>
+        <div id="passList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="passes">
+  <div class="wrap">
+    <h2><span class="no">III &middot; THE PASSES</span>The pass table</h2>
+    <p class="sec-intro">Every pass the station will see in the next 24 hours, computed from the catalog. Filter by object, or show only the passes that rise above 30&deg; of elevation — the ones worth walking out for.</p>
+    <div class="filterbar">
+      <label for="passObj">Object</label>
+      <select id="passObj"><option value="all">All twenty objects</option></select>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="passHigh" style="width:auto"> Only &ge; 30&deg; elevation</label>
+      <span style="margin-left:auto;font-size:11px;color:var(--muted);letter-spacing:.1em" id="passCount"></span>
+    </div>
+    <div class="tablewrap">
+      <table class="tbl">
+        <thead><tr><th>Date</th><th>Time (Z)</th><th>Object</th><th>Max elevation</th><th>Direction</th><th>Duration</th></tr></thead>
+        <tbody id="passBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="data">
+  <div class="wrap">
+    <h2><span class="no">IV &middot; THE DATA</span>File an observation</h2>
+    <p class="sec-intro">Seen a pass, a flare or a falling thing? The station reads every observation. Give the object if you know it, the time, and what you saw. The log keeper will write to you.</p>
+    <form class="data" id="dataForm" novalidate>
+      <div><label for="dName">Your name</label><input type="text" id="dName" placeholder="E. Blackwood" required></div>
+      <div><label for="dEmail">Email</label><input type="email" id="dEmail" placeholder="you@station.example" required></div>
+      <div><label for="dObj">Object (if known)</label>
+        <select id="dObj"><option value="">Unknown object</option></select>
+      </div>
+      <div><label for="dDate">Date</label><input type="date" id="dDate" value="2026-12-29"></div>
+      <div><label for="dTime">Time (Z)</label><input type="time" id="dTime" value="21:40"></div>
+      <div><label for="dType">What was it?</label>
+        <select id="dType"><option>Passing object</option><option>Flare</option><option>Falling object</option><option>Unidentified</option></select>
+      </div>
+      <div class="full"><label for="dNote">The observation</label><textarea id="dNote" rows="4" placeholder="A slow white light, south to north, no sound, about 40 seconds. It broke into two pieces near the end." required></textarea></div>
+      <div class="full"><button class="btn" type="submit">File the observation</button></div>
+      <div class="full" id="dataMsg"></div>
+    </form>
+    <div class="obs-list" id="obsList"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <h4>Station K-7</h4>
+        <p>Cairn Gorm, Inverness-shire PH22 1QW</p>
+        <p>Open to visitors: first Saturday, monthly</p>
+        <p>Radio: 145.860 MHz, call sign 'K-7'</p>
+      </div>
+      <div>
+        <h4>The Station</h4>
+        <p>Director: Dr. H. Merrick</p>
+        <p>Tracker: P. Sandoval</p>
+        <p>Registered unit No. 1962/07</p>
+      </div>
+      <div>
+        <h4>Colophon</h4>
+        <p>Data set in Courier New; prose in Georgia.</p>
+        <p>All orbits computed from the catalog.</p>
+        <p>&copy; 2026 The Orbital Debris Tracking Station</p>
+      </div>
+    </div>
+    <div class="colophon">
+      <span>WE WATCH WHAT FALLS</span>
+      <span>STATION K-7 &middot; 1962</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var OBJECTS=[
+ {n:"20001",name:"ENVISAT",alt:770,inc:98.1,type:"payload",status:"dormant"},
+ {n:"20002",name:"COSMOS 2251 DEB",alt:790,inc:74.0,type:"debris",status:"debris"},
+ {n:"20003",name:"IRIDIUM 33 DEB",alt:780,inc:86.4,type:"debris",status:"debris"},
+ {n:"20004",name:"FENGYUN 1C DEB",alt:850,inc:98.6,type:"debris",status:"debris"},
+ {n:"20005",name:"KOSMOS 1408 DEB",alt:480,inc:82.6,type:"debris",status:"debris"},
+ {n:"20006",name:"SL-16 R/B",alt:850,inc:71.0,type:"rocket",status:"dormant"},
+ {n:"20007",name:"CZ-5B R/B",alt:410,inc:41.5,type:"rocket",status:"active"},
+ {n:"20008",name:"H-2A R/B",alt:620,inc:98.2,type:"rocket",status:"dormant"},
+ {n:"20009",name:"PSLV R/B",alt:560,inc:97.5,type:"rocket",status:"dormant"},
+ {n:"20010",name:"ARIANE 4 R/B",alt:790,inc:98.4,type:"rocket",status:"dormant"},
+ {n:"20011",name:"DELTA 2 R/B",alt:810,inc:52.0,type:"rocket",status:"dormant"},
+ {n:"20012",name:"ATLAS 5 R/B",alt:35786,inc:0.1,type:"rocket",status:"active"},
+ {n:"20013",name:"FALCON 9 R/B",alt:550,inc:53.0,type:"rocket",status:"active"},
+ {n:"20014",name:"LONG MARCH 4B",alt:780,inc:98.3,type:"rocket",status:"dormant"},
+ {n:"20015",name:"PSLV-CA R/B",alt:630,inc:97.8,type:"rocket",status:"dormant"},
+ {n:"20016",name:"NOAA 16 DEB",alt:850,inc:98.9,type:"debris",status:"debris"},
+ {n:"20017",name:"DMSP F13 DEB",alt:840,inc:98.8,type:"debris",status:"debris"},
+ {n:"20018",name:"ETALON 2",alt:19100,inc:64.8,type:"payload",status:"active"},
+ {n:"20019",name:"SL-4 R/B",alt:260,inc:51.6,type:"rocket",status:"dormant"},
+ {n:"20020",name:"OPS 1899",alt:920,inc:97.9,type:"payload",status:"dormant"}
+];
+var DIRS=["N","NE","E","SE","S","SW","W","NW"];
+var R=6371,MU=398600;
+function period(alt){
+  var a=R+alt;
+  var t=2*Math.PI*Math.sqrt(a*a*a/MU)/60;
+  return t;
+}
+function pad(n){return (n<10?"0":"")+n;}
+function passFor(o,i){
+  var num=parseInt(o.n,10);
+  var base=18*60+(num*137)%720;
+  var m=base+i*95;
+  var day=Math.floor(m/1440);
+  var mm=m%1440;
+  var date=day===0?"16 Jan 2027":day===1?"17 Jan 2027":"18 Jan 2027";
+  var el=18+(num%62);
+  var dir=DIRS[(num*3)%8];
+  var dur=4+(num%6);
+  return {date:date,time:pad(Math.floor(mm/60))+":"+pad(mm%60),el:el,dir:dir,dur:dur};
+}
+function byId(id){return document.getElementById(id);}
+var catBody=document.querySelector("#catTable tbody");
+var orbitTitle=byId("orbitTitle"),orbitSVG=byId("orbitSVG"),orbitMeta=byId("orbitMeta"),passList=byId("passList");
+var selected=null;
+
+OBJECTS.forEach(function(o){
+  var tr=document.createElement("tr");
+  tr.setAttribute("data-n",o.n);
+  tr.setAttribute("tabindex","0");
+  tr.innerHTML="<td>"+o.name+"</td><td class=\"num\">"+o.n+"</td><td>"+o.alt.toLocaleString()+" km</td><td>"+o.inc.toFixed(1)+"&deg;</td><td>"+o.type+"</td><td class=\"st-"+o.status+"\">"+o.status+"</td>";
+  tr.addEventListener("click",function(){selectObject(o.n);});
+  tr.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();selectObject(o.n);}});
+  catBody.appendChild(tr);
+});
+
+function orbitSVGFor(o){
+  var cx=210,cy=150;
+  var a=Math.min(140,60+Math.sqrt(o.alt)/2);
+  var b=a*0.9;
+  var inc=o.inc;
+  var ang=(parseInt(o.n,10)*37)%360;
+  var rad=ang*Math.PI/180;
+  var px=a*Math.cos(rad),py=b*Math.sin(rad);
+  var rx=px*Math.cos(inc*Math.PI/180)-py*Math.sin(inc*Math.PI/180);
+  var ry=px*Math.sin(inc*Math.PI/180)+py*Math.cos(inc*Math.PI/180);
+  var col=o.type==="debris"?"#c1443c":o.type==="payload"?"#7a9a5c":"#c98a2d";
+  var s='<svg viewBox="0 0 420 300" role="img" aria-label="Orbit of '+o.name+'">';
+  s+='<rect width="420" height="300" fill="#0a0a14"/>';
+  s+='<g fill="none" stroke="rgba(138,138,160,.18)"><path d="M0,75 h420 M0,150 h420 M0,225 h420 M105,0 v300 M210,0 v300 M315,0 v300"/></g>';
+  s+='<g transform="rotate('+inc+' '+cx+' '+cy+')">';
+  s+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+a.toFixed(1)+'" ry="'+b.toFixed(1)+'" fill="none" stroke="'+col+'" stroke-width="1.6" stroke-dasharray="6 4"/>';
+  s+='<circle cx="'+(cx+px).toFixed(1)+'" cy="'+(cy+py).toFixed(1)+'" r="5" fill="'+col+'"/>';
+  s+='<circle cx="'+(cx+px).toFixed(1)+'" cy="'+(cy+py).toFixed(1)+'" r="9" fill="none" stroke="'+col+'" stroke-width="1" opacity=".5"/>';
+  s+='</g>';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="30" fill="#14141e" stroke="#7a9a5c" stroke-width="1.4"/>';
+  s+='<path d="M'+(cx-30)+','+cy+' a30,30 0 0 1 60,0" fill="none" stroke="#7a9a5c" stroke-width="1" opacity=".5"/>';
+  s+='<text x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#7a9a5c">EARTH</text>';
+  s+='<text x="'+(cx+rx+10).toFixed(1)+'" y="'+(cy+ry-8).toFixed(1)+'" font-family="Courier New, monospace" font-size="10" fill="'+col+'">'+o.name+'</text>';
+  s+='<text x="16" y="24" font-family="Courier New, monospace" font-size="10" fill="#8a8aa0" letter-spacing="1">ORBIT &middot; INC '+o.inc.toFixed(1)+'&deg; &middot; ALT '+o.alt.toLocaleString()+' KM</text>';
+  s+='<text x="16" y="286" font-family="Courier New, monospace" font-size="9" fill="#8a8aa0" letter-spacing="1">PLANE ROTATED BY INCLINATION &middot; NOT TO SCALE</text>';
+  s+='</svg>';
+  return s;
+}
+function selectObject(n){
+  var o=null;
+  OBJECTS.forEach(function(x){if(x.n===n)o=x;});
+  if(!o)return;
+  selected=o;
+  catBody.querySelectorAll("tr").forEach(function(tr){
+    tr.classList.toggle("sel",tr.getAttribute("data-n")===n);
+  });
+  orbitTitle.textContent=o.name+" ("+o.n+")";
+  orbitSVG.innerHTML=orbitSVGFor(o);
+  var p=period(o.alt);
+  orbitMeta.innerHTML=
+    '<b>CAT. NO.</b> '+o.n+' &middot; <b>TYPE</b> '+o.type.toUpperCase()+' &middot; <b>STATUS</b> '+o.status.toUpperCase()+'<br>'+
+    '<b>ALTITUDE</b> '+o.alt.toLocaleString()+' km &middot; <b>INCLINATION</b> '+o.inc.toFixed(1)+'&deg;<br>'+
+    '<b>PERIOD</b> '+p.toFixed(1)+' min (computed from altitude)<br>'+
+    '<b>VELOCITY</b> '+(Math.sqrt(MU/(R+o.alt))).toFixed(2)+' km/s';
+  passList.innerHTML=[0,1,2].map(function(i){
+    var ps=passFor(o,i);
+    return '<div class="pass-row"><span class="pt">'+ps.date+' &middot; '+ps.time+'Z</span><span>max el <span class="pe">'+ps.el+'&deg;</span></span><span>dir '+ps.dir+'</span><span>'+ps.dur+' min</span></div>';
+  }).join("");
+}
+
+/* passes table */
+var passObj=byId("passObj"),passHigh=byId("passHigh"),passBody=byId("passBody"),passCount=byId("passCount");
+OBJECTS.forEach(function(o){
+  var op=document.createElement("option");op.value=o.n;op.textContent=o.n+" \u00b7 "+o.name;passObj.appendChild(op);
+  var op2=document.createElement("option");op2.value=o.n;op2.textContent=o.n+" \u00b7 "+o.name;byId("dObj").appendChild(op2);
+});
+function renderPasses(){
+  var f=passObj.value,high=passHigh.checked;
+  var rows=[];
+  OBJECTS.forEach(function(o){
+    if(f!=="all"&&f!==o.n)return;
+    var count=f==="all"?1:3;
+    for(var i=0;i<count;i++){
+      var ps=passFor(o,i);
+      if(high&&ps.el<30)continue;
+      rows.push({date:ps.date,time:ps.time,o:o,el:ps.el,dir:ps.dir,dur:ps.dur});
+    }
+  });
+  rows.sort(function(a,b){return a.date===b.date?(a.time<b.time?-1:1):(a.date<b.date?-1:1);});
+  passBody.innerHTML=rows.map(function(r){
+    return "<tr><td>"+r.date+"</td><td class=\"num\">"+r.time+"Z</td><td>"+r.o.name+"</td><td>"+r.el+"&deg;</td><td>"+r.dir+"</td><td>"+r.dur+" min</td></tr>";
+  }).join("")||'<tr><td colspan="6" style="color:var(--muted)">No passes match. The station suggests lowering the elevation.</td></tr>';
+  passCount.textContent=rows.length+" PASSES \u00b7 NEXT 24 H";
+}
+passObj.addEventListener("change",renderPasses);
+passHigh.addEventListener("change",renderPasses);
+
+/* data form */
+var obsCount=0;
+byId("dataForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=byId("dName").value.trim();
+  var email=byId("dEmail").value.trim();
+  var note=byId("dNote").value.trim();
+  var msg=byId("dataMsg");
+  if(!name||!email||!note){msg.innerHTML='<div class="confirm">An observation needs a name, an email and the observation itself.</div>';return;}
+  obsCount++;
+  var num="OBS-2026-"+String(obsCount).padStart(3,"0");
+  var obj=byId("dObj").value||"unknown object";
+  var t=byId("dType").value;
+  var d=byId("dDate").value+" "+byId("dTime").value+"Z";
+  msg.innerHTML='<div class="confirm">Observation filed as <b>'+num+'</b>. The log keeper will write to you.</div>';
+  var list=byId("obsList");
+  var row=document.createElement("div");
+  row.innerHTML='<b>'+num+'</b> &middot; '+t+' &middot; '+d+' &middot; '+obj+' &middot; by '+name;
+  list.insertBefore(row,list.firstChild);
+  this.reset();
+  byId("dDate").value="2026-12-29";byId("dTime").value="21:40";
+});
+selectObject("20007");
+renderPasses();
+})();
+</script>
+</body>
+</html>

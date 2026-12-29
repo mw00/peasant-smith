@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Annual — Yearbook of the Town of Marlow Bridge</title>
+<style>
+:root{
+  --base:#f2ecd9; --panel:#e8e0cc; --panel2:#e0d8c0; --ink:#1a1a1a; --muted:#6e7b85;
+  --accent:#2d4a3e; --accent2:#c9a227; --line:#c8c0a8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.65;overflow-x:hidden}
+svg{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.mono{font-family:'Courier New',Courier,monospace}
+/* masthead */
+.masthead{background:var(--base);border-bottom:4px double var(--ink)}
+.masthead .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0 8px;border-bottom:1px solid var(--ink);font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:1px}
+.masthead .name{text-align:center;padding:16px 0 10px}
+.masthead .name h1{font-size:clamp(34px,7vw,64px);letter-spacing:2px;color:var(--ink);font-weight:bold}
+.masthead .name p{font-family:Georgia,serif;font-style:italic;font-size:14px;color:var(--muted);margin-top:4px}
+.masthead nav{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;padding:10px 0 12px;border-top:1px solid var(--ink)}
+.masthead nav a{font-family:'Courier New',monospace;font-size:12px;color:var(--ink);text-transform:uppercase;letter-spacing:2px}
+.masthead nav a:hover{color:var(--accent2)}
+/* hero */
+.hero{padding:44px 0 36px}
+.hero h2{font-size:clamp(28px,5vw,46px);line-height:1.12;color:var(--ink);max-width:24ch;margin-bottom:16px}
+.hero .standfirst{font-size:17px;color:var(--muted);max-width:60ch;margin-bottom:24px}
+.skyline{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px}
+.skyline svg{display:block;width:100%;height:auto}
+.hero-cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:1px;margin-top:10px}
+/* sections */
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(22px,3vw,30px);color:var(--ink);margin-bottom:10px;font-weight:bold}
+h2 .no{color:var(--accent);font-family:'Courier New',monospace;font-size:15px;display:block;letter-spacing:2px;margin-bottom:6px}
+.lede{color:var(--muted);max-width:66ch;margin-bottom:26px}
+/* year stories */
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.story{border-top:3px solid var(--accent);padding-top:12px}
+.story .date{font-family:'Courier New',monospace;font-size:11px;color:var(--accent2);letter-spacing:1px;margin-bottom:6px}
+.story h3{font-size:19px;line-height:1.25;color:var(--ink);margin-bottom:8px}
+.story p{font-size:14px;color:var(--muted)}
+.inbrief{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px}
+.inbrief h3{font-family:'Courier New',monospace;font-size:13px;color:var(--accent);letter-spacing:2px;margin-bottom:12px}
+.inbrief ul{list-style:none;columns:3;column-gap:26px}
+.inbrief li{font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px dotted var(--line);break-inside:avoid}
+.inbrief li b{color:var(--ink)}
+/* classes */
+.class-wrap{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.class-photo{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px}
+.class-photo svg{display:block;width:100%;height:auto}
+.class-meta h3{font-size:22px;color:var(--ink);margin-bottom:4px}
+.class-meta .motto{font-family:Georgia,serif;font-style:italic;font-size:16px;color:var(--accent2);margin-bottom:16px}
+.class-facts{font-family:'Courier New',monospace;font-size:13px;color:var(--muted);margin-bottom:18px;line-height:2}
+.class-facts b{color:var(--ink);font-weight:normal}
+.top-three{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:18px}
+.top-three h4{font-family:'Courier New',monospace;font-size:12px;color:var(--accent);letter-spacing:2px;margin-bottom:10px}
+.top-three .row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dotted var(--line);font-size:14px}
+.top-three .row span{color:var(--muted)}
+.top-three .row b{color:var(--ink);font-weight:normal}
+.sec-note{font-size:14px;color:var(--muted);font-style:italic;border-left:3px solid var(--accent2);padding-left:14px}
+.sec-note b{display:block;color:var(--ink);font-style:normal;font-family:'Courier New',monospace;font-size:11px;letter-spacing:1px;margin-bottom:4px}
+.slider-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 22px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 18px}
+.slider-row label{font-family:'Courier New',monospace;font-size:11px;color:var(--accent);letter-spacing:2px}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1 1 180px;height:6px;background:var(--panel2);border:1px solid var(--line);border-radius:3px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent2);border:2px solid var(--base);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent2);border:2px solid var(--base);cursor:pointer}
+.year-label{font-family:'Courier New',monospace;font-weight:bold;font-size:22px;color:var(--ink);min-width:80px;text-align:right}
+/* streets */
+table{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-size:13px}
+th{text-align:left;color:var(--accent);font-size:11px;letter-spacing:2px;border-bottom:2px solid var(--ink);padding:8px 10px}
+td{padding:8px 10px;border-bottom:1px solid var(--line);color:var(--muted)}
+td:first-child{color:var(--ink)}
+tr:hover td{background:var(--panel)}
+/* order */
+.order{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.order-copy p{color:var(--muted);font-size:15px;margin-bottom:14px}
+.order-copy .price-list{font-family:'Courier New',monospace;font-size:14px;color:var(--ink);line-height:2.1;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:18px 0}
+.order-copy .price-list b{color:var(--accent2)}
+form{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px}
+label{display:block;font-family:'Courier New',monospace;font-size:11px;color:var(--accent);letter-spacing:2px;margin-bottom:6px}
+input,select{width:100%;background:var(--base);border:1px solid var(--line);border-radius:4px;color:var(--ink);font-family:'Courier New',monospace;font-size:14px;padding:11px 12px;margin-bottom:16px}
+input:focus,select:focus{outline:none;border-color:var(--accent)}
+.btn{font-family:'Courier New',monospace;font-weight:bold;font-size:13px;letter-spacing:1px;background:var(--accent);color:#f0e9d8;border:1px solid var(--accent);border-radius:4px;padding:12px 20px;cursor:pointer}
+.btn:hover{background:#3a5f50;border-color:#3a5f50}
+.form-msg{font-family:'Courier New',monospace;font-size:13px;color:var(--accent);margin-top:14px;min-height:20px;line-height:1.6}
+/* footer */
+footer{border-top:4px double var(--ink);background:var(--panel);padding:36px 0 44px;margin-top:20px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{font-family:'Courier New',monospace;font-size:12px;color:var(--accent);letter-spacing:2px;margin-bottom:10px}
+footer p,footer li{font-size:13px;color:var(--muted);line-height:1.8}
+footer ul{list-style:none}
+.colophon{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-family:'Courier New',monospace;font-size:11px;color:#55504a;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media (max-width:900px){
+  .stories{grid-template-columns:1fr}
+  .inbrief ul{columns:1}
+  .class-wrap{grid-template-columns:1fr}
+  .order{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .masthead nav{gap:14px}
+  footer .wrap{grid-template-columns:1fr}
+  table{font-size:11px}
+  th,td{padding:6px 6px}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="top">
+      <span>VOL. LXXVII · NO. 1</span>
+      <span>THE 2026 ANNUAL · PRINTED ONCE A YEAR</span>
+      <span>PRICE £24 · POPULATION 2,014</span>
+    </div>
+    <div class="name">
+      <h1>THE ANNUAL</h1>
+      <p>Yearbook of the Town of Marlow Bridge · Every class, every street, every dog</p>
+    </div>
+    <nav>
+      <a href="#year">The Year</a>
+      <a href="#classes">The Classes</a>
+      <a href="#streets">The Streets</a>
+      <a href="#order">Order</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <h2>Every class, every street, every dog.</h2>
+    <p class="standfirst">Marlow Bridge is a town of 2,014 people, one bridge, one mill, and 77 classes that have walked through the primary school since 1950. This is their book. It is printed once a year, in an edition of 2,000, and read all year by everyone who was here.</p>
+    <div class="skyline">
+      <svg viewBox="0 0 1200 300" role="img" aria-label="The skyline of Marlow Bridge: hills, a river, the bridge, the church spire, the mill, and the row of houses" style="width:100%;height:auto;display:block">
+        <rect width="1200" height="300" fill="#e8e0cc"/>
+        <circle cx="1020" cy="70" r="34" fill="#c9a227" opacity=".8"/>
+        <path d="M0 190 Q 200 120 420 170 T 820 160 T 1200 180 V300 H0 Z" fill="#d8d0c0"/>
+        <path d="M0 220 Q 260 170 520 210 T 900 200 T 1200 220 V300 H0 Z" fill="#c8c0a8"/>
+        <rect x="0" y="238" width="1200" height="62" fill="#8a9aa0"/>
+        <path d="M0 250 q40 -6 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#a8b8bc" stroke-width="2" fill="none" opacity=".7"/>
+        <!-- bridge -->
+        <rect x="180" y="200" width="340" height="26" fill="#a09a88" stroke="#6e6252" stroke-width="2"/>
+        <path d="M200 226 a40 30 0 0 1 80 0 Z M330 226 a40 30 0 0 1 80 0 Z M460 226 a40 30 0 0 1 80 0 Z" fill="#8a9aa0"/>
+        <rect x="180" y="192" width="340" height="8" fill="#b0a898" stroke="#6e6252" stroke-width="1.5"/>
+        <g stroke="#6e6252" stroke-width="2">
+          <line x1="200" y1="192" x2="200" y2="180"/><line x1="240" y1="192" x2="240" y2="180"/><line x1="280" y1="192" x2="280" y2="180"/><line x1="320" y1="192" x2="320" y2="180"/><line x1="360" y1="192" x2="360" y2="180"/><line x1="400" y1="192" x2="400" y2="180"/><line x1="440" y1="192" x2="440" y2="180"/><line x1="480" y1="192" x2="480" y2="180"/>
+        </g>
+        <line x1="180" y1="180" x2="520" y2="180" stroke="#6e6252" stroke-width="2.5"/>
+        <!-- church -->
+        <rect x="600" y="120" width="46" height="100" fill="#b0a898" stroke="#6e6252" stroke-width="2"/>
+        <path d="M600 120 L623 60 L646 120 Z" fill="#6e6252"/>
+        <line x1="623" y1="60" x2="623" y2="40" stroke="#6e6252" stroke-width="3"/>
+        <line x1="615" y1="48" x2="631" y2="48" stroke="#6e6252" stroke-width="3"/>
+        <rect x="616" y="150" width="14" height="24" rx="7" fill="#6e6252"/>
+        <!-- mill -->
+        <rect x="700" y="150" width="90" height="70" fill="#8a6a4a" stroke="#6e6252" stroke-width="2"/>
+        <path d="M694 150 L745 118 L796 150 Z" fill="#6e6252"/>
+        <circle cx="812" cy="185" r="26" fill="none" stroke="#6e6252" stroke-width="3"/>
+        <g stroke="#6e6252" stroke-width="2">
+          <line x1="812" y1="159" x2="812" y2="211"/><line x1="786" y1="185" x2="838" y2="185"/><line x1="794" y1="167" x2="830" y2="203"/><line x1="830" y1="167" x2="794" y2="203"/>
+        </g>
+        <rect x="716" y="170" width="16" height="22" fill="#6e6252"/>
+        <rect x="750" y="170" width="16" height="22" fill="#6e6252"/>
+        <!-- houses -->
+        <g stroke="#6e6252" stroke-width="1.5">
+          <rect x="880" y="180" width="60" height="40" fill="#b0a898"/><path d="M876 180 L910 156 L944 180 Z" fill="#8a6a4a"/>
+          <rect x="948" y="186" width="54" height="34" fill="#b0a898"/><path d="M944 186 L975 164 L1006 186 Z" fill="#8a6a4a"/>
+          <rect x="1010" y="178" width="62" height="42" fill="#b0a898"/><path d="M1006 178 L1041 154 L1076 178 Z" fill="#8a6a4a"/>
+          <rect x="1080" y="188" width="50" height="32" fill="#b0a898"/><path d="M1076 188 L1105 168 L1134 188 Z" fill="#8a6a4a"/>
+        </g>
+        <g fill="#6e6252">
+          <rect x="892" y="194" width="10" height="12"/><rect x="916" y="194" width="10" height="12"/>
+          <rect x="960" y="196" width="9" height="10"/><rect x="982" y="196" width="9" height="10"/>
+          <rect x="1022" y="192" width="10" height="12"/><rect x="1046" y="192" width="10" height="12"/>
+          <rect x="1092" y="198" width="8" height="10"/><rect x="1112" y="198" width="8" height="10"/>
+        </g>
+        <!-- trees -->
+        <g stroke="#6e6252" stroke-width="2">
+          <line x1="120" y1="200" x2="120" y2="170"/><circle cx="120" cy="158" r="20" fill="#7a9a5c" stroke="none"/>
+          <line x1="1560" y1="200" x2="1560" y2="170"/>
+        </g>
+        <circle cx="120" cy="158" r="20" fill="#7a9a5c"/>
+        <line x1="90" y1="200" x2="90" y2="176" stroke="#6e6252" stroke-width="2"/>
+        <circle cx="90" cy="166" r="15" fill="#7a9a5c"/>
+        <path d="M300 60 q5 -7 10 0 M340 48 q5 -7 10 0 M1080 90 q5 -7 10 0" stroke="#6e6252" stroke-width="2" fill="none"/>
+        <text x="20" y="290" font-family="Courier New,monospace" font-size="10" fill="#f0e9d8" letter-spacing="1">MARLOW BRIDGE, FROM THE GREEN, LOOKING EAST · THE RIVER BRUE</text>
+      </svg>
+    </div>
+    <div class="hero-cap"><span>THE TOWN, DRAWN FROM THE GREEN · 2,014 SOULS</span><span>ONE BRIDGE · ONE MILL · 77 CLASSES</span></div>
+  </div>
+</div>
+
+<section id="year">
+  <div class="wrap">
+    <h2><span class="no">01 · THE YEAR</span>Three big stories, and a few small ones</h2>
+    <p class="lede">The year the town got its lamps back, its mill back, and its dog show back. In that order, more or less.</p>
+    <div class="stories">
+      <article class="story">
+        <div class="date">14 MARCH 2026</div>
+        <h3>The Bridge Gets Its Lamps Back</h3>
+        <p>The lamps on Marlow Bridge, taken down in 1974 for reasons no one will own to, went back up in March. They are the original lamps, restored in Leeds, and they are the wrong colour on purpose. The town is delighted. The council is not.</p>
+      </article>
+      <article class="story">
+        <div class="date">2 MAY 2026</div>
+        <h3>The Mill Opens as a Bakery</h3>
+        <p>The old mill on Mill Road, closed since 1988, is now a bakery. The first loaf was baked on the third of May and sold out in eleven minutes. The mill wheel turns again, though it no longer grinds anything except, occasionally, the nerves of the man who lives next door.</p>
+      </article>
+      <article class="story">
+        <div class="date">12 SEPTEMBER 2026</div>
+        <h3>The Dog Show Has 214 Entrants</h3>
+        <p>The Marlow Bridge Dog Show, held on the Green since 1911, took 214 entrants this year. The winner was a border collie called Biscuit, owned by the postman. The judge was a child of nine who has never lost a dog show and does not intend to.</p>
+      </article>
+    </div>
+    <div class="inbrief">
+      <h3>IN BRIEF</h3>
+      <ul>
+        <li><b>The ferry is retired.</b> The last crossing was on 30 June. The ferryman has been given a clock.</li>
+        <li><b>The school roof is new.</b> 77 classes, one roof, no leaks for the first time since 1962.</li>
+        <li><b>The post office is open again.</b> Two days a week, in the back of the bakery.</li>
+        <li><b>The Green is mown.</b> The town council mows the Green. It has always mowed the Green. It will always mow the Green.</li>
+        <li><b>A new pub.</b> The Railway Arms reopens as The Signals, with the same landlord and better pies.</li>
+        <li><b>The library wins.</b> Marlow Bridge library is named the best small library in the county, for the third year running.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="classes">
+  <div class="wrap">
+    <h2><span class="no">02 · THE CLASSES</span>Seventy-seven classes, 1950 to 2026</h2>
+    <p class="lede">Every class that has walked through Marlow Bridge Primary since 1950 is in this book. Drag the year, or use the arrows. Each class gets a photo, a motto, its three best names, and a note from its secretary — most of whom still meet on the first Saturday of the month.</p>
+    <div class="slider-row">
+      <label for="yearSlider">CLASS YEAR</label>
+      <input type="range" id="yearSlider" min="1950" max="2026" step="1" value="1962" aria-label="Class year, 1950 to 2026">
+      <button class="btn" id="yearPrev" style="padding:8px 14px">◂</button>
+      <button class="btn" id="yearNext" style="padding:8px 14px">▸</button>
+      <span class="year-label" id="yearLabel">1962</span>
+    </div>
+    <div class="class-wrap">
+      <div class="class-photo" id="classPhoto"></div>
+      <div class="class-meta">
+        <h3 id="classTitle">The Class of 1962</h3>
+        <p class="motto" id="classMotto"></p>
+        <div class="class-facts" id="classFacts"></div>
+        <div class="top-three">
+          <h4>THE TOP THREE NAMES</h4>
+          <div id="topThree"></div>
+        </div>
+        <div class="sec-note"><b>FROM THE CLASS SECRETARY</b><span id="secNote"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="streets">
+  <div class="wrap">
+    <h2><span class="no">03 · THE STREETS</span>Twelve streets, and what they are called</h2>
+    <p class="lede">The town has twelve streets and one Green. Every street is named for something true, which is why the town is easy to get lost in and impossible to leave.</p>
+    <table>
+      <thead><tr><th>STREET</th><th>FOUNDED</th><th>NAMED FOR</th><th>HOUSES</th></tr></thead>
+      <tbody>
+        <tr><td>Bridge Street</td><td>1340</td><td>The bridge. Obviously.</td><td>38</td></tr>
+        <tr><td>Church Lane</td><td>1290</td><td>St. Aldhelm's, the leaning church</td><td>21</td></tr>
+        <tr><td>The Green</td><td>1100</td><td>Grass. It is still grass.</td><td>0</td></tr>
+        <tr><td>Mill Road</td><td>1780</td><td>The mill, now a bakery</td><td>44</td></tr>
+        <tr><td>Ropery Lane</td><td>1690</td><td>The rope walk, gone since 1902</td><td>17</td></tr>
+        <tr><td>Station Road</td><td>1846</td><td>The station, closed 1963</td><td>52</td></tr>
+        <tr><td>Orchard Row</td><td>1820</td><td>Apples. The trees are still there.</td><td>26</td></tr>
+        <tr><td>Tannery Yard</td><td>1550</td><td>The tannery, and its smell</td><td>9</td></tr>
+        <tr><td>Harbour Road</td><td>1871</td><td>A harbour that never existed</td><td>31</td></tr>
+        <tr><td>Lampwick Crescent</td><td>1936</td><td>The lampwick, a candle-maker's street</td><td>28</td></tr>
+        <tr><td>Gull Hill</td><td>1962</td><td>The gulls. They are still there.</td><td>35</td></tr>
+        <tr><td>Kingsmead</td><td>1954</td><td>A king who passed through once</td><td>40</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <h2><span class="no">04 · ORDER</span>Get your copy</h2>
+    <div class="order">
+      <div class="order-copy">
+        <p>The 2026 Annual is printed on 90-gram paper, bound in a green cloth spine, and sent in a stiff envelope. It is 212 pages. It has a fold-out map of the town, a fold-out map of the streets, and a fold-out of the class of 1950, which is mostly hats.</p>
+        <p>Every copy is numbered. The first hundred go to the classes of 1950 to 1962, who have first refusal and have never once taken it up.</p>
+        <div class="price-list">
+          <div>PRINT · CLOTH SPINE · NUMBERED — <b>£24</b></div>
+          <div>DIGITAL · PDF, 212 PAGES — <b>£12</b></div>
+          <div>BOTH — <b>£30</b></div>
+          <div>POSTAGE — <b>FREE OVER £30</b></div>
+        </div>
+        <p style="font-size:13px;color:var(--muted);font-style:italic">This is a demonstration order form. No payment is taken, and no annuals are posted, but the total is real.</p>
+      </div>
+      <form id="orderForm" novalidate>
+        <label for="oname">FULL NAME</label>
+        <input id="oname" type="text" autocomplete="name">
+        <label for="oaddr">ADDRESS</label>
+        <input id="oaddr" type="text" autocomplete="street-address">
+        <label for="oformat">FORMAT</label>
+        <select id="oformat">
+          <option value="24">Print — £24</option>
+          <option value="12">Digital — £12</option>
+          <option value="30">Both — £30</option>
+        </select>
+        <label for="oqty">QUANTITY</label>
+        <input id="oqty" type="number" min="1" max="20" value="1">
+        <button class="btn" type="submit">PLACE ORDER</button>
+        <p class="form-msg" id="orderMsg"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>THE ANNUAL</h4>
+      <p>14 Bridge Street, Marlow Bridge MB1 2AA<br>Printed by the Marlow Bridge Press, Mill Road<br>Edition of 2,000, numbered 1 to 2,000<br>Edited by the town clerk, who has the keys</p>
+    </div>
+    <div>
+      <h4>THE TOWN</h4>
+      <ul>
+        <li>Population 2,014 (2026 census)</li>
+        <li>One bridge, one mill, one Green</li>
+        <li>Twelve streets, zero roundabouts</li>
+        <li>214 dogs at the last show</li>
+      </ul>
+    </div>
+    <div>
+      <h4>THE BOOK</h4>
+      <ul>
+        <li>212 pages, 90-gram paper</li>
+        <li>Green cloth spine, stiff envelope</li>
+        <li>Fold-out maps, two</li>
+        <li>Read all year, by everyone</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="colophon">
+      <span>© 2026 The Annual, Marlow Bridge. Set in Georgia &amp; Courier New, printed on no paper at all.</span>
+      <span>THE TOWN CLERK'S OFFICE · MB1 2AA</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+/* deterministic rng */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+var FIRST=[
+ ["Derek","Shirley","Norman","Irene","Arthur","Ethel","Vera","Stanley","Beryl","Ronald","Doreen","Clifford","Edna","Percy","Marjorie","Leslie","Gladys","Harold","Olive","Reginald","Mabel","Albert","Florence","George","Annie","Ernest","Lilian","Walter","Elsie","Bernard","Dot","Cyril","Hilda","Frank","Rose","Edwin","Amy","Sidney","Nell","Arthur"],
+ ["Tracey","Wayne","Kelly","Gary","Lynne","Julie","Mark","Sarah","Paul","Diane","Stephen","Karen","David","Susan","Peter","Linda","Graham","Janet","Martin","Sandra","Andrew","Nigel","Carol","Steven","Angela","Brian","Vicki","Trevor","Lisa","Colin","Sharon","Dean","Donna","Gavin","Michelle","Russell","Kirsty","Darren","Yvonne","Scott"],
+ ["Adele","Ben","Chloe","Daniel","Emma","Felix","Grace","Harry","Isla","Jack","Kate","Liam","Mia","Noah","Olivia","Poppy","Quinn","Ruby","Sam","Tara","Uma","Violet","Will","Xavier","Yasmine","Zoe","Callum","Erin","Finn","Georgia","Harrison","Imogen","Jacob","Kacie","Logan","Megan","Nathan","Orla","Reece","Sienna"],
+ ["Alfie","Bella","Charlie","Daisy","Eli","Freya","George","Hattie","Isaac","Jasmine","Kai","Lily","Milo","Nora","Oscar","Piper","Reuben","Sienna","Theo","Ursula","Vincent","Willow","Xander","Yusuf","Zara","Archie","Bea","Cosmo","Delilah","Ezra","Florence","Gideon","Hattie","Indigo","Jocasta","Kasper","Lottie","Mabel","Nico","Ottilie"]
+];
+var LAST="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+var MOTTOS=["We came, we saw, we sat at the back.","The class that never sat still.","First in line, last to leave.","We shared everything, especially the biscuits.","No one passes us.","The quiet ones, mostly.","We kept the seat warm.","The one with the window open.","We counted the days.","The class of the long field trip.","Second to none, first to the gate.","We sat together.","The year of the new roof.","We wrote on everything.","The class that laughed first.","Last out, every time.","We made the teacher smile.","The one with the class pet.","We never forgot the milk.","The year the bell broke.","We sat by the window.","The class of the big rain.","We finished the jar.","The one that sang at assembly."];
+var SECRETARIES=["R. Aldridge","P. Whitaker","M. Osei","J. Lindqvist","T. Barlow","N. Ferreira","D. Kowalski","S. Brennan","H. Okonkwo","E. Marlowe","C. Vance","B. Ashworth","F. Ncube","G. Petrova","K. Sørensen","L. Moreau","A. Qureshi","O. Byrne","W. Delgado","I. Nakamura"];
+var SEC_NOTES=[
+ "We still meet on the first Saturday of the month. The pub is not what it was. Neither are we, frankly.",
+ "We had a reunion in June. Fourteen of us. We counted the year groups on the wall and argued about the hats.",
+ "The class photo is the only one where everyone is looking at something else. We have decided not to discuss it.",
+ "We still have the register. It is in a drawer at home, next to the good scissors. It is not for show.",
+ "We are the class that sat by the window. We would like it recorded that we were not always noisy.",
+ "The teacher sent us a card in March. She has not stopped smiling since. We have not either.",
+ "We meet at the bakery now. The mill bread is better than the old bread. We are not sure we are allowed to say that.",
+ "We still sing the song at the reunion. Nobody remembers the second verse. We have made peace with that.",
+ "The class pet was a hamster called Derek. He is not with us anymore. We are not ready to talk about it.",
+ "We have kept in touch through the town newsletter. It is mostly notices. We read it cover to cover."
+];
+var PETS=["a hamster called Derek","a gerbil called Vera","a stick insect called Norman","a guinea pig called Shirley","a tortoise called Arthur","no class pet, which we discussed at length","a tadpole called Percy","a mouse called Beryl","a rabbit called Ronald","a snail called Edna"];
+function pick(rng,arr){return arr[Math.floor(rng()*arr.length)];}
+function names(rng,size,year){
+  var era=year<1960?0:year<1980?1:year<2000?2:3;
+  var pool=FIRST[era],out=[],used={};
+  var guard=0;
+  while(out.length<size&&guard<size*30){
+    guard++;
+    var n=pick(rng,pool)+" "+LAST[Math.floor(rng()*26)];
+    if(!used[n]){used[n]=1;out.push(n);}
+  }
+  while(out.length<size){out.push(pick(rng,pool)+" "+LAST[Math.floor(rng()*26)]);}
+  return out;
+}
+function classPhoto(year){
+  var rng=mulberry32(year*7919+13);
+  var size=8+Math.floor(rng()*25);
+  var list=names(rng,size,year);
+  var rows=Math.ceil(size/8),cellW=36,cellH=46;
+  var W=8*cellW+40,H=rows*cellH+74;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Class photo, class of '+year+'" style="width:100%;height:auto;display:block">';
+  s+='<rect width="'+W+'" height="'+H+'" fill="#e8e0cc"/>';
+  s+='<rect x="4" y="4" width="'+(W-8)+'" height="'+(H-8)+'" fill="none" stroke="#c9a227" stroke-width="3"/>';
+  s+='<text x="'+(W/2)+'" y="28" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#2d4a3e" letter-spacing="1">MARLOW BRIDGE PRIMARY · CLASS OF '+year+'</text>';
+  for(var i=0;i<size;i++){
+    var row=Math.floor(i/8),col=i%8;
+    var cx=20+col*cellW+cellW/2,cy=52+row*cellH;
+    s+='<circle cx="'+cx+'" cy="'+(cy-8)+'" r="9" fill="#1a1a1a"/>';
+    s+='<path d="M'+(cx-12)+' '+(cy+14)+' Q '+cx+' '+(cy-2)+' '+(cx+12)+' '+(cy+14)+' Z" fill="#1a1a1a"/>';
+    s+='<text x="'+cx+'" y="'+(cy+25)+'" text-anchor="middle" font-family="Courier New,monospace" font-size="6.5" fill="#1a1a1a">'+list[i]+'</text>';
+  }
+  s+='<text x="'+(W/2)+'" y="'+(H-12)+'" text-anchor="middle" font-family="Courier New,monospace" font-size="9" fill="#6e7b85" letter-spacing="1">'+size+' PUPILS · 2 TEACHERS · PHOTOGRAPHED ON THE GREEN, JULY '+year+'</text>';
+  s+='</svg>';
+  return {svg:s,size:size,list:list,rng:rng};
+}
+var year=1962;
+var slider=$('#yearSlider'),yearLabel=$('#yearLabel');
+function setYear(y){
+  year=Math.max(1950,Math.min(2026,y));
+  slider.value=year;
+  yearLabel.textContent=year;
+  var c=classPhoto(year),rng=c.rng;
+  $('#classPhoto').innerHTML=c.svg;
+  $('#classTitle').textContent='The Class of '+year;
+  $('#classMotto').textContent='“'+pick(rng,MOTTOS)+'”';
+  $('#classFacts').innerHTML=
+    '<div><b>PUPILS</b> '+c.size+' · <b>TEACHERS</b> 2 · <b>ROOM</b> '+(1+Math.floor(rng()*6))+'</div>'+
+    '<div><b>CLASS PET</b> '+pick(rng,PETS)+'</div>'+
+    '<div><b>SCHOOL</b> Marlow Bridge Primary, Bridge Street</div>'+
+    '<div><b>TERM</b> Michaelmas, 19'+year+' · photographed July</div>';
+  var labels=["Top of the class","Best attended","Most improved"];
+  var html='';
+  for(var i=0;i<3;i++){html+='<div class="row"><span>'+labels[i]+'</span><b>'+c.list[Math.floor(rng()*c.list.length)]+'</b></div>';}
+  $('#topThree').innerHTML=html;
+  $('#secNote').textContent=pick(rng,SEC_NOTES)+' — '+pick(rng,SECRETARIES)+', secretary, class of '+year+'.';
+}
+slider.addEventListener('input',function(){setYear(parseInt(this.value,10));});
+$('#yearPrev').addEventListener('click',function(){setYear(year-1);});
+$('#yearNext').addEventListener('click',function(){setYear(year+1);});
+setYear(1962);
+/* order form */
+$('#orderForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=$('#oname').value.trim(),addr=$('#oaddr').value.trim(),fmt=parseInt($('#oformat').value,10),qty=parseInt($('#oqty').value,10)||1,msg=$('#orderMsg');
+  if(name.length<2){msg.textContent='We need a name for the spine. Two letters at least.';return;}
+  if(addr.length<6){msg.textContent='We need an address to post the annual to. Or choose the digital edition.';return;}
+  qty=Math.max(1,Math.min(20,qty));
+  var total=fmt*qty;
+  msg.textContent='Order received: '+qty+' × '+(fmt===30?'both':fmt===24?'print':'digital')+' for '+name+'. Total £'+total+'. Numbered copies, posted in a stiff envelope. No payment is taken on this page.';
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ledger — Double-Entry for Small Shops</title>
+<style>
+:root{--paper:#f2ecd9;--panel:#e8e0cc;--ink:#1a1a1a;--muted:#6e7b85;--green:#2d4a3e;--red:#b5342c;--line:#cfc4a6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.6}
+.mono{font-family:'Courier New',Courier,monospace}
+a{color:var(--green)}
+.masthead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:3px double var(--ink);background:var(--paper);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Courier New',monospace;font-weight:bold;font-size:22px;background:var(--green);color:var(--paper);flex:none}
+.brand h1{font-size:20px;letter-spacing:.02em;line-height:1.1}
+.brand .tagline{font-size:11px;color:var(--muted);font-family:'Courier New',monospace;letter-spacing:.04em}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{font-family:'Courier New',monospace;font-size:12px;text-decoration:none;padding:6px 9px;border:1px solid transparent;color:var(--ink)}
+nav a:hover{border-color:var(--ink);background:var(--panel)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;padding:44px 20px;max-width:1180px;margin:0 auto;align-items:center}
+.hero h2{font-size:clamp(28px,4.6vw,46px);line-height:1.08;margin-bottom:14px}
+.hero .rule{width:64px;height:4px;background:var(--red);margin:0 0 16px}
+.hero p{color:#333;max-width:52ch;margin-bottom:18px}
+.cta{display:inline-block;font-family:'Courier New',monospace;font-size:13px;font-weight:bold;background:var(--green);color:var(--paper);padding:12px 18px;text-decoration:none;border:2px solid var(--green)}
+.cta:hover{background:var(--paper);color:var(--green)}
+.hero svg{width:100%;height:auto;display:block}
+section{max-width:1180px;margin:0 auto;padding:36px 20px;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.sec-num{font-family:'Courier New',monospace;color:var(--red);font-size:13px;font-weight:bold}
+section h3{font-size:25px}
+section .sub{color:var(--muted);font-size:14px;margin-bottom:20px;max-width:70ch}
+.slip{background:var(--panel);border:1.5px solid var(--ink);padding:18px;margin-bottom:22px;position:relative}
+.slip:before{content:"POSTING SLIP";position:absolute;top:-9px;left:14px;background:var(--paper);padding:0 8px;font-family:'Courier New',monospace;font-size:10px;letter-spacing:.14em;color:var(--red);font-weight:bold}
+.slip form{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select{font-family:'Courier New',monospace;font-size:13px;padding:8px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);width:100%}
+.field input:focus,.field select:focus{outline:2px solid var(--green);outline-offset:1px}
+.btn{font-family:'Courier New',monospace;font-size:13px;font-weight:bold;padding:9px 14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--green);border-color:var(--green);color:var(--paper)}
+.btn.primary:hover{background:var(--ink);border-color:var(--ink)}
+.btn.danger{border-color:var(--red);color:var(--red)}
+.btn.danger:hover{background:var(--red);color:var(--paper)}
+.slip .actions{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.status{font-family:'Courier New',monospace;font-size:12px;padding:8px 10px;border-left:4px solid var(--green);background:#e2e8dc;color:var(--green);flex:1;min-width:220px}
+.status.bad{border-color:var(--red);background:#f0ddd9;color:var(--red)}
+.tablewrap{overflow-x:auto;border:1.5px solid var(--ink);background:#f8f3e3}
+table{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-size:13px}
+thead th{background:var(--ink);color:var(--paper);text-align:left;padding:8px 10px;font-size:11px;letter-spacing:.08em;border-bottom:3px double var(--paper)}
+tbody td{padding:7px 10px;border-bottom:1px solid #e0d7bd;vertical-align:top}
+tbody tr:hover{background:var(--panel)}
+td.num,th.num{text-align:right;white-space:nowrap}
+td.c{text-align:center}
+tr.today td{background:#efe3c8}
+tr.today td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+td.bal{font-weight:bold;color:var(--green)}
+td.neg{color:var(--red)}
+.tfoot td{border-top:3px double var(--ink);border-bottom:none;font-weight:bold;background:var(--panel)}
+.daybar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-family:'Courier New',monospace;font-size:12px;color:var(--muted);margin-bottom:10px}
+.daybar b{color:var(--ink)}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rule-card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--green);padding:16px}
+.rule-card h4{font-size:16px;margin-bottom:8px}
+.rule-card p{font-size:14px;color:#333}
+.rule-card .n{font-family:'Courier New',monospace;color:var(--red);font-weight:bold;font-size:13px}
+.exportbox{border:2px dashed var(--ink);padding:20px;background:var(--panel);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.exportbox .confirm{font-family:'Courier New',monospace;font-size:12px;background:#e2e8dc;border-left:4px solid var(--green);color:var(--green);padding:10px 12px;flex:1;min-width:260px;display:none}
+.exportbox .confirm.show{display:block}
+footer{border-top:3px double var(--ink);margin-top:40px;padding:24px 20px 40px;max-width:1180px;margin-left:auto;margin-right:auto;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer .colophon{font-family:'Courier New',monospace;font-size:11px}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:30px}
+  .slip form{grid-template-columns:repeat(3,1fr)}
+  .rules{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .slip form{grid-template-columns:repeat(2,1fr)}
+  table{font-size:11px}
+  thead th,tbody td{padding:5px 6px}
+  .brand h1{font-size:17px}
+  section{padding:28px 14px}
+  .hero{padding:30px 14px}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brand">
+    <div class="brand-mark">L</div>
+    <div>
+      <h1>The Ledger</h1>
+      <div class="tagline">Double-entry for small shops · Est. 1974</div>
+    </div>
+  </div>
+  <nav>
+    <a href="#ledger">The Ledger</a>
+    <a href="#entries">The Entries</a>
+    <a href="#trial">Trial Balance</a>
+    <a href="#rules">The Rules</a>
+    <a href="#export">Export</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="rule"></div>
+    <h2>Every entry balances, or it does not get posted.</h2>
+    <p>The Ledger is a working double-entry book for shops that still believe in a reason for every pound. No dashboards, no charts — a date column, a particulars column, a folio, a debit, a credit, and a trial balance that tells the truth at a glance.</p>
+    <a class="cta" href="#ledger">Open today's book</a>
+  </div>
+  <svg viewBox="0 0 520 380" role="img" aria-label="A ruled ledger page stamped in balance">
+    <rect x="6" y="6" width="508" height="368" fill="#f8f3e3" stroke="#1a1a1a" stroke-width="2.5"/>
+    <line x1="6" y1="54" x2="514" y2="54" stroke="#b5342c" stroke-width="3"/>
+    <line x1="6" y1="61" x2="514" y2="61" stroke="#b5342c" stroke-width="1"/>
+    <g stroke="#cfc4a6" stroke-width="1">
+      <line x1="100" y1="61" x2="100" y2="374"/>
+      <line x1="336" y1="61" x2="336" y2="374"/>
+      <line x1="398" y1="61" x2="398" y2="374"/>
+      <line x1="458" y1="61" x2="458" y2="374"/>
+    </g>
+    <g stroke="#e4dcc4" stroke-width="1">
+      <line x1="6" y1="92" x2="514" y2="92"/><line x1="6" y1="118" x2="514" y2="118"/>
+      <line x1="6" y1="144" x2="514" y2="144"/><line x1="6" y1="170" x2="514" y2="170"/>
+      <line x1="6" y1="196" x2="514" y2="196"/><line x1="6" y1="222" x2="514" y2="222"/>
+      <line x1="6" y1="248" x2="514" y2="248"/><line x1="6" y1="274" x2="514" y2="274"/>
+      <line x1="6" y1="300" x2="514" y2="300"/><line x1="6" y1="326" x2="514" y2="326"/>
+      <line x1="6" y1="352" x2="514" y2="352"/>
+    </g>
+    <g font-family="Courier New, monospace" font-size="12" fill="#1a1a1a">
+      <text x="16" y="42" font-weight="bold">DATE</text>
+      <text x="110" y="42" font-weight="bold">PARTICULARS</text>
+      <text x="352" y="42" font-weight="bold">FOLIO</text>
+      <text x="410" y="42" font-weight="bold">DEBIT</text>
+      <text x="468" y="42" font-weight="bold">CREDIT</text>
+      <text x="16" y="86">01 Dec</text><text x="110" y="86">Till float drawn from bank</text><text x="368" y="86">1</text><text x="452" y="86" text-anchor="end">200.00</text>
+      <text x="16" y="112">01 Dec</text><text x="110" y="112">To Cash — float</text><text x="368" y="112">1</text><text x="512" y="112" text-anchor="end">200.00</text>
+      <text x="16" y="138">02 Dec</text><text x="110" y="138">R. Dunlop &amp; Sons — flour</text><text x="368" y="138">2</text><text x="452" y="138" text-anchor="end">318.40</text>
+      <text x="16" y="164">03 Dec</text><text x="110" y="164">Counter takings, Thursday</text><text x="368" y="164">1</text><text x="452" y="164" text-anchor="end">862.15</text>
+      <text x="16" y="190">04 Dec</text><text x="110" y="190">Unit 4, Marlow Yard — rent</text><text x="368" y="190">3</text><text x="452" y="190" text-anchor="end">950.00</text>
+      <text x="16" y="216">05 Dec</text><text x="110" y="216">A. Byrne — week 48</text><text x="368" y="216">4</text><text x="452" y="216" text-anchor="end">420.00</text>
+      <text x="16" y="242">06 Dec</text><text x="110" y="242">Counter takings, Saturday</text><text x="368" y="242">1</text><text x="452" y="242" text-anchor="end">1,104.60</text>
+      <text x="16" y="268">08 Dec</text><text x="110" y="268">Card settlement, week 49</text><text x="368" y="268">2</text><text x="452" y="268" text-anchor="end">2,318.90</text>
+      <text x="16" y="294">09 Dec</text><text x="110" y="294">Parcel post — invoices</text><text x="368" y="294">5</text><text x="452" y="294" text-anchor="end">14.80</text>
+      <text x="16" y="320">10 Dec</text><text x="110" y="320">Owner's draw, December</text><text x="368" y="320">6</text><text x="452" y="320" text-anchor="end">600.00</text>
+    </g>
+    <g transform="rotate(-7 420 330)">
+      <rect x="350" y="308" width="146" height="44" fill="none" stroke="#2d4a3e" stroke-width="3"/>
+      <text x="423" y="336" text-anchor="middle" font-family="Courier New, monospace" font-size="16" font-weight="bold" fill="#2d4a3e">IN BALANCE</text>
+    </g>
+  </svg>
+</div>
+
+<section id="ledger">
+  <div class="sec-head"><span class="sec-num">01</span><h3>The Ledger</h3></div>
+  <p class="sub">The day book, kept in order of date. Post an entry with the slip above; the running balance and the trial balance recompute themselves. Every figure is in pounds sterling.</p>
+
+  <div class="slip" id="entries">
+    <form id="entryForm" novalidate>
+      <div class="field"><label for="fDate">Date</label><input type="date" id="fDate" required></div>
+      <div class="field"><label for="fAccount">Account</label><select id="fAccount"></select></div>
+      <div class="field" style="grid-column:span 2"><label for="fPart">Particulars</label><input type="text" id="fPart" placeholder="Counter takings, Tuesday" maxlength="60"></div>
+      <div class="field"><label for="fFolio">Folio</label><input type="number" id="fFolio" min="1" max="999" value="7"></div>
+      <div class="field"><label for="fDebit">Debit £</label><input type="number" id="fDebit" min="0" step="0.01" placeholder="0.00"></div>
+      <div class="field"><label for="fCredit">Credit £</label><input type="number" id="fCredit" min="0" step="0.01" placeholder="0.00"></div>
+      <div class="actions">
+        <button type="submit" class="btn primary">Post entry</button>
+        <button type="button" class="btn danger" id="resetBtn">Clear today's entries</button>
+        <div class="status" id="entryStatus">Ready. 18 lines on the book, in balance.</div>
+      </div>
+    </form>
+  </div>
+
+  <div class="daybar">
+    <span>Book: <b>December 2026</b> · Currency <b>GBP</b> · Folio next: <b id="nextFolio">7</b></span>
+    <span>Lines: <b id="rowCount">18</b> · Debits <b id="sumDr">£0.00</b> · Credits <b id="sumCr">£0.00</b></span>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Date</th><th>Particulars</th><th class="c">Folio</th><th class="num">Debit</th><th class="num">Credit</th><th class="num">Balance</th></tr></thead>
+      <tbody id="ledgerBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="trial">
+  <div class="sec-head"><span class="sec-num">02</span><h3>The Trial Balance</h3></div>
+  <p class="sub">Every account, netted. Debits on the left, credits on the right; the two totals must agree. A difference means a line is missing its contra — the book will not lie to you.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Account</th><th class="num">Debit £</th><th class="num">Credit £</th></tr></thead>
+      <tbody id="trialBody"></tbody>
+    </table>
+  </div>
+  <div class="status" id="trialStatus" style="margin-top:14px">In balance — total debits equal total credits. Difference £0.00.</div>
+</section>
+
+<section id="rules">
+  <div class="sec-head"><span class="sec-num">03</span><h3>The Rules</h3></div>
+  <p class="sub">Three rules keep the book honest. They have not changed since 1974, and they will not change after.</p>
+  <div class="rules">
+    <div class="rule-card"><span class="n">RULE I</span><h4>Every transaction touches two accounts</h4><p>Money does not appear from nowhere. When the till takes £862.15, Cash is debited and Sales is credited. Post both lines, or the trial balance will show the difference.</p></div>
+    <div class="rule-card"><span class="n">RULE II</span><h4>Debit what comes in, credit what goes out</h4><p>Assets and expenses sit on the debit side; liabilities, sales and capital sit on the credit side. When in doubt, ask what the shop received and what it gave.</p></div>
+    <div class="rule-card"><span class="n">RULE III</span><h4>The books close on the last day of the month</h4><p>At close, the difference must be £0.00. If it is not, the last entry is wrong — work backwards from the day's last folio until the pairs agree.</p></div>
+  </div>
+</section>
+
+<section id="export">
+  <div class="sec-head"><span class="sec-num">04</span><h3>Export</h3></div>
+  <p class="sub">The book leaves the shop only as a plain text file, dated and counted. The printer in the back room takes it without complaint.</p>
+  <div class="exportbox">
+    <div>
+      <button class="btn primary" id="exportBtn">Export today's ledger</button>
+      <div class="confirm" id="exportConfirm"></div>
+    </div>
+    <div class="mono" style="font-size:12px;color:var(--muted);max-width:34ch">Format: fixed-width, 80 columns. One line per entry, contra lines marked. Signed by the bookkeeper on duty.</div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <strong>The Ledger</strong> · 14 Marlow Yard, Greyfriars Road, Ashbury AB1 4QD<br>
+    Open Tue–Sat 09:00–17:30 · Bookkeeper on duty: E. Whitfield
+  </div>
+  <div class="colophon">Set in Courier New and Georgia · No charts were harmed · © 2026 The Ledger Partnership</div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var ACCOUNTS=['Cash','Bank','Sales','Purchases','Rent','Wages','Postage','Drawings'];
+var rows=[
+ {d:'2026-12-01',a:'Cash',p:'Till float drawn from bank',f:1,dr:200,cr:0},
+ {d:'2026-12-01',a:'Bank',p:'To Cash — till float',f:1,dr:0,cr:200},
+ {d:'2026-12-02',a:'Purchases',p:'R. Dunlop & Sons — flour, sugar, yeast',f:2,dr:318.40,cr:0},
+ {d:'2026-12-02',a:'Bank',p:'To Purchases — invoice 2214',f:2,dr:0,cr:318.40},
+ {d:'2026-12-03',a:'Cash',p:'Counter takings, Thursday',f:1,dr:862.15,cr:0},
+ {d:'2026-12-03',a:'Sales',p:'To Cash — takings',f:1,dr:0,cr:862.15},
+ {d:'2026-12-04',a:'Rent',p:'Unit 4, Marlow Yard — December',f:3,dr:950,cr:0},
+ {d:'2026-12-04',a:'Bank',p:'To Rent — standing order',f:3,dr:0,cr:950},
+ {d:'2026-12-05',a:'Wages',p:'A. Byrne — week 48',f:4,dr:420,cr:0},
+ {d:'2026-12-05',a:'Bank',p:'To Wages — BACS',f:4,dr:0,cr:420},
+ {d:'2026-12-06',a:'Cash',p:'Counter takings, Saturday',f:1,dr:1104.60,cr:0},
+ {d:'2026-12-06',a:'Sales',p:'To Cash — takings',f:1,dr:0,cr:1104.60},
+ {d:'2026-12-08',a:'Bank',p:'Card settlement, week 49',f:2,dr:2318.90,cr:0},
+ {d:'2026-12-08',a:'Sales',p:'To Bank — card settlement',f:2,dr:0,cr:2318.90},
+ {d:'2026-12-09',a:'Postage',p:'Parcel post — invoices to R. Dunlop',f:5,dr:14.80,cr:0},
+ {d:'2026-12-09',a:'Cash',p:'To Postage — stamps',f:5,dr:0,cr:14.80},
+ {d:'2026-12-10',a:'Drawings',p:"Owner's draw, December",f:6,dr:600,cr:0},
+ {d:'2026-12-10',a:'Bank',p:'To Drawings — transfer',f:6,dr:0,cr:600}
+];
+function $(id){return document.getElementById(id);}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function fmt(n){var s=(Math.round(n*100)/100).toFixed(2);var parts=s.split('.');parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');return parts.join('.');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function setStatus(msg,bad){var el=$('entryStatus');el.textContent=msg;el.className='status'+(bad?' bad':'');}
+function initForm(){
+  var sel=$('fAccount');sel.innerHTML='';ACCOUNTS.forEach(function(a){var o=document.createElement('option');o.value=a;o.textContent=a;sel.appendChild(o);});
+  $('fDate').value=todayStr();
+  $('fFolio').value=7;
+}
+function renderLedger(){
+  var tb=$('ledgerBody');tb.innerHTML='';var bal=0;var t=todayStr();
+  rows.forEach(function(r){
+    bal+=(r.dr||0)-(r.cr||0);
+    var tr=document.createElement('tr');
+    if(r.d===t)tr.className='today';
+    tr.innerHTML='<td class="mono">'+esc(r.d)+'</td><td>'+esc(r.p)+'</td><td class="mono c">'+r.f+'</td>'+
+      '<td class="mono num">'+(r.dr?fmt(r.dr):'')+'</td>'+
+      '<td class="mono num">'+(r.cr?fmt(r.cr):'')+'</td>'+
+      '<td class="mono num bal'+(bal<0?' neg':'')+'">'+fmt(bal)+'</td>';
+    tb.appendChild(tr);
+  });
+  var dr=0,cr=0;rows.forEach(function(r){dr+=r.dr||0;cr+=r.cr||0;});
+  $('rowCount').textContent=rows.length;
+  $('sumDr').textContent='£'+fmt(dr);
+  $('sumCr').textContent='£'+fmt(cr);
+  $('nextFolio').textContent=rows.length?Math.max.apply(null,rows.map(function(r){return r.f;}))+1:1;
+}
+function renderTrial(){
+  var map={};rows.forEach(function(r){if(!map[r.a])map[r.a]={dr:0,cr:0};map[r.a].dr+=r.dr||0;map[r.a].cr+=r.cr||0;});
+  var tdr=0,tcr=0,html='';
+  ACCOUNTS.forEach(function(a){
+    var m=map[a];if(!m)return;
+    var net=m.dr-m.cr,dr=net>0?net:0,cr=net<0?-net:0;tdr+=dr;tcr+=cr;
+    html+='<tr><td>'+esc(a)+'</td><td class="num">'+(dr?fmt(dr):'')+'</td><td class="num">'+(cr?fmt(cr):'')+'</td></tr>';
+  });
+  html+='<tr class="tfoot"><td>Totals</td><td class="num">'+fmt(tdr)+'</td><td class="num">'+fmt(tcr)+'</td></tr>';
+  $('trialBody').innerHTML=html;
+  var diff=tdr-tcr,st=$('trialStatus');
+  if(Math.abs(diff)<0.005){st.className='status';st.textContent='In balance — total debits equal total credits. Difference £0.00.';}
+  else{st.className='status bad';st.textContent='Out of balance — difference £'+fmt(Math.abs(diff))+' ('+(diff>0?'debits exceed credits':'credits exceed debits')+'). Post the missing contra entry.';}
+}
+function postEntry(){
+  var d=$('fDate').value,a=$('fAccount').value,p=$('fPart').value.trim(),f=parseInt($('fFolio').value,10);
+  var dr=parseFloat($('fDebit').value),cr=parseFloat($('fCredit').value);
+  if(!d){setStatus('A date is required — the book is kept in order.',true);return;}
+  if(!p){setStatus('Particulars are required — future you will want to know.',true);return;}
+  if(!f||f<1){setStatus('A folio number is required.',true);return;}
+  dr=isNaN(dr)?0:dr;cr=isNaN(cr)?0:cr;
+  if(dr<0||cr<0){setStatus('Amounts cannot be negative.',true);return;}
+  if(dr===0&&cr===0){setStatus('Enter a debit or a credit amount — zero posts nothing.',true);return;}
+  rows.push({d:d,a:a,p:p,f:f,dr:dr,cr:cr});
+  renderLedger();renderTrial();
+  setStatus('Posted — '+a+' £'+fmt(dr||cr)+' to folio '+f+'. '+(dr?'Debit':'Credit')+' side. Book now '+rows.length+' lines.');
+  $('fPart').value='';$('fDebit').value='';$('fCredit').value='';
+  $('fFolio').value=(rows.length?Math.max.apply(null,rows.map(function(r){return r.f;}))+1:1);
+}
+function resetDay(){
+  var t=todayStr(),before=rows.length;
+  rows=rows.filter(function(r){return r.d!==t;});
+  var removed=before-rows.length;
+  renderLedger();renderTrial();
+  if(removed){setStatus('Cleared '+removed+' entr'+(removed===1?'y':'ies')+' dated '+t+'. The seed book remains.');}
+  else{setStatus('No entries dated '+t+' to clear. The seed book remains.');}
+}
+function doExport(){
+  var dr=0,cr=0;rows.forEach(function(r){dr+=r.dr||0;cr+=r.cr||0;});
+  var diff=dr-cr,ok=Math.abs(diff)<0.005;
+  var box=$('exportConfirm');
+  box.className='confirm show';
+  box.textContent='ledger-'+todayStr()+'.txt — '+rows.length+' lines · debits £'+fmt(dr)+' · credits £'+fmt(cr)+' · '+(ok?'in balance.':'OUT OF BALANCE by £'+fmt(Math.abs(diff))+'.')+' Sent to the printer at '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'.';
+}
+$('entryForm').addEventListener('submit',function(e){e.preventDefault();postEntry();});
+$('resetBtn').addEventListener('click',resetDay);
+$('exportBtn').addEventListener('click',doExport);
+initForm();renderLedger();renderTrial();
+})();
+</script>
+</body>
+</html>

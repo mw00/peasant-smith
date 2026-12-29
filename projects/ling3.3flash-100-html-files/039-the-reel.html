@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Reel — One Film a Week, Forever</title>
+<style>
+:root{
+  --maroon:#4a1520; --panel:#5a1c28; --cream:#f0e9d8; --muted:#b8a08e;
+  --gold:#c9a227; --ink:#1a1a1a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--maroon);color:var(--cream);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65}
+.mono{font-family:'Courier New',Courier,monospace}
+a{color:var(--gold)}
+svg{max-width:100%;height:auto;display:block}
+
+.masthead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;padding:16px 26px;background:var(--ink);border-bottom:3px double var(--gold)}
+.brand{font-size:26px;letter-spacing:.01em}
+.brand em{font-style:italic;color:var(--gold)}
+.mast-meta{font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:14px;font-family:'Courier New',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+nav a{color:var(--cream);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+nav a:hover{color:var(--gold);border-bottom-color:var(--gold)}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+h1{font-size:clamp(34px,5.4vw,66px);line-height:1.0;font-weight:400;letter-spacing:-.015em}
+h1 em{font-style:italic;color:var(--gold)}
+h2{font-size:12px;font-family:'Courier New',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--gold);padding-bottom:8px;margin:0 0 18px}
+h3{font-size:20px;font-weight:400;margin-bottom:6px}
+p{margin-bottom:13px}
+.small{font-size:14px;color:var(--muted)}
+.cta{display:inline-block;background:var(--gold);color:var(--ink);padding:11px 20px;font-family:'Courier New',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;margin:0 8px 8px 0;font-weight:700}
+.cta:hover{background:var(--cream)}
+.cta.ghost{background:transparent;color:var(--cream);border:1px solid var(--gold)}
+.cta.ghost:hover{background:var(--gold);color:var(--ink)}
+
+.hero{padding:38px 0 18px}
+.hero .kicker{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.hero .standfirst{font-size:18px;color:var(--muted);max-width:52ch;margin:16px 0 26px}
+.hero .meta{font-family:'Courier New',monospace;font-size:11.5px;line-height:2;color:var(--muted);margin-top:18px}
+.hero .meta b{color:var(--cream)}
+
+.stub-row{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:thin}
+.stub{flex:0 0 150px;background:var(--cream);color:var(--ink);border:1px solid var(--gold);position:relative;padding:12px 12px 10px;cursor:pointer;text-align:left;transition:transform .15s}
+.stub:hover{transform:translateY(-4px)}
+.stub.active{outline:3px solid var(--gold);outline-offset:2px}
+.stub:before,.stub:after{content:"";position:absolute;top:50%;width:14px;height:14px;background:var(--maroon);border-radius:50%;transform:translateY(-50%)}
+.stub:before{left:-8px}.stub:after{right:-8px}
+.stub .wn{font-family:'Courier New',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);background:var(--ink);display:inline-block;padding:2px 6px}
+.stub .st{font-family:Georgia,serif;font-size:15px;line-height:1.15;margin:6px 0 4px;min-height:34px}
+.stub .sd{font-family:'Courier New',monospace;font-size:9.5px;color:var(--muted)}
+.stub .perf{position:absolute;left:10px;right:10px;bottom:34px;border-top:1px dashed rgba(26,26,26,.4)}
+.stub .sf{position:absolute;bottom:8px;left:12px;font-family:'Courier New',monospace;font-size:8px;letter-spacing:.1em;color:var(--gold)}
+
+section{padding:34px 0 10px}
+.playbill{background:var(--cream);color:var(--ink);border:2px solid var(--gold);padding:28px;position:relative}
+.playbill .pb-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:16px}
+.playbill .pb-top .l{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--maroon)}
+.playbill .pb-top .r{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.playbill h3{font-size:clamp(28px,4.4vw,46px);line-height:1.02;margin:0 0 6px}
+.playbill .dir{font-family:'Courier New',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--maroon);margin-bottom:16px}
+.playbill .plot{font-size:17px;line-height:1.7;max-width:70ch;margin:0 0 18px}
+.playbill .times{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.playbill .times span{font-family:'Courier New',monospace;font-size:13px;border:1px solid var(--ink);padding:6px 12px}
+.playbill .note{font-style:italic;color:var(--muted);font-size:15px;border-left:3px solid var(--gold);padding-left:14px;margin:0}
+.playbill .stamp{position:absolute;top:18px;right:18px;transform:rotate(8deg);border:2px solid var(--maroon);color:var(--maroon);font-family:'Courier New',monospace;font-size:10px;letter-spacing:.14em;padding:4px 8px;text-transform:uppercase}
+
+.house-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.house-card{background:var(--panel);border:1px solid var(--gold);padding:20px}
+.house-card h3{color:var(--gold);font-size:18px}
+.house-card p{font-size:14.5px;margin:0 0 8px}
+.house-card .num{font-family:'Courier New',monospace;font-size:11px;color:var(--muted)}
+
+.ticket-form{background:var(--cream);color:var(--ink);border:2px solid var(--gold);padding:26px;position:relative}
+.ticket-form:before,.ticket-form:after{content:"";position:absolute;top:50%;width:22px;height:22px;background:var(--maroon);border-radius:50%;transform:translateY(-50%)}
+.ticket-form:before{left:-12px}.ticket-form:after{right:-12px}
+.ticket-form h3{font-size:24px;margin-bottom:4px}
+.ticket-form .tf-sub{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);margin-bottom:18px}
+.tf-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.ticket-form label{display:block;font-family:'Courier New',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+.ticket-form select,.ticket-form input[type=text]{width:100%;padding:9px 10px;border:1px solid var(--ink);background:#fff;color:var(--ink);font-family:'Courier New',monospace;font-size:13px}
+.ticket-form select:focus,.ticket-form input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.seatmap{margin:14px 0 4px;background:var(--maroon);padding:14px;border:1px solid var(--gold)}
+.seatmap .screen{text-align:center;font-family:'Courier New',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--gold);padding-bottom:6px;margin-bottom:10px}
+.seat-row{display:flex;align-items:center;gap:5px;margin-bottom:5px}
+.seat-row .rl{font-family:'Courier New',monospace;font-size:10px;color:var(--gold);width:14px}
+.seat{width:30px;height:26px;border:1px solid var(--muted);background:var(--panel);color:var(--cream);font-family:'Courier New',monospace;font-size:9px;cursor:pointer}
+.seat:hover{border-color:var(--gold);color:var(--gold)}
+.seat.sel{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:700}
+.seat.legend{background:var(--gold);color:var(--ink);cursor:default;border-color:var(--gold)}
+.seat-summary{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-family:'Courier New',monospace;font-size:12px;margin-top:10px}
+.seat-summary .total{color:var(--gold);font-size:16px;font-weight:700}
+.tf-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.tf-note{font-family:'Courier New',monospace;font-size:11px;color:var(--maroon);margin-top:10px;min-height:16px}
+
+.ticket-out{margin-top:22px;background:var(--cream);color:var(--ink);border:2px solid var(--gold);padding:22px;display:none;position:relative}
+.ticket-out.show{display:block}
+.ticket-out:before,.ticket-out:after{content:"";position:absolute;top:50%;width:18px;height:18px;background:var(--maroon);border-radius:50%;transform:translateY(-50%)}
+.ticket-out:before{left:-10px}.ticket-out:after{right:-10px}
+.ticket-out .to-head{display:flex;flex-wrap:wrap;justify-content:space-between;border-bottom:2px dashed var(--ink);padding-bottom:10px;margin-bottom:12px}
+.ticket-out .to-head .l{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--maroon)}
+.ticket-out .to-head .r{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ticket-out h4{font-family:Georgia,serif;font-size:26px;margin:0 0 4px}
+.ticket-out .to-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;font-family:'Courier New',monospace;font-size:11px;margin:12px 0}
+.ticket-out .to-grid .k{color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-size:9px}
+.ticket-out .to-grid .v{color:var(--ink);font-size:14px;margin-top:2px}
+.ticket-out .code{font-family:'Courier New',monospace;font-size:20px;letter-spacing:.14em;color:var(--maroon);border-top:2px dashed var(--ink);padding-top:10px}
+.ticket-out .barcode{height:34px;margin-top:10px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 13px)}
+
+footer{background:var(--ink);border-top:3px double var(--gold);padding:26px;display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:30px}
+footer .brand{color:var(--cream);font-size:19px;margin-bottom:6px}
+footer .colophon{font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.05em;max-width:46ch;line-height:1.8}
+
+@media (max-width:900px){
+  .tf-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .masthead{padding:14px 16px}
+  .brand{font-size:20px}
+  .playbill{padding:20px}
+  .ticket-form{padding:20px}
+  .seat{width:26px;height:24px}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brand">The <em>Reel</em></div>
+  <div class="mast-meta">One film a week, forever · Est. 1974 · 84 seats</div>
+  <nav>
+    <a href="#week">This Week</a>
+    <a href="#archive">The Archive</a>
+    <a href="#house">The House</a>
+    <a href="#tickets">Tickets</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <p class="kicker">The same film, every day, for a week. Then it is gone.</p>
+    <h1>One film. Every day. <em>For a week.</em></h1>
+    <p class="standfirst">The Reel is a cinema that shows one film per week, forever. The same film, every day, for a week. Then it is gone, and the next one is up, and the one after that, and there is no such thing as a revival because everything is a revival.</p>
+    <a class="cta" href="#tickets">Book a seat</a>
+    <a class="cta ghost" href="#archive">Browse the season</a>
+    <div class="meta">
+      <b>14 Projection Lane, Leeds LS1 4DY</b><br>
+      Autumn season 2026 · 8 weeks · 8 films<br>
+      0113 555 0174 · boxoffice@thereel.example
+    </div>
+  </section>
+
+  <section id="week">
+    <h2>The Season — Eight Ticket Stubs</h2>
+    <div class="stub-row" id="stubRow"></div>
+    <div class="playbill" id="playbill"></div>
+  </section>
+
+  <section id="archive">
+    <h2>The Archive — The Week Selector</h2>
+    <p class="small" style="margin-bottom:16px">Every week of the season. Select a week to put it on the playbill. The past weeks are gone; the future weeks are not yet here.</p>
+    <div class="stub-row" id="archiveRow"></div>
+  </section>
+
+  <section id="house">
+    <h2>The House</h2>
+    <div class="house-grid">
+      <div class="house-card">
+        <h3>The Room</h3>
+        <p>84 seats, raked, with a screen that is 9 metres wide and a ceiling that is 4 metres high. The room was built in 1974 and has not been painted since 1998, which is a legal record and a personal one.</p>
+        <p class="num">84 SEATS · 9 M SCREEN · 4 M CEILING</p>
+      </div>
+      <div class="house-card">
+        <h3>The Projector</h3>
+        <p>A 1968 Kinoton 35mm, serviced every Monday by a man called Dennis who charges in biscuits. There is a digital projector too, but it is kept in a cupboard and only brought out for the films that ask for it.</p>
+        <p class="num">KINOTON 35MM · 1968 · DENNIS</p>
+      </div>
+      <div class="house-card">
+        <h3>The Seats</h3>
+        <p>Original 1974 twill, in a pattern that is no longer made. The armrests are worn in the shape of forty years of elbows. We do not re-upholster them. We oil them, and we apologise.</p>
+        <p class="num">1974 TWILL · OILED, NOT RE-UPHOLSTERED</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tickets">
+    <h2>Tickets — Book a Seat</h2>
+    <div class="ticket-form">
+      <h3>Box Office</h3>
+      <div class="tf-sub">The Reel · 14 Projection Lane, Leeds · 0113 555 0174</div>
+      <div class="tf-grid">
+        <div>
+          <label for="bkWeek">Week</label>
+          <select id="bkWeek"></select>
+          <label for="bkDate">Date</label>
+          <select id="bkDate"></select>
+          <label for="bkTime">Showtime</label>
+          <select id="bkTime"></select>
+        </div>
+        <div>
+          <label for="bkName">Name on the ticket</label>
+          <input type="text" id="bkName" placeholder="Nellie Kowalski">
+          <label>Seats — £9 each</label>
+          <div class="seatmap">
+            <div class="screen">Screen</div>
+            <div id="seatRows"></div>
+            <div class="seat-summary">
+              <span>Selected: <b id="seatCount">0</b></span>
+              <span>Total: <span class="total" id="seatTotal">£0</span></span>
+              <button class="cta ghost" id="clearSeats" type="button" style="padding:5px 10px;font-size:10px;margin:0">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tf-actions">
+        <button class="cta" id="bookBtn" type="button">Print the ticket</button>
+        <button class="cta ghost" id="resetBtn" type="button">Reset the form</button>
+      </div>
+      <div class="tf-note" id="tfNote"></div>
+    </div>
+    <div class="ticket-out" id="ticketOut"></div>
+  </section>
+</div>
+
+<footer>
+  <div>
+    <div class="brand">The <em>Reel</em></div>
+    <div>14 Projection Lane, Leeds LS1 4DY · 0113 555 0174</div>
+    <div>Box office 12:00–23:00 · One film a week, forever</div>
+  </div>
+  <div class="colophon">
+    Set in Georgia and Courier New. Tickets printed on the house machine, 1974.
+    © 1974–2026 The Reel, Leeds. All films reserved, one week at a time.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var WEEKS=[
+    {n:1,title:'The Third Man',dir:'Carol Reed',year:1949,country:'UK',runtime:'104 min',dates:'2–8 Oct 2026',times:['14:00','17:30','21:00'],
+     plot:'A pulp writer arrives in post-war Vienna to find his friend dead, and the city is a zither away from being a maze. Every street is a corner, every corner is a lie, and the Ferris wheel is the only thing that tells the truth.',
+     note:'Shown on 35mm. The zither is not a score; it is a location.'},
+    {n:2,title:'Tokyo Story',dir:'Yasujirō Ozu',year:1953,country:'Japan',runtime:'136 min',dates:'9–15 Oct 2026',times:['13:30','17:00','20:30'],
+     plot:'An elderly couple travel from Onomichi to Tokyo to visit their grown children, and the children are too busy to be visited. The film is quiet, the camera is still, and the ending is the quietest thing ever put on film.',
+     note:'Shown on 35mm. The tea is not included, but the silence is.'},
+    {n:3,title:'The Passion of Joan of Arc',dir:'Carl Theodor Dreyer',year:1928,country:'France',runtime:'82 min',dates:'16–22 Oct 2026',times:['15:00','18:00','21:30'],
+     plot:'A face, a trial, and a cut. Dreyer filmed Falconetti’s face for eighty-two minutes and called it a film, and he was right. There is no music, no establishing shot, and no mercy.',
+     note:'Shown on 35mm with a live score. The score is a cello and a breath.'},
+    {n:4,title:'Play Time',dir:'Jacques Tati',year:1967,country:'France / Italy',runtime:'124 min',dates:'23–29 Oct 2026',times:['14:00','17:30','21:00'],
+     plot:'Monsieur Hulot wanders through a glass-and-steel Paris that has forgotten the shape of a person. The film is a series of windows, and the windows are all looking at us.',
+     note:'Shown on 70mm, which is the only way Tati asked for it.'},
+    {n:5,title:'The Night of the Hunter',dir:'Charles Laughton',year:1955,country:'USA',runtime:'92 min',dates:'30 Oct – 5 Nov 2026',times:['13:00','16:30','20:00'],
+     plot:'A preacher with LOVE and HATE tattooed on his knuckles marries a widow for the money her husband hid, and the children know where it is. It is a fairy tale, a thriller, and a lullaby, in that order.',
+     note:'Shown on 35mm. The shadow puppets are not a special effect.'},
+    {n:6,title:'In the Mood for Love',dir:'Wong Kar-wai',year:2000,country:'Hong Kong',runtime:'98 min',dates:'6–12 Nov 2026',times:['14:30','18:00','21:30'],
+     plot:'Two neighbours suspect their spouses of an affair and begin to rehearse the conversation they will never have. The film is red, and slow, and the rain never quite falls.',
+     note:'Shown on 35mm. The corridor is 20 feet long and it is the whole film.'},
+    {n:7,title:'The Spirit of the Beehive',dir:'Víctor Erice',year:1973,country:'Spain',runtime:'98 min',dates:'13–19 Nov 2026',times:['15:00','18:30','22:00'],
+     plot:'A girl in a village in 1940 sees Frankenstein and decides the monster is real, and that he is waiting for her in the house on the hill. The film is a child’s drawing of a country that has forgotten how to draw.',
+     note:'Shown on 35mm. The bees are real, and they are not in the film.'},
+    {n:8,title:'The Red Shoes',dir:'Powell & Pressburger',year:1948,country:'UK',runtime:'135 min',dates:'20–26 Nov 2026',times:['13:00','16:30','20:00'],
+     plot:'A dancer wants two things that cannot be had at the same time, and the film is the shape of that wanting. The ballet is seventeen minutes long and it is the best seventeen minutes in cinema.',
+     note:'Shown on 35mm. The shoes are red, and they are not a metaphor.'}
+  ];
+  var DOW=['Fri','Sat','Sun','Mon','Tue','Wed','Thu'];
+  var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var STARTS=[[2,9],[9,9],[16,9],[23,9],[30,9],[6,10],[13,10],[20,10]];
+  function weekDates(i){
+    var out=[],d=STARTS[i][0],m=STARTS[i][1];
+    var dim=[31,28,31,30,31,30,31,31,30,31,30,31];
+    for(var k=0;k<7;k++){
+      out.push(DOW[k]+' '+d+' '+MONTHS[m]);
+      d++;
+      if(d>dim[m]){d=1;m++;}
+    }
+    return out;
+  }
+  var selected=0;
+
+  function stubHTML(w,i){
+    return '<span class="wn">Week '+w.n+'</span>'+
+      '<div class="st">'+w.title+'</div>'+
+      '<div class="sd">'+w.dates+'</div>'+
+      '<div class="perf"></div>'+
+      '<div class="sf">THE REEL · £9</div>';
+  }
+
+  var stubRow=document.getElementById('stubRow');
+  var archiveRow=document.getElementById('archiveRow');
+  var playbill=document.getElementById('playbill');
+
+  WEEKS.forEach(function(w,i){
+    var b=document.createElement('button');
+    b.type='button';b.className='stub';b.innerHTML=stubHTML(w,i);
+    b.addEventListener('click',function(){select(i);});
+    stubRow.appendChild(b);
+    var c=document.createElement('button');
+    c.type='button';c.className='stub';c.innerHTML=stubHTML(w,i);
+    c.addEventListener('click',function(){select(i);document.getElementById('week').scrollIntoView({behavior:'smooth',block:'start'});});
+    archiveRow.appendChild(c);
+  });
+
+  function select(i){
+    selected=i;
+    var w=WEEKS[i];
+    var a=stubRow.querySelectorAll('.stub'),b=archiveRow.querySelectorAll('.stub');
+    for(var k=0;k<a.length;k++){a[k].classList.toggle('active',k===i);b[k].classList.toggle('active',k===i);}
+    playbill.innerHTML=
+      '<div class="pb-top"><span class="l">The Reel · Playbill</span><span class="r">Week '+w.n+' of 8 · '+w.dates+'</span></div>'+
+      '<h3>'+w.title+'</h3>'+
+      '<div class="dir">Directed by '+w.dir+' · '+w.year+' · '+w.country+' · '+w.runtime+'</div>'+
+      '<p class="plot">'+w.plot+'</p>'+
+      '<div class="times">'+w.times.map(function(t){return '<span>'+t+'</span>';}).join('')+'<span>Every day this week</span></div>'+
+      '<p class="note">'+w.note+'</p>'+
+      '<div class="stamp">Now Showing</div>';
+    var ws=document.getElementById('bkWeek');
+    ws.value=String(i);
+    fillDates(i);
+    fillTimes(i);
+  }
+
+  var bkWeek=document.getElementById('bkWeek');
+  var bkDate=document.getElementById('bkDate');
+  var bkTime=document.getElementById('bkTime');
+  WEEKS.forEach(function(w,i){
+    var o=document.createElement('option');
+    o.value=String(i);o.textContent='Week '+w.n+' — '+w.title;
+    bkWeek.appendChild(o);
+  });
+  function fillDates(i){
+    bkDate.innerHTML='';
+    weekDates(i).forEach(function(d,k){
+      var o=document.createElement('option');
+      o.value=String(k);o.textContent=d;
+      bkDate.appendChild(o);
+    });
+  }
+  function fillTimes(i){
+    bkTime.innerHTML='';
+    WEEKS[i].times.forEach(function(t,k){
+      var o=document.createElement('option');
+      o.value=String(k);o.textContent=t;
+      bkTime.appendChild(o);
+    });
+  }
+  bkWeek.addEventListener('change',function(){var i=parseInt(this.value,10);select(i);});
+
+  var seatRows=document.getElementById('seatRows');
+  var seatCount=document.getElementById('seatCount');
+  var seatTotal=document.getElementById('seatTotal');
+  var ROWS=['A','B','C','D'];
+  var seats=[];
+  ROWS.forEach(function(r){
+    var row=document.createElement('div');
+    row.className='seat-row';
+    row.innerHTML='<span class="rl">'+r+'</span>';
+    for(var s=1;s<=6;s++){
+      (function(r,s){
+        var b=document.createElement('button');
+        b.type='button';b.className='seat';b.textContent=r+s;
+        b.addEventListener('click',function(){
+          b.classList.toggle('sel');
+          updateSeats();
+        });
+        row.appendChild(b);
+        seats.push(b);
+      })(r,s);
+    }
+    seatRows.appendChild(row);
+  });
+  function updateSeats(){
+    var sel=seatRows.querySelectorAll('.seat.sel');
+    seatCount.textContent=sel.length;
+    seatTotal.textContent='£'+(sel.length*9);
+  }
+  document.getElementById('clearSeats').addEventListener('click',function(){
+    for(var i=0;i<seats.length;i++){seats[i].classList.remove('sel');}
+    updateSeats();
+  });
+
+  document.getElementById('bookBtn').addEventListener('click',function(){
+    var note=document.getElementById('tfNote');
+    var out=document.getElementById('ticketOut');
+    var name=document.getElementById('bkName').value.trim();
+    var sel=seatRows.querySelectorAll('.seat.sel');
+    if(!name){note.textContent='A name on the ticket, please. The usher checks at the door.';return;}
+    if(sel.length===0){note.textContent='Select at least one seat. The seat map is on the right.';return;}
+    note.textContent='';
+    var wi=parseInt(bkWeek.value,10);
+    var w=WEEKS[wi];
+    var dt=weekDates(wi)[parseInt(bkDate.value,10)];
+    var tm=w.times[parseInt(bkTime.value,10)];
+    var seatList=[];
+    for(var i=0;i<sel.length;i++){seatList.push(sel[i].textContent);}
+    var code='R-2026-'+String(1000+Math.floor(Math.random()*9000))+'-'+String(Math.floor(Math.random()*65536)).toString(16).toUpperCase().padStart(4,'0');
+    out.innerHTML=
+      '<div class="to-head"><span class="l">The Reel · Admission</span><span class="r">'+w.dates+'</span></div>'+
+      '<h4>'+w.title+'</h4>'+
+      '<div class="dir" style="font-family:Courier New,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--maroon)">'+w.dir+' · '+w.year+' · '+w.runtime+'</div>'+
+      '<div class="to-grid">'+
+        '<div><div class="k">Name</div><div class="v">'+name.replace(/</g,'&lt;')+'</div></div>'+
+        '<div><div class="k">Date</div><div class="v">'+dt+'</div></div>'+
+        '<div><div class="k">Showtime</div><div class="v">'+tm+'</div></div>'+
+        '<div><div class="k">Seats</div><div class="v">'+seatList.join(', ')+'</div></div>'+
+        '<div><div class="k">Total</div><div class="v">£'+(sel.length*9)+'</div></div>'+
+      '</div>'+
+      '<div class="code">'+code+'</div>'+
+      '<div class="barcode"></div>';
+    out.classList.add('show');
+    out.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  document.getElementById('resetBtn').addEventListener('click',function(){
+    document.getElementById('bkName').value='';
+    for(var i=0;i<seats.length;i++){seats[i].classList.remove('sel');}
+    updateSeats();
+    document.getElementById('ticketOut').classList.remove('show');
+    document.getElementById('tfNote').textContent='';
+    select(0);
+  });
+
+  select(0);
+  updateSeats();
+})();
+</script>
+</body>
+</html>

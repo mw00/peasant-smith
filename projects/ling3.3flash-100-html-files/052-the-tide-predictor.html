@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Tide Predictor — Harmonic Forecasts for Harbor Pilots</title>
+<style>
+:root{--paper:#f0e9d8;--panel:#e6ddc8;--ink:#1a1a1a;--muted:#6e7b85;--sea:#2d3e4a;--red:#c1443c;--line:#cfc4a6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.6}
+.mono{font-family:'Courier New',Courier,monospace}
+a{color:var(--sea)}
+.masthead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:3px double var(--ink);background:var(--paper);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;background:var(--sea);color:var(--paper);flex:none}
+.brand h1{font-size:20px;line-height:1.1}
+.brand .tagline{font-size:11px;color:var(--muted);font-family:'Courier New',monospace;letter-spacing:.04em}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{font-family:'Courier New',monospace;font-size:12px;text-decoration:none;padding:6px 9px;border:1px solid transparent;color:var(--ink)}
+nav a:hover{border-color:var(--ink);background:var(--panel)}
+.hero{padding:0;max-width:1180px;margin:0 auto}
+.hero .hero-copy{padding:38px 20px 0}
+.hero .rule{width:64px;height:4px;background:var(--red);margin:0 0 16px}
+.hero h2{font-size:clamp(28px,4.6vw,46px);line-height:1.08;margin-bottom:14px;max-width:18ch}
+.hero p{color:#333;max-width:56ch;margin-bottom:18px}
+.cta{display:inline-block;font-family:'Courier New',monospace;font-size:13px;font-weight:bold;background:var(--sea);color:var(--paper);padding:12px 18px;text-decoration:none;border:2px solid var(--sea)}
+.cta:hover{background:var(--paper);color:var(--sea)}
+.hero svg{width:100%;height:auto;display:block;margin-top:8px}
+section{max-width:1180px;margin:0 auto;padding:36px 20px;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.sec-num{font-family:'Courier New',monospace;color:var(--red);font-size:13px;font-weight:bold}
+section h3{font-size:25px}
+section .sub{color:var(--muted);font-size:14px;margin-bottom:20px;max-width:74ch}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--panel);border:1.5px solid var(--ink);padding:14px;margin-bottom:16px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select{font-family:'Courier New',monospace;font-size:13px;padding:8px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink)}
+.field input:focus,.field select:focus{outline:2px solid var(--sea);outline-offset:1px}
+.btn{font-family:'Courier New',monospace;font-size:13px;font-weight:bold;padding:9px 14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.chartwrap{border:1.5px solid var(--ink);background:#f8f3e3;padding:8px}
+.chartwrap svg{width:100%;height:auto;display:block}
+.readouts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.readout{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--sea);padding:12px}
+.readout .k{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.readout .v{font-family:'Courier New',monospace;font-size:20px;font-weight:bold;margin-top:4px}
+.readout .s{font-size:12px;color:var(--muted);margin-top:2px}
+.readout.warn{border-top-color:var(--red)}
+.readout.warn .v{color:var(--red)}
+.tablewrap{overflow-x:auto;border:1.5px solid var(--ink);background:#f8f3e3;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-size:13px}
+thead th{background:var(--ink);color:var(--paper);text-align:left;padding:8px 10px;font-size:11px;letter-spacing:.08em}
+tbody td{padding:7px 10px;border-bottom:1px solid #e0d7bd}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--panel)}
+tbody tr.sel{background:#dce4e0;box-shadow:inset 3px 0 0 var(--sea)}
+td.num,th.num{text-align:right;white-space:nowrap}
+.method{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start}
+.formula{background:var(--ink);color:var(--paper);font-family:'Courier New',monospace;font-size:13px;padding:16px;line-height:1.9;white-space:pre-wrap}
+.formula b{color:#e8c987}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.person{background:var(--panel);border:1px solid var(--line);padding:16px;border-left:4px solid var(--sea)}
+.person h4{font-size:16px}
+.person .role{font-family:'Courier New',monospace;font-size:11px;color:var(--red);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.person p{font-size:14px;color:#333}
+footer{border-top:3px double var(--ink);margin-top:40px;padding:24px 20px 40px;max-width:1180px;margin-left:auto;margin-right:auto;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer .colophon{font-family:'Courier New',monospace;font-size:11px}
+@media (max-width:900px){.method{grid-template-columns:1fr}.team{grid-template-columns:1fr}.readouts{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){table{font-size:11px}thead th,tbody td{padding:5px 6px}section{padding:28px 14px}.hero .hero-copy{padding:28px 14px 0}.readouts{grid-template-columns:1fr 1fr;gap:8px}.readout .v{font-size:16px}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brand">
+    <div class="brand-mark">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16 Q6 10 12 16 T22 16" fill="none" stroke="#f0e9d8" stroke-width="2"/><path d="M2 20 Q6 14 12 20 T22 20" fill="none" stroke="#c1443c" stroke-width="2"/></svg>
+    </div>
+    <div>
+      <h1>The Tide Predictor</h1>
+      <div class="tagline">Harmonic forecasts for harbor pilots · Est. 1962</div>
+    </div>
+  </div>
+  <nav>
+    <a href="#predictor">The Predictor</a>
+    <a href="#stations">The Stations</a>
+    <a href="#method">The Method</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-copy">
+    <div class="rule"></div>
+    <h2>Read the water before it moves.</h2>
+    <p>Eight stations, four constituents, one honest curve. Enter a date and a station; the predictor draws the day, marks the high and low waters, shades the slack, and keeps a red finger on the now.</p>
+    <a class="cta" href="#predictor">Predict a day</a>
+  </div>
+  <svg viewBox="0 0 1000 420" role="img" aria-label="A tide curve over a harbor silhouette">
+    <rect x="0" y="0" width="1000" height="420" fill="#f0e9d8"/>
+    <circle cx="820" cy="80" r="34" fill="#e6ddc8" stroke="#1a1a1a" stroke-width="2"/>
+    <g stroke="#cfc4a6" stroke-width="1">
+      <line x1="40" y1="120" x2="960" y2="120"/><line x1="40" y1="180" x2="960" y2="180"/>
+      <line x1="40" y1="240" x2="960" y2="240"/><line x1="40" y1="300" x2="960" y2="300"/>
+    </g>
+    <path d="M40 250 C 140 120, 220 120, 320 250 S 500 380, 600 250 S 780 120, 880 250 L 960 300 L 960 420 L 40 420 Z" fill="#2d3e4a" opacity="0.14"/>
+    <path d="M40 250 C 140 120, 220 120, 320 250 S 500 380, 600 250 S 780 120, 880 250 L 960 300" fill="none" stroke="#2d3e4a" stroke-width="4"/>
+    <g fill="#1a1a1a">
+      <rect x="60" y="330" width="200" height="14"/>
+      <rect x="80" y="300" width="10" height="30"/><rect x="140" y="300" width="10" height="30"/><rect x="200" y="300" width="10" height="30"/>
+      <rect x="252" y="270" width="26" height="60"/>
+      <path d="M252 270 L265 246 L278 270 Z"/>
+      <circle cx="265" cy="258" r="4" fill="#c1443c"/>
+      <path d="M640 344 L660 320 L760 320 L780 344 Z"/>
+      <rect x="700" y="270" width="6" height="50"/>
+      <path d="M706 272 L740 300 L706 300 Z"/>
+      <rect x="860" y="316" width="60" height="28"/>
+      <path d="M860 316 L890 296 L920 316 Z"/>
+    </g>
+    <g font-family="Courier New, monospace" font-size="13" fill="#1a1a1a">
+      <text x="46" y="112">HW 06:12 · 5.9 m</text>
+      <text x="470" y="392">LW 12:34 · 2.1 m</text>
+      <text x="800" y="112">HW 18:47 · 5.6 m</text>
+    </g>
+    <g stroke="#c1443c" stroke-width="2" stroke-dasharray="6 4">
+      <line x1="560" y1="60" x2="560" y2="330"/>
+    </g>
+    <text x="568" y="76" font-family="Courier New, monospace" font-size="13" fill="#c1443c">NOW 14:32 · 3.4 m</text>
+  </svg>
+</div>
+
+<section id="predictor">
+  <div class="sec-head"><span class="sec-num">01</span><h3>The Predictor</h3></div>
+  <p class="sub">Pick a station and a date. The curve is computed from the station's harmonic constants — M2 and K1 — sampled every five minutes. High and low waters are marked; slack windows are shaded where the rate falls under 0.15 m/h.</p>
+  <div class="controls">
+    <div class="field"><label for="stationSel">Station</label><select id="stationSel"></select></div>
+    <div class="field"><label for="dateIn">Date</label><input type="date" id="dateIn"></div>
+    <button class="btn" id="todayBtn">Today</button>
+    <div class="mono" id="predMeta" style="font-size:12px;color:var(--muted);flex:1;min-width:200px;text-align:right"></div>
+  </div>
+  <div class="chartwrap" id="chart"></div>
+  <div class="readouts">
+    <div class="readout"><div class="k">High water</div><div class="v" id="roHW">—</div><div class="s" id="roHWs">—</div></div>
+    <div class="readout"><div class="k">Low water</div><div class="v" id="roLW">—</div><div class="s" id="roLWs">—</div></div>
+    <div class="readout"><div class="k">Range</div><div class="v" id="roRange">—</div><div class="s">max − min, meters</div></div>
+    <div class="readout" id="roNowCard"><div class="k">Now</div><div class="v" id="roNow">—</div><div class="s" id="roNowS">—</div></div>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Event</th><th class="num">Time</th><th class="num">Height</th><th class="num">Interval</th><th>Slack window</th></tr></thead>
+      <tbody id="extremaBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="stations">
+  <div class="sec-head"><span class="sec-num">02</span><h3>The Stations</h3></div>
+  <p class="sub">Eight stations on the estuary, each with its own harmonic constants. Click a row to predict from it. MSL is mean sea level; M2 is the principal lunar semidiurnal constituent; K1 is the lunisolar diurnal.</p>
+  <div class="tablewrap" style="margin-top:0">
+    <table>
+      <thead><tr><th>Station</th><th class="num">MSL</th><th class="num">M2</th><th class="num">K1</th><th class="num">M2 phase</th><th class="num">Range</th><th>Note</th></tr></thead>
+      <tbody id="stationBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="method">
+  <div class="sec-head"><span class="sec-num">03</span><h3>The Method</h3></div>
+  <p class="sub">Tides are a sum of rotating vectors. Each constituent is a cosine with an amplitude, a speed and a phase; the water height is their sum. We keep it to two constituents and call the rest weather.</p>
+  <div class="method">
+    <div>
+      <p style="margin-bottom:14px">The height at any hour is the mean sea level plus the M2 cosine, which completes a cycle every 12.4206 hours, plus the K1 cosine at 23.9345 hours. The phases are set so the first high water of the day lands where the tide tables say it should.</p>
+      <p style="margin-bottom:14px">High and low waters are found by scanning the curve for turning points. Slack is where the rate of change drops below 0.15 m/h — the window when a pilot can turn a vessel without steerage way. The now-marker is drawn only when the selected date is today.</p>
+      <p>Ranges below two meters are neaps; above five, springs. The Bar and the Stone dry at low water springs, and the ferry at Port St. Mary will not sail on a falling tide after dark. These are not forecasts — they are agreements.</p>
+    </div>
+    <div class="formula">h(t) = MSL
+       + M2 · cos( 2π (t − φ₂) / 12.4206 )
+       + K1 · cos( 2π (t − φ₁) / 23.9345 )
+
+φ₂, φ₁  — phases, hours from midnight
+M2      — principal lunar, 12.4206 h
+K1      — lunisolar diurnal, 23.9345 h</div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="sec-head"><span class="sec-num">04</span><h3>About</h3></div>
+  <p class="sub">Three people, one rowboat, and a theodolite that outlived two harbormasters.</p>
+  <div class="team">
+    <div class="person"><div class="role">Harbormaster</div><h4>D. Calloway</h4><p>Thirty-one years on the Bar. Reads the water by the color of the foam on the cut. Signs every prediction that leaves this office.</p></div>
+    <div class="person"><div class="role">Predictions</div><h4>M. Okafor</h4><p>Ex-met-office, joined 2011. Keeps the constants honest and the phase arrows pointing the right way. Allergic to round numbers.</p></div>
+    <div class="person"><div class="role">Soundings</div><h4>R. Dunlop</h4><p>Boat owner, chart corrector, and the reason the drying banks are marked in red. Leads the annual survey of the Stone.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <strong>The Tide Predictor</strong> · Old Signal House, 2 Quay Head, Whitstable CT5 1AB<br>
+    Office hours Mon–Fri 08:00–16:00 · Predictor desk: 01227 555 014
+  </div>
+  <div class="colophon">Set in Courier New and Georgia · Curves computed in your browser · © 2026 The Tide Predictor</div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var STATIONS=[
+ {name:'Harwich Bar',msl:4.2,m2:1.9,ph2:3.17,k1:0.32,ph1:1.4,note:'Bar crossing at HW+2'},
+ {name:'Whitstable Stairs',msl:3.8,m2:1.6,ph2:4.42,k1:0.28,ph1:2.1,note:'Slack lasts 40 min'},
+ {name:'Maldon Stone',msl:4.0,m2:1.75,ph2:2.92,k1:0.30,ph1:0.9,note:'Drying bank — mind the stone'},
+ {name:'Burnham Reach',msl:3.6,m2:1.5,ph2:5.17,k1:0.26,ph1:3.0,note:'Ferry berth, no anchoring'},
+ {name:'Port St. Mary',msl:5.1,m2:2.1,ph2:1.67,k1:0.35,ph1:1.8,note:'Spring range to 9 m'},
+ {name:'Glasson Dock',msl:6.4,m2:3.2,ph2:0.33,k1:0.42,ph1:2.6,note:'Spring tides to 10 m'},
+ {name:'Fishguard Harbour',msl:5.8,m2:2.9,ph2:6.08,k1:0.38,ph1:0.5,note:'Swelly at HW'},
+ {name:'Holyhead Breakwater',msl:5.5,m2:2.7,ph2:4.83,k1:0.36,ph1:2.9,note:'Racing at HW−1'}
+];
+var state={idx:0,date:''};
+function $(id){return document.getElementById(id);}
+function pad(n){return String(n).padStart(2,'0');}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function fmtT(t){var h=Math.floor(t),m=Math.round((t-h)*60);if(m===60){h++;m=0;}return pad(h)+':'+pad(m);}
+function heightAt(st,t){return st.msl+st.m2*Math.cos(2*Math.PI*(t-st.ph2)/12.4206)+st.k1*Math.cos(2*Math.PI*(t-st.ph1)/23.9345);}
+function computeDay(st){
+  var pts=[];for(var t=0;t<=24.0001;t+=1/12){pts.push({t:t,h:heightAt(st,t)});}
+  var ex=[];
+  for(var i=1;i<pts.length-1;i++){
+    if(pts[i].h>pts[i-1].h&&pts[i].h>=pts[i+1].h)ex.push({t:pts[i].t,h:pts[i].h,type:'HW'});
+    if(pts[i].h<pts[i-1].h&&pts[i].h<=pts[i+1].h)ex.push({t:pts[i].t,h:pts[i].h,type:'LW'});
+  }
+  var slack=[];var cur=null;
+  for(var j=1;j<pts.length-1;j++){
+    var rate=(pts[j+1].h-pts[j-1].h)/(2/12);
+    if(Math.abs(rate)<0.15){if(!cur)cur={a:pts[j].t,b:pts[j].t};else cur.b=pts[j].t;}
+    else if(cur){slack.push(cur);cur=null;}
+  }
+  if(cur)slack.push(cur);
+  var mn=Infinity,mx=-Infinity;pts.forEach(function(p){if(p.h<mn)mn=p.h;if(p.h>mx)mx=p.h;});
+  return {pts:pts,ex:ex,slack:slack,min:mn,max:mx,range:mx-mn};
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function renderChart(){
+  var st=STATIONS[state.idx],day=computeDay(st);
+  var W=1000,H=430,L=58,R=22,T=34,B=64;
+  var pw=W-L-R,ph=H-T-B;
+  var lo=Math.floor((day.min-0.4)*2)/2,hi=Math.ceil((day.max+0.4)*2)/2;
+  function X(t){return L+t/24*pw;}
+  function Y(h){return T+(hi-h)/(hi-lo)*ph;}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Tide curve for '+esc(st.name)+'">';
+  s+='<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#f8f3e3"/>';
+  var h;
+  for(h=0;h<=24;h++){
+    var gx=X(h);
+    s+='<line x1="'+gx+'" y1="'+T+'" x2="'+gx+'" y2="'+(T+ph)+'" stroke="'+(h%6===0?'#cfc4a6':'#e8e0cc')+'" stroke-width="1"/>';
+    if(h%3===0){s+='<text x="'+gx+'" y="'+(T+ph+22)+'" text-anchor="middle" font-family="Courier New, monospace" font-size="12" fill="#6e7b85">'+pad(h)+':00</text>';}
+  }
+  var v;
+  for(v=lo;v<=hi+0.001;v+=1){
+    var gy=Y(v);
+    s+='<line x1="'+L+'" y1="'+gy+'" x2="'+(W-R)+'" y2="'+gy+'" stroke="#e0d7bd" stroke-width="1"/>';
+    s+='<text x="'+(L-8)+'" y="'+(gy+4)+'" text-anchor="end" font-family="Courier New, monospace" font-size="12" fill="#6e7b85">'+v.toFixed(1)+'</text>';
+  }
+  s+='<text x="'+(L-44)+'" y="'+(T-12)+'" font-family="Courier New, monospace" font-size="11" fill="#6e7b85">m</text>';
+  var line='M'+X(0)+' '+Y(day.pts[0].h);
+  for(var i=1;i<day.pts.length;i++){line+=' L'+X(day.pts[i].t).toFixed(1)+' '+Y(day.pts[i].h).toFixed(1);}
+  s+='<path d="'+line+' L'+X(24)+' '+(T+ph)+' L'+X(0)+' '+(T+ph)+' Z" fill="#2d3e4a" opacity="0.10"/>';
+  s+='<path d="'+line+'" fill="none" stroke="#2d3e4a" stroke-width="3"/>';
+  day.slack.forEach(function(w){
+    s+='<rect x="'+X(w.a)+'" y="'+T+'" width="'+Math.max(2,X(w.b)-X(w.a))+'" height="'+ph+'" fill="#c98a2d" opacity="0.16"/>';
+  });
+  var now=new Date(),isToday=state.date===todayStr();
+  if(isToday){
+    var nt=(now.getHours()+now.getMinutes()/60+now.getSeconds()/3600);
+    var nh=heightAt(st,nt);
+    s+='<line x1="'+X(nt)+'" y1="'+T+'" x2="'+X(nt)+'" y2="'+(T+ph)+'" stroke="#c1443c" stroke-width="2" stroke-dasharray="6 4"/>';
+    s+='<circle cx="'+X(nt)+'" cy="'+Y(nh)+'" r="5" fill="#c1443c"/>';
+    s+='<text x="'+(X(nt)+8)+'" y="'+(T+16)+'" font-family="Courier New, monospace" font-size="12" fill="#c1443c" font-weight="bold">NOW '+fmtT(nt)+' · '+nh.toFixed(2)+' m</text>';
+  }
+  day.ex.forEach(function(e,idx){
+    var ex=X(e.t),ey=Y(e.h);
+    s+='<circle cx="'+ex+'" cy="'+ey+'" r="5" fill="'+(e.type==='HW'?'#2d3e4a':'#c1443c')+'" stroke="#f8f3e3" stroke-width="2"/>';
+    var anchor='middle',tx=ex,ty=e.type==='HW'?ey-12:ey+22;
+    if(idx===0){anchor='start';tx=ex+8;}
+    if(idx===day.ex.length-1){anchor='end';tx=ex-8;}
+    s+='<text x="'+tx+'" y="'+ty+'" text-anchor="'+anchor+'" font-family="Courier New, monospace" font-size="12" font-weight="bold" fill="#1a1a1a">'+e.type+' '+fmtT(e.t)+' · '+e.h.toFixed(2)+'</text>';
+  });
+  s+='<line x1="'+L+'" y1="'+(T+ph)+'" x2="'+(W-R)+'" y2="'+(T+ph)+'" stroke="#1a1a1a" stroke-width="2"/>';
+  s+='<line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(T+ph)+'" stroke="#1a1a1a" stroke-width="2"/>';
+  s+='</svg>';
+  $('chart').innerHTML=s;
+  var hw=day.ex.filter(function(e){return e.type==='HW';}),lw=day.ex.filter(function(e){return e.type==='LW';});
+  $('roHW').textContent=hw.length?fmtT(hw[0].t):'—';
+  $('roHWs').textContent=hw.length?hw[0].h.toFixed(2)+' m above chart datum':'no high water';
+  $('roLW').textContent=lw.length?fmtT(lw[0].t):'—';
+  $('roLWs').textContent=lw.length?lw[0].h.toFixed(2)+' m above chart datum':'no low water';
+  $('roRange').textContent=day.range.toFixed(2)+' m';
+  if(isToday){
+    var nt2=(now.getHours()+now.getMinutes()/60+now.getSeconds()/3600);
+    $('roNow').textContent=heightAt(st,nt2).toFixed(2)+' m';
+    $('roNowS').textContent='at '+fmtT(nt2)+' · '+st.name;
+    $('roNowCard').className='readout';
+  } else {
+    $('roNow').textContent='—';
+    $('roNowS').textContent='marker draws only on today';
+    $('roNowCard').className='readout warn';
+  }
+  var html='';
+  day.ex.forEach(function(e,i){
+    var prev=day.ex[i-1];
+    var gap=prev?((e.t-prev.t).toFixed(2)+' h'):'—';
+    var sw='';
+    for(var k=0;k<day.slack.length;k++){
+      if(day.slack[k].a<=e.t&&e.t<=day.slack[k].b+0.25){sw=fmtT(day.slack[k].a)+'–'+fmtT(day.slack[k].b);break;}
+    }
+    html+='<tr><td>'+e.type+'</td><td class="num">'+fmtT(e.t)+'</td><td class="num">'+e.h.toFixed(2)+' m</td><td class="num">'+gap+'</td><td>'+(sw||'—')+'</td></tr>';
+  });
+  if(!day.ex.length)html='<tr><td colspan="5">No turning points — a flat day, which is itself a forecast.</td></tr>';
+  $('extremaBody').innerHTML=html;
+  $('predMeta').textContent=st.name+' · '+state.date+' · MSL '+st.msl.toFixed(1)+' · M2 '+st.m2.toFixed(2)+' · K1 '+st.k1.toFixed(2);
+}
+function renderStations(){
+  var html='';
+  STATIONS.forEach(function(st,i){
+    var rng=(st.m2*2+st.k1).toFixed(1);
+    html+='<tr data-i="'+i+'" class="'+(i===state.idx?'sel':'')+'"><td><b>'+esc(st.name)+'</b></td><td class="num">'+st.msl.toFixed(1)+'</td><td class="num">'+st.m2.toFixed(2)+'</td><td class="num">'+st.k1.toFixed(2)+'</td><td class="num">'+fmtT(st.ph2)+'</td><td class="num">'+rng+' m</td><td>'+esc(st.note)+'</td></tr>';
+  });
+  $('stationBody').innerHTML=html;
+  var trs=$('stationBody').querySelectorAll('tr');
+  trs.forEach(function(tr){tr.addEventListener('click',function(){state.idx=parseInt(tr.getAttribute('data-i'),10);$('stationSel').value=state.idx;renderStations();renderChart();});});
+}
+function init(){
+  var sel=$('stationSel');
+  STATIONS.forEach(function(st,i){var o=document.createElement('option');o.value=i;o.textContent=st.name;sel.appendChild(o);});
+  sel.addEventListener('change',function(){state.idx=parseInt(sel.value,10);renderStations();renderChart();});
+  $('dateIn').value=todayStr();state.date=todayStr();
+  $('dateIn').addEventListener('change',function(){state.date=$('dateIn').value||todayStr();renderChart();});
+  $('todayBtn').addEventListener('click',function(){$('dateIn').value=todayStr();state.date=todayStr();renderChart();});
+  renderStations();renderChart();
+}
+init();
+})();
+</script>
+</body>
+</html>

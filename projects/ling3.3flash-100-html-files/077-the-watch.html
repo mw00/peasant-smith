@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Watch — Cape Cleft Penguin Monitoring Station</title>
+<style>
+:root{--base:#dce8f0;--panel:#c8d8e4;--ink:#1a1a1a;--muted:#6e8a96;--accent:#e25822;--accent2:#141414;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--base);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55;overflow-x:hidden;}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px;}
+.mono{font-family:'Courier New',Courier,monospace;}
+.masthead{border-bottom:4px solid var(--accent2);}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;padding-top:14px;padding-bottom:12px;}
+.brand{font-weight:bold;font-size:1.3rem;letter-spacing:.1em;text-transform:uppercase;}
+.brand em{color:var(--accent);font-style:normal;}
+nav{display:flex;flex-wrap:wrap;gap:14px;margin-left:auto;font-family:'Courier New',Courier,monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;}
+nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:1px;}
+nav a:hover{border-bottom-color:var(--accent);color:var(--accent);}
+.hero{padding:38px 0 32px;border-bottom:2px solid var(--ink);}
+h1{font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.12;}
+h1 .orange{color:var(--accent);}
+.lede{margin-top:14px;font-size:1.02rem;max-width:58ch;color:#33302c;}
+.heroArt svg{width:100%;height:auto;display:block;border:2px solid var(--ink);margin-top:22px;}
+section{padding:42px 0;border-bottom:1px solid #b8ccd8;}
+.secHead{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;border-bottom:2px solid var(--ink);padding-bottom:10px;}
+.secHead h2{font-size:1.45rem;}
+.secHead .num{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--accent);letter-spacing:.1em;}
+.secHead .tag{margin-left:auto;font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start;}
+.colonyGrid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;border:2px solid var(--ink);background:var(--panel);padding:10px;}
+.penguin{background:transparent;border:0;padding:2px;cursor:pointer;position:relative;border-radius:4px;transition:background .15s,box-shadow .15s;}
+.penguin svg{width:100%;height:auto;display:block;transition:transform .25s;}
+.penguin:hover{background:#eaf2f7;}
+.penguin.counted{background:#f0e9d8;box-shadow:0 0 0 2px var(--accent);}
+.penguin.counted svg{transform:scaleX(-1);}
+.penguin.counted::after{content:'';position:absolute;top:2px;right:2px;width:11px;height:11px;background:var(--accent);border-radius:50%;border:1px solid var(--ink);}
+.counterPanel{border:2px solid var(--ink);background:var(--panel);padding:16px;}
+.counterRow{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dotted var(--muted);padding:7px 0;}
+.counterRow dt{font-family:'Courier New',Courier,monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+.counterRow dd{font-family:'Courier New',Courier,monospace;font-size:1.25rem;font-weight:bold;}
+.bar{height:16px;border:2px solid var(--ink);background:var(--base);margin:14px 0;}
+.barFill{height:100%;background:var(--accent);width:0%;transition:width .25s;}
+.btn{font-family:'Courier New',Courier,monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;padding:9px 16px;border:2px solid var(--ink);background:var(--base);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block;}
+.btn:hover{background:var(--ink);color:var(--base);}
+.btn.orange{border-color:var(--accent);color:var(--accent);}
+.btn.orange:hover{background:var(--accent);color:var(--base);}
+.weatherStrip{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;}
+.dayCard{border:2px solid var(--ink);background:var(--panel);padding:8px;text-align:center;cursor:pointer;transition:transform .12s,box-shadow .12s;}
+.dayCard:hover{transform:translateY(-2px);}
+.dayCard.sel{box-shadow:4px 4px 0 var(--accent);border-color:var(--accent);}
+.dayCard .dow{font-family:'Courier New',Courier,monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+.dayCard .dt{font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--accent);}
+.dayCard svg{width:44px;height:44px;display:block;margin:6px auto;}
+.dayCard .temp{font-family:'Courier New',Courier,monospace;font-size:1.05rem;font-weight:bold;}
+.dayCard .wind{font-family:'Courier New',Courier,monospace;font-size:.62rem;color:var(--muted);}
+.weatherDetail{border:2px solid var(--accent);background:var(--panel);padding:16px;margin-top:16px;min-height:120px;}
+.weatherDetail h3{font-size:1.15rem;margin-bottom:6px;}
+.weatherDetail .wrows{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--ink);margin:10px 0;}
+.weatherDetail .wrows div{padding:6px 10px;border-bottom:1px solid #b8ccd8;}
+.weatherDetail .wrows div:nth-child(odd){border-right:1px solid #b8ccd8;}
+.weatherDetail .wrows dt{font-family:'Courier New',Courier,monospace;font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+.weatherDetail .wrows dd{font-family:'Courier New',Courier,monospace;font-size:.95rem;font-weight:bold;}
+.weatherDetail .wnote{font-size:.9rem;color:#33302c;}
+.ruled{background-image:repeating-linear-gradient(transparent,transparent 27px,#b8ccd8 27px,#b8ccd8 28px);}
+.tableWrap{overflow-x:auto;border:2px solid var(--ink);}
+table{width:100%;border-collapse:collapse;font-size:.86rem;background:var(--base);}
+th{background:var(--accent2);color:var(--base);font-family:'Courier New',Courier,monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;text-align:left;padding:8px 10px;white-space:nowrap;}
+td{padding:7px 10px;border-bottom:1px solid #b8ccd8;font-family:'Courier New',Courier,monospace;white-space:nowrap;}
+td.note,td.name{font-family:Arial,Helvetica,sans-serif;white-space:normal;}
+tr:nth-child(even) td{background:var(--panel);}
+.card{border:2px solid var(--ink);background:var(--panel);padding:16px;}
+.card h3{font-size:1.1rem;margin-bottom:8px;}
+.card p{font-size:.92rem;}
+.stationGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+footer{padding:28px 0 40px;font-size:.85rem;color:#33302c;}
+footer .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+footer h4{font-family:'Courier New',Courier,monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px;}
+@media(max-width:860px){
+  .grid2{grid-template-columns:1fr;}
+  .weatherStrip{grid-template-columns:repeat(4,1fr);}
+  .stationGrid{grid-template-columns:1fr;}
+  footer .wrap{grid-template-columns:1fr;}
+  nav{margin-left:0;}
+  .weatherDetail .wrows{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:480px){
+  .colonyGrid{grid-template-columns:repeat(5,1fr);}
+  .weatherStrip{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The <em>Watch</em></div>
+    <nav>
+      <a href="#station">The Station</a>
+      <a href="#colony">The Colony</a>
+      <a href="#weather">The Weather</a>
+      <a href="#log">The Log</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Forty penguins, one counter, <span class="orange">and a hut that smells of paraffin.</span></h1>
+    <p class="lede">The Watch is the penguin monitoring station at Cape Cleft, 67°34′ south. Two keepers, one generator, and a colony that arrives on the fast ice every December. Click a penguin to tally it; the counter keeps the day's count.</p>
+    <div class="heroArt">
+      <svg viewBox="0 0 1000 420" role="img" aria-label="Cape Cleft station and colony">
+        <rect width="1000" height="420" fill="#eaf2f7"/>
+        <circle cx="820" cy="70" r="34" fill="#f0e9d8" stroke="#c9a227" stroke-width="2"/>
+        <polygon points="0,240 180,120 360,240" fill="#b8ccd8"/>
+        <polygon points="240,240 460,90 680,240" fill="#a8bfd0"/>
+        <polygon points="560,240 780,140 1000,240" fill="#b8ccd8"/>
+        <rect y="240" width="1000" height="180" fill="#7a9aa8"/>
+        <polygon points="0,300 260,282 540,300 800,286 1000,296 1000,420 0,420" fill="#f4f8fb" stroke="#b8ccd8" stroke-width="2"/>
+        <g>
+          <rect x="700" y="180" width="130" height="92" fill="#8a6f4d" stroke="#1a1a1a" stroke-width="2"/>
+          <polygon points="690,180 765,140 840,180" fill="#e25822" stroke="#1a1a1a" stroke-width="2"/>
+          <rect x="716" y="212" width="26" height="60" fill="#4a2d1d"/>
+          <rect x="770" y="206" width="34" height="26" fill="#dce8f0" stroke="#1a1a1a" stroke-width="1.5"/>
+          <rect x="726" y="160" width="14" height="24" fill="#4a4642"/>
+          <line x1="850" y1="272" x2="850" y2="150" stroke="#1a1a1a" stroke-width="3"/>
+          <polygon points="850,150 890,162 850,174" fill="#e25822"/>
+        </g>
+        <g fill="#141414">
+          <ellipse cx="150" cy="330" rx="11" ry="16"/><circle cx="150" cy="312" r="7"/><polygon points="150,314 146,318 154,318" fill="#e25822"/>
+          <ellipse cx="210" cy="345" rx="11" ry="16"/><circle cx="210" cy="327" r="7"/><polygon points="210,329 206,333 214,333" fill="#e25822"/>
+          <ellipse cx="270" cy="332" rx="11" ry="16"/><circle cx="270" cy="314" r="7"/><polygon points="270,316 266,320 274,320" fill="#e25822"/>
+          <ellipse cx="340" cy="348" rx="11" ry="16"/><circle cx="340" cy="330" r="7"/><polygon points="340,332 336,336 344,336" fill="#e25822"/>
+          <ellipse cx="420" cy="336" rx="11" ry="16"/><circle cx="420" cy="318" r="7"/><polygon points="420,320 416,324 424,324" fill="#e25822"/>
+        </g>
+        <g fill="#8a8a8a">
+          <ellipse cx="180" cy="352" rx="8" ry="11"/><circle cx="180" cy="339" r="5"/>
+          <ellipse cx="310" cy="356" rx="8" ry="11"/><circle cx="310" cy="343" r="5"/>
+        </g>
+        <text x="500" y="404" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="13" letter-spacing="3" fill="#1a1a1a">CAPE CLEFT · 67°34′S 62°51′W · STATION WATCH · EST. 1961</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="station">
+  <div class="wrap">
+    <div class="secHead"><span class="num">01</span><h2>The Station</h2><span class="tag">The hut · The generators</span></div>
+    <div class="stationGrid">
+      <div class="card"><h3>The hut</h3><p>Six by four metres of cedar, one room, one stove, one bunk. The hut was built in 1961 and has been moved twice to stay off the meltwater. The door faces away from the wind.</p></div>
+      <div class="card"><h3>The generators</h3><p>Two 5 kVA diesel generators, one of which has been "the spare" since 1998. They are started at six and stopped at ten. The radio and the freezer are the only things that must not stop.</p></div>
+      <div class="card"><h3>Fuel and water</h3><p>900 litres of diesel in a tank behind the hut, and water made by melting snow in the kitchen. The last resupply was 14 December; the next is 12 January.</p></div>
+      <div class="card"><h3>Comms</h3><p>HF radio on 4.625 MHz at 07:00 and 19:00, and a satellite phone that works only when the sky is clear. The nearest town is 1,900 km north and the nearest person is the other keeper.</p></div>
+      <div class="card"><h3>Rations</h3><p>Six weeks of tins, flour, and tea. The freezer holds the fish for the colony count bait, and one tin of peaches that is saved for the mid-January birthday.</p></div>
+      <div class="card"><h3>The count</h3><p>Every morning at 08:00 the keeper walks the fast ice and counts the colony. The count is written in the log, and the log is the station's reason.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="colony">
+  <div class="wrap">
+    <div class="secHead"><span class="num">02</span><h2>The Colony</h2><span class="tag">40 silhouettes · click to tally</span></div>
+    <div class="grid2">
+      <div class="colonyGrid" id="colonyGrid" role="group" aria-label="Penguin colony, click a penguin to tally it"></div>
+      <div class="counterPanel">
+        <h3 style="font-size:1.1rem;margin-bottom:8px;">The counter</h3>
+        <dl style="margin:0;">
+          <div class="counterRow"><dt>Counted</dt><dd id="cTotal">0 / 40</dd></div>
+          <div class="counterRow"><dt>Adults</dt><dd id="cAdults">0 / 30</dd></div>
+          <div class="counterRow"><dt>Chicks</dt><dd id="cChicks">0 / 10</dd></div>
+          <div class="counterRow"><dt>Percentage</dt><dd id="cPct">0%</dd></div>
+        </dl>
+        <div class="bar"><div class="barFill" id="cBar"></div></div>
+        <button class="btn orange" id="btnReset" type="button">Reset the count</button>
+        <p class="mono" style="margin-top:10px;font-size:.72rem;color:var(--muted);">Click a penguin to tally it. Click again to take it back off the count.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="weather">
+  <div class="wrap">
+    <div class="secHead"><span class="num">03</span><h2>The Weather</h2><span class="tag">The week ahead · click a day</span></div>
+    <div class="weatherStrip" id="weatherStrip"></div>
+    <div class="weatherDetail" id="weatherDetail"></div>
+  </div>
+</section>
+
+<section id="log">
+  <div class="wrap">
+    <div class="secHead"><span class="num">04</span><h2>The Log</h2><span class="tag">The field log</span></div>
+    <div class="tableWrap ruled">
+      <table>
+        <thead><tr><th>Date</th><th>Time</th><th>Observer</th><th>Count</th><th>Weather</th><th>Note</th></tr></thead>
+        <tbody id="logRows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>The Watch</h4>
+      <p>Cape Cleft Station, 67°34′S 62°51′W<br>HF radio 4.625 MHz, 07:00 and 19:00<br>Two keepers, one colony, no post.</p>
+    </div>
+    <div>
+      <h4>Resupply</h4>
+      <p>Last resupply 14 December 2026<br>Next resupply 12 January 2027<br>The ship is the RRS Cleft, 1,900 km north.</p>
+    </div>
+    <div>
+      <h4>Colophon</h4>
+      <p>Set in Arial and Courier New. The penguins are drawn as SVG silhouettes. The count is real; the ice is not.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var PENGUINS=[],i;
+for(i=0;i<40;i++){PENGUINS.push({type:(i%4===0?'chick':'adult'),counted:false});}
+function penguinSVG(type){
+  if(type==='chick'){
+    return '<svg viewBox="0 0 40 60" aria-hidden="true">'+
+      '<ellipse cx="20" cy="36" rx="11" ry="16" fill="#8a8a8a"/>'+
+      '<ellipse cx="20" cy="40" rx="7" ry="11" fill="#d9d9d9"/>'+
+      '<circle cx="20" cy="18" r="8" fill="#8a8a8a"/>'+
+      '<circle cx="17" cy="16" r="1.5" fill="#1a1a1a"/>'+
+      '<circle cx="23" cy="16" r="1.5" fill="#1a1a1a"/>'+
+      '<polygon points="20,19 17,22 23,22" fill="#4a463f"/>'+
+      '<polygon points="14,54 20,50 26,54" fill="#e25822"/>'+
+      '</svg>';
+  }
+  return '<svg viewBox="0 0 40 60" aria-hidden="true">'+
+    '<ellipse cx="20" cy="34" rx="14" ry="20" fill="#141414"/>'+
+    '<ellipse cx="20" cy="38" rx="9" ry="14" fill="#f0e9d8"/>'+
+    '<circle cx="20" cy="16" r="9" fill="#141414"/>'+
+    '<circle cx="17" cy="14" r="1.6" fill="#f0e9d8"/>'+
+    '<circle cx="23" cy="14" r="1.6" fill="#f0e9d8"/>'+
+    '<polygon points="20,17 16,20 24,20" fill="#e25822"/>'+
+    '<polygon points="14,54 20,50 26,54" fill="#e25822"/>'+
+    '</svg>';
+}
+var colonyEl=document.getElementById('colonyGrid');
+function renderColony(){
+  var html='';
+  for(var j=0;j<PENGUINS.length;j++){
+    var p=PENGUINS[j];
+    html+='<button class="penguin'+(p.counted?' counted':'')+'" type="button" data-i="'+j+'" aria-label="Penguin '+(j+1)+(p.counted?', counted':'')+'">'+penguinSVG(p.type)+'</button>';
+  }
+  colonyEl.innerHTML=html;
+}
+function updateCounter(){
+  var adults=0,chicks=0,adultsTotal=0,chicksTotal=0;
+  for(var j=0;j<PENGUINS.length;j++){
+    var p=PENGUINS[j];
+    if(p.type==='adult'){adultsTotal++;if(p.counted){adults++;}}
+    else{chicksTotal++;if(p.counted){chicks++;}}
+  }
+  var total=adults+chicks,pct=Math.round(total/40*100);
+  document.getElementById('cTotal').textContent=total+' / 40';
+  document.getElementById('cAdults').textContent=adults+' / '+adultsTotal;
+  document.getElementById('cChicks').textContent=chicks+' / '+chicksTotal;
+  document.getElementById('cPct').textContent=pct+'%';
+  document.getElementById('cBar').style.width=pct+'%';
+}
+colonyEl.addEventListener('click',function(ev){
+  var btn=ev.target.closest('.penguin');
+  if(!btn){return;}
+  var idx=+btn.getAttribute('data-i');
+  PENGUINS[idx].counted=!PENGUINS[idx].counted;
+  renderColony();
+  updateCounter();
+});
+document.getElementById('btnReset').addEventListener('click',function(){
+  for(var j=0;j<PENGUINS.length;j++){PENGUINS[j].counted=false;}
+  renderColony();
+  updateCounter();
+});
+var WEATHER=[
+ {dow:'Mon',date:'28 Dec',t:-8,wind:'34 km/h NW',cond:'snow',ice:'12 cm',note:'Snow showers from the north-east. The colony is on the fast ice and the count is easy; the walk is not.'},
+ {dow:'Tue',date:'29 Dec',t:-6,wind:'22 km/h W',cond:'cloud',ice:'11 cm',note:'Overcast with a west wind. Two chicks are out on the ice; the adults are keeping them between the rocks.'},
+ {dow:'Wed',date:'30 Dec',t:-11,wind:'41 km/h NE',cond:'snow',ice:'14 cm',note:'The coldest day of the season. The generator is started at five; the count is done from the ridge with the binoculars.'},
+ {dow:'Thu',date:'31 Dec',t:-4,wind:'18 km/h N',cond:'sun',ice:'10 cm',note:'Clear and calm. The colony is at its loudest; the count is the best of the week and the light is worth the early start.'},
+ {dow:'Fri',date:'1 Jan',t:-2,wind:'12 km/h SE',cond:'cloud',ice:'9 cm',note:'New Year\'s Day. The ice is at its thinnest and the birds are closer to the point. The other keeper is on the far side.'},
+ {dow:'Sat',date:'2 Jan',t:-7,wind:'28 km/h S',cond:'rain',ice:'13 cm',note:'Rain on snow, the first of the season. The count is done in the sleet and the log is written with wet fingers.'},
+ {dow:'Sun',date:'3 Jan',t:-9,wind:'20 km/h E',cond:'sun',ice:'12 cm',note:'The week ends clear and cold. The colony is settled, the ice is holding, and the next resupply is nine days away.'}
+];
+function weatherIcon(cond){
+  if(cond==='sun'){
+    return '<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="9" fill="#c9a227" stroke="#1a1a1a" stroke-width="1.5"/>'+
+      '<g stroke="#c9a227" stroke-width="2"><line x1="22" y1="3" x2="22" y2="9"/><line x1="22" y1="35" x2="22" y2="41"/><line x1="3" y1="22" x2="9" y2="22"/><line x1="35" y1="22" x2="41" y2="22"/>'+
+      '<line x1="8" y1="8" x2="12" y2="12"/><line x1="32" y1="32" x2="36" y2="36"/><line x1="36" y1="8" x2="32" y2="12"/><line x1="12" y1="32" x2="8" y2="36"/></g></svg>';
+  }
+  if(cond==='rain'){
+    return '<svg viewBox="0 0 44 44" aria-hidden="true"><ellipse cx="18" cy="18" rx="11" ry="8" fill="#9a9088" stroke="#1a1a1a" stroke-width="1.5"/>'+
+      '<ellipse cx="28" cy="16" rx="9" ry="7" fill="#9a9088" stroke="#1a1a1a" stroke-width="1.5"/>'+
+      '<g stroke="#2d4a6b" stroke-width="2"><line x1="14" y1="28" x2="12" y2="36"/><line x1="22" y1="28" x2="20" y2="36"/><line x1="30" y1="28" x2="28" y2="36"/></g></svg>';
+  }
+  if(cond==='snow'){
+    return '<svg viewBox="0 0 44 44" aria-hidden="true"><ellipse cx="18" cy="16" rx="11" ry="8" fill="#c8d8e4" stroke="#1a1a1a" stroke-width="1.5"/>'+
+      '<ellipse cx="28" cy="14" rx="9" ry="7" fill="#c8d8e4" stroke="#1a1a1a" stroke-width="1.5"/>'+
+      '<g fill="#2d4a6b"><circle cx="14" cy="30" r="2"/><circle cx="22" cy="34" r="2"/><circle cx="30" cy="29" r="2"/><circle cx="18" cy="38" r="2"/><circle cx="32" cy="37" r="2"/></g></svg>';
+  }
+  return '<svg viewBox="0 0 44 44" aria-hidden="true"><ellipse cx="18" cy="22" rx="12" ry="9" fill="#9a9088" stroke="#1a1a1a" stroke-width="1.5"/>'+
+    '<ellipse cx="29" cy="19" rx="10" ry="8" fill="#b8b0a8" stroke="#1a1a1a" stroke-width="1.5"/>'+
+    '<ellipse cx="22" cy="26" rx="14" ry="7" fill="#9a9088" stroke="#1a1a1a" stroke-width="1.5"/></svg>';
+}
+var weatherEl=document.getElementById('weatherStrip'),weatherDetail=document.getElementById('weatherDetail'),selDay=0;
+function renderWeather(){
+  var html='';
+  for(var j=0;j<WEATHER.length;j++){
+    var w=WEATHER[j];
+    html+='<div class="dayCard'+(j===selDay?' sel':'')+'" data-i="'+j+'" role="button" tabindex="0" aria-label="'+w.dow+' '+w.date+', '+w.t+' degrees">'+
+      '<div class="dow">'+w.dow+'</div><div class="dt">'+w.date+'</div>'+weatherIcon(w.cond)+
+      '<div class="temp">'+w.t+'°C</div><div class="wind">'+w.wind+'</div></div>';
+  }
+  weatherEl.innerHTML=html;
+  renderWeatherDetail();
+}
+function renderWeatherDetail(){
+  var w=WEATHER[selDay];
+  var temps=WEATHER.map(function(x){return x.t;});
+  var min=-12,max=-2;
+  var pts='';
+  for(var j=0;j<temps.length;j++){
+    var x=20+j*(560/6);
+    var y=90-((temps[j]-min)/(max-min))*70;
+    pts+=(j?' L':'M')+x.toFixed(0)+' '+y.toFixed(0);
+  }
+  var dots='';
+  for(var k=0;k<temps.length;k++){
+    var dx=20+k*(560/6),dy=90-((temps[k]-min)/(max-min))*70;
+    dots+='<circle cx="'+dx.toFixed(0)+'" cy="'+dy.toFixed(0)+'" r="3.5" fill="'+(k===selDay?'#e25822':'#1a1a1a')+'"/>';
+  }
+  weatherDetail.innerHTML='<h3>'+w.dow+' '+w.date+' 2026 — '+w.cond+', '+w.t+'°C</h3>'+
+    '<dl class="wrows">'+
+    '<div><dt>Wind</dt><dd>'+w.wind+'</dd></div>'+
+    '<div><dt>Sea ice</dt><dd>'+w.ice+'</dd></div>'+
+    '<div><dt>Visibility</dt><dd>'+(w.cond==='snow'?'2 km':(w.cond==='rain'?'5 km':'20 km'))+'</dd></div>'+
+    '<div><dt>Count planned</dt><dd>08:00</dd></div>'+
+    '</dl>'+
+    '<svg viewBox="0 0 600 110" style="width:100%;height:auto;display:block;border:1px solid var(--ink);background:var(--base);">' +
+    '<line x1="20" y1="90" x2="580" y2="90" stroke="#1a1a1a" stroke-width="1"/>' +
+    '<text x="20" y="14" font-family="\'Courier New\',monospace" font-size="9" fill="#6e8a96">TEMPERATURE, THE WEEK AHEAD (°C)</text>' +
+    '<path d="'+pts+'" fill="none" stroke="#1a1a1a" stroke-width="2"/>'+dots+'</svg>'+
+    '<p class="wnote">'+w.note+'</p>';
+}
+weatherEl.addEventListener('click',function(ev){
+  var card=ev.target.closest('.dayCard');
+  if(!card){return;}
+  selDay=+card.getAttribute('data-i');
+  renderWeather();
+});
+weatherEl.addEventListener('keydown',function(ev){
+  if(ev.key==='Enter'||ev.key===' '){
+    var card=ev.target.closest('.dayCard');
+    if(!card){return;}
+    ev.preventDefault();
+    selDay=+card.getAttribute('data-i');
+    renderWeather();
+  }
+});
+var LOG=[
+ ['2026-12-28','08:10','R. Tutt','34','Snow, light','Colony on the fast ice; no chicks visible from the ridge.'],
+ ['2026-12-27','09:05','M. Okafor','41','Overcast','Two adults fighting over a pebble near the toboggan track.'],
+ ['2026-12-26','07:40','H. Aldington','28','Clear','First count of the season; the ice is 12 cm and holding.'],
+ ['2026-12-24','11:20','D. Whitfield','37','Snow, heavy','The hut is snowed to the door; the generator is fine.'],
+ ['2026-12-22','08:55','P. Raman','44','Wind, 40 km/h','Count from the ridge; the birds are hunched against the wind.'],
+ ['2026-12-20','10:15','E. Grant','31','Clear','A leopard seal off the point; the birds are keeping their distance.'],
+ ['2026-12-18','09:30','J. Hartley','39','Overcast','The chicks are growing; two are bigger than their parents.'],
+ ['2026-12-16','08:05','T. Nowak','36','Snow, light','The supply drop landed 400 m off; the sledge is on its way.']
+];
+function renderLog(){
+  var rows='';
+  for(var j=0;j<LOG.length;j++){
+    var l=LOG[j];
+    rows+='<tr><td>'+l[0]+'</td><td>'+l[1]+'</td><td class="name">'+l[2]+'</td><td>'+l[3]+'</td><td>'+l[4]+'</td><td class="note">'+l[5]+'</td></tr>';
+  }
+  document.getElementById('logRows').innerHTML=rows;
+}
+renderColony();
+updateCounter();
+renderWeather();
+renderLog();
+})();
+</script>
+</body>
+</html>

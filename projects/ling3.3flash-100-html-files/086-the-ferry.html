@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ferry Commission</title>
+<style>
+:root{
+  --base:#f0e9d8; --panel:#e6ddc8; --ink:#1a1a1a; --muted:#6e7b85;
+  --accent:#2d4a6b; --accent2:#c1443c;
+  --rule:rgba(26,26,26,.22); --rule2:rgba(110,123,133,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.65}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+a{color:var(--accent)}
+.masthead{border-bottom:3px double var(--ink)}
+.masthead .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand b{display:block;font-size:17px;letter-spacing:.02em}
+.brand span{display:block;font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:.14em}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{font-family:'Courier New',monospace;font-size:13px;letter-spacing:.05em;color:var(--ink);text-decoration:none;padding:7px 11px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.hero{padding:52px 0 40px;border-bottom:1px solid var(--rule)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{font-family:'Courier New',monospace;font-size:12px;letter-spacing:.22em;color:var(--accent);margin-bottom:14px}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.1;font-weight:normal;margin-bottom:18px}
+h1 em{color:var(--accent);font-style:italic}
+.lede{color:var(--muted);font-size:17px;max-width:52ch;margin-bottom:26px}
+.btn{display:inline-block;font-family:'Courier New',monospace;font-size:13px;font-weight:bold;letter-spacing:.06em;padding:11px 20px;background:var(--accent);color:var(--base);text-decoration:none;border:1px solid var(--accent);cursor:pointer}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--muted)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn.red{background:var(--accent2);border-color:var(--accent2)}
+.btn.red:hover{background:var(--ink);border-color:var(--ink)}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap}
+.herofigure{background:var(--panel);border:1px solid var(--rule);padding:10px}
+.herofigure svg{display:block;width:100%;height:auto}
+.wake{animation:drift 3.2s ease-in-out infinite}
+@keyframes drift{0%,100%{opacity:.5;transform:translateX(0)}50%{opacity:.85;transform:translateX(6px)}}
+section{padding:54px 0;border-bottom:1px solid var(--rule)}
+h2{font-size:clamp(24px,3vw,34px);font-weight:normal;margin-bottom:10px}
+h2 .no{font-family:'Courier New',monospace;color:var(--accent);font-size:15px;letter-spacing:.15em;display:block;margin-bottom:8px}
+.sec-intro{color:var(--muted);max-width:64ch;margin-bottom:30px}
+.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start}
+.prose p{margin-bottom:14px}
+.prose b{color:var(--accent)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.stat{background:var(--panel);padding:16px 14px}
+.stat b{display:block;font-family:'Courier New',monospace;font-size:24px;color:var(--accent);line-height:1.1}
+.stat span{font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.vessels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.vessel{background:var(--panel);border:1px solid var(--rule);padding:14px}
+.vessel svg{display:block;width:100%;height:auto;margin-bottom:10px}
+.vessel h3{font-size:16px;font-weight:normal;margin-bottom:4px}
+.vessel p{font-family:'Courier New',monospace;font-size:11px;color:var(--muted);line-height:1.7}
+.vessel p b{color:var(--ink)}
+.routes-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:26px;align-items:start}
+.mapbox{background:var(--panel);border:1px solid var(--rule);padding:14px}
+.mapbox svg{display:block;width:100%;height:auto}
+.maplegend{display:flex;justify-content:space-between;align-items:center;font-family:'Courier New',monospace;font-size:11px;color:var(--muted);margin-top:10px;letter-spacing:.06em}
+.route{cursor:pointer}
+.route path.line{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:9 6;transition:stroke-width .15s,opacity .2s}
+.route.dim{opacity:.22}
+.route.active path.line{stroke-width:5;stroke-dasharray:none}
+.route:hover path.line{stroke-width:4.5}
+.port{fill:var(--base);stroke:var(--ink);stroke-width:1.6}
+.portlabel{font-family:'Courier New',monospace;font-size:11px;fill:var(--ink);letter-spacing:.06em}
+.isle{fill:#c9d6c0;stroke:var(--accent);stroke-width:1.4;opacity:.9}
+.maplabel{font-family:'Courier New',monospace;font-size:10px;fill:var(--muted);letter-spacing:.14em}
+.routelist{display:grid;gap:6px;margin-bottom:16px}
+.routebtn{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--rule);color:var(--ink);font-family:'Courier New',monospace;font-size:13px;padding:9px 12px;cursor:pointer;text-align:left}
+.routebtn:hover{border-color:var(--accent)}
+.routebtn.active{border-color:var(--accent);background:var(--accent);color:var(--base)}
+.route-detail{background:var(--panel);border:1px solid var(--rule);padding:18px}
+.route-detail h3{font-size:21px;font-weight:normal;margin-bottom:4px}
+.route-detail .rd-meta{font-family:'Courier New',monospace;font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.8}
+.route-detail .rd-meta b{color:var(--accent)}
+.rd-note{border-left:3px solid var(--accent2);padding:10px 14px;background:var(--base);color:var(--muted);font-style:italic;font-size:14px}
+.filterbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.filterbar label{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+select,input[type=text],input[type=email],input[type=date],input[type=time],input[type=number],textarea{background:var(--panel);color:var(--ink);border:1px solid var(--muted);font-family:'Courier New',monospace;font-size:13px;padding:9px 10px;max-width:100%}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);background:var(--panel)}
+.tbl{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-size:12.5px;min-width:640px}
+.tbl th{text-align:left;color:var(--accent);border-bottom:2px solid var(--accent);padding:9px 12px;letter-spacing:.05em;font-size:11px;text-transform:uppercase}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl tr:hover td{background:rgba(45,74,107,.06)}
+.tbl .price{color:var(--accent2);font-weight:bold}
+.booker{background:var(--panel);border:1px solid var(--rule);padding:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 16px}
+.booker .full{grid-column:1/-1}
+.booker > div{min-width:0}
+.booker select{min-width:0}
+.booker label{display:block;font-family:'Courier New',monospace;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
+.crossings{grid-column:1/-1;border:1px solid var(--rule2);background:var(--base);padding:14px 16px}
+.crossings h4{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.16em;color:var(--accent);margin-bottom:10px}
+.cross-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px dashed var(--rule2);font-family:'Courier New',monospace;font-size:13px;flex-wrap:wrap}
+.cross-row:last-child{border-bottom:none}
+.cross-row .ct{font-weight:bold;color:var(--accent)}
+.cross-row .cf{color:var(--accent2);font-weight:bold}
+.farebox{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-top:2px solid var(--accent);padding-top:14px}
+.farebox .total{font-family:'Courier New',monospace;font-size:22px;font-weight:bold;color:var(--accent2)}
+.farebox .breakdown{font-family:'Courier New',monospace;font-size:11.5px;color:var(--muted);line-height:1.8}
+.confirm{border:1px solid var(--accent);background:rgba(45,74,107,.1);padding:14px 16px;font-family:'Courier New',monospace;font-size:13px;grid-column:1/-1}
+.confirm b{color:var(--accent)}
+.confirm .code{font-size:17px;color:var(--accent2);letter-spacing:.1em}
+footer{padding:44px 0 54px}
+.footgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+footer h4{font-family:'Courier New',monospace;font-size:11.5px;letter-spacing:.2em;color:var(--accent);margin-bottom:12px;text-transform:uppercase}
+footer p{color:var(--muted);font-size:13.5px;margin-bottom:6px}
+footer .colophon{font-size:12.5px;border-top:1px solid var(--rule);margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:900px){
+  .hero-grid,.cols,.routes-grid{grid-template-columns:1fr}
+  .vessels{grid-template-columns:1fr}
+  .booker{grid-template-columns:1fr 1fr}
+  .footgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  .hero{padding:34px 0 30px}
+  section{padding:38px 0}
+  .booker{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M4,22 h26 l-4,7 h-18 Z" fill="#2d4a6b"/><rect x="10" y="14" width="14" height="8" fill="#e6ddc8" stroke="#2d4a6b" stroke-width="1.4"/><rect x="14" y="8" width="6" height="6" fill="#c1443c"/><path d="M2,30 q4,-3 8,0 q4,3 8,0 q4,-3 8,0 q4,3 6,0" fill="none" stroke="#2d4a6b" stroke-width="1.6"/></svg>
+      <span><b>The Ferry Commission</b><span>Est. 1921 &middot; Harwick Harbour</span></span>
+    </a>
+    <nav>
+      <a href="#commission">The Commission</a>
+      <a href="#routes">Routes</a>
+      <a href="#timetables">Timetables</a>
+      <a href="#fares">Fares</a>
+      <a href="#book">Book</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">HARWICK HARBOUR &middot; THREE ISLANDS &middot; TWELVE CROSSINGS A DAY</div>
+      <h1>The tide waits for <em>no one.</em></h1>
+      <p class="lede">We are the Ferry Commission: a small island service with three vessels, three routes and one promise — the mail boat sails, whatever the weather. Read the timetables, check the fares, and book a crossing below.</p>
+      <div class="btnrow">
+        <a class="btn" href="#book">Book a crossing</a>
+        <a class="btn ghost" href="#routes">See the routes</a>
+      </div>
+    </div>
+    <figure class="herofigure">
+      <svg viewBox="0 0 460 340" role="img" aria-label="A ferry crossing a channel between three islands">
+        <rect width="460" height="340" fill="#e6ddc8"/>
+        <g stroke="#6e7b85" stroke-width="1" opacity=".4"><path d="M0,60 h460 M0,100 h460 M0,260 h460 M0,300 h460"/></g>
+        <path d="M0,250 q60,-8 120,0 q60,8 120,0 q60,-8 120,0 q60,8 100,0" fill="none" stroke="#2d4a6b" stroke-width="1.6" opacity=".5"/>
+        <ellipse cx="90" cy="120" rx="70" ry="34" class="isle"/>
+        <text x="90" y="124" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#2d4a6b" letter-spacing="1">THE CALF</text>
+        <ellipse cx="380" cy="90" rx="60" ry="28" class="isle"/>
+        <text x="380" y="94" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#2d4a6b" letter-spacing="1">LONG POINT</text>
+        <ellipse cx="360" cy="270" rx="80" ry="34" class="isle"/>
+        <text x="360" y="274" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#2d4a6b" letter-spacing="1">ST. MAWES</text>
+        <path d="M20,300 L200,280" stroke="#c1443c" stroke-width="2" stroke-dasharray="8 5"/>
+        <g>
+          <path d="M150,250 h90 l-10,22 h-70 Z" fill="#2d4a6b"/>
+          <rect x="168" y="232" width="54" height="18" fill="#f0e9d8" stroke="#2d4a6b" stroke-width="1.6"/>
+          <rect x="176" y="238" width="10" height="8" fill="#2d4a6b"/>
+          <rect x="192" y="238" width="10" height="8" fill="#2d4a6b"/>
+          <rect x="208" y="238" width="10" height="8" fill="#2d4a6b"/>
+          <rect x="188" y="218" width="14" height="14" fill="#c1443c"/>
+          <path d="M195,218 L195,208" stroke="#1a1a1a" stroke-width="2"/>
+          <path d="M195,208 L215,214 L195,220 Z" fill="#c1443c"/>
+        </g>
+        <g class="wake" stroke="#2d4a6b" stroke-width="1.6" fill="none" opacity=".6">
+          <path d="M140,276 q-14,4 -26,0 M140,284 q-20,6 -40,0 M140,292 q-26,8 -54,0"/>
+        </g>
+        <g font-family="Courier New, monospace" font-size="10" fill="#6e7b85" letter-spacing="2">
+          <text x="20" y="30">THE MAIL BOAT &middot; MV CORMORANT</text>
+          <text x="20" y="326">HARWICK &rarr; ST. MAWES &middot; 40 MIN &middot; &pound;9.50</text>
+        </g>
+        <g transform="translate(410,40)">
+          <circle r="16" fill="none" stroke="#2d4a6b" stroke-width="1.4"/>
+          <path d="M0,-16 L0,16 M-16,0 L16,0" stroke="#2d4a6b" stroke-width="1"/>
+          <path d="M0,-16 L-4,-6 L0,-8 L4,-6 Z" fill="#c1443c"/>
+          <text y="-22" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#2d4a6b">N</text>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</div>
+
+<main>
+
+<section id="commission">
+  <div class="wrap">
+    <h2><span class="no">I &middot; THE COMMISSION</span>The service, the vessels</h2>
+    <div class="cols">
+      <div class="prose">
+        <p>The Ferry Commission was established in <b>1921</b> by the islanders themselves, after the mail steamer was withdrawn and the doctor's boat was the only thing left on the water. The Commission is a public trust: three routes, three vessels, and a statutory duty to carry <b>the mail, the doctor and the milk</b> whether the tide agrees or not.</p>
+        <p>The fleet is small and old on purpose. <b>MV Cormorant</b> (1987) carries 120 passengers and 18 cars on the Mail Boat run. <b>MV Tern</b> (1994) carries 80 and 12 to The Calf. <b>MV Curlew</b> (2003) carries 40 and 6 between St. Mawes and Long Point. Every vessel has a wheelhouse clock set to Greenwich, a kettle, and a chart table with the 1921 charter framed above it.</p>
+        <p>Crossings run in all weathers except Force 9 and above. When the service is suspended, the Commission posts the notice at Harwick Harbour by 06:00 and the radio repeats it on the hour.</p>
+      </div>
+      <div>
+        <div class="stats">
+          <div class="stat"><b>3</b><span>Vessels</span></div>
+          <div class="stat"><b>3</b><span>Routes</span></div>
+          <div class="stat"><b>12</b><span>Crossings a day</span></div>
+          <div class="stat"><b>1921</b><span>Chartered</span></div>
+        </div>
+        <div class="vessels">
+          <div class="vessel">
+            <svg viewBox="0 0 120 70"><rect width="120" height="70" fill="#e6ddc8"/><path d="M14,44 h92 l-10,16 h-72 Z" fill="#2d4a6b"/><rect x="34" y="26" width="52" height="18" fill="#f0e9d8" stroke="#2d4a6b" stroke-width="1.4"/><rect x="42" y="31" width="8" height="7" fill="#2d4a6b"/><rect x="56" y="31" width="8" height="7" fill="#2d4a6b"/><rect x="70" y="31" width="8" height="7" fill="#2d4a6b"/><rect x="52" y="14" width="12" height="12" fill="#c1443c"/><path d="M58,14 v-6" stroke="#1a1a1a" stroke-width="1.6"/><path d="M58,8 l14,4 -14,4 Z" fill="#c1443c"/><path d="M10,64 q10,3 20,0 q10,-3 20,0 q10,3 20,0 q10,-3 20,0 q10,3 20,0" fill="none" stroke="#2d4a6b" stroke-width="1.2" opacity=".6"/></svg>
+            <h3>MV Cormorant</h3>
+            <p><b>1987</b> &middot; 120 passengers<br><b>18</b> cars &middot; Mail Boat run<br>Wheelhouse clock: Greenwich</p>
+          </div>
+          <div class="vessel">
+            <svg viewBox="0 0 120 70"><rect width="120" height="70" fill="#e6ddc8"/><path d="M18,46 h84 l-9,14 h-66 Z" fill="#2d4a6b"/><rect x="36" y="28" width="48" height="18" fill="#f0e9d8" stroke="#2d4a6b" stroke-width="1.4"/><rect x="44" y="33" width="8" height="7" fill="#2d4a6b"/><rect x="58" y="33" width="8" height="7" fill="#2d4a6b"/><rect x="72" y="33" width="8" height="7" fill="#2d4a6b"/><rect x="54" y="16" width="12" height="12" fill="#c1443c"/><path d="M60,16 v-6" stroke="#1a1a1a" stroke-width="1.6"/><path d="M60,10 l12,4 -12,4 Z" fill="#c1443c"/><path d="M14,66 q10,3 20,0 q10,-3 20,0 q10,3 20,0 q10,-3 20,0 q10,3 20,0" fill="none" stroke="#2d4a6b" stroke-width="1.2" opacity=".6"/></svg>
+            <h3>MV Tern</h3>
+            <p><b>1994</b> &middot; 80 passengers<br><b>12</b> cars &middot; The Calf Run<br>Kettle: always on</p>
+          </div>
+          <div class="vessel">
+            <svg viewBox="0 0 120 70"><rect width="120" height="70" fill="#e6ddc8"/><path d="M22,48 h76 l-8,12 h-60 Z" fill="#2d4a6b"/><rect x="40" y="30" width="40" height="18" fill="#f0e9d8" stroke="#2d4a6b" stroke-width="1.4"/><rect x="47" y="35" width="8" height="7" fill="#2d4a6b"/><rect x="61" y="35" width="8" height="7" fill="#2d4a6b"/><rect x="54" y="18" width="12" height="12" fill="#c1443c"/><path d="M60,18 v-6" stroke="#1a1a1a" stroke-width="1.6"/><path d="M60,12 l11,4 -11,4 Z" fill="#c1443c"/><path d="M18,66 q10,3 20,0 q10,-3 20,0 q10,3 20,0 q10,-3 20,0 q10,3 20,0" fill="none" stroke="#2d4a6b" stroke-width="1.2" opacity=".6"/></svg>
+            <h3>MV Curlew</h3>
+            <p><b>2003</b> &middot; 40 passengers<br><b>6</b> cars &middot; Long Point<br>Chart table: 1921 charter</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="routes">
+  <div class="wrap">
+    <h2><span class="no">II &middot; THE ROUTES</span>The route map</h2>
+    <p class="sec-intro">Three routes, drawn to no scale but the heart. Click a line on the map — or a route in the list — to open its vessel, its crossings and the Commission's note.</p>
+    <div class="routes-grid">
+      <div class="mapbox">
+        <svg viewBox="0 0 860 480" role="img" aria-label="Route map of the three ferry lines">
+          <rect width="860" height="480" fill="#f0e9d8"/>
+          <g stroke="#6e7b85" stroke-width="1" opacity=".18"><path d="M0,80 h860 M0,160 h860 M0,240 h860 M0,320 h860 M0,400 h860 M172,0 v480 M344,0 v480 M516,0 v480 M688,0 v480"/></g>
+          <ellipse cx="120" cy="330" rx="90" ry="40" class="isle"/>
+          <text x="120" y="334" text-anchor="middle" font-family="Courier New, monospace" font-size="11" fill="#2d4a6b" letter-spacing="1">HARWICK (MAINLAND)</text>
+          <ellipse cx="430" cy="170" rx="80" ry="36" class="isle"/>
+          <text x="430" y="174" text-anchor="middle" font-family="Courier New, monospace" font-size="11" fill="#2d4a6b" letter-spacing="1">ST. MAWES</text>
+          <ellipse cx="700" cy="90" rx="70" ry="32" class="isle"/>
+          <text x="700" y="94" text-anchor="middle" font-family="Courier New, monospace" font-size="11" fill="#2d4a6b" letter-spacing="1">THE CALF</text>
+          <ellipse cx="720" cy="380" rx="80" ry="36" class="isle"/>
+          <text x="720" y="384" text-anchor="middle" font-family="Courier New, monospace" font-size="11" fill="#2d4a6b" letter-spacing="1">LONG POINT</text>
+          <g class="route" data-route="r1" tabindex="0" role="button" aria-label="The Mail Boat route">
+            <path class="line" d="M190,320 C280,300 340,250 430,190" stroke="#2d4a6b"/>
+          </g>
+          <g class="route" data-route="r2" tabindex="0" role="button" aria-label="The Calf Run route">
+            <path class="line" d="M200,310 C380,240 540,150 660,100" stroke="#c1443c"/>
+          </g>
+          <g class="route" data-route="r3" tabindex="0" role="button" aria-label="The Long Point route">
+            <path class="line" d="M500,185 C590,240 660,310 700,355" stroke="#4a6b3a"/>
+          </g>
+          <g>
+            <circle class="port" cx="190" cy="320" r="6"/><text class="portlabel" x="190" y="344" text-anchor="middle">Harwick Pier</text>
+            <circle class="port" cx="430" cy="190" r="6"/><text class="portlabel" x="430" y="214" text-anchor="middle">St. Mawes Quay</text>
+            <circle class="port" cx="660" cy="100" r="6"/><text class="portlabel" x="660" y="124" text-anchor="middle">The Calf Landing</text>
+            <circle class="port" cx="700" cy="355" r="6"/><text class="portlabel" x="700" y="379" text-anchor="middle">Long Point Jetty</text>
+          </g>
+          <g font-family="Courier New, monospace" font-size="10" fill="#6e7b85" letter-spacing="1">
+            <text x="20" y="30">N</text><path d="M24,36 L24,58 M24,36 L20,44 M24,36 L28,44" stroke="#6e7b85" stroke-width="1.2" fill="none"/>
+            <text x="620" y="460">0 &#8212; 5 nautical miles</text><path d="M620,448 h120 M620,444 v8 M740,444 v8" stroke="#6e7b85" stroke-width="1.2"/>
+          </g>
+        </svg>
+        <div class="maplegend"><span>COMMISSION CHART &middot; 2027 &middot; NO SCALE</span><span>CLICK A LINE</span></div>
+      </div>
+      <div>
+        <div class="routelist" id="routelist"></div>
+        <div class="route-detail" id="routeDetail" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="timetables">
+  <div class="wrap">
+    <h2><span class="no">III &middot; THE TIMETABLES</span>Every crossing, both ends</h2>
+    <p class="sec-intro">The working timetable, winter 2026&ndash;27. Filter by route; departures are from the pier named. The last column is the single fare, adult, no car.</p>
+    <div class="filterbar">
+      <label for="ttRoute">Show</label>
+      <select id="ttRoute"><option value="all">All three routes</option></select>
+    </div>
+    <div class="tablewrap">
+      <table class="tbl">
+        <thead><tr><th>Route</th><th>Departs</th><th>From</th><th>To</th><th>Vessel</th><th>Duration</th><th>Single</th></tr></thead>
+        <tbody id="ttBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="fares">
+  <div class="wrap">
+    <h2><span class="no">IV &middot; THE FARES</span>Single fares, per person or vehicle</h2>
+    <p class="sec-intro">Children under 5 travel free. Bicycles and cars are carried on the Mail Boat and the Calf Run only; Long Point is a foot and bicycle service. Return tickets are twice the single, always.</p>
+    <div class="tablewrap">
+      <table class="tbl">
+        <thead><tr><th>Route</th><th>Adult</th><th>Child (5&ndash;15)</th><th>Senior (65+)</th><th>Bicycle</th><th>Car</th></tr></thead>
+        <tbody>
+          <tr><td>The Mail Boat &middot; Harwick &harr; St. Mawes</td><td>&pound;9.50</td><td>&pound;4.75</td><td>&pound;7.00</td><td>+&pound;2.00</td><td>+&pound;25.00</td></tr>
+          <tr><td>The Calf Run &middot; Harwick &harr; The Calf</td><td>&pound;14.00</td><td>&pound;7.00</td><td>&pound;10.50</td><td>+&pound;2.50</td><td>+&pound;32.00</td></tr>
+          <tr><td>The Long Point &middot; St. Mawes &harr; Long Point</td><td>&pound;6.50</td><td>&pound;3.25</td><td>&pound;4.90</td><td>+&pound;1.50</td><td>not carried</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <h2><span class="no">V &middot; BOOK</span>Book a crossing</h2>
+    <p class="sec-intro">Choose a route, a date and a time; the booker finds the next three crossings, computes the fare from the route and the passenger type, and issues a booking code on confirmation.</p>
+    <form class="booker" id="bookForm" novalidate>
+      <div><label for="bRoute">Route</label>
+        <select id="bRoute">
+          <option value="r1">The Mail Boat &middot; Harwick &harr; St. Mawes</option>
+          <option value="r2">The Calf Run &middot; Harwick &harr; The Calf</option>
+          <option value="r3">The Long Point &middot; St. Mawes &harr; Long Point</option>
+        </select>
+      </div>
+      <div><label for="bDate">Date</label><input type="date" id="bDate" value="2027-01-16"></div>
+      <div><label for="bTime">Time</label><input type="time" id="bTime" value="09:00"></div>
+      <div><label for="bDir">Direction</label>
+        <select id="bDir"><option value="out">Outward</option><option value="back">Return</option></select>
+      </div>
+      <div><label for="bType">Passenger type</label>
+        <select id="bType"><option value="adult">Adult</option><option value="child">Child (5&ndash;15)</option><option value="senior">Senior (65+)</option></select>
+      </div>
+      <div><label for="bCount">Passengers</label><input type="number" id="bCount" value="2" min="1" max="12"></div>
+      <div><label for="bBike">Bicycles</label><input type="number" id="bBike" value="0" min="0" max="8"></div>
+      <div><label for="bCar">Cars</label><input type="number" id="bCar" value="0" min="0" max="4"></div>
+      <div class="full"><button class="btn" type="button" id="findBtn">Find the next three crossings</button></div>
+      <div class="crossings" id="crossings" hidden>
+        <h4>NEXT THREE CROSSINGS &middot; <span id="crossRoute"></span></h4>
+        <div id="crossRows"></div>
+      </div>
+      <div class="farebox" id="fareBox" hidden>
+        <div>
+          <div class="breakdown" id="fareBreakdown"></div>
+        </div>
+        <div style="text-align:right">
+          <div class="total" id="fareTotal"></div>
+          <button class="btn red" type="button" id="bookBtn">Book this crossing</button>
+        </div>
+      </div>
+      <div class="confirm" id="bookConfirm" hidden></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <h4>The Harbour Office</h4>
+        <p>Harwick Harbour, HR1 2QW</p>
+        <p>Open daily, 06:30&ndash;19:00</p>
+        <p>Radio channel 12, call sign 'Harwick Ferry'</p>
+      </div>
+      <div>
+        <h4>The Commission</h4>
+        <p>Harbour master: Capt. R. Vane</p>
+        <p>Booking clerk: Miss A. Pengelly</p>
+        <p>Public trust No. 1921/07</p>
+      </div>
+      <div>
+        <h4>Colophon</h4>
+        <p>Timetables set in Courier New; prose in Georgia.</p>
+        <p>All charts drawn at the harbour office.</p>
+        <p>&copy; 2026 The Ferry Commission</p>
+      </div>
+    </div>
+    <div class="colophon">
+      <span>THE TIDE WAITS FOR NO ONE</span>
+      <span>EST. 1921</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var ROUTES=[
+ {id:"r1",code:"MB",name:"The Mail Boat",color:"#2d4a6b",from:"Harwick",to:"St. Mawes",vessel:"MV Cormorant",dur:"40 min",adult:9.50,child:4.75,senior:7.00,bike:2.00,car:25.00,
+  note:"The statutory service. The mail, the doctor and the milk ride free of charge, and the Commission has never once left them behind.",
+  sched:{out:[["07:30","Harwick","St. Mawes"],["10:15","Harwick","St. Mawes"],["13:00","Harwick","St. Mawes"],["16:30","Harwick","St. Mawes"],["19:15","Harwick","St. Mawes"]],
+         back:[["08:15","St. Mawes","Harwick"],["11:00","St. Mawes","Harwick"],["13:45","St. Mawes","Harwick"],["17:15","St. Mawes","Harwick"],["20:00","St. Mawes","Harwick"]]}},
+ {id:"r2",code:"CR",name:"The Calf Run",color:"#c1443c",from:"Harwick",to:"The Calf",vessel:"MV Tern",dur:"1h 10m",adult:14.00,child:7.00,senior:10.50,bike:2.50,car:32.00,
+  note:"The island's life line. The Calf has no doctor, no shop and one pub; the Tern carries the doctor on Tuesdays and the pub's stock on Fridays.",
+  sched:{out:[["08:00","Harwick","The Calf"],["12:30","Harwick","The Calf"],["17:00","Harwick","The Calf"]],
+         back:[["09:20","The Calf","Harwick"],["13:50","The Calf","Harwick"],["18:20","The Calf","Harwick"]]}},
+ {id:"r3",code:"LP",name:"The Long Point",color:"#4a6b3a",from:"St. Mawes",to:"Long Point",vessel:"MV Curlew",dur:"25 min",adult:6.50,child:3.25,senior:4.90,bike:1.50,car:0,
+  note:"A foot and bicycle service. Long Point has no road, no cars and 40 residents; the Curlew is the only way on and the only way off.",
+  sched:{out:[["09:00","St. Mawes","Long Point"],["11:30","St. Mawes","Long Point"],["14:00","St. Mawes","Long Point"],["16:30","St. Mawes","Long Point"]],
+         back:[["09:30","Long Point","St. Mawes"],["12:00","Long Point","St. Mawes"],["14:30","Long Point","St. Mawes"],["17:00","Long Point","St. Mawes"]]}}
+];
+function byId(id){for(var i=0;i<ROUTES.length;i++){if(ROUTES[i].id===id)return ROUTES[i];}return null;}
+function el(id){return document.getElementById(id);}
+function money(n){return "\u00a3"+n.toFixed(2);}
+
+/* route list + map */
+var list=el("routelist");
+ROUTES.forEach(function(r){
+  var b=document.createElement("button");
+  b.type="button";b.className="routebtn";b.setAttribute("data-route",r.id);
+  b.innerHTML='<span>'+r.name+'</span><span>'+r.code+'</span>';
+  b.addEventListener("click",function(){selectRoute(r.id);});
+  list.appendChild(b);
+});
+var mapRoutes=document.querySelectorAll(".route");
+mapRoutes.forEach(function(g){
+  g.addEventListener("click",function(){selectRoute(g.getAttribute("data-route"));});
+  g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();selectRoute(g.getAttribute("data-route"));}});
+});
+function selectRoute(id){
+  var r=byId(id);if(!r)return;
+  mapRoutes.forEach(function(g){
+    var on=g.getAttribute("data-route")===id;
+    g.classList.toggle("active",on);g.classList.toggle("dim",!on);
+  });
+  list.querySelectorAll(".routebtn").forEach(function(b){
+    b.classList.toggle("active",b.getAttribute("data-route")===id);
+  });
+  el("routeDetail").innerHTML=
+    '<h3>'+r.name+'</h3>'+
+    '<div class="rd-meta"><b>ROUTE</b> '+r.code+' &middot; '+r.from+' &harr; '+r.to+'<br>'+
+    '<b>VESSEL</b> '+r.vessel+'<br><b>DURATION</b> '+r.dur+'<br>'+
+    '<b>ADULT SINGLE</b> '+money(r.adult)+' &middot; <b>CROSSINGS</b> '+r.sched.out.length+' out, '+r.sched.back.length+' back</div>'+
+    '<p class="rd-note">'+r.note+'</p>';
+}
+
+/* timetable table */
+var ttSel=el("ttRoute");
+ROUTES.forEach(function(r){
+  var o=document.createElement("option");o.value=r.id;o.textContent=r.code+" \u00b7 "+r.name;ttSel.appendChild(o);
+});
+function renderTT(){
+  var f=ttSel.value;
+  var rows=[];
+  ROUTES.forEach(function(r){
+    if(f!=="all"&&f!==r.id)return;
+    r.sched.out.concat(r.sched.back).forEach(function(c){
+      rows.push("<tr><td>"+r.code+" &middot; "+r.name+"</td><td>"+c[0]+"</td><td>"+c[1]+"</td><td>"+c[2]+"</td><td>"+r.vessel+"</td><td>"+r.dur+"</td><td class=\"price\">"+money(r.adult)+"</td></tr>");
+    });
+  });
+  el("ttBody").innerHTML=rows.join("");
+}
+ttSel.addEventListener("change",renderTT);
+
+/* booker */
+var bRoute=el("bRoute"),bDate=el("bDate"),bTime=el("bTime"),bDir=el("bDir"),bType=el("bType"),bCount=el("bCount"),bBike=el("bBike"),bCar=el("bCar");
+var crossingsBox=el("crossings"),crossRows=el("crossRows"),crossRoute=el("crossRoute");
+var fareBox=el("fareBox"),fareBreakdown=el("fareBreakdown"),fareTotal=el("fareTotal");
+var bookConfirm=el("bookConfirm");
+var state={route:null,times:[],total:0,count:0};
+function toMin(t){var p=t.split(":");return (+p[0])*60+(+p[1]);}
+function findCrossings(){
+  var r=byId(bRoute.value);
+  var dir=bDir.value;
+  var want=toMin(bTime.value||"09:00");
+  var sched=r.sched[dir];
+  var next=sched.filter(function(c){return toMin(c[0])>=want;});
+  if(next.length===0)next=sched.slice(0,3);else next=next.slice(0,3);
+  state.route=r;state.times=next;
+  crossRoute.textContent=r.code+" \u00b7 "+r.name+" \u00b7 "+dir.toUpperCase();
+  crossRows.innerHTML=next.map(function(c,i){
+    var arr=arrival(c,r);
+    return '<div class="cross-row"><span class="ct">'+(i+1)+'. '+c[0]+' &middot; '+c[1]+' &rarr; '+c[2]+'</span><span>arrives '+arr+' &middot; '+r.vessel+'</span><span class="cf">'+money(r.adult)+' adult</span></div>';
+  }).join("");
+  crossingsBox.hidden=false;
+  computeFare();
+}
+function arrival(c,r){
+  var mins=toMin(c[0]);
+  var dur=0;
+  if(r.dur.indexOf("h")!==-1){var hp=r.dur.split("h");dur=(+hp[0])*60+(+hp[1].replace("min",""));}
+  else{dur=+r.dur.replace("min","");}
+  var t=mins+dur;
+  var h=Math.floor(t/60)%24,m=t%60;
+  return (h<10?"0":"")+h+":"+(m<10?"0":"")+m;
+}
+function computeFare(){
+  var r=state.route;if(!r)return;
+  var type=bType.value;
+  var mult=type==="adult"?1:type==="child"?0.5:0.75;
+  var count=Math.max(1,Math.min(12,+bCount.value||1));
+  var bikes=Math.max(0,Math.min(8,+bBike.value||0));
+  var cars=Math.max(0,Math.min(4,+bCar.value||0));
+  if(r.id==="r3"&&cars>0){cars=0;bCar.value=0;}
+  var base=r[type]*mult*count;
+  var bikeFee=r.bike*bikes;
+  var carFee=r.car*cars;
+  var total=Math.round((base+bikeFee+carFee)*100)/100;
+  state.total=total;state.count=count;
+  fareBreakdown.innerHTML=
+    count+" \u00d7 "+bType.options[bType.selectedIndex].text+" ("+money(r[type]*mult)+" each) = "+money(base)+"<br>"+
+    bikes+" \u00d7 bicycle ("+money(r.bike)+") = "+money(bikeFee)+"<br>"+
+    cars+" \u00d7 car ("+money(r.car)+") = "+money(carFee);
+  fareTotal.textContent=money(total);
+  fareBox.hidden=false;
+  bookConfirm.hidden=true;
+}
+[bType,bCount,bBike,bCar,bDir,bRoute,bTime].forEach(function(inp){
+  inp.addEventListener("change",function(){if(!crossingsBox.hidden){findCrossings();}});
+});
+el("findBtn").addEventListener("click",findCrossings);
+el("bookBtn").addEventListener("click",function(){
+  if(!state.route||!state.times.length)return;
+  var c=state.times[0];
+  var code="FC-"+state.route.code+"-"+String(Math.floor(1000+Math.random()*9000));
+  bookConfirm.hidden=false;
+  bookConfirm.innerHTML='BOOKED &middot; <span class="code">'+code+'</span><br>'+
+    c[0]+' &middot; '+c[1]+' &rarr; '+c[2]+' &middot; '+state.route.vessel+'<br>'+
+    state.count+' passenger(s) &middot; '+bDate.value+' &middot; total '+money(state.total)+'<br>'+
+    'Collect the ticket at Harwick Harbour, or show this code to the clerk. The tide waits for no one.';
+  bookConfirm.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+selectRoute("r1");
+renderTT();
+})();
+</script>
+</body>
+</html>

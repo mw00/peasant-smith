@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Vento — A Windward Guesthouse in Sardinia</title>
+<style>
+:root{
+  --base:#2e5e6e; --panel:#3a7080; --ink:#e9e2d0; --muted:#a0b4b8;
+  --accent:#6b7a4f; --sun:#e0a458; --line:rgba(233,226,208,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.masthead{position:sticky;top:0;z-index:20;background:var(--base);border-bottom:1px solid var(--line);padding:16px 0}
+.masthead .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-size:1.4rem;letter-spacing:.01em}
+.brand em{font-style:normal;color:var(--sun)}
+.brand small{display:block;font-family:'Courier New',Courier,monospace;font-size:.6rem;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;margin-top:3px}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-family:'Courier New',Courier,monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+nav a{padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--sun);color:var(--sun)}
+.hero-split{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:50px 0 40px}
+.hero-split h1{font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:1.05;font-weight:normal}
+.hero-split h1 span{color:var(--sun);font-style:italic}
+.hero-split .sub{max-width:46ch;color:var(--muted);margin:18px 0 24px;font-size:1.05rem}
+.cta{display:inline-block;background:var(--sun);color:var(--base);font-family:'Courier New',Courier,monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:14px 28px;border:0;cursor:pointer}
+.cta:hover{background:#d1954a}
+.hero-rose{border:1px solid var(--line);background:var(--panel);padding:18px}
+.hero-rose svg{display:block;width:150px;height:auto;margin:0 auto}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:normal;margin-bottom:8px}
+.kicker{font-family:'Courier New',Courier,monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sun);margin-bottom:14px}
+.lede{color:var(--muted);max-width:64ch;margin-bottom:26px}
+.house-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:38px;align-items:start}
+.house-grid p{margin-bottom:16px;color:#d4e0e0}
+.house-facts{border:1px solid var(--line);background:var(--panel);padding:20px;font-family:'Courier New',Courier,monospace;font-size:.84rem}
+.house-facts h3{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sun);font-weight:normal;margin-bottom:14px}
+.house-facts div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.house-facts div:last-child{border-bottom:0}
+.rooms-split{display:grid;grid-template-columns:1fr 1.1fr;gap:34px;align-items:start}
+.room-list{display:grid;gap:14px}
+.room-card{text-align:left;border:1px solid var(--line);background:var(--panel);padding:18px;cursor:pointer;font-family:Georgia,serif;color:var(--ink);transition:border-color .18s,transform .18s,background .18s}
+.room-card:hover{transform:translateX(4px)}
+.room-card.selected{border-color:var(--sun);background:#41788a}
+.rc-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:4px}
+.rc-top h3{font-weight:normal;font-size:1.15rem}
+.rc-dir{font-family:'Courier New',Courier,monospace;font-size:1.1rem;color:var(--sun)}
+.rc-meta{font-family:'Courier New',Courier,monospace;font-size:.74rem;color:var(--muted);letter-spacing:.06em;margin-bottom:8px}
+.rc-wind{font-size:.88rem;color:#d4e0e0;font-style:italic;margin-bottom:12px}
+.rc-bar{height:6px;background:var(--line);position:relative}
+.rc-bar i{position:absolute;left:0;top:0;height:6px;background:var(--sun)}
+.rc-bar-label{font-family:'Courier New',Courier,monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.rose-panel{border:1px solid var(--line);background:var(--panel);padding:22px;text-align:center}
+.rose-panel svg{display:block;width:100%;max-width:380px;height:auto;margin:0 auto}
+.rose-readout{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--muted);margin-top:14px;letter-spacing:.06em}
+.rose-readout b{color:var(--sun);font-weight:normal}
+.month-chart{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+.month-chart h4{font-family:'Courier New',Courier,monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sun);font-weight:normal;margin-bottom:10px}
+.month-chart svg{display:block;width:180px;height:auto;margin:0 auto}
+.wind-live{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:22px}
+.wind-cell{background:var(--panel);padding:20px;text-align:center}
+.wind-cell b{display:block;font-family:'Courier New',Courier,monospace;font-size:1.7rem;color:var(--sun);font-weight:normal}
+.wind-cell span{font-family:'Courier New',Courier,monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.wind-note{border-left:2px solid var(--sun);padding:4px 0 4px 18px;color:var(--muted);font-size:.92rem}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+form{border:1px solid var(--line);background:var(--panel);padding:26px}
+.field{margin-bottom:16px}
+label{display:block;font-family:'Courier New',Courier,monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+input,select{width:100%;background:var(--base);border:1px solid var(--line);color:var(--ink);font-family:'Courier New',Courier,monospace;font-size:.92rem;padding:11px 12px}
+input:focus,select:focus{outline:none;border-color:var(--sun)}
+button.cta{width:100%;margin-top:4px}
+.confirm{margin-top:18px;border:1px solid var(--sun);background:var(--panel);padding:20px;display:none}
+.confirm.ok{display:block}
+.confirm h3{font-weight:normal;color:var(--sun);margin-bottom:8px}
+.confirm p{font-size:.92rem;color:#d4e0e0}
+.confirm .ref{font-family:'Courier New',Courier,monospace;font-size:1.3rem;color:var(--sun);letter-spacing:.08em;margin:6px 0}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:.85rem}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:26px}
+footer h4{font-family:'Courier New',Courier,monospace;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sun);font-weight:normal;margin-bottom:10px}
+footer p{margin-bottom:6px}
+footer .colophon{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-family:'Courier New',Courier,monospace;font-size:.68rem;letter-spacing:.06em}
+@media (max-width:860px){.hero-split,.house-grid,.rooms-split,.book-grid{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){body{font-size:16px}footer .wrap{grid-template-columns:1fr}.wind-live{grid-template-columns:1fr 1fr 1fr}.wind-cell b{font-size:1.3rem}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">Casa <em>Vento</em>
+      <small>Windward guesthouse · Sardinia</small>
+    </div>
+    <nav>
+      <a href="#house">The House</a>
+      <a href="#rooms">The Rooms</a>
+      <a href="#wind">The Wind</a>
+      <a href="#book">Book</a>
+    </nav>
+  </div>
+</header>
+
+<section id="top">
+  <div class="wrap hero-split">
+    <div>
+      <h1>Every room faces <span>a different wind.</span></h1>
+      <p class="sub">A guesthouse on a Sardinian cliff, in a former signal station. Four rooms, four directions, four winds. Pick the one you want to wake up in.</p>
+      <a class="cta" href="#rooms">Choose a room</a>
+    </div>
+    <figure class="hero-rose">
+      <svg viewBox="0 0 140 140" role="img" aria-label="A small sixteen-point wind rose">
+        <circle cx="70" cy="70" r="60" fill="none" stroke="rgba(233,226,208,.25)"/>
+        <g stroke="#e0a458" stroke-width="1" opacity=".7">
+          <line x1="70" y1="70" x2="70" y2="12"/><line x1="70" y1="70" x2="111" y2="29"/>
+          <line x1="70" y1="70" x2="128" y2="70"/><line x1="70" y1="70" x2="111" y2="111"/>
+          <line x1="70" y1="70" x2="70" y2="128"/><line x1="70" y1="70" x2="29" y2="111"/>
+          <line x1="70" y1="70" x2="12" y2="70"/><line x1="70" y1="70" x2="29" y2="29"/>
+        </g>
+        <path d="M70 14 L75 66 L70 60 L65 66 Z" fill="#e0a458"/>
+        <circle cx="70" cy="70" r="4" fill="#e0a458"/>
+        <text x="70" y="10" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#e9e2d0">N</text>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section id="house">
+  <div class="wrap">
+    <p class="kicker">The House</p>
+    <h2>A signal station, four rooms, no television.</h2>
+    <div class="house-grid">
+      <div>
+        <p>Casa Vento was a coastal signal station until 1962, when the last keeper left and the building was given to a family who wanted somewhere to watch the weather. It sits on the north-west cliff above the sea, ninety metres up, on the road between Bosa and Alghero. The wind is the reason the station was here, and it is the reason we are here.</p>
+        <p>There are four rooms, and each one faces a different direction. The North Room faces the mistral, cold and steady. The East Room faces the morning thermals. The South Room faces the sirocco, warm and wet. The West Room faces the maestrale, dry and fast. You can hear the difference between them, and you can feel it on your face when you open the window.</p>
+        <p>There is no television, no radio, and no wifi in the rooms — there is wifi in the kitchen, and we will tell you the password if you ask. There is a terrace, a kitchen that makes breakfast, and a path down to the sea that takes eleven minutes and is not suitable for anyone who is in a hurry.</p>
+      </div>
+      <aside class="house-facts">
+        <h3>The house</h3>
+        <div><span>Built</span><span>1938</span></div>
+        <div><span>Signal station until</span><span>1962</span></div>
+        <div><span>Rooms</span><span>4</span></div>
+        <div><span>Height</span><span>90 m</span></div>
+        <div><span>Television</span><span>None</span></div>
+        <div><span>Wifi</span><span>Kitchen only</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="rooms">
+  <div class="wrap">
+    <p class="kicker">The Rooms</p>
+    <h2>Four rooms, four winds.</h2>
+    <p class="lede">Pick a room. The wind rose turns to face it, and the month chart shows when that wind blows hardest.</p>
+    <div class="rooms-split">
+      <div class="room-list" id="roomList">
+        <button class="room-card" data-room="north" type="button">
+          <div class="rc-top"><h3>The North Room</h3><span class="rc-dir">N</span></div>
+          <div class="rc-meta">18 m² · €140 / night · 2 people</div>
+          <p class="rc-wind">The mistral — cold, steady, and clean.</p>
+          <div class="rc-bar"><i style="width:90%"></i></div>
+          <div class="rc-bar-label">Wind exposure · 9 / 10</div>
+        </button>
+        <button class="room-card" data-room="east" type="button">
+          <div class="rc-top"><h3>The East Room</h3><span class="rc-dir">E</span></div>
+          <div class="rc-meta">16 m² · €120 / night · 2 people</div>
+          <p class="rc-wind">The morning thermals — warm at nine, gone by noon.</p>
+          <div class="rc-bar"><i style="width:60%"></i></div>
+          <div class="rc-bar-label">Wind exposure · 6 / 10</div>
+        </button>
+        <button class="room-card" data-room="south" type="button">
+          <div class="rc-top"><h3>The South Room</h3><span class="rc-dir">S</span></div>
+          <div class="rc-meta">20 m² · €160 / night · 3 people</div>
+          <p class="rc-wind">The sirocco — warm, wet, and slow.</p>
+          <div class="rc-bar"><i style="width:70%"></i></div>
+          <div class="rc-bar-label">Wind exposure · 7 / 10</div>
+        </button>
+        <button class="room-card" data-room="west" type="button">
+          <div class="rc-top"><h3>The West Room</h3><span class="rc-dir">W</span></div>
+          <div class="rc-meta">19 m² · €150 / night · 2 people</div>
+          <p class="rc-wind">The maestrale — dry, fast, and restless.</p>
+          <div class="rc-bar"><i style="width:80%"></i></div>
+          <div class="rc-bar-label">Wind exposure · 8 / 10</div>
+        </button>
+      </div>
+      <div class="rose-panel">
+        <svg viewBox="0 0 400 400" role="img" aria-label="A large wind rose that turns to the selected room">
+          <circle cx="200" cy="200" r="168" fill="none" stroke="rgba(233,226,208,.2)"/>
+          <circle cx="200" cy="200" r="110" fill="none" stroke="rgba(233,226,208,.12)"/>
+          <circle cx="200" cy="200" r="55" fill="none" stroke="rgba(233,226,208,.12)"/>
+          <g id="roseGroup"></g>
+          <g id="roseNeedle" style="transform-box:view-box;transform-origin:50% 50%;transition:transform .7s cubic-bezier(.4,0,.2,1)">
+            <line x1="200" y1="200" x2="200" y2="52" stroke="#e0a458" stroke-width="4" stroke-linecap="round"/>
+            <path d="M200 36 L190 58 L210 58 Z" fill="#e0a458"/>
+          </g>
+          <circle cx="200" cy="200" r="7" fill="#e0a458"/>
+          <g font-family="Courier New, monospace" font-size="15" fill="#e9e2d0" text-anchor="middle">
+            <text x="200" y="24">N</text><text x="382" y="205">E</text><text x="200" y="392">S</text><text x="18" y="205">W</text>
+          </g>
+        </svg>
+        <div class="rose-readout" id="roseReadout">Facing <b>N</b> · 0° · the mistral</div>
+        <div class="month-chart">
+          <h4>Prevailing wind by month</h4>
+          <svg viewBox="0 0 200 200" role="img" aria-label="A polar chart of prevailing wind by month">
+            <circle cx="100" cy="100" r="78" fill="none" stroke="rgba(233,226,208,.15)"/>
+            <g id="monthsGroup"></g>
+            <g id="monthLabels" font-family="Courier New, monospace" font-size="7" fill="#a0b4b8" text-anchor="middle"></g>
+            <circle cx="100" cy="100" r="4" fill="#e0a458"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="wind">
+  <div class="wrap">
+    <p class="kicker">The Wind</p>
+    <h2>Right now, on the cliff.</h2>
+    <p class="lede">The anemometer on the roof reports every few seconds. It is not a forecast; it is what the wind is doing this second.</p>
+    <div class="wind-live">
+      <div class="wind-cell"><b id="windSpeed">14 kn</b><span>Speed</span></div>
+      <div class="wind-cell"><b id="windDir">270°</b><span>Direction</span></div>
+      <div class="wind-cell"><b id="windGust">22 kn</b><span>Gust</span></div>
+    </div>
+    <p class="wind-note">The mistral blows hardest in winter and the sirocco in summer. If you are choosing a room for the wind, choose the one that blows the way you want to sleep.</p>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <p class="kicker">Book</p>
+    <h2>Take a room.</h2>
+    <p class="lede">We hold four rooms and no more. Book for a night and we will confirm by hand; the wind does the rest.</p>
+    <div class="book-grid">
+      <form id="bookForm" novalidate>
+        <div class="field">
+          <label for="rRoom">Room</label>
+          <select id="rRoom">
+            <option value="north">The North Room — €140</option>
+            <option value="east">The East Room — €120</option>
+            <option value="south">The South Room — €160</option>
+            <option value="west">The West Room — €150</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rIn">Arrival</label>
+          <input type="date" id="rIn" value="2026-12-31">
+        </div>
+        <div class="field">
+          <label for="rOut">Departure</label>
+          <input type="date" id="rOut" value="2027-01-02">
+        </div>
+        <div class="field">
+          <label for="rName">Name</label>
+          <input type="text" id="rName" placeholder="Who is sleeping in the wind?" autocomplete="name">
+        </div>
+        <button class="cta" type="submit">Request the room</button>
+      </form>
+      <div>
+        <div class="confirm" id="bookConfirm" role="status" aria-live="polite"></div>
+        <p class="lede" style="margin-top:20px;margin-bottom:0">Casa Vento is on the SP42 between Bosa and Alghero, at the turning for the cliff. There is no sign, only a white gate and a weather vane. Breakfast is from eight until ten, and the path to the sea is at the bottom of the garden.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>Casa Vento</h4>
+      <p>SP42, km 14</p>
+      <p>07031 Bosa, Sardinia, Italy</p>
+      <p>stay@casavento.it</p>
+    </div>
+    <div>
+      <h4>The house</h4>
+      <p>Four rooms, four winds</p>
+      <p>No television</p>
+      <p>Wifi in the kitchen</p>
+    </div>
+    <div>
+      <h4>The wind</h4>
+      <p>Mistral · N</p>
+      <p>Maestrale · W</p>
+      <p>Sirocco · S</p>
+    </div>
+    <p class="colophon">© 2026 Casa Vento. Set in Georgia and Courier New. The wind rose turns to the room you choose; the anemometer reports every few seconds.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var rooms = [
+    {id:'north', n:'The North Room', dir:'N', deg:0,   wind:'the mistral',
+     freq:[9,7,5,3,2,1,1,1,2,2,3,4,5,6,8,9],
+     months:[9,9,8,7,6,5,4,4,5,7,8,9]},
+    {id:'east',  n:'The East Room',  dir:'E', deg:90,  wind:'the morning thermals',
+     freq:[2,2,3,5,8,7,5,3,2,2,2,3,3,3,3,2],
+     months:[4,5,6,7,8,8,7,6,5,4,4,4]},
+    {id:'south', n:'The South Room', dir:'S', deg:180, wind:'the sirocco',
+     freq:[2,1,1,2,3,4,6,8,9,8,6,4,3,2,2,2],
+     months:[6,6,7,7,8,9,9,8,7,6,6,6]},
+    {id:'west',  n:'The West Room',  dir:'W', deg:270, wind:'the maestrale',
+     freq:[3,3,3,3,3,3,4,5,6,7,8,9,9,8,6,4],
+     months:[8,8,7,6,5,4,4,5,6,7,8,8]}
+  ];
+  var monthNames = ['J','F','M','A','M','J','J','A','S','O','N','D'];
+  var roseGroup = document.getElementById('roseGroup');
+  var roseNeedle = document.getElementById('roseNeedle');
+  var monthsGroup = document.getElementById('monthsGroup');
+  var monthLabels = document.getElementById('monthLabels');
+  var roseReadout = document.getElementById('roseReadout');
+  var roomBtns = Array.prototype.slice.call(document.querySelectorAll('.room-card'));
+  var roomSelect = document.getElementById('rRoom');
+  var current = rooms[0];
+
+  function buildRose(room){
+    var cx = 200, cy = 200, maxR = 150, html = '';
+    for(var j = 0; j < 16; j++){
+      var a = (j * 22.5 - 90) * Math.PI / 180;
+      html += '<line x1="200" y1="200" x2="' + (cx + maxR*Math.cos(a)).toFixed(1) + '" y2="' + (cy + maxR*Math.sin(a)).toFixed(1) + '" stroke="rgba(233,226,208,.1)" stroke-width="1"/>';
+    }
+    for(var i = 0; i < 16; i++){
+      var rad = (i * 22.5 - 90) * Math.PI / 180;
+      var r = (room.freq[i] / 10) * maxR;
+      var tipX = cx + r*Math.cos(rad), tipY = cy + r*Math.sin(rad);
+      var b1x = cx + 16*Math.cos(rad - 0.13), b1y = cy + 16*Math.sin(rad - 0.13);
+      var b2x = cx + 16*Math.cos(rad + 0.13), b2y = cy + 16*Math.sin(rad + 0.13);
+      var op = (0.3 + room.freq[i]/10 * 0.55).toFixed(2);
+      html += '<path d="M' + b1x.toFixed(1) + ' ' + b1y.toFixed(1) + ' L' + tipX.toFixed(1) + ' ' + tipY.toFixed(1) + ' L' + b2x.toFixed(1) + ' ' + b2y.toFixed(1) + ' Z" fill="#6b7a4f" opacity="' + op + '"/>';
+    }
+    roseGroup.innerHTML = html;
+    roseNeedle.style.transform = 'rotate(' + room.deg + 'deg)';
+  }
+
+  function buildMonths(room){
+    var cx = 100, cy = 100, maxR = 70, html = '', labels = '';
+    for(var m = 0; m < 12; m++){
+      var a0 = (m*30 - 90) * Math.PI/180, a1 = ((m+1)*30 - 90) * Math.PI/180;
+      var r = (room.months[m]/10) * maxR;
+      var x0 = cx + r*Math.cos(a0), y0 = cy + r*Math.sin(a0);
+      var x1 = cx + r*Math.cos(a1), y1 = cy + r*Math.sin(a1);
+      var op = (0.3 + room.months[m]/10 * 0.6).toFixed(2);
+      html += '<path d="M' + cx + ' ' + cy + ' L' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' A' + r.toFixed(1) + ' ' + r.toFixed(1) + ' 0 0 1 ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' Z" fill="#e0a458" opacity="' + op + '"/>';
+      var la = (m*30 + 15 - 90) * Math.PI/180;
+      labels += '<text x="' + (cx + 88*Math.cos(la)).toFixed(1) + '" y="' + (cy + 88*Math.sin(la) + 3).toFixed(1) + '">' + monthNames[m] + '</text>';
+    }
+    monthsGroup.innerHTML = html;
+    monthLabels.innerHTML = labels;
+  }
+
+  function selectRoom(room){
+    current = room;
+    roomBtns.forEach(function(b){ b.classList.toggle('selected', b.getAttribute('data-room') === room.id); });
+    buildRose(room);
+    buildMonths(room);
+    roseReadout.innerHTML = 'Facing <b>' + room.dir + '</b> · ' + room.deg + '° · ' + room.wind;
+    roomSelect.value = room.id;
+  }
+
+  roomBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-room');
+      for(var i = 0; i < rooms.length; i++){ if(rooms[i].id === id){ selectRoom(rooms[i]); break; } }
+    });
+  });
+
+  roomSelect.addEventListener('change', function(){
+    for(var i = 0; i < rooms.length; i++){ if(rooms[i].id === roomSelect.value){ selectRoom(rooms[i]); break; } }
+  });
+
+  var wSpeed = 14, wDir = 270, wGust = 22;
+  var speedEl = document.getElementById('windSpeed');
+  var dirEl = document.getElementById('windDir');
+  var gustEl = document.getElementById('windGust');
+  function tickWind(){
+    wSpeed += (Math.random() - 0.5) * 2.4;
+    wSpeed = Math.max(3, Math.min(38, wSpeed));
+    wDir += (Math.random() - 0.5) * 22;
+    wDir = ((wDir % 360) + 360) % 360;
+    wGust = wSpeed + 4 + Math.random() * 9;
+    speedEl.textContent = Math.round(wSpeed) + ' kn';
+    dirEl.textContent = Math.round(wDir) + '°';
+    gustEl.textContent = Math.round(wGust) + ' kn';
+  }
+  setInterval(tickWind, 3000);
+  tickWind();
+
+  var form = document.getElementById('bookForm');
+  var conf = document.getElementById('bookConfirm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var roomId = roomSelect.value;
+    var room = rooms[0];
+    for(var i = 0; i < rooms.length; i++){ if(rooms[i].id === roomId){ room = rooms[i]; break; } }
+    var inD = document.getElementById('rIn').value;
+    var outD = document.getElementById('rOut').value;
+    var name = document.getElementById('rName').value.trim();
+    if(!inD || !name){
+      conf.className = 'confirm ok';
+      conf.innerHTML = '<h3>One more thing</h3><p>We need an arrival date and a name for the room.</p>';
+      return;
+    }
+    var ref = 'CV-2026-' + String(Math.floor(1000 + Math.random()*9000));
+    conf.className = 'confirm ok';
+    conf.innerHTML = '<h3>Room requested</h3><p class="ref">' + ref + '</p><p>' + name + ' · ' + room.n + ' · ' + inD + ' to ' + outD + '. We will write within a day to confirm. The wind will be whatever it is.</p>';
+    conf.scrollIntoView({block:'nearest', behavior:'smooth'});
+  });
+
+  selectRoom(rooms[0]);
+})();
+</script>
+</body>
+</html>

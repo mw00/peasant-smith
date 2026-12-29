@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Market — Ashcombe Farmers' Market Stall Scheduler</title>
+<style>
+:root{--base:#f0e9d8;--panel:#e6ddc8;--ink:#1a1a1a;--muted:#6e7b85;--accent:#4a6b3a;--accent2:#b5342c;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--base);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55;overflow-x:hidden;}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px;}
+.mono{font-family:'Courier New',Courier,monospace;}
+.masthead{border-bottom:4px solid var(--accent);}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;padding-top:14px;padding-bottom:12px;}
+.brand{font-weight:bold;font-size:1.3rem;letter-spacing:.06em;text-transform:uppercase;}
+.brand em{color:var(--accent2);font-style:normal;}
+nav{display:flex;flex-wrap:wrap;gap:14px;margin-left:auto;font-family:'Courier New',Courier,monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;}
+nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:1px;}
+nav a:hover{border-bottom-color:var(--accent2);color:var(--accent2);}
+.hero{padding:38px 0 32px;border-bottom:2px solid var(--ink);}
+h1{font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.12;}
+.lede{margin-top:14px;font-size:1.02rem;max-width:58ch;color:#33302c;}
+.heroArt svg{width:100%;height:auto;display:block;border:2px solid var(--ink);margin-top:22px;}
+section{padding:42px 0;border-bottom:1px solid #cfc4a8;}
+.secHead{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;border-bottom:2px solid var(--ink);padding-bottom:10px;}
+.secHead h2{font-size:1.45rem;}
+.secHead .num{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--accent2);letter-spacing:.1em;}
+.secHead .tag{margin-left:auto;font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:start;}
+.mapBox svg{width:100%;height:auto;display:block;border:2px solid var(--ink);background:var(--panel);}
+.stall{cursor:pointer;}
+.stall rect.body{fill:#f7f1e1;stroke:#1a1a1a;stroke-width:2;}
+.stall:hover rect.body{fill:#fff;}
+.stall.sel rect.body{stroke:var(--accent2);stroke-width:4;fill:#fff;}
+.stall.dim{opacity:.25;}
+.stall.hit rect.body{stroke:var(--accent);stroke-width:4;}
+.detail{border:2px solid var(--ink);background:var(--panel);padding:16px;min-height:220px;}
+.detail .no{font-family:'Courier New',Courier,monospace;font-size:.78rem;color:var(--accent2);letter-spacing:.1em;text-transform:uppercase;}
+.detail h3{font-size:1.25rem;margin:4px 0 8px;}
+.detail .row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted var(--muted);padding:5px 0;font-size:.9rem;}
+.detail .row b{font-family:'Courier New',Courier,monospace;font-weight:normal;}
+.detail .note{margin-top:10px;font-size:.88rem;color:#4a463f;}
+.searchRow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+.searchRow input{flex:1;min-width:180px;font-family:'Courier New',Courier,monospace;font-size:.9rem;padding:9px;border:2px solid var(--ink);background:var(--base);}
+.searchRow .btn{padding:9px 14px;}
+.btn{font-family:'Courier New',Courier,monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;padding:8px 14px;border:2px solid var(--ink);background:var(--base);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block;}
+.btn:hover{background:var(--ink);color:var(--base);}
+.btn.green{border-color:var(--accent);color:var(--accent);}
+.btn.green:hover{background:var(--accent);color:var(--base);}
+.btn.red{border-color:var(--accent2);color:var(--accent2);}
+.btn.red:hover{background:var(--accent2);color:var(--base);}
+.count{font-family:'Courier New',Courier,monospace;font-size:.75rem;color:var(--muted);align-self:center;}
+.calendar{border:2px solid var(--ink);background:var(--panel);}
+.calHead{display:grid;grid-template-columns:repeat(7,1fr);background:var(--accent);color:var(--base);font-family:'Courier New',Courier,monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;}
+.calHead div{padding:8px 4px;text-align:center;border-right:1px solid rgba(240,233,216,.3);}
+.calHead div:last-child{border-right:0;}
+.calGrid{display:grid;grid-template-columns:repeat(7,1fr);}
+.day{border-right:1px solid #cfc4a8;border-bottom:1px solid #cfc4a8;min-height:64px;padding:5px;font-family:'Courier New',Courier,monospace;font-size:.8rem;position:relative;background:var(--base);}
+.day:nth-child(7n){border-right:0;}
+.day .dnum{font-weight:bold;}
+.day.blank{background:var(--panel);}
+.day.mkt{background:#dbe4cf;cursor:pointer;}
+.day.mkt .dnum{color:var(--accent);}
+.day.mkt::after{content:'';position:absolute;left:6px;bottom:6px;width:10px;height:10px;border-radius:50%;background:var(--accent);}
+.day.mkt-s{background:#e7ecdb;cursor:pointer;}
+.day.mkt-s::after{content:'';position:absolute;left:6px;bottom:6px;width:8px;height:8px;border-radius:50%;background:#7a9a5c;}
+.day.mkt-x{background:#f0d9d4;cursor:pointer;}
+.day.mkt-x .dnum{color:var(--accent2);}
+.day.mkt-x::after{content:'';position:absolute;left:6px;bottom:6px;width:10px;height:10px;background:var(--accent2);}
+.day.sel{outline:3px solid var(--accent2);outline-offset:-3px;}
+.dayLabel{font-family:'Courier New',Courier,monospace;font-size:.68rem;color:var(--muted);margin-top:14px;}
+.dayPanel{margin-top:14px;border:2px solid var(--accent);background:var(--base);padding:12px;font-size:.9rem;min-height:60px;}
+.dayPanel h4{font-family:'Courier New',Courier,monospace;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:6px;}
+.dayPanel ul{list-style:none;columns:2;gap:18px;}
+.dayPanel li{border-bottom:1px dotted var(--muted);padding:3px 0;font-size:.85rem;}
+.dayPanel li .mono{color:var(--accent2);}
+table{width:100%;border-collapse:collapse;font-size:.88rem;}
+th{background:var(--accent);color:var(--base);font-family:'Courier New',Courier,monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;text-align:left;padding:8px 10px;}
+td{padding:7px 10px;border-bottom:1px solid #cfc4a8;}
+tr:nth-child(even) td{background:var(--panel);}
+td.no{font-family:'Courier New',Courier,monospace;color:var(--accent2);font-weight:bold;}
+.hours{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;}
+.hourCard{border:2px solid var(--ink);background:var(--panel);padding:12px;}
+.hourCard h4{font-family:'Courier New',Courier,monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent2);margin-bottom:4px;}
+.hourCard p{font-size:.88rem;}
+footer{padding:28px 0 40px;font-size:.85rem;color:#4a463f;}
+footer .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+footer h4{font-family:'Courier New',Courier,monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px;}
+@media(max-width:860px){
+  .grid2{grid-template-columns:1fr;}
+  .hours{grid-template-columns:1fr;}
+  footer .wrap{grid-template-columns:1fr;}
+  nav{margin-left:0;}
+  .dayPanel ul{columns:1;}
+}
+@media(max-width:480px){
+  .day{min-height:52px;font-size:.7rem;padding:3px;}
+  .day::after{left:3px;bottom:3px;}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The <em>Market</em></div>
+    <nav>
+      <a href="#market">The Market</a>
+      <a href="#stalls">The Stalls</a>
+      <a href="#calendar">The Calendar</a>
+      <a href="#vendors">The Vendors</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Twenty stalls, one square, <span style="color:var(--accent2);">every Saturday since 1974.</span></h1>
+    <p class="lede">The Cornmarket at Ashcombe is a farmers' market with a short memory and a long queue. Eighteen vendors, two mornings a week, and a fountain that has been dry since 1998. Find your stall on the map, or search for a vendor by name.</p>
+    <div class="heroArt">
+      <svg viewBox="0 0 1000 420" role="img" aria-label="The Cornmarket at Ashcombe, stalls and bunting">
+        <defs>
+          <pattern id="awnG" width="40" height="20" patternUnits="userSpaceOnUse">
+            <rect width="40" height="20" fill="#f0e9d8"/><rect width="20" height="20" fill="#4a6b3a"/>
+          </pattern>
+          <pattern id="awnR" width="40" height="20" patternUnits="userSpaceOnUse">
+            <rect width="40" height="20" fill="#f0e9d8"/><rect width="20" height="20" fill="#b5342c"/>
+          </pattern>
+        </defs>
+        <rect width="1000" height="420" fill="#f0e9d8"/>
+        <rect y="300" width="1000" height="120" fill="#b09a6a"/>
+        <line x1="0" y1="46" x2="1000" y2="46" stroke="#1a1a1a" stroke-width="2"/>
+        <g>
+          <polygon points="20,46 44,46 32,70" fill="#4a6b3a"/><polygon points="60,46 84,46 72,70" fill="#b5342c"/>
+          <polygon points="100,46 124,46 112,70" fill="#4a6b3a"/><polygon points="140,46 164,46 152,70" fill="#b5342c"/>
+          <polygon points="180,46 204,46 192,70" fill="#4a6b3a"/><polygon points="220,46 244,46 232,70" fill="#b5342c"/>
+          <polygon points="260,46 284,46 272,70" fill="#4a6b3a"/><polygon points="300,46 324,46 312,70" fill="#b5342c"/>
+          <polygon points="340,46 364,46 352,70" fill="#4a6b3a"/><polygon points="380,46 404,46 392,70" fill="#b5342c"/>
+          <polygon points="420,46 444,46 432,70" fill="#4a6b3a"/><polygon points="460,46 484,46 472,70" fill="#b5342c"/>
+          <polygon points="500,46 524,46 512,70" fill="#4a6b3a"/><polygon points="540,46 564,46 552,70" fill="#b5342c"/>
+          <polygon points="580,46 604,46 592,70" fill="#4a6b3a"/><polygon points="620,46 644,46 632,70" fill="#b5342c"/>
+          <polygon points="660,46 684,46 672,70" fill="#4a6b3a"/><polygon points="700,46 724,46 712,70" fill="#b5342c"/>
+          <polygon points="740,46 764,46 752,70" fill="#4a6b3a"/><polygon points="780,46 804,46 792,70" fill="#b5342c"/>
+          <polygon points="820,46 844,46 832,70" fill="#4a6b3a"/><polygon points="860,46 884,46 872,70" fill="#b5342c"/>
+          <polygon points="900,46 924,46 912,70" fill="#4a6b3a"/><polygon points="940,46 964,46 952,70" fill="#b5342c"/>
+        </g>
+        <g stroke="#1a1a1a" stroke-width="2">
+          <rect x="60" y="180" width="160" height="120" fill="#f7f1e1"/>
+          <rect x="50" y="160" width="180" height="24" fill="url(#awnG)"/>
+          <rect x="70" y="222" width="140" height="10" fill="#8a6f4d"/>
+          <circle cx="100" cy="208" r="8" fill="#b5342c"/><circle cx="130" cy="208" r="8" fill="#c9a227"/><circle cx="160" cy="208" r="8" fill="#4a6b3a"/>
+          <rect x="240" y="180" width="160" height="120" fill="#f7f1e1"/>
+          <rect x="230" y="160" width="180" height="24" fill="url(#awnR)"/>
+          <rect x="250" y="222" width="140" height="10" fill="#8a6f4d"/>
+          <rect x="270" y="196" width="26" height="20" fill="#c9a227"/><rect x="304" y="196" width="26" height="20" fill="#8a6f4d"/><rect x="338" y="196" width="26" height="20" fill="#c9a227"/>
+          <rect x="420" y="180" width="160" height="120" fill="#f7f1e1"/>
+          <rect x="410" y="160" width="180" height="24" fill="url(#awnG)"/>
+          <rect x="430" y="222" width="140" height="10" fill="#8a6f4d"/>
+          <circle cx="460" cy="206" r="9" fill="#4a6b3a"/><circle cx="490" cy="206" r="9" fill="#4a6b3a"/><circle cx="520" cy="206" r="9" fill="#4a6b3a"/>
+          <rect x="600" y="180" width="160" height="120" fill="#f7f1e1"/>
+          <rect x="590" y="160" width="180" height="24" fill="url(#awnR)"/>
+          <rect x="610" y="222" width="140" height="10" fill="#8a6f4d"/>
+          <rect x="630" y="194" width="18" height="26" fill="#b5342c"/><rect x="656" y="194" width="18" height="26" fill="#b5342c"/><rect x="682" y="194" width="18" height="26" fill="#b5342c"/>
+          <rect x="780" y="180" width="160" height="120" fill="#f7f1e1"/>
+          <rect x="770" y="160" width="180" height="24" fill="url(#awnG)"/>
+          <rect x="790" y="222" width="140" height="10" fill="#8a6f4d"/>
+          <circle cx="820" cy="208" r="8" fill="#c9a227"/><circle cx="850" cy="208" r="8" fill="#8a6f4d"/><circle cx="880" cy="208" r="8" fill="#c9a227"/>
+        </g>
+        <g fill="#1a1a1a">
+          <circle cx="215" cy="250" r="9"/><rect x="207" y="259" width="16" height="34"/>
+          <circle cx="590" cy="252" r="9"/><rect x="582" y="261" width="16" height="34"/>
+          <circle cx="960" cy="250" r="9"/><rect x="952" y="259" width="16" height="34"/>
+        </g>
+        <text x="500" y="340" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="bold" font-size="22" letter-spacing="6" fill="#1a1a1a">THE CORNMARKET · ASHCOMBE</text>
+        <text x="500" y="364" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="13" fill="#4a463f">SATURDAYS 9:00–14:00 · WEDNESDAYS 10:00–13:00 · EST. 1974</text>
+        <text x="500" y="392" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="11" fill="#6e7b85">THE FOUNTAIN HAS BEEN DRY SINCE 1998 AND THE VENDORS HAVE STOPPED ASKING</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="market">
+  <div class="wrap">
+    <div class="secHead"><span class="num">01</span><h2>The Market</h2><span class="tag">The square · The hours</span></div>
+    <div class="grid2">
+      <div>
+        <p style="font-size:1rem;">The Cornmarket is a rectangle of flagstones between the old corn exchange and the White Hart. On Saturdays the square fills before eight: the bread van from the mill at Fenn End, the cheese warm in its box, the fish box still iced. By two the awnings are down and the pigeons take the square back.</p>
+        <p style="margin-top:12px;font-size:1rem;">Eighteen vendors hold pitches here, three of them since before the market was restarted in 1974. Winnie Moore's book stall has been in the same corner since 2005 and shows no sign of moving. The committee meets on the first Monday of the month in the back room of the White Hart; the minutes are pinned to the door of the corn exchange.</p>
+        <p style="margin-top:12px;font-size:1rem;">Dogs on leads. No vans after 8:30. The fountain is not a pool. The last stall pays for the bunting.</p>
+      </div>
+      <div>
+        <div class="hours">
+          <div class="hourCard"><h4>Saturday</h4><p>9:00–14:00<br>Full market, all twenty stalls. Set-up from 7:00.</p></div>
+          <div class="hourCard"><h4>Wednesday</h4><p>10:00–13:00<br>The small market, ten stalls. Bread, greens, cheese, coffee.</p></div>
+          <div class="hourCard"><h4>Sunday 20 Dec</h4><p>11:00–15:00<br>The Winter Market. All twenty stalls, mulled wine at the corn exchange.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stalls">
+  <div class="wrap">
+    <div class="secHead"><span class="num">02</span><h2>The Stalls</h2><span class="tag">20 pitches · click to inspect</span></div>
+    <div class="searchRow">
+      <input type="text" id="vendorSearch" placeholder="Find a vendor — try 'honey', 'bread', 'Winnie'…" aria-label="Find a vendor">
+      <button class="btn green" id="searchGo" type="button">Find</button>
+      <button class="btn" id="searchClear" type="button">Clear</button>
+      <span class="count" id="searchCount">20 of 20 stalls shown</span>
+    </div>
+    <div class="grid2">
+      <div class="mapBox">
+        <svg viewBox="0 0 800 520" id="marketMap" role="img" aria-label="Map of the Cornmarket with twenty stalls"></svg>
+      </div>
+      <div class="detail" id="stallDetail">
+        <div class="no">Stall —</div>
+        <h3>Click a stall on the map</h3>
+        <p class="note">Twenty pitches around the fountain. The north row runs 1–6, the west column 7–10, the east column 11–14, the south row 15–20. The coffee cart is number 10 and the queue is always longest there.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="calendar">
+  <div class="wrap">
+    <div class="secHead"><span class="num">03</span><h2>The Calendar</h2><span class="tag">December 2026</span></div>
+    <div class="calendar">
+      <div class="calHead"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div>
+      <div class="calGrid" id="calGrid"></div>
+    </div>
+    <div class="dayLabel">Green dot — full Saturday market · pale dot — Wednesday small market · red square — Winter Market, Sunday 20 December.</div>
+    <div class="dayPanel" id="dayPanel"><h4>No day selected</h4><p>Click a marked day to see which stalls are trading.</p></div>
+  </div>
+</section>
+
+<section id="vendors">
+  <div class="wrap">
+    <div class="secHead"><span class="num">04</span><h2>The Vendors</h2><span class="tag">Eighteen vendors · twenty pitches</span></div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead><tr><th>Stall</th><th>Vendor</th><th>Produce</th><th>Days</th><th>Since</th></tr></thead>
+        <tbody id="vendorRows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>The Market</h4>
+      <p>The Cornmarket, Ashcombe, Suffolk CO10 8QJ<br>Saturdays 9:00–14:00 · Wednesdays 10:00–13:00<br>Committee: the back room of the White Hart.</p>
+    </div>
+    <div>
+      <h4>Enquiries</h4>
+      <p>stalls@ashcombemarket.example<br>+44 1473 555 042<br>Pitch applications for the 2027 season close 31 January.</p>
+    </div>
+    <div>
+      <h4>Colophon</h4>
+      <p>Set in Arial and Courier New. The map is drawn to no particular scale. The fountain remains dry.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var STALLS=[
+ {no:1,v:'Okafor Organics',p:'Tomatoes, chard, basil',pr:'£2.50–£6.00',d:['Sat','Wed'],s:2011,n:'Mabel Okafor',note:'The tomatoes are grown under glass at Fenn End and picked the same morning. Mabel takes cards and good conversation.'},
+ {no:2,v:'The Bread Line',p:'Sourdough, rye, poppy loaves',pr:'£3.00–£7.50',d:['Sat'],s:2014,n:'Tomasz Nowak',note:'Baked in a stone oven at the mill. The rye sells out by ten; the poppy is worth the queue.'},
+ {no:3,v:'Nettle & Thistle',p:'Cheese, butter, eggs',pr:'£4.00–£12.00',d:['Sat','Wed'],s:2016,n:'Priya Raman',note:'Ten cows, forty hens, and a cheese that won a prize at the county show in 2023. The butter is salted in-house.'},
+ {no:4,v:'Fenland Greens',p:'Salad, herbs, edible flowers',pr:'£1.50–£5.00',d:['Sat'],s:2019,n:'Dan Whitmore',note:'Cut at dawn from the glasshouses on the fen edge. The pea shoots are the reason people drive twenty miles.'},
+ {no:5,v:'The Jam Pot',p:'Jams, chutneys, marmalade',pr:'£4.50–£9.00',d:['Sat','Wed'],s:2009,n:'Elsie Grant',note:'Elsie has been jamming since 1974 and preserves the recipe for the orange marmalade in her head.'},
+ {no:6,v:'Orchard End',p:'Apples, pears, bottled cider',pr:'£2.00–£8.00',d:['Sat'],s:2013,n:'Sam & Ada Kowalski',note:'The orchard is eleven acres of Cox and Conference. The cider is pressed on the farm and bottled cloudy.'},
+ {no:7,v:'Meadowlark Honey',p:'Honey, wax, pollen',pr:'£6.00–£15.00',d:['Sat'],s:2017,n:'Rosa Delgado',note:'Sixty hives on the meadow behind the corn exchange. The summer honey is wildflower; the autumn honey is ivy.'},
+ {no:8,v:'The Fish Basket',p:'Smoked trout, kippers, eel',pr:'£5.00–£14.00',d:['Sat'],s:2008,n:'Peter Haldane',note:'Smoked over oak in a shed at the harbour. Peter delivers to the White Hart on Fridays and to half the square on Saturdays.'},
+ {no:9,v:'Wool & Wren',p:'Yarn, mittens, scarves',pr:'£8.00–£45.00',d:['Sat','Wed'],s:2021,n:'Ida Bergström',note:'Fleeces from the wether flock at Nettle & Thistle, spun at the mill and dyed with madder and weld.'},
+ {no:10,v:'The Coffee Cart',p:'Espresso, filter, traybakes',pr:'£2.50–£5.50',d:['Sat','Wed'],s:2018,n:'Marco Silva',note:'A 1978 Piaggio Ape with a La Marzocco under the bonnet. The queue is longest here and everyone knows it.'},
+ {no:11,v:'Pickle & Preserves',p:'Pickles, sauerkraut, kimchi',pr:'£3.50–£8.50',d:['Wed'],s:2020,n:'Nora Fahy',note:'Fermented in the cellar of the old schoolhouse. The kimchi is traditional; the sauerkraut is three months old.'},
+ {no:12,v:'The Flower Stall',p:'Dahlias, tulips, wreaths',pr:'£3.00–£18.00',d:['Sat'],s:2012,n:'Beaumont & Sons',note:'Three generations of Beaumonts, one van, and a dahlia field at the bottom of the common.'},
+ {no:13,v:'Little Acre Meats',p:'Sausages, bacon, pies',pr:'£4.00–£16.00',d:['Sat'],s:2015,n:'The Hartley Family',note:'The pies are baked in the farm kitchen and sold warm. The sausage is sage and the bacon is dry-cured for ten days.'},
+ {no:14,v:'The Candle Table',p:'Beeswax candles, tapers',pr:'£5.00–£22.00',d:['Sat','Wed'],s:2022,n:'Junie Park',note:'Beeswax from Meadowlark Honey, poured into moulds in the back room of the church. The tapers burn for six hours.'},
+ {no:15,v:'Ferment & Fizz',p:'Ginger beer, kvass, shrubs',pr:'£3.00–£7.00',d:['Wed'],s:2023,n:'Kofi Mensah',note:'Brewed in small batches and bottled in returnable glass. The ginger beer is fiery; the raspberry shrub is not.'},
+ {no:16,v:'The Seed Library',p:'Seeds, tubes, sets, bulbs',pr:'£1.00–£6.00',d:['Sat'],s:2010,n:'Aldeburgh Seed Co.',note:'The seed library lends as well as sells: take a packet, grow it, return the seed. The broad beans are the 1974 strain.'},
+ {no:17,v:'The Pottery Wheel',p:'Mugs, bowls, planters',pr:'£12.00–£60.00',d:['Sat'],s:2019,n:'Marta Kowalczyk',note:'Thrown in a studio behind the corn exchange and fired in the kiln at the school. Every piece is dishwasher-safe.'},
+ {no:18,v:'The Wood Stove',p:'Firewood, kindling, log bundles',pr:'£6.00–£12.00',d:['Sat'],s:2007,n:'Ray Tutt',note:'Seasoned oak and ash from the estate at Fenn End, stacked since March. Ray will deliver within five miles.'},
+ {no:19,v:'The Bakeshop',p:'Baklava, samosas, buns',pr:'£2.00–£6.00',d:['Wed'],s:2021,n:'Yusuf Ali',note:'Baked at the family shop on Bridge Street and sold from a tray at the small market. The samosas are made at four in the morning.'},
+ {no:20,v:'The Last Stall',p:'Second-hand books, maps, prints',pr:'£1.00–£10.00',d:['Sat','Wed'],s:2005,n:'Winnie Moore',note:'Winnie has occupied the corner pitch since 2005. The maps are the good ones; the prints are from the corn exchange archive.'}
+];
+function pos(no){
+  if(no<=6){return {x:70+(no-1)*120,y:60,w:90,h:52};}
+  if(no<=10){return {x:60,y:170+(no-7)*70,w:70,h:52};}
+  if(no<=14){return {x:670,y:170+(no-11)*70,w:70,h:52};}
+  return {x:70+(no-15)*120,y:410,w:90,h:52};
+}
+var mapSvg=document.getElementById('marketMap'),
+    detail=document.getElementById('stallDetail'),
+    searchInput=document.getElementById('vendorSearch'),
+    searchCount=document.getElementById('searchCount');
+var selectedNo=null, query='';
+function stallMarkup(st){
+  var p=pos(st.no);
+  var aw=(st.no%2===0)?'#4a6b3a':'#b5342c';
+  var stripes='';
+  for(var k=0;k<4;k++){stripes+='<rect x="'+(p.x+k*(p.w/4))+'" y="'+p.y+'" width="'+(p.w/4)+'" height="12" fill="'+(k%2?aw:'#f0e9d8')+'"/>';}
+  var cls='stall';
+  if(selectedNo===st.no){cls+=' sel';}
+  if(query){
+    var q=query.toLowerCase();
+    var hit=(st.v+' '+st.p+' '+st.n).toLowerCase().indexOf(q)!==-1;
+    cls+=hit?' hit':' dim';
+  }
+  return '<g class="'+cls+'" data-no="'+st.no+'">'+
+    '<rect class="body" x="'+p.x+'" y="'+p.y+'" width="'+p.w+'" height="'+p.h+'"/>'+
+    stripes+
+    '<text x="'+(p.x+p.w/2)+'" y="'+(p.y+p.h/2+10)+'" text-anchor="middle" font-family="\'Courier New\',Courier,monospace" font-size="15" font-weight="bold" fill="#1a1a1a">'+st.no+'</text>'+
+    '</g>';
+}
+function renderMap(){
+  var out='<rect width="800" height="520" fill="#e6ddc8"/>';
+  out+='<rect x="30" y="30" width="740" height="460" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2"/>';
+  out+='<rect x="30" y="250" width="740" height="20" fill="#d9c9a3"/>';
+  out+='<rect x="390" y="30" width="20" height="460" fill="#d9c9a3"/>';
+  out+='<circle cx="400" cy="260" r="42" fill="#7a9aa8" stroke="#1a1a1a" stroke-width="2"/>';
+  out+='<circle cx="400" cy="260" r="26" fill="#a8c4d0" stroke="#1a1a1a" stroke-width="1"/>';
+  out+='<path d="M400 244 Q 396 226 400 214 Q 404 226 400 244" fill="#7a9aa8" stroke="#1a1a1a" stroke-width="1"/>';
+  out+='<text x="400" y="322" text-anchor="middle" font-family="\'Courier New\',monospace" font-size="10" fill="#6e7b85">THE FOUNTAIN · DRY SINCE 1998</text>';
+  out+='<circle cx="58" cy="58" r="16" fill="#4a6b3a" stroke="#1a1a1a" stroke-width="1.5"/><rect x="56" y="72" width="4" height="10" fill="#4a2d1d"/>';
+  out+='<circle cx="742" cy="58" r="16" fill="#4a6b3a" stroke="#1a1a1a" stroke-width="1.5"/><rect x="740" y="72" width="4" height="10" fill="#4a2d1d"/>';
+  out+='<circle cx="58" cy="462" r="16" fill="#4a6b3a" stroke="#1a1a1a" stroke-width="1.5"/><rect x="56" y="476" width="4" height="10" fill="#4a2d1d"/>';
+  out+='<circle cx="742" cy="462" r="16" fill="#4a6b3a" stroke="#1a1a1a" stroke-width="1.5"/><rect x="740" y="476" width="4" height="10" fill="#4a2d1d"/>';
+  out+='<text x="400" y="508" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" letter-spacing="3" fill="#1a1a1a">ENTRANCE FROM THE CORN EXCHANGE</text>';
+  for(var i=0;i<STALLS.length;i++){out+=stallMarkup(STALLS[i]);}
+  mapSvg.innerHTML=out;
+}
+function selectStall(no){
+  selectedNo=no;
+  renderMap();
+  var st=null;
+  for(var i=0;i<STALLS.length;i++){if(STALLS[i].no===no){st=STALLS[i];break;}}
+  if(!st){return;}
+  detail.innerHTML='<div class="no">Stall No. '+st.no+' · since '+st.s+'</div><h3>'+st.v+'</h3>'+
+    '<div class="row"><span>Proprietor</span><b>'+st.n+'</b></div>'+
+    '<div class="row"><span>Produce</span><b>'+st.p+'</b></div>'+
+    '<div class="row"><span>Price range</span><b>'+st.pr+'</b></div>'+
+    '<div class="row"><span>Attends</span><b>'+st.d.join(' & ')+'</b></div>'+
+    '<p class="note">'+st.note+'</p>';
+}
+mapSvg.addEventListener('click',function(ev){
+  var g=ev.target.closest('.stall');
+  if(!g){return;}
+  selectStall(+g.getAttribute('data-no'));
+});
+function applySearch(){
+  query=searchInput.value.trim();
+  renderMap();
+  if(!query){searchCount.textContent='20 of 20 stalls shown';return;}
+  var q=query.toLowerCase(),n=0;
+  for(var i=0;i<STALLS.length;i++){
+    var st=STALLS[i];
+    if((st.v+' '+st.p+' '+st.n).toLowerCase().indexOf(q)!==-1){n++;}
+  }
+  searchCount.textContent=n+' of 20 stalls match "'+query+'"';
+}
+searchInput.addEventListener('input',applySearch);
+document.getElementById('searchGo').addEventListener('click',function(){
+  applySearch();
+  if(!query){return;}
+  var q=query.toLowerCase();
+  for(var i=0;i<STALLS.length;i++){
+    var st=STALLS[i];
+    if((st.v+' '+st.p+' '+st.n).toLowerCase().indexOf(q)!==-1){selectStall(st.no);return;}
+  }
+});
+searchInput.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();document.getElementById('searchGo').click();}});
+document.getElementById('searchClear').addEventListener('click',function(){
+  searchInput.value='';query='';selectedNo=null;renderMap();
+  searchCount.textContent='20 of 20 stalls shown';
+  detail.innerHTML='<div class="no">Stall —</div><h3>Click a stall on the map</h3><p class="note">Twenty pitches around the fountain. The north row runs 1–6, the west column 7–10, the east column 11–14, the south row 15–20. The coffee cart is number 10 and the queue is always longest there.</p>';
+});
+var MKT={5:'full',12:'full',19:'full',26:'full',2:'small',9:'small',16:'small',23:'small',30:'small',20:'special'};
+function renderCalendar(){
+  var grid=document.getElementById('calGrid');
+  var html='';
+  var offset=(new Date(2026,11,1).getDay()+6)%7;
+  for(var i=0;i<offset;i++){html+='<div class="day blank"></div>';}
+  var selDay=null;
+  for(var d=1;d<=31;d++){
+    var cls='day';
+    if(MKT[d]==='full'){cls+=' mkt';}
+    else if(MKT[d]==='small'){cls+=' mkt-s';}
+    else if(MKT[d]==='special'){cls+=' mkt-x';}
+    html+='<div class="'+cls+'" data-day="'+d+'"><span class="dnum">'+d+'</span></div>';
+  }
+  grid.innerHTML=html;
+}
+document.getElementById('calGrid').addEventListener('click',function(ev){
+  var cell=ev.target.closest('.day');
+  if(!cell||cell.className.indexOf('blank')!==-1){return;}
+  var day=+cell.getAttribute('data-day');
+  var cells=this.querySelectorAll('.day');
+  for(var i=0;i<cells.length;i++){cells[i].classList.remove('sel');}
+  cell.classList.add('sel');
+  var panel=document.getElementById('dayPanel');
+  var kind=MKT[day];
+  if(!kind){
+    panel.innerHTML='<h4>Thursday 17 December 2026</h4><p>No market — the square rests. The corn exchange is open for the antique valuation, 10:00–12:00.</p>';
+    return;
+  }
+  var label=kind==='full'?'Saturday '+day+' December 2026 · full market, 9:00–14:00':
+            kind==='small'?'Wednesday '+day+' December 2026 · small market, 10:00–13:00':
+            'Sunday 20 December 2026 · the Winter Market, 11:00–15:00';
+  var list='';
+  for(var i=0;i<STALLS.length;i++){
+    var st=STALLS[i];
+    var attends=(kind==='special')||(kind==='full'&&st.d.indexOf('Sat')!==-1)||(kind==='small'&&st.d.indexOf('Wed')!==-1);
+    if(attends){list+='<li><span class="mono">'+st.no+'</span> '+st.v+' — '+st.p+'</li>';}
+  }
+  panel.innerHTML='<h4>'+label+'</h4><ul>'+list+'</ul>';
+});
+function renderVendors(){
+  var rows='';
+  for(var i=0;i<STALLS.length;i++){
+    var st=STALLS[i];
+    rows+='<tr><td class="no">'+st.no+'</td><td><b>'+st.v+'</b><br><span style="color:var(--muted);font-size:.8rem;">'+st.n+'</span></td><td>'+st.p+'</td><td class="mono">'+st.d.join(', ')+'</td><td class="mono">'+st.s+'</td></tr>';
+  }
+  document.getElementById('vendorRows').innerHTML=rows;
+}
+renderMap();
+renderCalendar();
+renderVendors();
+})();
+</script>
+</body>
+</html>

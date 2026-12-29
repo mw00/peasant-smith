@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Index — A Reference Publisher of Useless Facts</title>
+<style>
+:root{
+  --base:#f2ecd9; --panel:#e8e0cc; --panel2:#e0d8c0; --ink:#1a1a1a; --muted:#6e7b85;
+  --accent:#2d4a6b; --accent2:#c9a227; --line:#c8c0a8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.65;overflow-x:hidden}
+svg{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.mono{font-family:'Courier New',Courier,monospace}
+/* masthead */
+.masthead{background:var(--base);border-bottom:4px double var(--ink)}
+.masthead .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0 8px;border-bottom:1px solid var(--ink);font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:1px}
+.masthead .name{text-align:center;padding:16px 0 10px}
+.masthead .name h1{font-size:clamp(34px,7vw,60px);letter-spacing:6px;color:var(--ink);font-weight:bold}
+.masthead .name p{font-family:Georgia,serif;font-style:italic;font-size:14px;color:var(--muted);margin-top:4px}
+.masthead nav{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;padding:10px 0 12px;border-top:1px solid var(--ink)}
+.masthead nav a{font-family:'Courier New',monospace;font-size:12px;color:var(--ink);text-transform:uppercase;letter-spacing:2px}
+.masthead nav a:hover{color:var(--accent2)}
+/* hero */
+.hero{padding:44px 0 36px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h2{font-size:clamp(28px,5vw,46px);line-height:1.12;color:var(--ink);max-width:22ch;margin-bottom:16px}
+.hero .standfirst{font-size:17px;color:var(--muted);max-width:54ch;margin-bottom:24px}
+.thumb-art{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px}
+.thumb-art svg{display:block;width:100%;height:auto}
+.hero-cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:1px;margin-top:10px}
+/* sections */
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(22px,3vw,30px);color:var(--ink);margin-bottom:10px;font-weight:bold}
+h2 .no{color:var(--accent);font-family:'Courier New',monospace;font-size:15px;display:block;letter-spacing:2px;margin-bottom:6px}
+.lede{color:var(--muted);max-width:66ch;margin-bottom:26px}
+/* index layout */
+.index-layout{display:grid;grid-template-columns:280px 1fr;gap:26px;align-items:start}
+.rail{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;position:sticky;top:14px}
+.rail h3{font-family:'Courier New',monospace;font-size:12px;color:var(--accent);letter-spacing:2px;margin-bottom:10px}
+.search{width:100%;background:var(--base);border:1px solid var(--line);border-radius:4px;color:var(--ink);font-family:'Courier New',monospace;font-size:13px;padding:10px 12px;margin-bottom:12px}
+.search:focus{outline:none;border-color:var(--accent)}
+.letters{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.letter{font-family:'Courier New',monospace;font-size:12px;background:var(--base);color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:6px 0;cursor:pointer;text-align:center}
+.letter:hover{border-color:var(--accent);color:var(--accent)}
+.letter.sel{background:var(--accent);color:var(--base);border-color:var(--accent)}
+.letter.all{grid-column:span 2;background:var(--accent2);color:var(--ink);border-color:var(--accent2);font-weight:bold}
+.rail .count{font-family:'Courier New',monospace;font-size:11px;color:var(--muted);margin-top:12px;letter-spacing:1px}
+/* index list */
+.index-list{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 22px;max-height:560px;overflow:auto}
+.idx-row{display:flex;align-items:baseline;gap:8px;padding:7px 2px;border-bottom:1px dotted var(--line);cursor:pointer;font-family:'Courier New',monospace;font-size:14px}
+.idx-row:hover{background:var(--panel2)}
+.idx-row.sel{background:var(--panel2);box-shadow:inset 3px 0 0 var(--accent)}
+.idx-row .term{color:var(--ink);white-space:nowrap}
+.idx-row .dots{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-3px)}
+.idx-row .see{color:var(--accent2);font-size:11px;white-space:nowrap}
+.idx-row .pg{color:var(--accent);font-weight:bold;min-width:34px;text-align:right}
+.idx-empty{font-family:'Courier New',monospace;font-size:13px;color:var(--muted);font-style:italic;padding:14px 4px}
+/* detail */
+.detail{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px;margin-top:22px;border-left:5px solid var(--accent2)}
+.detail .dterm{font-size:26px;color:var(--ink);margin-bottom:2px}
+.detail .dpage{font-family:'Courier New',monospace;font-size:12px;color:var(--accent);letter-spacing:2px;margin-bottom:14px}
+.detail .dtext{font-size:16px;color:var(--ink);max-width:70ch;margin-bottom:18px}
+.detail .dsee h4{font-family:'Courier New',monospace;font-size:11px;color:var(--accent);letter-spacing:2px;margin-bottom:8px}
+.see-links{display:flex;flex-wrap:wrap;gap:8px}
+.see-link{font-family:'Courier New',monospace;font-size:12px;background:var(--base);color:var(--accent);border:1px solid var(--line);border-radius:3px;padding:6px 10px;cursor:pointer}
+.see-link:hover{border-color:var(--accent);background:var(--accent);color:var(--base)}
+.dclose{margin-top:18px;font-family:'Courier New',monospace;font-size:12px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:3px;padding:6px 12px;cursor:pointer}
+.dclose:hover{color:var(--ink);border-color:var(--ink)}
+/* entries */
+.entries{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.entry{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px;border-top:3px solid var(--accent2)}
+.entry h3{font-size:19px;color:var(--ink);margin-bottom:2px}
+.entry .ep{font-family:'Courier New',monospace;font-size:11px;color:var(--accent);letter-spacing:2px;margin-bottom:10px}
+.entry p{font-size:14px;color:var(--muted)}
+.entry .ese{font-family:'Courier New',monospace;font-size:11px;color:var(--accent2);margin-top:10px}
+/* compilers */
+.compilers{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.compilers h3{font-size:20px;color:var(--ink);margin-bottom:10px}
+.compilers p{color:var(--muted);font-size:15px;margin-bottom:14px}
+.compilers .quote{font-style:italic;border-left:3px solid var(--accent);padding-left:14px;color:var(--ink)}
+.comp-art{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px}
+.comp-art svg{display:block;width:100%;height:auto}
+.comp-cap{font-family:'Courier New',monospace;font-size:11px;color:var(--muted);text-align:center;margin-top:8px;letter-spacing:1px}
+/* order */
+.order{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.price-list{font-family:'Courier New',monospace;font-size:14px;color:var(--ink);line-height:2.1;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:18px 0}
+.price-list b{color:var(--accent2)}
+form{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px}
+label{display:block;font-family:'Courier New',monospace;font-size:11px;color:var(--accent);letter-spacing:2px;margin-bottom:6px}
+input,select{width:100%;background:var(--base);border:1px solid var(--line);border-radius:4px;color:var(--ink);font-family:'Courier New',monospace;font-size:14px;padding:11px 12px;margin-bottom:16px}
+input:focus,select:focus{outline:none;border-color:var(--accent)}
+.btn{font-family:'Courier New',monospace;font-weight:bold;font-size:13px;letter-spacing:1px;background:var(--accent);color:#f0e9d8;border:1px solid var(--accent);border-radius:4px;padding:12px 20px;cursor:pointer}
+.btn:hover{background:#3a5f80;border-color:#3a5f80}
+.form-msg{font-family:'Courier New',monospace;font-size:13px;color:var(--accent);margin-top:14px;min-height:20px;line-height:1.6}
+/* footer */
+footer{border-top:4px double var(--ink);background:var(--panel);padding:36px 0 44px;margin-top:20px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{font-family:'Courier New',monospace;font-size:12px;color:var(--accent);letter-spacing:2px;margin-bottom:10px}
+footer p,footer li{font-size:13px;color:var(--muted);line-height:1.8}
+footer ul{list-style:none}
+.colophon{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-family:'Courier New',monospace;font-size:11px;color:#55504a;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .index-layout{grid-template-columns:1fr}
+  .rail{position:static}
+  .entries{grid-template-columns:1fr}
+  .compilers{grid-template-columns:1fr}
+  .order{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .masthead nav{gap:14px}
+  footer .wrap{grid-template-columns:1fr}
+  .letters{grid-template-columns:repeat(7,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="top">
+      <span>VOL. XII · NO. 3</span>
+      <span>A REFERENCE PUBLISHER OF USELESS FACTS</span>
+      <span>45 ENTRIES · 412 PAGES · £28 CLOTH</span>
+    </div>
+    <div class="name">
+      <h1>THE INDEX</h1>
+      <p>The facts are true. The usefulness is not the point.</p>
+    </div>
+    <nav>
+      <a href="#index">The Index</a>
+      <a href="#entries">The Entries</a>
+      <a href="#compilers">The Compilers</a>
+      <a href="#order">Order</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h2>A book of facts you will never need, by people who needed them anyway.</h2>
+      <p class="standfirst">The Index is a reference publisher of useless facts. Every entry is true. None of them is useful. That is the whole point, and it has made us very small, very quiet, and very popular in libraries.</p>
+      <a class="btn" href="#index" style="display:inline-block">Open the index</a>
+      <a class="btn" href="#order" style="display:inline-block;background:transparent;color:var(--accent);border-color:var(--accent);margin-left:10px">Order a copy</a>
+    </div>
+    <div class="thumb-art">
+      <svg viewBox="0 0 420 340" role="img" aria-label="A thumb index: a blue book with gold letter tabs along its right edge" style="width:100%;height:auto;display:block">
+        <rect width="420" height="340" fill="#e8e0cc"/>
+        <rect x="60" y="30" width="240" height="280" rx="6" fill="#2d4a6b" stroke="#1a1a1a" stroke-width="2"/>
+        <rect x="60" y="30" width="34" height="280" rx="6" fill="#1f3550" stroke="#1a1a1a" stroke-width="2"/>
+        <text x="196" y="120" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#c9a227" letter-spacing="3">THE</text>
+        <text x="196" y="160" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#c9a227" letter-spacing="3">INDEX</text>
+        <line x1="140" y1="180" x2="252" y2="180" stroke="#c9a227" stroke-width="1.5"/>
+        <text x="196" y="206" text-anchor="middle" font-family="Courier New,monospace" font-size="10" fill="#e8e0cc" letter-spacing="1">A REFERENCE PUBLISHER</text>
+        <text x="196" y="222" text-anchor="middle" font-family="Courier New,monospace" font-size="10" fill="#e8e0cc" letter-spacing="1">OF USELESS FACTS</text>
+        <text x="196" y="286" text-anchor="middle" font-family="Courier New,monospace" font-size="9" fill="#8a9ab0" letter-spacing="1">VOL. XII · 412 PAGES</text>
+        <g font-family="Courier New,monospace" font-size="10" text-anchor="middle">
+          <rect x="300" y="34" width="52" height="18" rx="3" fill="#c9a227" stroke="#8a6a1a"/><text x="326" y="47" fill="#1a1a1a">A–C</text>
+          <rect x="300" y="54" width="52" height="18" rx="3" fill="#e8e0cc" stroke="#8a6a1a"/><text x="326" y="67" fill="#1a1a1a">D–F</text>
+          <rect x="300" y="74" width="52" height="18" rx="3" fill="#c9a227" stroke="#8a6a1a"/><text x="326" y="87" fill="#1a1a1a">G–I</text>
+          <rect x="300" y="94" width="52" height="18" rx="3" fill="#e8e0cc" stroke="#8a6a1a"/><text x="326" y="107" fill="#1a1a1a">J–L</text>
+          <rect x="300" y="114" width="52" height="18" rx="3" fill="#c9a227" stroke="#8a6a1a"/><text x="326" y="127" fill="#1a1a1a">M–O</text>
+          <rect x="300" y="134" width="52" height="18" rx="3" fill="#e8e0cc" stroke="#8a6a1a"/><text x="326" y="147" fill="#1a1a1a">P–R</text>
+          <rect x="300" y="154" width="52" height="18" rx="3" fill="#c9a227" stroke="#8a6a1a"/><text x="326" y="167" fill="#1a1a1a">S–U</text>
+          <rect x="300" y="174" width="52" height="18" rx="3" fill="#e8e0cc" stroke="#8a6a1a"/><text x="326" y="187" fill="#1a1a1a">V–X</text>
+          <rect x="300" y="194" width="52" height="18" rx="3" fill="#c9a227" stroke="#8a6a1a"/><text x="326" y="207" fill="#1a1a1a">Y–Z</text>
+        </g>
+        <text x="60" y="330" font-family="Courier New,monospace" font-size="9" fill="#6e7b85" letter-spacing="1">THUMB INDEX, RIGHT EDGE · GOLD ON CREAM · THE ONLY HONEST NAVIGATION</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<section id="index">
+  <div class="wrap">
+    <h2><span class="no">01 · THE INDEX</span>The A–Z, with page numbers and see-also</h2>
+    <p class="lede">Filter by letter, or search the whole book. Click any entry to open it: the full text, its page, and its cross-references. The see-also links are live — follow them and get lost properly.</p>
+    <div class="index-layout">
+      <aside class="rail">
+        <h3>LETTER</h3>
+        <input class="search" id="search" type="search" aria-label="Search the index">
+        <div class="letters" id="letters"></div>
+        <div class="count" id="count"></div>
+      </aside>
+      <div>
+        <div class="index-list" id="indexList"></div>
+        <div class="detail" id="detail" hidden>
+          <div class="dterm" id="dTerm"></div>
+          <div class="dpage" id="dPage"></div>
+          <p class="dtext" id="dText"></p>
+          <div class="dsee">
+            <h4>SEE ALSO · CROSS-REFERENCES</h4>
+            <div class="see-links" id="seeLinks"></div>
+          </div>
+          <button class="dclose" id="dClose">CLOSE ENTRY ✕</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="entries">
+  <div class="wrap">
+    <h2><span class="no">02 · THE ENTRIES</span>Twelve entries, in full</h2>
+    <p class="lede">A sample from the book, set exactly as it appears in print: Georgia for the entry, Courier New for the page and the see-also. Every fact is true. The usefulness is not the point.</p>
+    <div class="entries" id="entriesGrid"></div>
+  </div>
+</section>
+
+<section id="compilers">
+  <div class="wrap">
+    <h2><span class="no">03 · THE COMPILERS</span>Aldous Finch and Marjorie Vane</h2>
+    <div class="compilers">
+      <div>
+        <h3>The people who read everything</h3>
+        <p><b>Aldous Finch</b> has never finished a book in his life, because he reads the index first, and the index is the book. <b>Marjorie Vane</b> has read all of them, and keeps a list of the facts that are wrong, which is short, and a list of the facts that are useless, which is not.</p>
+        <p>They meet on Wednesdays in the back of the Marlow Bridge library, at a table by the window that has been reserved for them since 2019. They have published twelve volumes. They have never once included a fact they could not verify in two independent sources, both of which they have read in the original.</p>
+        <p class="quote">"The facts are true. The usefulness is not the point. If we have made one reader look up 'aardvark' on a Tuesday afternoon, we have done our job." — Aldous Finch, the index, page 4.</p>
+      </div>
+      <div class="comp-art">
+        <svg viewBox="0 0 400 300" role="img" aria-label="Two compilers at a table covered in index cards, in the library at Marlow Bridge" style="width:100%;height:auto;display:block">
+          <rect width="400" height="300" fill="#e8e0cc"/>
+          <rect x="0" y="220" width="400" height="80" fill="#d8d0c0"/>
+          <rect x="20" y="20" width="120" height="180" fill="#c8c0b0" stroke="#6e6252" stroke-width="2"/>
+          <g stroke="#6e6252" stroke-width="1.5">
+            <line x1="20" y1="60" x2="140" y2="60"/><line x1="20" y1="100" x2="140" y2="100"/><line x1="20" y1="140" x2="140" y2="140"/><line x1="20" y1="180" x2="140" y2="180"/>
+          </g>
+          <g fill="#e8e0cc" stroke="#6e6252" stroke-width="1">
+            <rect x="30" y="30" width="24" height="24"/><rect x="60" y="30" width="24" height="24"/><rect x="90" y="30" width="24" height="24"/>
+            <rect x="30" y="70" width="24" height="24"/><rect x="60" y="70" width="24" height="24"/><rect x="90" y="70" width="24" height="24"/>
+            <rect x="30" y="110" width="24" height="24"/><rect x="60" y="110" width="24" height="24"/><rect x="90" y="110" width="24" height="24"/>
+            <rect x="30" y="150" width="24" height="24"/><rect x="60" y="150" width="24" height="24"/><rect x="90" y="150" width="24" height="24"/>
+          </g>
+          <rect x="180" y="150" width="200" height="14" fill="#8a6a4a" stroke="#6e6252" stroke-width="2"/>
+          <rect x="196" y="164" width="10" height="56" fill="#8a6a4a" stroke="#6e6252" stroke-width="1.5"/>
+          <rect x="354" y="164" width="10" height="56" fill="#8a6a4a" stroke="#6e6252" stroke-width="1.5"/>
+          <g fill="#f0e9d8" stroke="#6e6252" stroke-width="1.5">
+            <rect x="200" y="120" width="34" height="22" transform="rotate(-6 217 131)"/>
+            <rect x="250" y="116" width="34" height="22" transform="rotate(4 267 127)"/>
+            <rect x="300" y="122" width="34" height="22" transform="rotate(-3 317 133)"/>
+            <rect x="230" y="136" width="34" height="22" transform="rotate(2 247 147)"/>
+          </g>
+          <circle cx="120" cy="120" r="26" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2.5"/>
+          <path d="M96 146 Q 120 160 144 146 L 140 200 L 100 200 Z" fill="#2d4a6b" stroke="#1a1a1a" stroke-width="2"/>
+          <circle cx="112" cy="116" r="2" fill="#1a1a1a"/><circle cx="128" cy="116" r="2" fill="#1a1a1a"/>
+          <path d="M114 130 q6 4 12 0" stroke="#1a1a1a" stroke-width="1.5" fill="none"/>
+          <circle cx="290" cy="112" r="26" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="2.5"/>
+          <path d="M266 138 Q 290 152 314 138 L 310 192 L 270 192 Z" fill="#b5342c" stroke="#1a1a1a" stroke-width="2"/>
+          <circle cx="282" cy="108" r="2" fill="#1a1a1a"/><circle cx="298" cy="108" r="2" fill="#1a1a1a"/>
+          <path d="M284 122 q6 4 12 0" stroke="#1a1a1a" stroke-width="1.5" fill="none"/>
+          <path d="M266 100 a26 26 0 0 1 48 -4" fill="#c0c5cc" stroke="#1a1a1a" stroke-width="1.5"/>
+          <text x="200" y="290" text-anchor="middle" font-family="Courier New,monospace" font-size="9" fill="#6e7b85" letter-spacing="1">WEDNESDAY, THE BACK TABLE, MARLOW BRIDGE LIBRARY</text>
+        </svg>
+        <div class="comp-cap">Aldous and Marjorie, Wednesday, 14:00. The cards are sorted by page, not by sense.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <h2><span class="no">04 · ORDER</span>Twelve volumes, one of everything</h2>
+    <div class="order">
+      <div>
+        <p>Volume XII is 412 pages, bound in blue cloth with a gold thumb index. It contains 45 entries, each verified in two independent sources, each useless. The edition is 1,000, numbered, and the compilers sign the colophon by hand.</p>
+        <div class="price-list">
+          <div>CLOTH · BLUE · GOLD THUMB INDEX — <b>£28</b></div>
+          <div>LEATHER · FULL CALF, RAISED CORDS — <b>£45</b></div>
+          <div>DIGITAL · PDF, 412 PAGES — <b>£14</b></div>
+          <div>POSTAGE — <b>FREE OVER £30</b></div>
+        </div>
+        <p style="font-size:13px;color:var(--muted);font-style:italic">This is a demonstration order form. No payment is taken, and no books are posted, but the total is real.</p>
+      </div>
+      <form id="orderForm" novalidate>
+        <label for="oname">FULL NAME</label>
+        <input id="oname" type="text" autocomplete="name">
+        <label for="oaddr">ADDRESS</label>
+        <input id="oaddr" type="text" autocomplete="street-address">
+        <label for="oformat">FORMAT</label>
+        <select id="oformat">
+          <option value="28">Cloth, blue, gold thumb index — £28</option>
+          <option value="45">Leather, full calf — £45</option>
+          <option value="14">Digital, PDF — £14</option>
+        </select>
+        <label for="oqty">QUANTITY</label>
+        <input id="oqty" type="number" min="1" max="12" value="1">
+        <button class="btn" type="submit">PLACE ORDER</button>
+        <p class="form-msg" id="orderMsg"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>THE INDEX</h4>
+      <p>The Back Table, Marlow Bridge Library<br>14 Bridge Street, Marlow Bridge MB1 2AA<br>Wednesdays, 14:00, by appointment<br>Two independent sources or it does not go in</p>
+    </div>
+    <div>
+      <h4>THE BOOK</h4>
+      <ul>
+        <li>412 pages, blue cloth, gold tabs</li>
+        <li>45 entries, all true, none useful</li>
+        <li>Edition of 1,000, numbered</li>
+        <li>Compilers sign the colophon</li>
+      </ul>
+    </div>
+    <div>
+      <h4>THE FACTS</h4>
+      <ul>
+        <li>Aardvarks, page 12</li>
+        <li>Zebras, page 399</li>
+        <li>See also: see also</li>
+        <li>Usefulness is not the point</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="colophon">
+      <span>© 2026 The Index, Marlow Bridge. Set in Georgia &amp; Courier New, verified twice, used never.</span>
+      <span>THE BACK TABLE · WEDNESDAYS · MB1 2AA</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var entries=[
+ {t:"Aardvarks",p:12,s:["Ants","Tongues"],x:"An aardvark's tongue is 30 cm long and is used exclusively on ants. The ants have filed no complaint, which is the only reasonable response to a 30 cm tongue."},
+ {t:"Ants",p:18,s:["Aardvarks","Weight"],x:"An ant can carry 50 times its own weight. It has never been asked to carry anything else, and it would refuse politely if it were."},
+ {t:"Bricks",p:45,s:["Measuring","Houses"],x:"A standard British brick is 215 × 102.5 × 65 mm. Every brick in this book is that size, including the one on the cover, which is drawn to scale."},
+ {t:"Buttons",p:88,s:["Clothing","Ornament"],x:"The first button was invented in 2000 BC, for ornament. Fastening was a later, inferior idea, and the button has never recovered from the association."},
+ {t:"Clocks",p:78,s:["Time","Sundials"],x:"A clock that is right twice a day is right twice a day. A clock that is right once a year is a sundial. The sundial knows this and says nothing."},
+ {t:"Dictionaries",p:101,s:["Words","Latin"],x:"The word dictionary comes from the Latin dictio, a saying. The first dictionary was a list of sayings, most of which were wrong, all of which were said."},
+ {t:"Domes",p:110,s:["Roofs","Caves"],x:"A dome is a roof that has decided to be a cave. The cave was here first, and it is still, in the geological sense, the better building."},
+ {t:"Eels",p:133,s:["Eggs","Rivers"],x:"Nobody has ever seen an eel lay an egg. This is not for lack of eels, or of eggs, or of people who have looked very hard."},
+ {t:"Elevators",p:140,s:["Ropes","Height"],x:"The first elevator was a rope and a platform, and it was called an elevator because it elevated. The name was the easy part. The rope was not."},
+ {t:"Fingernails",p:150,s:["Hands","Growth"],x:"Fingernails grow at about 3.5 mm a month. The nails on the middle finger grow fastest. The middle finger is aware, and has never once been thanked."},
+ {t:"Foxgloves",p:160,s:["Flowers","Foxes"],x:"Foxgloves are poisonous, beautiful, and named for foxes, who have never eaten one. The foxes were asked. They said no."},
+ {t:"Gherkins",p:171,s:["Cucumbers","Pickles"],x:"A gherkin is a cucumber that has been told to be small. The cucumber does not mind. It is, in its own way, a gherkin."},
+ {t:"Globes",p:180,s:["Maps","Lies"],x:"A globe is the only map that is not a lie, because it is the territory. The territory is a sphere, which is worse, because it will not fit on a table."},
+ {t:"Hats",p:190,s:["Clothing","1793"],x:"The top hat was invented in 1793 and has been apologised for ever since. The apology is not in the book. It is not useful, and the compilers are thorough."},
+ {t:"Harps",p:199,s:["Strings","Parties"],x:"A harp is 47 strings and one person who has been asked to play at every party since 1800. The strings are patient. The person is not."},
+ {t:"Islands",p:204,s:["Hebrides","Letters"],x:"There are 12 islands in the Hebrides that start with the letter H. This is a coincidence that the Hebrides refuse to explain, and the H's refuse to confirm."},
+ {t:"Ink",p:215,s:["China","Receipts"],x:"Ink was invented in China in 2500 BC. The first thing written on it was a receipt. The receipt is lost, which is the point of a receipt, and also the point of ink."},
+ {t:"Jellyfish",p:222,s:["Water","Opinions"],x:"A jellyfish is 95 per cent water. The other 5 per cent is also water, but with opinions, and the opinions are mostly about drifting."},
+ {t:"Jigsaws",p:232,s:["Geography","Lessons"],x:"The jigsaw puzzle was invented in 1760 as a geography lesson. The lesson was that geography is hard, and the puzzle was the hard part."},
+ {t:"Kettles",p:248,s:["Water","1891"],x:"A kettle boils water in four minutes. It has been doing this since 1891 and has never once been thanked. The kettle has opinions about this."},
+ {t:"Kites",p:240,s:["China","Wind"],x:"The kite was invented in China in the 5th century BC, for the purpose of measuring distances. It has been measuring distances ever since, badly, and in the wind."},
+ {t:"Lighthouses",p:251,s:["Seas","Lighthousekeepers"],x:"The Eddystone Lighthouse has been rebuilt four times. The sea has been asked to stop four times. The sea has not stopped. The lighthouse keeps its side of the bargain."},
+ {t:"Lamps",p:262,s:["Oil","Wicks"],x:"The first lamp was a stone with a wick and a pool of oil. It is still the best lamp, for the first hour, and the only one that is also a stone."},
+ {t:"Maps",p:278,s:["Globes","Lies"],x:"Every map is a lie agreed upon. The globe is the only honest one, and it is a sphere, which is worse, because it will not fit on a table and it does not fold."},
+ {t:"Moths",p:270,s:["Bats","Hearing"],x:"A moth can hear a bat from 30 metres away. A bat can hear a moth from 30 metres away. Both are polite about it, and neither says goodnight."},
+ {t:"Needles",p:296,s:["Thread","Patience"],x:"A needle's eye is 1.5 mm wide. The thread is 1 mm. The needle has never once been patient, and the thread has never once been straight."},
+ {t:"Nuts",p:288,s:["Trees","Seeds"],x:"A walnut is the seed of a tree that can live 100 years. The walnut is aware of this and uses it in conversation, to the irritation of the other nuts."},
+ {t:"Ovens",p:310,s:["Fire","Holes"],x:"The first oven was a hole in the ground with a fire in it. The hole is still the best part. The fire is a later, more temperamental addition."},
+ {t:"Oysters",p:301,s:["Shellfish","Sex"],x:"An oyster can change sex up to four times a year. It has never been asked to explain, and it would not, because it is an oyster."},
+ {t:"Paper",p:315,s:["China","Writing"],x:"Paper was invented in China in 105 AD. The first thing written on it was a complaint about paper. The complaint is lost, which is the first joke in the history of stationery."},
+ {t:"Pencils",p:334,s:["Graphite","Lines"],x:"A pencil can draw a line 56 km long. It has never been asked to draw one, and it is grateful. The graphite is not grateful, but the graphite has no say."},
+ {t:"Quinces",p:329,s:["Fruit","Pears"],x:"A quince is a fruit that smells like a pear that has been to a party. It is not edible raw, by common consent, and the quince has signed the consent."},
+ {t:"Quills",p:347,s:["Feathers","Writing"],x:"A quill is a feather that has been persuaded to write. The feather has never been paid, and the quill is, to this day, a barter economy."},
+ {t:"Ropes",p:340,s:["Knots","Fibre"],x:"A rope is 100 per cent fibre and 0 per cent opinion, until it is tied, at which point it has a strong opinion about the other end."},
+ {t:"Rulers",p:358,s:["Measuring","Centimetres"],x:"A ruler is 30 cm long and knows it. The ruler is not boastful, but it is accurate, which is worse, because it never stops."},
+ {t:"Staircases",p:352,s:["Germany","Steps"],x:"The shortest staircase in the world is in Germany. It has one step. It is very proud, and it is only technically a staircase, which is the point of it."},
+ {t:"Spoons",p:366,s:["Soup","5000 BC"],x:"The spoon was invented in 5000 BC, for soup. The soup was invented before the spoon, which is why the first soup was a disaster, and the first spoon was a revelation."},
+ {t:"Teapots",p:381,s:["Tea","1650"],x:"A teapot holds 1.2 litres. The first teapot held 1.2 litres. The teapot has not improved since 1650, and it has no intention of trying."},
+ {t:"Umbrellas",p:361,s:["Shade","Rain"],x:"The word umbrella comes from umbra, shade. The umbrella was invented to keep the shade in, not the rain out. The rain was a later, wetter idea."},
+ {t:"Violets",p:370,s:["Flowers","Mornings"],x:"A violet's flowers close at night and open in the morning. The violet has never once been late, and it has never once been asked to be."},
+ {t:"Wombles",p:379,s:["Wimbledon","Fiction"],x:"The Womble is a fictional creature that lives in Wimbledon Common and tidies it. Wimbledon Common has no comment, which is the Womble's favourite review."},
+ {t:"Xylophones",p:385,s:["Wood","Music"],x:"A xylophone is wood plus mallets plus one person who is not a percussionist. The wood is patient. The mallets are not, and the person is learning."},
+ {t:"Yachts",p:391,s:["Boats","Dutch"],x:"The word yacht comes from the Dutch jacht, meaning hunt. The yacht was originally a boat for hunting, which it still is, metaphorically, at anchor."},
+ {t:"Zebras",p:399,s:["Fingerprinting","Horses"],x:"A zebra's stripes are unique, like a fingerprint. The zebra has never been fingerprinted and does not intend to be. The stripes are its own business."}
+];
+var byTerm={};
+entries.forEach(function(e){byTerm[e.t]=e;});
+var LETTERS="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+var letter=null,query="";
+var lettersEl=$('#letters'),listEl=$('#indexList'),countEl=$('#count'),searchEl=$('#search');
+var detail=$('#detail');
+/* letter rail */
+var allBtn=document.createElement('button');
+allBtn.className='letter all sel';allBtn.textContent='ALL';
+allBtn.addEventListener('click',function(){letter=null;render();});
+lettersEl.appendChild(allBtn);
+LETTERS.forEach(function(L){
+  var b=document.createElement('button');b.className='letter';b.textContent=L;
+  b.addEventListener('click',function(){letter=(letter===L)?null:L;render();});
+  lettersEl.appendChild(b);
+});
+function matches(e){
+  if(letter&&e.t[0].toUpperCase()!==letter)return false;
+  if(query){
+    var hay=(e.t+' '+e.x).toLowerCase();
+    if(hay.indexOf(query)<0)return false;
+  }
+  return true;
+}
+function render(){
+  var shown=entries.filter(matches);
+  listEl.innerHTML='';
+  if(shown.length===0){
+    listEl.innerHTML='<div class="idx-empty">No entries match. The compilers have been notified, and they have decided not to add one. Try another letter, or fewer words.</div>';
+  }else{
+    shown.forEach(function(e){
+      var row=document.createElement('div');row.className='idx-row';row.setAttribute('role','button');row.tabIndex=0;
+      row.innerHTML='<span class="term">'+e.t+'</span><span class="dots"></span><span class="see">see '+e.s.join(', ')+'</span><span class="pg">'+e.p+'</span>';
+      row.addEventListener('click',function(){openEntry(e.t);});
+      row.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openEntry(e.t);}});
+      listEl.appendChild(row);
+    });
+  }
+  countEl.textContent=shown.length+' OF '+entries.length+' ENTRIES · '+(letter?'LETTER '+letter:'ALL LETTERS')+(query?' · “'+query.toUpperCase()+'”':'');
+  var btns=lettersEl.querySelectorAll('.letter:not(.all)');
+  for(var i=0;i<btns.length;i++){btns[i].classList.toggle('sel',btns[i].textContent===letter);}
+  allBtn.classList.toggle('sel',letter===null);
+}
+searchEl.addEventListener('input',function(){query=this.value.trim().toLowerCase();render();});
+function openEntry(term){
+  var e=byTerm[term];
+  if(!e)return;
+  $('#dTerm').textContent=e.t;
+  $('#dPage').textContent='PAGE '+e.p+' · VOLUME XII · '+e.s.length+' CROSS-REFERENCES';
+  $('#dText').textContent=e.x;
+  var links=$('#seeLinks');links.innerHTML='';
+  e.s.forEach(function(s){
+    var b=document.createElement('button');b.className='see-link';b.textContent=s;
+    if(byTerm[s]){b.addEventListener('click',function(){openEntry(s);});}
+    else{b.style.opacity='.55';b.title='Entry not in this volume';}
+    links.appendChild(b);
+  });
+  detail.hidden=false;
+  var rows=listEl.querySelectorAll('.idx-row');
+  for(var i=0;i<rows.length;i++){rows[i].classList.toggle('sel',rows[i].querySelector('.term').textContent===term);}
+  detail.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('#dClose').addEventListener('click',function(){detail.hidden=true;});
+render();
+/* entries sample */
+var sample=["Aardvarks","Clocks","Eels","Globes","Jellyfish","Kettles","Lighthouses","Maps","Pencils","Quinces","Umbrellas","Zebras"];
+var grid=$('#entriesGrid');
+sample.forEach(function(t){
+  var e=byTerm[t];
+  var d=document.createElement('article');d.className='entry';
+  d.innerHTML='<h3>'+e.t+'</h3><div class="ep">PAGE '+e.p+' · SEE ALSO: '+e.s.join(', ').toUpperCase()+'</div><p>'+e.x+'</p><div class="ese">— THE INDEX, VOL. XII, PAGE '+e.p+'</div>';
+  grid.appendChild(d);
+});
+/* order */
+$('#orderForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=$('#oname').value.trim(),addr=$('#oaddr').value.trim(),fmt=parseInt($('#oformat').value,10),qty=parseInt($('#oqty').value,10)||1,msg=$('#orderMsg');
+  if(name.length<2){msg.textContent='We need a name for the spine. Two letters at least.';return;}
+  if(addr.length<6){msg.textContent='We need an address to post the book to. Or choose the digital edition.';return;}
+  qty=Math.max(1,Math.min(12,qty));
+  msg.textContent='Order received: '+qty+' × volume XII for '+name+'. Total £'+(fmt*qty)+'. Numbered, signed at the colophon, posted in a stiff envelope. No payment is taken on this page.';
+});
+})();
+</script>
+</body>
+</html>

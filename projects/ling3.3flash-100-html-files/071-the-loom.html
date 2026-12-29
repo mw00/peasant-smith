@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Loom — A Weaver's Pattern Tool</title>
+<style>
+:root{--base:#f0e9d8;--panel:#e6ddc8;--ink:#1a1a1a;--muted:#6e7b85;--accent:#b5342c;--accent2:#2d4a6b;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
+.mono{font-family:'Courier New',Courier,monospace;}
+.masthead{border-bottom:3px double var(--ink);}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;padding-top:14px;padding-bottom:12px;}
+.brand{font-family:'Courier New',Courier,monospace;font-weight:bold;font-size:1.3rem;letter-spacing:.14em;}
+.brand em{color:var(--accent);font-style:normal;}
+nav{display:flex;flex-wrap:wrap;gap:14px;margin-left:auto;font-family:'Courier New',Courier,monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;}
+nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px;}
+nav a:hover{border-bottom-color:var(--accent);color:var(--accent);}
+.hero{padding:48px 0 40px;border-bottom:2px solid var(--ink);}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;letter-spacing:-.01em;}
+h1 .red{color:var(--accent);}
+.lede{margin-top:16px;font-size:1.05rem;max-width:46ch;color:#33302c;}
+.cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;}
+.btn{display:inline-block;font-family:'Courier New',Courier,monospace;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;padding:10px 16px;border:2px solid var(--ink);background:var(--base);color:var(--ink);text-decoration:none;cursor:pointer;transition:background .12s,color .12s;}
+.btn:hover{background:var(--ink);color:var(--base);}
+.btn.red{border-color:var(--accent);color:var(--accent);}
+.btn.red:hover{background:var(--accent);color:var(--base);}
+.btn.blue{border-color:var(--accent2);color:var(--accent2);}
+.btn.blue:hover{background:var(--accent2);color:var(--base);}
+.heroArt svg{width:100%;height:auto;display:block;border:2px solid var(--ink);background:var(--panel);}
+section{padding:44px 0;border-bottom:1px solid #cfc4a8;}
+.secHead{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;border-bottom:2px solid var(--ink);padding-bottom:10px;}
+.secHead h2{font-size:1.5rem;}
+.secHead .num{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--accent);letter-spacing:.1em;}
+.secHead .tag{margin-left:auto;font-family:'Courier New',Courier,monospace;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.card{border:2px solid var(--ink);background:var(--panel);padding:16px;}
+.card h3{font-size:1.05rem;margin-bottom:6px;}
+.card .meta{font-family:'Courier New',Courier,monospace;font-size:.75rem;color:var(--muted);margin-bottom:8px;}
+.card p{font-size:.92rem;}
+.priceList{list-style:none;}
+.priceList li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted var(--muted);padding:6px 0;font-size:.92rem;}
+.priceList .mono{color:var(--accent);}
+.draftWrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start;}
+.draftPanel{border:2px solid var(--ink);background:var(--panel);padding:14px;}
+.draftGrid{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;background:var(--ink);border:2px solid var(--ink);padding:2px;touch-action:manipulation;}
+.cell{aspect-ratio:1/1;background:var(--base);border:0;padding:0;cursor:pointer;}
+.cell:hover{outline:2px solid var(--ink);outline-offset:-2px;}
+.cell.warp{background:var(--accent);}
+.cell.weft{background:var(--accent2);}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-family:'Courier New',Courier,monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;}
+.legend span{display:inline-flex;align-items:center;gap:6px;}
+.sw{width:12px;height:12px;display:inline-block;border:1px solid var(--ink);}
+.sw.w{background:var(--accent);}.sw.f{background:var(--accent2);}.sw.e{background:var(--base);}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.controls .btn{padding:7px 11px;font-size:.72rem;}
+.clothPanel{border:2px solid var(--ink);background:var(--panel);padding:14px;}
+#clothBox svg{width:100%;height:auto;display:block;}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:14px;border:1px solid var(--ink);}
+.stats div{padding:8px 10px;border-bottom:1px solid #cfc4a8;}
+.stats div:nth-child(odd){border-right:1px solid #cfc4a8;}
+.stats dt{font-family:'Courier New',Courier,monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+.stats dd{font-family:'Courier New',Courier,monospace;font-size:1.05rem;font-weight:bold;}
+.note{margin-top:14px;font-size:.88rem;color:#4a463f;}
+.note .mono{color:var(--accent);}
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.field{display:flex;flex-direction:column;gap:4px;}
+.field.full{grid-column:1/-1;}
+.field label{font-family:'Courier New',Courier,monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+.field input,.field select,.field textarea{font-family:'Courier New',Courier,monospace;font-size:.9rem;padding:8px;border:1px solid var(--ink);background:var(--base);color:var(--ink);}
+.field textarea{resize:vertical;min-height:70px;}
+.out{margin-top:14px;border:2px solid var(--accent);background:var(--base);padding:12px;font-size:.92rem;display:none;}
+.out.show{display:block;}
+footer{padding:28px 0 40px;font-size:.85rem;color:#4a463f;}
+footer .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+footer h4{font-family:'Courier New',Courier,monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px;}
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;}
+  .draftWrap{grid-template-columns:1fr;}
+  .grid3{grid-template-columns:1fr;}
+  footer .wrap{grid-template-columns:1fr;}
+  nav{margin-left:0;}
+}
+@media(max-width:480px){
+  .formGrid{grid-template-columns:1fr;}
+  .stats{grid-template-columns:1fr;}
+  .stats div:nth-child(odd){border-right:0;}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">THE <em>LOOM</em></div>
+    <nav>
+      <a href="#studio">Studio</a>
+      <a href="#drafts">Drafts</a>
+      <a href="#cloth">Cloth</a>
+      <a href="#commissions">Commissions</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Every cloth begins as a <span class="red">grid of decisions.</span></h1>
+      <p class="lede">The Loom is a working weaver's studio on the River Wensum. Sixteen shafts, two colours, and a draft you can read with your fingers. Draw the pattern here; we will thread the loom in Norwich.</p>
+      <div class="cta">
+        <a class="btn red" href="#drafts">Open the draft</a>
+        <a class="btn" href="#commissions">Commission a length</a>
+      </div>
+    </div>
+    <div class="heroArt">
+      <svg viewBox="0 0 420 360" role="img" aria-label="A floor loom with red warp and blue weft">
+        <defs>
+          <pattern id="warpP" width="14" height="10" patternUnits="userSpaceOnUse">
+            <rect width="14" height="10" fill="#e6ddc8"/>
+            <rect x="6" width="3" height="10" fill="#b5342c"/>
+          </pattern>
+          <pattern id="clothP" width="20" height="20" patternUnits="userSpaceOnUse">
+            <rect width="20" height="20" fill="#f0e9d8"/>
+            <rect width="10" height="10" fill="#b5342c"/>
+            <rect x="10" y="10" width="10" height="10" fill="#2d4a6b"/>
+          </pattern>
+        </defs>
+        <rect width="420" height="360" fill="#e6ddc8"/>
+        <rect x="30" y="20" width="16" height="320" fill="#4a2d1d"/>
+        <rect x="374" y="20" width="16" height="320" fill="#4a2d1d"/>
+        <rect x="30" y="20" width="360" height="14" fill="#6e4a2d"/>
+        <rect x="30" y="326" width="360" height="14" fill="#6e4a2d"/>
+        <rect x="46" y="34" width="328" height="216" fill="url(#warpP)"/>
+        <rect x="46" y="120" width="328" height="10" fill="#8a6f4d"/>
+        <rect x="46" y="250" width="328" height="76" fill="url(#clothP)"/>
+        <rect x="46" y="250" width="328" height="76" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <ellipse cx="210" cy="232" rx="58" ry="9" fill="#8a6f4d" stroke="#1a1a1a" stroke-width="2"/>
+        <rect x="182" y="228" width="56" height="8" fill="#b5342c"/>
+        <path d="M240 232 Q 310 200 366 150" stroke="#2d4a6b" stroke-width="2" fill="none"/>
+        <text x="46" y="348" font-family="'Courier New',Courier,monospace" font-size="11" fill="#1a1a1a">LOOM No. 1 · "ADA" · 8 SHAFTS · 90 CM</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="studio">
+  <div class="wrap">
+    <div class="secHead"><span class="num">01</span><h2>The Studio</h2><span class="tag">Three looms · Four yarns</span></div>
+    <div class="grid3">
+      <div class="card">
+        <h3>Loom No. 1 — "Ada"</h3>
+        <div class="meta">8-shaft countermarch · 90 cm width</div>
+        <p>Warped 2 November 2026 with 2/8 cotton at 24 epi. Ada carries the studio's long runs: table runners, lengths of plain, and the occasional overshot.</p>
+      </div>
+      <div class="card">
+        <h3>Loom No. 2 — "Vera"</h3>
+        <div class="meta">4-shaft table loom · 60 cm width</div>
+        <p>Vera is the sampling loom. Every draft drawn on this page is warped on Vera first, at half scale, before it earns a place on Ada's cloth beam.</p>
+      </div>
+      <div class="card">
+        <h3>Loom No. 3 — "Mabel"</h3>
+        <div class="meta">Rigid heddle · 40 cm width</div>
+        <p>Mabel lives by the window and takes the quick work: scarves, bands, and the tea towels that keep the studio in flour and tea.</p>
+      </div>
+    </div>
+    <div class="grid3" style="margin-top:18px;">
+      <div class="card" style="grid-column:1/-1;">
+        <h3>The yarn shelf</h3>
+        <ul class="priceList">
+          <li><span>2/8 cotton, natural — cones of 500 g</span><span class="mono">£6.50 / 100 g</span></li>
+          <li><span>4-ply Shetland, moorit — hand-dyed in the studio</span><span class="mono">£9.00 / 100 g</span></li>
+          <li><span>Linen 16/2, wet-spun — for warp that lasts</span><span class="mono">£11.50 / 100 g</span></li>
+          <li><span>Silk noil, madder-dyed — the good stuff</span><span class="mono">£18.00 / 100 g</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="drafts">
+  <div class="wrap">
+    <div class="secHead"><span class="num">02</span><h2>The Drafts</h2><span class="tag">16 × 16 · click to cycle</span></div>
+    <div class="draftWrap">
+      <div class="draftPanel">
+        <div class="draftGrid" id="draftGrid" role="grid" aria-label="Weave draft, 16 by 16"></div>
+        <div class="legend">
+          <span><i class="sw e"></i>Empty</span>
+          <span><i class="sw w"></i>Warp up</span>
+          <span><i class="sw f"></i>Weft up</span>
+        </div>
+        <div class="controls">
+          <button class="btn red" id="btnClear" type="button">Clear</button>
+          <button class="btn blue" id="btnRandom" type="button">Random</button>
+          <button class="btn" id="btnPlain" type="button">Plain</button>
+          <button class="btn" id="btnTwill" type="button">Twill 2/2</button>
+          <button class="btn" id="btnBasket" type="button">Basket 2×2</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>How to read a draft</h3>
+        <p>Each square is one intersection of warp and weft. <span class="mono" style="color:var(--accent);">Red</span> means the warp thread passes over the weft; <span class="mono" style="color:var(--accent2);">blue</span> means the weft passes over the warp. Click a square to cycle empty → warp → weft. The cloth on the right is what the loom will make of it.</p>
+        <p style="margin-top:10px;">Start from a preset — plain weave is the simplest cloth there is; twill is the diagonal that makes denim; basket is the checkerboard of a picnic cloth. Then break the rules.</p>
+        <p style="margin-top:10px;">The studio keeps every draft that comes through here. If you like yours, send it to us with a commission and we will warp it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cloth">
+  <div class="wrap">
+    <div class="secHead"><span class="num">03</span><h2>The Cloth</h2><span class="tag">Live preview · computed yarn</span></div>
+    <div class="draftWrap">
+      <div class="clothPanel">
+        <div id="clothBox"></div>
+      </div>
+      <div>
+        <dl class="stats">
+          <div><dt>Threads drawn</dt><dd id="statThread">0 / 256</dd></div>
+          <div><dt>Warp ends</dt><dd id="statEnds">0</dd></div>
+          <div><dt>Weft picks</dt><dd id="statPicks">0</dd></div>
+          <div><dt>Coverage</dt><dd id="statCoverage">0%</dd></div>
+          <div><dt>Warp yarn</dt><dd id="statWarpYarn">0 m</dd></div>
+          <div><dt>Weft yarn</dt><dd id="statWeftYarn">0 m</dd></div>
+        </dl>
+        <p class="note">Yarn is computed at 2.6 m per end or pick, plus 15% for take-up and loom waste. A full 16-shaft repeat at this sett gives roughly <span class="mono">0.42 m</span> of cloth per repeat — the studio charges <span class="mono">£18/m</span> for custom lengths, warp and weft included.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="commissions">
+  <div class="wrap">
+    <div class="secHead"><span class="num">04</span><h2>Commissions</h2><span class="tag">Warped within a week</span></div>
+    <div class="draftWrap">
+      <div class="card">
+        <h3>Commission a length</h3>
+        <form id="commissionForm" novalidate>
+          <div class="formGrid">
+            <div class="field"><label for="cName">Name</label><input id="cName" type="text" placeholder="Ada Whitfield" required></div>
+            <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" placeholder="you@example.co.uk" required></div>
+            <div class="field"><label for="cCloth">Cloth</label>
+              <select id="cCloth">
+                <option>Table runner</option>
+                <option>Wall hanging</option>
+                <option>Scarf</option>
+                <option>Custom length</option>
+              </select>
+            </div>
+            <div class="field"><label for="cWidth">Width (cm)</label><input id="cWidth" type="number" min="10" max="90" value="45" required></div>
+            <div class="field"><label for="cLength">Length (m)</label><input id="cLength" type="number" min="0.5" max="20" step="0.5" value="2" required></div>
+            <div class="field"><label for="cYarn">Yarn</label>
+              <select id="cYarn">
+                <option>2/8 cotton, natural</option>
+                <option>4-ply Shetland, moorit</option>
+                <option>Linen 16/2</option>
+                <option>Silk noil, madder</option>
+              </select>
+            </div>
+            <div class="field full"><label for="cNotes">Notes</label><textarea id="cNotes" placeholder="The draft is attached from the page above."></textarea></div>
+          </div>
+          <div class="controls"><button class="btn red" type="submit">Send the commission</button></div>
+        </form>
+        <div class="out" id="commissionOut"></div>
+      </div>
+      <div class="card">
+        <h3>The price list</h3>
+        <ul class="priceList">
+          <li><span>Scarf, 45 × 180 cm, studio yarn</span><span class="mono">£85</span></li>
+          <li><span>Table runner, 40 × 160 cm</span><span class="mono">£140</span></li>
+          <li><span>Wall hanging, up to 60 × 90 cm</span><span class="mono">£220</span></li>
+          <li><span>Custom length, per metre</span><span class="mono">£18/m</span></li>
+          <li><span>Deposit to warp the loom</span><span class="mono">£40</span></li>
+        </ul>
+        <p style="margin-top:12px;font-size:.92rem;">Four steps: you draw the draft; we sample it on Vera; you approve the sample; Ada weaves it. From commission to cloth is four to six weeks. Every length leaves with its draft, its yarn record, and a note from the weaver.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>The Loom</h4>
+      <p>3 Ferry Lane, Norwich NR2 4QD<br>Open studio: Saturdays 10:00–16:00<br>Thread the loom, drink the tea.</p>
+    </div>
+    <div>
+      <h4>Write</h4>
+      <p>studio@theloom.example<br>+44 1603 555 214<br>Commissions answered within two days.</p>
+    </div>
+    <div>
+      <h4>Colophon</h4>
+      <p>Set in Georgia and Courier New. No pixels were woven in the making of this page. The draft you draw is yours; the cloth is ours.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var N=16, draft=[], cells=[], i, k;
+for(i=0;i<N*N;i++){draft.push(0);}
+var grid=document.getElementById('draftGrid');
+for(i=0;i<N*N;i++){
+  var b=document.createElement('button');
+  b.type='button';
+  b.className='cell';
+  b.setAttribute('aria-label','Draft cell '+(i+1));
+  (function(idx){
+    b.addEventListener('click',function(){draft[idx]=(draft[idx]+1)%3;paint(idx);refresh();});
+  })(i);
+  grid.appendChild(b);cells.push(b);
+}
+function paint(idx){var v=draft[idx];cells[idx].className='cell'+(v===1?' warp':(v===2?' weft':''));}
+function paintAll(){for(var j=0;j<N*N;j++){paint(j);}refresh();}
+function preset(fn){for(var j=0;j<N*N;j++){var r=Math.floor(j/N),c=j%N;draft[j]=fn(r,c);}paintAll();}
+document.getElementById('btnClear').addEventListener('click',function(){for(var j=0;j<N*N;j++){draft[j]=0;}paintAll();});
+document.getElementById('btnRandom').addEventListener('click',function(){for(var j=0;j<N*N;j++){draft[j]=Math.random()<0.45?0:(Math.random()<0.5?1:2);}paintAll();});
+document.getElementById('btnPlain').addEventListener('click',function(){preset(function(r,c){return (r+c)%2===0?1:2;});});
+document.getElementById('btnTwill').addEventListener('click',function(){preset(function(r,c){return ((r+c)%4)<2?1:2;});});
+document.getElementById('btnBasket').addEventListener('click',function(){preset(function(r,c){return (Math.floor(r/2)+Math.floor(c/2))%2===0?1:2;});});
+function columnHasWarp(c){for(var r=0;r<N;r++){if(draft[r*N+c]===1){return true;}}return false;}
+function rowHasWeft(r){for(var c=0;c<N;c++){if(draft[r*N+c]===2){return true;}}return false;}
+function compute(){
+  var warp=0,weft=0,colHas={},rowHas={},r,c,v;
+  for(var j=0;j<N*N;j++){v=draft[j];if(v===1){warp++;}else if(v===2){weft++;}}
+  for(r=0;r<N;r++){for(c=0;c<N;c++){v=draft[r*N+c];if(v===1){colHas[c]=1;}if(v===2){rowHas[r]=1;}}}
+  var ends=Object.keys(colHas).length,picks=Object.keys(rowHas).length;
+  return {warp:warp,weft:weft,ends:ends,picks:picks,
+    warpYarn:Math.round(ends*2.6*1.15*10)/10,
+    weftYarn:Math.round(picks*2.6*1.15*10)/10,
+    coverage:Math.round((warp+weft)/(N*N)*100)};
+}
+function drawCloth(){
+  var cell=20,pad=10,size=pad*2+N*cell,r,c;
+  var out='<svg viewBox="0 0 '+size+' '+size+'" role="img" aria-label="Cloth preview">';
+  out+='<rect width="'+size+'" height="'+size+'" fill="#f2ecd9"/>';
+  for(c=0;c<N;c++){if(columnHasWarp(c)){var x=pad+c*cell+cell/2;out+='<line x1="'+x+'" y1="'+pad+'" x2="'+x+'" y2="'+(size-pad)+'" stroke="#b5342c" stroke-width="6"/>';}}
+  for(r=0;r<N;r++){if(rowHasWeft(r)){var y=pad+r*cell+cell/2;out+='<line x1="'+pad+'" y1="'+y+'" x2="'+(size-pad)+'" y2="'+y+'" stroke="#2d4a6b" stroke-width="6"/>';}}
+  for(r=0;r<N;r++){for(c=0;c<N;c++){var v=draft[r*N+c];
+    if(v===1){out+='<rect x="'+(pad+c*cell+2)+'" y="'+(pad+r*cell+2)+'" width="16" height="16" fill="#b5342c"/>';}
+    else if(v===2){out+='<rect x="'+(pad+c*cell+2)+'" y="'+(pad+r*cell+2)+'" width="16" height="16" fill="#2d4a6b"/>';}}}
+  out+='<rect x="1" y="1" width="'+(size-2)+'" height="'+(size-2)+'" fill="none" stroke="#1a1a1a" stroke-width="2"/></svg>';
+  document.getElementById('clothBox').innerHTML=out;
+}
+function refresh(){
+  var s=compute();
+  document.getElementById('statThread').textContent=(s.warp+s.weft)+' / 256';
+  document.getElementById('statEnds').textContent=s.ends;
+  document.getElementById('statPicks').textContent=s.picks;
+  document.getElementById('statCoverage').textContent=s.coverage+'%';
+  document.getElementById('statWarpYarn').textContent=s.warpYarn.toFixed(1)+' m';
+  document.getElementById('statWeftYarn').textContent=s.weftYarn.toFixed(1)+' m';
+  drawCloth();
+}
+var form=document.getElementById('commissionForm');
+form.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var name=document.getElementById('cName').value.trim();
+  var email=document.getElementById('cEmail').value.trim();
+  if(!name||!email){document.getElementById(!name?'cName':'cEmail').focus();return;}
+  var ref='L-2026-'+(1000+Math.floor(Math.random()*9000));
+  var cloth=document.getElementById('cCloth').value;
+  var width=document.getElementById('cWidth').value;
+  var length=document.getElementById('cLength').value;
+  var out=document.getElementById('commissionOut');
+  out.innerHTML='<p><strong>Commission received.</strong> Reference <span class="mono">'+ref+'</span>. '+name.replace(/</g,'&lt;')+', your '+cloth.toLowerCase()+' of '+width+' cm × '+length+' m goes on the warping board this week. We will write to confirm the yarn and the deposit of £40 within two days.</p>';
+  out.className='out show';
+  form.reset();
+});
+preset(function(r,c){return ((r+c)%4)<2?1:2;});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Radio Telescope Array</title>
+<style>
+:root{
+  --base:#141428; --panel:#1e1e38; --ink:#f0e9d8; --muted:#8a8aa0;
+  --accent:#c9a227; --accent2:#6e7b85;
+  --rule:rgba(201,162,39,.28); --rule2:rgba(138,138,160,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:'Courier New',monospace;font-size:14px;line-height:1.6;background-image:linear-gradient(rgba(201,162,39,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,162,39,.04) 1px,transparent 1px);background-size:40px 40px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+a{color:var(--accent)}
+.masthead{border-bottom:1px solid var(--rule)}
+.masthead .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand b{display:block;font-size:17px;letter-spacing:.02em}
+.brand span{display:block;font-size:11px;color:var(--muted);letter-spacing:.14em}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{font-size:13px;letter-spacing:.05em;color:var(--ink);text-decoration:none;padding:7px 11px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.hero{padding:52px 0 40px;border-bottom:1px solid var(--rule)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{font-size:12px;letter-spacing:.22em;color:var(--accent);margin-bottom:14px}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,4.4vw,50px);line-height:1.1;font-weight:normal;margin-bottom:18px}
+h1 em{color:var(--accent);font-style:italic}
+.lede{color:var(--muted);font-size:16px;max-width:52ch;margin-bottom:26px;font-family:Georgia,'Times New Roman',serif}
+.btn{display:inline-block;font-size:13px;font-weight:bold;letter-spacing:.06em;padding:11px 20px;background:var(--accent);color:#141428;text-decoration:none;border:1px solid var(--accent);cursor:pointer}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--muted)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap}
+.herofigure{background:var(--panel);border:1px solid var(--rule);padding:10px}
+.herofigure svg{display:block;width:100%;height:auto}
+section{padding:54px 0;border-bottom:1px solid var(--rule)}
+h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(24px,3vw,34px);font-weight:normal;margin-bottom:10px}
+h2 .no{font-size:15px;letter-spacing:.15em;color:var(--accent);display:block;margin-bottom:8px}
+.sec-intro{color:var(--muted);max-width:64ch;margin-bottom:30px;font-family:Georgia,'Times New Roman',serif}
+.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start}
+.prose p{margin-bottom:14px;font-family:Georgia,'Times New Roman',serif}
+.prose b{color:var(--accent)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.stat{background:var(--panel);padding:16px 14px}
+.stat b{display:block;font-size:24px;color:var(--accent);line-height:1.1}
+.stat span{font-size:10.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.specs{margin-top:22px;border:1px solid var(--rule);background:var(--panel);padding:18px 20px}
+.specs h3{font-size:12px;letter-spacing:.2em;color:var(--accent);margin-bottom:12px}
+.specs table{width:100%;border-collapse:collapse;font-size:12.5px}
+.specs td{padding:5px 6px;border-bottom:1px dashed var(--rule2)}
+.specs td:first-child{color:var(--muted)}
+.config{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.controls{background:var(--panel);border:1px solid var(--rule);padding:20px}
+.controls h3{font-size:12px;letter-spacing:.2em;color:var(--accent);margin-bottom:16px}
+.ctl{margin-bottom:18px}
+.ctl label{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:7px}
+.ctl label output{color:var(--accent);font-weight:bold}
+input[type=range]{width:100%;accent-color:var(--accent);height:22px}
+select{background:var(--base);color:var(--ink);border:1px solid var(--muted);font-family:'Courier New',monospace;font-size:13px;padding:9px 10px;width:100%;max-width:100%}
+select:focus{outline:none;border-color:var(--accent)}
+.readouts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:18px}
+.ro{background:var(--base);padding:12px}
+.ro b{display:block;font-size:17px;color:var(--accent);line-height:1.2}
+.ro span{font-size:9.5px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.blueprint{background:var(--panel);border:1px solid var(--rule);padding:14px}
+.blueprint svg{display:block;width:100%;height:auto}
+.bp-legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:10px;color:var(--muted);margin-top:10px;letter-spacing:.08em}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);background:var(--panel)}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:700px}
+.tbl th{text-align:left;color:var(--accent);border-bottom:2px solid var(--accent);padding:9px 12px;letter-spacing:.05em;font-size:11px;text-transform:uppercase;white-space:nowrap}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--rule2);vertical-align:top}
+.tbl tr:hover td{background:rgba(201,162,39,.06)}
+form.data{background:var(--panel);border:1px solid var(--rule);padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+form.data .full{grid-column:1/-1}
+form.data label{display:block;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
+input[type=text],input[type=email],input[type=date],input[type=number],textarea{width:100%;background:var(--base);color:var(--ink);border:1px solid var(--muted);font-family:'Courier New',monospace;font-size:13px;padding:9px 10px;max-width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+.confirm{border:1px solid var(--accent);background:rgba(201,162,39,.12);padding:14px 16px;font-size:13px}
+.confirm b{color:var(--accent)}
+.prop-list{margin-top:14px;font-size:12.5px;color:var(--muted)}
+.prop-list div{padding:6px 0;border-bottom:1px dashed var(--rule2)}
+.prop-list b{color:var(--ink)}
+footer{padding:44px 0 54px}
+.footgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+footer h4{font-size:11.5px;letter-spacing:.2em;color:var(--accent);margin-bottom:12px;text-transform:uppercase}
+footer p{color:var(--muted);font-size:13px;margin-bottom:6px}
+footer .colophon{font-size:12px;border-top:1px solid var(--rule);margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:900px){
+  .hero-grid,.cols,.config{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  .hero{padding:34px 0 30px}
+  section{padding:38px 0}
+  form.data{grid-template-columns:1fr}
+  .readouts{grid-template-columns:1fr 1fr}
+  .footgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M8,26 Q17,8 26,26" fill="none" stroke="#c9a227" stroke-width="1.8"/><path d="M8,26 h18" stroke="#c9a227" stroke-width="1.6"/><line x1="17" y1="26" x2="17" y2="14" stroke="#c9a227" stroke-width="1.4"/><circle cx="17" cy="12" r="2" fill="#c9a227"/><path d="M6,30 h22" stroke="#6e7b85" stroke-width="1.4"/><path d="M17,14 L24,8" stroke="#6e7b85" stroke-width="1.2"/></svg>
+      <span><b>The Radio Telescope Array</b><span>Wren's Flat &middot; Est. 1974</span></span>
+    </a>
+    <nav>
+      <a href="#array">The Array</a>
+      <a href="#configurator">The Configurator</a>
+      <a href="#observations">The Observations</a>
+      <a href="#data">The Data</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">SITE 4 &middot; WREN'S FLAT &middot; 54.3&deg;N 2.1&deg;W</div>
+      <h1>The sky, <em>resolved.</em></h1>
+      <p class="lede">We are a research array of sixteen dishes on a flat field in the north. The sky is not a picture; it is a signal, and the signal is resolved by baselines. Move the baseline, change the array, and watch the resolution change with it.</p>
+      <div class="btnrow">
+        <a class="btn" href="#configurator">Open the configurator</a>
+        <a class="btn ghost" href="#array">Read the array</a>
+      </div>
+    </div>
+    <figure class="herofigure">
+      <svg viewBox="0 0 460 340" role="img" aria-label="A blueprint of an antenna field with baselines and coordinates">
+        <rect width="460" height="340" fill="#1e1e38"/>
+        <g stroke="rgba(201,162,39,.14)" stroke-width="1"><path d="M0,68 h460 M0,136 h460 M0,204 h460 M0,272 h460 M92,0 v340 M184,0 v340 M276,0 v340 M368,0 v340"/></g>
+        <g stroke="rgba(201,162,39,.35)" stroke-width="1">
+          <path d="M80,250 L200,120 M80,250 L330,180 M200,120 L330,180 M200,120 L390,90 M330,180 L390,90 M80,250 L140,290 M140,290 L330,180 M390,90 L420,140"/>
+        </g>
+        <g fill="#141428" stroke="#c9a227" stroke-width="1.6">
+          <circle cx="80" cy="250" r="9"/><circle cx="200" cy="120" r="9"/><circle cx="330" cy="180" r="9"/><circle cx="390" cy="90" r="9"/><circle cx="140" cy="290" r="9"/><circle cx="420" cy="140" r="9"/>
+        </g>
+        <g fill="none" stroke="#c9a227" stroke-width="1.2">
+          <path d="M74,252 q6,-8 12,0 M194,122 q6,-8 12,0 M324,182 q6,-8 12,0 M384,92 q6,-8 12,0 M134,292 q6,-8 12,0 M414,142 q6,-8 12,0"/>
+        </g>
+        <g font-family="Courier New, monospace" font-size="9" fill="#8a8aa0" letter-spacing="1">
+          <text x="80" y="274" text-anchor="middle">A1</text><text x="200" y="104" text-anchor="middle">A2</text><text x="330" y="204" text-anchor="middle">A3</text><text x="390" y="74" text-anchor="middle">A4</text><text x="140" y="314" text-anchor="middle">A5</text><text x="420" y="164" text-anchor="middle">A6</text>
+          <text x="16" y="24">E 412 880</text><text x="16" y="38">N 602 114</text>
+          <text x="360" y="322">BASELINE 240 M</text>
+        </g>
+        <g>
+          <path d="M200,60 Q230,20 260,60" fill="none" stroke="#c9a227" stroke-width="2"/>
+          <path d="M200,60 h60" stroke="#c9a227" stroke-width="1.6"/>
+          <line x1="230" y1="60" x2="230" y2="40" stroke="#c9a227" stroke-width="1.4"/>
+          <circle cx="230" cy="36" r="3" fill="#c9a227"/>
+          <path d="M230,36 L258,14" stroke="#6e7b85" stroke-width="1.2"/>
+          <text x="270" y="30" font-family="Courier New, monospace" font-size="9" fill="#8a8aa0" letter-spacing="1">THE 12-METRE DISH</text>
+        </g>
+        <text x="16" y="322" font-family="Courier New, monospace" font-size="9" fill="#8a8aa0" letter-spacing="1">FIG. 1 &middot; THE ANTENNA FIELD, LOOKING NORTH-EAST</text>
+      </svg>
+    </figure>
+  </div>
+</div>
+
+<main>
+
+<section id="array">
+  <div class="wrap">
+    <h2><span class="no">I &middot; THE ARRAY</span>The antennas, the site</h2>
+    <div class="cols">
+      <div class="prose">
+        <p>The array was built in <b>1974</b> on Wren's Flat, a field so level that the original surveyors used a single string and a spirit level for a mile. Sixteen dishes, twelve metres each, stand on concrete pads poured in the same week. The longest baseline is <b>one kilometre</b>; the shortest is ten metres.</p>
+        <p>The dishes are not telescopes in the ordinary sense. Each one is a <b>12-metre parabolic reflector</b> that hears the sky at four wavelengths, from 21 centimetres down to 1.3 millimetres. The signal from every pair of dishes is combined in the correlator — a room of grey cabinets under the control building — and the pair is called a <b>baseline</b>.</p>
+        <p>The resolution of the array is set by the longest baseline, not by the size of any dish. That is the whole trick: <b>a small field, a long baseline, a sharp picture.</b> The configurator below lets you move it.</p>
+      </div>
+      <div>
+        <div class="stats">
+          <div class="stat"><b>16</b><span>Dishes</span></div>
+          <div class="stat"><b>12 m</b><span>Diameter</span></div>
+          <div class="stat"><b>1 km</b><span>Max baseline</span></div>
+          <div class="stat"><b>1974</b><span>Built</span></div>
+        </div>
+        <div class="specs">
+          <h3>THE SITE &middot; SPECIFICATIONS</h3>
+          <table>
+            <tr><td>Site</td><td>Wren's Flat, Site 4</td></tr>
+            <tr><td>Elevation</td><td>214 m above sea level</td></tr>
+            <tr><td>Receivers</td><td>L, S, C, X, K bands</td></tr>
+            <tr><td>Correlator</td><td>2-bit, 512 channels</td></tr>
+            <tr><td>Control</td><td>Building 1, the grey room</td></tr>
+            <tr><td>Weather</td><td>Wind up to 45 mph, closed above</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="configurator">
+  <div class="wrap">
+    <h2><span class="no">II &middot; THE CONFIGURATOR</span>The baseline, the resolution</h2>
+    <p class="sec-intro">Move the baseline and the antenna count; the array is redrawn and the resolution and sensitivity are computed from the wavelength. The resolution is the synthesized beam: 1.22&thinsp;&lambda;/B, converted to arcseconds.</p>
+    <div class="config">
+      <div class="controls">
+        <h3>THE ARRAY &middot; LIVE</h3>
+        <div class="ctl">
+          <label for="baseSlider">Longest baseline <output id="baseOut">240 m</output></label>
+          <input type="range" id="baseSlider" min="10" max="1000" step="10" value="240">
+        </div>
+        <div class="ctl">
+          <label for="countSel">Antenna count</label>
+          <select id="countSel">
+            <option value="4">4 antennas</option><option value="6">6 antennas</option><option value="8">8 antennas</option><option value="10">10 antennas</option><option value="12">12 antennas</option><option value="14">14 antennas</option><option value="16" selected>16 antennas</option>
+          </select>
+        </div>
+        <div class="ctl">
+          <label for="waveSel">Wavelength</label>
+          <select id="waveSel">
+            <option value="0.21">21 cm &middot; 1420 MHz (L band)</option>
+            <option value="0.06">6 cm &middot; 5000 MHz (C band)</option>
+            <option value="0.003">3 mm &middot; 100 GHz (K band)</option>
+            <option value="0.0013">1.3 mm &middot; 230 GHz (K&sup2; band)</option>
+          </select>
+        </div>
+        <div class="readouts">
+          <div class="ro"><b id="roRes">0.0</b><span>Resolution (arcsec)</span></div>
+          <div class="ro"><b id="roSens">0.0</b><span>Sensitivity (mJy, 1 hr)</span></div>
+          <div class="ro"><b id="roBase">0</b><span>Baselines</span></div>
+          <div class="ro"><b id="roMin">0</b><span>Shortest baseline (m)</span></div>
+        </div>
+      </div>
+      <div class="blueprint">
+        <svg id="arraySVG" viewBox="0 0 600 420" role="img" aria-label="The antenna array, drawn to the current configuration"></svg>
+        <div class="bp-legend">
+          <span>SITE 4 &middot; WREN'S FLAT &middot; LOOKING NORTH-EAST</span>
+          <span>GRID 100 M &middot; SCALE VARIES WITH BASELINE</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="observations">
+  <div class="wrap">
+    <h2><span class="no">III &middot; THE OBSERVATIONS</span>The log of the last quarter</h2>
+    <p class="sec-intro">Every observation is logged with its configuration, its wavelength and its principal investigator. The log is public; the data is released after a year.</p>
+    <div class="tablewrap">
+      <table class="tbl">
+        <thead><tr><th>Date</th><th>Target</th><th>Config</th><th>Wavelength</th><th>Integration</th><th>PI</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>12 Dec 2026</td><td>Wren's Flat HII region</td><td>16 &middot; 1.0 km</td><td>21 cm</td><td>4 h</td><td>Dr. H. Merrick</td><td>Reduced</td></tr>
+          <tr><td>28 Nov 2026</td><td>The Crab Pulsar</td><td>16 &middot; 1.0 km</td><td>6 cm</td><td>2 h</td><td>P. Sandoval</td><td>Reduced</td></tr>
+          <tr><td>14 Nov 2026</td><td>M87, the jet base</td><td>16 &middot; 1.0 km</td><td>1.3 mm</td><td>6 h</td><td>J. Okoro</td><td>Reduced</td></tr>
+          <tr><td>02 Nov 2026</td><td>OH masers, W3(OH)</td><td>12 &middot; 600 m</td><td>1.3 cm</td><td>3 h</td><td>E. Blackwood</td><td>Reduced</td></tr>
+          <tr><td>19 Oct 2026</td><td>The Galactic Centre</td><td>16 &middot; 1.0 km</td><td>3 mm</td><td>5 h</td><td>Dr. H. Merrick</td><td>Reduced</td></tr>
+          <tr><td>05 Oct 2026</td><td>Sgr A*, the flare</td><td>16 &middot; 1.0 km</td><td>1.3 mm</td><td>8 h</td><td>J. Okoro</td><td>Reduced</td></tr>
+          <tr><td>21 Sep 2026</td><td>The Whirlpool Galaxy</td><td>10 &middot; 400 m</td><td>21 cm</td><td>2 h</td><td>P. Sandoval</td><td>Archived</td></tr>
+          <tr><td>08 Sep 2026</td><td>Star-forming core, L1544</td><td>8 &middot; 200 m</td><td>3 mm</td><td>4 h</td><td>E. Blackwood</td><td>Archived</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="data">
+  <div class="wrap">
+    <h2><span class="no">IV &middot; THE DATA</span>Proposal a night</h2>
+    <p class="sec-intro">The array takes proposals twice a year. Give the target, the wavelength and the hours; the time allocation committee reads every one, usually with a kettle beside it.</p>
+    <form class="data" id="dataForm" novalidate>
+      <div><label for="pName">Your name</label><input type="text" id="pName" placeholder="Dr. H. Merrick" required></div>
+      <div><label for="pEmail">Email</label><input type="email" id="pEmail" placeholder="you@array.example" required></div>
+      <div><label for="pTarget">Target</label><input type="text" id="pTarget" placeholder="The Crab Pulsar" required></div>
+      <div><label for="pHours">Hours requested</label><input type="number" id="pHours" value="4" min="1" max="48"></div>
+      <div><label for="pWave">Wavelength</label>
+        <select id="pWave"><option>21 cm</option><option>6 cm</option><option>3 mm</option><option>1.3 mm</option><option>1.3 cm</option></select>
+      </div>
+      <div><label for="pConfig">Configuration</label>
+        <select id="pConfig"><option>16 antennas &middot; 1.0 km</option><option>12 antennas &middot; 600 m</option><option>10 antennas &middot; 400 m</option><option>8 antennas &middot; 200 m</option><option>4 antennas &middot; 100 m</option></select>
+      </div>
+      <div class="full"><label for="pNote">The case for the observation</label><textarea id="pNote" rows="4" placeholder="The Crab Pulsar's giant pulses are unpredictable; four hours at 6 cm will catch at least two, and the timing will hold to a microsecond." required></textarea></div>
+      <div class="full"><button class="btn" type="submit">Send the proposal</button></div>
+      <div class="full" id="dataMsg"></div>
+    </form>
+    <div class="prop-list" id="propList"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <h4>The Array</h4>
+        <p>Site 4, Wren's Flat, Northumberland NE48 2QW</p>
+        <p>Visitors: first Sunday, monthly</p>
+        <p>Control: Building 1, the grey room</p>
+      </div>
+      <div>
+        <h4>The Array</h4>
+        <p>Director: Dr. H. Merrick</p>
+        <p>Correlator: J. Okoro</p>
+        <p>Registered unit No. 1974/11</p>
+      </div>
+      <div>
+        <h4>Colophon</h4>
+        <p>Data set in Courier New; prose in Georgia.</p>
+        <p>All arrays drawn from the site survey.</p>
+        <p>&copy; 2026 The Radio Telescope Array</p>
+      </div>
+    </div>
+    <div class="colophon">
+      <span>A SMALL FIELD, A LONG BASELINE, A SHARP PICTURE</span>
+      <span>EST. 1974</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var baseSlider=document.getElementById("baseSlider");
+var baseOut=document.getElementById("baseOut");
+var countSel=document.getElementById("countSel");
+var waveSel=document.getElementById("waveSel");
+var arraySVG=document.getElementById("arraySVG");
+var roRes=document.getElementById("roRes"),roSens=document.getElementById("roSens"),roBase=document.getElementById("roBase"),roMin=document.getElementById("roMin");
+
+function draw(){
+  var N=+countSel.value,B=+baseSlider.value,lam=+waveSel.value;
+  baseOut.textContent=B+" m";
+  var cx=300,cy=210;
+  var scale=170/(B/2);
+  var golden=Math.PI*(3-Math.sqrt(5));
+  var pts=[],i,j;
+  for(i=0;i<N;i++){
+    var r=(B/2)*Math.sqrt((i+0.5)/N);
+    var a=i*golden;
+    pts.push({x:cx+r*scale*Math.cos(a),y:cy+r*scale*Math.sin(a),r:r});
+  }
+  var lines="";
+  for(i=0;i<N;i++){for(j=i+1;j<N;j++){
+    lines+='<line x1="'+pts[i].x.toFixed(1)+'" y1="'+pts[i].y.toFixed(1)+'" x2="'+pts[j].x.toFixed(1)+'" y2="'+pts[j].y.toFixed(1)+'" stroke="rgba(201,162,39,.22)" stroke-width="1"/>';
+  }}
+  var dishes="";
+  pts.forEach(function(p,k){
+    dishes+='<g transform="translate('+p.x.toFixed(1)+','+p.y.toFixed(1)+')">'+
+      '<circle r="8" fill="#141428" stroke="#c9a227" stroke-width="1.5"/>'+
+      '<path d="M-4.5,2.5 Q0,-4.5 4.5,2.5" fill="none" stroke="#c9a227" stroke-width="1.2"/>'+
+      '<line x1="0" y1="-8" x2="0" y2="-4" stroke="#c9a227" stroke-width="1.2"/>'+
+      '<text x="11" y="3" font-family="Courier New, monospace" font-size="8.5" fill="#8a8aa0">A'+(k+1)+'</text></g>';
+  });
+  var grid="";
+  for(i=-2;i<=2;i++){
+    grid+='<line x1="'+(cx+i*80)+'" y1="20" x2="'+(cx+i*80)+'" y2="400" stroke="rgba(201,162,39,.1)" stroke-width="1"/>';
+    grid+='<line x1="20" y1="'+(cy+i*80)+'" x2="580" y2="'+(cy+i*80)+'" stroke="rgba(201,162,39,.1)" stroke-width="1"/>';
+  }
+  var minB=Infinity;
+  for(i=0;i<N;i++){for(j=i+1;j<N;j++){
+    var d=Math.sqrt(Math.pow(pts[i].x-pts[j].x,2)+Math.pow(pts[i].y-pts[j].y,2))/scale;
+    if(d<minB)minB=d;
+  }}
+  var res=1.22*lam/B*206265;
+  var sens=3.2/Math.sqrt(N)*Math.sqrt(0.21/lam);
+  roRes.textContent=res>=100?res.toFixed(0):res>=1?res.toFixed(1):res.toFixed(2);
+  roSens.textContent=sens.toFixed(2);
+  roBase.textContent=N*(N-1)/2;
+  roMin.textContent=minB.toFixed(0);
+  arraySVG.innerHTML=
+    '<rect width="600" height="420" fill="#141428"/>'+
+    grid+
+    '<circle cx="'+cx+'" cy="'+cy+'" r="170" fill="none" stroke="rgba(201,162,39,.3)" stroke-width="1" stroke-dasharray="5 5"/>'+
+    lines+dishes+
+    '<g font-family="Courier New, monospace" font-size="9" fill="#8a8aa0" letter-spacing="1">'+
+      '<text x="20" y="26">E 412 880 &middot; N 602 114</text>'+
+      '<text x="20" y="40">SITE 4 &middot; WREN\'S FLAT</text>'+
+      '<text x="580" y="26" text-anchor="end">N</text><path d="M576,32 L576,52 M576,32 L572,40 M576,32 L580,40" stroke="#8a8aa0" stroke-width="1" fill="none"/>'+
+      '<text x="580" y="404" text-anchor="end">BASELINE '+B+' M &middot; '+N+' DISHES &middot; '+(N*(N-1)/2)+' BASELINES</text>'+
+      '<text x="20" y="404">SCALE: 1 PX = '+(B/2/170).toFixed(1)+' M</text>'+
+    '</g>';
+}
+[baseSlider,countSel,waveSel].forEach(function(inp){
+  inp.addEventListener("input",draw);
+  inp.addEventListener("change",draw);
+});
+draw();
+
+/* proposals */
+var propCount=0;
+document.getElementById("dataForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=document.getElementById("pName").value.trim();
+  var email=document.getElementById("pEmail").value.trim();
+  var target=document.getElementById("pTarget").value.trim();
+  var note=document.getElementById("pNote").value.trim();
+  var msg=document.getElementById("dataMsg");
+  if(!name||!email||!target||!note){msg.innerHTML='<div class="confirm">A proposal needs a name, an email, a target and the case for the observation.</div>';return;}
+  propCount++;
+  var num="PROP-2027-"+String(propCount).padStart(3,"0");
+  var hours=document.getElementById("pHours").value;
+  var wave=document.getElementById("pWave").value;
+  var cfg=document.getElementById("pConfig").value;
+  msg.innerHTML='<div class="confirm">Proposal filed as <b>'+num+'</b>. The time allocation committee meets on the first Monday of the month.</div>';
+  var list=document.getElementById("propList");
+  var row=document.createElement("div");
+  row.innerHTML='<b>'+num+'</b> &middot; '+target+' &middot; '+wave+' &middot; '+hours+' h &middot; '+cfg+' &middot; '+name;
+  list.insertBefore(row,list.firstChild);
+  this.reset();
+  document.getElementById("pHours").value=4;
+});
+})();
+</script>
+</body>
+</html>

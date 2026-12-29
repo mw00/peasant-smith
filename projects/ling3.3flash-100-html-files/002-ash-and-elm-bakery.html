@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ash &amp; Elm — Wood-fired Bakery</title>
+<style>
+:root{
+  --base:#f4ecdd; --panel:#ebe0cc; --ink:#2b1d16; --muted:#8a7a66;
+  --accent:#d9772f; --sage:#8a9a5b; --line:rgba(43,29,22,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+.masthead{border-bottom:2px solid var(--ink);padding:18px 0}
+.masthead .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-size:1.5rem;letter-spacing:.01em}
+.brand em{font-style:normal;color:var(--accent)}
+.brand small{display:block;font-family:'Courier New',Courier,monospace;font-size:.6rem;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;margin-top:3px}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-family:'Courier New',Courier,monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+nav a{padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--accent);color:var(--accent)}
+.hero{padding:50px 0 30px;text-align:center}
+.hero h1{font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.02;font-weight:normal;letter-spacing:-.01em}
+.hero h1 span{color:var(--accent);font-style:italic}
+.hero .sub{max-width:52ch;margin:20px auto 24px;color:var(--muted);font-size:1.05rem}
+.cta{display:inline-block;background:var(--ink);color:var(--base);font-family:'Courier New',Courier,monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:14px 28px;border:0;cursor:pointer}
+.cta:hover{background:var(--accent)}
+.arch{margin:38px auto 0;max-width:760px;border:1px solid var(--line);background:var(--panel)}
+.arch svg{display:block;width:100%;height:auto}
+.strip{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin:26px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip div{flex:1 1 120px;padding:12px 8px;border-right:1px solid var(--line);text-align:center}
+.strip div:last-child{border-right:0}
+.strip b{display:block;font-family:'Courier New',Courier,monospace;font-size:1rem;color:var(--accent);font-weight:normal}
+.strip span{font-family:'Courier New',Courier,monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+section{padding:58px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:normal;margin-bottom:8px}
+.kicker{font-family:'Courier New',Courier,monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.lede{color:var(--muted);max-width:64ch;margin-bottom:26px}
+.fire-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:38px;align-items:start}
+.fire-grid p{margin-bottom:16px;color:#3a2a20}
+.day{border:1px solid var(--line);background:var(--panel);padding:20px}
+.day h3{font-family:'Courier New',Courier,monospace;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:normal;margin-bottom:14px}
+.day dl{font-family:'Courier New',Courier,monospace;font-size:.82rem}
+.day dt{color:var(--muted);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;margin-top:10px}
+.day dd{margin:2px 0 0}
+.bakes-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.phase{display:flex;gap:8px;flex-wrap:wrap}
+.phase button{font-family:'Courier New',Courier,monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:10px 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.phase button:hover{background:var(--panel)}
+.phase button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.status{font-family:'Courier New',Courier,monospace;font-size:.82rem;color:var(--accent);margin:14px 0 20px;min-height:1.4em}
+.bakelist{border-top:2px solid var(--ink)}
+.bake{padding:16px 4px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline}
+.bake-row{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.bake-name{font-size:1.05rem}
+.bake-price{font-family:'Courier New',Courier,monospace;color:var(--accent);white-space:nowrap}
+.bake-meta{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.bake-note{font-size:.84rem;color:var(--muted);font-style:italic}
+.badge{font-family:'Courier New',Courier,monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);border:1px solid var(--sage);padding:3px 8px;white-space:nowrap}
+.badge.out{color:var(--muted);border-color:var(--muted);text-decoration:line-through}
+.bake.soldout .bake-name,.bake.soldout .bake-price{color:var(--muted);text-decoration:line-through}
+.wholesale{width:100%;border-collapse:collapse;font-family:'Courier New',Courier,monospace;font-size:.86rem}
+.wholesale th,.wholesale td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}
+.wholesale th{color:var(--accent);font-weight:normal;letter-spacing:.12em;font-size:.66rem;text-transform:uppercase}
+.wholesale td:last-child,.wholesale th:last-child{text-align:right}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.visit-grid p{margin-bottom:12px;color:#3a2a20}
+.hours{border:1px solid var(--line);background:var(--panel);padding:20px;font-family:'Courier New',Courier,monospace;font-size:.86rem}
+.hours h3{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:normal;margin-bottom:14px}
+.hours div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}
+.hours div:last-child{border-bottom:0}
+.hours .off{color:var(--muted)}
+footer{border-top:2px solid var(--ink);padding:34px 0 44px;color:var(--muted);font-size:.85rem}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:26px}
+footer h4{font-family:'Courier New',Courier,monospace;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:normal;margin-bottom:10px}
+footer p{margin-bottom:6px}
+footer .colophon{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-family:'Courier New',Courier,monospace;font-size:.68rem;letter-spacing:.06em}
+@media (max-width:780px){
+  .fire-grid,.visit-grid{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  footer .wrap{grid-template-columns:1fr}
+  .hero{padding-top:34px}
+  .bake{grid-template-columns:1fr}
+  .bake-meta{flex-direction:column;align-items:flex-start;gap:6px}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">Ash <em>&amp;</em> Elm
+      <small>Wood-fired bakery · Railway Arch 14 · Leeds</small>
+    </div>
+    <nav>
+      <a href="#fire">The Fire</a>
+      <a href="#bakes">Today's Bakes</a>
+      <a href="#wholesale">Wholesale</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Out of the oven <span>at seven.</span></h1>
+    <p class="sub">One long oven, oak and beech, and a day that runs on the temperature of the coals. We bake in waves — the first loaves are out at seven, the last at eleven, and when the shelf is empty it is empty.</p>
+    <a class="cta" href="#bakes">See today's bakes</a>
+
+    <figure class="arch">
+      <svg viewBox="0 0 900 340" role="img" aria-label="Cross-section of railway arch 14 with the wood-fired oven glowing">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="60%" r="60%">
+            <stop offset="0%" stop-color="#ffb347"/>
+            <stop offset="45%" stop-color="#e25822"/>
+            <stop offset="100%" stop-color="#8a3a1c" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="900" height="340" fill="#ebe0cc"/>
+        <line x1="0" y1="300" x2="900" y2="300" stroke="#2b1d16" stroke-width="2"/>
+        <!-- arch -->
+        <path d="M150 300 A300 300 0 0 1 750 300" fill="none" stroke="#b98a63" stroke-width="30"/>
+        <path d="M186 300 A264 264 0 0 1 714 300" fill="none" stroke="rgba(43,29,22,.25)" stroke-width="1.5"/>
+        <g stroke="rgba(43,29,22,.3)" stroke-width="1.5">
+          <line x1="150" y1="300" x2="186" y2="300"/>
+          <line x1="163" y1="232" x2="198" y2="238"/>
+          <line x1="205" y1="168" x2="236" y2="180"/>
+          <line x1="272" y1="118" x2="296" y2="136"/>
+          <line x1="355" y1="86" x2="370" y2="110"/>
+          <line x1="450" y1="75" x2="450" y2="102"/>
+          <line x1="545" y1="86" x2="530" y2="110"/>
+          <line x1="628" y1="118" x2="604" y2="136"/>
+          <line x1="695" y1="168" x2="664" y2="180"/>
+          <line x1="737" y1="232" x2="702" y2="238"/>
+          <line x1="750" y1="300" x2="714" y2="300"/>
+        </g>
+        <!-- chimney -->
+        <rect x="438" y="96" width="24" height="70" fill="#8a5a3c"/>
+        <rect x="432" y="88" width="36" height="10" fill="#6e4630"/>
+        <!-- oven body -->
+        <rect x="372" y="196" width="156" height="104" fill="#8a5a3c"/>
+        <rect x="372" y="196" width="156" height="104" fill="none" stroke="#6e4630" stroke-width="2"/>
+        <path d="M412 300 L412 246 A38 38 0 0 1 488 246 L488 300 Z" fill="#2b1d16"/>
+        <ellipse cx="450" cy="286" rx="46" ry="34" fill="url(#glow)"/>
+        <path d="M412 300 L412 246 A38 38 0 0 1 488 246 L488 300" fill="none" stroke="#d9772f" stroke-width="2"/>
+        <!-- rail -->
+        <g stroke="#2b1d16" stroke-width="2">
+          <line x1="0" y1="308" x2="900" y2="308"/>
+          <line x1="0" y1="318" x2="900" y2="318"/>
+        </g>
+        <g stroke="#2b1d16" stroke-width="3">
+          <line x1="60" y1="304" x2="60" y2="322"/><line x1="180" y1="304" x2="180" y2="322"/>
+          <line x1="300" y1="304" x2="300" y2="322"/><line x1="420" y1="304" x2="420" y2="322"/>
+          <line x1="540" y1="304" x2="540" y2="322"/><line x1="660" y1="304" x2="660" y2="322"/>
+          <line x1="780" y1="304" x2="780" y2="322"/><line x1="900" y1="304" x2="900" y2="322"/>
+        </g>
+        <g font-family="Courier New, monospace" fill="#2b1d16" letter-spacing="2">
+          <text x="450" y="40" font-size="13" text-anchor="middle">RAILWAY ARCH 14 · CROSS-SECTION</text>
+          <text x="60" y="288" font-size="10" fill="#8a7a66">OAK &amp; BEECH</text>
+          <text x="640" y="288" font-size="10" fill="#8a7a66">400°C · ONE OVEN</text>
+        </g>
+      </svg>
+    </figure>
+
+    <div class="strip">
+      <div><b>05:30</b><span>Mix &amp; fold</span></div>
+      <div><b>06:00</b><span>Shape</span></div>
+      <div><b>07:00</b><span>First wave</span></div>
+      <div><b>09:00</b><span>Second wave</span></div>
+      <div><b>11:00</b><span>Last bakes</span></div>
+      <div><b>14:00</b><span>Oven off</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="fire">
+  <div class="wrap">
+    <p class="kicker">The Fire</p>
+    <h2>One oven, two woods, no gas.</h2>
+    <div class="fire-grid">
+      <div>
+        <p>The oven is the length of the arch and about as wide as a small car. It was built in 1998 from four thousand reclaimed bricks and a tonne of clay from a quarry in Skipton. It burns oak for heat and beech for the finish, and it holds 400°C for six hours without being touched. Nothing in this building runs on gas. The only electric thing is the doorbell.</p>
+        <p>A baker's day here starts at half past four in the morning, when the coals are raked to one side and the floor is mopped with water to check the draw. The first dough goes in at seven. From then until eleven the oven is loaded and unloaded in waves, the way it was done in the railway bakeries of the 1920s — the arch was a bakery once, before it was a bicycle shop, and the chimney is still in the original brick.</p>
+        <p>We do not bake to order and we do not freeze. What is out of the oven is what is on the shelf, and what is on the shelf at closing is what the staff take home. It is a small way of running a bakery, and it is the only way we know.</p>
+      </div>
+      <aside class="day">
+        <h3>One baker's day</h3>
+        <dl>
+          <dt>04:30</dt><dd>Coals raked, floor mopped</dd>
+          <dt>05:30</dt><dd>First mix — 40 kilos</dd>
+          <dt>06:00</dt><dd>Shape and proof</dd>
+          <dt>07:00</dt><dd>First wave out</dd>
+          <dt>09:00</dt><dd>Pastry case opens</dd>
+          <dt>11:00</dt><dd>Last bakes out</dd>
+          <dt>14:00</dt><dd>Oven off, coals banked</dd>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="bakes">
+  <div class="wrap">
+    <p class="kicker">Today's Bakes</p>
+    <h2>What is on the shelf, right now.</h2>
+    <p class="lede">Pick a time of morning to see what is out of the oven. The list changes as the waves come and go, and the counts are what is actually left — not what we hope to bake.</p>
+    <div class="bakes-head">
+      <div class="phase" id="phase">
+        <button type="button" data-phase="0">7am</button>
+        <button type="button" data-phase="1">9am</button>
+        <button type="button" data-phase="2">11am</button>
+      </div>
+      <span class="status" id="bakeStatus"></span>
+    </div>
+    <div class="bakelist" id="bakeList"></div>
+    <p class="lede" style="margin-top:22px;margin-bottom:0">Everything is baked in the same oven. Sourdough is 48 hours from flour to shelf; the rye is a day longer. Prices include the bag — bring your own and we will knock 20p off.</p>
+  </div>
+</section>
+
+<section id="wholesale">
+  <div class="wrap">
+    <p class="kicker">Wholesale</p>
+    <h2>Bread for six local cafés.</h2>
+    <p class="lede">We sell to six cafés within three miles of the arch, at a price that lets them charge what bread is worth. Deliveries go out on the back of a cargo bike at six, before the first wave is out of the oven.</p>
+    <table class="wholesale">
+      <thead><tr><th>Café</th><th>Area</th><th>Weekly order</th><th>Per loaf</th></tr></thead>
+      <tbody>
+        <tr><td>Small Hours Coffee</td><td>Burley</td><td>40 sourdough</td><td>£2.90</td></tr>
+        <tr><td>The Prairie</td><td>Kirkstall</td><td>25 dark rye</td><td>£3.10</td></tr>
+        <tr><td>North Street Press</td><td>Hyde Park</td><td>30 seeded rye</td><td>£3.00</td></tr>
+        <tr><td>Kirkgate Market, stall 14</td><td>City centre</td><td>60 mixed</td><td>£2.75</td></tr>
+        <tr><td>The New Headingley</td><td>Headingley</td><td>18 olive loaf</td><td>£3.40</td></tr>
+        <tr><td>Call Lane Roasters</td><td>City centre</td><td>22 milk loaf</td><td>£2.80</td></tr>
+      </tbody>
+    </table>
+    <p class="lede" style="margin-top:20px;margin-bottom:0">Trade accounts are limited to the six above. We are not set up for more, and we would rather bake well for six than badly for twenty.</p>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <p class="kicker">Visit</p>
+    <h2>No sign. Look for the elm.</h2>
+    <div class="visit-grid">
+      <div>
+        <p>Arch 14, Kirkstall Road, Leeds LS3 1HS. It is the fourteenth arch from the canal bridge, on the left, and there is no sign on it. There is an elm tree growing out of the wall at the far end of the arch — a seedling that came up in the mortar in 1994 and was left alone. If you can see the elm, you are in the right place.</p>
+        <p>The door is black iron with a brass handle. Ring it once. If the oven is on, someone will come. If the oven is off, we are closed, and no amount of ringing will change that.</p>
+        <p>There is no parking on Kirkstall Road. The canal towpath is the easiest way in on foot or by bike; the nearest bus is the 33 to Burley, then six minutes along the towpath.</p>
+      </div>
+      <aside class="hours">
+        <h3>Opening hours</h3>
+        <div><span>Tuesday</span><span>07:00 – 14:00</span></div>
+        <div><span>Wednesday</span><span>07:00 – 14:00</span></div>
+        <div><span>Thursday</span><span>07:00 – 14:00</span></div>
+        <div><span>Friday</span><span>07:00 – 14:00</span></div>
+        <div><span>Saturday</span><span>07:00 – 14:00</span></div>
+        <div><span>Sunday</span><span>08:00 – 13:00</span></div>
+        <div><span>Monday</span><span class="off">Closed</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>Ash &amp; Elm</h4>
+      <p>Arch 14, Kirkstall Road</p>
+      <p>Leeds LS3 1HS, England</p>
+      <p>hello@ashandelm.co.uk</p>
+    </div>
+    <div>
+      <h4>The oven</h4>
+      <p>Oak and beech only</p>
+      <p>400°C, six hours</p>
+      <p>No gas, no freezer</p>
+    </div>
+    <div>
+      <h4>Elsewhere</h4>
+      <p>Wholesale by cargo bike</p>
+      <p>Six cafés, three miles</p>
+      <p>No sign. Look for the elm.</p>
+    </div>
+    <p class="colophon">© 2026 Ash &amp; Elm Bakery. Built in a railway arch that was a bakery before it was a bicycle shop. Set in Georgia and Courier New.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var bakes = [
+    {n:'Country sourdough', p:'4.20', w:1, left:[14,6,0], note:'48-hour, stoneground wheat, dark bake'},
+    {n:'Dark rye',          p:'4.60', w:1, left:[9,3,0],  note:'Caraway, molasses, 100% rye'},
+    {n:'Butter croissant',  p:'2.80', w:2, left:[0,18,7], note:'27 layers, cultured butter'},
+    {n:'Pain au chocolat',  p:'3.10', w:2, left:[0,12,4], note:'Two batons of dark chocolate'},
+    {n:'Cardamom knot',     p:'3.40', w:2, left:[0,8,2],  note:'Fresh-ground pods, pearl sugar'},
+    {n:'Seeded rye',        p:'4.80', w:3, left:[0,0,11], note:'Sunflower, linseed, sesame'},
+    {n:'Cinnamon whirl',    p:'3.60', w:3, left:[0,0,5],  note:'Saigon cinnamon, orange zest'},
+    {n:'Olive loaf',        p:'5.20', w:3, left:[0,0,6],  note:'Castelvetrano olives, rosemary'},
+    {n:'Milk loaf',         p:'3.90', w:3, left:[0,0,0],  note:'Soft, white, gone by ten'}
+  ];
+  var status = [
+    '7:00 — the first wave is out. 23 loaves on the shelf and the rye is already going.',
+    '9:00 — the pastry case is open. What is left from the first wave is marked down at ten.',
+    '11:00 — the last bakes are out. What says sold out is sold out; we do not bake to order.'
+  ];
+  var list = document.getElementById('bakeList');
+  var statusEl = document.getElementById('bakeStatus');
+  var btns = Array.prototype.slice.call(document.querySelectorAll('#phase button'));
+
+  function render(phase){
+    var html = '';
+    bakes.forEach(function(b){
+      if(b.w > phase + 1){ return; }
+      var left = b.left[phase];
+      var out = left === 0;
+      html += '<div class="bake' + (out ? ' soldout' : '') + '">'
+        + '<div class="bake-row"><span class="bake-name">' + b.n + '</span>'
+        + '<span class="bake-price">£' + b.p + '</span></div>'
+        + '<div class="bake-meta"><span class="bake-note">' + b.note + '</span>'
+        + '<span class="badge' + (out ? ' out' : '') + '">' + (out ? 'Sold out' : left + ' left') + '</span></div>'
+        + '</div>';
+    });
+    list.innerHTML = html;
+    statusEl.textContent = status[phase];
+    btns.forEach(function(b,i){ b.classList.toggle('active', i === phase); });
+  }
+
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      render(parseInt(b.getAttribute('data-phase'), 10));
+    });
+  });
+
+  render(0);
+})();
+</script>
+</body>
+</html>

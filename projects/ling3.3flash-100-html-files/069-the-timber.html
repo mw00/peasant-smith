@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Timber — Holloway Sawmill</title>
+<style>
+:root{
+  --base:#f0e9d8; --panel:#e6ddc8; --ink:#1a1a1a; --muted:#6e7b85;
+  --brown:#4a2d1d; --grey:#6e7b85; --card:#f7f1e3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,"Times New Roman",serif;background:var(--base);color:var(--ink);line-height:1.6}
+.mono{font-family:"Courier New",Courier,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* masthead */
+.masthead{background:var(--brown);color:var(--base);border-bottom:4px solid var(--grey)}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-top:14px;padding-bottom:14px}
+.brand{font-family:Georgia,serif;font-weight:700;font-size:23px}
+.brand .tag{display:inline-block;background:var(--grey);color:var(--base);font:700 10.5px "Courier New",monospace;padding:2px 7px;margin-left:10px;vertical-align:3px;letter-spacing:1px}
+.masthead nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-left:auto}
+.masthead nav a{color:var(--base);text-decoration:none;font:700 12px "Courier New",monospace;letter-spacing:1px;padding:4px 0;border-bottom:2px solid transparent}
+.masthead nav a:hover{color:var(--panel);border-bottom-color:var(--panel)}
+
+/* hero */
+.hero{padding:56px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-.5px;font-weight:700}
+.hero h1 em{font-style:italic;color:var(--brown)}
+.hero p.sub{margin:18px 0 26px;max-width:48ch;font-size:16.5px;color:#3d3a35}
+.cta{display:inline-block;background:var(--brown);color:var(--base);text-decoration:none;font:700 13px "Courier New",monospace;letter-spacing:1px;padding:13px 22px;border:2px solid var(--brown)}
+.cta:hover{background:var(--ink);border-color:var(--ink)}
+.cta.ghost{background:transparent;color:var(--ink);border-color:var(--ink);margin-left:10px}
+.cta.ghost:hover{background:var(--ink);color:var(--base)}
+.logart svg{display:block;width:100%;height:auto;max-width:360px;margin:0 auto}
+
+/* sections */
+section{padding:52px 0;border-top:1px solid var(--grey)}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sechead .no{font:700 13px "Courier New",monospace;color:var(--brown)}
+.sechead h2{font-size:clamp(25px,3vw,33px);letter-spacing:-.5px;font-weight:700}
+.lede{max-width:66ch;color:#3d3a35;margin-bottom:26px;font-size:16px}
+.prose p{margin-bottom:14px;max-width:70ch}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}
+.fact{background:var(--card);border:1px solid var(--grey);border-top:4px solid var(--brown);padding:16px}
+.fact .v{font:700 22px "Courier New",monospace;color:var(--brown)}
+.fact .k{font:700 10.5px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-top:4px}
+
+/* logs */
+.loggrid{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--grey)}
+table{width:100%;border-collapse:collapse;font-family:"Courier New",monospace;font-size:12px;min-width:760px}
+th{font:700 10px Arial,Helvetica,sans-serif;letter-spacing:1px;text-align:left;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--ink);background:var(--panel);text-transform:uppercase}
+td{padding:8px 12px;border-bottom:1px solid var(--grey)}
+tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--panel)}
+tbody tr.sel{background:var(--brown);color:var(--base)}
+tbody tr.sel td{border-bottom-color:var(--brown)}
+td.num{text-align:right;font-weight:700}
+.viewer{background:var(--card);border:1px solid var(--grey);border-top:4px solid var(--brown);padding:16px;text-align:center}
+.viewer svg{display:block;width:100%;max-width:280px;height:auto;margin:0 auto}
+.vspec{font:12px/2 "Courier New",monospace;text-align:left;background:var(--base);border:1px solid var(--grey);padding:10px 12px;margin-top:12px}
+.vspec .rrow{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted var(--grey)}
+.vspec .rrow:last-child{border-bottom:0}
+.vspec .rrow b{color:var(--brown)}
+.tablenote{font:11.5px "Courier New",monospace;color:var(--muted);margin-top:10px}
+
+/* yard */
+.yardbox svg{display:block;width:100%;height:auto;background:var(--panel);border:1px solid var(--grey)}
+.pile{cursor:pointer}
+.pile:hover .pilerack{fill:#d8cdb4}
+.yardnote{font:12.5px "Courier New",monospace;color:var(--muted);margin-top:10px;min-height:20px}
+.yardnote.show{color:var(--brown);font-weight:700}
+
+/* calc */
+.calcgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:start}
+.calcpanel{background:var(--card);border:1px solid var(--grey);border-top:4px solid var(--brown);padding:18px}
+.calcpanel h3{font:700 16px Georgia,serif;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.field label{font:700 10.5px "Courier New",monospace;letter-spacing:1px;color:var(--brown)}
+.field input,.field select{font:14px "Courier New",monospace;padding:9px;border:1px solid var(--grey);background:var(--base);color:var(--ink)}
+.field input:focus,.field select:focus{outline:2px solid var(--brown);outline-offset:1px}
+.btn{font:700 13px "Courier New",monospace;letter-spacing:1px;padding:11px 20px;cursor:pointer;border:2px solid var(--brown);background:var(--brown);color:var(--base)}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.formnote{font:12px "Courier New",monospace;color:var(--muted);margin-top:10px;min-height:32px}
+.formnote.err{color:#b5342c;font-weight:700}
+.formnote.ok{color:var(--brown);font-weight:700}
+.calcnote{font:11.5px "Courier New",monospace;color:var(--muted);margin-top:6px;line-height:1.8}
+.calcout{background:var(--card);border:1px solid var(--grey);border-top:4px solid var(--brown);padding:18px;text-align:center}
+.calcout svg{display:block;width:100%;max-width:300px;height:auto;margin:0 auto}
+.calcres{display:flex;justify-content:center;gap:24px;margin:14px 0;flex-wrap:wrap}
+.calcres .cr{text-align:center}
+.calcres .v{font:700 30px "Courier New",monospace;color:var(--brown)}
+.calcres .k{font:700 9.5px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+
+/* footer */
+footer{background:var(--brown);color:var(--base);margin-top:56px;padding:40px 0 0}
+.footgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;padding-bottom:32px}
+footer h4{font:700 12px Arial,Helvetica,sans-serif;letter-spacing:1px;color:var(--panel);margin-bottom:10px}
+footer p,footer li{font:12.5px/1.7 "Courier New",monospace;color:#cbb9a8}
+footer ul{list-style:none}
+.footbar{border-top:1px solid #2d1a10;padding:14px 0;font:11px "Courier New",monospace;color:#8a7a6a;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:30px}
+  .loggrid{grid-template-columns:1fr}
+  .calcgrid{grid-template-columns:1fr}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .footgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .masthead nav{margin-left:0}
+  .cta.ghost{margin-left:0;margin-top:10px}
+  .facts{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Timber<span class="tag">SAWMILL · EST. 1934</span></div>
+    <nav>
+      <a href="#mill">The Mill</a>
+      <a href="#logs">The Logs</a>
+      <a href="#yard">The Yard</a>
+      <a href="#calc">The Calc</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="border-top:0">
+  <div class="wrap">
+    <div>
+      <h1>Every log, counted in <em>board feet.</em></h1>
+      <p class="sub">Holloway Mill has scaled logs by the Doyle rule since 1934. Read the ledger, walk the yard, and scale a log of your own — the log end is drawn to its diameter, ring by ring, and the board feet are computed before the saw is even warmed.</p>
+      <a class="cta" href="#calc">Scale a log</a>
+      <a class="cta ghost" href="#logs">Read the ledger</a>
+    </div>
+    <div class="logart" id="herolog"><p class="mono" style="text-align:center;color:#6e7b85;font-size:12px">Drawing the log end…</p></div>
+  </div>
+</section>
+
+<section id="mill">
+  <div class="wrap">
+    <div class="sechead"><span class="no">01</span><h2>The Mill</h2></div>
+    <p class="lede">The saw, the kiln, and the rule the mill has always used.</p>
+    <div class="prose">
+      <p>The mill runs a Wood-Mizer LT40 portable sawmill on a rubber-tracked carriage, and a twelve-thousand-board-foot kiln that dries oak in nine weeks and pine in four. Logs arrive by trailer from the Wealden estates, get scaled at the gate by the Doyle rule, and go onto the rack by species. Nothing leaves the yard without a ledger line.</p>
+      <p>The Doyle rule is honest about what it is: BF = (D − 4)² × L ÷ 16, diameter in inches, length in feet. It understates small logs and flatters the big ones, and every buyer in the county knows it. The mill has used it since 1934, and the ledger below is full of it.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="v">1934</div><div class="k">Mill established</div></div>
+      <div class="fact"><div class="v">12,000</div><div class="k">Board feet per kiln load</div></div>
+      <div class="fact"><div class="v">42 cm</div><div class="k">Average log diameter</div></div>
+      <div class="fact"><div class="v">Doyle</div><div class="k">Scale of record</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="logs">
+  <div class="wrap">
+    <div class="sechead"><span class="no">02</span><h2>The Logs</h2></div>
+    <p class="lede">The ledger of every log in the yard. Click a row to draw its log end — growth rings to the diameter, cracks and all.</p>
+    <div class="loggrid">
+      <div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Log</th><th>Species</th><th style="text-align:right">Length</th><th style="text-align:right">Diameter</th><th>Grade</th><th style="text-align:right">BF</th><th style="text-align:right">Value</th><th>Status</th></tr></thead>
+            <tbody id="logrows"></tbody>
+          </table>
+        </div>
+        <p class="tablenote">// BF by the Doyle rule. Value at the species rate and grade multiplier. Click a row to draw the log end.</p>
+      </div>
+      <div class="viewer" id="logviewer"></div>
+    </div>
+  </div>
+</section>
+
+<section id="yard">
+  <div class="wrap">
+    <div class="sechead"><span class="no">03</span><h2>The Yard</h2></div>
+    <p class="lede">The yard, rack by rack. Click a pile to read its species, its count and its board feet.</p>
+    <div class="yardbox" id="yardbox"></div>
+    <p class="yardnote" id="yardnote">Six racks, two rows, one road. The kiln sits behind rack B.</p>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <div class="sechead"><span class="no">04</span><h2>The Calc</h2></div>
+    <p class="lede">Scale a log before it reaches the gate. Species, length, diameter and grade in; board feet, value and a drawn log end out.</p>
+    <div class="calcgrid">
+      <div class="calcpanel">
+        <h3>Log tracker</h3>
+        <form id="calcform" novalidate>
+          <div class="field"><label for="cspecies">SPECIES</label><select id="cspecies"><option value="oak">Oak — Quercus robur</option><option value="ash">Ash — Fraxinus excelsior</option><option value="beech">Beech — Fagus sylvatica</option><option value="sycamore">Sycamore — Acer pseudoplatanus</option><option value="elm">Elm — Ulmus procera</option><option value="pine">Pine — Pinus sylvestris</option></select></div>
+          <div class="field"><label for="clen">LENGTH (M)</label><input id="clen" type="number" step="0.1" min="0.5" max="8" value="2.4"></div>
+          <div class="field"><label for="cdia">DIAMETER (CM, SMALL END)</label><input id="cdia" type="number" step="1" min="8" max="90" value="42"></div>
+          <div class="field"><label for="cgrade">GRADE</label><select id="cgrade"><option value="select">Select</option><option value="one" selected>#1</option><option value="two">#2</option><option value="three">#3</option></select></div>
+          <button class="btn" type="submit">Scale the log</button>
+          <p class="formnote" id="calcnote">Scaling is free at the gate. The Doyle rule is the only rule.</p>
+        </form>
+        <p class="calcnote">DOYLE SCALE — BF = (D − 4)² × L ÷ 16<br>D in inches (cm ÷ 2.54) · L in feet (m × 3.28084)<br>VALUE = BF × species rate × grade multiplier</p>
+      </div>
+      <div class="calcout">
+        <div id="calcend"></div>
+        <div class="calcres">
+          <div class="cr"><div class="v" id="crbf">—</div><div class="k">Board feet</div></div>
+          <div class="cr"><div class="v" id="crval">—</div><div class="k">Value</div></div>
+          <div class="cr"><div class="v" id="crrings">—</div><div class="k">Growth rings</div></div>
+        </div>
+        <div class="vspec" id="calcspec"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <h4>HOLLOWAY MILL</h4>
+        <p>12 Wealden Road<br>Hartfield TN7 4JL<br>01892 760 332</p>
+      </div>
+      <div>
+        <h4>YARD HOURS</h4>
+        <ul>
+          <li>Mon–Fri · 07:00–17:00</li>
+          <li>Saturday · 08:00–12:00</li>
+          <li>Kiln loading · Thu mornings</li>
+        </ul>
+      </div>
+      <div>
+        <h4>COLOPHON</h4>
+        <p>Set in Georgia and Courier New. Board feet by the Doyle scale, log ends drawn to the diameter. No log leaves uncounted.</p>
+      </div>
+    </div>
+    <div class="footbar">
+      <span>© 2026 Holloway Mill Ltd. All rings reserved.</span>
+      <span>Scale of record · Doyle · since 1934</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var SPECIES={
+  oak:{name:"Oak",rate:1.80,wood:"#e8d9b8",bark:"#4a2d1d"},
+  ash:{name:"Ash",rate:1.20,wood:"#efe4c8",bark:"#5a4632"},
+  beech:{name:"Beech",rate:0.95,wood:"#f0e2c0",bark:"#6e5a40"},
+  sycamore:{name:"Sycamore",rate:0.80,wood:"#f2e8cc",bark:"#7a6a50"},
+  elm:{name:"Elm",rate:1.10,wood:"#e0cfa8",bark:"#4a3a28"},
+  pine:{name:"Pine",rate:0.60,wood:"#f2e0b8",bark:"#8a5a3a"}
+};
+var GRADE={select:{name:"Select",mult:1.25},one:{name:"#1",mult:1.0},two:{name:"#2",mult:0.8},three:{name:"#3",mult:0.55}};
+var logs=[
+  {no:"L-2214",sp:"oak",len:2.4,dia:42,gr:"one",date:"12 Dec 2026",status:"In the yard"},
+  {no:"L-2213",sp:"ash",len:1.8,dia:35,gr:"two",date:"11 Dec 2026",status:"In the kiln"},
+  {no:"L-2212",sp:"beech",len:3.0,dia:38,gr:"select",date:"09 Dec 2026",status:"In the yard"},
+  {no:"L-2211",sp:"sycamore",len:2.2,dia:30,gr:"one",date:"06 Dec 2026",status:"Milled"},
+  {no:"L-2210",sp:"elm",len:1.6,dia:45,gr:"two",date:"02 Dec 2026",status:"In the yard"},
+  {no:"L-2209",sp:"pine",len:3.4,dia:28,gr:"three",date:"28 Nov 2026",status:"In the kiln"},
+  {no:"L-2208",sp:"oak",len:2.0,dia:50,gr:"select",date:"24 Nov 2026",status:"Milled"},
+  {no:"L-2207",sp:"ash",len:1.4,dia:26,gr:"one",date:"20 Nov 2026",status:"In the yard"}
+];
+var nextLog=2215,selLog=0;
+var DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function doyle(dcm,lm){var di=dcm/2.54,lf=lm*3.28084;return Math.max(0,Math.round(Math.pow(di-4,2)*lf/16));}
+function ringCount(dcm){return Math.min(44,Math.max(6,Math.round(dcm*4)));}
+function money(n){return "£"+n.toFixed(2);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function todayStr(){var d=new Date();return d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear();}
+for(var i=0;i<logs.length;i++){
+  logs[i].bf=doyle(logs[i].dia,logs[i].len);
+  logs[i].val=logs[i].bf*SPECIES[logs[i].sp].rate*GRADE[logs[i].gr].mult;
+}
+function logEndSVG(dcm,sp){
+  var wood=SPECIES[sp].wood,bark=SPECIES[sp].bark;
+  var r=Math.max(24,Math.min(132,dcm*2.6));
+  var cx=170,cy=170,n=ringCount(dcm);
+  var s='<svg viewBox="0 0 340 340" role="img" aria-label="Log end with growth rings">';
+  s+='<rect width="340" height="340" fill="#f0e9d8"/>';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r+12)+'" fill="'+bark+'"/>';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r+12)+'" fill="none" stroke="#2d1a10" stroke-width="3" stroke-dasharray="5 4"/>';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+wood+'"/>';
+  for(var i=1;i<=n;i++){
+    var rr=r*i/n;
+    var jx=(((i*37)%7)-3)*0.7,jy=(((i*53)%5)-2)*0.7;
+    s+='<circle cx="'+(cx+jx).toFixed(1)+'" cy="'+(cy+jy).toFixed(1)+'" r="'+rr.toFixed(1)+'" fill="none" stroke="#b09a6a" stroke-width="'+(i%4===0?1.5:0.7)+'" opacity="'+(0.45+((i*13)%5)*0.11).toFixed(2)+'"/>';
+  }
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="3.5" fill="'+bark+'"/>';
+  s+='<g stroke="'+bark+'" stroke-width="1.6" opacity=".65" fill="none">'
+    +'<path d="M'+cx+','+cy+' L'+(cx+r*0.92).toFixed(1)+','+(cy-r*0.28).toFixed(1)+'"/>'
+    +'<path d="M'+cx+','+cy+' L'+(cx-r*0.68).toFixed(1)+','+(cy+r*0.62).toFixed(1)+'"/>'
+    +'<path d="M'+cx+','+cy+' L'+(cx+r*0.3).toFixed(1)+','+(cy+r*0.86).toFixed(1)+'"/></g>';
+  s+='<g stroke="#1a1a1a" stroke-width="1.5"><line x1="30" y1="316" x2="110" y2="316"/><line x1="30" y1="311" x2="30" y2="321"/><line x1="110" y1="311" x2="110" y2="321"/></g>';
+  s+='<text x="70" y="308" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#1a1a1a">0 — 10 CM</text>';
+  s+='<text x="170" y="330" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#6e7b85" letter-spacing="1">'+dcm+' CM · '+n+' RINGS · '+SPECIES[sp].name.toUpperCase()+'</text>';
+  s+='</svg>';
+  return s;
+}
+function renderLedger(){
+  var h="";
+  for(var i=0;i<logs.length;i++){
+    var l=logs[i];
+    h+='<tr data-log="'+i+'" class="'+(i===selLog?"sel":"")+'"><td><b>'+l.no+'</b></td><td>'+SPECIES[l.sp].name+'</td><td class="num">'+l.len.toFixed(1)+' m</td><td class="num">'+l.dia+' cm</td><td>'+GRADE[l.gr].name+'</td><td class="num">'+l.bf+'</td><td class="num">'+money(l.val)+'</td><td>'+l.status+'</td></tr>';
+  }
+  document.getElementById("logrows").innerHTML=h;
+}
+function renderViewer(){
+  var l=logs[selLog];
+  document.getElementById("logviewer").innerHTML=
+    '<div style="font:700 11px \'Courier New\',monospace;color:#4a2d1d;letter-spacing:2px">LOG END · '+l.no+'</div>'
+    +logEndSVG(l.dia,l.sp)
+    +'<div class="vspec">'
+    +'<div class="rrow"><span>SPECIES</span><b>'+SPECIES[l.sp].name.toUpperCase()+'</b></div>'
+    +'<div class="rrow"><span>LENGTH</span><b>'+l.len.toFixed(1)+' M</b></div>'
+    +'<div class="rrow"><span>DIAMETER</span><b>'+l.dia+' CM</b></div>'
+    +'<div class="rrow"><span>GRADE</span><b>'+GRADE[l.gr].name+'</b></div>'
+    +'<div class="rrow"><span>DOYLE BF</span><b>'+l.bf+'</b></div>'
+    +'<div class="rrow"><span>VALUE</span><b>'+money(l.val)+'</b></div>'
+    +'<div class="rrow"><span>SCALED</span><b>'+l.date.toUpperCase()+'</b></div>'
+    +'<div class="rrow"><span>STATUS</span><b>'+l.status.toUpperCase()+'</b></div>'
+    +'</div>';
+}
+var PILES=[
+  {sp:"oak",count:14,bf:1120,rack:"A",row:1,x:80,y:70},
+  {sp:"ash",count:9,bf:640,rack:"B",row:1,x:270,y:70},
+  {sp:"beech",count:12,bf:780,rack:"C",row:1,x:460,y:70},
+  {sp:"sycamore",count:7,bf:350,rack:"A",row:2,x:80,y:230},
+  {sp:"elm",count:5,bf:410,rack:"B",row:2,x:270,y:230},
+  {sp:"pine",count:18,bf:520,rack:"C",row:2,x:460,y:230}
+];
+var selPile=-1;
+function yardSVG(){
+  var s='<svg viewBox="0 0 640 380" role="img" aria-label="Map of the timber yard">';
+  s+='<rect width="640" height="380" fill="#e6ddc8"/>';
+  s+='<rect x="16" y="16" width="608" height="348" fill="none" stroke="#4a2d1d" stroke-width="2" stroke-dasharray="8 5"/>';
+  s+='<rect x="16" y="180" width="608" height="26" fill="rgba(110,123,133,.22)"/>';
+  s+='<text x="320" y="197" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#6e7b85" letter-spacing="3">WEALDEN ROAD</text>';
+  for(var i=0;i<PILES.length;i++){
+    var p=PILES[i],on=i===selPile;
+    s+='<g class="pile" data-pile="'+i+'" style="cursor:pointer">';
+    s+='<rect class="pilerack" x="'+p.x+'" y="'+(p.y+44)+'" width="120" height="14" fill="'+(on?"#d8cdb4":"#c9bda4")+'" stroke="#4a2d1d" stroke-width="1.5"/>';
+    for(var k=0;k<4;k++){
+      var lx=p.x+18+k*28,ly=p.y+30;
+      s+='<circle cx="'+lx+'" cy="'+ly+'" r="13" fill="'+SPECIES[p.sp].wood+'" stroke="'+SPECIES[p.sp].bark+'" stroke-width="3"/>';
+      s+='<circle cx="'+lx+'" cy="'+ly+'" r="6" fill="none" stroke="#b09a6a" stroke-width="1"/>';
+      s+='<circle cx="'+lx+'" cy="'+ly+'" r="2" fill="'+SPECIES[p.sp].bark+'"/>';
+    }
+    s+='<text x="'+(p.x+60)+'" y="'+(p.y+76)+'" text-anchor="middle" font-family="Courier New, monospace" font-size="10" font-weight="bold" fill="#1a1a1a">'+SPECIES[p.sp].name.toUpperCase()+' · '+p.count+'</text>';
+    s+='<text x="'+(p.x+60)+'" y="'+(p.y+90)+'" text-anchor="middle" font-family="Courier New, monospace" font-size="8" fill="#6e7b85">RACK '+p.rack+' · '+p.bf+' BF</text>';
+    if(on){s+='<rect x="'+(p.x-6)+'" y="'+(p.y-6)+'" width="132" height="102" fill="none" stroke="#e25822" stroke-width="2.5"/>';}
+    s+='</g>';
+  }
+  s+='<g stroke="#1a1a1a" stroke-width="1.5" fill="none"><line x1="600" y1="70" x2="600" y2="40"/><path d="M594,48 L600,38 L606,48"/></g><text x="600" y="86" text-anchor="middle" font-family="Courier New, monospace" font-size="10" font-weight="bold" fill="#1a1a1a">N</text>';
+  s+='<g font-family="Courier New, monospace" font-size="9" fill="#1a1a1a"><rect x="30" y="330" width="170" height="24" fill="none" stroke="#1a1a1a"/><text x="38" y="346">HOLLOWAY YARD · 6 RACKS · 65 LOGS</text></g>';
+  s+='</svg>';
+  return s;
+}
+function renderYard(){
+  document.getElementById("yardbox").innerHTML=yardSVG();
+  var n=document.getElementById("yardnote");
+  if(selPile<0){n.textContent="Six racks, two rows, one road. The kiln sits behind rack B.";n.className="yardnote";}
+  else{var p=PILES[selPile];n.textContent="Rack "+p.rack+", row "+p.row+" — "+SPECIES[p.sp].name+": "+p.count+" logs · "+p.bf+" board feet. Click another pile to read it.";n.className="yardnote show";}
+}
+function renderCalcPreview(){
+  var sp=document.getElementById("cspecies").value;
+  var len=parseFloat(document.getElementById("clen").value);
+  var dia=parseFloat(document.getElementById("cdia").value);
+  var gr=document.getElementById("cgrade").value;
+  var ok=len>0&&dia>0;
+  var bf=ok?doyle(dia,len):0;
+  var val=ok?bf*SPECIES[sp].rate*GRADE[gr].mult:0;
+  document.getElementById("calcend").innerHTML=ok?logEndSVG(dia,sp):'<p class="mono" style="color:#6e7b85;font-size:12px">Enter a length and a diameter to draw the log end.</p>';
+  document.getElementById("crbf").textContent=ok?bf:"—";
+  document.getElementById("crval").textContent=ok?money(val):"—";
+  document.getElementById("crrings").textContent=ok?ringCount(dia):"—";
+  document.getElementById("calcspec").innerHTML=ok
+    ?'<div class="rrow"><span>SPECIES</span><b>'+SPECIES[sp].name.toUpperCase()+'</b></div><div class="rrow"><span>LENGTH</span><b>'+len.toFixed(1)+' M</b></div><div class="rrow"><span>DIAMETER</span><b>'+dia+' CM</b></div><div class="rrow"><span>GRADE</span><b>'+GRADE[gr].name+'</b></div><div class="rrow"><span>DOYLE BF</span><b>'+bf+'</b></div><div class="rrow"><span>VALUE</span><b>'+money(val)+'</b></div>'
+    :'<div class="rrow"><span>AWAITING MEASURES</span><b>—</b></div>';
+}
+document.getElementById("logrows").addEventListener("click",function(e){
+  var tr=e.target.closest("tr");
+  if(!tr)return;
+  selLog=parseInt(tr.getAttribute("data-log"),10);
+  renderLedger();renderViewer();
+});
+document.getElementById("yardbox").addEventListener("click",function(e){
+  var g=e.target.closest(".pile");
+  if(!g)return;
+  selPile=parseInt(g.getAttribute("data-pile"),10);
+  renderYard();
+});
+["cspecies","clen","cdia","cgrade"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",renderCalcPreview);
+});
+document.getElementById("calcform").addEventListener("submit",function(e){
+  e.preventDefault();
+  var note=document.getElementById("calcnote");
+  var sp=document.getElementById("cspecies").value;
+  var len=parseFloat(document.getElementById("clen").value);
+  var dia=parseFloat(document.getElementById("cdia").value);
+  var gr=document.getElementById("cgrade").value;
+  note.className="formnote";
+  if(!(len>0)||!(dia>0)){note.textContent="The gate needs a length and a diameter before it scales anything.";note.className="formnote err";return;}
+  var bf=doyle(dia,len),val=bf*SPECIES[sp].rate*GRADE[gr].mult;
+  var no="L-"+(nextLog++);
+  logs.unshift({no:no,sp:sp,len:len,dia:dia,gr:gr,date:todayStr(),status:"In the yard",bf:bf,val:val});
+  selLog=0;
+  renderLedger();renderViewer();
+  note.textContent=no+" scaled — "+bf+" BF, "+money(val)+". Written into the ledger at the top.";note.className="formnote ok";
+});
+document.getElementById("herolog").innerHTML=logEndSVG(42,"oak");
+renderLedger();renderViewer();renderYard();renderCalcPreview();
+})();
+</script>
+</body>
+</html>

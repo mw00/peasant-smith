@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Long Now Review — What Will Still Be True in a Hundred Years</title>
+<style>
+:root{
+  --base:#ece5d3;--panel:#e0d8c4;--ink:#1a1a1a;--muted:#8a8578;
+  --gold:#c9a227;--patina:#4a6b5a;--line:#c9c0a8;--dark:#1a1a1a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden}
+a{color:var(--patina);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.masthead{border-bottom:3px double var(--ink);padding:24px 0 12px;text-align:center}
+.masthead .brand{font-size:clamp(38px,6.4vw,66px);font-weight:700;letter-spacing:-.01em;line-height:1}
+.masthead .meta{font-family:'Courier New',Courier,monospace;font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:.14em;text-transform:uppercase}
+.masthead .meta b{color:var(--gold);font-weight:400}
+.nav{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;font-family:'Courier New',Courier,monospace;font-size:12px;text-transform:uppercase;letter-spacing:.14em;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:8px 0;margin-top:12px}
+.nav a{color:var(--ink)}
+.nav a:hover{color:var(--gold);text-decoration:none}
+.hero{padding:42px 0 30px;border-bottom:1px solid var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.04;max-width:18ch}
+.hero .dek{font-size:18px;color:var(--muted);margin-top:16px;max-width:56ch}
+.hero .dek strong{color:var(--ink)}
+.cta{display:inline-block;margin-top:22px;padding:12px 22px;border:1px solid var(--ink);color:var(--ink);font-family:'Courier New',Courier,monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.cta:hover{background:var(--gold);border-color:var(--gold);color:var(--dark);text-decoration:none}
+.hero .timeline svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+section{padding:48px 0;border-bottom:1px solid var(--ink)}
+.kicker{font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+h2{font-size:clamp(26px,4vw,38px);line-height:1.1;margin-bottom:16px}
+h3{font-size:19px;margin-bottom:8px}
+.lede{color:var(--muted);max-width:68ch}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.feature{border-top:2px solid var(--ink);padding-top:14px}
+.feature .f-no{font-family:'Courier New',Courier,monospace;font-size:12px;color:var(--gold);letter-spacing:.16em}
+.feature h3{font-size:21px;line-height:1.2;margin:6px 0 8px}
+.feature .standfirst{font-style:italic;color:var(--muted);font-size:14.5px;margin-bottom:10px}
+.feature p{font-size:13.5px;color:var(--ink)}
+.era-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.era-btn{font-family:'Courier New',Courier,monospace;font-size:15px;padding:11px 22px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;letter-spacing:.08em}
+.era-btn:hover{border-color:var(--gold);color:var(--gold)}
+.era-btn.on{background:var(--gold);color:var(--dark);border-color:var(--gold);font-weight:700}
+.era-panel{margin-top:22px;border:1px solid var(--ink);background:var(--panel);padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:30px;transition:opacity .25s}
+.era-panel.fade{opacity:0}
+.era-year{font-family:'Courier New',Courier,monospace;font-size:clamp(30px,4.4vw,46px);color:var(--gold);letter-spacing:.04em}
+.era-sub{font-size:16px;color:var(--muted);font-style:italic;margin:6px 0 18px}
+.era-row{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.era-row:last-child{border-bottom:0}
+.era-row .lab{font-family:'Courier New',Courier,monospace;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--patina);padding-top:3px}
+.era-row .val{color:var(--ink)}
+.era-artifacts{display:grid;gap:14px;align-content:start}
+.artifact{display:grid;grid-template-columns:86px 1fr;gap:16px;align-items:center;border:1px solid var(--line);background:var(--base);padding:12px}
+.artifact svg{width:76px;height:76px;display:block}
+.artifact .a-name{font-weight:700;font-size:15px;line-height:1.25}
+.artifact .a-cap{font-family:'Courier New',Courier,monospace;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.6}
+.era-count{font-family:'Courier New',Courier,monospace;font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:12px}
+.instruments{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.inst{border-left:2px solid var(--patina);padding-left:16px}
+.inst h3{color:var(--patina)}
+.inst p{font-size:13.5px;color:var(--muted)}
+.subs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.sub-card{border:1px solid var(--ink);background:var(--panel);padding:24px}
+.sub-card h3{font-size:22px}
+.sub-card .price{font-family:'Courier New',Courier,monospace;font-size:30px;color:var(--gold);margin:10px 0}
+.sub-card ul{list-style:none;font-size:14px;color:var(--muted)}
+.sub-card li{padding:5px 0;border-bottom:1px dashed var(--line)}
+.sub-card li:last-child{border-bottom:0}
+footer{border-top:3px double var(--ink);padding:28px 0 44px;margin-top:8px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-family:'Courier New',Courier,monospace;font-size:11px;color:var(--muted);letter-spacing:.06em}
+@media(max-width:860px){
+  .hero-grid,.era-panel,.subs{grid-template-columns:1fr}
+  .features,.instruments{grid-template-columns:1fr}
+  .hero .timeline svg{max-width:220px}
+}
+@media(max-width:400px){
+  .wrap{padding:0 14px}
+  .era-btn{padding:9px 14px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Long Now Review</div>
+    <div class="meta">Issue 04 · <b>Spring 2027</b> · The Magazine of Things That Last · £12</div>
+  </div>
+  <nav class="nav">
+    <a href="#issue">The Issue</a>
+    <a href="#eras">The Era Explorer</a>
+    <a href="#instruments">The Instruments</a>
+    <a href="#subscribe">Subscribe</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker">Issue 04 · The Question</div>
+          <h1>What will still be true in a hundred years?</h1>
+          <p class="dek">Each issue of The Long Now Review asks one question and answers it with the patience of the things it is about. This issue: <strong>four centuries, four eras, and what each one left behind.</strong> Run the era explorer. Read the instruments. Subscribe for the next hundred years of questions.</p>
+          <a class="cta" href="#eras">Explore the eras</a>
+        </div>
+        <div class="timeline">
+          <svg viewBox="0 0 220 560" role="img" aria-label="A vertical timeline with century markers at 1000, 1500, 1900 and 2026">
+            <line x1="60" y1="20" x2="60" y2="540" stroke="#1a1a1a" stroke-width="2"/>
+            <g font-family="'Courier New',Courier,monospace" font-size="13" fill="#1a1a1a">
+              <circle cx="60" cy="60" r="11" fill="#c9a227" stroke="#1a1a1a" stroke-width="2"/>
+              <text x="84" y="56">1000</text><text x="84" y="72" font-size="10" fill="#8a8578">the runestone</text>
+              <circle cx="60" cy="220" r="11" fill="#c9a227" stroke="#1a1a1a" stroke-width="2"/>
+              <text x="84" y="216">1500</text><text x="84" y="232" font-size="10" fill="#8a8578">the press</text>
+              <circle cx="60" cy="380" r="11" fill="#c9a227" stroke="#1a1a1a" stroke-width="2"/>
+              <text x="84" y="376">1900</text><text x="84" y="392" font-size="10" fill="#8a8578">the telegram</text>
+              <circle cx="60" cy="520" r="11" fill="#c9a227" stroke="#1a1a1a" stroke-width="2"/>
+              <text x="84" y="516">2026</text><text x="84" y="532" font-size="10" fill="#8a8578">the seed vault</text>
+            </g>
+            <g stroke="#4a6b5a" stroke-width="2" fill="none" opacity="0.8">
+              <path d="M60 140 q10 -8 20 0"/><path d="M60 300 q10 -8 20 0"/><path d="M60 460 q10 -8 20 0"/>
+            </g>
+            <text x="60" y="14" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="10" fill="#8a8578" letter-spacing="2">THE LONG NOW</text>
+            <text x="60" y="556" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="10" fill="#8a8578" letter-spacing="2">1000 — 2026</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <section id="issue">
+      <div class="kicker">The Issue</div>
+      <h2>Three features, one question.</h2>
+      <div class="features">
+        <article class="feature">
+          <div class="f-no">Feature 01</div>
+          <h3>The Concrete Beneath the City</h3>
+          <div class="standfirst">It was poured in 1926. It is holding up the block. Nobody has checked it since 1974, and that is the most interesting thing about it.</div>
+          <p>A walk through the foundations of four cities, with the engineers who are still arguing about the mix. Concrete, it turns out, is a bet against the future that the future keeps taking.</p>
+        </article>
+        <article class="feature">
+          <div class="f-no">Feature 02</div>
+          <h3>A Seed Vault in the Mountain</h3>
+          <div class="standfirst">One hundred and forty metres into the permafrost, in a room that has never been warmer than −18°C, the world's seeds are waiting for whoever comes back.</div>
+          <p>Inside Svalbard's Global Seed Vault with the curator who has opened the door 41 times. What is in the boxes, who decides, and what happens if the mountain melts first.</p>
+        </article>
+        <article class="feature">
+          <div class="f-no">Feature 03</div>
+          <h3>The Book That Outlived Its Author</h3>
+          <div class="standfirst">The binding is Coptic, the paper is cotton rag, the ink is iron gall. The author died in 1911. The book is still being read, and it is still being argued about.</div>
+          <p>A conservator in Alexandria explains what actually lasts: not the paper, not the glue, but the decisions. A short history of the book as a technology of permanence.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="eras">
+      <div class="kicker">The Era Explorer · Interactive</div>
+      <h2>Four centuries. What they trusted, wore, read, and left behind.</h2>
+      <p class="lede">Choose an era. The panel swaps: what people trusted, what they wore, what they read, what survived, and three artifacts with captions. The timeline in the hero is the same four centuries, drawn to no particular scale except the truth.</p>
+      <div class="era-btns" id="eraBtns">
+        <button class="era-btn on" data-era="1000" type="button">1000</button>
+        <button class="era-btn" data-era="1500" type="button">1500</button>
+        <button class="era-btn" data-era="1900" type="button">1900</button>
+        <button class="era-btn" data-era="2026" type="button">2026</button>
+      </div>
+      <div class="era-panel" id="eraPanel">
+        <div>
+          <div class="era-year" id="eraYear">The Year 1000</div>
+          <div class="era-sub" id="eraSub">The world is wooden, woollen, and written on skin.</div>
+          <div id="eraRows"></div>
+          <div class="era-count" id="eraCount">Era 1 of 4</div>
+        </div>
+        <div class="era-artifacts" id="eraArtifacts"></div>
+      </div>
+    </section>
+
+    <section id="instruments">
+      <div class="kicker">The Instruments</div>
+      <h2>Tools that outlive their makers.</h2>
+      <div class="instruments">
+        <div class="inst">
+          <h3>The Abacus</h3>
+          <p>Four thousand years old and still correct. It has no battery, no firmware, and no opinions. The Sumerians used it; the market in Kano still does. The only technology that has never needed a patch.</p>
+        </div>
+        <div class="inst">
+          <h3>The Sextant</h3>
+          <p>Invented in 1731, unchanged since 1757. It measures the angle between a horizon and a star, and it will do it in a hundred years with the same accuracy, because it is only glass, brass, and geometry.</p>
+        </div>
+        <div class="inst">
+          <h3>The Moche Pot</h3>
+          <p>Made in 300 CE, found in 1987, still holding the shape of the thing it was made to hold. The Moche made pots that could only be understood as pots, and the pots outlived the empire by fifteen centuries.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="subscribe">
+      <div class="kicker">Subscribe</div>
+      <h2>Print and digital. Both last longer than the news.</h2>
+      <div class="subs">
+        <div class="sub-card">
+          <h3>Print</h3>
+          <div class="price">£12 / issue · £40 / year</div>
+          <ul>
+            <li>Four issues a year, printed on paper that is meant to outlive the question.</li>
+            <li>Sewn binding, not glued. The spine opens flat and stays flat.</li>
+            <li>The archive, on request, as long as the press is running.</li>
+          </ul>
+        </div>
+        <div class="sub-card">
+          <h3>Digital</h3>
+          <div class="price">£6 / issue · £20 / year</div>
+          <ul>
+            <li>The same four issues, in pdf, epub, and a plain-text file for the long haul.</li>
+            <li>No tracking, no ads, no autoplay. The digital edition is a document.</li>
+            <li>Every back issue from Issue 01, free, forever, as long as we can host it.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>The Long Now Review · Issue 04 · Spring 2027 · The Magazine of Things That Last</span>
+    <span>Set in Georgia and Courier New · Printed on acid-free paper · £12</span>
+    <span>© 2027 The Long Now Review Ltd · All centuries reserved</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  function icon(kind){
+    var s='<svg viewBox="0 0 100 100" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+    if(kind==='runestone'){s+='<path d="M30 88 L26 30 Q26 12 50 10 Q74 12 74 30 L70 88 Z"/><path d="M36 40 h28 M36 52 h28 M36 64 h20"/>';}
+    else if(kind==='longship'){s+='<path d="M10 60 Q50 78 90 60 L84 44 Q50 56 16 44 Z"/><line x1="50" y1="10" x2="50" y2="46"/><path d="M50 12 L74 40 L50 40 Z"/><line x1="20" y1="50" x2="20" y2="64"/><line x1="32" y1="52" x2="32" y2="68"/><line x1="68" y1="52" x2="68" y2="68"/><line x1="80" y1="50" x2="80" y2="64"/>';}
+    else if(kind==='manuscript'){s+='<rect x="24" y="12" width="52" height="76" rx="2"/><line x1="32" y1="28" x2="68" y2="28"/><line x1="32" y1="40" x2="68" y2="40"/><line x1="32" y1="52" x2="68" y2="52"/><line x1="32" y1="64" x2="56" y2="64"/><rect x="32" y="72" width="10" height="10" fill="#c9a227" stroke="none"/>';}
+    else if(kind==='bible'){s+='<rect x="26" y="14" width="48" height="72" rx="2"/><line x1="34" y1="14" x2="34" y2="86"/><path d="M46 34 v24 M38 44 h16"/>';}
+    else if(kind==='astrolabe'){s+='<circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="22"/><circle cx="50" cy="50" r="6"/><line x1="50" y1="10" x2="50" y2="90"/><line x1="10" y1="50" x2="90" y2="50"/><line x1="50" y1="50" x2="74" y2="26"/>';}
+    else if(kind==='ledger'){s+='<path d="M14 24 Q32 16 50 24 Q68 16 86 24 L86 76 Q68 68 50 76 Q32 68 14 76 Z"/><line x1="50" y1="24" x2="50" y2="76"/><line x1="22" y1="36" x2="42" y2="34"/><line x1="22" y1="48" x2="42" y2="46"/><line x1="58" y1="34" x2="78" y2="36"/><line x1="58" y1="46" x2="78" y2="48"/>';}
+    else if(kind==='steam'){s+='<rect x="20" y="40" width="44" height="30" rx="4"/><circle cx="76" cy="55" r="14"/><circle cx="76" cy="55" r="5"/><line x1="20" y1="55" x2="62" y2="55"/><line x1="32" y1="40" x2="32" y2="26"/><line x1="52" y1="40" x2="52" y2="26"/><path d="M28 26 h8 M48 26 h8"/>';}
+    else if(kind==='photo'){s+='<rect x="22" y="16" width="56" height="68" rx="2"/><rect x="28" y="22" width="44" height="44"/><circle cx="50" cy="40" r="9"/><path d="M36 66 q14 -18 28 0"/>';}
+    else if(kind==='wireless'){s+='<rect x="20" y="34" width="60" height="40" rx="3"/><circle cx="40" cy="54" r="10"/><line x1="58" y1="46" x2="72" y2="46"/><line x1="58" y1="56" x2="72" y2="56"/><line x1="66" y1="34" x2="78" y2="12"/><circle cx="78" cy="10" r="3"/>';}
+    else if(kind==='chip'){s+='<rect x="28" y="28" width="44" height="44" rx="4"/><rect x="38" y="38" width="24" height="24"/><line x1="28" y1="36" x2="16" y2="36"/><line x1="28" y1="50" x2="16" y2="50"/><line x1="28" y1="64" x2="16" y2="64"/><line x1="72" y1="36" x2="84" y2="36"/><line x1="72" y1="50" x2="84" y2="50"/><line x1="72" y1="64" x2="84" y2="64"/><line x1="36" y1="28" x2="36" y2="16"/><line x1="50" y1="28" x2="50" y2="16"/><line x1="64" y1="28" x2="64" y2="16"/><line x1="36" y1="72" x2="36" y2="84"/><line x1="50" y1="72" x2="50" y2="84"/><line x1="64" y1="72" x2="64" y2="84"/>';}
+    else if(kind==='vault'){s+='<path d="M14 76 L38 30 L50 48 L62 30 L86 76 Z"/><rect x="42" y="56" width="16" height="20"/><line x1="42" y1="62" x2="58" y2="62"/><line x1="42" y1="68" x2="58" y2="68"/>';}
+    else if(kind==='clock'){s+='<circle cx="50" cy="50" r="34"/><line x1="50" y1="50" x2="50" y2="26"/><line x1="50" y1="50" x2="66" y2="58"/><circle cx="50" cy="50" r="3" fill="#1a1a1a"/><line x1="50" y1="12" x2="50" y2="18"/><line x1="50" y1="82" x2="50" y2="88"/><line x1="12" y1="50" x2="18" y2="50"/><line x1="82" y1="50" x2="88" y2="50"/>';}
+    s+='</svg>';
+    return s;
+  }
+  var ERAS={
+    '1000':{
+      year:'The Year 1000',
+      sub:'The world is wooden, woollen, and written on skin.',
+      rows:[
+        ['Trusted','The parish, the lord, and the harvest. The sky is read, not checked.'],
+        ['Wore','Wool and linen, a belt of iron, shoes that were repaired until they were not shoes.'],
+        ['Read','The psalter, the ledger, and the sky. Most people read none of it.'],
+        ['Survived','Stone, vellum, and the longship. The rest is a rumour with a date.']
+      ],
+      artifacts:[
+        {k:'runestone',n:'The Rök Runestone',c:'Granite, carved c. 1000. The longest runic inscription in stone, and still legible.'},
+        {k:'longship',n:'The Viking Longship',c:'Oak, clinker-built, c. 1025. Flexible enough to survive the North Atlantic.'},
+        {k:'manuscript',n:'The Lindisfarne Gospels',c:'Vellum, ink, and gold leaf, c. 715. The margin is as old as the text.'}
+      ]
+    },
+    '1500':{
+      year:'The Year 1500',
+      sub:'The press has made the word cheap, and the world is starting to keep receipts.',
+      rows:[
+        ['Trusted','The guild, the crown, and the compass. The map is the territory, more or less.'],
+        ['Wore','Wool broadcloth for most, silk for the few, and a ruff for the ones who could afford to be uncomfortable.'],
+        ['Read','The printed book, the portolan chart, and the ledger. Reading is becoming a profession.'],
+        ['Survived','The press, the astrolabe, and double-entry bookkeeping. The rest is a footnote.']
+      ],
+      artifacts:[
+        {k:'bible',n:'The Gutenberg Bible',c:'Paper, movable type, c. 1455. Four hundred and fifty years of arguments, printed.'},
+        {k:'astrolabe',n:'The Mariner\'s Astrolabe',c:'Brass, c. 1500. It finds the latitude by the stars, and it still works.'},
+        {k:'ledger',n:'The Double-Entry Ledger',c:'Paper and ink, 1494. Pacioli published it; the world has been balancing ever since.'}
+      ]
+    },
+    '1900':{
+      year:'The Year 1900',
+      sub:'Steam, steel, and the telegram. The world is suddenly fast, and nobody is sure what to keep.',
+      rows:[
+        ['Trusted','The bank, the patent, and the telegram. The newspaper is the new scripture.'],
+        ['Wore','Cotton, wool, and the suit. The suit is a uniform for the century that invented the office.'],
+        ['Read','The newspaper, the telegram, and the manual. The book is still there, but it is quieter.'],
+        ['Survived','Steel, glass, and the phonograph. The rest is in a museum with a rope around it.']
+      ],
+      artifacts:[
+        {k:'steam',n:'The Steam Engine',c:'Cast iron and steel, 1901. The machine that built the century and outlived its fuel.'},
+        {k:'photo',n:'The Cabinet Photograph',c:'Albumen print, 1904. A face, held in silver, that outlived the sitter.'},
+        {k:'wireless',n:'The Marconi Wireless',c:'Brass, glass, and wire, 1908. The first technology that could speak across the sea.'}
+      ]
+    },
+    '2026':{
+      year:'The Year 2026',
+      sub:'Silicon, concrete, and the archive. We are the first century that can read its own receipts.',
+      rows:[
+        ['Trusted','The algorithm, the bank, and the archive. The feed is the new newspaper, and it is not.'],
+        ['Wore','Polyester, cotton, and the hoodie. The hoodie is the suit, but it is honest about it.'],
+        ['Read','The feed, the pdf, and the group chat. The long book is still here, waiting.'],
+        ['Survived','Concrete, silicon, and the seed vault. What we choose to keep is the review.']
+      ],
+      artifacts:[
+        {k:'chip',n:'The Semiconductor',c:'Silicon, 2019. A billion transistors, and the whole century on a fingernail.'},
+        {k:'vault',n:'The Svalbard Seed Vault',c:'Concrete and permafrost, 2008. The world\'s seeds, waiting for whoever comes back.'},
+        {k:'clock',n:'The Clock of the Long Now',c:'Stainless steel, in progress. A ten-thousand-year clock, built to make the future feel close.'}
+      ]
+    }
+  };
+  var ORDER=['1000','1500','1900','2026'];
+  var panel=document.getElementById('eraPanel');
+  var yearEl=document.getElementById('eraYear');
+  var subEl=document.getElementById('eraSub');
+  var rowsEl=document.getElementById('eraRows');
+  var artEl=document.getElementById('eraArtifacts');
+  var countEl=document.getElementById('eraCount');
+  var btns=document.querySelectorAll('.era-btn');
+  var current='1000';
+
+  function render(key){
+    var e=ERAS[key];
+    yearEl.textContent=e.year;
+    subEl.textContent=e.sub;
+    rowsEl.innerHTML=e.rows.map(function(r){
+      return '<div class="era-row"><span class="lab">'+r[0]+'</span><span class="val">'+r[1]+'</span></div>';
+    }).join('');
+    artEl.innerHTML=e.artifacts.map(function(a){
+      return '<div class="artifact">'+icon(a.k)+'<div><div class="a-name">'+a.n+'</div><div class="a-cap">'+a.c+'</div></div></div>';
+    }).join('');
+    countEl.textContent='Era '+(ORDER.indexOf(key)+1)+' of 4 · '+key;
+  }
+  function select(key){
+    if(key===current){return;}
+    current=key;
+    panel.classList.add('fade');
+    setTimeout(function(){
+      render(key);
+      panel.classList.remove('fade');
+    },180);
+    btns.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-era')===key);});
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){select(b.getAttribute('data-era'));});
+  });
+  render(current);
+})();
+</script>
+</body>
+</html>

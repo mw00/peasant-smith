@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Gutter Press — Letterpress, Glasgow, Est. 1974</title>
+<style>
+:root{
+  --base:#f0e9d8;--panel:#e6ddc8;--ink:#1a1a1a;--muted:#6e7b85;
+  --red:#8a2f2b;--graphite:#4a4642;--line:#c9c0a8;--dark:#1a1a1a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden}
+a{color:var(--red);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.masthead{border-bottom:3px double var(--ink);padding:24px 0 12px;text-align:center}
+.masthead .brand{font-size:clamp(38px,6.4vw,66px);font-weight:700;letter-spacing:.02em;line-height:1}
+.masthead .meta{font-family:'Courier New',Courier,monospace;font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:.14em;text-transform:uppercase}
+.masthead .meta b{color:var(--red);font-weight:400}
+.nav{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;font-family:'Courier New',Courier,monospace;font-size:12px;text-transform:uppercase;letter-spacing:.14em;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:8px 0;margin-top:12px}
+.nav a{color:var(--ink)}
+.nav a:hover{color:var(--red);text-decoration:none}
+.hero{padding:42px 0 30px;border-bottom:1px solid var(--ink)}
+.hero-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;align-items:center}
+.hero .block svg{width:100%;max-width:320px;height:auto;display:block;margin:0 auto}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.05;max-width:20ch}
+.hero .dek{font-size:18px;color:var(--muted);margin-top:16px;max-width:58ch}
+.hero .dek strong{color:var(--ink)}
+.cta{display:inline-block;margin-top:22px;padding:12px 22px;border:1px solid var(--ink);color:var(--ink);font-family:'Courier New',Courier,monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.cta:hover{background:var(--red);border-color:var(--red);color:var(--base);text-decoration:none}
+section{padding:48px 0;border-bottom:1px solid var(--ink)}
+.kicker{font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+h2{font-size:clamp(26px,4vw,38px);line-height:1.1;margin-bottom:16px}
+h3{font-size:19px;margin-bottom:8px}
+.lede{color:var(--muted);max-width:68ch}
+.press-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.press-card{border:1px solid var(--ink);background:var(--panel);padding:22px}
+.press-card h3{font-size:22px}
+.press-card .p-year{font-family:'Courier New',Courier,monospace;font-size:13px;color:var(--red);letter-spacing:.1em;margin-bottom:10px}
+.press-card p{font-size:14px;color:var(--muted)}
+.press-card p strong{color:var(--ink)}
+.tester{margin-top:24px;border:1px solid var(--ink);background:var(--panel);padding:22px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px;margin-bottom:20px}
+.field label{display:block;font-family:'Courier New',Courier,monospace;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:6px}
+.field input[type=text]{width:100%;background:var(--base);border:1px solid var(--line);color:var(--ink);font-family:Georgia,serif;font-size:15px;padding:9px 11px}
+.field input[type=text]:focus{outline:2px solid var(--red);outline-offset:1px}
+.slider-row{display:flex;align-items:center;gap:12px}
+input[type=range]{flex:1;accent-color:var(--red);height:22px}
+.slider-val{font-family:'Courier New',Courier,monospace;font-size:12px;color:var(--red);min-width:78px;text-align:right}
+.weight-btn{font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:var(--base);border:1px solid var(--ink);color:var(--ink);padding:9px 16px;cursor:pointer}
+.weight-btn:hover{background:var(--red);color:var(--base);border-color:var(--red)}
+.specimen{position:relative;border:1px solid var(--ink);background:var(--base);overflow:hidden;margin-top:6px}
+.specimen .lines{position:absolute;inset:0;pointer-events:none}
+.specimen .lines .gl{position:absolute;left:0;right:0;height:1px;background:var(--line);opacity:.8}
+.specimen .lines .gl.base{background:var(--red);opacity:.9}
+.specimen .ruler{position:absolute;left:0;top:0;bottom:0;width:64px;border-right:1px solid var(--line);pointer-events:none}
+.specimen .ruler .tick{position:absolute;left:52px;width:12px;height:1px;background:var(--graphite)}
+.specimen .ruler .tick.base{background:var(--red);height:2px}
+.specimen .ruler .rl{position:absolute;left:0;width:50px;text-align:right;font-family:'Courier New',Courier,monospace;font-size:9px;color:var(--muted);letter-spacing:.06em;transform:translateY(-50%)}
+.specimen .ruler .rl.base{color:var(--red);font-weight:700}
+.specimen .txt{position:absolute;left:80px;top:0;right:14px;font-family:Georgia,'Times New Roman',serif;color:var(--ink);line-height:1;white-space:pre-wrap;overflow-wrap:break-word}
+.specimen-info{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font-family:'Courier New',Courier,monospace;font-size:12px;color:var(--muted)}
+.specimen-info b{color:var(--red);font-weight:400}
+.case-wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px;align-items:start}
+.case-svg svg{width:100%;height:auto;display:block;border:1px solid var(--ink);background:var(--panel)}
+.census{width:100%;border-collapse:collapse;font-family:'Courier New',Courier,monospace;font-size:12px}
+.census th{text-align:left;border-bottom:2px solid var(--ink);padding:6px 8px;text-transform:uppercase;letter-spacing:.1em;font-size:10px}
+.census td{border-bottom:1px solid var(--line);padding:6px 8px}
+.census td.n{text-align:right;color:var(--red)}
+.commissions{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin-top:20px}
+.comm{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed var(--line);padding:9px 0;font-size:14px}
+.comm .c-price{font-family:'Courier New',Courier,monospace;color:var(--red);white-space:nowrap}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:20px}
+.visit address{font-style:normal;font-size:16px;line-height:1.9}
+.visit .small{font-family:'Courier New',Courier,monospace;font-size:12px;color:var(--muted);line-height:2}
+footer{border-top:3px double var(--ink);padding:28px 0 44px;margin-top:8px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-family:'Courier New',Courier,monospace;font-size:11px;color:var(--muted);letter-spacing:.06em}
+@media(max-width:860px){
+  .hero-grid,.press-grid,.case-wrap,.commissions,.visit{grid-template-columns:1fr}
+  .controls{grid-template-columns:1fr}
+  .hero .block svg{max-width:240px}
+}
+@media(max-width:400px){
+  .wrap{padding:0 14px}
+  .specimen .txt{left:70px}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">The Gutter Press</div>
+    <div class="meta">Glasgow · <b>Est. 1974</b> · Two presses, one guillotine, a case of type that predates all of them · £0</div>
+  </div>
+  <nav class="nav">
+    <a href="#press">The Press</a>
+    <a href="#specimens">Specimens</a>
+    <a href="#case">The Case</a>
+    <a href="#commissions">Commissions</a>
+    <a href="#visit">Visit</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-grid">
+        <div class="block">
+          <svg viewBox="0 0 300 340" role="img" aria-label="A letterpress type block with the letter G, cap height and baseline marked">
+            <rect x="20" y="20" width="260" height="300" fill="#1a1a1a"/>
+            <text x="150" y="248" text-anchor="middle" font-family="Georgia,serif" font-size="250" font-weight="700" fill="#f0e9d8">G</text>
+            <line x1="20" y1="248" x2="280" y2="248" stroke="#8a2f2b" stroke-width="2"/>
+            <line x1="20" y1="72" x2="280" y2="72" stroke="#8a2f2b" stroke-width="1" stroke-dasharray="5 4"/>
+            <text x="284" y="252" font-family="'Courier New',Courier,monospace" font-size="10" fill="#8a2f2b">BASE</text>
+            <text x="284" y="76" font-family="'Courier New',Courier,monospace" font-size="10" fill="#8a2f2b">CAP</text>
+            <text x="150" y="336" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="10" fill="#6e7b85" letter-spacing="2">CASLON 1840 · 240 PT · LETTERPRESS</text>
+          </svg>
+        </div>
+        <div>
+          <div class="kicker">A Specimen Sheet</div>
+          <h1>We print things that outlast the day.</h1>
+          <p class="dek">The Gutter Press is a letterpress shop in Glasgow. Two presses, one guillotine, and a case of Caslon from 1840 that predates all of them. <strong>Set your own specimen below</strong> — type it, size it, weigh it, track it — and watch it sit on the baseline grid like it has always been there.</p>
+          <a class="cta" href="#specimens">Set a specimen</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="press">
+      <div class="kicker">The Press</div>
+      <h2>Two presses, one guillotine, and the oldest type in the building.</h2>
+      <div class="press-grid">
+        <div class="press-card">
+          <div class="p-year">THE ARAB PLATEN · 1908</div>
+          <h3>The small one</h3>
+          <p>A treadle-driven platen that prints business cards, bookplates, and the occasional broadside at four an hour. It is loud, it is honest, and it has a bad knee. <strong>Every job that goes through it is set by hand</strong>, and the compositor signs the back of the sheet.</p>
+        </div>
+        <div class="press-card">
+          <div class="p-year">THE HEIDELBERG WINDMILL · 1962</div>
+          <h3>The big one</h3>
+          <p>A windmill that turns its own cylinder and prints posters, wedding suites, and the shop's own stationery at sixty an hour. It was bought second-hand in 1974 for the price of a small car and has outlived three of them. <strong>The ink is mixed on a glass slab</strong>, by eye, every morning.</p>
+        </div>
+      </div>
+      <p class="lede" style="margin-top:18px">And then there is the case. Caslon, 1840, two drawers, 34 compartments, 41,000 sorts. It predates the building, the street, and the country's postal service. It has never been fully catalogued, and the day it is, we will print a broadside about it.</p>
+    </section>
+
+    <section id="specimens">
+      <div class="kicker">Specimens · Interactive</div>
+      <h2>Set your own specimen.</h2>
+      <p class="lede">Type anything. Size it from 24 to 200 pixels, switch the weight, track it loose or tight. The baseline grid and the cap-height ruler move with you, the way a compositor's eye would.</p>
+      <div class="tester">
+        <div class="controls">
+          <div class="field">
+            <label for="txt">Your text</label>
+            <input type="text" id="txt" value="The quick brown fox jumps over the lazy dog" maxlength="120">
+          </div>
+          <div class="field">
+            <label for="weight">Weight</label>
+            <button class="weight-btn" id="weight" type="button">Regular · 400</button>
+          </div>
+          <div class="field">
+            <label for="size">Size · 24–200 px</label>
+            <div class="slider-row">
+              <input type="range" id="size" min="24" max="200" step="1" value="96">
+              <span class="slider-val" id="sizeVal">96 px</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="track">Tracking · em</label>
+            <div class="slider-row">
+              <input type="range" id="track" min="-0.05" max="0.30" step="0.01" value="0">
+              <span class="slider-val" id="trackVal">0.00 em</span>
+            </div>
+          </div>
+        </div>
+        <div class="specimen" id="specimen">
+          <div class="lines" id="lines"></div>
+          <div class="ruler" id="ruler"></div>
+          <div class="txt" id="specTxt">The quick brown fox jumps over the lazy dog</div>
+        </div>
+        <div class="specimen-info" id="specInfo"></div>
+      </div>
+    </section>
+
+    <section id="case">
+      <div class="kicker">The Case · A Census</div>
+      <h2>What is actually in the drawers.</h2>
+      <div class="case-wrap">
+        <div class="case-svg" id="caseSvg"></div>
+        <div>
+          <table class="census">
+            <thead><tr><th>Sort</th><th>Face</th><th>Count</th></tr></thead>
+            <tbody id="censusBody"></tbody>
+          </table>
+          <p class="lede" style="margin-top:14px">The census is honest about what is missing: the Z is nearly gone, the Q is holding, and the ampersand is the most used sort in the shop. We have ordered more Z. We have been ordering more Z since 1981.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="commissions">
+      <div class="kicker">Commissions</div>
+      <h2>What we print, and what it costs.</h2>
+      <div class="commissions">
+        <div class="comm"><span>Business cards, 500, 350gsm, two colours</span><span class="c-price">€180</span></div>
+        <div class="comm"><span>Wedding suite, 100, letterpress, edge-painted</span><span class="c-price">€640</span></div>
+        <div class="comm"><span>Poster, A2, one colour, hand-tipped</span><span class="c-price">€95</span></div>
+        <div class="comm"><span>Broadside, A3, one colour, edition of 100</span><span class="c-price">€40</span></div>
+        <div class="comm"><span>Bookplates, 200, engraved, named</span><span class="c-price">€220</span></div>
+        <div class="comm"><span>Coffee bags, 500, one colour, kraft</span><span class="c-price">€200</span></div>
+        <div class="comm"><span>Open press night, first Friday, bring a line</span><span class="c-price">free</span></div>
+        <div class="comm"><span>Type setting, per hour, by the compositor</span><span class="c-price">€45</span></div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="kicker">Visit</div>
+      <h2>Look for the ink on the door.</h2>
+      <div class="visit">
+        <div>
+          <address>
+            The Gutter Press<br>
+            24 Bell Street, Glasgow G1 1LG<br>
+            Scotland<br>
+            <span class="small">Subway to Buchanan Street, then the long way home.<br>The door is green, the ink is on the handle.</span>
+          </address>
+        </div>
+        <div>
+          <p class="small">
+            TUE–SAT · 10:00–17:00 · SUN–MON THE PRESSES REST<br>
+            OPEN PRESS NIGHT · FIRST FRIDAY · 18:00–21:00<br>
+            0141 555 0174 · press@gutterpress.example<br>
+            CASH OR CARD · NO RESERVATIONS · THE COMPOSITOR DECIDES
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>The Gutter Press · 24 Bell Street, Glasgow G1 1LG · Est. 1974</span>
+    <span>Set in Georgia and Courier New · Printed on the premises · £0</span>
+    <span>© 2026 The Gutter Press Ltd · All sorts reserved</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ---------- type tester ---------- */
+  var txt=document.getElementById('txt');
+  var specTxt=document.getElementById('specTxt');
+  var sizeInput=document.getElementById('size');
+  var sizeVal=document.getElementById('sizeVal');
+  var trackInput=document.getElementById('track');
+  var trackVal=document.getElementById('trackVal');
+  var weightBtn=document.getElementById('weight');
+  var linesEl=document.getElementById('lines');
+  var rulerEl=document.getElementById('ruler');
+  var infoEl=document.getElementById('specInfo');
+  var box=document.getElementById('specimen');
+  var bold=false;
+
+  function render(){
+    var size=parseInt(sizeInput.value,10);
+    var tracking=parseFloat(trackInput.value);
+    var weight=bold?700:400;
+    specTxt.textContent=txt.value||'Type something.';
+    specTxt.style.fontSize=size+'px';
+    specTxt.style.fontWeight=weight;
+    specTxt.style.letterSpacing=tracking+'em';
+    sizeVal.textContent=size+' px';
+    trackVal.textContent=tracking.toFixed(2)+' em';
+    weightBtn.textContent=bold?'Bold · 700':'Regular · 400';
+    var padTop=26;
+    var baselineY=padTop+Math.round(size*0.75);
+    var boxH=baselineY+Math.round(size*1.7)+26;
+    box.style.height=boxH+'px';
+    var s='';
+    var k0=Math.floor(-baselineY/size)-1;
+    var k1=Math.ceil((boxH-baselineY)/size)+1;
+    for(var k=k0;k<=k1;k++){
+      var y=baselineY+k*size;
+      if(y>0&&y<boxH){
+        s+='<div class="gl'+(k===0?' base':'')+'" style="top:'+y+'px"></div>';
+      }
+    }
+    linesEl.innerHTML=s;
+    var cap=Math.round(size*0.70),xh=Math.round(size*0.50),desc=Math.round(size*0.20);
+    var r='<div class="tick base" style="top:'+baselineY+'px"></div>'+
+          '<div class="rl base" style="top:'+baselineY+'px">BASE</div>'+
+          '<div class="tick" style="top:'+(baselineY-cap)+'px"></div>'+
+          '<div class="rl" style="top:'+(baselineY-cap)+'px">CAP '+cap+'</div>'+
+          '<div class="tick" style="top:'+(baselineY-xh)+'px"></div>'+
+          '<div class="rl" style="top:'+(baselineY-xh)+'px">X '+xh+'</div>'+
+          '<div class="tick" style="top:'+(baselineY+desc)+'px"></div>'+
+          '<div class="rl" style="top:'+(baselineY+desc)+'px">DESC '+desc+'</div>';
+    rulerEl.innerHTML=r;
+    var pt=Math.round(size*0.75);
+    infoEl.innerHTML='<span>Size <b>'+size+' px</b> · '+pt+' pt</span>'+
+      '<span>Weight <b>'+(bold?'Bold 700':'Regular 400')+'</b></span>'+
+      '<span>Tracking <b>'+tracking.toFixed(2)+' em</b></span>'+
+      '<span>Cap height <b>'+cap+' px</b></span>'+
+      '<span>Face <b>Georgia · system serif</b></span>';
+  }
+  txt.addEventListener('input',render);
+  sizeInput.addEventListener('input',render);
+  trackInput.addEventListener('input',render);
+  weightBtn.addEventListener('click',function(){bold=!bold;render();});
+  render();
+
+  /* ---------- the case ---------- */
+  var CASE=[
+    ['A',4120],['B',1980],['C',3240],['D',2860],['E',5110],['F',1740],
+    ['G',1620],['H',2410],['I',3890],['J',640],['K',1120],['L',1980],
+    ['M',2210],['N',2870],['O',3340],['P',1860],['Q',720],['R',2410],
+    ['S',3120],['T',2980],['U',1540],['V',1180],['W',940],['X',520],
+    ['Y',860],['Z',180],['fi',2240],['fl',1860],['&',1420],['?',760],
+    ['!',540],['1',880],['2',420],['3',380],['4',300],['5',260]
+  ];
+  var cols=10,cell=36,gap=2,ox=10,oy=10;
+  var s='<svg viewBox="0 0 400 240" role="img" aria-label="A case of type with compartments and sort counts">';
+  s+='<rect x="0" y="0" width="400" height="240" fill="#e6ddc8"/>';
+  s+='<rect x="4" y="4" width="392" height="232" fill="none" stroke="#1a1a1a" stroke-width="2"/>';
+  for(var i=0;i<60;i++){
+    var cx=ox+(i%cols)*(cell+gap);
+    var cy=oy+Math.floor(i/cols)*(cell+gap);
+    s+='<rect x="'+cx+'" y="'+cy+'" width="'+cell+'" height="'+cell+'" fill="#f0e9d8" stroke="#1a1a1a" stroke-width="1"/>';
+    if(i<CASE.length){
+      var ch=CASE[i][0],n=CASE[i][1];
+      s+='<text x="'+(cx+cell/2)+'" y="'+(cy+16)+'" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#1a1a1a">'+ch+'</text>';
+      s+='<text x="'+(cx+cell/2)+'" y="'+(cy+30)+'" text-anchor="middle" font-family="\'Courier New\',Courier,monospace" font-size="8" fill="#6e7b85">'+n+'</text>';
+    }
+  }
+  s+='</svg>';
+  document.getElementById('caseSvg').innerHTML=s;
+  document.getElementById('censusBody').innerHTML=CASE.slice(0,12).map(function(c){
+    return '<tr><td>'+c[0]+'</td><td>Caslon 1840</td><td class="n">'+c[1].toLocaleString('en-GB')+'</td></tr>';
+  }).join('');
+})();
+</script>
+</body>
+</html>
